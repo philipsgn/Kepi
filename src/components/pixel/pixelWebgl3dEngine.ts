@@ -424,7 +424,7 @@ function createPixelWebglRenderer(canvas) {
       cam.vw = W; cam.vh = H;
       cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
     }
-    var currentProj = M4.perspective(fovy, aspect, 0.14, 78.0);
+    var currentProj = M4.perspective(fovy, aspect, 0.14, 125.0);
     var currentView = M4.lookAt(cam.pos.x, cam.pos.y, cam.pos.z, cam.lookX, cam.lookY, cam.lookZ);
     gl.uniformMatrix4fv(loc.uProj, false, currentProj);
     gl.uniformMatrix4fv(loc.uView, false, currentView);
@@ -541,7 +541,7 @@ function raySplitDividerWall(ox, oy, oz, bx, by, bz, dw) {
       }
     }
   }
-  return Math.max(0.55, t - 0.36);
+  return Math.max(0.18, Math.min(t - 0.16, t - 0.36));
 }
 
 // Ray-vs-AABB 3D Slab Method: trả về khoảng cách cắt vào hộp đặc (cột, tường dày, trần/sàn lửng, tủ cao)
@@ -589,7 +589,7 @@ function rayCameraOcclusionDist(ox, oy, oz, bx, by, bz, maxT, navConfig) {
     for (var bi = 0; bi < navConfig.camBoxes.length; bi++) {
       var b = navConfig.camBoxes[bi];
       var tb = raySolidBoxDist(ox, oy, oz, bx, by, bz, b.x1 - mBox, b.y1 - mBox, b.z1 - mBox, b.x2 + mBox, b.y2 + mBox, b.z2 + mBox);
-      if (tb > 0.45 && tb < tHit) tHit = Math.max(0.55, tb - 0.08);
+      if (tb > 0.18 && tb < tHit) tHit = Math.max(0.18, tb - 0.08);
     }
   }
   return tHit;
@@ -604,7 +604,7 @@ function clampCamPosSafe(tx, ty, tz, px, py, pz, floorBase, outer, navConfig) {
   if (pz < mnZ) pz = mnZ;
   if (pz > mxZ) pz = mxZ;
 
-  // Chặn tuyệt đối không để camera lọt ngang sàn tầng 2 / gác lửng (Hình 1), và giữ nguyên nội suy cầu thang mượt!
+  // Chặn tuyệt đối không để camera lọt ngang sàn tầng 2 / gác lửng, và giữ nguyên nội suy cầu thang mượt!
   if (navConfig && navConfig.slabs) {
     for (var si = 0; si < navConfig.slabs.length; si++) {
       var sl = navConfig.slabs[si];
@@ -617,19 +617,19 @@ function clampCamPosSafe(tx, ty, tz, px, py, pz, floorBase, outer, navConfig) {
       }
     }
   }
-  py = Math.max(floorBase + 0.85, Math.min(outer.maxY - 0.30, py));
+  py = Math.max(floorBase + 0.42, Math.min(outer.maxY - 0.30, py));
 
-  // Final Line-of-Sight Sweep sau lerp: không bao giờ để cam.pos trôi vào sau cột/vách/sàn (Hình 2)
+  // Final Line-of-Sight Sweep sau lerp: không bao giờ để cam.pos trôi vào sau cột/vách/sàn
   var rx = px - tx, ry = py - ty, rz = pz - tz;
   var rLen = Math.hypot(rx, ry, rz);
-  if (rLen > 0.25) {
+  if (rLen > 0.18) {
     var ux = rx / rLen, uy = ry / rLen, uz = rz / rLen;
     var safeDist = rayCameraOcclusionDist(tx, ty, tz, ux, uy, uz, rLen, navConfig);
     if (safeDist < rLen - 0.02) {
-      safeDist = Math.max(0.62, safeDist);
+      safeDist = Math.max(0.20, safeDist);
       px = tx + ux * safeDist;
       pz = tz + uz * safeDist;
-      py = Math.max(floorBase + 0.85, Math.min(outer.maxY - 0.30, ty + uy * safeDist));
+      py = Math.max(floorBase + 0.42, Math.min(outer.maxY - 0.30, ty + uy * safeDist));
     }
   }
   return { x: px, y: py, z: pz };
@@ -652,34 +652,33 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   var nowMs = (typeof Date !== 'undefined' && Date.now) ? Date.now() : 0;
   var manualCooldown = cam.lastManualOrbitAt ? (nowMs - cam.lastManualOrbitAt) : 99999;
 
-  // Khống chế dải xoay dọc sát đít chú Heo (chống cắm sàn/ngước trần)
+  // Khống chế dải xoay dọc an toàn [-0.62, -0.08]
   if (typeof cam.pitch === 'number') {
-    cam.pitch = Math.max(-0.36, Math.min(-0.14, cam.pitch));
+    cam.pitch = Math.max(-0.62, Math.min(-0.08, cam.pitch));
   } else {
-    cam.pitch = -0.22;
+    cam.pitch = -0.24;
   }
 
-  // Khóa sát đít Heo (QĐ 268): Tắt xoay 360°, giữ góc liếc ±45° quanh lưng Heo & tự bám đuôi khi đi
-  var maxOff = (typeof cam.maxYawOffset === 'number') ? cam.maxYawOffset : Math.PI * 0.25;
-  if (typeof cam.baseYaw !== 'number') cam.baseYaw = (pig && typeof pig.yaw === 'number') ? pig.yaw : (cam.yaw || 0);
-  if (typeof cam.yawOffset !== 'number') cam.yawOffset = 0;
-
-  if (pig && pig.walking && typeof pig.yaw === 'number') {
-    cam.baseYaw = wglLerpAngle(cam.baseYaw, pig.yaw, wglExpRate(6.5, stepDt));
-    if (manualCooldown > 650) {
-      cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(5.2, stepDt);
+  // Xoay tự do 360°: đứng yên giữ nguyên góc; chỉ Soft-Chase sau lưng khi đang bước đi (cooldown 1.6s)
+  if (typeof cam.maxYawOffset === 'number' && isFinite(cam.maxYawOffset)) {
+    var maxOff = cam.maxYawOffset;
+    if (typeof cam.baseYaw !== 'number') cam.baseYaw = (pig && typeof pig.yaw === 'number') ? pig.yaw : (cam.yaw || 0);
+    if (typeof cam.yawOffset !== 'number') cam.yawOffset = 0;
+    if (pig && pig.walking && typeof pig.yaw === 'number') {
+      cam.baseYaw = wglLerpAngle(cam.baseYaw, pig.yaw, wglExpRate(6.5, stepDt));
+      if (manualCooldown > 650) cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(5.2, stepDt);
+      cam.yaw = wglLerpAngle(cam.yaw || 0, cam.baseYaw + cam.yawOffset, wglExpRate(8.5, stepDt));
+    } else if (cam._gestureBound) {
+      if (manualCooldown > 850) cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(3.6, stepDt);
+      cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, cam.yawOffset));
+      cam.yaw = cam.baseYaw + cam.yawOffset;
     }
-    cam.yaw = wglLerpAngle(cam.yaw || 0, cam.baseYaw + cam.yawOffset, wglExpRate(8.5, stepDt));
-  } else if (cam._gestureBound) {
-    if (manualCooldown > 850) {
-      cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(3.6, stepDt);
-    }
-    cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, cam.yawOffset));
-    cam.yaw = cam.baseYaw + cam.yawOffset;
+  } else if (pig && pig.walking && typeof pig.yaw === 'number' && manualCooldown > 1600) {
+    cam.yaw = wglLerpAngle(cam.yaw || 0, pig.yaw, wglExpRate(2.6, stepDt));
   }
 
-  // Khóa chặt khoảng cách sát sau đít chú Heo (1.75m..2.30m — không zoom xa rời khỏi chú Heo)
-  var dist = Math.max(1.75, Math.min(2.30, cam.dist || 2.0));
+  // Cho phép Zoom In/Out tự do 1.35m..6.5m (tự co gần khi vào không gian hẹp chống xuyên tường)
+  var dist = Math.max(1.35, Math.min(6.5, cam.dist || 2.5));
   cam.dist = dist;
   var sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
   var sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
@@ -693,7 +692,7 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   if (navConfig && (navConfig.outerBounds || (navConfig.zones && navConfig.zones.length))) {
     var mnX = outer.minX + wm, mxX = outer.maxX - wm;
     var mnZ = outer.minZ + wm, mxZ = outer.maxZ - wm;
-    var mnY = (typeof outer.minY === 'number' ? outer.minY : 0.65) + (pig.y || 0) * 0.85;
+    var mnY = (typeof outer.minY === 'number' ? outer.minY : 0.42) + (pig.y || 0) * 0.85;
     var mxY = outer.maxY - 0.35;
     if (bx < -0.0001) { var t1 = (mnX - tx) / bx; if (t1 >= 0 && t1 < tHit) tHit = t1; }
     else if (bx > 0.0001) { var t2 = (mxX - tx) / bx; if (t2 >= 0 && t2 < tHit) tHit = t2; }
@@ -704,10 +703,10 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   }
   tHit = rayCameraOcclusionDist(tx, ty, tz, bx, by, bz, tHit, navConfig);
 
-  var desiredDist = Math.max(0.75, tHit);
+  var desiredDist = Math.max(0.22, tHit);
   if (typeof cam.curDist !== 'number' || !isFinite(cam.curDist)) cam.curDist = desiredDist;
-  if (desiredDist < cam.curDist) cam.curDist += (desiredDist - cam.curDist) * wglExpRate(18, stepDt);
-  else cam.curDist += (desiredDist - cam.curDist) * wglExpRate(6.5, stepDt);
+  if (desiredDist < cam.curDist) cam.curDist += (desiredDist - cam.curDist) * wglExpRate(28, stepDt);
+  else cam.curDist += (desiredDist - cam.curDist) * wglExpRate(7.5, stepDt);
 
   var floorBase = pig.y || 0;
   var ex = tx + bx * cam.curDist;
@@ -716,9 +715,10 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   var clampedTarget = clampCamPosSafe(tx, ty, tz, ex, ey, ez, floorBase, outer, navConfig);
   ex = clampedTarget.x; ey = clampedTarget.y; ez = clampedTarget.z;
 
-  var targetLookX = pig.x + sy * 0.90;
-  var targetLookY = floorBase + 0.82;
-  var targetLookZ = pig.z + cy * 0.90;
+  var lookAhead = Math.min(0.75, cam.curDist * 0.32);
+  var targetLookX = pig.x + sy * lookAhead;
+  var targetLookY = floorBase + 0.72;
+  var targetLookZ = pig.z + cy * lookAhead;
 
   if (!cam.cafeInited || !cam.pos || !isFinite(cam.pos.x)) {
     cam.cafeInited = true;

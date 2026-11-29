@@ -87,7 +87,7 @@ export const BenThanhMarketBannerWebView: React.FC<BenThanhMarketBannerWebViewPr
   st.onZoneChanged = function(zoneId) {
     postRN({ type: 'SELECT_ZONE', zone: zoneId });
   };
-  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var marketBounds = { minX: -24.0, maxX: 24.0, minZ: 0.0, maxZ: 108.0, maxY: 7.6 };
 
   window.__handleVenueCmd = function(cmd) {

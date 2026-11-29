@@ -12,21 +12,21 @@ export function buildTps3dEngineScript(): string {
   return String.raw`
 /* ==================== 1. HỆ CHIẾU PHỐI CẢNH 3D & CAMERA TPS 360° ==================== */
 function createTpsCamera(opts) {
-  var rawD = (opts && typeof opts.dist === 'number') ? opts.dist : 2.0;
-  var d = Math.max(1.75, Math.min(2.30, rawD));
+  var rawD = (opts && typeof opts.dist === 'number') ? opts.dist : 2.5;
+  var d = Math.max(1.35, Math.min(6.5, rawD));
   var yw = (opts && typeof opts.yaw === 'number') ? opts.yaw : 0;
-  var rawPitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : -0.22;
+  var rawPitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : -0.24;
   return {
     yaw: yw,
     baseYaw: yw,
     yawOffset: 0,
-    maxYawOffset: (opts && typeof opts.maxYawOffset === 'number') ? opts.maxYawOffset : Math.PI * 0.25,
-    pitch: Math.max(-0.36, Math.min(-0.14, rawPitch)),
+    maxYawOffset: (opts && typeof opts.maxYawOffset === 'number') ? opts.maxYawOffset : null,
+    pitch: Math.max(-0.62, Math.min(-0.08, rawPitch)),
     dist: d,
     curDist: d,
     targetHeight: (opts && typeof opts.targetHeight === 'number') ? opts.targetHeight : 0.62,
     fovFactor: 0.86,
-    pos: { x: 0, y: 1.15, z: -2.0 },
+    pos: { x: 0, y: 1.25, z: -2.5 },
     F: { x: 0, y: 0, z: 1 },
     R: { x: 1, y: 0, z: 0 },
     U: { x: 0, y: 1, z: 0 },
@@ -50,7 +50,7 @@ function updateTpsCamera(cam, targetX, targetY, targetZ, vw, vh, bounds) {
   cam.vw = (typeof vw === 'number' && isFinite(vw) && vw > 0) ? vw : (cam.vw || 360);
   cam.vh = (typeof vh === 'number' && isFinite(vh) && vh > 0) ? vh : (cam.vh || 640);
   cam.focal = Math.min(cam.vw, cam.vh) * cam.fovFactor;
-  cam.dist = Math.max(1.75, Math.min(2.30, cam.dist || 2.0));
+  cam.dist = Math.max(1.35, Math.min(6.5, cam.dist || 2.5));
   var sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
   var sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
   cam.F.x = sy * cp;
@@ -71,7 +71,7 @@ function updateTpsCamera(cam, targetX, targetY, targetZ, vw, vh, bounds) {
   if (bounds) {
     var mnX = bounds.minX + wallMargin, mxX = bounds.maxX - wallMargin;
     var mnZ = bounds.minZ + wallMargin, mxZ = bounds.maxZ - wallMargin;
-    var mnY = 0.65, mxY = (typeof bounds.maxY === 'number' ? bounds.maxY : 3.85) - 0.35;
+    var mnY = 0.42, mxY = (typeof bounds.maxY === 'number' ? bounds.maxY : 3.85) - 0.35;
     if (bx < -0.0001) { var t1 = (mnX - tx) / bx; if (t1 >= 0 && t1 < tHit) tHit = t1; }
     else if (bx > 0.0001) { var t2 = (mxX - tx) / bx; if (t2 >= 0 && t2 < tHit) tHit = t2; }
     if (bz < -0.0001) { var t3 = (mnZ - tz) / bz; if (t3 >= 0 && t3 < tHit) tHit = t3; }
@@ -79,7 +79,7 @@ function updateTpsCamera(cam, targetX, targetY, targetZ, vw, vh, bounds) {
     if (by < -0.0001) { var t5 = (mnY - ty) / by; if (t5 >= 0 && t5 < tHit) tHit = t5; }
     else if (by > 0.0001) { var t6 = (mxY - ty) / by; if (t6 >= 0 && t6 < tHit) tHit = t6; }
   }
-  var desiredDist = Math.max(0.75, tHit);
+  var desiredDist = Math.max(0.22, tHit);
   // Co vào tức thì khi chạm tường (0ms không xuyên 1 frame), bung ra êm mượt khi rời xa tường!
   if (desiredDist < cam.curDist) cam.curDist = desiredDist;
   else cam.curDist += (desiredDist - cam.curDist) * 0.18;
@@ -141,8 +141,9 @@ function bindTpsCanvasGestures(cv, cam, opts) {
   var dragging = false, moved = false, activeId = null;
   var lastX = 0, lastY = 0, startX = 0, startY = 0;
   var activePts = {};
-  var minPitch = (opts && typeof opts.minPitch === 'number') ? Math.max(-0.42, opts.minPitch) : -0.36;
-  var maxPitch = (opts && typeof opts.maxPitch === 'number') ? Math.min(-0.12, opts.maxPitch) : -0.14;
+  var pinchStartDist = 0, pinchStartCamDist = Math.max(1.35, Math.min(6.5, cam.dist || 2.5));
+  var minPitch = (opts && typeof opts.minPitch === 'number') ? Math.max(-0.72, opts.minPitch) : -0.62;
+  var maxPitch = (opts && typeof opts.maxPitch === 'number') ? Math.min(-0.04, opts.maxPitch) : -0.08;
   var dragSlop = (opts && typeof opts.dragSlop === 'number') ? opts.dragSlop : 13;
   cam._gestureBound = true;
   if (typeof cam.baseYaw !== 'number') cam.baseYaw = cam.yaw || 0;
@@ -158,17 +159,32 @@ function bindTpsCanvasGestures(cv, cam, opts) {
     for (var p in activePts) if (Object.prototype.hasOwnProperty.call(activePts, p)) k.push(p);
     return k;
   }
+  function syncTouchMap(e) {
+    if (!e.touches) return;
+    activePts = {};
+    for (var ti = 0; ti < e.touches.length; ti++) {
+      var tch = e.touches[ti];
+      activePts[String(typeof tch.identifier === 'number' ? tch.identifier : ti)] = { x: tch.clientX, y: tch.clientY };
+    }
+  }
   function onDown(e) {
     if (typeof e.button === 'number' && e.button !== 0 && e.pointerType === 'mouse') return;
-    var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
-    var pt = getPt(e);
-    activePts[pid] = { x: pt.x, y: pt.y };
+    if (e.touches) {
+      syncTouchMap(e);
+    } else {
+      var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
+      var pt0 = getPt(e);
+      activePts[pid] = { x: pt0.x, y: pt0.y };
+    }
     var ks = activeKeys();
     if (ks.length >= 2) {
-      // Khóa chặt camera sát đít chú Heo: vô hiệu hóa pinch zoom ra xa
+      var pA = activePts[ks[0]], pB = activePts[ks[1]];
+      pinchStartDist = Math.max(20, Math.hypot(pA.x - pB.x, pA.y - pB.y));
+      pinchStartCamDist = Math.max(1.35, Math.min(6.5, cam.dist || 2.5));
       dragging = true; moved = true; activeId = null;
       return;
     }
+    var pt = getPt(e);
     dragging = true; moved = false;
     activeId = (typeof e.pointerId === 'number') ? e.pointerId : null;
     lastX = startX = pt.x; lastY = startY = pt.y;
@@ -178,41 +194,62 @@ function bindTpsCanvasGestures(cv, cam, opts) {
   }
   function onMove(e) {
     if (!dragging) return;
-    var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
-    var pt = getPt(e);
-    if (activePts[pid]) activePts[pid] = { x: pt.x, y: pt.y };
+    if (e.touches) {
+      syncTouchMap(e);
+    } else {
+      var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
+      var pt0 = getPt(e);
+      if (activePts[pid]) activePts[pid] = { x: pt0.x, y: pt0.y };
+    }
     var ks = activeKeys();
     if (ks.length >= 2) {
-      // Khóa chặt camera sát đít chú Heo (không cho phép zoom rời chú Heo)
-      cam.dist = Math.max(1.75, Math.min(2.30, cam.dist || 2.0));
+      var pA = activePts[ks[0]], pB = activePts[ks[1]];
+      var curPinchDist = Math.max(20, Math.hypot(pA.x - pB.x, pA.y - pB.y));
+      if (pinchStartDist <= 0) {
+        pinchStartDist = curPinchDist;
+        pinchStartCamDist = Math.max(1.35, Math.min(6.5, cam.dist || 2.5));
+      }
+      cam.dist = Math.max(1.35, Math.min(6.5, pinchStartCamDist * (pinchStartDist / curPinchDist)));
       cam.lastManualOrbitAt = Date.now();
       moved = true;
       if (e.cancelable) e.preventDefault();
       return;
     }
     if (typeof e.pointerId === 'number' && activeId !== null && e.pointerId !== activeId) return;
+    var pt = getPt(e);
     var dx = pt.x - lastX, dy = pt.y - lastY;
     if (Math.hypot(pt.x - startX, pt.y - startY) > dragSlop) moved = true;
     if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) cam.lastManualOrbitAt = Date.now();
-    // Tắt xoay 360°: chỉ cho liếc nhẹ trái/phải trong ±45° quanh lưng chú Heo (QĐ 268)
-    var maxOff = (typeof cam.maxYawOffset === 'number') ? cam.maxYawOffset : Math.PI * 0.25;
-    cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, (cam.yawOffset || 0) - dx * 0.0065));
-    cam.yaw = normalizeAngle((typeof cam.baseYaw === 'number' ? cam.baseYaw : 0) + cam.yawOffset);
-    cam.pitch = Math.max(minPitch, Math.min(maxPitch, cam.pitch - dy * 0.0045));
+    if (typeof cam.maxYawOffset === 'number' && isFinite(cam.maxYawOffset)) {
+      var maxOff = cam.maxYawOffset;
+      cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, (cam.yawOffset || 0) - dx * 0.0065));
+      cam.yaw = normalizeAngle((typeof cam.baseYaw === 'number' ? cam.baseYaw : 0) + cam.yawOffset);
+    } else {
+      cam.yaw = normalizeAngle((cam.yaw || 0) - dx * 0.0075);
+      cam.baseYaw = cam.yaw;
+      cam.yawOffset = 0;
+    }
+    cam.pitch = Math.max(minPitch, Math.min(maxPitch, cam.pitch - dy * 0.0050));
     lastX = pt.x; lastY = pt.y;
     if (e.cancelable) e.preventDefault();
   }
   function onUp(e) {
-    var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
-    delete activePts[pid];
+    if (e.touches) {
+      syncTouchMap(e);
+    } else {
+      var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
+      delete activePts[pid];
+    }
     var ks = activeKeys();
     if (ks.length === 1) {
       var rem = activePts[ks[0]];
+      pinchStartDist = 0;
       activeId = ks[0] === '0' ? null : Number(ks[0]);
       lastX = rem.x; lastY = rem.y;
       moved = true;
       return;
     }
+    pinchStartDist = 0;
     if (!dragging) return;
     if (typeof e.pointerId === 'number' && activeId !== null && e.pointerId !== activeId) return;
     if (typeof e.pointerId === 'number' && cv.releasePointerCapture) {
@@ -231,16 +268,20 @@ function bindTpsCanvasGestures(cv, cam, opts) {
     }
   }
   function onCancel(e) {
-    var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
-    delete activePts[pid];
+    if (e.touches) {
+      syncTouchMap(e);
+    } else {
+      var pid = (typeof e.pointerId === 'number') ? String(e.pointerId) : '0';
+      delete activePts[pid];
+    }
     if (activeKeys().length === 0) {
+      pinchStartDist = 0;
       dragging = false; moved = false; activeId = null;
     }
   }
   function onWheel(e) {
     if (typeof e.deltaY !== 'number') return;
-    // Khóa chặt camera sát đít Heo: chỉ rung nhẹ trong 1.75..2.30m, không bao giờ rời Heo
-    cam.dist = Math.max(1.75, Math.min(2.30, (cam.dist || 2.0) + e.deltaY * 0.001));
+    cam.dist = Math.max(1.35, Math.min(6.5, (cam.dist || 2.5) + e.deltaY * 0.0025));
     cam.lastManualOrbitAt = Date.now();
     if (e.cancelable) e.preventDefault();
   }

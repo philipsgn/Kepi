@@ -53,7 +53,7 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
   window.addEventListener('resize', resizeCanvas);
 
   var st = createAdidasTpsState();
-  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var adidasBounds = { minX: -10.0, maxX: 14.0, minZ: 0.0, maxZ: 24.0, maxY: 7.80 };
 
   bindTpsCanvasGestures(cv, cam, {

@@ -132,11 +132,22 @@ var STADIUM_NAV_GRAPH = {
       { a1: 7.2, a2: 16.2, y1: 3.4, y2: 6.5 }
     ] },
     { axis: 'x', pos: -22.0, minSpan: 25.6, maxSpan: 39.2, minY: 3.4, maxY: 6.5, openings: [] },
-    { axis: 'x', pos: 22.0,  minSpan: 25.6, maxSpan: 39.2, minY: 3.4, maxY: 6.5, openings: [] }
+    { axis: 'x', pos: 22.0,  minSpan: 25.6, maxSpan: 39.2, minY: 3.4, maxY: 6.5, openings: [] },
+    // Tường ngoài giếng cầu thang Vomitory (X = ±6.36, Z = 14.48) chống lọt camera ra ngoài giếng thang
+    { axis: 'x', pos: -6.36, minSpan: 14.48, maxSpan: 24.5, minY: 0.0, maxY: 4.0, openings: [] },
+    { axis: 'x', pos:  6.36, minSpan: 14.48, maxSpan: 24.5, minY: 0.0, maxY: 4.0, openings: [] },
+    { axis: 'z', pos: 14.48, minSpan: -6.4,  maxSpan: -3.4, minY: 0.0, maxY: 4.0, openings: [] },
+    { axis: 'z', pos: 14.48, minSpan:  3.4,  maxSpan:  6.4, minY: 0.0, maxY: 4.0, openings: [] },
+    // Tường bao Sảnh Cúp Vàng VIP (Y = 3.4..6.8)
+    { axis: 'z', pos: 13.5, minSpan: 7.0,  maxSpan: 16.5, minY: 3.4, maxY: 6.8, openings: [] },
+    { axis: 'x', pos: 16.5, minSpan: 13.5, maxSpan: 25.6, minY: 3.4, maxY: 6.8, openings: [] },
+    { axis: 'x', pos: 7.0,  minSpan: 13.5, maxSpan: 25.6, minY: 3.4, maxY: 6.8, openings: [{ a1: 21.0, a2: 25.6, y1: 3.4, y2: 6.8 }] }
   ],
   slabs: [
     // Trần Đoạn 1 Đường Hầm CĐV Y = 3.9
     { minX: -3.5, maxX: 3.5, minZ: 0.0, maxZ: 20.5, yLow: 3.75, yHigh: 4.02 },
+    // Trần toàn tuyến Đường Hầm Cầu Thủ (Z = 20.5..44.0)
+    { minX: -2.6, maxX: 2.6, minZ: 20.5, maxZ: 44.0, yLow: 3.28, yHigh: 3.56 },
     // Trần Hầm Cầu Thủ & 2 Phòng Thay Đồ Y = 3.8 (mở 2 lỗ thang Vomitory & mở ra sân sau Z = 44)
     { minX: -14.5, maxX: 14.5, minZ: 24.0, maxZ: 36.5, yLow: 3.28, yHigh: 3.48 },
     // Sàn Khán Đài Nam Y = 3.4
@@ -145,7 +156,23 @@ var STADIUM_NAV_GRAPH = {
     { minX: 7.0,   maxX: 16.5, minZ: 13.5, maxZ: 25.6, yLow: 3.28, yHigh: 3.48 }
   ],
   camBoxes: [
-    { x1: 9.95, y1: 3.4, z1: 17.6, x2: 12.45, y2: 5.4, z2: 19.6 }
+    // 4 trụ Turnstile QR hai bên lối thảm đỏ
+    { x1: -2.48, y1: 0.0, z1: 0.07, x2: -2.22, y2: 1.12, z2: 1.03 },
+    { x1: -1.31, y1: 0.0, z1: 0.07, x2: -1.05, y2: 1.12, z2: 1.03 },
+    { x1:  1.05, y1: 0.0, z1: 0.07, x2:  1.31, y2: 1.12, z2: 1.03 },
+    { x1:  2.22, y1: 0.0, z1: 0.07, x2:  2.48, y2: 1.12, z2: 1.03 },
+    // Quầy Bar & Quầy Fan Shop trong Đường Hầm CĐV
+    { x1: -3.40, y1: 0.0, z1: 5.0,  x2: -2.15, y2: 1.55, z2: 10.0 },
+    { x1:  2.15, y1: 0.0, z1: 5.0,  x2:  3.40, y2: 2.10, z2: 10.0 },
+    // Bệ Cúp Vàng VIP
+    { x1:  9.95, y1: 3.4, z1: 17.6, x2: 12.45, y2: 5.4, z2: 19.6 },
+    // 2 Cabin Kỹ Thuật kính ngoài đường piste
+    { x1: -11.8, y1: 0.8, z1: 45.9, x2: -3.4,  y2: 2.65, z2: 48.2 },
+    { x1:  3.4,  y1: 0.8, z1: 45.9, x2: 11.8,  y2: 2.65, z2: 48.2 },
+    // Khối bậc bê tông hàng ghế sau trên Khán Đài Nam
+    { x1: -21.0, y1: 3.4, z1: 29.6, x2: -6.2,  y2: 4.96, z2: 33.8 },
+    { x1:  -3.6, y1: 3.4, z1: 29.6, x2:  3.6,  y2: 4.96, z2: 33.8 },
+    { x1:   6.2, y1: 3.4, z1: 29.6, x2: 21.0,  y2: 4.96, z2: 33.8 }
   ]
 };
 
@@ -325,8 +352,8 @@ function createStadiumTpsState() {
     room: 'fan_concourse',
     zone: 'fan_concourse',
     pig: {
-      x: 0.0, y: 0.0, z: 2.2, yaw: 0.0,
-      targetX: 0.0, targetZ: 2.2,
+      x: 0.0, y: 0.0, z: 3.2, yaw: 0.0,
+      targetX: 0.0, targetZ: 3.2,
       waypoints: [],
       walking: false, seated: false, eating: false,
       seatChairId: -1, pendingSeatId: -1, pendingAction: null,
@@ -433,6 +460,14 @@ function clampStadiumWalkPos(st, x, z, yArg) {
   }
   nx = Math.max(-2.95, Math.min(2.95, nx));
   nz = Math.max(0.55, Math.min(20.5, nz));
+  if (nz < 1.25) {
+    var turnXs = [-2.35, -1.18, 1.18, 2.35];
+    for (var ti = 0; ti < turnXs.length; ti++) {
+      if (Math.abs(nx - turnXs[ti]) < 0.38) {
+        nx = nx < turnXs[ti] ? turnXs[ti] - 0.38 : turnXs[ti] + 0.38;
+      }
+    }
+  }
   if (nz >= 5.3 && nz <= 10.2) {
     if (nx < -1.85) nx = -1.85;
     if (nx > 1.85) nx = 1.85;
@@ -1068,9 +1103,9 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   ensureStadiumCustomMeshes(wgl);
   wgl.beginFrame(W, H, cam, atmo);
 
-  // A. CHÂN TRỜI SKYLINE ĐÊM QUANH SVĐ (CHỈ PHẦN TRỜI CAO — KHÔNG CÓ ĐƯỜNG PHỐ NGOÀI CỔNG)
+  // A. CHÂN TRỜI SKYLINE ĐÊM QUANH SVĐ (BAO HẲN NGOÀI RANH SVĐ Z ∈ [-6, 110], X ∈ [-42, 42] — 0% CẮT ĐƯỜNG HẦM)
   if (typeof drawSaigonHorizonRing3D === 'function') {
-    drawSaigonHorizonRing3D(wgl, st, { forceNight: true, cx: 0, cz: 62.0, y: 18.0, rx: 42, rz: 46, widthX: 98, widthZ: 98, height: 34 });
+    drawSaigonHorizonRing3D(wgl, st, { forceNight: true, cx: 0, cz: 52.0, y: 18.0, rx: 42, rz: 58, widthX: 118, widthZ: 118, height: 36 });
   } else {
     dm('quad', 'skyNightDome', 0, 20.0, 98.0, 0, Math.PI, 0, 98, 38, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
   }
@@ -1083,16 +1118,19 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('box', 'floorArrowStandsTex', -2.65, 0.010, 16.8, 0, -Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.45 });
   dm('box', 'floorArrowStandsTex',  2.65, 0.010, 16.8, 0,  Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.45 });
 
-  // Cổng Kính Turnstile QR Z = 0 (Biển quay ĐÚNG chiều +Z vào trong + cánh kính xanh ngọc trong suốt!)
+  // Cổng Kính Turnstile QR Z = 0 (Mở lối thảm đỏ trung tâm X ∈ [-1.05, 1.05] + 4 trụ kiểm soát 2 bên)
   dm('box', 'lockerWall', 0.0, 2.0, -0.08, 0, 0, 0, 7.0, 4.0, 0.16, { tint: [0.18, 0.22, 0.30, 1] });
   dm('quad', 'gateSign',  0.0, 2.85, 0.05, 0, 0, 0, 5.6, 1.25, 1, { tint: [1, 1, 1, 1], emissive: 0.72 });
-  for (var tsi = -2; tsi <= 2; tsi++) {
-    dm('box', 'white', tsi * 1.15, 0.52, 0.55, 0, 0, 0, 0.26, 1.04, 0.96, { tint: [0.76, 0.82, 0.90, 1], specPow: 96 });
-    dm('box', 'white', tsi * 1.15, 1.06, 0.55, 0, 0, 0, 0.22, 0.05, 0.42, { tint: [0.14, 0.92, 0.48, 1], emissive: 1.1 });
+  var tsCols = [-2.35, -1.18, 1.18, 2.35];
+  for (var tsi = 0; tsi < tsCols.length; tsi++) {
+    dm('box', 'white', tsCols[tsi], 0.52, 0.55, 0, 0, 0, 0.26, 1.04, 0.96, { tint: [0.76, 0.82, 0.90, 1], specPow: 96 });
+    dm('box', 'white', tsCols[tsi], 1.06, 0.55, 0, 0, 0, 0.22, 0.05, 0.42, { tint: [0.14, 0.92, 0.48, 1], emissive: 1.1 });
   }
   wgl.setBlend('alpha');
-  for (var tsg = -1; tsg <= 1; tsg++) {
-    dm('box', 'white', tsg * 1.15 + 0.55, 0.62, 0.55, 0, 0.42, 0, 0.52, 0.76, 0.04, { tint: [0.22, 0.88, 0.96, 0.38], specPow: 120 });
+  var tsWingXs = [-1.76, -0.80, 0.80, 1.76];
+  for (var tsg = 0; tsg < tsWingXs.length; tsg++) {
+    var wingYaw = tsWingXs[tsg] < 0 ? 0.52 : -0.52;
+    dm('box', 'white', tsWingXs[tsg], 0.62, 0.62, 0, wingYaw, 0, 0.48, 0.76, 0.04, { tint: [0.22, 0.88, 0.96, 0.38], specPow: 120 });
   }
   wgl.setBlend(null);
 

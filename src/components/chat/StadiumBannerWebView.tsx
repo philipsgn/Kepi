@@ -51,7 +51,7 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
   window.addEventListener('resize', resizeCanvas);
 
   var st = createStadiumTpsState();
-  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };
 
   bindTpsCanvasGestures(cv, cam, {

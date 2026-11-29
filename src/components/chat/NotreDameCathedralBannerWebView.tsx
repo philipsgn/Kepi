@@ -57,7 +57,7 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
   window.addEventListener('resize', resizeCanvas);
 
   var st = createCathedralTpsState();
-  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var cathedralBounds = { minX: -15.2, maxX: 6.0, minZ: 0.0, maxZ: 24.4, maxY: 7.8 };
 
   bindTpsCanvasGestures(cv, cam, {

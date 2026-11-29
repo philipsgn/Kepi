@@ -62,7 +62,7 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
     postRN({ type: 'HAPTIC_MEDIUM' });
     postRN({ type: 'OPEN_AI_CHAT' });
   };
-  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var cafeBounds = { minX: -7.0, maxX: 7.0, minZ: 0.0, maxZ: 16.2, maxY: 6.9 };
 
   bindTpsCanvasGestures(cv, cam, {

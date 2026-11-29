@@ -205,7 +205,7 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
   window.addEventListener('resize', resizeCanvas);
 
   var st = createPagodaTpsState();
-  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var fallbackBounds = { minX: -10.5, maxX: 16.8, minZ: 0.0, maxZ: 44.5, maxY: 9.0 };
 
   bindTpsCanvasGestures(cv, cam, {
