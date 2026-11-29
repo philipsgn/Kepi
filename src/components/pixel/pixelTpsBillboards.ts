@@ -247,7 +247,9 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   var isAnyChef = role === 'chef' || role === 'chef_butcher' || role === 'chef_noodle';
   var isBarista = role === 'barista' || role === 'cafe_waiter';
   var pantsCol = (role === 'vn_player' || role === 'vn_captain' || role === 'sub_home') ? '#991B1B' :
-    ((role === 'away_player' || role === 'sub_away') ? '#1E3A8A' : (role === 'monk' ? '#78350F' : '#1E293B'));
+    ((role === 'away_player' || role === 'sub_away') ? '#1E3A8A' :
+    ((role === 'monk' || role === 'monk_chant' || role === 'duong_tang') ? '#78350F' :
+    (role === 'ton_ngo_khong' ? '#B45309' : (role === 'arhat_sage' ? '#475569' : '#1E293B'))));
 
   // 1. Chân / Quần
   if (!seated) {
@@ -260,7 +262,12 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   // 2. Thân áo & Đồng phục đặc trưng từng địa danh
   var bodyFill = isBarista ? '#4A5D36' :
     (role === 'adidas_staff' ? '#111827' :
-    (role === 'monk' ? '#B45309' :
+    ((role === 'monk' || role === 'monk_chant') ? '#B45309' :
+    (role === 'duong_tang' ? '#B91C1C' :
+    (role === 'ton_ngo_khong' ? '#D97706' :
+    (role === 'tru_bat_gioi' ? '#1F2937' :
+    (role === 'sa_tang' ? '#581C87' :
+    (role === 'arhat_sage' ? (shirtHex || '#CBD5E1') :
     (role === 'worshipper' ? '#64748B' :
     (role === 'vn_player' || role === 'vn_captain' || role === 'vn_fan' ? '#DC2626' :
     (role === 'vn_coach' ? '#1E3A8A' :
@@ -271,7 +278,7 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
     (role === 'away_player' ? '#2563EB' :
     (role === 'gk' ? (shirtHex || '#16A34A') :
     (role === 'referee' || role === 'linesman' ? '#0F172A' :
-    (role === 'press' ? '#475569' : (shirtHex || '#3B82F6'))))))))))))));
+    (role === 'press' ? '#475569' : (shirtHex || '#3B82F6')))))))))))))))))));
 
   hr(-6, -21, 12, 13, '#2B2118');
   hr(-5, -20, 10, 11, bodyFill);
@@ -293,9 +300,40 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   } else if (role === 'adidas_staff') {
     hr(-5, -20, 1, 8, '#FFFFFF'); hr(4, -20, 1, 8, '#FFFFFF');
     hr(-3, -18, 3, 1, '#F8FAFC');
-  } else if (role === 'monk') {
+  } else if (role === 'monk' || role === 'monk_chant') {
     hr(-5, -20, 5, 11, '#D97706');
     hr(-2, -17, 2, 2, '#FACC15');
+    if (role === 'monk_chant') {
+      hr(-4, -19, 8, 2, '#F59E0B'); // Dải y hậu vàng tụng kinh
+      hr(-2, -15, 4, 3, '#FCD5B5'); // Chắp tay niệm kinh trước ngực
+    }
+  } else if (role === 'duong_tang') {
+    // Áo cà sa đỏ son gấm thêu vàng của Thầy Đường Tăng (Đường Tam Tạng)
+    hr(-5, -20, 10, 11, '#B91C1C');
+    hr(-5, -20, 10, 2, '#FACC15');
+    hr(-5, -15, 10, 1, '#FDE047');
+    hr(-1, -20, 2, 11, '#FACC15');
+    hr(-4, -12, 8, 2, '#F59E0B');
+  } else if (role === 'ton_ngo_khong') {
+    // Giáp vàng-đỏ + khăn da hổ của Tề Thiên Đại Thánh Tôn Ngộ Không
+    hr(-5, -20, 10, 6, '#FACC15');
+    hr(-4, -19, 8, 4, '#DC2626');
+    hr(-5, -14, 10, 4, '#CA8A04');
+    hr(-3, -13, 2, 2, '#451A03'); hr(1, -12, 2, 2, '#451A03'); // Vằn da hổ
+  } else if (role === 'tru_bat_gioi') {
+    // Áo đen viền vàng cổ + bụng tròn Trư Bát Giới
+    hr(-5, -20, 10, 11, '#1F2937');
+    hr(-4, -19, 8, 2, '#EAB308');
+    hr(-4, -14, 8, 4, '#374151');
+  } else if (role === 'sa_tang') {
+    // Áo tím sẫm + tràng hạt gỗ lớn đeo cổ Sa Tăng
+    hr(-5, -20, 10, 11, '#4C1D95');
+    hr(-4, -19, 2, 2, '#D97706'); hr(-1, -18, 2, 2, '#F59E0B'); hr(2, -19, 2, 2, '#D97706');
+  } else if (role === 'arhat_sage') {
+    // Đạo bào tiên thánh / La Hán viền vàng thanh khiết
+    hr(-5, -20, 10, 11, shirtHex || '#E2E8F0');
+    hr(-5, -20, 2, 11, '#D97706'); hr(3, -20, 2, 11, '#D97706');
+    hr(-4, -14, 8, 2, '#FACC15');
   } else if (role === 'vn_player' || role === 'vn_captain' || role === 'vn_fan') {
     hr(-2, -17, 4, 3, '#FFFF00');
     if (role === 'vn_captain') hr(-5, -18, 2, 2, '#FACC15');
@@ -349,18 +387,42 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
     hr(4, -16, 4, 2, '#FCD5B5'); hr(6, -19, 5, 6, '#15803D'); hr(7, -18, 3, 4, '#F8FAFC');
   } else if (carryProp === 'ball') {
     hr(5, -10, 4, 4, '#FFFFFF'); hr(6, -9, 2, 2, '#1E293B');
+  } else if (carryProp === 'mallet') {
+    // Dùi gõ mõ gỗ tụng kinh
+    hr(4, -16, 4, 2, '#FCD5B5'); hr(7, -18, 2, 6, '#78350F'); hr(6, -20, 4, 3, '#DC2626');
+  } else if (carryProp === 'khakkhara') {
+    // Tích Trượng Vàng 9 vòng của Thầy Đường Tăng
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -33, 2, 28, '#FACC15');
+    hr(5, -35, 6, 4, '#FDE047'); hr(6, -34, 4, 2, '#B91C1C');
+  } else if (carryProp === 'ruyi_staff') {
+    // Gậy Như Ý Kim Cô Bổng (đỏ hai đầu bọc vàng)
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -34, 2, 30, '#DC2626');
+    hr(6, -34, 4, 4, '#FACC15'); hr(6, -8, 4, 4, '#FACC15');
+  } else if (carryProp === 'rake') {
+    // Cửu Xỉ Đinh Ba của Trư Bát Giới
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -31, 2, 26, '#94A3B8');
+    hr(4, -33, 8, 3, '#CBD5E1'); hr(4, -35, 2, 3, '#E2E8F0'); hr(7, -35, 2, 3, '#E2E8F0'); hr(10, -35, 2, 3, '#E2E8F0');
+  } else if (carryProp === 'crescent_staff') {
+    // Bảo Trượng Nguyệt Nha của Sa Tăng
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -32, 2, 27, '#78350F');
+    hr(5, -34, 6, 3, '#CBD5E1'); hr(6, -35, 4, 2, '#F8FAFC');
+  } else if (carryProp === 'whisk') {
+    // Phất trần tiên thánh / La Hán
+    hr(5, -17, 3, 2, '#FCD5B5'); hr(7, -23, 2, 8, '#B45309'); hr(5, -28, 6, 6, '#F8FAFC');
   } else if (eating) {
     hr(4, -18, 4, 1, '#D97706');
   }
 
   // 4. Đầu & Khuôn mặt pixel chi tiết 1:1 drawHumanTps3D (CHỈ vẽ mặt khi angleKey === 'front'!)
+  var isBaldMonk = (role === 'monk' || role === 'monk_chant' || role === 'duong_tang' || role === 'sa_tang');
+  var faceCol = role === 'ton_ngo_khong' ? '#FBBF24' : (role === 'tru_bat_gioi' ? '#FBC2CE' : '#FFD8B8');
   hr(-5, -31, 10, 10, '#2B2118');
   if (angleKey === 'back') {
-    if (role === 'monk') hr(-4, -30, 8, 8, '#FFD8B8');
+    if (isBaldMonk) hr(-4, -30, 8, 8, faceCol);
     else hr(-4, -30, 8, 8, hairHex || '#2B2118');
   } else {
-    hr(-4, -30, 8, 8, '#FFD8B8');
-    if (role !== 'monk') {
+    hr(-4, -30, 8, 8, faceCol);
+    if (!isBaldMonk) {
       hr(-4, -31, 8, 3, hairHex || '#2B2118');
     }
     if (angleKey === 'front') {
@@ -371,18 +433,33 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
       }
       hr(-3, -25, 1, 1, '#F472B6'); hr(2, -25, 1, 1, '#F472B6'); // Má hồng
       hr(-1, -24, 2, 1, '#A65432'); // Miệng cười
+      if (role === 'arhat_sage') {
+        hr(-2, -23, 4, 4, '#F8FAFC'); // Râu bạc tiên thánh / La Hán
+      } else if (role === 'tru_bat_gioi') {
+        hr(-7, -28, 3, 5, '#F596A8'); hr(4, -28, 3, 5, '#F596A8'); // Tai to Trư Bát Giới
+        hr(-2, -25, 4, 2, '#F472B6');
+      }
     } else {
       // Góc nghiêng: thấy 1 bên mắt & tóc bên thái dương (không lộ mặt chính diện)
       hr(1, -27, 2, 2, '#2B2118');
-      if (role !== 'monk') hr(-4, -30, 3, 6, hairHex || '#2B2118');
+      if (!isBaldMonk) hr(-4, -30, 3, 6, hairHex || '#2B2118');
     }
   }
 
-  // Mũ đặc trưng (Đầu bếp / Barista / An Ninh)
+  // Mũ đặc trưng (Đầu bếp / Barista / An Ninh / Thầy Đường Tăng / Tôn Ngộ Không / Sa Tăng)
   if (isAnyChef) {
     hr(-5, -37, 10, 6, '#2B2118'); hr(-4, -36, 8, 5, '#FFFFFF');
   } else if (isBarista || role === 'steward') {
     hr(-5, -34, 10, 4, '#2B2118'); hr(-4, -33, 8, 3, role === 'steward' ? '#0F172A' : '#556B3E'); hr(-4, -31, 9, 1, role === 'steward' ? '#FACC15' : '#3B4D2B');
+  } else if (role === 'duong_tang') {
+    // Mũ Tỳ Lư 5 cánh đỏ-vàng đặc trưng của Thầy Đường Tăng
+    hr(-5, -35, 10, 5, '#2B2118'); hr(-4, -34, 8, 4, '#DC2626');
+    hr(-4, -36, 2, 3, '#FACC15'); hr(-1, -37, 2, 4, '#FDE047'); hr(2, -36, 2, 3, '#FACC15');
+  } else if (role === 'ton_ngo_khong') {
+    // Vòng Kim Cô vàng sáng rực trên trán Tôn Ngộ Không
+    hr(-5, -31, 10, 2, '#FACC15'); hr(-1, -32, 2, 2, '#FEF08A');
+  } else if (role === 'sa_tang') {
+    hr(-5, -31, 10, 2, '#D97706');
   }
   return c;
 }
@@ -426,7 +503,8 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
     wgl.setBlend(null);
   }
 
-  dm('quad', texKey, x, y + liftY + 0.62, z, 0, faceCamYaw, 0, 1.32, 1.32, 1, {
+  var chantBob = role === 'monk_chant' ? Math.sin(t * 8.05 + (h.phase || 0) * 0.25) * 0.045 : 0;
+  dm('quad', texKey, x, y + liftY + 0.62 + chantBob, z, 0, faceCamYaw, 0, 1.32, 1.32, 1, {
     tint: [1, 1, 1, 1],
     emissive: 1.0,
     us: flipX,

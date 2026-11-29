@@ -291,7 +291,165 @@ function buildPagodaProceduralTextures(wgl) {
     wgl.registerTextureCanvas('skyBackdrop', sc, false);
   })();
 
-  // 15. Bộ Sprite Heo 24×20 Đồng Bộ Toàn App (gl.NEAREST)
+  // 15. Bộ 8 Texture Thiêng Liêng Cổ Tự Khép Kín & Tượng Phật Điêu Khắc (QĐ 267)
+  // 15a. Kết cấu vàng ròng thếp cổ có nếp áo cà sa & ánh kim (goldBuddhaTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d'), rng = makePagodaSeedRng(2671);
+    var gr = g.createLinearGradient(0, 0, 256, 256);
+    gr.addColorStop(0, '#FDE047'); gr.addColorStop(0.45, '#EAB308'); gr.addColorStop(1, '#B45309');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    for (var f = 0; f < 14; f++) {
+      g.strokeStyle = f % 2 === 0 ? 'rgba(254,249,195,0.34)' : 'rgba(120,53,15,0.28)';
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(0, f * 20);
+      g.quadraticCurveTo(128, f * 20 + 26, 256, f * 20 - 6);
+      g.stroke();
+    }
+    for (var s = 0; s < 140; s++) {
+      g.fillStyle = rng() > 0.5 ? 'rgba(255,251,235,0.22)' : 'rgba(146,64,14,0.16)';
+      g.fillRect(rng() * 256, rng() * 256, 4, 4);
+    }
+    wgl.registerTextureCanvas('goldBuddhaTex', c, true);
+  })();
+
+  // 15b. Vân cánh sen hồng-vàng mượt cho Đài Sen ngàn cánh (lotusPetalTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d');
+    var gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, '#FBCFE8'); gr.addColorStop(0.55, '#EC4899'); gr.addColorStop(1, '#9D174D');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(254,240,138,0.45)'; g.lineWidth = 3;
+    for (var x = 16; x < 256; x += 32) {
+      g.beginPath(); g.moveTo(x, 256); g.quadraticCurveTo(x + 6, 128, x, 10); g.stroke();
+    }
+    g.fillStyle = '#FDE047'; g.fillRect(0, 0, 256, 10);
+    wgl.registerTextureCanvas('lotusPetalTex', c, true);
+  })();
+
+  // 15c. Đồng hun cổ chạm song long & mây cuốn cho Đại Lư Hương tam túc (bronzeDragonTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d'), rng = makePagodaSeedRng(2673);
+    g.fillStyle = '#523414'; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = '#92400E'; g.fillRect(0, 18, 256, 22); g.fillRect(0, 214, 256, 22);
+    g.strokeStyle = '#F59E0B'; g.lineWidth = 4;
+    for (var x = 16; x < 256; x += 32) {
+      g.strokeRect(x - 10, 22, 20, 14);
+      g.strokeRect(x - 10, 218, 20, 14);
+    }
+    // Họa tiết rồng uốn & vân mây thếp vàng giữa bụng lư
+    g.strokeStyle = '#D97706'; g.lineWidth = 6;
+    g.beginPath();
+    for (var dx = 0; dx <= 256; dx += 16) {
+      var dy = 128 + Math.sin(dx * 0.05) * 34;
+      if (dx === 0) g.moveTo(dx, dy); else g.lineTo(dx, dy);
+    }
+    g.stroke();
+    g.fillStyle = '#FDE047';
+    g.beginPath(); g.arc(128, 128, 18, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#B91C1C';
+    g.beginPath(); g.arc(128, 128, 10, 0, Math.PI * 2); g.fill();
+    for (var p = 0; p < 160; p++) {
+      g.fillStyle = rng() > 0.5 ? 'rgba(217,119,6,0.16)' : 'rgba(28,16,6,0.22)';
+      g.fillRect(rng() * 256, rng() * 256, 6, 4);
+    }
+    wgl.registerTextureCanvas('bronzeDragonTex', c, true);
+  })();
+
+  // 15d. Bích họa mây ngũ sắc, hạc tiên & sen vàng trên tường cao Chánh Điện (celestialMuralTex)
+  (function() {
+    var c = mkCanvas(512, 256), g = c.getContext('2d');
+    var gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, '#3D150D'); gr.addColorStop(0.55, '#5C2214'); gr.addColorStop(1, '#2D0F09');
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+    g.strokeStyle = '#D97706'; g.lineWidth = 10; g.strokeRect(8, 8, 496, 240);
+    g.strokeStyle = '#FDE047'; g.lineWidth = 2; g.strokeRect(20, 20, 472, 216);
+    // Mây ngũ sắc cuộn vàng-đỏ
+    var clouds = [[96, 86], [256, 64], [416, 88], [164, 168], [348, 166]];
+    for (var ci = 0; ci < clouds.length; ci++) {
+      var cx = clouds[ci][0], cy = clouds[ci][1];
+      g.fillStyle = 'rgba(245,158,11,0.34)';
+      g.beginPath(); g.ellipse(cx, cy, 46, 16, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(254,240,138,0.48)';
+      g.beginPath(); g.ellipse(cx - 12, cy - 6, 26, 12, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(cx + 18, cy - 4, 22, 10, 0, 0, Math.PI * 2); g.fill();
+    }
+    // Vòng Pháp Luân & Sen Vàng trung tâm bích họa
+    g.strokeStyle = '#FACC15'; g.lineWidth = 4;
+    g.beginPath(); g.arc(256, 134, 42, 0, Math.PI * 2); g.stroke();
+    for (var r = 0; r < 8; r++) {
+      var a = (r * Math.PI) / 4;
+      g.beginPath(); g.moveTo(256, 134); g.lineTo(256 + Math.cos(a) * 52, 134 + Math.sin(a) * 52); g.stroke();
+    }
+    // Đôi Hạc Tiên trắng bay hai bên
+    var cranes = [110, 402];
+    for (var h = 0; h < cranes.length; h++) {
+      var hx = cranes[h];
+      g.fillStyle = '#FFFBEB';
+      g.beginPath(); g.ellipse(hx, 132, 22, 9, h === 0 ? -0.2 : 0.2, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(hx, 114, 28, 7, h === 0 ? 0.35 : -0.35, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#DC2626'; g.beginPath(); g.arc(hx + (h === 0 ? 18 : -18), 124, 4, 0, Math.PI * 2); g.fill();
+    }
+    wgl.registerTextureCanvas('celestialMuralTex', c, false);
+  })();
+
+  // 15e. Hoành phi Tiền Đường "HOAN HỈ · DI LẶC PHẬT ĐƯỜNG" (diLacPlaque)
+  makePlaque('diLacPlaque', 'HOAN HỈ · DI LẶC PHẬT ĐƯỜNG', '#7F1D1D', '#F59E0B', '#FDE047', 32);
+
+  // 15f. Nền hốc gỗ sơn son thếp vàng ánh nến Vách Vạn Phật (vanPhatNicheTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d');
+    g.fillStyle = '#4A120A'; g.fillRect(0, 0, 256, 256);
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 5; col++) {
+        var nx = col * 51 + 4, ny = row * 64 + 6;
+        g.fillStyle = '#781D0F'; g.fillRect(nx, ny, 43, 52);
+        var rad = g.createRadialGradient(nx + 21, ny + 26, 3, nx + 21, ny + 26, 22);
+        rad.addColorStop(0, 'rgba(254,240,138,0.85)');
+        rad.addColorStop(0.6, 'rgba(217,119,6,0.38)');
+        rad.addColorStop(1, 'rgba(74,18,10,0.0)');
+        g.fillStyle = rad; g.fillRect(nx, ny, 43, 52);
+        g.strokeStyle = '#D97706'; g.lineWidth = 2; g.strokeRect(nx, ny, 43, 52);
+      }
+    }
+    wgl.registerTextureCanvas('vanPhatNicheTex', c, false);
+  })();
+
+  // 15g. Chữ kinh Phật / chữ Vạn ánh kim trong suốt bay khi Sư Thầy tụng kinh (chantScriptTex)
+  (function() {
+    var c = mkCanvas(256, 128), g = c.getContext('2d');
+    g.clearRect(0, 0, 256, 128);
+    g.fillStyle = 'rgba(254,240,138,0.92)';
+    g.font = 'bold 34px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('卍 NAM MÔ A DI ĐÀ 卍', 128, 48, 240);
+    g.fillStyle = 'rgba(251,191,36,0.78)';
+    g.font = 'bold 20px serif';
+    g.fillText('· QUÁN TỰ TẠI · TÂM AN LẠC ·', 128, 92, 240);
+    wgl.registerTextureCanvas('chantScriptTex', c, false);
+  })();
+
+  // 15h. Trần kèo gỗ lim chạm chữ Vạn cổ kín ấm trầm (templeTimberCeiling)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d');
+    g.fillStyle = '#2A0F0A'; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = '#522014'; g.lineWidth = 10;
+    for (var y = 0; y < 256; y += 64) {
+      g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke();
+    }
+    for (var x = 0; x < 256; x += 64) {
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke();
+    }
+    g.strokeStyle = 'rgba(217,119,6,0.34)'; g.lineWidth = 2;
+    for (var ry = 32; ry < 256; ry += 64) {
+      for (var rx = 32; rx < 256; rx += 64) {
+        g.strokeRect(rx - 18, ry - 18, 36, 36);
+        g.beginPath(); g.arc(rx, ry, 8, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    wgl.registerTextureCanvas('templeTimberCeiling', c, true);
+  })();
+
+  // 16. Bộ Sprite Heo 24×20 Đồng Bộ Toàn App (gl.NEAREST)
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl);
   }

@@ -10465,4 +10465,150 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 199 Passed: SVĐ Trống Đồng QĐ 266 [Custom VBO fifaSeatShell=${regMeshes199.fifaSeatShell.tris} tris + fifaSeatFrame=${regMeshes199.fifaSeatFrame.tris} tris + steppedStandBank=${regMeshes199.steppedStandBank.tris} tris, Vomitory Z=18.0..23.8 (0mm locker clip), tunnelTapY=${res199.tapTunnelY}, draws(3views)=${draws199}, 0 NaN] verified cleanly`);
 }
 
-console.log('\n🎉 ALL 199 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (199/199)!');
+// =========================================================================
+// TEST 200: Ngôi Chùa Cổ Khép Kín Sâu Rộng, 6 Custom VBO Phật To–Nhỏ, Thầy Đường Tăng, 12 Sư Thầy Tụng Kinh & Web Audio 0-CDN (Quyết định 267)
+// =========================================================================
+{
+  const readRaw200 = (p) => fs.readFileSync(p, 'utf8').match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const dec200 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const spec200 = fs.readFileSync(path.join(__dirname, 'docs', 'TPS_3D_OPEN_WORLD_SPEC.md'), 'utf8');
+  const bb200 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTpsBillboards.ts'), 'utf8');
+  const pgBanner200 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PagodaTempleBannerWebView.tsx'), 'utf8');
+
+  assert.ok(dec200.includes('Quyết định 267'), 'docs/DECISIONS.md must record Quyết định 267');
+  assert.ok(spec200.includes('QĐ 267'), 'docs/TPS_3D_OPEN_WORLD_SPEC.md must record QĐ 267');
+  for (const r of ['monk_chant', 'duong_tang', 'ton_ngo_khong', 'tru_bat_gioi', 'sa_tang', 'arhat_sage']) {
+    assert.ok(bb200.includes("'" + r + "'"), 'pixelTpsBillboards.ts must support sacred pagoda role: ' + r);
+  }
+  for (const fnName of ['createPagodaAudioEngine', 'playWoodenFish', 'playTempleChime', 'playGreatBell']) {
+    assert.ok(pgBanner200.includes(fnName), 'PagodaTempleBannerWebView.tsx must include 0-CDN Web Audio helper: ' + fnName);
+  }
+
+  const tpsEngSrc = readRaw200(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'));
+  const webglSrc = readRaw200(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'));
+  const bbSrc = readRaw200(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTpsBillboards.ts'));
+  const navSrc = readRaw200(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'));
+  const citySrc = readRaw200(path.join(__dirname, 'src', 'components', 'pixel', 'saigonStreetBackdrop3d.ts'));
+  const wallSrc = readRaw200(path.join(__dirname, 'src', 'components', 'chat', 'pagoda', 'pagodaWallArt.ts'));
+  const sceneSrc = readRaw200(path.join(__dirname, 'src', 'components', 'chat', 'pagoda', 'pagodaTps3dScene.ts'));
+
+  let draws200 = 0, nans200 = 0;
+  const regTex200 = [];
+  const regMeshes200 = {};
+  const mockGl200 = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, COMPILE_STATUS: 3, LINK_STATUS: 4,
+    ARRAY_BUFFER: 5, ELEMENT_ARRAY_BUFFER: 6, STATIC_DRAW: 7, FLOAT: 8, UNSIGNED_SHORT: 9,
+    TRIANGLES: 10, TEXTURE_2D: 11, RGBA: 12, UNSIGNED_BYTE: 13, TEXTURE0: 14,
+    TEXTURE_MIN_FILTER: 15, TEXTURE_MAG_FILTER: 16, NEAREST: 17, LINEAR: 18, LINEAR_MIPMAP_LINEAR: 33,
+    TEXTURE_WRAP_S: 19, TEXTURE_WRAP_T: 20, REPEAT: 21, CLAMP_TO_EDGE: 22,
+    DEPTH_TEST: 23, CULL_FACE: 24, BACK: 25, BLEND: 26, SRC_ALPHA: 27, ONE_MINUS_SRC_ALPHA: 28,
+    ONE: 29, COLOR_BUFFER_BIT: 30, DEPTH_BUFFER_BIT: 31, LEQUAL: 32,
+    createShader: () => ({}), shaderSource: () => {}, compileShader: () => {}, getShaderParameter: () => true,
+    createProgram: () => ({}), attachShader: () => {}, linkProgram: () => {}, getProgramParameter: () => true,
+    useProgram: () => {}, getAttribLocation: () => 0, getUniformLocation: () => ({}),
+    createBuffer: () => ({}), bindBuffer: () => {},
+    bufferData: (_t, arr) => {
+      if (arr && arr.length) for (let i = 0; i < arr.length; i++) if (!Number.isFinite(arr[i])) nans200++;
+    },
+    enableVertexAttribArray: () => {}, vertexAttribPointer: () => {},
+    createTexture: () => ({}), bindTexture: () => {}, texParameteri: () => {}, texImage2D: () => {}, generateMipmap: () => {},
+    activeTexture: () => {}, pixelStorei: () => {},
+    uniform1i: () => {}, uniform1f: () => {}, uniform2f: () => {}, uniform3f: () => {},
+    uniform4f: () => {}, uniform3fv: () => {}, uniform4fv: () => {},
+    uniformMatrix4fv: (_loc, _t, m) => {
+      if (m && m.length) for (let i = 0; i < m.length; i++) if (!Number.isFinite(m[i])) nans200++;
+    },
+    viewport: () => {}, clearColor: () => {}, clear: () => {}, enable: () => {}, disable: () => {},
+    depthFunc: () => {}, depthMask: () => {}, cullFace: () => {}, blendFunc: () => {},
+    drawElements: () => { draws200++; }
+  };
+  const makeMockCanvas200 = (w, h) => ({
+    width: w || 390, height: h || 760,
+    getContext: (kind) => kind === '2d' ? {
+      imageSmoothingEnabled: false,
+      fillStyle: '#000', strokeStyle: '#000', lineWidth: 1, font: '12px sans-serif',
+      textAlign: 'left', textBaseline: 'top', globalAlpha: 1,
+      fillRect: () => {}, strokeRect: () => {}, beginPath: () => {}, closePath: () => {}, clip: () => {}, rect: () => {},
+      moveTo: () => {}, lineTo: () => {}, quadraticCurveTo: () => {}, bezierCurveTo: () => {}, arcTo: () => {},
+      arc: () => {}, ellipse: () => {}, fill: () => {}, stroke: () => {},
+      fillText: () => {}, save: () => {}, restore: () => {}, translate: () => {}, rotate: () => {}, scale: () => {},
+      createLinearGradient: () => ({ addColorStop: () => {} }),
+      createRadialGradient: () => ({ addColorStop: () => {} }),
+      clearRect: () => {}, setLineDash: () => {}, roundRect: () => {}
+    } : mockGl200
+  });
+  const doc200 = { createElement: () => makeMockCanvas200(128, 128) };
+  const fn200 = new Function('document', 'window', `
+    ${tpsEngSrc}
+    ${webglSrc}
+    ${bbSrc}
+    ${navSrc}
+    ${citySrc}
+    ${wallSrc}
+    ${sceneSrc}
+    var cv = document.createElement('canvas');
+    cv.width = 390; cv.height = 760;
+    var wgl = createPixelWebglRenderer(cv);
+    var origRegTex = wgl.registerTextureCanvas;
+    wgl.registerTextureCanvas = function(k, c, o, n) { window.__regTex.push(k); return origRegTex(k, c, o, n); };
+    var origRegMesh = wgl.registerMesh;
+    wgl.registerMesh = function(k, p, n, u, ix) {
+      window.__regMeshes[k] = { verts: p.length / 3, tris: ix.length / 3 };
+      return origRegMesh(k, p, n, u, ix);
+    };
+    buildPagodaProceduralTextures(wgl);
+    var st = createPagodaTpsState();
+    var cam = createTpsCamera({ yaw: 0.04, pitch: -0.26, dist: 4.75, targetHeight: 0.72 });
+
+    // View 1: Enclosed Tiền Đường Mái Che (Di Lặc + Bát Hương + 2 Hộ Pháp)
+    renderPagodaWebglScene(wgl, cam, st, 390, 760);
+
+    // View 2: Đại Hùng Bảo Điện sâu 30m (12 Sư Thầy Tụng Kinh + Bồ Đoàn trung tâm)
+    st.pig.x = 0.0; st.pig.y = 0.48; st.pig.z = 24.0;
+    stepPagodaTps(st, 0.05);
+    renderPagodaWebglScene(wgl, cam, st, 390, 760);
+    runPagodaContextAction(st, 'join_chant');
+    var chantOk = !!(st.pig.chanting && st.pig.seated && st.soundEvent === 'chime');
+
+    // View 3: Trước Đại Lư Hương Tam Túc (19 nén nhang) + Thầy Đường Tăng & Đồ Đệ + Đại Phật Như Lai 6.5m & Vách Vạn Phật (80 tượng nhỏ)
+    st.pig.seated = false; st.pig.chanting = false;
+    st.pig.x = 0.0; st.pig.y = 0.48; st.pig.z = 32.8;
+    runPagodaContextAction(st, 'offer_incense');
+    stepPagodaTps(st, 0.05);
+    renderPagodaWebglScene(wgl, cam, st, 390, 760);
+
+    var counts = { monk_chant: 0, duong_tang: 0, ton_ngo_khong: 0, tru_bat_gioi: 0, sa_tang: 0, arhat_sage: 0 };
+    for (var i = 0; i < st.npcs.length; i++) {
+      var r = st.npcs[i].role;
+      if (typeof counts[r] === 'number') counts[r]++;
+    }
+    return {
+      npcTotal: st.npcs.length,
+      counts: counts,
+      chantOk: chantOk,
+      incenseGlow: st.incenseGlow,
+      smokeCount: st.smokeParticles.length,
+      mainHallDepth: PAGODA_NAV_GRAPH.zones[1].maxZ - PAGODA_NAV_GRAPH.zones[1].minZ
+    };
+  `);
+  const win200 = { __regTex: regTex200, __regMeshes: regMeshes200 };
+  const res200 = fn200(doc200, win200);
+
+  for (const tk of ['goldBuddhaTex', 'lotusPetalTex', 'bronzeDragonTex', 'celestialMuralTex', 'diLacPlaque', 'vanPhatNicheTex', 'chantScriptTex', 'templeTimberCeiling']) {
+    assert.ok(regTex200.includes(tk), 'Pagoda QĐ 267 must register texture: ' + tk);
+  }
+  for (const mk of ['giantBuddhaBody', 'lotusThroneMesh', 'maitreyaBuddhaMesh', 'bodhisattvaStandingMesh', 'miniBuddhaAltarBank', 'dragonIncenseBurnerMesh']) {
+    assert.ok(regMeshes200[mk] && regMeshes200[mk].tris >= 120, 'Pagoda QĐ 267 must register sculpted VBO mesh ' + mk + ' (>= 120 tris)');
+  }
+  assert.ok(res200.mainHallDepth >= 29.0, 'Đại Hùng Bảo Điện must be deep >= 29m (got ' + res200.mainHallDepth + ')');
+  assert.ok(res200.counts.monk_chant >= 12, 'Must have >= 12 chanting monks (got ' + res200.counts.monk_chant + ')');
+  assert.ok(res200.counts.duong_tang === 1 && res200.counts.ton_ngo_khong === 1 && res200.counts.tru_bat_gioi === 1 && res200.counts.sa_tang === 1, 'Must have Thầy Đường Tăng & 3 disciples');
+  assert.ok(res200.counts.arhat_sage >= 8, 'Must have >= 8 Arhat / Immortal sages (got ' + res200.counts.arhat_sage + ')');
+  assert.ok(res200.chantOk && res200.incenseGlow > 4.0 && res200.smokeCount >= 30, 'Chanting & incense rituals + smoke must be active');
+  assert.strictEqual(nans200, 0, 'Pagoda QĐ 267 3-viewpoint render must emit 0 NaN values');
+  assert.ok(draws200 > 500 && draws200 <= 7000, '3-viewpoint combined WebGL draws must stay rich & 60fps-safe (got ' + draws200 + ')');
+
+  console.log(`✅ Test 200 Passed: Chùa Cổ Khép Kín QĐ 267 [6 Custom VBO (giantBuddha=${regMeshes200.giantBuddhaBody.tris} tris, lotus=${regMeshes200.lotusThroneMesh.tris}, maitreya=${regMeshes200.maitreyaBuddhaMesh.tris}, miniBank=${regMeshes200.miniBuddhaAltarBank.tris}×4=80 tượng nhỏ, censer=${regMeshes200.dragonIncenseBurnerMesh.tris}), ${res200.npcTotal} NPCs (${res200.counts.monk_chant} Sư Thầy tụng kinh + Đường Tăng/3 đồ đệ + ${res200.counts.arhat_sage} La Hán), Web Audio 0-CDN, draws(3views)=${draws200}, 0 NaN] verified cleanly`);
+}
+
+console.log('\n🎉 ALL 200 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (200/200)!');
