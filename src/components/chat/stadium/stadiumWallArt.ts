@@ -479,6 +479,56 @@ function buildStadiumProceduralTextures(wgl) {
     wgl.registerTextureCanvas('tunnelFloorTex', cf, true);
   })();
 
+  // 25b. 6 Texture Dẫn Đường LED Sàn, Cổng Vòm Phòng Thay Đồ/Sân 11v11 & Vân Ghế Bucket FIFA (QĐ 266)
+  (function() {
+    // 1) Dải mũi tên LED sàn dẫn vào Cầu Thang Khán Đài (floorArrowStandsTex)
+    var fa = mkCanvas(256, 256), fg = fa.getContext('2d');
+    fg.fillStyle = '#0F172A'; fg.fillRect(0, 0, 256, 256);
+    fg.fillStyle = '#0EA5E9'; fg.fillRect(8, 0, 10, 256); fg.fillRect(238, 0, 10, 256);
+    for (var ai = 0; ai < 3; ai++) {
+      var ay = 36 + ai * 84;
+      fg.fillStyle = '#38BDF8';
+      fg.beginPath(); fg.moveTo(128, ay - 22); fg.lineTo(206, ay + 24); fg.lineTo(176, ay + 24);
+      fg.lineTo(128, ay - 4); fg.lineTo(80, ay + 24); fg.lineTo(50, ay + 24); fg.closePath(); fg.fill();
+    }
+    wgl.registerTextureCanvas('floorArrowStandsTex', fa, true, true);
+
+    // 2) Thảm Đỏ Đường Hầm có mũi tên LED Vàng dẫn thẳng ra Sân 11v11 (floorArrowPitchTex)
+    var fp = mkCanvas(256, 256), pg = fp.getContext('2d');
+    pg.fillStyle = '#991B1B'; pg.fillRect(0, 0, 256, 256);
+    pg.fillStyle = '#FACC15'; pg.fillRect(10, 0, 12, 256); pg.fillRect(234, 0, 12, 256);
+    for (var pi = 0; pi < 2; pi++) {
+      var py = 54 + pi * 124;
+      pg.fillStyle = '#FEF08A';
+      pg.beginPath(); pg.moveTo(128, py - 28); pg.lineTo(198, py + 18); pg.lineTo(172, py + 18);
+      pg.lineTo(128, py - 8); pg.lineTo(84, py + 18); pg.lineTo(58, py + 18); pg.closePath(); pg.fill();
+    }
+    wgl.registerTextureCanvas('floorArrowPitchTex', fp, true, true);
+
+    // 3) Biển cổng vòm 2 Phòng Thay Đồ (homeLockerPortalSign & awayLockerPortalSign)
+    function makePortalSign(key, bg, border, title, sub) {
+      var c = mkCanvas(512, 128), g = c.getContext('2d');
+      g.fillStyle = bg; g.fillRect(0, 0, 512, 128);
+      g.strokeStyle = border; g.lineWidth = 8; g.strokeRect(6, 6, 500, 116);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#FEF08A'; g.font = 'bold 28px monospace'; g.fillText(title, 256, 46);
+      g.fillStyle = '#F8FAFC'; g.font = 'bold 18px monospace'; g.fillText(sub, 256, 90);
+      wgl.registerTextureCanvas(key, c, false);
+    }
+    makePortalSign('homeLockerPortalSign', '#7F1D1D', '#FACC15', '★ PHÒNG THAY ĐỒ ĐT VIỆT NAM', 'TỦ ÁO ĐẤU #10 · SA BÀN 4-3-3 · CRYO');
+    makePortalSign('awayLockerPortalSign', '#1E3A8A', '#93C5FD', 'PHÒNG THAY ĐỒ ĐỘI KHÁCH ★', 'AWAY TEAM LOCKER · FIFA WORLD CUP');
+    makePortalSign('pitchMouthArchSign',   '#064E3B', '#FACC15', '★ TRỐNG ĐỒNG ARENA · SÂN 11v11 ★', 'ĐƯỜNG PISTE · 2 CABIN KỸ THUẬT · KHÁN ĐÀI');
+
+    // 4) Vân nhựa đúc nhám có rãnh thoát khí dọc & viền khâu cho Ghế Bucket FIFA (fifaSeatFabricTex)
+    var sf = mkCanvas(128, 128), sg = sf.getContext('2d');
+    sg.fillStyle = '#F8FAFC'; sg.fillRect(0, 0, 128, 128);
+    for (var rx = 12; rx < 120; rx += 16) {
+      sg.fillStyle = '#E2E8F0'; sg.fillRect(rx, 8, 6, 112);
+    }
+    sg.strokeStyle = '#CBD5E1'; sg.lineWidth = 4; sg.strokeRect(6, 6, 116, 116);
+    wgl.registerTextureCanvas('fifaSeatFabricTex', sf, false, true);
+  })();
+
   // 26. Sprite chú Heo Mascot 24×20 (bao gồm bộ trang phục Áo Đấu ĐT Việt Nam 'vn_kit')
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl, ['vn_kit']);

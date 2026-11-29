@@ -494,9 +494,16 @@ function createPixelWebglRenderer(canvas) {
     }
   }
 
+  function registerMesh(name, verts, norms, uvs, idx) {
+    if (meshes[name]) return;
+    meshes[name] = uploadMesh(verts, norms, uvs, idx);
+  }
+
   return {
     gl: gl,
     hasTexture: function(k) { return !!textures[k]; },
+    hasMesh: function(k) { return !!meshes[k]; },
+    registerMesh: registerMesh,
     registerTextureCanvas: registerTextureCanvas,
     beginFrame: beginFrame,
     drawMesh: drawMesh,

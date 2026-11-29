@@ -10322,4 +10322,147 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 198 Passed: Chợ Bến Thành Độc Bản [${res198.subtypeCount} kiến trúc sạp + vi hoạt ảnh, ${res198.onRedCarpet} người trên Thảm Đỏ, ${res198.octantCount}/8 hướng 360°, ${res198.browsers} khách đứng xem hàng, draws(3views)=${draws}, 0 NaN — Quyết định 265] verified cleanly`);
 }
 
-console.log('\n🎉 ALL 198 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (198/198)!');
+// =========================================================================
+// TEST 199: SVĐ Trống Đồng FIFA — Custom Sculpted VBO Bucket Seats, Stepped Bowl, Zero-Clip Lockers & LED Entryway (Quyết định 266)
+// =========================================================================
+{
+  const readRaw199 = (p) => fs.readFileSync(p, 'utf8').match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const dec199 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const spec199 = fs.readFileSync(path.join(__dirname, 'docs', 'TPS_3D_OPEN_WORLD_SPEC.md'), 'utf8');
+  const eng199 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8');
+  const stScene199 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+
+  assert.ok(dec199.includes('Quyết định 266'), 'docs/DECISIONS.md must record Quyết định 266');
+  assert.ok(spec199.includes('QĐ 266'), 'docs/TPS_3D_OPEN_WORLD_SPEC.md must record QĐ 266');
+  assert.ok(eng199.includes('registerMesh:') && eng199.includes('hasMesh:'), 'pixelWebgl3dEngine.ts must expose registerMesh & hasMesh');
+  assert.ok(stScene199.includes('ensureStadiumCustomMeshes'), 'stadiumTps3dScene.ts must define ensureStadiumCustomMeshes');
+  assert.ok(
+    stScene199.includes("'fifaSeatShell'") &&
+      stScene199.includes("'fifaSeatFrame'") &&
+      stScene199.includes("'steppedStandBank'"),
+    'stadiumTps3dScene.ts must register fifaSeatShell, fifaSeatFrame & steppedStandBank custom VBO meshes'
+  );
+  assert.ok(stScene199.includes('zStart: 18.0, zEnd: 23.8'), 'Vomitory stairs must end at Z=23.8 before locker wall Z=23.92 (0mm locker intrusion)');
+
+  const tpsEngSrc = readRaw199(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'));
+  const webglSrc = readRaw199(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'));
+  const bbSrc = readRaw199(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTpsBillboards.ts'));
+  const navSrc = readRaw199(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'));
+  const citySrc = readRaw199(path.join(__dirname, 'src', 'components', 'pixel', 'saigonStreetBackdrop3d.ts'));
+  const wallSrc = readRaw199(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'));
+  const sceneSrc = readRaw199(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'));
+
+  let draws199 = 0, nans199 = 0;
+  const regTex199 = [];
+  const regMeshes199 = {};
+  const mockGl199 = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, COMPILE_STATUS: 3, LINK_STATUS: 4,
+    ARRAY_BUFFER: 5, ELEMENT_ARRAY_BUFFER: 6, STATIC_DRAW: 7, FLOAT: 8, UNSIGNED_SHORT: 9,
+    TRIANGLES: 10, TEXTURE_2D: 11, RGBA: 12, UNSIGNED_BYTE: 13, TEXTURE0: 14,
+    TEXTURE_MIN_FILTER: 15, TEXTURE_MAG_FILTER: 16, NEAREST: 17, LINEAR: 18, LINEAR_MIPMAP_LINEAR: 33,
+    TEXTURE_WRAP_S: 19, TEXTURE_WRAP_T: 20, REPEAT: 21, CLAMP_TO_EDGE: 22,
+    DEPTH_TEST: 23, CULL_FACE: 24, BACK: 25, BLEND: 26, SRC_ALPHA: 27, ONE_MINUS_SRC_ALPHA: 28,
+    ONE: 29, COLOR_BUFFER_BIT: 30, DEPTH_BUFFER_BIT: 31, LEQUAL: 32,
+    createShader: () => ({}), shaderSource: () => {}, compileShader: () => {}, getShaderParameter: () => true,
+    createProgram: () => ({}), attachShader: () => {}, linkProgram: () => {}, getProgramParameter: () => true,
+    useProgram: () => {}, getAttribLocation: () => 0, getUniformLocation: () => ({}),
+    createBuffer: () => ({}), bindBuffer: () => {},
+    bufferData: (t, arr) => {
+      if (arr && arr.length) {
+        for (let i = 0; i < arr.length; i++) if (!Number.isFinite(arr[i])) nans199++;
+      }
+    },
+    enableVertexAttribArray: () => {}, vertexAttribPointer: () => {},
+    createTexture: () => ({}), bindTexture: () => {}, texParameteri: () => {}, texImage2D: () => {}, generateMipmap: () => {},
+    activeTexture: () => {}, pixelStorei: () => {},
+    uniform1i: () => {}, uniform1f: () => {}, uniform2f: () => {}, uniform3f: () => {},
+    uniform4f: () => {}, uniform3fv: () => {}, uniform4fv: () => {},
+    uniformMatrix4fv: (_loc, _t, m) => {
+      if (m && m.length) for (let i = 0; i < m.length; i++) if (!Number.isFinite(m[i])) nans199++;
+    },
+    viewport: () => {}, clearColor: () => {}, clear: () => {}, enable: () => {}, disable: () => {},
+    depthFunc: () => {}, depthMask: () => {}, cullFace: () => {}, blendFunc: () => {},
+    drawElements: () => { draws199++; }
+  };
+  const makeMockCanvas199 = (w, h) => ({
+    width: w || 390, height: h || 760,
+    getContext: (kind) => kind === '2d' ? {
+      imageSmoothingEnabled: false,
+      fillStyle: '#000', strokeStyle: '#000', lineWidth: 1, font: '12px sans-serif',
+      textAlign: 'left', textBaseline: 'top', globalAlpha: 1,
+      fillRect: () => {}, strokeRect: () => {}, beginPath: () => {}, closePath: () => {}, clip: () => {}, rect: () => {},
+      moveTo: () => {}, lineTo: () => {}, quadraticCurveTo: () => {}, bezierCurveTo: () => {}, arcTo: () => {},
+      arc: () => {}, ellipse: () => {}, fill: () => {}, stroke: () => {},
+      fillText: () => {}, save: () => {}, restore: () => {}, translate: () => {}, rotate: () => {}, scale: () => {},
+      createLinearGradient: () => ({ addColorStop: () => {} }),
+      createRadialGradient: () => ({ addColorStop: () => {} }),
+      clearRect: () => {}, setLineDash: () => {}, roundRect: () => {}
+    } : mockGl199
+  });
+  const doc199 = { createElement: () => makeMockCanvas199(128, 128) };
+  const fn199 = new Function('document', 'window', `
+    ${tpsEngSrc}
+    ${webglSrc}
+    ${bbSrc}
+    ${navSrc}
+    ${citySrc}
+    ${wallSrc}
+    ${sceneSrc}
+    var cv = document.createElement('canvas');
+    cv.width = 390; cv.height = 760;
+    var wgl = createPixelWebglRenderer(cv);
+    var origRegTex = wgl.registerTextureCanvas;
+    wgl.registerTextureCanvas = function(k, c, o) { window.__regTex.push(k); return origRegTex(k, c, o); };
+    var origRegMesh = wgl.registerMesh;
+    wgl.registerMesh = function(k, p, n, u, ix) {
+      var minNy = 9, maxNy = -9;
+      for (var i = 1; i < n.length; i += 3) { if (n[i] < minNy) minNy = n[i]; if (n[i] > maxNy) maxNy = n[i]; }
+      window.__regMeshes[k] = { verts: p.length / 3, tris: ix.length / 3, minNy: minNy, maxNy: maxNy };
+      return origRegMesh(k, p, n, u, ix);
+    };
+    buildStadiumProceduralTextures(wgl);
+    var st = createStadiumTpsState();
+    var cam = createTpsCamera({ yaw: 0.04, pitch: -0.22, dist: 4.85, targetHeight: 0.72 });
+
+    // View 1: Entryway Turnstile & LED floor arrows (Z = 2.2)
+    renderStadiumWebglScene(wgl, cam, st, 390, 760);
+    // Tap floor inside tunnel must stay on floor Y=0.0 (not pierce to upper stands!)
+    var tapTunnel = pickStadiumTarget3D(cam, st, 195, 620);
+
+    // View 2: Vomitory glass stair approach (Z = 16.5) + climb to VIP Bucket seat
+    st.pig.x = 0.0; st.pig.y = 0.0; st.pig.z = 16.5;
+    renderStadiumWebglScene(wgl, cam, st, 390, 760);
+    planStadiumRealtimePath(st, -0.36, 3.4, 37.2, { targetKind: 'seat', seatChairId: 2 });
+    for (var s = 0; s < 900; s++) stepStadiumTps(st, 0.03);
+    var seatedOk = !!(st.pig.seated && Math.abs(st.pig.y - 3.4) < 0.05 && Math.abs(st.pig.x - (-0.36)) < 0.05);
+
+    // View 3: Seated on VIP curved Bucket Seat overlooking 11v11 pitch & stepped 3-side bowl
+    cam.yaw = 0.0; cam.pitch = -0.22; cam.dist = 4.35;
+    renderStadiumWebglScene(wgl, cam, st, 390, 760);
+
+    return {
+      hasShell: wgl.hasMesh('fifaSeatShell'),
+      hasFrame: wgl.hasMesh('fifaSeatFrame'),
+      hasBank: wgl.hasMesh('steppedStandBank'),
+      tapTunnelY: tapTunnel ? tapTunnel.y : -1,
+      seatedOk: seatedOk
+    };
+  `);
+  const win199 = { __regTex: regTex199, __regMeshes: regMeshes199 };
+  const res199 = fn199(doc199, win199);
+
+  for (const tk of ['floorArrowStandsTex', 'floorArrowPitchTex', 'homeLockerPortalSign', 'awayLockerPortalSign', 'pitchMouthArchSign', 'fifaSeatFabricTex']) {
+    assert.ok(regTex199.includes(tk), 'Stadium QĐ 266 must register texture: ' + tk);
+  }
+  assert.ok(res199.hasShell && res199.hasFrame && res199.hasBank, 'Stadium QĐ 266 must register all 3 sculpted custom VBO meshes');
+  assert.ok(regMeshes199.fifaSeatShell && regMeshes199.fifaSeatShell.tris >= 100, 'fifaSeatShell must be a true sculpted curved mesh (>= 100 tris, got ' + (regMeshes199.fifaSeatShell && regMeshes199.fifaSeatShell.tris) + ')');
+  assert.ok(regMeshes199.steppedStandBank && regMeshes199.steppedStandBank.tris >= 60, 'steppedStandBank must contain 6 physical concrete steps (>= 60 tris)');
+  assert.strictEqual(res199.tapTunnelY, 0.0, 'Tapping tunnel floor must stay on Y=0.0 (got ' + res199.tapTunnelY + ')');
+  assert.ok(res199.seatedOk, 'Pig must climb shifted Vomitory stairs (Z=18.0..23.8) and sit centered in VIP Bucket seat (-0.36, 3.4, 37.2)');
+  assert.strictEqual(nans199, 0, 'Stadium QĐ 266 3-viewpoint render must emit 0 NaN values');
+  assert.ok(draws199 > 400 && draws199 <= 6500, '3-viewpoint combined WebGL draws must stay crisp & 60fps-safe (got ' + draws199 + ')');
+
+  console.log(`✅ Test 199 Passed: SVĐ Trống Đồng QĐ 266 [Custom VBO fifaSeatShell=${regMeshes199.fifaSeatShell.tris} tris + fifaSeatFrame=${regMeshes199.fifaSeatFrame.tris} tris + steppedStandBank=${regMeshes199.steppedStandBank.tris} tris, Vomitory Z=18.0..23.8 (0mm locker clip), tunnelTapY=${res199.tapTunnelY}, draws(3views)=${draws199}, 0 NaN] verified cleanly`);
+}
+
+console.log('\n🎉 ALL 199 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (199/199)!');
