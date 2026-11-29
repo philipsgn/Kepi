@@ -682,51 +682,31 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Chạm Ghế VIP Hàng 1 Khán Đài Nam (Z = 37.2, Y = 3.4) -> Tới ngồi xem trận 11v11
-  if (st.stools) {
-    for (var si = 0; si < st.stools.length; si++) {
-      var sl = st.stools[si];
-      if (raySphereStadium(ox, oy, oz, dx, dy, dz, sl.x, sl.y + 0.52, sl.z, 0.85) > 0) {
-        return { kind: 'seat', seatChairId: sl.id, x: sl.x, y: 3.4, z: sl.z };
-      }
-    }
-  }
-
-  // 2. Chạm Bục Cúp Vàng trên Sảnh VIP -> Tới nâng Cúp
-  if (raySphereStadium(ox, oy, oz, dx, dy, dz, 11.2, 4.45, 18.6, 1.35) > 0) {
-    return { kind: 'vip', x: 11.2, y: 3.4, z: 16.5, pendingAction: 'lift_trophy' };
-  }
-
-  // 3. Chạm Tủ Áo Phòng Thay Đồ ĐT Việt Nam (-X) -> Mặc/cất áo ĐT Việt Nam
-  if (dx < -0.02) {
-    var tLk = (-13.0 - ox) / dx;
-    if (tLk > 0.3 && tLk < 18) {
-      var ly = oy + dy * tLk, lz = oz + dz * tLk;
-      if (ly >= 0 && ly <= 3.0 && lz >= 24.4 && lz <= 35.0) {
-        return { kind: 'locker', x: -11.5, y: 0.0, z: Math.max(25.2, Math.min(33.5, lz)), pendingAction: 'wear_kit' };
-      }
-    }
-  }
-
-  // 4. Raycast trực tiếp lên 2 Cầu Thang Vomitory & Dốc Đường Hầm (rayRampQuad)
+  // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory & Dốc Đường Hầm (rayRampQuad)
+  var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
     var leftStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -6.2, maxX: -3.8, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
-    if (leftStHit) return { kind: 'left_stair', x: leftStHit.x, y: leftStHit.y, z: leftStHit.z };
+    if (leftStHit) bestRamp = { kind: 'left_stair', t: leftStHit.t, x: leftStHit.x, y: leftStHit.y, z: leftStHit.z };
 
     var rightStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: 3.8, maxX: 6.2, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
-    if (rightStHit) return { kind: 'right_stair', x: rightStHit.x, y: rightStHit.y, z: rightStHit.z };
+    if (rightStHit && (!bestRamp || rightStHit.t < bestRamp.t)) {
+      bestRamp = { kind: 'right_stair', t: rightStHit.t, x: rightStHit.x, y: rightStHit.y, z: rightStHit.z };
+    }
 
     var tunnelHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -2.4, maxX: 2.4, zStart: 37.0, zEnd: 44.0, yStart: 0.0, yEnd: 0.8
     });
-    if (tunnelHit) return { kind: 'tunnel_ramp', x: tunnelHit.x, y: tunnelHit.y, z: tunnelHit.z };
+    if (tunnelHit && (!bestRamp || tunnelHit.t < bestRamp.t)) {
+      bestRamp = { kind: 'tunnel_ramp', t: tunnelHit.t, x: tunnelHit.x, y: tunnelHit.y, z: tunnelHit.z };
+    }
   }
 
-  // 5. Chạm các cao độ sàn hợp lệ — Ưu tiên đúng tầng hiện tại của chú Heo (chống bắn nhầm sàn tầng trên khi đang trong hầm!)
+  // 2. Chạm các cao độ sàn hợp lệ — Ưu tiên đúng tầng hiện tại của chú Heo
+  var floorHit = null, floorT = 999;
   if (dy < -0.02) {
     function tryFloor0() {
       var tFloor0 = (0.0 - oy) / dy;
@@ -738,7 +718,7 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
         var inHomeL = (fx0 >= -14.5 && fx0 < -2.4 && fz0 >= 24.0 && fz0 <= 35.5);
         var inAwayL = (fx0 > 2.4 && fx0 <= 14.5 && fz0 >= 24.0 && fz0 <= 35.5);
         if (inConc || inVomF || inPTun || inHomeL || inAwayL) {
-          return { kind: 'floor', x: fx0, y: 0.0, z: fz0 };
+          return { t: tFloor0, hit: { kind: 'floor', x: fx0, y: 0.0, z: fz0 } };
         }
       }
       return null;
@@ -748,10 +728,10 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
       if (tPitchside > 0.2 && tPitchside < 58) {
         var px2 = ox + dx * tPitchside, pz2 = oz + dz * tPitchside;
         if (px2 >= -20.0 && px2 <= 20.0 && pz2 >= 44.0 && pz2 <= 49.5) {
-          return { kind: 'floor', x: px2, y: 0.8, z: pz2 };
+          return { t: tPitchside, hit: { kind: 'floor', x: px2, y: 0.8, z: pz2 } };
         }
         if ((st.pig.y || 0) < 2.2 && px2 >= -22.0 && px2 <= 22.0 && pz2 > 49.5 && pz2 <= 82.0) {
-          return { kind: 'floor', x: Math.max(-18.5, Math.min(18.5, px2)), y: 0.8, z: 48.9 };
+          return { t: tPitchside, hit: { kind: 'floor', x: Math.max(-18.5, Math.min(18.5, px2)), y: 0.8, z: 48.9 } };
         }
       }
       return null;
@@ -763,17 +743,50 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
         var inSouthStand = (sx2 >= -22.0 && sx2 <= 22.0 && sz2 >= 25.6 && sz2 <= 39.0);
         var inVipHall    = (sx2 >= 7.0 && sx2 <= 16.5 && sz2 >= 13.5 && sz2 < 25.6);
         if (inSouthStand || inVipHall) {
-          return { kind: 'floor', x: sx2, y: 3.4, z: sz2 };
+          return { t: tStand, hit: { kind: 'floor', x: sx2, y: 3.4, z: sz2 } };
         }
       }
       return null;
     }
-    if ((st.pig.y || 0) < 1.8) {
-      return tryFloor0() || tryPitchside() || tryStands();
+    var picked = ((st.pig.y || 0) < 1.8)
+      ? (tryFloor0() || tryPitchside() || tryStands())
+      : (tryStands() || tryPitchside() || tryFloor0());
+    if (picked) {
+      floorT = picked.t;
+      floorHit = picked.hit;
     }
-    return tryStands() || tryPitchside() || tryFloor0();
   }
-  return null;
+
+  // 3. Chạm Bất Kỳ Bức Tường Hầm / Phòng Thay Đồ / Khán Đài (Wall-Tap QĐ 268)
+  var stadiumWalls = ((st.pig.y || 0) >= 1.8)
+    ? [
+        { axis: 'x', pos: -22.0, minSpan: 25.6, maxSpan: 39.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1, minClamp: 26.2, maxClamp: 38.4 },
+        { axis: 'x', pos: 22.0, minSpan: 25.6, maxSpan: 39.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: -1, minClamp: 26.2, maxClamp: 38.4 },
+        { axis: 'z', pos: 25.6, minSpan: -22.0, maxSpan: 22.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1, minClamp: -21.2, maxClamp: 21.2 },
+        { axis: 'z', pos: 13.5, minSpan: 7.0, maxSpan: 16.5, minY: 3.4, maxY: 8.5, floorY: 3.4, inwardSign: 1, minClamp: 7.5, maxClamp: 16.0 }
+      ]
+    : [
+        { axis: 'x', pos: -3.4, minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 0.6, maxClamp: 19.8 },
+        { axis: 'x', pos: 3.4, minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 0.6, maxClamp: 19.8 },
+        { axis: 'z', pos: 0.0, minSpan: -3.4, maxSpan: 3.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: -2.8, maxClamp: 2.8 },
+        { axis: 'x', pos: -14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 24.6, maxClamp: 34.8 },
+        { axis: 'x', pos: 14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 24.6, maxClamp: 34.8 },
+        { axis: 'x', pos: -20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 6.5, floorY: 0.8, inwardSign: 1, minClamp: 44.4, maxClamp: 49.0 },
+        { axis: 'x', pos: 20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 6.5, floorY: 0.8, inwardSign: -1, minClamp: 44.4, maxClamp: 49.0 }
+      ];
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, stadiumWalls, (st.pig.y || 0) >= 1.8 ? 3.4 : 0.0, 0.55, 48)
+    : null;
+
+  var best = floorHit, bestT = floorT;
+  if (bestRamp && bestRamp.t < bestT) {
+    bestT = bestRamp.t;
+    best = { kind: bestRamp.kind, x: bestRamp.x, y: bestRamp.y, z: bestRamp.z };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 /* ==================== 4. CUSTOM SCULPTED WEBGL VBO MESHES (GHẾ BUCKET CONG THẬT & KHÁN ĐÀI BẬC GIẬT CẤP — QĐ 266) ==================== */

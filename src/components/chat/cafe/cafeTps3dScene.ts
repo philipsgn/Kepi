@@ -608,77 +608,63 @@ function pickCafeTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Chạm Heo AI trên Tầng 2 -> đi tới ngồi & mở Chat
-  var aiHit = raySphereDist(ox, oy, oz, dx, dy, dz, st.aiCoachPig.x, st.aiCoachPig.y + 0.45, st.aiCoachPig.z, 0.72);
-  if (aiHit > 0) {
-    var aiChair = st.chairs[st.chairs.length - 1];
-    return { kind: 'chair', chair: aiChair, x: aiChair.x, y: aiChair.floorY, z: aiChair.z };
-  }
-
-  // 2. Chạm vào BẤT KỲ Ghế nào -> đi bộ real-time tới & ngồi
-  var bestChair = null, bestChairT = 999;
-  for (var i = 0; i < st.chairs.length; i++) {
-    var ch = st.chairs[i];
-    var ht = raySphereDist(ox, oy, oz, dx, dy, dz, ch.x, ch.floorY + 0.35, ch.z, 0.62);
-    if (ht > 0 && ht < bestChairT) {
-      bestChairT = ht; bestChair = ch;
-    }
-  }
-  if (bestChair) {
-    return { kind: 'chair', chair: bestChair, x: bestChair.x, y: bestChair.floorY, z: bestChair.z };
-  }
-
-  // 3. Chạm Quầy Bartender Tầng 1
-  if (dx > 0.02) {
-    var tb = (3.25 - ox) / dx;
-    if (tb > 0.3 && tb < 20) {
-      var by = oy + dy * tb, bz = oz + dz * tb;
-      if (by >= 0 && by <= 1.35 && bz >= 4.2 && bz <= 9.6) {
-        return { kind: 'bar', x: 2.65, y: 0, z: Math.max(4.4, Math.min(9.3, bz)) };
-      }
-    }
-  }
-
-  // 4. Chạm Cửa Chính Tầng 1 -> bước ra Đại lộ Sài Gòn
-  if (dz < -0.02) {
-    var td = (0.25 - oz) / dz;
-    if (td > 0.3 && td < 20) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 2.75 && Math.abs(ddx) <= 1.25) {
-        return { kind: 'exit', x: 0, y: 0, z: 0.72 };
-      }
-    }
-  }
-
-  // 4b. Chạm trực tiếp vào Cầu Thang Gỗ 14 Bậc (rayRampQuad)
+  // 1. Cầu Thang Gỗ 14 Bậc (rayRampQuad)
+  var stairHit = null;
   if (typeof rayRampQuad === 'function') {
-    var stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
+    stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -5.4, maxX: -3.0, zStart: 9.6, zEnd: 14.4, yStart: 0, yEnd: 3.4
     });
-    if (stairHit) {
-      return { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
+  }
+
+  // 2. Sàn Tầng 2 hoặc Sàn Tầng 1 (0 Ban công)
+  var floorHit = null, floorT = 999;
+  if (dy < -0.025) {
+    if (oy >= 2.2) {
+      var t2 = (3.4 - oy) / dy;
+      if (t2 > 0.2 && t2 < 26) {
+        var x2 = ox + dx * t2, z2 = oz + dz * t2;
+        var inStairHole = (x2 >= -5.4 && x2 <= -3.0 && z2 >= 9.5 && z2 <= 14.35);
+        if (x2 >= -6.8 && x2 <= 6.8 && z2 >= 0.4 && z2 <= 16.0 && !inStairHole) {
+          floorT = t2;
+          floorHit = { kind: 'floor', x: x2, y: 3.4, z: z2 };
+        }
+      }
+    }
+    if (!floorHit) {
+      var t1 = (0 - oy) / dy;
+      if (t1 > 0.2 && t1 < 30) {
+        var x1 = ox + dx * t1, z1 = oz + dz * t1;
+        if (x1 >= -6.8 && x1 <= 6.8 && z1 >= 0.4 && z1 <= 16.0) {
+          floorT = t1;
+          floorHit = { kind: 'floor', x: x1, y: 0, z: z1 };
+        }
+      }
     }
   }
 
-  // 5. Chạm vào Sàn Tầng 2 hoặc Sàn Tầng 1 (0 Ban công)
-  if (dy < -0.025) {
-    var t2 = (3.4 - oy) / dy;
-    if (t2 > 0.2 && t2 < 26) {
-      var x2 = ox + dx * t2, z2 = oz + dz * t2;
-      var inStairHole = (x2 >= -5.4 && x2 <= -3.0 && z2 >= 9.5 && z2 <= 14.35);
-      if (x2 >= -6.8 && x2 <= 6.8 && z2 >= 0.4 && z2 <= 16.0 && !inStairHole) {
-        return { kind: 'floor', x: x2, y: 3.4, z: z2 };
-      }
-    }
-    var t1 = (0 - oy) / dy;
-    if (t1 > 0.2 && t1 < 30) {
-      var x1 = ox + dx * t1, z1 = oz + dz * t1;
-      if (x1 >= -6.8 && x1 <= 6.8 && z1 >= 0.4 && z1 <= 16.0) {
-        return { kind: 'floor', x: x1, y: 0, z: z1 };
-      }
-    }
+  // 3. Chạm Bất Kỳ Bức Tường Quán -> đi tới chân tường đó (Wall-Tap QĐ 268)
+  var wallFloorY = oy >= 2.2 ? 3.4 : 0.0;
+  var wMinY = oy >= 2.2 ? 3.4 : 0.0;
+  var wMaxY = oy >= 2.2 ? 6.8 : 3.35;
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, [
+        { axis: 'x', pos: -7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: 0.5, maxClamp: 15.6 },
+        { axis: 'x', pos: 7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: 0.5, maxClamp: 15.6 },
+        { axis: 'z', pos: 0.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: -6.5, maxClamp: 6.5 },
+        { axis: 'z', pos: 16.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: -6.5, maxClamp: 6.5 },
+        { axis: 'x', pos: -3.0, minSpan: 9.6, maxSpan: 14.4, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: 9.6, maxClamp: 14.4 }
+      ], wallFloorY, 0.55, 30)
+    : null;
+
+  var best = floorHit, bestT = floorT;
+  if (stairHit && stairHit.t < bestT) {
+    bestT = stairHit.t;
+    best = { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
   }
-  return null;
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 /* ==================== 4. ĐỒ HỌA NỘI THẤT CHI TIẾT: CÂY NOEL 3D, XE MÁY CỔ, TỦ SÁCH, ĐỒNG HỒ, SOFA & SÔNG BẠCH ĐẰNG ==================== */

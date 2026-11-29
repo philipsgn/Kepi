@@ -214,5 +214,57 @@ function slidePigStep(p, wx, wz, speed, dt, clampFn) {
   }
   return { x: best.x, z: best.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.42 };
 }
+
+/* ==================== 5. RAYCAST CHẠM TƯỜNG ĐI THẲNG TỚI CHÂN TƯỜNG (WALL-TAP QĐ 268) ==================== */
+function pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, defaultFloorY, padArg, maxRayDist) {
+  if (!wallSpecs || !wallSpecs.length) return null;
+  var pad = (typeof padArg === 'number') ? padArg : 0.48;
+  var bestT = (typeof maxRayDist === 'number') ? maxRayDist : 48.0;
+  var bestHit = null;
+
+  for (var i = 0; i < wallSpecs.length; i++) {
+    var w = wallSpecs[i];
+    var t = -1, hx = 0, hy = 0, hz = 0, spanCoord = 0;
+    if (w.axis === 'x') {
+      if (Math.abs(dx) < 0.0005) continue;
+      t = (w.pos - ox) / dx;
+      if (t <= 0.25 || t >= bestT) continue;
+      hy = oy + dy * t;
+      hz = oz + dz * t;
+      if (hy < w.minY || hy > w.maxY || hz < w.minSpan || hz > w.maxSpan) continue;
+      var inX = (typeof w.inwardSign === 'number') ? w.inwardSign : (ox < w.pos ? -1 : 1);
+      hx = w.pos + inX * pad;
+      hz = Math.max(w.minSpan + pad, Math.min(w.maxSpan - pad, hz));
+      spanCoord = hz;
+    } else {
+      if (Math.abs(dz) < 0.0005) continue;
+      t = (w.pos - oz) / dz;
+      if (t <= 0.25 || t >= bestT) continue;
+      hx = ox + dx * t;
+      hy = oy + dy * t;
+      if (hy < w.minY || hy > w.maxY || hx < w.minSpan || hx > w.maxSpan) continue;
+      var inZ = (typeof w.inwardSign === 'number') ? w.inwardSign : (oz < w.pos ? -1 : 1);
+      hz = w.pos + inZ * pad;
+      hx = Math.max(w.minSpan + pad, Math.min(w.maxSpan - pad, hx));
+      spanCoord = hx;
+    }
+    if (typeof w.minClamp === 'number' || typeof w.maxClamp === 'number') {
+      var mn = (typeof w.minClamp === 'number') ? w.minClamp : -999;
+      var mx = (typeof w.maxClamp === 'number') ? w.maxClamp : 999;
+      if (w.axis === 'x') hz = Math.max(mn, Math.min(mx, hz));
+      else hx = Math.max(mn, Math.min(mx, hx));
+    }
+    bestT = t;
+    bestHit = {
+      kind: 'wall',
+      t: t,
+      x: hx,
+      y: (typeof w.floorY === 'number') ? w.floorY : (defaultFloorY || 0),
+      z: hz,
+      span: spanCoord
+    };
+  }
+  return bestHit;
+}
 `;
 }

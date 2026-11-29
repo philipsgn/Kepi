@@ -36,7 +36,6 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
     () => `
 (function() {
   var cv = document.getElementById('tpsCv');
-  var pillBtn = document.getElementById('ctxPillBtn');
   var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;
   var ctx = wgl ? null : cv.getContext('2d');
   if (wgl && typeof buildPagodaProceduralTextures === 'function') {
@@ -206,71 +205,8 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
   window.addEventListener('resize', resizeCanvas);
 
   var st = createPagodaTpsState();
-  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.26, dist: 4.75, targetHeight: 0.72 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
   var fallbackBounds = { minX: -10.5, maxX: 16.8, minZ: 0.0, maxZ: 44.5, maxY: 9.0 };
-  var currentActionId = null;
-  var exitSent = false;
-
-  function updateContextPill() {
-    if (!pillBtn) return;
-    var p = st.pig;
-    var actId = null;
-    var label = '';
-    var bg = '#F4B93B';
-    var fg = '#2B2118';
-
-    if (p.chanting) {
-      actId = 'offer_incense';
-      label = '🙏 Chắp tay niệm Phật & Dâng hương';
-      bg = '#991B1B'; fg = '#FDE047';
-    } else if (p.seated) {
-      actId = 'sip_tea';
-      label = '🍵 Nhâm nhi trà sen nóng';
-    } else if (st.zone === 'main_hall' && p.z >= 31.6 && p.z <= 37.0 && Math.abs(p.x) <= 3.6) {
-      actId = 'offer_incense';
-      label = '🙏 Thắp Nhang Đại Lư Hương Cúng Phật';
-      bg = '#991B1B'; fg = '#FDE047';
-    } else if (st.zone === 'main_hall' && p.z >= 22.0 && p.z < 31.6 && Math.abs(p.x) <= 3.2) {
-      actId = 'join_chant';
-      label = '📿 Quỳ Tụng Kinh Cùng 12 Sư Thầy';
-      bg = '#B45309'; fg = '#FEF08A';
-    } else if (st.zone === 'garden' && p.z >= 5.2 && p.z <= 9.2 && Math.abs(p.x) <= 2.4) {
-      actId = 'offer_incense';
-      label = '🙏 Thắp Nhang Bái Phật Di Lặc';
-      bg = '#991B1B'; fg = '#FDE047';
-    } else if (st.zone === 'bell_tea' && p.x >= 7.2 && p.x <= 11.4 && p.z >= 8.4 && p.z <= 13.8) {
-      actId = 'ring_bell';
-      label = '🔔 Thỉnh Đại Hồng Chung';
-      bg = '#991B1B'; fg = '#FDE047';
-    } else if (st.zone === 'bell_tea' && p.x >= 11.2 && p.x <= 16.2 && p.z >= 7.2 && p.z <= 12.0) {
-      actId = 'sit_tea';
-      label = '🍵 Ngồi thưởng Thiền Trà';
-    } else if (st.zone === 'garden' && p.z <= 2.3 && Math.abs(p.x) <= 2.4 && p.y < 0.25) {
-      actId = 'exit_pagoda';
-      label = '🚪 Ra lại Đại Lộ Sài Gòn';
-    }
-
-    currentActionId = actId;
-    if (actId) {
-      pillBtn.textContent = label;
-      pillBtn.style.background = bg;
-      pillBtn.style.color = fg;
-      pillBtn.hidden = false;
-    } else {
-      pillBtn.hidden = true;
-    }
-  }
-
-  if (pillBtn) {
-    pillBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      pagodaAudio.unlock();
-      if (!currentActionId) return;
-      postRN({ type: 'HAPTIC_MEDIUM' });
-      runPagodaContextAction(st, currentActionId);
-      pagodaAudio.tick(st);
-    });
-  }
 
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
@@ -279,12 +215,12 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
       var target = wgl ? pickPagodaTarget3D(cam, st, sx, sy) : null;
       if (!wgl && !target) {
         var hit = unprojectFloorTap(cam, sx, sy);
-        if (hit) target = { kind: 'floor', x: hit.x, y: getPagodaSurfaceY(hit.x, hit.z, st.pig.y), z: hit.z, pendingAction: null };
+        if (hit) target = { kind: 'floor', x: hit.x, y: getPagodaSurfaceY(hit.x, hit.z, st.pig.y), z: hit.z };
       }
       if (target) {
-        planPagodaRealtimePath(st, target.x, target.y, target.z, target.pendingAction);
+        planPagodaRealtimePath(st, target.x, target.y, target.z, null);
         st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });
-        postRN({ type: target.pendingAction ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });
+        postRN({ type: 'HAPTIC_LIGHT' });
       }
     }
   });
@@ -296,11 +232,6 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
     if (window.__isActive !== false) {
       stepPagodaTps(st, dt);
       pagodaAudio.tick(st);
-      if (st.exiting && !exitSent && st.exitFade >= 0.85) {
-        exitSent = true;
-        pagodaAudio.pause();
-        postRN({ type: 'EXIT_PAGODA' });
-      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -311,7 +242,6 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
         updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, fallbackBounds);
         renderPagodaTpsScene(ctx, cam, st, W, H);
       }
-      updateContextPill();
     } else {
       pagodaAudio.pause();
     }

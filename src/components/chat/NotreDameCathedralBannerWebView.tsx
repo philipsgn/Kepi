@@ -37,7 +37,6 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
     () => `
 (function() {
   var cv = document.getElementById('tpsCv');
-  var ctxPillBtn = document.getElementById('ctxPillBtn');
   var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;
   var ctx = wgl ? null : cv.getContext('2d');
   if (wgl && typeof buildCathedralProceduralTextures === 'function') {
@@ -58,47 +57,8 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
   window.addEventListener('resize', resizeCanvas);
 
   var st = createCathedralTpsState();
-  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.26, dist: 4.85, targetHeight: 0.72 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
   var cathedralBounds = { minX: -15.2, maxX: 6.0, minZ: 0.0, maxZ: 24.4, maxY: 7.8 };
-  var currentAction = null;
-  var exitSent = false;
-
-  function syncContextPill() {
-    if (!ctxPillBtn) return;
-    var act = getCathedralContextAction(st);
-    currentAction = act;
-    if (act) {
-      if (ctxPillBtn.textContent !== act.label) ctxPillBtn.textContent = act.label;
-      ctxPillBtn.hidden = false;
-    } else {
-      ctxPillBtn.hidden = true;
-    }
-  }
-
-  function triggerContextAction(act) {
-    if (!act) return;
-    postRN({ type: 'HAPTIC_MEDIUM' });
-    if (act.id === 'light_candle') {
-      lightCathedralCandle(st);
-    } else if (act.id === 'pray_mary') {
-      prayCathedralMary(st);
-    } else if (act.id === 'inspect_organ') {
-      inspectCathedralOrgan(st);
-    } else if (act.id === 'ring_bell') {
-      ringCathedralBell(st);
-    } else if (act.id === 'dip_holy_water') {
-      dipCathedralHolyWater(st);
-    } else if (act.id === 'exit_cathedral') {
-      st.exiting = true;
-    }
-  }
-
-  if (ctxPillBtn) {
-    ctxPillBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      triggerContextAction(currentAction);
-    });
-  }
 
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
@@ -109,9 +69,9 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
         if (hit) target = { kind: 'floor', x: hit.x, y: st.pig.y >= 3.2 ? 4.0 : (hit.z >= 14.8 ? 0.45 : 0), z: hit.z };
       }
       if (target) {
-        planCathedralRealtimePath(st, target.x, target.y, target.z, target.pendingAction || null, target);
+        planCathedralRealtimePath(st, target.x, target.y, target.z, null, target);
         st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });
-        postRN({ type: target.pendingAction ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });
+        postRN({ type: 'HAPTIC_LIGHT' });
       }
     }
   });
@@ -122,10 +82,6 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
     lastNow = now;
     if (window.__isActive !== false) {
       stepCathedralTps(st, dt);
-      if (st.exiting && !exitSent && st.exitFade >= 0.85) {
-        exitSent = true;
-        postRN({ type: 'EXIT_CATHEDRAL' });
-      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -136,7 +92,6 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
         updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, cathedralBounds);
         renderCathedralTpsScene(ctx, cam, st, W, H);
       }
-      syncContextPill();
     }
     requestAnimationFrame(loop);
   }

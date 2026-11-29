@@ -33,7 +33,6 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
     () => `
 (function() {
   var cv = document.getElementById('tpsCv');
-  var ctxBtn = document.getElementById('ctxPillBtn');
   var wgl = createPixelWebglRenderer(cv);
   var ctx = wgl ? null : cv.getContext('2d');
   if (wgl) buildStadiumProceduralTextures(wgl);
@@ -52,81 +51,10 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
   window.addEventListener('resize', resizeCanvas);
 
   var st = createStadiumTpsState();
-  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.22, dist: 4.85, targetHeight: 0.72 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
   var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };
-  var exitSent = false;
-  var currentCtxAction = null;
-  var wasSeated = false;
-
-  function updateContextPill() {
-    if (!ctxBtn) return;
-    var p = st.pig;
-    var z = st.zone || 'fan_concourse';
-    var nextAct = null;
-
-    if (p.seated) {
-      nextAct = { id: 'cheer_wave', label: '📣 Hô Vang "Việt Nam Vô Địch!" (Sóng Người)' };
-    } else if (z === 'fan_concourse' && p.z <= 1.8 && Math.abs(p.x) <= 2.6) {
-      nextAct = { id: 'exit_stadium', label: '🚪 Ra khỏi SVĐ Trống Đồng' };
-    } else if (z === 'fan_concourse' && p.x >= 1.2 && p.z >= 5.2 && p.z <= 10.2) {
-      nextAct = {
-        id: 'wear_kit',
-        label: p.wearingVietnamKit ? '👕 Cất Áo Đấu ĐT Việt Nam' : '🧣 Mặc Áo & Khăn Cổ Vũ Việt Nam'
-      };
-    } else if (z === 'home_locker') {
-      nextAct = {
-        id: 'wear_kit',
-        label: p.wearingVietnamKit ? '👕 Cất Áo Đấu ĐT Việt Nam' : '⚽ Mặc Áo Đấu ĐT Việt Nam #10'
-      };
-    } else if (z === 'away_locker') {
-      nextAct = { id: 'inspect_away_tactics', label: '📋 Xem Sa Bàn Chiến Thuật Đội Khách' };
-    } else if (z === 'fan_concourse' || z === 'player_tunnel' || z === 'pitchside') {
-      nextAct = { id: 'go_stands_seat', label: '🪜 Lên Khán Đài Ngồi Xem Trận 11v11' };
-    } else if (z === 'stands_south') {
-      nextAct = { id: 'sit_nearest_seat', label: '🪑 Ngồi Ghế VIP Khán Đài Xem 11v11' };
-    } else if (z === 'trophy_vip') {
-      nextAct = { id: 'lift_trophy', label: '🏆 Nâng Cúp Vàng Vô Địch Việt Nam!' };
-    }
-
-    currentCtxAction = nextAct;
-    if (nextAct) {
-      if (ctxBtn.textContent !== nextAct.label) ctxBtn.textContent = nextAct.label;
-      ctxBtn.hidden = false;
-    } else {
-      ctxBtn.hidden = true;
-    }
-  }
-
-  function findNearestSeat(px) {
-    if (!st.stools || !st.stools.length) return { id: 2, x: -0.36, z: 37.2 };
-    var best = st.stools[0], bestD = 999;
-    for (var i = 0; i < st.stools.length; i++) {
-      var d = Math.abs(st.stools[i].x - px);
-      if (d < bestD) { bestD = d; best = st.stools[i]; }
-    }
-    return best;
-  }
-
-  function triggerContextAction(act) {
-    if (!act) return;
-    postRN({ type: 'HAPTIC_MEDIUM' });
-    if (act.id === 'wear_kit' || act.id === 'inspect_away_tactics' || act.id === 'cheer_wave' || act.id === 'lift_trophy' || act.id === 'exit_stadium') {
-      executeStadiumAction(st, act.id);
-    } else if (act.id === 'go_stands_seat' || act.id === 'sit_nearest_seat') {
-      var seat = findNearestSeat(st.pig.x || 0);
-      planStadiumRealtimePath(st, seat.x, 3.4, seat.z, { targetKind: 'seat', seatChairId: seat.id });
-    }
-  }
-
-  if (ctxBtn) {
-    ctxBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      triggerContextAction(currentCtxAction);
-    });
-  }
 
   bindTpsCanvasGestures(cv, cam, {
-    minPitch: -0.74,
     getSize: function() { return { w: W, h: H }; },
     onTap: function(sx, sy) {
       var target = wgl ? pickStadiumTarget3D(cam, st, sx, sy) : null;
@@ -136,12 +64,10 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
       }
       if (target) {
         planStadiumRealtimePath(st, target.x, target.y, target.z, {
-          targetKind: target.kind,
-          seatChairId: target.seatChairId,
-          pendingAction: target.pendingAction || null
+          targetKind: target.kind
         });
         st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });
-        postRN({ type: (target.pendingAction || target.kind === 'seat') ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });
+        postRN({ type: 'HAPTIC_LIGHT' });
       }
     }
   });
@@ -152,16 +78,6 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
     lastNow = now;
     if (window.__isActive !== false) {
       stepStadiumTps(st, dt);
-      if (st.pig.seated && !wasSeated) {
-        wasSeated = true;
-        cam.yaw = 0.0; cam.pitch = -0.22; cam.dist = 4.35;
-      } else if (!st.pig.seated) {
-        wasSeated = false;
-      }
-      if (st.exiting && !exitSent && st.exitFade >= 0.85) {
-        exitSent = true;
-        postRN({ type: 'EXIT_STADIUM' });
-      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -173,7 +89,6 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
         updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);
         renderStadiumTpsScene(ctx, cam, st, W, H);
       }
-      updateContextPill();
     }
     requestAnimationFrame(loop);
   }

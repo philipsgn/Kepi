@@ -862,37 +862,14 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 1. Sút bóng trực tiếp vào Gôn 3D khi ở kick_zone
-  if (st.kickGame && st.kickGame.active && !st.kickGame.ball.shooting && dz > 0.05) {
-    var tGoal = (22.3 - oz) / dz;
-    if (tGoal > 0.4 && tGoal <= maxVisibleT + 0.2) {
-      var gx = ox + dx * tGoal, gy = oy + dy * tGoal;
-      if (gx >= 7.8 && gx <= 12.2 && gy >= 0.0 && gy <= 2.35) {
-        return { kind: 'goal_shoot', aimOffset: (gx - 10.0) * 0.22 };
-      }
-    }
-  }
-
-  // 2. Cầu thang 14 bậc (rayRampQuad)
+  // 1. Cầu thang 14 bậc (rayRampQuad)
+  var stairHit = null;
   if (typeof rayRampQuad === 'function') {
-    var stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, ADIDAS_NAV_GRAPH.ramps[0]);
-    if (stairHit && stairHit.t <= maxVisibleT + 0.2) {
-      return { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
-    }
+    stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, ADIDAS_NAV_GRAPH.ramps[0]);
+    if (stairHit && stairHit.t > maxVisibleT + 0.2) stairHit = null;
   }
 
-  // 3. Cửa mặt tiền Z = 0 -> bước ra Đại lộ Sài Gòn
-  if (dz < -0.02 && oy < 3.4) {
-    var td = (0.20 - oz) / dz;
-    if (td > 0.3 && td <= maxVisibleT + 0.2) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 3.0 && Math.abs(ddx) <= 1.65) {
-        return { kind: 'exit', action: 'exit_adidas', x: 0, y: 0, z: 0.90 };
-      }
-    }
-  }
-
-  // 4. Sàn Lầu 2 (Y = 3.4, trừ lỗ thang) & Sàn Tầng 1 (Y = 0)
+  // 2. Sàn Lầu 2 (Y = 3.4, trừ lỗ thang) & Sàn Tầng 1 (Y = 0)
   var tFloor = 9999, floorHit = null;
   if (dy < -0.025) {
     var tf2 = (3.4 - oy) / dy;
@@ -916,39 +893,49 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 5. Hotspots Tầng 1 & Tầng 2 (theo tia gần nhất & không xuyên tường/trần)
-  var hotspots = [
-    // Tầng 1
-    { cx: -9.1, cy: 1.3, cz: 4.2,  rad: 1.5, target: { kind: 'hotspot', action: 'inspect_shoes', x: -7.6, y: 0, z: 4.2 } },
-    { cx:  0.0, cy: 0.8, cz: 6.3,  rad: 1.4, target: { kind: 'hotspot', action: 'inspect_shoes', x: 0.0,  y: 0, z: st.pig.z >= 6.3 ? 8.1 : 4.5 } },
-    { cx: -4.7, cy: 0.6, cz: 2.3,  rad: 1.2, target: { kind: 'hotspot', action: 'inspect_shoes', x: -4.7, y: 0, z: 3.6 } },
-    { cx:  3.1, cy: 1.1, cz: 6.45, rad: 1.3, target: { kind: 'hotspot', action: 'try_polo',      x: 1.6,  y: 0, z: 6.45 } },
-    { cx:  3.1, cy: 1.1, cz: 2.8,  rad: 1.3, target: { kind: 'hotspot', action: 'sale_deal',     x: 1.6,  y: 0, z: 2.8 } },
-    { cx: -4.7, cy: 1.0, cz: 11.3, rad: 1.3, target: { kind: 'hotspot', action: 'try_jogger',    x: -3.0, y: 0, z: 11.3 } },
-    { cx: -9.1, cy: 1.2, cz: 18.0, rad: 1.4, target: { kind: 'hotspot', action: 'try_kit',       x: -7.6, y: 0, z: 18.0 } },
-    { cx:  3.0, cy: 1.0, cz: 19.7, rad: 1.4, target: { kind: 'hotspot', action: 'maker_custom',  x: 1.0,  y: 0, z: 19.7 } },
-    { cx: 13.4, cy: 1.4, cz: 9.8,  rad: 1.6, target: { kind: 'hotspot', action: 'try_jacket',    x: 11.8, y: 0, z: 9.8 } },
-    { cx: 10.0, cy: 1.1, cz: 7.2,  rad: 1.3, target: { kind: 'hotspot', action: 'try_jacket',    x: 10.0, y: 0, z: 8.6 } },
-    { cx: 11.0, cy: 1.1, cz: 3.4,  rad: 1.6, target: { kind: 'hotspot', action: 'buy_bag',       x: 9.4,  y: 0, z: 3.4 } },
-    { cx: 10.0, cy: 1.1, cz: 22.4, rad: 2.1, target: { kind: 'hotspot', action: 'kick_spot',     x: 10.0, y: 0, z: 17.8 } },
-    // Tầng 2 (Y = 3.4)
-    { cx: -3.2, cy: 4.4, cz: 3.5,  rad: 1.3, target: { kind: 'hotspot', action: 'try_polo',      x: -1.6, y: 3.4, z: 3.5 } },
-    { cx: -5.3, cy: 4.5, cz: 6.5,  rad: 1.3, target: { kind: 'hotspot', action: 'try_jogger',    x: -3.6, y: 3.4, z: 6.5 } },
-    { cx: -0.1, cy: 4.5, cz: 10.2, rad: 1.5, target: { kind: 'hotspot', action: 'sale_deal',     x: 2.0,  y: 3.4, z: 10.2 } },
-    { cx:  4.5, cy: 4.5, cz: 6.9,  rad: 1.5, target: { kind: 'hotspot', action: 'buy_bag',       x: 2.5,  y: 3.4, z: 6.9 } }
-  ];
-
-  var bestHotT = maxVisibleT, bestHot = null;
-  for (var hi = 0; hi < hotspots.length; hi++) {
-    var hs = hotspots[hi];
-    var th = adidasRaySphereDist(ox, oy, oz, dx, dy, dz, hs.cx, hs.cy, hs.cz, hs.rad);
-    if (th > 0 && th < bestHotT && th <= tFloor + 0.55) {
-      bestHotT = th;
-      bestHot = hs.target;
+  // 3. Chạm Bất Kỳ Bức Tường Store / Vách Ngăn (Wall-Tap QĐ 268 — giữ tôn trọng maxVisibleT)
+  var wallSpecs = [];
+  if (oy >= 2.2) {
+    wallSpecs.push(
+      { axis: 'x', pos: -10.0, minSpan: 0.0, maxSpan: 14.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: 1, minClamp: 0.4, maxClamp: 13.6 },
+      { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 14.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: -1, minClamp: 0.4, maxClamp: 13.6 },
+      { axis: 'z', pos: 0.0, minSpan: -10.0, maxSpan: 6.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: 1, minClamp: -9.5, maxClamp: 5.5 },
+      { axis: 'z', pos: 14.0, minSpan: -10.0, maxSpan: 6.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: -1, minClamp: -9.5, maxClamp: 5.5 }
+    );
+  } else {
+    wallSpecs.push(
+      { axis: 'x', pos: -10.0, minSpan: 0.0, maxSpan: 24.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: 1, minClamp: 0.4, maxClamp: 23.5 },
+      { axis: 'x', pos: 14.0, minSpan: 0.0, maxSpan: 24.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: -1, minClamp: 0.4, maxClamp: 23.5 },
+      { axis: 'z', pos: 0.0, minSpan: -10.0, maxSpan: 14.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: 1, minClamp: -9.5, maxClamp: 13.5 },
+      { axis: 'z', pos: 24.0, minSpan: -10.0, maxSpan: 14.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: -1, minClamp: -9.5, maxClamp: 13.5 }
+    );
+    var dws = ADIDAS_NAV_GRAPH.dividerWalls || [];
+    for (var di = 0; di < dws.length; di++) {
+      var dw = dws[di];
+      wallSpecs.push({
+        axis: dw.axis,
+        pos: dw.pos,
+        minSpan: dw.minSpan,
+        maxSpan: dw.maxSpan,
+        minY: dw.minY || 0.0,
+        maxY: Math.min(3.35, dw.maxY || 3.35),
+        floorY: 0.0
+      });
     }
   }
-  if (bestHot) return bestHot;
-  return floorHit;
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, oy >= 2.2 ? 3.4 : 0.0, 0.55, maxVisibleT + 0.15)
+    : null;
+
+  var best = floorHit, bestT = tFloor;
+  if (stairHit && stairHit.t < bestT) {
+    bestT = stairHit.t;
+    best = { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 function getAdidasContextAction(st) {

@@ -62,9 +62,8 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
     postRN({ type: 'HAPTIC_MEDIUM' });
     postRN({ type: 'OPEN_AI_CHAT' });
   };
-  var cam = createTpsCamera({ yaw: 0.08, pitch: -0.32, dist: 4.85, targetHeight: 0.72 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
   var cafeBounds = { minX: -7.0, maxX: 7.0, minZ: 0.0, maxZ: 16.2, maxY: 6.9 };
-  var exitSent = false;
 
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
@@ -75,23 +74,9 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
         if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };
       }
       if (target) {
-        if (target.kind === 'chair' && target.chair) {
-          planCafeRealtimePath(st, target.x, target.y, target.z, target.chair.id, null);
-          st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });
-          postRN({ type: 'HAPTIC_MEDIUM' });
-        } else if (target.kind === 'bar') {
-          planCafeRealtimePath(st, target.x, 0, target.z, -1, 'order_bar');
-          st.ripples.push({ x: target.x, y: 0, z: target.z, t: 0 });
-          postRN({ type: 'HAPTIC_LIGHT' });
-        } else if (target.kind === 'exit') {
-          planCafeRealtimePath(st, target.x, 0, target.z, -1, 'exit_cafe');
-          st.ripples.push({ x: target.x, y: 0, z: target.z, t: 0 });
-          postRN({ type: 'HAPTIC_LIGHT' });
-        } else {
-          planCafeRealtimePath(st, target.x, target.y, target.z, -1, null);
-          st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });
-          postRN({ type: 'HAPTIC_LIGHT' });
-        }
+        planCafeRealtimePath(st, target.x, target.y || 0, target.z, -1, null);
+        st.ripples.push({ x: target.x, y: target.y || 0, z: target.z, t: 0 });
+        postRN({ type: 'HAPTIC_LIGHT' });
       }
     }
   });
@@ -102,10 +87,6 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
     lastNow = now;
     if (window.__isActive !== false) {
       stepCafeTps(st, dt);
-      if (st.exiting && !exitSent && st.exitFade >= 0.85) {
-        exitSent = true;
-        postRN({ type: 'EXIT_CAFE' });
-      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);

@@ -116,24 +116,11 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
     touch-action: none; cursor: grab;
   }
   canvas:active { cursor: grabbing; }
-  .ctx-pill-bar {
-    position: fixed; bottom: 26px; left: 16px; right: 16px;
-    display: flex; justify-content: center; pointer-events: none; z-index: 15;
-  }
-  .ctx-pill-btn {
-    pointer-events: auto;
-    background: #F4B93B; color: #2B2118;
-    border: 3px solid #2B2118; border-radius: 16px;
-    padding: 10px 18px; font-size: 14px; font-weight: 900;
-    box-shadow: 0 4px 0 #2B2118; cursor: pointer;
-  }
-  .ctx-pill-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2B2118; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <canvas id="tpsCv"></canvas>
-<div class="ctx-pill-bar"><button id="ctxPillBtn" class="ctx-pill-btn" hidden></button></div>
 <script>
 window.onerror = function(msg, src, line, col) {
   try {

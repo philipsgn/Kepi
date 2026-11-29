@@ -9,10 +9,10 @@ interface PhoRestaurantBannerWebViewProps {
 }
 
 /**
- * Quán Phở Cổ Truyền 1990s — WebGL 3D & TPS 3D Interior-Only (Quyết định 236 & 250)
- * - Dùng khung dùng chung WebglTpsBannerShell (0-CDN, SafeWebView + iframe srcDoc, 1 Context Action Pill #ctxPillBtn).
- * - Camera góc nhìn thứ 3 rộng (dist: 4.7, pitch: -0.32, targetHeight: 0.72), 100% nội thất kín Chế độ A.
- * - Seated Pig Auto-Stand: chạm sàn/ghế/bếp/cửa khi đang ngồi tự động đứng dậy đi ngay (0% soft-lock).
+ * Quán Phở Cổ Truyền 1990s — WebGL 3D & TPS 3D Pure Sightseeing (Quyết định 236, 250 & 268)
+ * - Dùng khung dùng chung WebglTpsBannerShell (0-CDN, SafeWebView + iframe srcDoc, 0% card action).
+ * - Camera khóa sát sau đít chú Heo (dist: 2.0, pitch: -0.22, targetHeight: 0.62, liếc ±45°).
+ * - Hỗ trợ chạm sàn & chạm thẳng mọi bức tường để đi tới chân tường (Wall-Tap QĐ 268).
  */
 export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProps> = ({
   onExitPho,
@@ -32,7 +32,6 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
     () => `
 (function() {
   var cv = document.getElementById('tpsCv');
-  var pillBtn = document.getElementById('ctxPillBtn');
   var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;
   var ctx = wgl ? null : cv.getContext('2d');
   if (wgl && typeof buildPhoProceduralTextures === 'function') buildPhoProceduralTextures(wgl);
@@ -51,44 +50,9 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
   window.addEventListener('resize', resizeCanvas);
 
   var world = createPhoTpsWorld();
-  var cam = createTpsCamera({ yaw: 0.06, pitch: -0.32, dist: 4.7, targetHeight: 0.72 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
   var phoBounds = { minX: -6.0, maxX: 6.0, minZ: 0.0, maxZ: 14.8, maxY: 3.85 };
-  var currentAction = null;
-  var lastPillKey = '';
-  var exitSent = false;
   var keys = {};
-
-  function syncCtxPill() {
-    if (!pillBtn) return;
-    var act = getPhoContextAction(world);
-    currentAction = act;
-    var key = act ? (act.id + ':' + act.label) : '';
-    if (key === lastPillKey) return;
-    lastPillKey = key;
-    if (!act) {
-      pillBtn.hidden = true;
-      pillBtn.textContent = '';
-    } else {
-      pillBtn.hidden = false;
-      pillBtn.textContent = act.label;
-    }
-  }
-
-  if (pillBtn) {
-    pillBtn.addEventListener('pointerdown', function(e) { e.stopPropagation(); });
-    pillBtn.addEventListener('touchstart', function(e) { e.stopPropagation(); }, { passive: true });
-    pillBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      if (!currentAction) return;
-      postRN({ type: 'HAPTIC_MEDIUM' });
-      if (currentAction.id === 'exit_pho') {
-        world.exiting = true;
-        return;
-      }
-      if (currentAction.id === 'waiting_pho' || currentAction.id === 'eating_now') return;
-      triggerPhoAction(world, currentAction.id, currentAction.seatRef);
-    });
-  }
 
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
@@ -96,13 +60,13 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
       var target = wgl ? pickPhoTarget3D(cam, world, sx, sy) : null;
       if (!wgl && !target) {
         var hit = unprojectFloorTap(cam, sx, sy);
-        if (hit) target = { kind: 'floor', x: hit.x, z: hit.z, seatRef: null, actionTag: null };
+        if (hit) target = { kind: 'floor', x: hit.x, z: hit.z };
       }
       if (target) {
-        planPhoRealtimePath(world, target.x, target.z, target.seatRef || null, target.actionTag || null);
+        planPhoRealtimePath(world, target.x, target.z, null, null);
         world.ripples.push({ x: target.x, z: target.z, t: 0 });
         world.targetMarker = { x: target.x, z: target.z, ttl: 0.9 };
-        postRN({ type: target.kind === 'seat' ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });
+        postRN({ type: 'HAPTIC_LIGHT' });
       }
     }
   });
@@ -118,9 +82,6 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
       var fwd = (keys['w'] || keys['arrowup'] ? 1 : 0) - (keys['s'] || keys['arrowdown'] ? 1 : 0);
       var strafe = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
       if (fwd !== 0 || strafe !== 0) {
-        if (world.pig.seated) {
-          planPhoRealtimePath(world, world.pig.x, world.pig.z, null, null);
-        }
         var strafeSign = wgl ? -1 : 1;
         var mx = Math.sin(cam.yaw) * fwd + Math.cos(cam.yaw) * strafe * strafeSign;
         var mz = Math.cos(cam.yaw) * fwd - Math.sin(cam.yaw) * strafe * strafeSign;
@@ -134,10 +95,6 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
       }
 
       stepPhoTpsWorld(world, dt);
-      if (world.exiting && !exitSent && world.exitFade >= 0.85) {
-        exitSent = true;
-        postRN({ type: 'EXIT_PHO' });
-      }
 
       if (wgl) {
         cam.vw = W; cam.vh = H;
@@ -149,10 +106,9 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
         ctx.imageSmoothingEnabled = false;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, W, H);
-        updateTpsCamera(cam, world.pig.x, world.pig.seated ? 0.38 : 0, world.pig.z, W, H, phoBounds);
+        updateTpsCamera(cam, world.pig.x, 0, world.pig.z, W, H, phoBounds);
         renderPhoTps3D(ctx, cam, world);
       }
-      syncCtxPill();
     }
     requestAnimationFrame(loop);
   }

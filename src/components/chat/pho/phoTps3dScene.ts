@@ -506,76 +506,47 @@ function pickPhoTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Raycast 12 ghế ngồi tương tác
-  var bestSeat = null, bestSeatT = 999;
-  for (var ti = 0; ti < st.tables.length; ti++) {
-    var tb = st.tables[ti];
-    for (var si = 0; si < tb.seats.length; si++) {
-      var se = tb.seats[si];
-      if (!se.occupant || se.occupant === 'PIG') {
-        var ht = phoRaySphereDist(ox, oy, oz, dx, dy, dz, se.x, 0.38, se.z, 0.56);
-        if (ht > 0 && ht < bestSeatT) {
-          bestSeatT = ht;
-          bestSeat = { table: tb, seat: se };
-        }
-      }
-    }
-  }
-  if (bestSeat) {
-    return { kind: 'seat', x: bestSeat.seat.x, z: bestSeat.seat.z, seatRef: bestSeat, actionTag: 'sit_seat' };
-  }
-
-  // 1b. Raycast 6 bàn gỗ lim -> chọn ghế trống của bàn đó
-  var bestTable = null, bestTbT = 999;
-  for (var t2 = 0; t2 < st.tables.length; t2++) {
-    var tbl = st.tables[t2];
-    var htb = phoRaySphereDist(ox, oy, oz, dx, dy, dz, tbl.x, 0.58, tbl.z, 0.88);
-    if (htb > 0 && htb < bestTbT) {
-      for (var s2 = 0; s2 < tbl.seats.length; s2++) {
-        if (!tbl.seats[s2].occupant) {
-          bestTbT = htb;
-          bestTable = { table: tbl, seat: tbl.seats[s2] };
-          break;
-        }
-      }
-    }
-  }
-  if (bestTable) {
-    return { kind: 'seat', x: bestTable.seat.x, z: bestTable.seat.z, seatRef: bestTable, actionTag: 'sit_seat' };
-  }
-
-  // 2. Raycast Quầy Bếp Lửa Mở (Z ∈ [9.85, 11.6], X ∈ [-5.8, 1.8])
-  if (Math.abs(dz) > 0.02) {
-    var tk = (10.6 - oz) / dz;
-    if (tk > 0.3 && tk < 22) {
-      var kx = ox + dx * tk, ky = oy + dy * tk;
-      if (kx >= -5.6 && kx <= 1.75 && ky >= 0 && ky <= 2.1) {
-        return { kind: 'kitchen', x: Math.max(-4.5, Math.min(1.4, kx)), z: 12.1, seatRef: null, actionTag: 'watch_chef' };
-      }
-    }
-  }
-
-  // 3. Raycast Cửa Gỗ 2 Cánh (Z = 0, |X| <= 1.45, Y ∈ [0, 2.55])
-  if (dz < -0.02) {
-    var td = (0.08 - oz) / dz;
-    if (td > 0.3 && td < 20) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (Math.abs(ddx) <= 1.45 && ddy >= 0 && ddy <= 2.55) {
-        return { kind: 'exit', x: 0, z: 0.85, seatRef: null, actionTag: 'exit_pho' };
-      }
-    }
-  }
-
-  // 4. Raycast Mặt Sàn (Y = 0)
+  // 1. Raycast Mặt Sàn (Y = 0) & Tường / Quầy Bếp (Wall-Tap QĐ 268 — Pure Sightseeing)
+  var bestFloor = null, bestFloorT = 999;
   if (dy < -0.02) {
     var tf = -oy / dy;
     if (tf > 0.2 && tf < 32) {
-      var fx = Math.max(-5.25, Math.min(5.25, ox + dx * tf));
-      var fz = Math.max(0.7, Math.min(14.1, oz + dz * tf));
-      return { kind: 'floor', x: fx, z: fz, seatRef: null, actionTag: null };
+      var fx = ox + dx * tf, fz = oz + dz * tf;
+      if (fx >= -5.9 && fx <= 5.9 && fz >= 0.1 && fz <= 14.7) {
+        bestFloorT = tf;
+        bestFloor = {
+          kind: 'floor',
+          x: Math.max(-5.25, Math.min(5.25, fx)),
+          y: 0,
+          z: Math.max(0.7, Math.min(14.1, fz)),
+          seatRef: null,
+          actionTag: null
+        };
+      }
     }
   }
-  return null;
+
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, [
+        { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 3.85, inwardSign: 1, minClamp: 0.7, maxClamp: 14.1 },
+        { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 3.85, inwardSign: -1, minClamp: 0.7, maxClamp: 14.1 },
+        { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 3.85, inwardSign: 1, minClamp: -5.25, maxClamp: 5.25 },
+        { axis: 'z', pos: 14.8, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 3.85, inwardSign: -1, minClamp: -5.25, maxClamp: 5.25 },
+        { axis: 'z', pos: 10.6, minSpan: -6.0, maxSpan: 1.8, minY: 0.0, maxY: 1.85, minClamp: -5.25, maxClamp: 1.8 }
+      ], 0.0, 0.75, 32)
+    : null;
+
+  if (wallHit && (!bestFloor || wallHit.t < bestFloorT)) {
+    return {
+      kind: 'wall',
+      x: Math.max(-5.25, Math.min(5.25, wallHit.x)),
+      y: 0,
+      z: Math.max(0.7, Math.min(14.1, wallHit.z)),
+      seatRef: null,
+      actionTag: null
+    };
+  }
+  return bestFloor;
 }
 
 /* ==================== 3. VẼ WEBGL 3D QUÁN PHỞ CỔ TRUYỀN 1990S (CHẾ ĐỘ A KÍN 100%, QĐ 250) ==================== */
@@ -674,7 +645,7 @@ function renderPhoWebglScene(wgl, cam, st, W, H) {
 
   // A0. Ngoại cảnh mặt phố đồng bộ Tab Banner Khám phá (Đại lộ 2 làn xe chạy + Sông Bạch Đằng + Skyline 3 sắc)
   if (typeof drawSaigonStreetBackdrop3D === 'function') {
-    drawSaigonStreetBackdrop3D(wgl, w, w.traffic, {
+    drawSaigonStreetBackdrop3D(wgl, st, st.traffic, {
       centerX: 0.0,
       frontZ: 0.0,
       width: 58,

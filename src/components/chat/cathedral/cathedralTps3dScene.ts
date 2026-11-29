@@ -624,43 +624,9 @@ function pickCathedralTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Hotspots vật thể tương tác đặc trưng
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 2.1, 0.55, 1.4, 0.72) > 0) {
-    return { kind: 'hotspot', x: 1.45, y: 0.0, z: 1.4, pendingAction: 'dip_holy_water' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, -3.2, 1.05, 18.9, 0.85) > 0) {
-    return { kind: 'hotspot', x: -2.25, y: 0.45, z: 18.9, pendingAction: 'light_candle' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 3.2, 1.05, 18.9, 0.85) > 0) {
-    return { kind: 'hotspot', x: 2.25, y: 0.45, z: 18.9, pendingAction: 'light_candle' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 0, 2.0, 23.12, 1.35) > 0) {
-    return { kind: 'hotspot', x: 0, y: 0.45, z: 21.85, pendingAction: 'pray_mary' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 0, 1.2, 20.65, 1.45) > 0) {
-    return { kind: 'hotspot', x: 0, y: 0.45, z: 19.35, pendingAction: 'pray_mary' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, -11.3, 5.6, 13.75, 2.45) > 0) {
-    return { kind: 'hotspot', x: -11.3, y: 4.0, z: 12.2, pendingAction: 'inspect_organ' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, -11.6, 6.1, 6.2, 1.55) > 0) {
-    return { kind: 'hotspot', x: -11.6, y: 4.0, z: 7.4, pendingAction: 'ring_bell' };
-  }
-
-  // Cửa gỗ lớn lối ra (Z = 0)
-  if (dz < -0.02) {
-    var td = (0.20 - oz) / dz;
-    if (td > 0.3 && td < 22) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 3.15 && Math.abs(ddx) <= 1.55) {
-        return { kind: 'hotspot', x: 0, y: 0, z: 0.72, pendingAction: 'exit_cathedral' };
-      }
-    }
-  }
-
-  // 2. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (rayRampQuad)
+  // 1. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (rayRampQuad)
+  var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
-    var bestRamp = null;
     for (var ri = 0; ri < CATHEDRAL_NAV_GRAPH.ramps.length; ri++) {
       var rmp = CATHEDRAL_NAV_GRAPH.ramps[ri];
       var rh = rayRampQuad(ox, oy, oz, dx, dy, dz, rmp);
@@ -668,37 +634,72 @@ function pickCathedralTarget3D(cam, st, sx, sy) {
         bestRamp = rh;
       }
     }
-    if (bestRamp) {
-      return { kind: 'stair', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, exactY: bestRamp.y, isRampTap: true };
-    }
   }
 
-  // 3. Bắn tia xuống 3 cao độ sàn: Gác Chuông (Y=4.0) -> Cung Thánh (Y=0.45) -> Thánh Đường (Y=0)
+  // 2. Bắn tia xuống 3 cao độ sàn: Gác Chuông (Y=4.0) -> Cung Thánh (Y=0.45) -> Thánh Đường (Y=0)
+  var floorHit = null, floorT = 999;
   if (dy < -0.02) {
     var t4 = (4.0 - oy) / dy;
     if (t4 > 0.2 && t4 < 34) {
       var x4 = ox + dx * t4, z4 = oz + dz * t4;
       var inStairHole = (x4 >= -7.55 && x4 <= -6.0 && z4 >= 7.9 && z4 <= 12.9);
       if (x4 >= -15.2 && x4 <= -6.0 && z4 >= 4.0 && z4 <= 14.8 && !inStairHole) {
-        return { kind: 'floor', x: x4, y: 4.0, z: z4 };
+        floorT = t4;
+        floorHit = { kind: 'floor', x: x4, y: 4.0, z: z4 };
       }
     }
-    var ts = (0.45 - oy) / dy;
-    if (ts > 0.2 && ts < 34) {
-      var xs = ox + dx * ts, zs = oz + dz * ts;
-      if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
-        return { kind: 'floor', x: xs, y: 0.45, z: zs };
+    if (!floorHit) {
+      var ts = (0.45 - oy) / dy;
+      if (ts > 0.2 && ts < 34) {
+        var xs = ox + dx * ts, zs = oz + dz * ts;
+        if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
+          floorT = ts;
+          floorHit = { kind: 'floor', x: xs, y: 0.45, z: zs };
+        }
       }
     }
-    var t0 = (0.0 - oy) / dy;
-    if (t0 > 0.2 && t0 < 36) {
-      var x0 = ox + dx * t0, z0 = oz + dz * t0;
-      if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
-        return { kind: 'floor', x: x0, y: 0.0, z: z0 };
+    if (!floorHit) {
+      var t0 = (0.0 - oy) / dy;
+      if (t0 > 0.2 && t0 < 36) {
+        var x0 = ox + dx * t0, z0 = oz + dz * t0;
+        if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
+          floorT = t0;
+          floorHit = { kind: 'floor', x: x0, y: 0.0, z: z0 };
+        }
       }
     }
   }
-  return null;
+
+  // 3. Chạm Bất Kỳ Bức Tường Thánh Đường / Gác Chuông (Wall-Tap QĐ 268)
+  var cathWalls = ((st.pig.y || 0) >= 3.0)
+    ? [
+        { axis: 'x', pos: -15.2, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: 4.4, maxClamp: 14.3 },
+        { axis: 'x', pos: -6.0, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: 4.4, maxClamp: 14.3 },
+        { axis: 'z', pos: 4.0, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: -14.7, maxClamp: -6.4 },
+        { axis: 'z', pos: 14.8, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: -14.7, maxClamp: -6.4 }
+      ]
+    : [
+        { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.5 },
+        { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 14.5 },
+        { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: -5.5, maxClamp: 5.5 },
+        { axis: 'z', pos: 24.4, minSpan: -5.5, maxSpan: 5.5, minY: 0.0, maxY: 7.8, floorY: 0.45, inwardSign: -1, minClamp: -5.0, maxClamp: 5.0 }
+      ];
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, cathWalls, 0.0, 0.55, 34)
+    : null;
+  if (wallHit && wallHit.z >= 14.8 && (st.pig.y || 0) < 3.0) {
+    wallHit.y = 0.45;
+  }
+
+  var best = floorHit, bestT = floorT;
+  if (bestRamp && bestRamp.t < bestT) {
+    bestT = bestRamp.t;
+    best = { kind: 'stair', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, exactY: bestRamp.y, isRampTap: true };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 /* ==================== 4. RENDER WEBGL 3D TOÀN CẢNH NHÀ THỜ ĐỨC BÀ HỢP NHẤT (QĐ 250) ==================== */

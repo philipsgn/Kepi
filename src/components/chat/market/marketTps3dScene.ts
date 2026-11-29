@@ -831,61 +831,35 @@ function pickMarketTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Ghế đẩu inox
-  if (st.stools) {
-    var bestS = null, bestT = 999;
-    for (var i = 0; i < st.stools.length; i++) {
-      var sl = st.stools[i];
-      var ht = rayMarketSphere(ox, oy, oz, dx, dy, dz, sl.x, 0.32, sl.z, 0.55);
-      if (ht > 0 && ht < bestT) { bestT = ht; bestS = sl; }
-    }
-    if (bestS) return { kind: 'stool', stool: bestS, x: bestS.x, y: 0, z: bestS.z };
-  }
-
-  // 2. Các cụm sạp suốt 108m + ĐÚNG 2 LỐI RA (Z=0 & Z=108)
-  var spots = [
-    { cx: -19.0, cy: 1.0, cz:  7.8, r: 2.5, tgt: { kind: 'aodai',      x: -14.8, y: 0, z:  7.8 } },
-    { cx:  -7.4, cy: 1.0, cz:  6.5, r: 2.0, tgt: { kind: 'try_adidas', x:  -4.8, y: 0, z:  6.5 } },
-    { cx:   7.4, cy: 1.0, cz:  6.5, r: 2.0, tgt: { kind: 'try_nike',   x:   4.8, y: 0, z:  6.5 } },
-    { cx:  -7.4, cy: 0.9, cz: 12.4, r: 1.8, tgt: { kind: 'buy_shoes',  x:  -4.8, y: 0, z: 12.4 } },
-    { cx:   7.4, cy: 0.9, cz: 12.4, r: 1.8, tgt: { kind: 'buy_shoes',  x:   4.8, y: 0, z: 12.4 } },
-    { cx:  19.0, cy: 1.0, cz:  7.8, r: 2.5, tgt: { kind: 'buy_coffee', x:  14.8, y: 0, z:  7.8 } },
-    { cx:   0.0, cy: 0.9, cz: 21.3, r: 2.0, tgt: { kind: 'food',       x: -0.38, y: 0, z: 19.15, stoolId: 1, dish: 'banhcuon' } },
-    { cx:  11.6, cy: 0.9, cz: 20.4, r: 2.0, tgt: { kind: 'fruit',      x:  11.6, y: 0, z: 18.0 } },
-    { cx: -19.0, cy: 1.0, cz: 42.5, r: 2.5, tgt: { kind: 'buy_craft',  x: -14.8, y: 0, z: 42.5 } },
-    { cx:  19.0, cy: 1.0, cz: 42.5, r: 2.5, tgt: { kind: 'buy_coffee', x:  14.8, y: 0, z: 42.5 } },
-    { cx:  -9.0, cy: 0.9, cz: 62.5, r: 2.2, tgt: { kind: 'food',       x:  -5.4, y: 0, z: 62.5, stoolId: 4, dish: 'pho' } },
-    { cx:  -9.0, cy: 0.9, cz: 71.5, r: 2.2, tgt: { kind: 'food',       x:  -5.4, y: 0, z: 71.5, stoolId: 5, dish: 'bunbo' } },
-    { cx:   9.0, cy: 0.9, cz: 62.5, r: 2.2, tgt: { kind: 'food',       x:   5.4, y: 0, z: 62.5, stoolId: 6, dish: 'banhxeo' } },
-    { cx:   9.0, cy: 0.9, cz: 71.5, r: 2.2, tgt: { kind: 'food',       x:   5.4, y: 0, z: 71.5, stoolId: 7, dish: 'che' } },
-    { cx:  -8.5, cy: 1.0, cz: 88.0, r: 2.6, tgt: { kind: 'fruit',      x:  -8.5, y: 0, z: 82.5 } },
-    { cx:   8.5, cy: 1.0, cz: 88.0, r: 2.6, tgt: { kind: 'fruit',      x:   8.5, y: 0, z: 82.5 } },
-    { cx: -19.0, cy: 1.0, cz: 88.0, r: 2.4, tgt: { kind: 'buy_fresh',  x: -14.8, y: 0, z: 88.0 } },
-    { cx:  19.0, cy: 1.0, cz: 88.0, r: 2.4, tgt: { kind: 'buy_fresh',  x:  14.8, y: 0, z: 88.0 } },
-    // Chỉ 2 lối ra duy nhất: Lối Trước (Z = 0) & Lối Sau (Z = 108)
-    { cx:   0.0, cy: 1.6, cz:   0.1, r: 2.4, tgt: { kind: 'exit',      x:  0.0,  y: 0, z:   1.2 } },
-    { cx:   0.0, cy: 1.6, cz: 107.9, r: 2.4, tgt: { kind: 'exit',      x:  0.0,  y: 0, z: 106.8 } }
-  ];
-  var bestSpot = null, bestSpotT = 999;
-  for (var si = 0; si < spots.length; si++) {
-    var sp = spots[si];
-    var ts = rayMarketSphere(ox, oy, oz, dx, dy, dz, sp.cx, sp.cy, sp.cz, sp.r);
-    if (ts > 0 && ts < bestSpotT) { bestSpotT = ts; bestSpot = sp.tgt; }
-  }
-  if (bestSpot) return bestSpot;
-
-  // 3. Chạm sàn trong toàn đại sảnh 48m × 108m
+  // 1. Chạm sàn trong toàn đại sảnh 48m × 108m (Pure Sightseeing — QĐ 268)
+  var floorHit = null, floorT = 999;
   if (dy < -0.025) {
     var tFloor = -oy / dy;
     if (tFloor > 0.2 && tFloor < 48) {
       var fx = ox + dx * tFloor, fz = oz + dz * tFloor;
       if (fx >= -24.0 && fx <= 24.0 && fz >= 0.0 && fz <= 108.0) {
         var cl = clampMarketWalkPos(st, fx, fz);
-        return { kind: 'floor', x: cl.x, y: 0, z: cl.z };
+        floorT = tFloor;
+        floorHit = { kind: 'floor', x: cl.x, y: 0, z: cl.z };
       }
     }
   }
-  return null;
+
+  // 2. Chạm Tường / Gian Hàng Quanh Chợ (Wall-Tap QĐ 268)
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, [
+        { axis: 'x', pos: -24.0, minSpan: 0.0, maxSpan: 108.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: 1, minClamp: 0.8, maxClamp: 107.2 },
+        { axis: 'x', pos: 24.0, minSpan: 0.0, maxSpan: 108.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: -1, minClamp: 0.8, maxClamp: 107.2 },
+        { axis: 'z', pos: 0.0, minSpan: -24.0, maxSpan: 24.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: 1, minClamp: -23.0, maxClamp: 23.0 },
+        { axis: 'z', pos: 108.0, minSpan: -24.0, maxSpan: 24.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: -1, minClamp: -23.0, maxClamp: 23.0 }
+      ], 0.0, 0.85, 56)
+    : null;
+
+  if (wallHit && (!floorHit || wallHit.t < floorT)) {
+    var clW = clampMarketWalkPos(st, wallHit.x, wallHit.z);
+    return { kind: 'wall', x: clW.x, y: 0, z: clW.z };
+  }
+  return floorHit;
 }
 
 /* ==================== 3. RENDER WEBGL 3D CHỢ 48×108M + KHUÔN VIÊN XE CỘ DỌC SÔNG BẠCH ĐẰNG MỜ SƯƠNG ==================== */

@@ -33,18 +33,11 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
     () => `
 (function() {
   var cv = document.getElementById('tpsCv');
-  var ctxPillBtn = document.getElementById('ctxPillBtn');
   var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;
   var ctx = wgl ? null : cv.getContext('2d');
   if (wgl && typeof buildAdidasProceduralTextures === 'function') {
     buildAdidasProceduralTextures(wgl);
   }
-
-  // HUD gọn nổi góc trên phải chỉ hiện khi vào Sân Sút Bóng hoặc vừa thử đồ
-  var hudEl = document.createElement('div');
-  hudEl.style.cssText = 'position:fixed;top:52px;right:14px;z-index:16;pointer-events:none;background:#FFFBF1;color:#2B2118;border:3px solid #2B2118;border-radius:14px;padding:6px 12px;font:900 13px/1.2 -apple-system,sans-serif;box-shadow:0 3px 0 #2B2118;';
-  hudEl.hidden = true;
-  document.body.appendChild(hudEl);
 
   var W = 400, H = 720;
   function resizeCanvas() {
@@ -60,99 +53,8 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
   window.addEventListener('resize', resizeCanvas);
 
   var st = createAdidasTpsState();
-  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.30, dist: 4.85, targetHeight: 0.72 });
+  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
   var adidasBounds = { minX: -10.0, maxX: 14.0, minZ: 0.0, maxZ: 24.0, maxY: 7.80 };
-  var currentAction = null;
-  var exitSent = false;
-
-  function toggleOutfit(ofKey, toast) {
-    st.pig.outfit = (st.pig.outfit === ofKey) ? 'none' : ofKey;
-    st.pig.wearingJacket = (st.pig.outfit === 'adidas_jacket');
-    st.actionFlashText = st.pig.outfit === ofKey ? toast : '👕 ĐÃ CỞI TRANG PHỤC';
-    st.actionFlashUntil = st.t + 2.6;
-  }
-
-  function runContextAction(act) {
-    if (!act) return;
-    postRN({ type: 'HAPTIC_MEDIUM' });
-    if (act.id === 'kick_shoot') {
-      if (st.kickGame && st.kickGame.active) {
-        if (typeof triggerAdidasGoalKick === 'function') triggerAdidasGoalKick(st, null);
-      } else {
-        planAdidasRealtimePath(st, 10.0, 0, 17.8, 'kick_spot');
-        st.ripples.push({ x: 10.0, y: 0, z: 17.8, t: 0 });
-      }
-    } else if (act.id === 'try_jacket') {
-      toggleOutfit('adidas_jacket', '🧥 MẶC ÁO KHOÁC 3 SỌC');
-      planAdidasRealtimePath(st, 11.8, 0, 9.8, null);
-      st.ripples.push({ x: 11.8, y: 0, z: 9.8, t: 0 });
-    } else if (act.id === 'try_polo') {
-      toggleOutfit('adidas_polo', '👔 MẶC ÁO POLO CỔ BẺ 3 SỌC');
-      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });
-    } else if (act.id === 'try_jogger') {
-      toggleOutfit('adidas_jogger', '👖 MẶC QUẦN JOGGER + SAMBA');
-      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });
-    } else if (act.id === 'try_kit') {
-      toggleOutfit('adidas_kit', '⚽ MẶC ÁO ĐẤU #10');
-      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });
-    } else if (act.id === 'maker_custom') {
-      st.pig.customBadge = 'VIP-10';
-      st.pig.outfit = 'adidas_kit';
-      st.actionFlashText = '🎨 MAKER LAB · ÉP NHIỆT SỐ 10!';
-      st.actionFlashUntil = st.t + 2.8;
-      st.ripples.push({ x: 1.0, y: 0, z: 19.7, t: 0 });
-    } else if (act.id === 'sale_deal') {
-      st.pig.boughtSamba = true;
-      st.pig.outfit = (st.pig.y || 0) >= 1.9 ? 'adidas_polo' : 'adidas_jacket';
-      st.actionFlashText = '🏷️ SĂN DEAL SALE -50% · NHẬN TÚI 3 SỌC!';
-      st.actionFlashUntil = st.t + 3.2;
-      st.ripples.push({ x: st.pig.x, y: st.pig.y || 0, z: st.pig.z, t: 0 });
-    } else if (act.id === 'buy_bag') {
-      st.pig.boughtSamba = true;
-      st.actionFlashText = '🛍️ CHECKOUT POS · NHẬN TÚI 3 SỌC!';
-      st.actionFlashUntil = st.t + 3.0;
-      st.ripples.push({ x: st.pig.x, y: st.pig.y || 0, z: st.pig.z, t: 0 });
-    } else if (act.id === 'inspect_shoes') {
-      st.actionFlashText = '👟 SAMBA OG · ADILETTE · ULTRABOOST';
-      st.actionFlashUntil = st.t + 2.6;
-      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });
-    } else if (act.id === 'exit_adidas') {
-      if (!st.exiting) st.exiting = true;
-    }
-  }
-
-  if (ctxPillBtn) {
-    ctxPillBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      runContextAction(currentAction);
-    });
-  }
-
-  function syncContextPill() {
-    if (!ctxPillBtn) return;
-    currentAction = getAdidasContextAction(st);
-    if (currentAction && !st.exiting) {
-      if (ctxPillBtn.textContent !== currentAction.label) {
-        ctxPillBtn.textContent = currentAction.label;
-      }
-      ctxPillBtn.hidden = false;
-    } else {
-      ctxPillBtn.hidden = true;
-    }
-    var showKickHud = st.kickGame && st.kickGame.active;
-    var showFlash = st.actionFlashUntil > st.t && st.actionFlashText;
-    if (showKickHud) {
-      var arrowPct = Math.round(((st.kickGame.aimAngle + 0.46) / 0.92) * 100);
-      var txt = '⚽ BÀN THẮNG: ' + st.kickGame.goals + ' · CHUỖI: ' + st.kickGame.streak + ' | HƯỚNG: ' + arrowPct + '%';
-      if (hudEl.textContent !== txt) hudEl.textContent = txt;
-      hudEl.hidden = false;
-    } else if (showFlash) {
-      if (hudEl.textContent !== st.actionFlashText) hudEl.textContent = st.actionFlashText;
-      hudEl.hidden = false;
-    } else {
-      hudEl.hidden = true;
-    }
-  }
 
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
@@ -163,16 +65,9 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
         if (hit) target = { kind: 'floor', x: hit.x, y: (st.pig.y || 0) >= 1.9 ? 3.4 : 0, z: hit.z };
       }
       if (!target) return;
-      if (target.kind === 'goal_shoot') {
-        if (typeof triggerAdidasGoalKick === 'function') {
-          triggerAdidasGoalKick(st, target.aimOffset);
-          postRN({ type: 'HAPTIC_MEDIUM' });
-        }
-        return;
-      }
-      planAdidasRealtimePath(st, target.x, target.y || 0, target.z, target.action || null);
+      planAdidasRealtimePath(st, target.x, target.y || 0, target.z, null);
       st.ripples.push({ x: target.x, y: target.y || 0, z: target.z, t: 0 });
-      postRN({ type: target.action ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });
+      postRN({ type: 'HAPTIC_LIGHT' });
     }
   });
 
@@ -182,10 +77,6 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
     lastNow = now;
     if (window.__isActive !== false) {
       stepAdidasTps(st, dt);
-      if (st.exiting && !exitSent && st.exitFade >= 0.85) {
-        exitSent = true;
-        postRN({ type: 'EXIT_ADIDAS' });
-      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -196,7 +87,6 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
         updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, adidasBounds);
         renderAdidasTpsScene(ctx, cam, st, W, H);
       }
-      syncContextPill();
     }
     requestAnimationFrame(loop);
   }

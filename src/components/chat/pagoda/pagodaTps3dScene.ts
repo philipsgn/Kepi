@@ -594,46 +594,17 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Vật thể tương tác (Đại Lư Hương Chánh Điện, Bát Hương Tiền Đường, Bồ Đoàn Tụng Kinh, Đại Hồng Chung, Bàn Trà, Tam Quan)
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 1.45, 34.80, 1.15) > 0) {
-    return { kind: 'action', x: 0.0, y: 0.48, z: 33.1, pendingAction: 'offer_incense' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 1.05, 7.55, 0.85) > 0) {
-    return { kind: 'action', x: 0.0, y: 0.0, z: 6.35, pendingAction: 'offer_incense' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 0.72, 27.8, 0.78) > 0) {
-    return { kind: 'action', x: 0.0, y: 0.48, z: 27.8, pendingAction: 'join_chant' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 9.2, 1.65, 11.4, 1.15) > 0) {
-    return { kind: 'action', x: 9.2, y: 0.36, z: 9.35, pendingAction: 'ring_bell' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 13.8, 0.72, 9.6, 0.85) > 0 ||
-      pagodaRaySphere(ox, oy, oz, dx, dy, dz, 12.55, 0.55, 9.6, 0.65) > 0) {
-    return { kind: 'action', x: 12.55, y: 0.36, z: 9.6, pendingAction: 'sit_tea' };
-  }
-  if (dz < -0.02) {
-    var td = (0.15 - oz) / dz;
-    if (td > 0.3 && td < 20) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 2.95 && Math.abs(ddx) <= 1.75) {
-        return { kind: 'exit', x: 0.0, y: 0.0, z: 1.15, pendingAction: 'exit_pagoda' };
-      }
-    }
-  }
-
-  // 2. Raycast 3 cụm Bậc Đá (rayRampQuad)
+  // 1. Raycast 3 cụm Bậc Đá (rayRampQuad)
+  var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
-    var bestRamp = null;
     for (var ri = 0; ri < PAGODA_NAV_GRAPH.ramps.length; ri++) {
       var rh = rayRampQuad(ox, oy, oz, dx, dy, dz, PAGODA_NAV_GRAPH.ramps[ri]);
       if (rh && (!bestRamp || rh.t < bestRamp.t)) bestRamp = rh;
     }
-    if (bestRamp) {
-      return { kind: 'ramp', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, pendingAction: null };
-    }
   }
 
-  // 3. Sàn đa cao độ (Y = 0.48 -> Y = 0.36 -> Y = 0.00)
+  // 2. Sàn đa cao độ (Y = 0.48 -> Y = 0.36 -> Y = 0.00)
+  var floorHit = null, floorT = 999;
   if (dy < -0.025) {
     var tMain = (0.48 - oy) / dy;
     if (tMain > 0.2 && tMain < 46) {
@@ -641,24 +612,59 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
       var inVest = (xm >= -5.8 && xm <= 5.8 && zm >= 14.8 && zm <= 17.6);
       var inWide = (xm >= -10.5 && xm <= 10.5 && zm >= 17.6 && zm <= 44.5);
       var inCorr = (xm >= 5.8 && xm <= 8.6 && zm >= 15.2 && zm <= 17.6);
-      if (inVest || inWide || inCorr) return { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
-    }
-    var tBell = (0.36 - oy) / dy;
-    if (tBell > 0.2 && tBell < 32) {
-      var xb = ox + dx * tBell, zb = oz + dz * tBell;
-      if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
-        return { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
+      if (inVest || inWide || inCorr) {
+        floorT = tMain;
+        floorHit = { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
       }
     }
-    var tGar = (0.0 - oy) / dy;
-    if (tGar > 0.2 && tGar < 32) {
-      var xg = ox + dx * tGar, zg = oz + dz * tGar;
-      if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
-        return { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
+    if (!floorHit) {
+      var tBell = (0.36 - oy) / dy;
+      if (tBell > 0.2 && tBell < 32) {
+        var xb = ox + dx * tBell, zb = oz + dz * tBell;
+        if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
+          floorT = tBell;
+          floorHit = { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
+        }
+      }
+    }
+    if (!floorHit) {
+      var tGar = (0.0 - oy) / dy;
+      if (tGar > 0.2 && tGar < 32) {
+        var xg = ox + dx * tGar, zg = oz + dz * tGar;
+        if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
+          floorT = tGar;
+          floorHit = { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
+        }
       }
     }
   }
-  return null;
+
+  // 3. Chạm Bất Kỳ Bức Tường Chùa (Tiền Đường, Hiên Chuông-Trà, Đại Hùng Bảo Điện — Wall-Tap QĐ 268)
+  var pagodaWalls = [
+    { axis: 'x', pos: -7.2, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.2 },
+    { axis: 'x', pos: 6.2, minSpan: 0.0, maxSpan: 5.6, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 5.5 },
+    { axis: 'z', pos: 0.0, minSpan: -7.2, maxSpan: 6.2, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: -6.6, maxClamp: 5.6 },
+    { axis: 'x', pos: 16.8, minSpan: 5.6, maxSpan: 14.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.0, maxClamp: 14.2 },
+    { axis: 'z', pos: 5.6, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: 1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'z', pos: 14.8, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'x', pos: -10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: 1, minClamp: 18.0, maxClamp: 43.8 },
+    { axis: 'x', pos: 10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: 18.0, maxClamp: 43.8 },
+    { axis: 'z', pos: 44.5, minSpan: -10.5, maxSpan: 10.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: -9.8, maxClamp: 9.8 },
+    { axis: 'x', pos: -5.8, minSpan: 14.8, maxSpan: 17.6, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: 1, minClamp: 15.0, maxClamp: 17.4 }
+  ];
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, pagodaWalls, 0.0, 0.55, 46)
+    : null;
+
+  var best = floorHit, bestT = floorT;
+  if (bestRamp && bestRamp.t < bestT) {
+    bestT = bestRamp.t;
+    best = { kind: 'ramp', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, pendingAction: null };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z, pendingAction: null };
+  }
+  return best;
 }
 
 /* ==================== 3. 6 CUSTOM SCULPTED WEBGL VBO MESHES CỔ TỰ (QĐ 267) ==================== */

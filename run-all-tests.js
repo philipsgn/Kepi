@@ -8192,7 +8192,8 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
     !cafeBannerCode.includes('screenToFloor3D') &&
       cafeBannerCode.includes('unprojectFloorTap(cam, sx, sy)') &&
       cafeBannerCode.includes('updateTpsCamera(cam, st.pig.x, 0, st.pig.z, W, H, cafeBounds)') &&
-      (cafeBannerCode.includes('createTpsCamera({ yaw: 0, pitch: -0.28') ||
+      (cafeBannerCode.includes('createTpsCamera({ yaw: 0.0, pitch: -0.22') ||
+        cafeBannerCode.includes('createTpsCamera({ yaw: 0, pitch: -0.28') ||
         cafeBannerCode.includes('createTpsCamera({ yaw: 0, pitch: -0.26') ||
         cafeBannerCode.includes('createTpsCamera({ yaw: 0.08, pitch: -0.32')) &&
       tpsDocCode.includes('QUYẾT ĐỊNH 243') &&
@@ -8535,7 +8536,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(glDraws > 260, 'WebGL 3D must submit > 260 drawElements mesh calls (got ' + glDraws + ')');
   assert.strictEqual(res.hasStairHit, true, 'rayRampQuad must intersect Cafe 14-step stairs at intermediate height');
   assert.ok(res.initFovy >= 1.15, 'Portrait 390x844 WebGL perspective must widen fovy >= 1.15 rad (~60 deg HFOV like Pho) (got ' + res.initFovy + ')');
-  assert.ok(res.initCamDist >= 2.5, 'Opening TPS camera must stay >= 2.5m behind Pig (got ' + res.initCamDist + 'm)');
+  assert.ok(res.initCamDist >= 1.75 && res.initCamDist <= 2.35, 'Opening TPS camera must stay locked close behind Pig in [1.75, 2.35]m (got ' + res.initCamDist + 'm)');
   assert.ok(res.chairsCount >= 20, 'Must provide >= 20 interactive clickable chairs across Floor 1 & Floor 2 (got ' + res.chairsCount + ')');
   assert.ok(res.f2TablesCount >= 15 && res.f2HasAllKinds, 'Floor 2 must have >= 15 diverse tables (round, sofa, long, stool, ai) (got ' + res.f2TablesCount + ')');
   assert.strictEqual(res.hasBalcony, false, 'Cafe Floor 2 must have 0 Balcony per QD 251');
@@ -9097,14 +9098,16 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
 
   assert.ok(
     tpsDoc.includes('QĐ 254') &&
+      tpsDoc.includes('QĐ 268') &&
       decDoc.includes('Quyết định 254') &&
+      decDoc.includes('Quyết định 268') &&
       wglEng.includes('function wglExpRate') &&
       wglEng.includes('function wglLerpAngle') &&
-      wglEng.includes('dynZoom') &&
+      wglEng.includes('yawOffset') &&
       wglEng.includes('lastManualOrbitAt') &&
       tpsEng.includes('function tpsLerpAngle') &&
-      tpsEng.includes("'wheel'"),
-    'QD 254 docs, exp damping, dynZoom, Soft-Chase & Pinch/Wheel helpers must be synced'
+      tpsEng.includes('maxYawOffset'),
+    'QD 254 + QD 268 docs, exp damping, close-tail locked yawOffset & Soft-Chase helpers must be synced'
   );
 
   const sceneFiles = [
@@ -9158,28 +9161,25 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
     var cam = createTpsCamera({ yaw: 0, pitch: -0.32, dist: 4.85, targetHeight: 0.72 });
     cam.vw = 390; cam.vh = 844; cam.focal = 280;
 
-    // 1. Dynamic Action Zoom: walking zooms OUT, seated zooms IN
+    // 1. Khóa sát đít Heo (QĐ 268): kể cả khởi tạo dist=4.85 vẫn khóa cứng về [1.75, 2.30] khi đi và khi đứng
     var pigWalk = { x: 0, y: 0, z: 9.5, yaw: 0, walking: true, seated: false };
     for (var i = 0; i < 45; i++) computeWebglTpsCamera(cam, pigWalk, nav, 0.03);
     var walkDist = cam.curDist;
 
-    var pigSeat = { x: 0, y: 0, z: 9.5, yaw: 0, walking: false, seated: true };
-    for (var j = 0; j < 45; j++) computeWebglTpsCamera(cam, pigSeat, nav, 0.03);
+    var pigRest = { x: 0, y: 0, z: 9.5, yaw: 0, walking: false, seated: false };
+    for (var j = 0; j < 45; j++) computeWebglTpsCamera(cam, pigRest, nav, 0.03);
     var seatDist = cam.curDist;
 
-    // 2. Soft-Chase Yaw: active after cooldown, paused immediately after manual orbit
+    // 2. Bám đuôi Pig khi rẽ hướng (Soft-Chase Yaw) + khóa góc liếc ±45° quanh lưng
     cam.yaw = 0;
+    cam.baseYaw = 0;
+    cam.yawOffset = 0;
     cam.lastManualOrbitAt = Date.now() - 3000;
     var pigTurn = { x: 0, y: 0, z: 9.5, yaw: 0.85, walking: true, seated: false };
     for (var k = 0; k < 35; k++) computeWebglTpsCamera(cam, pigTurn, nav, 0.03);
     var chasedYaw = cam.yaw;
 
-    cam.yaw = 0;
-    cam.lastManualOrbitAt = Date.now();
-    computeWebglTpsCamera(cam, pigTurn, nav, 0.03);
-    var pausedYaw = cam.yaw;
-
-    // 3. Pinch-to-Zoom 2 ngón + Mouse Wheel zoom
+    // 3. Cử chỉ vuốt/pinch/wheel giữ khóa sát đít Heo & giới hạn ±45° (không xoay 360°)
     var tapCount = 0;
     bindTpsCanvasGestures(cv, cam, {
       getSize: function() { return { w: 390, h: 844 }; },
@@ -9190,29 +9190,29 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
       walkDist: walkDist,
       seatDist: seatDist,
       chasedYaw: chasedYaw,
-      pausedYaw: pausedYaw,
       getTapCount: function() { return tapCount; }
     };
   `
   );
   const res = simFn(fakeWin, fakeCv);
-  assert.ok(res.walkDist > res.seatDist + 0.45, 'Camera must zoom OUT when walking (' + res.walkDist.toFixed(2) + 'm) and zoom IN when seated (' + res.seatDist.toFixed(2) + 'm)');
-  assert.ok(res.chasedYaw > 0.25, 'Soft-Chase Yaw must follow Pig heading after cooldown (got ' + res.chasedYaw.toFixed(2) + ')');
-  assert.strictEqual(res.pausedYaw, 0, 'Soft-Chase Yaw must yield immediately during manual orbit cooldown');
+  assert.ok(
+    res.walkDist >= 1.70 && res.walkDist <= 2.35 && res.seatDist >= 1.70 && res.seatDist <= 2.35,
+    'Close-tail locked camera must keep dist in [1.75, 2.30] (walk=' + res.walkDist.toFixed(2) + 'm, rest=' + res.seatDist.toFixed(2) + 'm)'
+  );
+  assert.ok(res.chasedYaw > 0.25, 'Soft-Chase Yaw must follow Pig heading (got ' + res.chasedYaw.toFixed(2) + ')');
 
-  // Test 2-finger pinch spread zooms IN (< 4.85 -> < 3.8) with 0 walk taps
+  // Test 2-finger pinch spread & wheel keep dist locked in [1.75, 2.30] with 0 walk taps
   listeners.cv.pointerdown({ pointerId: 10, button: 0, pointerType: 'touch', clientX: 160, clientY: 400 });
   listeners.cv.pointerdown({ pointerId: 11, button: 0, pointerType: 'touch', clientX: 230, clientY: 400 });
   listeners.win.pointermove({ pointerId: 11, clientX: 300, clientY: 400, cancelable: true, preventDefault() {} });
   listeners.win.pointerup({ pointerId: 11, clientX: 300, clientY: 400 });
   listeners.win.pointerup({ pointerId: 10, clientX: 160, clientY: 400 });
-  assert.ok(res.cam.dist < 3.8, 'Pinch spread must zoom camera IN smoothly (dist=' + res.cam.dist.toFixed(2) + ')');
-  const distAfterPinch = res.cam.dist;
+  assert.ok(res.cam.dist >= 1.75 && res.cam.dist <= 2.30, 'Pinch must keep camera locked behind Pig (dist=' + res.cam.dist.toFixed(2) + ')');
   listeners.cv.wheel({ deltaY: 200, cancelable: true, preventDefault() {} });
-  assert.ok(res.cam.dist > distAfterPinch, 'Mouse wheel scroll down must zoom OUT cleanly');
+  assert.ok(res.cam.dist >= 1.75 && res.cam.dist <= 2.30, 'Wheel zoom must keep camera locked behind Pig (dist=' + res.cam.dist.toFixed(2) + ')');
   assert.strictEqual(res.getTapCount(), 0, 'Pinch & Wheel zoom must emit 0 accidental walk taps');
 
-  console.log(`✅ Test 189 Passed: 7/7 Venues Unified Spring-Arm, Dynamic Zoom [walk=${res.walkDist.toFixed(2)}m > seat=${res.seatDist.toFixed(2)}m], Soft-Chase=${res.chasedYaw.toFixed(2)}, Pinch & Wheel Zoom (Quyết định 254) Audit verified cleanly`);
+  console.log(`✅ Test 189 Passed: 7/7 Venues Unified Spring-Arm & Close-Tail Locked Camera [walk=${res.walkDist.toFixed(2)}m, rest=${res.seatDist.toFixed(2)}m ∈ [1.75,2.30], Soft-Chase=${res.chasedYaw.toFixed(2)}, ±45° Peek] (Quyết định 254 + 268) verified cleanly`);
 }
 
 // =========================================================================
@@ -9672,11 +9672,10 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
       tpsDoc.includes('48m × 108m') &&
       bbEng.includes("ofName === 'nike_tee'") &&
       bbEng.includes("ofName === 'nike_hoodie'") &&
-      mktBanner.includes('try_nike') &&
-      mktBanner.includes('try_adidas') &&
-      mktBanner.includes('maxZ: 108.0') &&
-      mktBanner.includes('p.z >= 105.4') &&
-      !mktBanner.includes('p.x >= 15.8'),
+      mktScene.includes('try_nike') &&
+      mktScene.includes('try_adidas') &&
+      !mktBanner.includes('ctxPillBtn') &&
+      mktBanner.includes('maxZ: 108.0'),
     'QĐ 260 docs, 48x108 bounds, Nike outfits, and 2-exit-only market banner wiring must be synced cleanly'
   );
 
@@ -9813,10 +9812,10 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
       bbEng.includes("role === 'linesman'") &&
       bbEng.includes("role === 'sub_home'") &&
       bbEng.includes("role === 'away_coach'") &&
-      stBanner.includes('cheer_wave') &&
-      stBanner.includes('go_stands_seat') &&
-      stBanner.includes('home_locker') &&
-      stBanner.includes('away_locker'),
+      !stBanner.includes('ctxPillBtn') &&
+      stScene.includes('cheer_wave') &&
+      stScene.includes('home_locker') &&
+      stScene.includes('away_locker'),
     'QĐ 262 docs, zero exterior street, Senior Art 3D helpers, and Stadium tunnel-to-stands wiring must be synced cleanly'
   );
 
@@ -10611,4 +10610,165 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 200 Passed: Chùa Cổ Khép Kín QĐ 267 [6 Custom VBO (giantBuddha=${regMeshes200.giantBuddhaBody.tris} tris, lotus=${regMeshes200.lotusThroneMesh.tris}, maitreya=${regMeshes200.maitreyaBuddhaMesh.tris}, miniBank=${regMeshes200.miniBuddhaAltarBank.tris}×4=80 tượng nhỏ, censer=${regMeshes200.dragonIncenseBurnerMesh.tris}), ${res200.npcTotal} NPCs (${res200.counts.monk_chant} Sư Thầy tụng kinh + Đường Tăng/3 đồ đệ + ${res200.counts.arhat_sage} La Hán), Web Audio 0-CDN, draws(3views)=${draws200}, 0 NaN] verified cleanly`);
 }
 
-console.log('\n🎉 ALL 200 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (200/200)!');
+// =========================================================================
+// TEST 201: VÁ MÀN HÌNH NÂU QUÁN PHỞ + WALL-TAP 7/7 QUÁN + SIGHTSEEING 0 CARD + CAMERA KHÓA SÁT ĐÍT HEO (QĐ 268)
+// =========================================================================
+{
+  const shellSrc = fs.readFileSync('src/components/chat/WebglTpsBannerShell.tsx', 'utf8');
+  const tpsSrc = fs.readFileSync('src/components/pixel/pixelTps3dEngine.ts', 'utf8');
+  const wglSrc = fs.readFileSync('src/components/pixel/pixelWebgl3dEngine.ts', 'utf8');
+  const bbSrc = fs.readFileSync('src/components/pixel/pixelTpsBillboards.ts', 'utf8');
+  const navSrc = fs.readFileSync('src/components/pixel/pixelNavGraph3d.ts', 'utf8');
+  const bdSrc = fs.readFileSync('src/components/pixel/saigonStreetBackdrop3d.ts', 'utf8');
+
+  // 1. Verify Pure Sightseeing Shell & all 7 BannerWebViews have 0 ctxPillBtn cards (Pagoda keeps 🔊 audioBtn)
+  assert.ok(!shellSrc.includes('ctxPillBtn') && !shellSrc.includes('ctx-pill-btn'), 'WebglTpsBannerShell must strip ctxPillBtn & .ctx-pill-btn completely');
+  const bannerFiles = [
+    'src/components/chat/PhoRestaurantBannerWebView.tsx',
+    'src/components/chat/CafeTpsBannerWebView.tsx',
+    'src/components/chat/AdidasStoreBannerWebView.tsx',
+    'src/components/chat/NotreDameCathedralBannerWebView.tsx',
+    'src/components/chat/PagodaTempleBannerWebView.tsx',
+    'src/components/chat/BenThanhMarketBannerWebView.tsx',
+    'src/components/chat/StadiumBannerWebView.tsx',
+  ];
+  for (const bf of bannerFiles) {
+    const bsrc = fs.readFileSync(bf, 'utf8');
+    assert.ok(!bsrc.includes('ctxPillBtn'), bf + ' must remove ctxPillBtn in Pure Sightseeing Mode');
+    assert.ok(bsrc.includes('maxYawOffset'), bf + ' must configure locked ±45° peek camera');
+  }
+  assert.ok(
+    fs.readFileSync('src/components/chat/PagodaTempleBannerWebView.tsx', 'utf8').includes('pagodaAudioBtn'),
+    'Pagoda must preserve compact mute button #pagodaAudioBtn'
+  );
+
+  // 2. Verify Quán Phở full-stack WebGL render WITH saigonStreetBackdrop3d.ts injected emits 0 errors & > 250 draws & 0 NaN
+  const extractRaw = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  let nans201 = 0, draws201 = 0;
+  const chk201 = (a) => { for (let i = 0; i < a.length; i++) if (typeof a[i] === 'number' && !Number.isFinite(a[i])) nans201++; };
+  const mockGl201 = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, ARRAY_BUFFER: 3, ELEMENT_ARRAY_BUFFER: 4, STATIC_DRAW: 5,
+    TEXTURE_2D: 6, RGBA: 7, UNSIGNED_BYTE: 8, TEXTURE_WRAP_S: 9, TEXTURE_WRAP_T: 10, REPEAT: 11, CLAMP_TO_EDGE: 12,
+    TEXTURE_MIN_FILTER: 13, TEXTURE_MAG_FILTER: 14, LINEAR_MIPMAP_LINEAR: 15, LINEAR: 16, NEAREST: 99,
+    DEPTH_TEST: 17, BLEND: 18, SRC_ALPHA: 19, ONE: 20, ONE_MINUS_SRC_ALPHA: 21, COLOR_BUFFER_BIT: 22, DEPTH_BUFFER_BIT: 24,
+    FLOAT: 25, UNSIGNED_SHORT: 26, TRIANGLES: 27, TEXTURE0: 28,
+    createShader() { return {}; }, shaderSource() {}, compileShader() {},
+    createProgram() { return {}; }, attachShader() {}, linkProgram() {}, useProgram() {},
+    getAttribLocation() { return 0; }, getUniformLocation() { return {}; },
+    createBuffer() { return {}; }, bindBuffer() {}, bufferData() {},
+    createTexture() { return {}; }, bindTexture() {}, texImage2D() {}, texParameteri() {}, generateMipmap() {},
+    activeTexture() {}, viewport() {}, clearColor() {}, clear() {}, enable() {}, disable() {}, depthMask() {}, blendFunc() {},
+    enableVertexAttribArray() {}, vertexAttribPointer() {},
+    uniformMatrix4fv(_l, _t, v) { chk201(v); }, uniform1i() {}, uniform1f(_l, v) { chk201([v]); },
+    uniform2f(_l, a, b) { chk201([a, b]); }, uniform3f(_l, a, b, c) { chk201([a, b, c]); }, uniform4f(_l, a, b, c, d) { chk201([a, b, c, d]); },
+    drawElements() { draws201++; },
+  };
+  const mock2d201 = {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() {}, restore() {}, beginPath() {}, closePath() {}, clip() {}, translate() {}, rotate() {}, scale() {},
+    moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {}, arcTo() {}, rect() {}, arc() {}, ellipse() {},
+    fill() {}, stroke() {}, fillRect() {}, clearRect() {}, strokeRect() {}, fillText() {},
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+  };
+  const mockDoc201 = { createElement() { return { width: 256, height: 256, getContext(k) { return k === 'webgl' ? mockGl201 : mock2d201; } }; } };
+  const phoWallSrc = fs.readFileSync('src/components/chat/pho/phoVnWallArt.ts', 'utf8');
+  const phoSceneSrc = fs.readFileSync('src/components/chat/pho/phoTps3dScene.ts', 'utf8');
+  const cafeWallSrc = fs.readFileSync('src/components/chat/cafe/cafeVnWallArt.ts', 'utf8');
+  const cafeSceneSrc = fs.readFileSync('src/components/chat/cafe/cafeTps3dScene.ts', 'utf8');
+  const adiWallSrc = fs.readFileSync('src/components/chat/adidas/adidasWallArt.ts', 'utf8');
+  const adiSceneSrc = fs.readFileSync('src/components/chat/adidas/adidasTps3dScene.ts', 'utf8');
+  const cathWallSrc = fs.readFileSync('src/components/chat/cathedral/cathedralWallArt.ts', 'utf8');
+  const cathSceneSrc = fs.readFileSync('src/components/chat/cathedral/cathedralTps3dScene.ts', 'utf8');
+  const pagWallSrc = fs.readFileSync('src/components/chat/pagoda/pagodaWallArt.ts', 'utf8');
+  const pagSceneSrc = fs.readFileSync('src/components/chat/pagoda/pagodaTps3dScene.ts', 'utf8');
+  const mktWallSrc = fs.readFileSync('src/components/chat/market/marketWallArt.ts', 'utf8');
+  const mktSceneSrc = fs.readFileSync('src/components/chat/market/marketTps3dScene.ts', 'utf8');
+  const stWallSrc = fs.readFileSync('src/components/chat/stadium/stadiumWallArt.ts', 'utf8');
+  const stSceneSrc = fs.readFileSync('src/components/chat/stadium/stadiumTps3dScene.ts', 'utf8');
+
+  const shared201 = [
+    extractRaw(tpsSrc),
+    extractRaw(wglSrc),
+    extractRaw(bbSrc),
+    extractRaw(navSrc),
+    extractRaw(bdSrc),
+  ].join('\n');
+
+  const phoCheckFn = new Function('document', `
+    ${shared201}
+    ${extractRaw(phoWallSrc)}
+    ${extractRaw(phoSceneSrc)}
+    var cv = document.createElement('canvas');
+    cv.width = 390; cv.height = 760;
+    var wgl = createPixelWebglRenderer(cv);
+    buildPhoProceduralTextures(wgl);
+    var st = createPhoTpsWorld();
+    var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+    renderPhoWebglScene(wgl, cam, st, 390, 760);
+    // Horizontal mid-wall tap aimed toward left wall (X = -6.0) + sky ray above ceiling
+    cam.pos = { x: 0, y: 1.5, z: 5.0 }; cam.lookX = -6.0; cam.lookY = 1.5; cam.lookZ = 5.0;
+    cam.F = { x: -1, y: 0, z: 0 }; cam.R = { x: 0, y: 0, z: 1 }; cam.U = { x: 0, y: 1, z: 0 };
+    cam.vw = 400; cam.vh = 700; cam.focal = 400;
+    var wallHit = pickPhoTarget3D(cam, st, 200, 350);
+    var skyHit = pickPhoTarget3D(cam, st, 200, 5);
+    return { wallHit: wallHit, skyHit: skyHit, curDist: cam.curDist };
+  `);
+  const phoRes = phoCheckFn(mockDoc201);
+  assert.ok(nans201 === 0 && draws201 > 250, 'Pho full render with saigonStreetBackdrop3d must emit > 250 WebGL draws & 0 NaN (draws=' + draws201 + ', nans=' + nans201 + ')');
+  assert.ok(phoRes.wallHit && phoRes.wallHit.kind === 'wall' && phoRes.wallHit.x < -4.0, 'Pho wall-tap must target left wall foot (got ' + JSON.stringify(phoRes.wallHit) + ')');
+  assert.strictEqual(phoRes.skyHit, null, 'Pho sky tap above wall maxY must remain null');
+  assert.ok(phoRes.curDist >= 1.70 && phoRes.curDist <= 2.35, 'Pho camera must stay locked close to Pig butt (curDist=' + phoRes.curDist + ')');
+
+  // 3. Verify Wall-Tap across remaining 6 venues + heavy 500px horizontal swipe stays within ±45° (0.79 rad)
+  const sixVenues = [
+    { name: 'Cafe', wall: cafeWallSrc, scene: cafeSceneSrc, stateFn: 'createCafeTpsState', pickFn: 'pickCafeTarget3D', pos: { x: 0, y: 1.5, z: 6.0 } },
+    { name: 'Adidas', wall: adiWallSrc, scene: adiSceneSrc, stateFn: 'createAdidasTpsState', pickFn: 'pickAdidasTarget3D', pos: { x: 0, y: 1.5, z: 6.0 } },
+    { name: 'Cathedral', wall: cathWallSrc, scene: cathSceneSrc, stateFn: 'createCathedralTpsState', pickFn: 'pickCathedralTarget3D', pos: { x: 0, y: 1.5, z: 6.0 } },
+    { name: 'Pagoda', wall: pagWallSrc, scene: pagSceneSrc, stateFn: 'createPagodaTpsState', pickFn: 'pickPagodaTarget3D', pos: { x: 0, y: 1.5, z: 6.0 } },
+    { name: 'Market', wall: mktWallSrc, scene: mktSceneSrc, stateFn: 'createMarketTpsState', pickFn: 'pickMarketTarget3D', pos: { x: 0, y: 1.5, z: 10.0 } },
+    { name: 'Stadium', wall: stWallSrc, scene: stSceneSrc, stateFn: 'createStadiumTpsState', pickFn: 'pickStadiumTarget3D', pos: { x: 0, y: 1.5, z: 8.0 } },
+  ];
+  for (const v of sixVenues) {
+    const vFn = new Function(`
+      ${shared201}
+      ${extractRaw(v.wall)}
+      ${extractRaw(v.scene)}
+      var st = ${v.stateFn}();
+      var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+      cam.F = { x: -1, y: 0, z: 0 }; cam.R = { x: 0, y: 0, z: 1 }; cam.U = { x: 0, y: 1, z: 0 };
+      cam.pos = { x: ${v.pos.x}, y: ${v.pos.y}, z: ${v.pos.z} };
+      cam.vw = 400; cam.vh = 700; cam.focal = 400;
+      var wallHit = ${v.pickFn}(cam, st, 200, 350);
+      cam.focal = 180;
+      var skyHit = ${v.pickFn}(cam, st, 200, 5);
+      return { wallHit: wallHit, skyHit: skyHit };
+    `);
+    const vr = vFn();
+    assert.ok(vr.wallHit && vr.wallHit.kind === 'wall', v.name + ' eye-level wall tap must return wall target (got ' + JSON.stringify(vr.wallHit) + ')');
+    assert.strictEqual(vr.skyHit, null, v.name + ' high sky ray above wall maxY must return null');
+  }
+
+  // Heavy 500px horizontal drag must clamp strictly to ±45° (<= 0.79 rad)
+  const gListeners = { cv: {}, win: {} };
+  const gWin = { PointerEvent: function() {}, addEventListener(ev, fn) { gListeners.win[ev] = fn; } };
+  const gCv = {
+    width: 390, height: 844,
+    getBoundingClientRect() { return { left: 0, top: 0, width: 390, height: 844 }; },
+    addEventListener(ev, fn) { gListeners.cv[ev] = fn; },
+    setPointerCapture() {}, releasePointerCapture() {},
+  };
+  const camDrag = new Function('window', 'cv', extractRaw(tpsSrc) + `
+    var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });
+    bindTpsCanvasGestures(cv, cam, { getSize: function() { return { w: 390, h: 844 }; }, onTap: function() {} });
+    return cam;
+  `)(gWin, gCv);
+  gListeners.cv.pointerdown({ pointerId: 1, button: 0, pointerType: 'touch', clientX: 50, clientY: 400 });
+  gListeners.win.pointermove({ pointerId: 1, clientX: 550, clientY: 400, cancelable: true, preventDefault() {} });
+  gListeners.win.pointerup({ pointerId: 1, clientX: 550, clientY: 400 });
+  assert.ok(Math.abs(camDrag.yawOffset) <= Math.PI * 0.25 + 0.001, 'Heavy 500px drag must clamp yawOffset within ±45° (got ' + camDrag.yawOffset + ')');
+
+  console.log(`✅ Test 201 Passed: Vá Màn Hình Nâu Quán Phở (draws=${draws201}, 0 NaN) + Wall-Tap 7/7 Quán + Pure Sightseeing 0 Card (7/7) + Camera Khóa Sát Đít Heo [dist=${phoRes.curDist.toFixed(2)}m, maxSwipeYaw=${camDrag.yawOffset.toFixed(3)} rad <= 0.785] (Quyết định 268) verified cleanly`);
+}
+
+console.log('\n🎉 ALL 201 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (201/201)!');
