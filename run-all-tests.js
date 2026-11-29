@@ -11151,4 +11151,149 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 204 Passed: Banner Khám Phá QĐ 271 (minPigX=${leftClamp.x}, maxPigX=${rightClamp.x}, minVehX=${minVehX.toFixed(1)}, rightSignTraffic=${sawVehiclePastRightSign}, pedY=${pedClamp.y}, basonY=${basonClamp.y}, rectDraws=${rectDraws204}, 0 NaN — Quyết định 271) verified cleanly`);
 }
 
-console.log('\n🎉 ALL 204 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (204/204)!');
+// =========================================================================
+// TEST 205: KHÉP KÍN 100% SVĐ TRỐNG ĐỒNG FIFA 2 TẦNG 360°, HẠ TRẦN HẦM <= 3.26M, BỌC TRẦN SẢNH VIP & CHUẨN HÓA ĐI BỘ LỐI ĐI VÀNG (QĐ 272)
+// =========================================================================
+{
+  const dec205 = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const spec205 = fs.readFileSync('docs/TPS_3D_OPEN_WORLD_SPEC.md', 'utf8');
+  assert.ok(dec205.includes('Quyết định 272') && spec205.includes('QĐ 272'), 'Docs must sync Quyết định 272');
+
+  const tpsSrc = fs.readFileSync('src/components/pixel/pixelTps3dEngine.ts', 'utf8');
+  const wglSrc = fs.readFileSync('src/components/pixel/pixelWebgl3dEngine.ts', 'utf8');
+  const bbSrc = fs.readFileSync('src/components/pixel/pixelTpsBillboards.ts', 'utf8');
+  const navSrc = fs.readFileSync('src/components/pixel/pixelNavGraph3d.ts', 'utf8');
+  const bdSrc = fs.readFileSync('src/components/pixel/saigonStreetBackdrop3d.ts', 'utf8');
+  const stWallSrc = fs.readFileSync('src/components/chat/stadium/stadiumWallArt.ts', 'utf8');
+  const stSceneSrc = fs.readFileSync('src/components/chat/stadium/stadiumTps3dScene.ts', 'utf8');
+  const extractRaw = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+
+  let nans205 = 0;
+  const chk205 = (a) => { for (let i = 0; i < a.length; i++) if (typeof a[i] === 'number' && !Number.isFinite(a[i])) nans205++; };
+  const mockGl205 = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, ARRAY_BUFFER: 3, ELEMENT_ARRAY_BUFFER: 4, STATIC_DRAW: 5,
+    TEXTURE_2D: 6, RGBA: 7, UNSIGNED_BYTE: 8, TEXTURE_WRAP_S: 9, TEXTURE_WRAP_T: 10, REPEAT: 11, CLAMP_TO_EDGE: 12,
+    TEXTURE_MIN_FILTER: 13, TEXTURE_MAG_FILTER: 14, LINEAR_MIPMAP_LINEAR: 15, LINEAR: 16, NEAREST: 99,
+    DEPTH_TEST: 17, BLEND: 18, SRC_ALPHA: 19, ONE: 20, ONE_MINUS_SRC_ALPHA: 21, COLOR_BUFFER_BIT: 22, DEPTH_BUFFER_BIT: 24,
+    FLOAT: 25, UNSIGNED_SHORT: 26, TRIANGLES: 27, TEXTURE0: 28,
+    createShader() { return {}; }, shaderSource() {}, compileShader() {},
+    createProgram() { return {}; }, attachShader() {}, linkProgram() {}, useProgram() {},
+    getAttribLocation() { return 0; }, getUniformLocation() { return {}; },
+    createBuffer() { return {}; }, bindBuffer() {}, bufferData() {},
+    createTexture() { return {}; }, bindTexture() {}, texImage2D() {}, texParameteri() {}, generateMipmap() {},
+    activeTexture() {}, viewport() {}, clearColor() {}, clear() {}, enable() {}, disable() {}, depthMask() {}, blendFunc() {},
+    enableVertexAttribArray() {}, vertexAttribPointer() {},
+    uniformMatrix4fv(_l, _t, v) { chk205(v); }, uniform1i() {}, uniform1f(_l, v) { chk205([v]); },
+    uniform2f(_l, a, b) { chk205([a, b]); }, uniform3f(_l, a, b, c) { chk205([a, b, c]); }, uniform4f(_l, a, b, c, d) { chk205([a, b, c, d]); },
+    drawElements() {},
+  };
+  const mock2d205 = {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() {}, restore() {}, beginPath() {}, closePath() {}, clip() {}, translate() {}, rotate() {}, scale() {},
+    moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {}, arcTo() {}, rect() {}, arc() {}, ellipse() {},
+    fill() {}, stroke() {}, fillRect() {}, clearRect() {}, strokeRect() {}, fillText() {},
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+  };
+  const mockDoc205 = { createElement() { return { width: 256, height: 256, getContext(k) { return k === 'webgl' ? mockGl205 : mock2d205; } }; } };
+
+  const res205 = new Function('document', `
+    ${[extractRaw(tpsSrc), extractRaw(wglSrc), extractRaw(bbSrc), extractRaw(navSrc), extractRaw(bdSrc)].join('\n')}
+    ${extractRaw(stWallSrc)}
+    ${extractRaw(stSceneSrc)}
+    var cv = document.createElement('canvas'); cv.width = 390; cv.height = 760;
+    var wgl = createPixelWebglRenderer(cv);
+    var calls = [];
+    var origDm = wgl.drawMesh;
+    wgl.drawMesh = function(mesh, tex, x, y, z, rx, ry, rz, sx, sy, sz, opts) {
+      calls.push({ mesh: mesh, tex: tex, x: x, y: y, z: z, ry: ry, sx: sx, sy: sy, sz: sz });
+      return origDm.apply(wgl, arguments);
+    };
+    buildStadiumProceduralTextures(wgl);
+    var st = createStadiumTpsState();
+    var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
+    st.pig.x = 0.0; st.pig.y = 3.4; st.pig.z = 27.5;
+    renderStadiumWebglScene(wgl, cam, st, 390, 760);
+
+    // 1. Kiểm tra không có mái hầm nào trồi >= 3.28m dưới sàn stands_south, và không có trần tunnel thò ra Z > 39.5
+    var maxTunnelRoofTop = 0, maxTunnelRoofZ = 0;
+    var hasVipRoof = false, hasSouthTier2 = false, cornerSteppedCount = 0, skySkylineTop = 0;
+    for (var i = 0; i < calls.length; i++) {
+      var c = calls[i];
+      if (c.tex === 'lockerWall' && c.sy <= 0.18 && c.y < 3.6 && Math.abs(c.x) <= 15.0 && c.z >= 0 && c.z <= 44.0) {
+        var topY = c.y + c.sy * 0.5;
+        if (topY > maxTunnelRoofTop) maxTunnelRoofTop = topY;
+        var endZ = c.z + c.sz * 0.5;
+        if (endZ > maxTunnelRoofZ) maxTunnelRoofZ = endZ;
+      }
+      if (c.tex === 'lockerWall' && Math.abs(c.x - 11.75) < 0.2 && Math.abs(c.y - 6.72) < 0.2) hasVipRoof = true;
+      if (c.mesh === 'steppedStandBank' && Math.abs(c.z - 25.5) < 0.2 && c.y > 6.5) hasSouthTier2 = true;
+      if (c.mesh === 'steppedStandBank' && Math.abs(Math.abs(c.ry) - Math.PI * 0.75) < 0.1 || (c.mesh === 'steppedStandBank' && Math.abs(Math.abs(c.ry) - Math.PI * 0.25) < 0.1)) cornerSteppedCount++;
+      if (c.tex === 'sgSkylineNight') {
+        var stp = c.y + c.sy * 0.5;
+        if (stp > skySkylineTop) skySkylineTop = stp;
+      }
+    }
+
+    // 2. Kiểm tra vá khe rơi độ cao Y & khóa không trồi ra ngoài sàn sau Nam (Z < 25.6 ngoài VIP & Vomitory)
+    var surfSeam = getStadiumSurfaceY(6.5, 24.5, 2.25);
+    var outBackClamp = clampStadiumWalkPos(st, -10.0, 22.0, 3.4);
+    var cornerClamp = clampStadiumWalkPos(st, -34.5, 26.0, 3.4);
+
+    // 3. Kiểm tra đi từ stands_south -> trophy_vip qua đúng cửa vòm Z=25.5 & leo ghế Khán Đài Nam hàng 4 qua cầu thang vàng
+    st.pig.x = -12.0; st.pig.y = 3.4; st.pig.z = 27.4; st.pig.walking = false; st.pig.seated = false;
+    planStadiumRealtimePath(st, 11.2, 3.4, 21.5, { targetKind: 'floor' });
+    var vipDoorPass = false;
+    for (var s = 0; s < st.pig.waypoints.length; s++) {
+      if (Math.abs(st.pig.waypoints[s].x - 11.2) < 1.5 && st.pig.waypoints[s].z <= 26.5) vipDoorPass = true;
+    }
+    for (var k = 0; k < 500; k++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var vipArrived = Math.abs(st.pig.x - 11.2) < 0.5 && Math.abs(st.pig.z - 21.5) < 0.5 && st.pig.y >= 3.35;
+
+    var southUpperSeat = null;
+    for (var si = 0; si < st.stools.length; si++) {
+      if (st.stools[si].stand === 'south' && st.stools[si].y > 4.5 && st.stools[si].x < 0) southUpperSeat = st.stools[si];
+    }
+    planStadiumRealtimePath(st, southUpperSeat.x, southUpperSeat.y, southUpperSeat.z, { targetKind: 'seat', seatChairId: southUpperSeat.id });
+    var usedYellowAisle = false;
+    for (var w = 0; w < st.pig.waypoints.length; w++) {
+      var wp = st.pig.waypoints[w];
+      if (Math.abs(Math.abs(wp.x) - 5.0) < 0.5 || Math.abs(Math.abs(wp.x) - 16.0) < 0.5) usedYellowAisle = true;
+    }
+    for (var m = 0; m < 600; m++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var southUpperSeated = !!(st.pig.seated && Math.abs(st.pig.y - southUpperSeat.y) < 0.05);
+
+    return {
+      maxTunnelRoofTop: maxTunnelRoofTop,
+      maxTunnelRoofZ: maxTunnelRoofZ,
+      hasVipRoof: hasVipRoof,
+      hasSouthTier2: hasSouthTier2,
+      cornerSteppedCount: cornerSteppedCount,
+      skySkylineTop: skySkylineTop,
+      surfSeam: surfSeam,
+      outBackClampZ: outBackClamp.z,
+      cornerClampSum: (-cornerClamp.x - 25.2) + (39.2 - cornerClamp.z),
+      vipDoorPass: vipDoorPass,
+      vipArrived: vipArrived,
+      usedYellowAisle: usedYellowAisle,
+      southUpperSeated: southUpperSeated
+    };
+  `)(mockDoc205);
+
+  assert.ok(res205.maxTunnelRoofTop <= 3.27, 'All underground ceilings must stay <= 3.27m below stands_south concrete 3.28m (got ' + res205.maxTunnelRoofTop + ')');
+  assert.ok(res205.maxTunnelRoofZ <= 39.35, 'Player tunnel ceiling must stop at Z <= 39.35m (got ' + res205.maxTunnelRoofZ + ')');
+  assert.strictEqual(res205.hasVipRoof, true, 'Trophy VIP room must have enclosed ceiling Y=6.72m');
+  assert.strictEqual(res205.hasSouthTier2, true, 'South Stand must have Tier 2 steppedStandBank enclosing bowl');
+  assert.ok(res205.cornerSteppedCount >= 8, 'All 4 stadium corners Tier 1+2 must be enclosed (got ' + res205.cornerSteppedCount + ')');
+  assert.ok(res205.skySkylineTop <= 8.5, 'External Skyline must stay well below enclosed stadium outer wall 13.8m (got ' + res205.skySkylineTop + ')');
+  assert.ok(res205.surfSeam >= 3.3, 'Walking across Vomitory/VIP edge must NEVER drop to 0.0 (got ' + res205.surfSeam + ')');
+  assert.ok(res205.outBackClampZ >= 25.8, 'Pig must NOT clip behind South wall outside VIP/Vomitory (got z=' + res205.outBackClampZ + ')');
+  assert.ok(res205.cornerClampSum <= 19.3, 'Pig must stay inside chamfered corner walls (got sum=' + res205.cornerClampSum + ')');
+  assert.strictEqual(res205.vipDoorPass && res205.vipArrived, true, 'Pig must enter Trophy VIP through Z=25.5 archway and stay at Y=3.4');
+  assert.strictEqual(res205.usedYellowAisle && res205.southUpperSeated, true, 'Climbing stand rows must route through nearest yellow aisle and sit cleanly');
+  assert.strictEqual(nans205, 0, 'Stadium QĐ 272 enclosed bowl render must emit 0 NaN values');
+
+  console.log(`✅ Test 205 Passed: SVĐ Khép Kín 360° QĐ 272 (tunnelRoofTop=${res205.maxTunnelRoofTop.toFixed(2)}m, tunnelEndZ=${res205.maxTunnelRoofZ.toFixed(2)}, vipRoof=${res205.hasVipRoof}, southT2=${res205.hasSouthTier2}, corners=${res205.cornerSteppedCount}, skyTop=${res205.skySkylineTop.toFixed(2)}m, aisleSeated=${res205.southUpperSeated}, 0 NaN) verified cleanly`);
+}
+
+console.log('\n🎉 ALL 205 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (205/205)!');
