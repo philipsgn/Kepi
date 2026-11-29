@@ -11793,6 +11793,163 @@ function buildAdidasProceduralTextures(wgl) {
     wgl.registerTextureCanvas('vnCollectionSign', vc2, false);
   })();
 
+  // 17c. Bộ 6 Tranh & Hộp Đèn LED Model Cầu Thủ Bóng Đá Pixel-Art Sắc Nét + 3 Texture Kệ Dày Đặc (QĐ 263)
+  (function() {
+    function drawFootballPlayerPixelModel(g, cx, cy, u, cfg) {
+      function px(ox, oy, w, h, col) {
+        g.fillStyle = col;
+        g.fillRect(Math.round(cx + ox * u), Math.round(cy + oy * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
+      }
+      var kit = cfg.kit || '#DC2626';
+      var shortCol = cfg.shortCol || '#111827';
+      var stripe = cfg.stripe || '#FFFBF1';
+      var skin = cfg.skin || '#FDBA74';
+      var hair = cfg.hair || '#1C1917';
+      var pose = cfg.pose || 'volley';
+
+      // Đổ bóng sân cỏ dưới chân
+      g.fillStyle = 'rgba(0,0,0,0.28)';
+      g.beginPath(); g.ellipse(cx, cy + 28 * u, 16 * u, 4 * u, 0, 0, Math.PI * 2); g.fill();
+
+      // Hai chân + Tất cao 3 sọc + Giày đinh Predator/F50 chi tiết từng pixel
+      if (pose === 'dive') {
+        px(-20, 6, 12, 5, shortCol); px(-28, 8, 9, 4, skin);
+        px(-35, 7, 8, 5, '#FFFBF1'); px(-36, 11, 9, 3, '#111827');
+        px(10, 4, 12, 5, shortCol); px(20, 5, 9, 4, skin);
+        px(27, 4, 8, 5, '#FFFBF1'); px(28, 8, 9, 3, '#111827');
+      } else {
+        var kLift = pose === 'volley' ? -7 : -3;
+        px(-7, 6, 6, 9, shortCol); px(-7, 8, 1, 7, stripe); px(-5, 8, 1, 7, stripe);
+        px(-7, 15, 5, 10, '#FFFBF1'); px(-7, 16, 5, 2, kit);
+        px(-8, 25, 8, 4, '#111827'); px(-7, 26, 4, 2, stripe);
+        px(1, 6 + kLift * 0.4, 6, 9, shortCol); px(5, 8 + kLift * 0.4, 1, 7, stripe);
+        px(2, 15 + kLift, 5, 9, '#FFFBF1'); px(2, 16 + kLift, 5, 2, kit);
+        px(1, 24 + kLift, 9, 4, kit); px(3, 25 + kLift, 4, 2, '#FACC15');
+        px(1, 28 + kLift, 8, 1, '#FFFFFF');
+      }
+
+      // Thân áo đấu 3 sọc + Số áo trước/sau + Tay vung
+      px(-10, -14, 20, 21, '#111827');
+      px(-9, -13, 18, 19, kit);
+      px(-13, -12, 4, 10, kit); px(-12, -12, 1, 8, stripe);
+      px(9, -12, 4, 10, kit);  px(11, -12, 1, 8, stripe);
+      // Cẳng tay & găng tay nếu là GK
+      px(-14, -2, 4, 7, skin); px(10, -3, 4, 7, skin);
+      if (cfg.gkGloves) {
+        px(-16, 2, 5, 6, '#FACC15'); px(11, -8, 5, 6, '#FACC15');
+      }
+      // Logo 3 sọc ngực & số áo
+      px(-7, -10, 4, 3, stripe);
+      g.fillStyle = cfg.numCol || '#FDE047';
+      g.font = 'bold ' + Math.round(10 * u) + 'px monospace';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(cfg.num || '10', cx, cy - 1 * u);
+
+      // Cổ + Đầu + Tóc + Mắt/Mũi/Miệng cười sắc nét
+      px(-3, -17, 6, 3, skin);
+      px(-7, -30, 14, 13, '#111827');
+      px(-6, -29, 12, 11, skin);
+      px(-7, -32, 14, 5, hair); px(-7, -29, 3, 4, hair); px(4, -29, 3, 4, hair);
+      px(-4, -25, 2, 3, '#111827'); px(2, -25, 2, 3, '#111827');
+      px(-4, -22, 2, 1, '#FB7185'); px(2, -22, 2, 1, '#FB7185');
+      px(-2, -20, 4, 1, '#7C2D12');
+
+      // Quả bóng World Cup / Cúp / Nón lá
+      var bx = pose === 'dive' ? 16 * u : 14 * u;
+      var by = pose === 'dive' ? -10 * u : 14 * u;
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(cx + bx, cy + by, 5.2 * u, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#0F172A'; g.lineWidth = Math.max(1.5, u); g.stroke();
+      g.fillStyle = '#0F172A'; g.beginPath(); g.arc(cx + bx, cy + by, 2.0 * u, 0, Math.PI * 2); g.fill();
+    }
+
+    function mkModelPoster(key, bg1, bg2, title, sub, cfg) {
+      var c = mkCanvas(512, 256), g = c.getContext('2d');
+      var grd = g.createLinearGradient(0, 0, 512, 256);
+      grd.addColorStop(0, bg1); grd.addColorStop(1, bg2);
+      g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
+      g.fillStyle = 'rgba(255,255,255,0.08)';
+      for (var st = -1; st <= 1; st++) {
+        g.beginPath(); g.moveTo(40 + st * 48, 256); g.lineTo(74 + st * 48, 256);
+        g.lineTo(190 + st * 48, 0); g.lineTo(156 + st * 48, 0); g.closePath(); g.fill();
+      }
+      drawAdidasPerfLogo2D(g, 68, 54, 16, '#FACC15');
+      drawFootballPlayerPixelModel(g, 368, 138, 3.3, cfg);
+      g.fillStyle = '#FFFFFF'; g.font = 'bold 28px monospace'; g.textAlign = 'left';
+      g.fillText(title, 34, 134);
+      g.fillStyle = '#FDE047'; g.font = 'bold 17px monospace';
+      g.fillText(sub, 34, 174);
+      g.fillStyle = '#4ADE80'; g.font = 'bold 14px monospace';
+      g.fillText('★ ADIDAS FOOTBALL PRO SERIES ★', 34, 214);
+      g.strokeStyle = '#F4B93B'; g.lineWidth = 8; g.strokeRect(4, 4, 504, 248);
+      wgl.registerTextureCanvas(key, c, false, true);
+    }
+
+    mkModelPoster('playerModelStrikerTex',   '#450A0A', '#0F172A', 'PREDATOR #10', 'VOLLEY CHÍNH XÁC',        { kit: '#DC2626', stripe: '#FFFBF1', shortCol: '#111827', num: '10', hair: '#1C1917', pose: 'volley' });
+    mkModelPoster('playerModelWingerTex',    '#1E3A8A', '#0F172A', 'F50 SPEED #7', 'BỨT TỐC ĐƯỜNG BIÊN',     { kit: '#FFFBF1', stripe: '#111827', shortCol: '#1D4ED8', num: '7',  numCol: '#DC2626', hair: '#451A03', pose: 'run' });
+    mkModelPoster('playerModelKeeperTex',    '#064E3B', '#090D16', 'GK PRO #1',    'CỨU THUA XUẤT THẦN',     { kit: '#16A34A', stripe: '#FACC15', shortCol: '#0F172A', num: '1',  hair: '#111827', pose: 'dive', gkGloves: true });
+    mkModelPoster('playerModelVnCaptainTex', '#7F1D1D', '#991B1B', 'VIỆT NAM #10', 'VÔ ĐỊCH × 3 SỌC',       { kit: '#DA251D', stripe: '#FDE047', shortCol: '#991B1B', num: '10', numCol: '#FDE047', hair: '#1C1917', pose: 'volley' });
+    mkModelPoster('playerModelMidfieldTex',  '#312E81', '#0F172A', 'COPA PURE #19','NHẠC TRƯỞNG SÂN CỎ',     { kit: '#2563EB', stripe: '#FFFBF1', shortCol: '#0F172A', num: '19', numCol: '#FDE047', hair: '#292524', pose: 'run' });
+    mkModelPoster('playerModelFreestyleTex', '#3F2719', '#181B22', 'ORIGINALS VIP','JOGGER + SAMBA OG',      { kit: '#111827', stripe: '#FFFFFF', shortCol: '#334155', num: '88', numCol: '#4ADE80', hair: '#1E293B', pose: 'volley' });
+
+    // Kệ tháp hộp giày xếp chồng (shoeboxStackTex)
+    var sb2 = mkCanvas(256, 256), sbg2 = sb2.getContext('2d');
+    sbg2.fillStyle = '#3B2314'; sbg2.fillRect(0, 0, 256, 256);
+    var boxCols = ['#1D4ED8', '#111827', '#EA580C', '#0F766E'];
+    for (var br = 0; br < 4; br++) {
+      for (var bc = 0; bc < 3; bc++) {
+        var bx = 10 + bc * 80, by = 14 + br * 60;
+        sbg2.fillStyle = boxCols[(br + bc) % boxCols.length];
+        sbg2.fillRect(bx, by, 72, 50);
+        sbg2.strokeStyle = '#FFFBF1'; sbg2.lineWidth = 2; sbg2.strokeRect(bx, by, 72, 50);
+        sbg2.fillStyle = '#FFFBF1'; sbg2.fillRect(bx + 8, by + 18, 56, 6);
+        sbg2.fillStyle = '#FACC15'; sbg2.font = 'bold 11px monospace'; sbg2.fillText('SZ 41-43', bx + 12, by + 40);
+      }
+    }
+    wgl.registerTextureCanvas('shoeboxStackTex', sb2, false, true);
+
+    // Tường Pegboard treo chi chít nón, balo, túi chéo, vớ cao cổ (capBagPegboardTex)
+    var pb = mkCanvas(512, 256), pbg = pb.getContext('2d');
+    pbg.fillStyle = '#E2D4BC'; pbg.fillRect(0, 0, 512, 256);
+    pbg.fillStyle = '#9C8A6E';
+    for (var hy = 16; hy < 246; hy += 20) {
+      for (var hx = 16; hx < 498; hx += 20) pbg.fillRect(hx, hy, 3, 3);
+    }
+    pbg.fillStyle = '#181B22'; pbg.fillRect(10, 10, 492, 34);
+    pbg.fillStyle = '#FDE047'; pbg.font = 'bold 20px monospace'; pbg.textAlign = 'center';
+    pbg.fillText('★ PEGBOARD PHỤ KIỆN: NÓN · BALO · TÚI CHÉO · VỚ ★', 256, 33);
+    var pCols = ['#111827', '#DC2626', '#1D4ED8', '#0F766E', '#78350F', '#EAB308'];
+    for (var pi = 0; pi < 6; pi++) {
+      var px2 = 48 + pi * 82;
+      // Hàng trên: Nón lưỡi trai 3 sọc
+      pbg.fillStyle = pCols[pi]; pbg.fillRect(px2 - 22, 62, 44, 24);
+      pbg.fillStyle = '#2B180E'; pbg.fillRect(px2 - 14, 86, 42, 7);
+      pbg.fillStyle = '#FFFFFF'; pbg.fillRect(px2 - 6, 66, 12, 5);
+      // Hàng giữa: Balo / Túi chéo
+      pbg.fillStyle = pCols[(pi + 2) % 6]; pbg.fillRect(px2 - 22, 112, 44, 58);
+      pbg.strokeStyle = '#111827'; pbg.lineWidth = 2; pbg.strokeRect(px2 - 22, 112, 44, 58);
+      pbg.fillStyle = '#FFFFFF'; pbg.fillRect(px2 - 14, 126, 28, 4); pbg.fillRect(px2 - 14, 134, 28, 4);
+      // Hàng dưới: Vớ cao cổ & Bình nước
+      pbg.fillStyle = '#FFFBF1'; pbg.fillRect(px2 - 18, 188, 14, 46);
+      pbg.fillStyle = pCols[pi]; pbg.fillRect(px2 - 18, 194, 14, 7);
+      pbg.fillStyle = '#38BDF8'; pbg.fillRect(px2 + 8, 192, 14, 42);
+    }
+    wgl.registerTextureCanvas('capBagPegboardTex', pb, false, true);
+
+    // Kệ Tủ Kính LED 4 tầng trưng bày sneaker & đồ gấp (vitrineShelvesTex)
+    var vt = mkCanvas(512, 256), vtg = vt.getContext('2d');
+    vtg.fillStyle = '#141822'; vtg.fillRect(0, 0, 512, 256);
+    vtg.strokeStyle = '#38BDF8'; vtg.lineWidth = 6; vtg.strokeRect(4, 4, 504, 248);
+    for (var sh = 0; sh < 3; sh++) {
+      var sy = 76 + sh * 78;
+      vtg.fillStyle = '#E0F2FE'; vtg.fillRect(14, sy, 484, 5);
+      for (var si = 0; si < 5; si++) {
+        var sx = 58 + si * 98;
+        drawPixelSneakerIcon(vtg, sx, sy - 22, 58, 36, pCols[(sh + si) % 4], '#FFFBF1', '#D9A05B');
+      }
+    }
+    wgl.registerTextureCanvas('vitrineShelvesTex', vt, false, true);
+  })();
+
   // 18. Đăng ký 4 bộ trang phục Chú Heo 24×20 (gl.NEAREST)
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl, ['adidas_jacket', 'adidas_polo', 'adidas_jogger', 'adidas_kit']);
@@ -11961,9 +12118,9 @@ var ADIDAS_NAV_GRAPH = {
     }
   ],
   camBoxes: [
-    // Vách mặt sau/hông lỗ cầu thang Tầng 1 & vách ngăn kín bên cạnh lỗ thang
+    // Vách mặt sau/hông gầm cầu thang Tầng 1 (dưới trần Tầng 2 y <= 3.35, không nhô qua lan can Tầng 2)
     { x1: -10.0, y1: 0.0, z1: 12.75, x2: -7.25, y2: 3.35, z2: 14.05 },
-    { x1: -7.55, y1: 0.0, z1: 8.00,  x2: -7.22, y2: 4.25, z2: 12.85 },
+    { x1: -7.55, y1: 0.0, z1: 10.20, x2: -7.22, y2: 3.35, z2: 12.85 },
     // Trụ cột dày mặt tiền Z = 0 giữa 2 cửa sổ & 3 vòm Tầng 2
     { x1: -9.95, y1: 0.0, z1: -0.20, x2: -7.60, y2: 7.80, z2: 0.15 },
     { x1: -3.20, y1: 0.0, z1: -0.20, x2: -1.45, y2: 7.80, z2: 0.15 },
@@ -12029,183 +12186,116 @@ function getAdidasObstacles(floorY) {
   if (typeof floorY === 'number' && floorY >= 1.9) {
     return [
       // Khóa chặt 3 mặt lỗ cầu thang Tầng 2 (chừa chiếu nghỉ phía Bắc Z >= 12.8)
-      { id: 'f2_hole_right', x1: -7.55, z1: 7.90, x2: -7.25, z2: 12.75 },
-      { id: 'f2_hole_front', x1: -9.85, z1: 7.80, x2: -7.25, z2: 8.15  },
-      // Gian 17: Giá chữ A Polo & Giá tròn 360° Tầng 2
-      { id: 'f2_aframe_polo', x1: -4.20, z1: 2.60, x2: -2.20, z2: 4.40 },
-      { id: 'f2_round_1',     x1: -0.60, z1: 3.60, x2: 1.20,  z2: 5.40 },
-      // Gian 18: Sào kép Jogger & Giá tròn 360° thứ 2
-      { id: 'f2_jogger_rack', x1: -6.20, z1: 5.20, x2: -4.40, z2: 7.80 },
-      { id: 'f2_round_2',     x1: -4.20, z1: 10.20, x2: -2.40, z2: 12.00 },
-      // Gian 19: Khu SALE OUTLET -50% Tầng 2
-      { id: 'f2_sale_island', x1: -1.60, z1: 9.20, x2: 1.40,  z2: 11.20 },
-      // Gian 20: Kệ BST Việt Nam × 3 Sọc (Tường Tây Tầng 2)
-      { id: 'f2_vn_col',      x1: -9.95, z1: 1.60, x2: -8.65, z2: 6.80  },
-      // Gian 21: Quầy Thu Ngân POS Tầng 2 & Kệ Hộp Giày Samba
-      { id: 'f2_pos',         x1: 3.20,  z1: 4.20, x2: 5.95,  z2: 9.60  },
-      // Gian 22: 2 Mannequin Cửa Sổ Vòm Tầng 2
-      { id: 'f2_man_l',       x1: -6.60, z1: 1.20, x2: -5.70, z2: 2.10  },
-      { id: 'f2_man_r',       x1: 1.80,  z1: 1.20, x2: 2.70,  z2: 2.10  }
+      { id: 'f2_hole_right',   x1: -7.55, z1: 7.90,  x2: -7.25, z2: 12.75 },
+      { id: 'f2_hole_front',   x1: -9.85, z1: 7.80,  x2: -7.25, z2: 8.15  },
+      // Tường Tây Tầng 2: Tủ BST Việt Nam × 3 Sọc mở rộng
+      { id: 'f2_vn_col',       x1: -9.95, z1: 1.50,  x2: -8.65, z2: 6.80  },
+      // Mannequin cửa sổ vòm Tầng 2
+      { id: 'f2_man_l',        x1: -6.60, z1: 1.15,  x2: -5.70, z2: 2.05  },
+      { id: 'f2_man_r',        x1:  1.80, z1: 1.15,  x2:  2.70, z2: 2.05  },
+      // Sào đôi Polo, Đảo gấp áo, Tủ kính Retro Sneaker & Giá tròn 360° #1
+      { id: 'f2_aframe_polo',  x1: -4.40, z1: 2.50,  x2: -2.20, z2: 4.10  },
+      { id: 'f2_fold_center',  x1: -6.40, z1: 5.00,  x2: -4.60, z2: 6.60  },
+      { id: 'f2_shoe_tower',   x1: -4.20, z1: 5.40,  x2: -2.50, z2: 6.80  },
+      { id: 'f2_round_1',      x1: -0.80, z1: 3.00,  x2:  1.00, z2: 4.80  },
+      // Standee Model #19, Pegboard Tầng 2, Sào Jogger & Giá tròn 360° #2
+      { id: 'f2_standee_19',   x1:  1.20, z1: 5.60,  x2:  2.10, z2: 6.50  },
+      { id: 'f2_pegboard_u',   x1: -1.50, z1: 6.40,  x2:  0.40, z2: 7.70  },
+      { id: 'f2_jogger_rack',  x1: -6.40, z1: 8.20,  x2: -4.80, z2: 10.60 },
+      { id: 'f2_round_2',      x1: -4.10, z1: 10.80, x2: -2.30, z2: 12.50 },
+      // Khu SALE OUTLET -50% đôi + Standee Freestyle + POS Lầu 2 + Tủ kính Samba
+      { id: 'f2_sale_island',  x1: -1.60, z1: 9.20,  x2:  1.10, z2: 11.20 },
+      { id: 'f2_standee_free', x1: -0.40, z1: 11.80, x2:  1.20, z2: 12.80 },
+      { id: 'f2_pos',          x1:  3.20, z1: 4.20,  x2:  5.95, z2: 9.60  },
+      { id: 'f2_vitrine_pos',  x1:  3.60, z1: 10.60, x2:  5.60, z2: 12.20 }
     ];
   }
   return [
-    // Gian 1: Sneaker Wall LED trái rút gọn phía trước (nhường chân thang Z=8.0)
-    { id: 'sneaker_wall',   x1: -9.95, z1: 1.30,  x2: -8.65, z2: 7.05  },
-    // Khối gầm cầu thang Tầng 1 (chặn đi vòng sau & cạnh hông cầu thang)
-    { id: 'f1_stair_back',  x1: -9.95, z1: 12.85, x2: -7.25, z2: 14.00 },
-    { id: 'f1_stair_side',  x1: -7.55, z1: 8.20,  x2: -7.25, z2: 12.85 },
-    // Gian 2: Đảo Running Ultraboost
-    { id: 'ultra_island',   x1: -6.20, z1: 4.60,  x2: -4.00, z2: 6.40  },
-    // Gian 3: Đảo Predator Trung Tâm
-    { id: 'pred_island',    x1: -1.40, z1: 5.20,  x2: 1.40,  z2: 7.40  },
-    // Gian 4: Đảo & Giá Áo Polo Cổ Bẻ 3 Sọc (Tầng 1)
-    { id: 'polo_island',    x1: 2.20,  z1: 5.40,  x2: 4.00,  z2: 7.50  },
-    { id: 'polo_wall',      x1: 4.75,  z1: 5.40,  x2: 5.95,  z2: 7.40  },
-    // Gian 5: Đảo Quần Jogger & Track Pants (cách cầu thang 1.45m)
-    { id: 'jogger_rack',    x1: -5.80, z1: 10.40, x2: -3.60, z2: 12.20 },
-    // Gian 6: Giá Áo Khoác Firebird & Hoodie
-    { id: 'jacket_rack',    x1: 4.65,  z1: 11.80, x2: 5.95,  z2: 13.70 },
-    // Gian 7: Kệ Dép Adilette Slides
-    { id: 'slides_rack',    x1: -5.80, z1: 1.60,  x2: -3.60, z2: 3.00  },
-    // Gian 8: 3 Bục Mannequin Styling Pods
-    { id: 'man_polo',       x1: 1.35,  z1: 9.35,  x2: 2.25,  z2: 10.25 },
-    { id: 'man_track',      x1: -2.45, z1: 9.35,  x2: -1.55, z2: 10.25 },
-    { id: 'man_kit',        x1: 3.15,  z1: 14.75, x2: 4.05,  z2: 15.65 },
-    // Kệ SALE Tầng 1 gần cửa phải
-    { id: 'sale_f1',        x1: 2.20,  z1: 2.10,  x2: 4.00,  z2: 3.50  },
-    // Gian 9: Quầy Áo Đấu Bóng Đá (apparel_sports Tây)
-    { id: 'football_wall',  x1: -9.95, z1: 15.00, x2: -8.65, z2: 21.20 },
-    // Gian 10: Đảo Gym / Running / Pickleball
-    { id: 'gym_island',     x1: -6.40, z1: 16.00, x2: -3.80, z2: 18.20 },
-    // Gian 11: Maker Lab Custom Studio
-    { id: 'maker_lab',      x1: 1.70,  z1: 18.60, x2: 4.30,  z2: 20.80 },
-    // Gian 12: Tường Balo / Nón / Túi / Vớ Trefoil
-    { id: 'acc_wall',       x1: -6.20, z1: 22.65, x2: 2.20,  z2: 23.95 },
-    // Gian 13: Phòng Thay Đồ VIP (Gương + Giá đồ + Ghế Băng góc Tây)
-    { id: 'fit_rack',       x1: 7.80,  z1: 6.75,  x2: 12.20, z2: 7.65  },
-    { id: 'fit_mirror',     x1: 13.15, z1: 7.95,  x2: 13.95, z2: 11.65 },
-    { id: 'fit_bench',      x1: 6.65,  z1: 11.95, x2: 7.95,  z2: 12.95 },
-    // Gian 14: Quầy Thu Ngân POS Đôi T1 & Phụ Kiện Checkout
-    { id: 'pos_desk',       x1: 10.20, z1: 1.40,  x2: 11.65, z2: 5.40  },
-    { id: 'pos_shelf',      x1: 12.80, z1: 1.20,  x2: 13.95, z2: 5.80  },
-    { id: 'pos_acc',        x1: 7.50,  z1: 0.90,  x2: 9.00,  z2: 1.95  },
-    // Gian 15 & 16: Khung Thành Gôn 3D & Kệ Bóng World Cup
-    { id: 'goal_frame',     x1: 7.95,  z1: 22.20, x2: 12.05, z2: 23.75 },
-    { id: 'ball_shelf',     x1: 12.60, z1: 15.20, x2: 13.95, z2: 21.20 }
+    // TƯỜNG TÂY T1: Sneaker Wall LED + Khối gầm cầu thang
+    { id: 'sneaker_wall',    x1: -9.95, z1: 1.30,  x2: -8.65, z2: 7.05  },
+    { id: 'f1_stair_back',   x1: -9.95, z1: 12.85, x2: -7.25, z2: 14.00 },
+    { id: 'f1_stair_side',   x1: -7.55, z1: 8.20,  x2: -7.25, z2: 12.85 },
+    // DẢI TRÁI SẢNH CHÍNH (lối đi 1.4-1.8m)
+    { id: 'slides_rack',     x1: -6.60, z1: 1.60,  x2: -4.40, z2: 2.80  },
+    { id: 'f1_shoe_tower_w', x1: -6.80, z1: 3.60,  x2: -5.00, z2: 5.10  },
+    { id: 'ultra_island',    x1: -6.80, z1: 6.00,  x2: -4.60, z2: 7.60  },
+    { id: 'f1_rack_hoodie',  x1: -6.00, z1: 8.40,  x2: -4.00, z2: 9.80  },
+    { id: 'jogger_rack',     x1: -6.00, z1: 10.70, x2: -3.60, z2: 12.30 },
+    // DẢI GIỮA SẢNH CHÍNH (Đảo Predator + Standee Cầu Thủ + Đảo Bậc Thang Gấp Áo + Mannequin)
+    { id: 'f1_standee_10',   x1: -2.95, z1: 2.70,  x2: -2.05, z2: 3.55  },
+    { id: 'pred_island',     x1: -1.40, z1: 5.20,  x2:  1.40, z2: 7.40  },
+    { id: 'man_track',       x1: -2.75, z1: 9.10,  x2: -1.85, z2: 10.00 },
+    { id: 'f1_fold_table_c', x1: -1.50, z1: 11.10, x2:  1.30, z2: 12.60 },
+    { id: 'man_polo',        x1:  1.85, z1: 9.10,  x2:  2.75, z2: 10.00 },
+    // DẢI PHẢI SẢNH CHÍNH (SALE + Tháp hộp giày + Sào Polo + Standee #7 + Pegboard + Khoác)
+    { id: 'sale_f1',         x1:  2.20, z1: 1.80,  x2:  4.00, z2: 3.20  },
+    { id: 'f1_shoebox_twr',  x1:  4.50, z1: 1.80,  x2:  5.90, z2: 3.30  },
+    { id: 'polo_island',     x1:  2.30, z1: 5.20,  x2:  4.10, z2: 7.20  },
+    { id: 'polo_wall',       x1:  4.90, z1: 5.30,  x2:  5.95, z2: 7.50  },
+    { id: 'f1_standee_7',    x1:  3.00, z1: 8.20,  x2:  3.90, z2: 9.05  },
+    { id: 'f1_pegboard_c',   x1:  2.50, z1: 10.80, x2:  4.20, z2: 12.10 },
+    { id: 'jacket_rack',     x1:  4.75, z1: 11.70, x2:  5.95, z2: 13.70 },
+    // KHU THỂ THAO & MAKER LAB (Z = 14..24) — chật kín tủ âm tường, sào áo CLB, tủ giày đinh, rổ bóng & pegboard
+    { id: 'football_wall',   x1: -9.95, z1: 15.00, x2: -8.65, z2: 21.80 },
+    { id: 'gym_island',      x1: -6.80, z1: 15.60, x2: -4.40, z2: 17.60 },
+    { id: 'f1_club_rack_w',  x1: -6.80, z1: 18.80, x2: -4.40, z2: 20.60 },
+    { id: 'f1_shoe_tower_s', x1: -3.20, z1: 16.00, x2: -1.40, z2: 17.40 },
+    { id: 'f1_standee_vn',   x1: -2.90, z1: 19.20, x2: -1.90, z2: 20.10 },
+    { id: 'f1_ball_bin',     x1: -0.80, z1: 15.80, x2:  1.00, z2: 17.40 },
+    { id: 'maker_lab',       x1:  1.80, z1: 18.60, x2:  4.20, z2: 20.80 },
+    { id: 'man_kit',         x1:  3.15, z1: 14.80, x2:  4.05, z2: 15.70 },
+    { id: 'f1_pegboard_s',   x1:  4.85, z1: 14.60, x2:  5.95, z2: 17.00 },
+    { id: 'acc_wall',        x1: -6.60, z1: 22.65, x2:  3.60, z2: 23.95 },
+    // PHÒNG THAY ĐỒ & POS TẦNG 1 (Cánh Đông Z = 0..14)
+    { id: 'pos_acc',         x1:  7.40, z1: 0.90,  x2:  9.00, z2: 2.00  },
+    { id: 'pos_desk',        x1: 10.30, z1: 1.40,  x2: 11.75, z2: 5.40  },
+    { id: 'pos_shelf',       x1: 12.80, z1: 1.20,  x2: 13.95, z2: 5.80  },
+    { id: 'fit_vitrine',     x1:  6.40, z1: 6.20,  x2:  7.60, z2: 7.90  },
+    { id: 'fit_rack',        x1:  8.40, z1: 6.75,  x2: 12.20, z2: 7.65  },
+    { id: 'fit_mirror',      x1: 13.15, z1: 7.95,  x2: 13.95, z2: 11.65 },
+    { id: 'fit_bench',       x1:  6.65, z1: 11.75, x2:  8.05, z2: 12.75 },
+    // SÂN TURF SÚT BÓNG 3D + STANDEE THỦ MÔN & KỆ BÓNG (Cánh Đông Z = 14..24)
+    { id: 'kick_standee_gk', x1:  6.35, z1: 15.00, x2:  7.25, z2: 16.00 },
+    { id: 'ball_shelf',      x1: 12.60, z1: 15.20, x2: 13.95, z2: 21.20 },
+    { id: 'goal_frame',      x1:  7.95, z1: 22.20, x2: 12.05, z2: 23.75 }
   ];
 }
 
 function createAdidasNpcs() {
   var routes = [
-    // 1. Nhân viên Sneaker Wall
-    {
-      id: 'staff_sneaker', role: 'adidas_staff', shirt: '#111827', hair: '#1C1917', carryProp: 'shoebox',
-      state: 'WALK', timer: 1.2, stepIdx: 0,
-      pts: [
-        { x: -7.5, y: 0, z: 3.4, yaw: -Math.PI * 0.5 },
-        { x: -7.5, y: 0, z: 6.6, yaw: -Math.PI * 0.5 },
-        { x: -2.4, y: 0, z: 6.2, yaw: Math.PI * 0.5 },
-        { x: -7.5, y: 0, z: 4.5, yaw: -Math.PI * 0.5 }
-      ]
-    },
-    // 2. Nhân viên Polo & Jogger T1
-    {
-      id: 'staff_apparel', role: 'adidas_staff', shirt: '#111827', hair: '#292524', carryProp: 'none',
-      state: 'WALK', timer: 0, stepIdx: 0,
-      pts: [
-        { x: 1.6, y: 0, z: 6.4 }, { x: -2.6, y: 0, z: 11.4 },
-        { x: 1.8, y: 0, z: 12.4 }, { x: 4.8, y: 0, z: 9.6 }
-      ]
-    },
-    // 3. Nhân viên Maker Lab
-    {
-      id: 'staff_maker', role: 'adidas_staff', shirt: '#111827', hair: '#0F172A', carryProp: 'none',
-      state: 'SIT', timer: 3.0, stepIdx: 0,
-      pts: [{ x: 1.1, y: 0, z: 19.6 }, { x: 3.0, y: 0, z: 21.6 }]
-    },
-    // 4-5. Hai Thu Ngân POS Tầng 1
-    {
-      id: 'staff_cashier_1', role: 'adidas_staff', shirt: '#111827', hair: '#1C1917', carryProp: 'shoebox',
-      state: 'SIT', timer: 999, stepIdx: 0,
-      pts: [{ x: 12.15, y: 0, z: 2.5, yaw: -Math.PI * 0.5 }]
-    },
-    {
-      id: 'staff_cashier_2', role: 'adidas_staff', shirt: '#111827', hair: '#451A03', carryProp: 'none',
-      state: 'SIT', timer: 999, stepIdx: 0,
-      pts: [{ x: 12.15, y: 0, z: 4.3, yaw: -Math.PI * 0.5 }]
-    },
-    // 6. Thủ môn Football Kick Zone
-    {
-      id: 'kick_goalkeeper', role: 'gk', shirt: '#16A34A', hair: '#111827', carryProp: 'none',
-      state: 'SIT', timer: 999, stepIdx: 0,
-      pts: [{ x: 10.0, y: 0, z: 22.0, yaw: Math.PI }]
-    },
-    // 7-12. 6 Khách hàng Tầng 1 (bao gồm khách đi lên xuống thang)
-    {
-      id: 'cust_sneaker', role: 'customer', shirt: '#DC2626', hair: '#1E1B18', carryProp: 'none',
-      state: 'WALK', timer: 0, stepIdx: 0,
-      pts: [
-        { x: -7.8, y: 0, z: 4.2 }, { x: -7.8, y: 0, z: 6.4 },
-        { x: -4.8, y: 0, z: 3.8 }, { x: -1.8, y: 0, z: 4.4 }
-      ]
-    },
-    {
-      id: 'cust_polo', role: 'customer', shirt: '#2563EB', hair: '#451A03', carryProp: 'none',
-      state: 'WALK', timer: 0, stepIdx: 1,
-      pts: [
-        { x: 1.5, y: 0, z: 4.8 }, { x: 4.3, y: 0, z: 6.4 },
-        { x: 5.2, y: 0, z: 9.7 }, { x: 8.6, y: 0, z: 9.7 }, { x: 5.2, y: 0, z: 9.7 }
-      ]
-    },
-    {
-      id: 'cust_stairs', role: 'customer', shirt: '#0F766E', hair: '#292524', carryProp: 'none',
-      state: 'WALK', timer: 0, stepIdx: 0,
-      pts: [
-        { x: -6.8, y: 0,   z: 6.8 }, { x: -8.5, y: 0,   z: 7.45 },
-        { x: -8.5, y: 3.4, z: 13.35 }, { x: -6.2, y: 3.4, z: 13.35 },
-        { x: -2.6, y: 3.4, z: 8.0 }, { x: 1.8, y: 3.4, z: 7.0 },
-        { x: -6.2, y: 3.4, z: 13.35 }, { x: -8.5, y: 3.4, z: 13.35 },
-        { x: -8.5, y: 0,   z: 7.45 }, { x: -2.8, y: 0,   z: 4.0 }
-      ]
-    },
-    {
-      id: 'cust_fitting', role: 'customer', shirt: '#F59E0B', hair: '#111827', carryProp: 'shoebox',
-      state: 'WALK', timer: 0, stepIdx: 0,
-      pts: [
-        { x: 11.8, y: 0, z: 9.8 }, { x: 8.4, y: 0, z: 10.2 },
-        { x: 8.8, y: 0, z: 3.4 }, { x: 9.6, y: 0, z: 4.8 }, { x: 8.6, y: 0, z: 9.4 }
-      ]
-    },
-    {
-      id: 'cust_sports', role: 'customer', shirt: '#7C3AED', hair: '#1C1917', carryProp: 'none',
-      state: 'WALK', timer: 0, stepIdx: 1,
-      pts: [
-        { x: -7.6, y: 0, z: 19.6 }, { x: -2.4, y: 0, z: 21.8 },
-        { x: 2.8, y: 0, z: 21.6 },  { x: 5.0, y: 0, z: 18.6 }
-      ]
-    },
-    {
-      id: 'cust_fan', role: 'customer', shirt: '#E11D48', hair: '#451A03', carryProp: 'ball',
-      state: 'WALK', timer: 0, stepIdx: 0,
-      pts: [
-        { x: 7.4, y: 0, z: 16.5 }, { x: 11.6, y: 0, z: 16.0 },
-        { x: 11.8, y: 0, z: 19.8 }, { x: 7.4, y: 0, z: 19.8 }
-      ]
-    },
-    // 13-14. Thu ngân POS Tầng 2 & Khách ngắm đồ vòm Tầng 2
-    {
-      id: 'staff_pos_f2', role: 'adidas_staff', shirt: '#111827', hair: '#1C1917', carryProp: 'shoebox',
-      state: 'SIT', timer: 999, stepIdx: 0,
-      pts: [{ x: 4.95, y: 3.4, z: 6.8, yaw: -Math.PI * 0.5 }]
-    },
-    {
-      id: 'cust_f2_upper', role: 'customer', shirt: '#0284C7', hair: '#1E1B18', carryProp: 'none',
-      state: 'WALK', timer: 0, stepIdx: 0,
-      pts: [
-        { x: -1.8, y: 3.4, z: 2.2 }, { x: 2.2, y: 3.4, z: 6.8 },
-        { x: -2.0, y: 3.4, z: 7.4 }, { x: -7.6, y: 3.4, z: 4.2 }
-      ]
-    }
+    // 1-6. Nhân viên + Thủ môn Tầng 1 & Tầng 2
+    { id: 'staff_sneaker', role: 'adidas_staff', shirt: '#111827', hair: '#1C1917', carryProp: 'shoebox', state: 'WALK', timer: 1.0, stepIdx: 0, pts: [{ x: -7.6, y: 0, z: 3.4 }, { x: -7.6, y: 0, z: 6.6 }, { x: -3.2, y: 0, z: 6.0 }, { x: -7.6, y: 0, z: 4.4 }] },
+    { id: 'staff_apparel', role: 'adidas_staff', shirt: '#111827', hair: '#292524', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 1.6, y: 0, z: 6.2 }, { x: -2.2, y: 0, z: 10.4 }, { x: 1.8, y: 0, z: 13.2 }, { x: 4.5, y: 0, z: 9.7 }] },
+    { id: 'staff_maker', role: 'adidas_staff', shirt: '#111827', hair: '#0F172A', carryProp: 'none', state: 'SIT', timer: 3.0, stepIdx: 0, pts: [{ x: 1.1, y: 0, z: 19.6 }, { x: 3.0, y: 0, z: 21.6 }] },
+    { id: 'staff_cashier_1', role: 'adidas_staff', shirt: '#111827', hair: '#1C1917', carryProp: 'shoebox', state: 'SIT', timer: 999, stepIdx: 0, pts: [{ x: 12.25, y: 0, z: 2.5, yaw: -Math.PI * 0.5 }] },
+    { id: 'staff_cashier_2', role: 'adidas_staff', shirt: '#111827', hair: '#451A03', carryProp: 'none', state: 'SIT', timer: 999, stepIdx: 0, pts: [{ x: 12.25, y: 0, z: 4.3, yaw: -Math.PI * 0.5 }] },
+    { id: 'kick_goalkeeper', role: 'gk', shirt: '#16A34A', hair: '#111827', carryProp: 'none', state: 'SIT', timer: 999, stepIdx: 0, pts: [{ x: 10.0, y: 0, z: 22.0, yaw: Math.PI }] },
+    // 7-20. 14 Khách hàng chen chúc khắp các lối đi Tầng 1 (lách giữa sào đồ, tủ kính giày, standee, maker lab & POS)
+    { id: 'cust_sneaker', role: 'customer', shirt: '#DC2626', hair: '#1E1B18', carryProp: 'shoebox', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -7.8, y: 0, z: 4.2 }, { x: -4.2, y: 0, z: 4.4 }, { x: -1.8, y: 0, z: 4.6 }, { x: -7.8, y: 0, z: 6.2 }] },
+    { id: 'cust_polo', role: 'customer', shirt: '#2563EB', hair: '#451A03', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 1, pts: [{ x: 1.7, y: 0, z: 4.8 }, { x: 4.4, y: 0, z: 6.4 }, { x: 5.2, y: 0, z: 9.7 }, { x: 8.6, y: 0, z: 9.7 }, { x: 5.2, y: 0, z: 9.7 }] },
+    { id: 'cust_stairs', role: 'customer', shirt: '#0F766E', hair: '#292524', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -6.8, y: 0, z: 6.8 }, { x: -8.5, y: 0, z: 7.45 }, { x: -8.5, y: 3.4, z: 13.35 }, { x: -6.2, y: 3.4, z: 13.35 }, { x: -1.8, y: 3.4, z: 8.2 }, { x: 2.0, y: 3.4, z: 8.2 }, { x: -6.2, y: 3.4, z: 13.35 }, { x: -8.5, y: 3.4, z: 13.35 }, { x: -8.5, y: 0, z: 7.45 }, { x: -3.2, y: 0, z: 4.2 }] },
+    { id: 'cust_fitting', role: 'customer', shirt: '#F59E0B', hair: '#111827', carryProp: 'shoebox', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 11.8, y: 0, z: 9.8 }, { x: 8.8, y: 0, z: 10.2 }, { x: 8.8, y: 0, z: 3.4 }, { x: 9.6, y: 0, z: 5.0 }] },
+    { id: 'cust_sports', role: 'customer', shirt: '#7C3AED', hair: '#1C1917', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 1, pts: [{ x: -7.8, y: 0, z: 18.6 }, { x: -4.0, y: 0, z: 18.2 }, { x: -0.6, y: 0, z: 21.6 }, { x: 4.8, y: 0, z: 18.4 }] },
+    { id: 'cust_fan', role: 'customer', shirt: '#E11D48', hair: '#451A03', carryProp: 'ball', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 7.6, y: 0, z: 16.5 }, { x: 11.6, y: 0, z: 16.2 }, { x: 11.8, y: 0, z: 19.6 }, { x: 7.6, y: 0, z: 19.6 }] },
+    { id: 'cust_c1', role: 'customer', shirt: '#16A34A', hair: '#1C1917', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -3.4, y: 0, z: 1.8 }, { x: -3.4, y: 0, z: 7.8 }, { x: -1.8, y: 0, z: 8.2 }, { x: -1.8, y: 0, z: 2.0 }] },
+    { id: 'cust_c2', role: 'customer', shirt: '#EA580C', hair: '#292524', carryProp: 'shoebox', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 1.8, y: 0, z: 2.2 }, { x: 1.8, y: 0, z: 8.4 }, { x: 4.4, y: 0, z: 7.8 }, { x: 4.4, y: 0, z: 4.2 }] },
+    { id: 'cust_c3', role: 'customer', shirt: '#0EA5E9', hair: '#451A03', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -4.2, y: 0, z: 13.4 }, { x: 2.0, y: 0, z: 13.4 }, { x: 2.0, y: 0, z: 16.5 }, { x: -3.8, y: 0, z: 15.2 }] },
+    { id: 'cust_c4', role: 'customer', shirt: '#9333EA', hair: '#111827', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -7.8, y: 0, z: 14.5 }, { x: -7.8, y: 0, z: 22.0 }, { x: -3.8, y: 0, z: 21.8 }, { x: -3.8, y: 0, z: 14.8 }] },
+    { id: 'cust_c5', role: 'customer', shirt: '#EC4899', hair: '#1C1917', carryProp: 'shoebox', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 8.6, y: 0, z: 3.4 }, { x: 9.8, y: 0, z: 5.8 }, { x: 6.4, y: 0, z: 3.4 }, { x: 5.0, y: 0, z: 3.6 }] },
+    { id: 'cust_c6', role: 'customer', shirt: '#14B8A6', hair: '#292524', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -2.0, y: 0, z: 10.6 }, { x: 1.6, y: 0, z: 10.4 }, { x: 1.6, y: 0, z: 14.2 }, { x: -2.0, y: 0, z: 14.2 }] },
+    { id: 'cust_c7', role: 'customer', shirt: '#F43F5E', hair: '#1E293B', carryProp: 'ball', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -1.4, y: 0, z: 18.0 }, { x: 1.2, y: 0, z: 18.0 }, { x: 1.2, y: 0, z: 21.8 }, { x: -1.4, y: 0, z: 21.8 }] },
+    { id: 'cust_c8', role: 'customer', shirt: '#3B82F6', hair: '#1C1917', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 4.5, y: 0, z: 10.2 }, { x: 5.8, y: 0, z: 9.7 }, { x: 8.6, y: 0, z: 9.7 }, { x: 8.6, y: 0, z: 12.6 }] },
+    // 21-30. Thu ngân Tầng 2 + 9 Khách hàng chen chúc xem BST VN, Khu SALE & Sào treo Tầng 2
+    { id: 'staff_pos_f2', role: 'adidas_staff', shirt: '#111827', hair: '#1C1917', carryProp: 'shoebox', state: 'SIT', timer: 999, stepIdx: 0, pts: [{ x: 4.95, y: 3.4, z: 6.8, yaw: -Math.PI * 0.5 }] },
+    { id: 'cust_f2_u1', role: 'customer', shirt: '#0284C7', hair: '#1E1B18', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -1.8, y: 3.4, z: 2.2 }, { x: 2.2, y: 3.4, z: 4.8 }, { x: -2.0, y: 3.4, z: 8.2 }, { x: -7.6, y: 3.4, z: 4.2 }] },
+    { id: 'cust_f2_u2', role: 'customer', shirt: '#DC2626', hair: '#292524', carryProp: 'shoebox', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 2.0, y: 3.4, z: 10.2 }, { x: 2.4, y: 3.4, z: 4.4 }, { x: -1.8, y: 3.4, z: 4.8 }, { x: -2.2, y: 3.4, z: 8.6 }] },
+    { id: 'cust_f2_u3', role: 'customer', shirt: '#16A34A', hair: '#451A03', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -7.6, y: 3.4, z: 2.2 }, { x: -7.6, y: 3.4, z: 6.8 }, { x: -4.8, y: 3.4, z: 7.2 }, { x: -4.8, y: 3.4, z: 2.2 }] },
+    { id: 'cust_f2_u4', role: 'customer', shirt: '#FACC15', hair: '#1C1917', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -6.8, y: 3.4, z: 13.2 }, { x: -1.8, y: 3.4, z: 13.2 }, { x: -1.8, y: 3.4, z: 8.4 }, { x: -6.8, y: 3.4, z: 7.4 }] },
+    { id: 'cust_f2_u5', role: 'customer', shirt: '#9333EA', hair: '#111827', carryProp: 'shoebox', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: 1.4, y: 3.4, z: 2.4 }, { x: 1.4, y: 3.4, z: 5.2 }, { x: 2.5, y: 3.4, z: 8.2 }, { x: 2.5, y: 3.4, z: 12.6 }] },
+    { id: 'cust_f2_u6', role: 'customer', shirt: '#EA580C', hair: '#1C1917', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -4.6, y: 3.4, z: 1.8 }, { x: -1.6, y: 3.4, z: 1.8 }, { x: -1.6, y: 3.4, z: 5.0 }, { x: -4.6, y: 3.4, z: 4.5 }] },
+    { id: 'cust_f2_u7', role: 'customer', shirt: '#0D9488', hair: '#292524', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -2.0, y: 3.4, z: 8.4 }, { x: 2.2, y: 3.4, z: 8.4 }, { x: 2.2, y: 3.4, z: 12.4 }, { x: -2.0, y: 3.4, z: 10.2 }] },
+    { id: 'cust_f2_u8', role: 'customer', shirt: '#E11D48', hair: '#451A03', carryProp: 'shoebox', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -7.4, y: 3.4, z: 7.4 }, { x: -3.2, y: 3.4, z: 7.6 }, { x: -3.2, y: 3.4, z: 4.4 }, { x: -7.4, y: 3.4, z: 4.4 }] },
+    { id: 'cust_f2_u9', role: 'customer', shirt: '#2563EB', hair: '#1E293B', carryProp: 'none', state: 'WALK', timer: 0, stepIdx: 0, pts: [{ x: -1.8, y: 3.4, z: 5.2 }, { x: -1.8, y: 3.4, z: 1.6 }, { x: 2.2, y: 3.4, z: 2.4 }, { x: 2.2, y: 3.4, z: 5.2 }] }
   ];
   var out = [];
   for (var i = 0; i < routes.length; i++) {
@@ -13059,6 +13149,97 @@ function drawAdidasSaleRack3D(wgl, x, baseY, z, ry) {
   drawAdidasHangingJogger3D(wgl,  x + 0.52, baseY + 1.15, z + 0.35, ry, [0.07, 0.09, 0.15, 1]);
 }
 
+// 1. Tủ Kính LED 4 Tầng Trưng Bày Sneaker & Tháp Hộp Giày
+function drawAdidasGlassShoeTower3D(wgl, x, baseY, z, ry, camPos) {
+  var dm = wgl.drawMesh;
+  dm('box', 'white', x, baseY + 0.36, z, 0, ry, 0, 1.55, 0.72, 1.05, { tint: [0.16, 0.19, 0.25, 1] });
+  dm('quad', 'shoeboxStackTex', x, baseY + 0.38, z - 0.535, 0, ry + Math.PI, 0, 1.45, 0.64, 1, { tint: [1, 1, 1, 1] });
+  dm('quad', 'shoeboxStackTex', x, baseY + 0.38, z + 0.535, 0, ry, 0, 1.45, 0.64, 1, { tint: [1, 1, 1, 1] });
+  for (var sh = 0; sh < 3; sh++) {
+    var sy = baseY + 0.85 + sh * 0.44;
+    dm('box', 'white', x, sy, z, 0, ry, 0, 1.44, 0.04, 0.94, { tint: [0.78, 0.92, 0.99, 1], specPow: 96 });
+  }
+  dm('box', 'white', x, baseY + 2.15, z, 0, ry, 0, 1.56, 0.10, 1.06, { tint: [0.96, 0.86, 0.42, 1], emissive: 0.45 });
+  if (!camPos || Math.hypot(x - camPos.x, z - camPos.z) < 18.0) {
+    drawAdidasSneaker3D(wgl, x - 0.42, baseY + 0.88, z, [1, 0.98, 0.94, 1], [0.07, 0.09, 0.15, 1], [0.71, 0.33, 0.04, 1]);
+    drawAdidasSneaker3D(wgl, x + 0.42, baseY + 0.88, z, [0.86, 0.15, 0.15, 1], [1, 0.98, 0.94, 1], [0.95, 0.96, 0.98, 1]);
+    drawAdidasSneaker3D(wgl, x - 0.42, baseY + 1.32, z, [0.12, 0.16, 0.23, 1], [0.22, 0.74, 0.97, 1], [0.98, 0.98, 0.98, 1]);
+    drawAdidasSneaker3D(wgl, x + 0.42, baseY + 1.32, z, [0.06, 0.46, 0.43, 1], [0.98, 0.80, 0.12, 1], [0.95, 0.95, 0.95, 1]);
+    drawAdidasSneaker3D(wgl, x,        baseY + 1.76, z, [0.98, 0.45, 0.09, 1], [1, 1, 1, 1], [0.08, 0.10, 0.14, 1]);
+  }
+}
+
+// 2. Sào Đôi 2 Thanh Treo Kín 8 Móc Áo/Hoodie/Quần Jogger
+function drawAdidasDoubleRack3D(wgl, x, baseY, z, ry, cols, camPos) {
+  var dm = wgl.drawMesh;
+  var sx = Math.cos(ry), sz = -Math.sin(ry);
+  dm('box', 'limWood', x, baseY + 0.08, z, 0, ry, 0, 2.0, 0.16, 1.15, { tint: [0.94, 0.82, 0.68, 1] });
+  dm('box', 'white', x - sx * 0.92, baseY + 0.92, z - sz * 0.92, 0, ry, 0, 0.06, 1.66, 0.06, { tint: [0.16, 0.18, 0.22, 1] });
+  dm('box', 'white', x + sx * 0.92, baseY + 0.92, z + sz * 0.92, 0, ry, 0, 0.06, 1.66, 0.06, { tint: [0.16, 0.18, 0.22, 1] });
+  dm('cyl', 'white', x, baseY + 1.70, z, Math.PI * 0.5, 0, ry + Math.PI * 0.5, 0.035, 1.92, 0.035, { tint: [0.85, 0.72, 0.32, 1] });
+  dm('cyl', 'white', x, baseY + 1.12, z, Math.PI * 0.5, 0, ry + Math.PI * 0.5, 0.030, 1.92, 0.030, { tint: [0.76, 0.78, 0.84, 1] });
+  if (!camPos || Math.hypot(x - camPos.x, z - camPos.z) < 18.0) {
+    var cArr = cols || [[0.86,0.15,0.15,1],[0.12,0.23,0.54,1],[0.97,0.98,0.99,1],[0.07,0.09,0.15,1]];
+    for (var hi = 0; hi < 4; hi++) {
+      var off = -0.64 + hi * 0.42;
+      drawAdidasHangingGarment3D(wgl, x + sx * off, baseY + 1.38, z + sz * off, ry, cArr[hi % cArr.length], hi % 2 === 0, [1, 1, 1, 1]);
+      drawAdidasHangingJogger3D(wgl,  x + sx * off, baseY + 0.72, z + sz * off, ry, cArr[(hi + 1) % cArr.length]);
+    }
+  }
+}
+
+// 3. Kệ Pegboard 2 Mặt Treo Chi Chít Nón, Balo, Túi Chéo, Vớ & Khay Bóng
+function drawAdidasPegboardIsland3D(wgl, x, baseY, z, ry) {
+  var dm = wgl.drawMesh;
+  var nx = Math.sin(ry) * 0.09, nz = Math.cos(ry) * 0.09;
+  dm('box', 'limWood', x, baseY + 0.36, z, 0, ry, 0, 1.65, 0.72, 0.95, { tint: [0.92, 0.80, 0.66, 1] });
+  dm('box', 'white', x, baseY + 1.38, z, 0, ry, 0, 1.56, 1.32, 0.14, { tint: [0.16, 0.18, 0.22, 1] });
+  dm('quad', 'capBagPegboardTex', x + nx, baseY + 1.40, z + nz, 0, ry, 0, 1.48, 1.20, 1, { tint: [1, 1, 1, 1] });
+  dm('quad', 'capBagPegboardTex', x - nx, baseY + 1.40, z - nz, 0, ry + Math.PI, 0, 1.48, 1.20, 1, { tint: [1, 1, 1, 1] });
+  dm('sphere', 'white', x - 0.45, baseY + 0.88, z + 0.28, 0, 0, 0, 0.28, 0.28, 0.28, { tint: [0.98, 0.98, 0.98, 1] });
+  dm('sphere', 'white', x + 0.45, baseY + 0.88, z - 0.28, 0, 0, 0, 0.28, 0.28, 0.28, { tint: [0.98, 0.45, 0.09, 1] });
+}
+
+// 4. Đảo Bậc Thang Bày Chồng Áo Gấp + Hộp Giày Xếp Chồng + Rổ Bóng
+function drawAdidasTieredFoldTable3D(wgl, x, baseY, z, ry) {
+  var dm = wgl.drawMesh;
+  dm('box', 'limWood', x, baseY + 0.34, z, 0, ry, 0, 2.4, 0.68, 1.35, { tint: [0.96, 0.84, 0.70, 1] });
+  dm('box', 'limWood', x, baseY + 0.82, z, 0, ry, 0, 1.5, 0.32, 0.82, { tint: [1.05, 0.92, 0.76, 1] });
+  var stackCols = [[0.86, 0.15, 0.15, 1], [0.12, 0.23, 0.54, 1], [0.97, 0.98, 0.99, 1], [0.06, 0.46, 0.43, 1]];
+  for (var si = 0; si < 4; si++) {
+    var fx = x - 0.82 + si * 0.54;
+    dm('box', 'white', fx, baseY + 0.76, z + 0.40, 0, ry, 0, 0.38, 0.16, 0.30, { tint: stackCols[si] });
+    dm('box', 'white', fx, baseY + 0.92, z + 0.40, 0, ry, 0, 0.34, 0.12, 0.28, { tint: stackCols[(si + 1) % 4] });
+  }
+  dm('quad', 'shoeboxStackTex', x, baseY + 1.24, z, 0, ry + Math.PI, 0, 1.38, 0.60, 1, { tint: [1, 1, 1, 1] });
+}
+
+// 5. Standee Hộp Đèn LED 2 Mặt Ảnh Model Cầu Thủ Bóng Đá Sắc Nét
+function drawAdidasPlayerStandee3D(wgl, x, baseY, z, ry, texKey) {
+  var dm = wgl.drawMesh;
+  var nx = Math.sin(ry) * 0.09, nz = Math.cos(ry) * 0.09;
+  dm('box', 'white', x, baseY + 0.08, z, 0, ry, 0, 0.95, 0.16, 0.75, { tint: [0.10, 0.12, 0.16, 1] });
+  dm('box', 'white', x, baseY + 1.25, z, 0, ry, 0, 0.92, 2.20, 0.14, { tint: [0.96, 0.78, 0.22, 1], specPow: 80 });
+  dm('quad', texKey, x + nx, baseY + 1.26, z + nz, 0, ry, 0, 0.86, 2.04, 1, { tint: [1, 1, 1, 1], emissive: 0.42 });
+  dm('quad', texKey, x - nx, baseY + 1.26, z - nz, 0, ry + Math.PI, 0, 0.86, 2.04, 1, { tint: [1, 1, 1, 1], emissive: 0.42 });
+}
+
+// 6. Tủ Âm Tường 3 Khoang Treo Áo Đấu & Ngăn Gấp Đồ (trục dài dọc Z trên tường Tây)
+function drawAdidasWallWardrobeCabinet3D(wgl, x, baseY, z, ry, posterKey, camPos) {
+  var dm = wgl.drawMesh;
+  dm('box', 'limWood', x, baseY + 0.40, z, 0, 0, 0, 1.20, 0.80, 5.2, { tint: [1.05, 0.90, 0.76, 1] });
+  dm('box', 'white',   x, baseY + 2.48, z, 0, 0, 0, 1.24, 0.14, 5.3, { tint: [0.14, 0.16, 0.22, 1] });
+  for (var bi = -1; bi <= 1; bi++) {
+    dm('box', 'limWood', x, baseY + 1.56, z + bi * 2.5, 0, 0, 0, 1.18, 1.72, 0.10, { tint: [0.75, 0.54, 0.36, 1] });
+  }
+  dm('quad', posterKey, x - 0.56, baseY + 1.75, z, 0, ry, 0, 4.9, 1.65, 1, { tint: [1, 1, 1, 1] });
+  if (!camPos || Math.hypot(x - camPos.x, z - camPos.z) < 18.0) {
+    drawAdidasHangingGarment3D(wgl, x + 0.22, baseY + 1.52, z - 1.5, ry, [0.86, 0.15, 0.15, 1], false);
+    drawAdidasHangingGarment3D(wgl, x + 0.22, baseY + 1.52, z,       ry, [0.97, 0.98, 0.99, 1], true, [0.12,0.23,0.54,1]);
+    drawAdidasHangingGarment3D(wgl, x + 0.22, baseY + 1.52, z + 1.5, ry, [0.06, 0.46, 0.43, 1], false);
+  }
+}
+
 function drawAdidasMannequin3D(wgl, x, baseY, z, topCol, pantCol, stripeCol) {
   var dm = wgl.drawMesh;
   dm('box', 'limWood', x, baseY + 0.12, z, 0, 0, 0, 0.84, 0.24, 0.84, { tint: [1.05, 0.90, 0.72, 1] });
@@ -13249,70 +13430,80 @@ function renderAdidasWebglScene(wgl, cam, st, W, H) {
   dm('box', 'limWood', -7.38, 3.85, 10.4, 0, 0, 0, 0.10, 0.85, 4.8, { tint: [0.75, 0.60, 0.45, 1] });
   dm('box', 'limWood', -8.50, 3.85, 7.95, 0, 0, 0, 2.35, 0.85, 0.10, { tint: [0.75, 0.60, 0.45, 1] });
 
-  // ==================== D. 16 GIAN TẦNG 1 + KỆ SALE & GIÁ TREO ĐA HƯỚNG ====================
-  // Gian 1: Sneaker Wall LED (Tường Tây Z = 1.3..7.05)
+  // ==================== D. 40 CỤM QUẦY KỆ CHẬT KÍN TẦNG 1: TỦ KÍNH SNEAKER, SÀO ĐÔI, PEGBOARD & ẢNH MODELS CẦU THỦ ====================
+  // Tường Tây T1: Sneaker Wall LED + Tranh Model Cầu Thủ
   dm('box', 'limWood', -9.30, 0.44, 4.18, 0, 0, 0, 1.25, 0.88, 5.7, { tint: [1.05, 0.90, 0.76, 1] });
   dm('quad', 'shoeDisplayBoard', -9.88, 2.15, 4.18, 0, Math.PI * 0.5, 0, 5.4, 2.1, 1, { tint: [1, 1, 1, 1] });
-  drawAdidasSneaker3D(wgl, -9.15, 0.90, 2.2, [1, 0.98, 0.94, 1], [0.07, 0.09, 0.15, 1], [0.71, 0.33, 0.04, 1]);
-  drawAdidasSneaker3D(wgl, -9.15, 0.90, 4.2, [0.86, 0.15, 0.15, 1], [1, 0.98, 0.94, 1], [0.95, 0.96, 0.98, 1]);
-  drawAdidasSneaker3D(wgl, -9.15, 0.90, 6.1, [0.12, 0.16, 0.23, 1], [0.98, 0.45, 0.09, 1], [0.06, 0.09, 0.16, 1]);
+  dm('quad', 'vitrineShelvesTex', -9.84, 1.95, 4.18, 0, Math.PI * 0.5, 0, 4.2, 1.4, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasSneaker3D(wgl, -9.15, 0.90, 2.0, [1, 0.98, 0.94, 1], [0.07, 0.09, 0.15, 1], [0.71, 0.33, 0.04, 1]);
+  drawAdidasSneaker3D(wgl, -9.15, 0.90, 3.6, [0.86, 0.15, 0.15, 1], [1, 0.98, 0.94, 1], [0.95, 0.96, 0.98, 1]);
+  drawAdidasSneaker3D(wgl, -9.15, 0.90, 5.2, [0.12, 0.16, 0.23, 1], [0.98, 0.45, 0.09, 1], [0.06, 0.09, 0.16, 1]);
+  drawAdidasSneaker3D(wgl, -9.15, 0.90, 6.4, [0.06, 0.46, 0.43, 1], [0.98, 0.80, 0.12, 1], [0.94, 0.94, 0.96, 1]);
 
-  // Gian 2: Đảo Running Ultraboost (X = -5.1, Z = 5.5)
-  dm('box', 'limWood', -5.1, 0.42, 5.5, 0, 0, 0, 2.1, 0.84, 1.7, { tint: [0.96, 0.84, 0.72, 1] });
-  dm('box', 'white',   -5.1, 0.90, 5.5, 0, 0, 0, 1.6, 0.12, 1.2, { tint: [0.12, 0.16, 0.23, 1] });
-  drawAdidasSneaker3D(wgl, -5.5, 0.98, 5.5, [0.12, 0.16, 0.23, 1], [0.22, 0.74, 0.97, 1], [0.98, 0.98, 0.98, 1]);
-  drawAdidasSneaker3D(wgl, -4.7, 0.98, 5.5, [0.98, 0.98, 0.98, 1], [0.98, 0.45, 0.09, 1], [0.94, 0.94, 0.96, 1]);
+  // Dải trái sảnh chính: Dép Adilette, Tủ Kính Sneaker 4 tầng, Đảo Ultraboost, Sào Đôi Hoodie & Đảo Jogger
+  dm('box', 'limWood', -5.5, 0.40, 2.2, 0, 0, 0, 2.1, 0.80, 1.15, { tint: [0.98, 0.88, 0.76, 1] });
+  dm('quad', 'slidesBoardTex', -5.5, 1.55, 2.2, 0, Math.PI, 0, 2.0, 1.05, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasSlide3D(wgl, -6.1, 0.82, 2.2, [0.06, 0.09, 0.16, 1], [0.12, 0.16, 0.23, 1]);
+  drawAdidasSlide3D(wgl, -5.5, 0.82, 2.2, [0.11, 0.31, 0.85, 1], [0.15, 0.39, 0.92, 1]);
+  drawAdidasSlide3D(wgl, -4.9, 0.82, 2.2, [0.84, 0.77, 0.63, 1], [0.47, 0.21, 0.06, 1]);
+  drawAdidasGlassShoeTower3D(wgl, -5.9, 0, 4.35, 0, cam.pos);
+  dm('box', 'limWood', -5.7, 0.42, 6.8, 0, 0, 0, 2.1, 0.84, 1.55, { tint: [0.96, 0.84, 0.72, 1] });
+  dm('box', 'white',   -5.7, 0.90, 6.8, 0, 0, 0, 1.6, 0.12, 1.10, { tint: [0.12, 0.16, 0.23, 1] });
+  drawAdidasSneaker3D(wgl, -6.1, 0.98, 6.8, [0.12, 0.16, 0.23, 1], [0.22, 0.74, 0.97, 1], [0.98, 0.98, 0.98, 1]);
+  drawAdidasSneaker3D(wgl, -5.3, 0.98, 6.8, [0.98, 0.98, 0.98, 1], [0.98, 0.45, 0.09, 1], [0.94, 0.94, 0.96, 1]);
+  drawAdidasDoubleRack3D(wgl, -5.0, 0, 9.1, 0, [[0.12,0.23,0.54,1],[0.86,0.15,0.15,1],[0.07,0.09,0.15,1],[0.97,0.98,0.99,1]], cam.pos);
+  dm('box', 'limWood', -4.8, 0.36, 11.5, 0, 0, 0, 2.2, 0.72, 1.55, { tint: [0.92, 0.80, 0.68, 1] });
+  dm('cyl', 'white',   -4.8, 1.62, 11.5, 0, 0, Math.PI * 0.5, 0.04, 1.9, 0.04, { tint: [0.82, 0.64, 0.24, 1] });
+  drawAdidasHangingJogger3D(wgl, -5.35, 1.24, 11.5, 0, [0.07, 0.09, 0.15, 1]);
+  drawAdidasHangingJogger3D(wgl, -4.80, 1.24, 11.5, 0, [0.28, 0.33, 0.41, 1]);
+  drawAdidasHangingJogger3D(wgl, -4.25, 1.24, 11.5, 0, [0.08, 0.32, 0.18, 1]);
+  dm('quad', 'joggerRackTex', -4.8, 1.20, 10.68, 0, Math.PI, 0, 2.0, 1.1, 1, { tint: [1, 1, 1, 1] });
 
-  // Gian 3: Đảo Predator Trung Tâm (X = 0, Z = 6.3)
+  // Dải giữa sảnh chính: Standee Model #10, Đảo Predator, 2 Mannequin, Đảo Bậc Thang Gấp Áo
+  drawAdidasPlayerStandee3D(wgl, -2.5, 0, 3.12, 0.25, 'playerModelStrikerTex');
   dm('box', 'limWood', 0, 0.42, 6.3, 0, 0, 0, 2.7, 0.84, 2.1, { tint: [0.95, 0.82, 0.70, 1] });
   dm('box', 'mallWarmWall', 0, 0.88, 6.3, 0, 0, 0, 2.8, 0.08, 2.2, { tint: [1.05, 0.96, 0.82, 1], specPow: 64 });
   drawAdidasSneaker3D(wgl, -0.78, 1.04, 6.3, [1, 0.98, 0.94, 1], [0.07, 0.09, 0.15, 1], [0.71, 0.33, 0.04, 1]);
   drawAdidasSneaker3D(wgl,  0.00, 1.12, 6.3, [0.12, 0.16, 0.23, 1], [0.98, 0.45, 0.09, 1], [0.06, 0.09, 0.16, 1]);
   drawAdidasSneaker3D(wgl,  0.78, 1.04, 6.3, [0.86, 0.15, 0.15, 1], [1, 0.98, 0.94, 1], [0.95, 0.96, 0.98, 1]);
+  drawAdidasMannequin3D(wgl,  2.3, 0, 9.55, [0.12, 0.23, 0.54, 1], [0.20, 0.25, 0.33, 1], [1, 1, 1, 1]);
+  drawAdidasMannequin3D(wgl, -2.3, 0, 9.55, [0.72, 0.11, 0.11, 1], [0.07, 0.09, 0.15, 1], [1, 1, 1, 1]);
+  drawAdidasTieredFoldTable3D(wgl, -0.1, 0, 11.85, 0);
 
-  // Gian 4: Đảo Áo Polo treo hướng dọc + Giá Polo tường phải + Kệ SALE Tầng 1
-  drawAdidasAFrameRack3D(wgl, 3.1, 0, 6.45, Math.PI * 0.5, [0.12, 0.23, 0.54, 1], [0.97, 0.98, 0.99, 1], [0.60, 0.11, 0.11, 1]);
-  dm('box', 'limWood', 5.35, 0.36, 6.40, 0, 0, 0, 1.15, 0.72, 1.9, { tint: [1.05, 0.90, 0.76, 1] });
+  // Dải phải sảnh chính: Kệ SALE T1, Tháp hộp giày, Sào Polo, Standee Model #7, Kệ Pegboard & Sào Khoác
+  drawAdidasSaleRack3D(wgl, 3.1, 0, 2.5, Math.PI);
+  dm('box', 'white', 5.2, 1.15, 2.55, 0, 0, 0, 1.25, 2.30, 1.35, { tint: [0.20, 0.24, 0.30, 1] });
+  dm('quad', 'shoeboxStackTex', 4.55, 1.18, 2.55, 0, -Math.PI * 0.5, 0, 1.28, 2.20, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasAFrameRack3D(wgl, 3.2, 0, 6.2, Math.PI * 0.5, [0.12, 0.23, 0.54, 1], [0.97, 0.98, 0.99, 1], [0.60, 0.11, 0.11, 1]);
+  dm('box', 'limWood', 5.4, 0.36, 6.40, 0, 0, 0, 1.0, 0.72, 2.1, { tint: [1.05, 0.90, 0.76, 1] });
   dm('quad', 'poloDisplayTex', 5.88, 2.05, 6.40, 0, -Math.PI * 0.5, 0, 2.6, 1.8, 1, { tint: [1, 1, 1, 1] });
-  drawAdidasSaleRack3D(wgl, 3.1, 0, 2.8, Math.PI);
+  drawAdidasPlayerStandee3D(wgl, 3.45, 0, 8.62, -0.35, 'playerModelWingerTex');
+  drawAdidasPegboardIsland3D(wgl, 3.35, 0, 11.45, 0);
+  dm('box', 'limWood', 5.35, 0.36, 12.70, 0, 0, 0, 1.15, 0.72, 1.9, { tint: [1.05, 0.90, 0.76, 1] });
+  dm('quad', 'threeStripesWall', 5.88, 2.05, 12.70, 0, -Math.PI * 0.5, 0, 2.4, 1.8, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasHangingGarment3D(wgl, 5.20, 1.55, 12.20, -Math.PI * 0.5, [0.07, 0.09, 0.15, 1], false);
+  drawAdidasHangingGarment3D(wgl, 5.20, 1.55, 13.15, -Math.PI * 0.5, [0.72, 0.11, 0.11, 1], false);
 
-  // Gian 5: Đảo Quần Jogger & Track Pants (X = -4.7, Z = 11.3)
-  dm('box', 'limWood', -4.7, 0.36, 11.3, 0, 0, 0, 2.1, 0.72, 1.7, { tint: [0.92, 0.80, 0.68, 1] });
-  dm('cyl', 'white',   -4.7, 1.62, 11.3, 0, 0, Math.PI * 0.5, 0.04, 1.9, 0.04, { tint: [0.82, 0.64, 0.24, 1] });
-  drawAdidasHangingJogger3D(wgl, -5.25, 1.24, 11.3, 0, [0.07, 0.09, 0.15, 1]);
-  drawAdidasHangingJogger3D(wgl, -4.70, 1.24, 11.3, 0, [0.28, 0.33, 0.41, 1]);
-  drawAdidasHangingJogger3D(wgl, -4.15, 1.24, 11.3, 0, [0.08, 0.32, 0.18, 1]);
-  dm('quad', 'joggerRackTex', -4.7, 1.20, 10.43, 0, Math.PI, 0, 2.0, 1.1, 1, { tint: [1, 1, 1, 1] });
-
-  // Gian 6-8: Khoác tường phải, Dép Adilette & 3 Mannequin T1
-  dm('box', 'limWood', 5.30, 0.36, 12.75, 0, 0, 0, 1.2, 0.72, 1.85, { tint: [1.05, 0.90, 0.76, 1] });
-  dm('quad', 'threeStripesWall', 5.88, 2.05, 12.75, 0, -Math.PI * 0.5, 0, 2.4, 1.8, 1, { tint: [1, 1, 1, 1] });
-  drawAdidasHangingGarment3D(wgl, 5.20, 1.55, 12.25, -Math.PI * 0.5, [0.07, 0.09, 0.15, 1], false);
-  drawAdidasHangingGarment3D(wgl, 5.20, 1.55, 13.20, -Math.PI * 0.5, [0.72, 0.11, 0.11, 1], false);
-  dm('box', 'limWood', -4.7, 0.40, 2.3, 0, 0, 0, 2.1, 0.80, 1.3, { tint: [0.98, 0.88, 0.76, 1] });
-  dm('quad', 'slidesBoardTex', -4.7, 1.65, 2.3, 0, Math.PI, 0, 2.1, 1.15, 1, { tint: [1, 1, 1, 1] });
-  drawAdidasSlide3D(wgl, -5.3, 0.82, 2.3, [0.06, 0.09, 0.16, 1], [0.12, 0.16, 0.23, 1]);
-  drawAdidasSlide3D(wgl, -4.7, 0.82, 2.3, [0.11, 0.31, 0.85, 1], [0.15, 0.39, 0.92, 1]);
-  drawAdidasSlide3D(wgl, -4.1, 0.82, 2.3, [0.84, 0.77, 0.63, 1], [0.47, 0.21, 0.06, 1]);
-  drawAdidasMannequin3D(wgl,  1.8, 0, 9.8,  [0.12, 0.23, 0.54, 1], [0.20, 0.25, 0.33, 1], [1, 1, 1, 1]);
-  drawAdidasMannequin3D(wgl, -2.0, 0, 9.8,  [0.72, 0.11, 0.11, 1], [0.07, 0.09, 0.15, 1], [1, 1, 1, 1]);
-  drawAdidasMannequin3D(wgl,  3.6, 0, 15.2, [0.86, 0.15, 0.15, 1], [0.86, 0.15, 0.15, 1], [0.98, 0.80, 0.08, 1]);
-
-  // Gian 9-12: Khu Thể Thao & Maker Lab T1 (Z ∈ [14..24])
-  dm('box', 'limWood', -9.30, 0.44, 18.1, 0, 0, 0, 1.25, 0.88, 6.2, { tint: [1.05, 0.90, 0.76, 1] });
-  dm('quad', 'footballGearTex', -9.88, 2.25, 18.1, 0, Math.PI * 0.5, 0, 5.8, 2.25, 1, { tint: [1, 1, 1, 1] });
-  drawAdidasHangingGarment3D(wgl, -9.0, 1.55, 16.5, Math.PI * 0.5, [0.86, 0.15, 0.15, 1], false);
-  drawAdidasHangingGarment3D(wgl, -9.0, 1.55, 19.6, Math.PI * 0.5, [0.97, 0.98, 0.99, 1], false);
-  dm('box', 'limWood', -5.1, 0.42, 17.1, 0, 0, 0, 2.5, 0.84, 2.1, { tint: [0.95, 0.84, 0.72, 1] });
-  dm('quad', 'gymPickleTex', -5.1, 1.65, 17.1, 0, Math.PI, 0, 2.4, 1.25, 1, { tint: [1, 1, 1, 1] });
-  dm('box', 'limWood', 3.0, 0.46, 19.7, 0, 0, 0, 2.5, 0.92, 2.1, { tint: [0.92, 0.80, 0.68, 1] });
+  // Khu Thể Thao & Maker Lab T1 (Z = 14..24): Tủ Bóng Đá 3 Khoang, Sào Áo CLB, Tủ Kính Giày Đinh, Standee VN #10, Rổ Bóng & Pegboard
+  drawAdidasMannequin3D(wgl, 3.6, 0, 15.25, [0.86, 0.15, 0.15, 1], [0.86, 0.15, 0.15, 1], [0.98, 0.80, 0.08, 1]);
+  drawAdidasWallWardrobeCabinet3D(wgl, -9.30, 0, 18.4, Math.PI * 0.5, 'footballGearTex', cam.pos);
+  dm('quad', 'playerModelStrikerTex', -9.86, 2.25, 15.0, 0, Math.PI * 0.5, 0, 2.8, 1.6, 1, { tint: [1, 1, 1, 1], emissive: 0.25 });
+  dm('box', 'limWood', -5.6, 0.42, 16.6, 0, 0, 0, 2.3, 0.84, 1.9, { tint: [0.95, 0.84, 0.72, 1] });
+  dm('quad', 'gymPickleTex', -5.6, 1.65, 16.6, 0, Math.PI, 0, 2.2, 1.20, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasDoubleRack3D(wgl, -5.6, 0, 19.7, Math.PI * 0.5, [[0.86,0.15,0.15,1],[0.97,0.98,0.99,1],[0.12,0.23,0.54,1],[0.06,0.46,0.43,1]], cam.pos);
+  drawAdidasGlassShoeTower3D(wgl, -2.3, 0, 16.7, 0, cam.pos);
+  drawAdidasPlayerStandee3D(wgl, -2.4, 0, 19.65, 0.15, 'playerModelVnCaptainTex');
+  drawAdidasTieredFoldTable3D(wgl, 0.1, 0, 16.6, 0);
+  dm('box', 'limWood', 3.0, 0.46, 19.7, 0, 0, 0, 2.3, 0.92, 2.1, { tint: [0.92, 0.80, 0.68, 1] });
   dm('box', 'white',   3.0, 1.04, 19.7, 0, 0, 0, 0.92, 0.24, 0.76, { tint: [0.98, 0.45, 0.09, 1], specPow: 64 });
-  dm('quad', 'makerLabTex', 3.0, 2.25, 20.6, 0, Math.PI, 0, 2.6, 1.35, 1, { tint: [1, 1, 1, 1] });
-  dm('box', 'limWood', -2.0, 0.46, 23.3, 0, 0, 0, 8.2, 0.92, 1.25, { tint: [1.0, 0.86, 0.72, 1] });
-  dm('quad', 'accessoriesWallTex', -4.2, 1.95, 23.90, 0, Math.PI, 0, 4.2, 1.95, 1, { tint: [1, 1, 1, 1] });
-  dm('quad', 'vnLotusStripeArt',    1.6, 2.15, 23.90, 0, Math.PI, 0, 5.4, 2.25, 1, { tint: [1, 1, 1, 1] });
+  dm('quad', 'makerLabTex', 3.0, 2.25, 20.6, 0, Math.PI, 0, 2.4, 1.35, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasPegboardIsland3D(wgl, 5.4, 0, 15.8, -Math.PI * 0.5);
+  dm('box', 'limWood', -1.5, 0.46, 23.3, 0, 0, 0, 10.0, 0.92, 1.25, { tint: [1.0, 0.86, 0.72, 1] });
+  dm('quad', 'capBagPegboardTex',  -4.4, 1.95, 23.90, 0, Math.PI, 0, 4.4, 2.0, 1, { tint: [1, 1, 1, 1] });
+  dm('quad', 'playerModelMidfieldTex', -0.4, 2.05, 23.90, 0, Math.PI, 0, 3.4, 1.85, 1, { tint: [1, 1, 1, 1], emissive: 0.25 });
+  dm('quad', 'vnLotusStripeArt',    2.8, 2.15, 23.90, 0, Math.PI, 0, 3.4, 2.1, 1, { tint: [1, 1, 1, 1] });
 
-  // Gian 13-14: Phòng Thay Đồ & POS Tầng 1 (X ∈ [6..14], Z ∈ [0..14])
+  // Phòng Thay Đồ & POS & Sân Bóng (Cánh Đông X ∈ [6..14])
   dm('box', 'limWood', 13.55, 0.10, 9.8, 0, 0, 0, 0.72, 0.20, 3.60, { tint: [1.05, 0.88, 0.72, 1] });
   dm('quad', 'mirrorGlass', 13.88, 1.72, 9.8, 0, -Math.PI * 0.5, 0, 3.55, 3.04, 1, { tint: [1, 1, 1, 1], specPow: 96, rim: 0.25 });
   if (st.pig.y < 1.9 && st.pig.x >= 5.6 && st.pig.z >= 6.4 && st.pig.z <= 13.8) {
@@ -13324,24 +13515,26 @@ function renderAdidasWebglScene(wgl, cam, st, W, H) {
   }
   dm('quad', 'velvetCurtain', 13.90, 1.70, 7.25,  0, -Math.PI * 0.5, 0, 1.4, 3.3, 1, { tint: [1, 1, 1, 1] });
   dm('quad', 'velvetCurtain', 13.90, 1.70, 12.35, 0, -Math.PI * 0.5, 0, 1.4, 3.3, 1, { tint: [1, 1, 1, 1] });
-  dm('box', 'limWood', 10.0, 0.29, 7.2, 0, 0, 0, 4.4, 0.58, 0.9, { tint: [1.0, 0.85, 0.72, 1] });
-  dm('cyl', 'white',   10.0, 2.25, 7.2, 0, 0, Math.PI * 0.5, 0.04, 4.1, 0.04, { tint: [0.84, 0.66, 0.24, 1] });
-  drawAdidasHangingGarment3D(wgl, 8.6,  1.80, 7.2, 0, [0.07, 0.09, 0.15, 1], false);
-  drawAdidasHangingGarment3D(wgl, 10.0, 1.80, 7.2, 0, [0.12, 0.23, 0.54, 1], true, [1, 1, 1, 1]);
-  drawAdidasHangingGarment3D(wgl, 11.4, 1.80, 7.2, 0, [0.72, 0.11, 0.11, 1], false);
-  dm('box', 'limWood', 7.3, 0.21, 12.45, 0, 0, 0, 1.3, 0.42, 0.96, { tint: [1.05, 0.88, 0.72, 1] });
-  dm('box', 'fittingGreenWall', 7.3, 0.48, 12.45, 0, 0, 0, 1.2, 0.12, 0.86, { tint: [1.1, 1.25, 1.0, 1] });
-  drawAdidasSneaker3D(wgl, 7.3, 0.55, 12.45, [1, 0.98, 0.94, 1], [0.07, 0.09, 0.15, 1], [0.71, 0.33, 0.04, 1]);
+  drawAdidasGlassShoeTower3D(wgl, 7.0, 0, 7.05, Math.PI * 0.5, cam.pos);
+  dm('box', 'limWood', 10.3, 0.29, 7.2, 0, 0, 0, 3.6, 0.58, 0.9, { tint: [1.0, 0.85, 0.72, 1] });
+  dm('cyl', 'white',   10.3, 2.25, 7.2, 0, 0, Math.PI * 0.5, 0.04, 3.4, 0.04, { tint: [0.84, 0.66, 0.24, 1] });
+  drawAdidasHangingGarment3D(wgl,  9.1, 1.80, 7.2, 0, [0.07, 0.09, 0.15, 1], false);
+  drawAdidasHangingGarment3D(wgl, 10.3, 1.80, 7.2, 0, [0.12, 0.23, 0.54, 1], true, [1, 1, 1, 1]);
+  drawAdidasHangingGarment3D(wgl, 11.5, 1.80, 7.2, 0, [0.72, 0.11, 0.11, 1], false);
+  dm('box', 'limWood', 7.35, 0.21, 12.25, 0, 0, 0, 1.3, 0.42, 0.96, { tint: [1.05, 0.88, 0.72, 1] });
+  dm('box', 'fittingGreenWall', 7.35, 0.48, 12.25, 0, 0, 0, 1.2, 0.12, 0.86, { tint: [1.1, 1.25, 1.0, 1] });
+  drawAdidasSneaker3D(wgl, 7.35, 0.55, 12.25, [1, 0.98, 0.94, 1], [0.07, 0.09, 0.15, 1], [0.71, 0.33, 0.04, 1]);
 
-  dm('box', 'limWood', 10.9, 0.52, 3.4, 0, 0, 0, 1.35, 1.04, 3.9, { tint: [1.05, 0.88, 0.72, 1] });
-  dm('box', 'mallWarmWall', 10.9, 1.08, 3.4, 0, 0, 0, 1.48, 0.10, 4.05, { tint: [1.05, 0.95, 0.80, 1] });
-  dm('box', 'white', 10.85, 1.32, 2.4, 0, 0, 0, 0.38, 0.36, 0.46, { tint: [0.12, 0.16, 0.23, 1] });
-  dm('box', 'white', 10.85, 1.32, 4.3, 0, 0, 0, 0.38, 0.36, 0.46, { tint: [0.12, 0.16, 0.23, 1] });
+  dm('box', 'limWood', 11.0, 0.52, 3.4, 0, 0, 0, 1.35, 1.04, 3.9, { tint: [1.05, 0.88, 0.72, 1] });
+  dm('box', 'mallWarmWall', 11.0, 1.08, 3.4, 0, 0, 0, 1.48, 0.10, 4.05, { tint: [1.05, 0.95, 0.80, 1] });
+  dm('box', 'white', 10.95, 1.32, 2.4, 0, 0, 0, 0.38, 0.36, 0.46, { tint: [0.12, 0.16, 0.23, 1] });
+  dm('box', 'white', 10.95, 1.32, 4.3, 0, 0, 0, 0.38, 0.36, 0.46, { tint: [0.12, 0.16, 0.23, 1] });
   dm('quad', 'posShelfTex', 13.90, 2.25, 3.5, 0, -Math.PI * 0.5, 0, 5.4, 2.2, 1, { tint: [1, 1, 1, 1] });
-  dm('box', 'limWood', 8.25, 0.44, 1.4, 0, 0, 0, 1.4, 0.88, 0.95, { tint: [0.92, 0.80, 0.68, 1] });
-  dm('quad', 'accessoriesWallTex', 8.25, 1.45, 0.95, 0, 0, 0, 1.4, 0.95, 1, { tint: [1, 1, 1, 1] });
+  dm('box', 'limWood', 8.20, 0.44, 1.45, 0, 0, 0, 1.5, 0.88, 0.95, { tint: [0.92, 0.80, 0.68, 1] });
+  dm('quad', 'capBagPegboardTex', 8.20, 1.45, 0.95, 0, 0, 0, 1.45, 0.98, 1, { tint: [1, 1, 1, 1] });
 
-  // Gian 15-16: Sân Turf Sút Bóng 3D & Kệ Bóng
+  // Sân Turf Sút Bóng 3D + Standee Thủ Môn #1 & Kệ Bóng World Cup
+  drawAdidasPlayerStandee3D(wgl, 6.80, 0, 15.50, Math.PI * 0.35, 'playerModelKeeperTex');
   var netShake = (st.kickGame && st.kickGame.netRipple) ? Math.sin(st.t * 28) * st.kickGame.netRipple * 0.12 : 0;
   dm('box', 'white',  8.15, 0.95, 22.4, 0, 0, 0, 0.12, 1.90, 0.12, { tint: [0.98, 0.99, 1.0, 1] });
   dm('box', 'white', 11.85, 0.95, 22.4, 0, 0, 0, 0.12, 1.90, 0.12, { tint: [0.98, 0.99, 1.0, 1] });
@@ -13372,39 +13565,43 @@ function renderAdidasWebglScene(wgl, cam, st, W, H) {
   dm('box', 'limWood', 13.30, 0.46, 18.2, 0, 0, 0, 1.25, 0.92, 5.8, { tint: [1.0, 0.88, 0.74, 1] });
   dm('quad', 'footballGearTex', 13.88, 2.25, 18.2, 0, -Math.PI * 0.5, 0, 5.4, 2.1, 1, { tint: [1, 1, 1, 1] });
 
-  // ==================== E. 6 GIAN TẦNG 2 ('upper', Y = 3.4) TREO ĐỦ HƯỚNG, KHU SALE -50% & POS LẦU 2 ====================
-  // Gian 17: Giá chữ A Polo (Đông-Tây) & Giá tròn 360° (8 móc tỏa tròn)
-  drawAdidasAFrameRack3D(wgl, -3.2, 3.4, 3.5, 0, [0.12, 0.23, 0.54, 1], [0.97, 0.98, 0.99, 1], [0.60, 0.11, 0.11, 1]);
-  drawAdidasRoundCarouselRack3D(wgl, 0.3, 3.4, 4.5);
+  // ==================== E. 17 CỤM QUẦY KỆ CHẬT KÍN TẦNG 2 ('upper', Y = 3.4) + MODELS CẦU THỦ & KHU SALE ĐÔI ====================
+  drawAdidasDoubleRack3D(wgl, -3.3, 3.4, 3.3, 0, [[0.12,0.23,0.54,1],[0.97,0.98,0.99,1],[0.60,0.11,0.11,1],[0.07,0.09,0.15,1]], cam.pos);
+  drawAdidasTieredFoldTable3D(wgl, -5.5, 3.4, 5.8, 0);
+  drawAdidasGlassShoeTower3D(wgl, -3.35, 3.4, 6.1, 0, cam.pos);
+  drawAdidasRoundCarouselRack3D(wgl, 0.1, 3.4, 3.9);
+  drawAdidasPlayerStandee3D(wgl, 1.65, 3.4, 6.05, -0.45, 'playerModelMidfieldTex');
+  drawAdidasPegboardIsland3D(wgl, -0.55, 3.4, 7.05, 0);
 
-  // Gian 18: Sào kép Quần Jogger & Giá tròn 360° thứ 2
-  dm('box', 'limWood', -5.3, 3.76, 6.5, 0, 0, 0, 1.7, 0.72, 2.4, { tint: [0.92, 0.80, 0.68, 1] });
-  dm('cyl', 'white',   -5.3, 5.02, 6.5, Math.PI * 0.5, 0, 0, 0.04, 2.3, 0.04, { tint: [0.82, 0.64, 0.24, 1] });
-  drawAdidasHangingJogger3D(wgl, -5.3, 4.64, 5.7, Math.PI * 0.5, [0.07, 0.09, 0.15, 1]);
-  drawAdidasHangingJogger3D(wgl, -5.3, 4.64, 6.5, Math.PI * 0.5, [0.28, 0.33, 0.41, 1]);
-  drawAdidasHangingJogger3D(wgl, -5.3, 4.64, 7.3, Math.PI * 0.5, [0.08, 0.32, 0.18, 1]);
-  dm('quad', 'joggerRackTex', -5.9, 5.3, 6.5, 0, Math.PI * 0.5, 0, 2.2, 1.15, 1, { tint: [1, 1, 1, 1] });
-  drawAdidasRoundCarouselRack3D(wgl, -3.3, 3.4, 11.1);
+  // Sào kép Quần Jogger + Giá tròn 360° #2 + Đảo SALE -50% + Standee Freestyle + Tủ Kính Samba POS
+  dm('box', 'limWood', -5.6, 3.76, 9.4, 0, 0, 0, 1.5, 0.72, 2.3, { tint: [0.92, 0.80, 0.68, 1] });
+  dm('cyl', 'white',   -5.6, 5.02, 9.4, Math.PI * 0.5, 0, 0, 0.04, 2.2, 0.04, { tint: [0.82, 0.64, 0.24, 1] });
+  drawAdidasHangingJogger3D(wgl, -5.6, 4.64, 8.6,  Math.PI * 0.5, [0.07, 0.09, 0.15, 1]);
+  drawAdidasHangingJogger3D(wgl, -5.6, 4.64, 9.4,  Math.PI * 0.5, [0.28, 0.33, 0.41, 1]);
+  drawAdidasHangingJogger3D(wgl, -5.6, 4.64, 10.2, Math.PI * 0.5, [0.08, 0.32, 0.18, 1]);
+  dm('quad', 'joggerRackTex', -6.2, 5.3, 9.4, 0, Math.PI * 0.5, 0, 2.1, 1.1, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasRoundCarouselRack3D(wgl, -3.2, 3.4, 11.65);
 
-  // Gian 19: Đảo SALE OUTLET -50% Tầng 2 Đỏ-Vàng
-  drawAdidasSaleRack3D(wgl, -0.1, 3.4, 10.2, Math.PI);
+  drawAdidasSaleRack3D(wgl, -0.25, 3.4, 10.2, Math.PI);
+  drawAdidasPlayerStandee3D(wgl, 0.4, 3.4, 12.3, Math.PI, 'playerModelFreestyleTex');
 
-  // Gian 20: Kệ Bộ Sưu Tập Việt Nam × 3 Sọc (Tường Tây Tầng 2)
-  dm('box', 'limWood', -9.30, 3.82, 4.2, 0, 0, 0, 1.25, 0.84, 5.1, { tint: [1.05, 0.90, 0.76, 1] });
-  dm('quad', 'vnCollectionSign', -9.88, 5.45, 4.2, 0, Math.PI * 0.5, 0, 5.0, 2.0, 1, { tint: [1, 1, 1, 1] });
+  // Tường Tây Tầng 2: Tủ Âm Tường BST Việt Nam × 3 Sọc + Poster Cầu Thủ VN #10
+  drawAdidasWallWardrobeCabinet3D(wgl, -9.30, 3.4, 4.15, Math.PI * 0.5, 'vnCollectionSign', cam.pos);
 
-  // Gian 21: Quầy Thu Ngân POS Tầng 2 & Kệ Hộp Giày Samba OG (Tường Đông Tầng 2)
+  // Quầy POS Tầng 2 + Tủ Kính Retro cạnh POS + Bức tường Giếng Trời Poster Model Cầu Thủ
   dm('box', 'limWood', 3.9, 3.92, 6.9, 0, 0, 0, 1.18, 1.04, 5.2, { tint: [1.05, 0.88, 0.72, 1] });
   dm('box', 'mallWarmWall', 3.9, 4.48, 6.9, 0, 0, 0, 1.32, 0.10, 5.35, { tint: [1.05, 0.95, 0.80, 1] });
   dm('box', 'white', 3.85, 4.70, 6.1, 0, 0, 0, 0.36, 0.34, 0.44, { tint: [0.12, 0.16, 0.23, 1] });
   dm('box', 'white', 3.85, 4.65, 7.65, 0, 0, 0, 0.44, 0.24, 0.62, { tint: [0.11, 0.31, 0.85, 1] });
   drawAdidasSneaker3D(wgl, 3.85, 4.77, 7.65, [1, 0.98, 0.94, 1], [0.07, 0.09, 0.15, 1], [0.71, 0.33, 0.04, 1]);
   dm('quad', 'posShelfTex', 5.88, 5.50, 6.9, 0, -Math.PI * 0.5, 0, 5.4, 2.0, 1, { tint: [1, 1, 1, 1] });
-  dm('quad', 'vnLotusStripeArt', -2.0, 6.20, 13.90, 0, Math.PI, 0, 6.0, 2.15, 1, { tint: [1, 1, 1, 1] });
+  drawAdidasGlassShoeTower3D(wgl, 4.6, 3.4, 11.4, Math.PI, cam.pos);
+  dm('quad', 'vnLotusStripeArt',      -4.6, 6.20, 13.90, 0, Math.PI, 0, 5.2, 2.15, 1, { tint: [1, 1, 1, 1] });
+  dm('quad', 'playerModelVnCaptainTex', 1.8, 6.20, 13.90, 0, Math.PI, 0, 5.2, 2.15, 1, { tint: [1, 1, 1, 1], emissive: 0.25 });
 
-  // Gian 22: 2 Mannequin trước Cửa Sổ Vòm Tầng 2
-  drawAdidasMannequin3D(wgl, -6.15, 3.4, 1.65, [0.12, 0.23, 0.54, 1], [0.20, 0.25, 0.33, 1], [1, 1, 1, 1]);
-  drawAdidasMannequin3D(wgl,  2.25, 3.4, 1.65, [0.86, 0.15, 0.15, 1], [0.07, 0.09, 0.15, 1], [0.98, 0.80, 0.08, 1]);
+  // 2 Mannequin trước Cửa Sổ Vòm Tầng 2
+  drawAdidasMannequin3D(wgl, -6.15, 3.4, 1.60, [0.12, 0.23, 0.54, 1], [0.20, 0.25, 0.33, 1], [1, 1, 1, 1]);
+  drawAdidasMannequin3D(wgl,  2.25, 3.4, 1.60, [0.86, 0.15, 0.15, 1], [0.07, 0.09, 0.15, 1], [0.98, 0.80, 0.08, 1]);
 
   // Đèn Cỏ Ba Lá Trefoil LED
   drawAdidasTrefoilLampWebgl(wgl, 0.0,  2.65, 6.3,  0);
@@ -13412,10 +13609,12 @@ function renderAdidasWebglScene(wgl, cam, st, W, H) {
   drawAdidasTrefoilLampWebgl(wgl, 10.6, 3.45, 9.8,  -Math.PI * 0.5);
   drawAdidasTrefoilLampWebgl(wgl, 10.0, 3.65, 19.2, 0);
 
-  // ==================== F. 14 NPCs & CHÚ HEO 4 OUTFITS (gl.NEAREST) ====================
+  // ==================== F. 30 NPCs ĐÔNG ĐÚC MUA SẮM CẢ 2 TẦNG & CHÚ HEO 4 OUTFITS (gl.NEAREST) ====================
   if (st.npcs) {
     for (var ni = 0; ni < st.npcs.length; ni++) {
-      if (typeof drawHumanBillboardWebgl === 'function') drawHumanBillboardWebgl(wgl, cam, st.npcs[ni], st.t);
+      var nh = st.npcs[ni];
+      if (Math.hypot(nh.x - cam.pos.x, nh.z - cam.pos.z) > 26.0) continue;
+      if (typeof drawHumanBillboardWebgl === 'function') drawHumanBillboardWebgl(wgl, cam, nh, st.t);
     }
   }
   if (typeof drawPigBillboardWebgl === 'function') {
