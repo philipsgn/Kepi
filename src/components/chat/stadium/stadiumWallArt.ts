@@ -94,6 +94,114 @@ function ensureStadiumScoreboardTex(wgl, vnScore, flash) {
   return key;
 }
 
+function drawSponsorLogo2D(g, brand, cx, cy, sz) {
+  g.save();
+  if (brand === 'ADIDAS') {
+    // 3 Sọc nghiêng Adidas màu trắng tăng dần chiều cao từ trái sang phải
+    g.fillStyle = '#FFFFFF';
+    for (var s = 0; s < 3; s++) {
+      var bx = cx - sz * 0.42 + s * sz * 0.28;
+      var bh = sz * (0.36 + s * 0.24);
+      var by = cy + sz * 0.36;
+      g.beginPath();
+      g.moveTo(bx, by);
+      g.lineTo(bx + sz * 0.18, by);
+      g.lineTo(bx + sz * 0.04, by - bh);
+      g.lineTo(bx - sz * 0.14, by - bh + sz * 0.06);
+      g.closePath();
+      g.fill();
+    }
+  } else if (brand === 'FIFA') {
+    // Biểu tượng quả địa cầu FIFA vàng ánh kim + 2 vòng nguyệt quế
+    g.strokeStyle = '#FACC15';
+    g.lineWidth = Math.max(2, sz * 0.09);
+    g.beginPath(); g.arc(cx, cy, sz * 0.40, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.ellipse(cx, cy, sz * 0.18, sz * 0.40, 0, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.moveTo(cx - sz * 0.39, cy); g.lineTo(cx + sz * 0.39, cy); g.stroke();
+    g.fillStyle = '#FDE047';
+    g.beginPath(); g.arc(cx, cy, sz * 0.10, 0, Math.PI * 2); g.fill();
+  } else if (brand === 'TOYOTA') {
+    // 3 hình elip Toyota lồng nhau sắc đỏ kim loại
+    g.strokeStyle = '#DC2626';
+    g.lineWidth = Math.max(2, sz * 0.095);
+    g.beginPath(); g.ellipse(cx, cy, sz * 0.46, sz * 0.31, 0, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.ellipse(cx, cy, sz * 0.15, sz * 0.29, 0, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.ellipse(cx, cy - sz * 0.11, sz * 0.34, sz * 0.11, 0, 0, Math.PI * 2); g.stroke();
+  } else if (brand === 'VINAMILK') {
+    // Giọt sữa + vòng sóng trắng Vinamilk trên nền xanh
+    g.fillStyle = '#FFFFFF';
+    g.beginPath();
+    g.moveTo(cx, cy - sz * 0.44);
+    g.quadraticCurveTo(cx + sz * 0.42, cy + sz * 0.06, cx, cy + sz * 0.42);
+    g.quadraticCurveTo(cx - sz * 0.42, cy + sz * 0.06, cx, cy - sz * 0.44);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = '#0284C7';
+    g.lineWidth = Math.max(2, sz * 0.08);
+    g.beginPath(); g.arc(cx, cy + sz * 0.12, sz * 0.15, 0, Math.PI * 2); g.stroke();
+  } else if (brand === 'HIGHLANDS') {
+    // Khung oval Highlands Coffee + tách cà phê bốc hơi vàng kem
+    g.strokeStyle = '#FEF08A';
+    g.lineWidth = Math.max(2, sz * 0.08);
+    g.beginPath(); g.ellipse(cx, cy, sz * 0.46, sz * 0.32, 0, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#FEF08A';
+    g.fillRect(cx - sz * 0.17, cy - sz * 0.04, sz * 0.34, sz * 0.24);
+    g.fillStyle = '#78350F';
+    g.fillRect(cx - sz * 0.13, cy - sz * 0.02, sz * 0.26, sz * 0.08);
+    g.strokeStyle = '#FDE047';
+    g.lineWidth = Math.max(1.5, sz * 0.06);
+    g.beginPath(); g.moveTo(cx - sz * 0.07, cy - sz * 0.10); g.lineTo(cx - sz * 0.02, cy - sz * 0.22); g.stroke();
+    g.beginPath(); g.moveTo(cx + sz * 0.07, cy - sz * 0.10); g.lineTo(cx + sz * 0.12, cy - sz * 0.22); g.stroke();
+  } else {
+    // Vòng tròn Pepsi 3 màu đỏ - trắng - xanh
+    g.fillStyle = '#FFFFFF';
+    g.beginPath(); g.arc(cx, cy, sz * 0.39, 0, Math.PI * 2); g.fill();
+    g.save();
+    g.beginPath(); g.arc(cx, cy, sz * 0.36, 0, Math.PI * 2); g.clip();
+    g.fillStyle = '#EF4444';
+    g.fillRect(cx - sz * 0.40, cy - sz * 0.40, sz * 0.80, sz * 0.34);
+    g.fillStyle = '#1E3A8A';
+    g.fillRect(cx - sz * 0.40, cy + sz * 0.08, sz * 0.80, sz * 0.34);
+    g.restore();
+    g.strokeStyle = '#FFFFFF';
+    g.lineWidth = Math.max(2, sz * 0.06);
+    g.beginPath(); g.arc(cx, cy, sz * 0.39, 0, Math.PI * 2); g.stroke();
+  }
+  g.restore();
+}
+
+function drawSponsorPanelTile(g, x, y, w, h, brand) {
+  var palettes = {
+    ADIDAS:    { bg: '#090D16', fg: '#FFFFFF', border: '#E2E8F0', label: 'ADIDAS' },
+    FIFA:      { bg: '#0B3B8C', fg: '#FACC15', border: '#FDE047', label: 'FIFA' },
+    TOYOTA:    { bg: '#F8FAFC', fg: '#DC2626', border: '#DC2626', label: 'TOYOTA' },
+    VINAMILK:  { bg: '#0284C7', fg: '#FFFFFF', border: '#BAE6FD', label: 'VINAMILK' },
+    HIGHLANDS: { bg: '#881337', fg: '#FEF08A', border: '#FACC15', label: 'HIGHLANDS' },
+    PEPSI:     { bg: '#1D4ED8', fg: '#FFFFFF', border: '#93C5FD', label: 'PEPSI' }
+  };
+  var pal = palettes[brand] || palettes.FIFA;
+  g.save();
+  g.fillStyle = pal.bg;
+  g.fillRect(x, y, w, h);
+  g.strokeStyle = '#0F172A';
+  g.lineWidth = 4;
+  g.strokeRect(x, y, w, h);
+  g.fillStyle = pal.border;
+  g.fillRect(x + 4, y + 3, w - 8, 3);
+  g.fillRect(x + 4, y + h - 6, w - 8, 3);
+  var logoSz = Math.round(h * 0.54);
+  var logoX = x + Math.round(w * 0.22);
+  var cy = y + Math.round(h * 0.50);
+  drawSponsorLogo2D(g, brand, logoX, cy, logoSz);
+  g.fillStyle = pal.fg;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  var fontSize = Math.max(16, Math.round(h * (brand.length > 7 ? 0.33 : 0.40)));
+  g.font = 'bold ' + fontSize + 'px monospace';
+  g.fillText(pal.label, x + Math.round(w * 0.37), cy + 1);
+  g.restore();
+}
+
 function buildStadiumProceduralTextures(wgl) {
   function mkCanvas(w, h) {
     var c = document.createElement('canvas'); c.width = w; c.height = h; return c;
@@ -342,16 +450,18 @@ function buildStadiumProceduralTextures(wgl) {
     wgl.registerTextureCanvas('roofTrongDong', c, true);
   })();
 
-  // 18. Biển Cổng Soát Vé Trống Đồng FIFA (gateSign)
+  // 18. Biển Cổng Soát Vé FIFA Stadium & Nhà Tài Trợ Chính (gateSign)
   (function() {
     var c = mkCanvas(512, 128), g = c.getContext('2d');
     g.fillStyle = '#0F172A'; g.fillRect(0, 0, 512, 128);
     g.strokeStyle = '#F4B93B'; g.lineWidth = 6; g.strokeRect(5, 5, 502, 118);
     g.fillStyle = '#DA251D'; g.fillRect(14, 14, 484, 34);
+    drawSponsorLogo2D(g, 'FIFA', 44, 31, 26);
+    drawSponsorLogo2D(g, 'ADIDAS', 468, 31, 26);
     g.fillStyle = '#FDE047'; g.font = 'bold 21px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('★ TRỐNG ĐỒNG FIFA STADIUM · CỔNG A ★', 256, 31);
-    g.fillStyle = '#38BDF8'; g.font = 'bold 18px monospace';
-    g.fillText('🎫 SOÁT VÉ VÀO HẦM & KHÁN ĐÀI 11v11 →', 256, 84);
+    g.fillText('★ FIFA WORLD CUP STADIUM · CỔNG A ★', 256, 31);
+    g.fillStyle = '#38BDF8'; g.font = 'bold 17px monospace';
+    g.fillText('🎫 SOÁT VÉ VÀO HẦM & KHÁN ĐÀI · ADIDAS × TOYOTA →', 256, 84);
     wgl.registerTextureCanvas('gateSign', c, false);
   })();
 
@@ -390,14 +500,15 @@ function buildStadiumProceduralTextures(wgl) {
     wgl.registerTextureCanvas('awayTacticsBoard', c, false);
   })();
 
-  // 21. Bảng LED rào An Ninh dọc đường biên (ledPitchBoard)
+  // 21. Dải Bảng Quảng Cáo LED Đa Nhà Tài Trợ Bao Quanh 4 Mặt Sân Cỏ (ledPitchBoard)
   (function() {
-    var c = mkCanvas(512, 64), g = c.getContext('2d');
-    g.fillStyle = '#090D16'; g.fillRect(0, 0, 512, 64);
-    g.fillStyle = '#DA251D'; g.fillRect(6, 6, 500, 52);
-    g.strokeStyle = '#FACC15'; g.lineWidth = 3; g.strokeRect(6, 6, 500, 52);
-    g.fillStyle = '#FEF08A'; g.font = 'bold 20px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('★ TRỐNG ĐỒNG FIFA 11v11 · AN NINH SÂN CỎ ★', 256, 32);
+    var brands = ['ADIDAS', 'FIFA', 'TOYOTA', 'VINAMILK', 'HIGHLANDS', 'PEPSI'];
+    var W = 2048, H = 96;
+    var c = mkCanvas(W, H), g = c.getContext('2d');
+    var tileW = W / brands.length;
+    for (var bi = 0; bi < brands.length; bi++) {
+      drawSponsorPanelTile(g, Math.floor(bi * tileW), 0, Math.ceil(tileW), H, brands[bi]);
+    }
     wgl.registerTextureCanvas('ledPitchBoard', c, true);
   })();
 
@@ -457,14 +568,14 @@ function buildStadiumProceduralTextures(wgl) {
     wgl.registerTextureCanvas('vomitorySign', cv, false);
   })();
 
-  // 25. Dải LED Ribbon Board tầng 2 khán đài & Sàn Đường hầm Terrazzo LED
+  // 25. Dải LED Ribbon Board Đa Nhà Tài Trợ Tầng 2 Khán Đài 360° & Sàn Đường Hầm Terrazzo LED
   (function() {
-    var cr = mkCanvas(512, 64), gr = cr.getContext('2d');
-    gr.fillStyle = '#090D16'; gr.fillRect(0, 0, 512, 64);
-    gr.fillStyle = '#B91C1C'; gr.fillRect(4, 8, 504, 48);
-    gr.strokeStyle = '#FDE047'; gr.lineWidth = 3; gr.strokeRect(4, 8, 504, 48);
-    gr.fillStyle = '#FEF08A'; gr.font = 'bold 21px monospace'; gr.textAlign = 'center'; gr.textBaseline = 'middle';
-    gr.fillText('★ TRỐNG ĐỒNG FIFA 135,000 · VIỆT NAM VÔ ĐỊCH ★', 256, 32);
+    var ribBrands = ['FIFA', 'ADIDAS', 'TOYOTA', 'VINAMILK', 'HIGHLANDS'];
+    var cr = mkCanvas(1024, 64), gr = cr.getContext('2d');
+    var rTileW = 1024 / ribBrands.length;
+    for (var ri = 0; ri < ribBrands.length; ri++) {
+      drawSponsorPanelTile(gr, Math.floor(ri * rTileW), 0, Math.ceil(rTileW), 64, ribBrands[ri]);
+    }
     wgl.registerTextureCanvas('ribbonLedTex', cr, true);
 
     var cf = mkCanvas(256, 256), gf = cf.getContext('2d');
@@ -517,7 +628,19 @@ function buildStadiumProceduralTextures(wgl) {
     }
     makePortalSign('homeLockerPortalSign', '#7F1D1D', '#FACC15', '★ PHÒNG THAY ĐỒ ĐT VIỆT NAM', 'TỦ ÁO ĐẤU #10 · SA BÀN 4-3-3 · CRYO');
     makePortalSign('awayLockerPortalSign', '#1E3A8A', '#93C5FD', 'PHÒNG THAY ĐỒ ĐỘI KHÁCH ★', 'AWAY TEAM LOCKER · FIFA WORLD CUP');
-    makePortalSign('pitchMouthArchSign',   '#064E3B', '#FACC15', '★ TRỐNG ĐỒNG ARENA · SÂN 11v11 ★', 'ĐƯỜNG PISTE · 2 CABIN KỸ THUẬT · KHÁN ĐÀI');
+    (function() {
+      var cp = mkCanvas(512, 128), gp = cp.getContext('2d');
+      gp.fillStyle = '#090D16'; gp.fillRect(0, 0, 512, 128);
+      gp.strokeStyle = '#FACC15'; gp.lineWidth = 8; gp.strokeRect(6, 6, 500, 116);
+      drawSponsorLogo2D(gp, 'FIFA', 54, 64, 52);
+      drawSponsorLogo2D(gp, 'ADIDAS', 458, 64, 52);
+      gp.textAlign = 'center'; gp.textBaseline = 'middle';
+      gp.fillStyle = '#FDE047'; gp.font = 'bold 24px monospace';
+      gp.fillText('★ FIFA · ADIDAS · TOYOTA ★', 256, 46);
+      gp.fillStyle = '#E2E8F0'; gp.font = 'bold 16px monospace';
+      gp.fillText('VINAMILK · HIGHLANDS · ĐƯỜNG PISTE & KHÁN ĐÀI', 256, 90);
+      wgl.registerTextureCanvas('pitchMouthArchSign', cp, false);
+    })();
 
     // 4) Vân nhựa đúc nhám có rãnh thoát khí dọc & viền khâu cho Ghế Bucket FIFA (fifaSeatFabricTex)
     var sf = mkCanvas(128, 128), sg = sf.getContext('2d');

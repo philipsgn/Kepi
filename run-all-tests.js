@@ -11296,4 +11296,143 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 205 Passed: SVĐ Khép Kín 360° QĐ 272 (tunnelRoofTop=${res205.maxTunnelRoofTop.toFixed(2)}m, tunnelEndZ=${res205.maxTunnelRoofZ.toFixed(2)}, vipRoof=${res205.hasVipRoof}, southT2=${res205.hasSouthTier2}, corners=${res205.cornerSteppedCount}, skyTop=${res205.skySkylineTop.toFixed(2)}m, aisleSeated=${res205.southUpperSeated}, 0 NaN) verified cleanly`);
 }
 
-console.log('\n🎉 ALL 205 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (205/205)!');
+// =========================================================================
+// TEST 206: SVĐ NGỒI ĐƯỢC MỌI GHẾ TRỐNG 4 KHÁN ĐÀI & BẢNG LED ĐA NHÀ TÀI TRỢ (QĐ 273)
+// =========================================================================
+console.log('\n🧪 Running Test 206: Stand All-Seat Sitting + Multi-Sponsor LED Signage (QD 273)...');
+{
+  const decDoc206 = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const specDoc206 = fs.readFileSync('docs/TPS_3D_OPEN_WORLD_SPEC.md', 'utf8');
+  const wall206 = fs.readFileSync('src/components/chat/stadium/stadiumWallArt.ts', 'utf8');
+  const scene206 = fs.readFileSync('src/components/chat/stadium/stadiumTps3dScene.ts', 'utf8');
+  const bb206 = fs.readFileSync('src/components/pixel/pixelTpsBillboards.ts', 'utf8');
+
+  assert.ok(decDoc206.includes('Quyết định 273') && specDoc206.includes('QĐ 273'), 'Docs must sync QD 273 before verification');
+  assert.ok(scene206.includes('buildStadiumStandSeatsData') && bb206.includes('pig.seatFwd'), 'Single seat layout truth & forward seat cushion alignment must exist');
+
+  for (const forbiddenBannerText of ['TRỐNG ĐỒNG FIFA 11v11', 'TRỐNG ĐỒNG ARENA · SÂN 11v11', '11vs11', 'KHÁN ĐÀI 11v11', 'TRỐNG ĐỒNG FIFA 135,000']) {
+    assert.ok(!wall206.includes(forbiddenBannerText), 'stadiumWallArt.ts must not keep old signage text: ' + forbiddenBannerText);
+  }
+  for (const sponsorBrand of ['ADIDAS', 'FIFA', 'TOYOTA', 'VINAMILK', 'HIGHLANDS', 'PEPSI']) {
+    assert.ok(wall206.includes(sponsorBrand), 'stadiumWallArt.ts must render sponsor brand & emblem: ' + sponsorBrand);
+  }
+
+  const extractRaw206 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const tpsEng206 = fs.readFileSync('src/components/pixel/pixelTps3dEngine.ts', 'utf8');
+  const wglEng206 = fs.readFileSync('src/components/pixel/pixelWebgl3dEngine.ts', 'utf8');
+  const navEng206 = fs.readFileSync('src/components/pixel/pixelNavGraph3d.ts', 'utf8');
+  const bdEng206 = fs.readFileSync('src/components/pixel/saigonStreetBackdrop3d.ts', 'utf8');
+
+  const fillTexts206 = [];
+  let nans206 = 0;
+  const chk206 = (a) => { for (let i = 0; i < a.length; i++) if (typeof a[i] === 'number' && !Number.isFinite(a[i])) nans206++; };
+  const mockGl206 = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, ARRAY_BUFFER: 3, ELEMENT_ARRAY_BUFFER: 4, STATIC_DRAW: 5,
+    TEXTURE_2D: 6, RGBA: 7, UNSIGNED_BYTE: 8, TEXTURE_WRAP_S: 9, TEXTURE_WRAP_T: 10, REPEAT: 11, CLAMP_TO_EDGE: 12,
+    TEXTURE_MIN_FILTER: 13, TEXTURE_MAG_FILTER: 14, LINEAR_MIPMAP_LINEAR: 15, LINEAR: 16, NEAREST: 99,
+    DEPTH_TEST: 17, BLEND: 18, SRC_ALPHA: 19, ONE: 20, ONE_MINUS_SRC_ALPHA: 21, COLOR_BUFFER_BIT: 22, DEPTH_BUFFER_BIT: 24,
+    FLOAT: 25, UNSIGNED_SHORT: 26, TRIANGLES: 27, TEXTURE0: 28,
+    createShader() { return {}; }, shaderSource() {}, compileShader() {},
+    createProgram() { return {}; }, attachShader() {}, linkProgram() {}, useProgram() {},
+    getAttribLocation() { return 0; }, getUniformLocation() { return {}; },
+    createBuffer() { return {}; }, bindBuffer() {}, bufferData() {},
+    createTexture() { return {}; }, bindTexture() {}, texImage2D() {}, texParameteri() {}, generateMipmap() {},
+    activeTexture() {}, viewport() {}, clearColor() {}, clear() {}, enable() {}, disable() {}, depthMask() {}, blendFunc() {},
+    enableVertexAttribArray() {}, vertexAttribPointer() {},
+    uniformMatrix4fv(_l, _t, v) { chk206(v); }, uniform1i() {}, uniform1f(_l, v) { chk206([v]); },
+    uniform2f(_l, a, b) { chk206([a, b]); }, uniform3f(_l, a, b, c) { chk206([a, b, c]); }, uniform4f(_l, a, b, c, d) { chk206([a, b, c, d]); },
+    drawElements() {},
+  };
+  const mock2d206 = {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() {}, restore() {}, beginPath() {}, closePath() {}, clip() {}, translate() {}, rotate() {}, scale() {},
+    moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {}, arcTo() {}, rect() {}, arc() {}, ellipse() {},
+    fill() {}, stroke() {}, fillRect() {}, clearRect() {}, strokeRect() {},
+    fillText(txt) { fillTexts206.push(String(txt || '')); },
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+  };
+  const mockDoc206 = { createElement() { return { width: 256, height: 256, getContext() { return mock2d206; } }; } };
+  const mockCv206 = { getContext(kind) { return kind === 'webgl' ? mockGl206 : mock2d206; } };
+
+  const fn206 = new Function('document', 'cv', 'fillTexts',
+    extractRaw206(tpsEng206) + '\n' + extractRaw206(wglEng206) + '\n' + extractRaw206(bb206) + '\n' +
+    extractRaw206(navEng206) + '\n' + extractRaw206(bdEng206) + '\n' + extractRaw206(wall206) + '\n' + extractRaw206(scene206) + `
+    var wgl = createPixelWebglRenderer(cv);
+    buildStadiumProceduralTextures(wgl);
+    var st = createStadiumTpsState();
+    var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 3.0, targetHeight: 0.72 });
+    cam.vw = 390; cam.vh = 844; cam.focal = 420;
+
+    var byStand = { south: 0, north: 0, west: 0, east: 0 };
+    var minNpcDist = 999;
+    for (var si = 0; si < st.stools.length; si++) {
+      var sl = st.stools[si];
+      byStand[sl.stand] = (byStand[sl.stand] || 0) + 1;
+      for (var ni = 0; ni < st.npcs.length; ni++) {
+        var np = st.npcs[ni];
+        if (np.role !== 'vn_fan') continue;
+        var d = Math.hypot(np.x - sl.x, np.z - sl.z) + Math.abs((np.y || 0) - sl.y);
+        if (d < minNpcDist) minNpcDist = d;
+      }
+    }
+
+    // Đặt heo đứng ở Khán Đài Nam & dùng pickStadiumTarget3D bắn tia trực tiếp vào ghế trống hàng 4 sát tường sau
+    st.pig.x = -12.0; st.pig.y = 3.4; st.pig.z = 27.6; st.pig.yaw = 0.0;
+    var row4Seat = null, eastSeat = null, northSeat = null;
+    for (var ri = 0; ri < st.stools.length; ri++) {
+      var s0 = st.stools[ri];
+      if (!row4Seat && s0.stand === 'south' && s0.y > 4.5 && s0.x < -8.0 && s0.x > -13.0) row4Seat = s0;
+      if (!eastSeat && s0.stand === 'east' && s0.y > 3.8 && s0.z > 55 && s0.z < 65) eastSeat = s0;
+      if (!northSeat && s0.stand === 'north' && s0.y > 4.2 && Math.abs(s0.x) < 10) northSeat = s0;
+    }
+
+    renderStadiumWebglScene(wgl, cam, st, 390, 844);
+    var pr = projectPoint3D(cam, row4Seat.x, row4Seat.y + 0.45, row4Seat.z);
+    var raySouthSeat = pr ? pickStadiumTarget3D(cam, st, pr.sx, pr.sy) : null;
+
+    var southSitOk = false, eastSitOk = false, standUpOk = false;
+    if (raySouthSeat && raySouthSeat.kind === 'seat') {
+      planStadiumRealtimePath(st, raySouthSeat.x, raySouthSeat.y, raySouthSeat.z, {
+        targetKind: 'seat', seatChairId: raySouthSeat.seatChairId
+      });
+      for (var s1 = 0; s1 < 600; s1++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+      southSitOk = !!(st.pig.seated && st.pig.seatChairId === raySouthSeat.seatChairId && st.pig.seatFwd > 0.1 && Math.abs(st.pig.y - st.stools[st.pig.seatChairId].y) < 0.01);
+    }
+
+    // Từ ghế đang ngồi bấm sang ghế Khán Đài Đông -> Auto-Stand + đi vòng tới ngồi đúng ghế Đông!
+    planStadiumRealtimePath(st, eastSeat.x, eastSeat.y, eastSeat.z, {
+      targetKind: 'seat', seatChairId: eastSeat.id
+    });
+    standUpOk = !st.pig.seated && st.pig.seatFwd === 0;
+    for (var s2 = 0; s2 < 1600; s2++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    eastSitOk = !!(st.pig.seated && st.pig.seatChairId === eastSeat.id && st.pig.seatFwd > 0.1);
+
+    renderStadiumWebglScene(wgl, cam, st, 390, 844);
+    return {
+      totalStools: st.stools.length,
+      byStand: byStand,
+      minNpcDist: minNpcDist,
+      raySouthKind: raySouthSeat ? raySouthSeat.kind : 'null',
+      southSitOk: southSitOk,
+      standUpOk: standUpOk,
+      eastSitOk: eastSitOk
+    };
+  `);
+  const res206 = fn206(mockDoc206, mockCv206, fillTexts206);
+
+  assert.ok(res206.totalStools >= 250, 'All 4 stadium stands must offer >= 250 sittable empty chairs (got ' + res206.totalStools + ')');
+  assert.ok(res206.byStand.south >= 70 && res206.byStand.north >= 60 && res206.byStand.west >= 50 && res206.byStand.east >= 50, 'All 4 stands must have >= 50+ empty seats each (got ' + JSON.stringify(res206.byStand) + ')');
+  assert.ok(res206.minNpcDist > 0.5, 'Empty sittable stools must NEVER overlap NPC spectators (minDist=' + res206.minNpcDist + ')');
+  assert.strictEqual(res206.raySouthKind, 'seat', 'Raycast on stand seat near outer wall must select seat cleanly (got ' + res206.raySouthKind + ')');
+  assert.strictEqual(res206.southSitOk, true, 'Pig must walk via yellow stairs and sit snugly on Row 4 seat cushion');
+  assert.strictEqual(res206.standUpOk && res206.eastSitOk, true, 'Tapping East stand seat while seated must auto-stand, walk 360° & sit down cleanly');
+  for (const sp of ['ADIDAS', 'FIFA', 'TOYOTA', 'VINAMILK', 'HIGHLANDS', 'PEPSI']) {
+    assert.ok(fillTexts206.some((t) => t.includes(sp)), 'Sponsor canvas renderer must draw text for: ' + sp);
+  }
+  assert.strictEqual(nans206, 0, 'Stadium QD 273 render must emit 0 NaN values');
+
+  console.log(`✅ Test 206 Passed: SVĐ Ngồi Mọi Ghế & LED Nhà Tài Trợ QĐ 273 (stools=${res206.totalStools} [S:${res206.byStand.south}, N:${res206.byStand.north}, W:${res206.byStand.west}, E:${res206.byStand.east}], minNpcDist=${res206.minNpcDist.toFixed(2)}m, ray=${res206.raySouthKind}, sitSouth=${res206.southSitOk}, sitEast=${res206.eastSitOk}, 6 sponsors rendered, 0 NaN) verified cleanly`);
+}
+
+console.log('\n🎉 ALL 206 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (206/206)!');

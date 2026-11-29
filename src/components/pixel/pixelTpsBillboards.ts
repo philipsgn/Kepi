@@ -203,9 +203,12 @@ function ensurePigBillboardTex(wgl, view, stepPhase, seated, blink, eating, isAi
 
 function drawPigBillboardWebgl(wgl, cam, pig, t, isAiCoach) {
   var dm = wgl.drawMesh;
-  var liftY = pig.seated ? 0.24 : 0;
+  var liftY = pig.seated ? 0.24 + (typeof pig.seatLift === 'number' ? pig.seatLift : 0) : 0;
+  var fwd = (pig.seated && typeof pig.seatFwd === 'number') ? pig.seatFwd : 0;
+  var pxDraw = pig.x + Math.sin(pig.yaw || 0) * fwd;
+  var pzDraw = pig.z + Math.cos(pig.yaw || 0) * fwd;
   var bounce = pig.walking ? Math.abs(Math.sin(t * 14)) * 0.05 : (pig.eating ? Math.abs(Math.sin(t * 7)) * 0.02 : 0);
-  var dxCam = cam.pos.x - pig.x, dzCam = cam.pos.z - pig.z;
+  var dxCam = cam.pos.x - pxDraw, dzCam = cam.pos.z - pzDraw;
   var faceCamYaw = Math.atan2(dxCam, dzCam);
   var camLookYaw = Math.atan2(-dxCam, -dzCam);
 
@@ -222,10 +225,10 @@ function drawPigBillboardWebgl(wgl, cam, pig, t, isAiCoach) {
   var texKey = ensurePigBillboardTex(wgl, view, stepPhase, seated, blink, eating, ai, outfit);
 
   wgl.setBlend('alpha');
-  dm('cyl', 'white', pig.x, (pig.y || 0) + 0.012, pig.z, 0, 0, 0, 0.42, 0.01, 0.42, { tint: [0.08, 0.07, 0.05, 0.34], emissive: 1.0 });
+  dm('cyl', 'white', pxDraw, (pig.y || 0) + 0.012, pzDraw, 0, 0, 0, 0.42, 0.01, 0.42, { tint: [0.08, 0.07, 0.05, 0.34], emissive: 1.0 });
   wgl.setBlend(null);
 
-  dm('quad', texKey, pig.x, (pig.y || 0) + liftY + 0.33 + bounce, pig.z, 0, faceCamYaw, 0, 0.72, 0.72, 1, {
+  dm('quad', texKey, pxDraw, (pig.y || 0) + liftY + 0.33 + bounce, pzDraw, 0, faceCamYaw, 0, 0.72, 0.72, 1, {
     tint: [1, 1, 1, 1],
     emissive: 1.0
   });
@@ -474,7 +477,8 @@ function ensureHumanBillboardTex(wgl, role, angleKey, stepPhase, seated, blink, 
 
 function drawHumanBillboardWebgl(wgl, cam, h, t) {
   var dm = wgl.drawMesh;
-  var x = h.x, y = h.y || 0, z = h.z;
+  var fwd = ((h.seated || h.state === 'SIT') && typeof h.seatFwd === 'number') ? h.seatFwd : 0;
+  var x = h.x + Math.sin(h.yaw || 0) * fwd, y = h.y || 0, z = h.z + Math.cos(h.yaw || 0) * fwd;
   var dxCam = cam.pos.x - x, dzCam = cam.pos.z - z;
   var faceCamYaw = Math.atan2(dxCam, dzCam);
   var camLookYaw = Math.atan2(-dxCam, -dzCam);
