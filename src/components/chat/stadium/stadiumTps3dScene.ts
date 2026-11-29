@@ -25,7 +25,10 @@ var STADIUM_NAV_GRAPH = {
     { id: 'home_locker',    minX: -14.5, maxX: -2.4, minZ: 24.0, maxZ: 35.5, floorY: 0.0 },
     { id: 'away_locker',    minX: 2.4,   maxX: 14.5, minZ: 24.0, maxZ: 35.5, floorY: 0.0 },
     { id: 'pitchside',      minX: -20.0, maxX: 20.0, minZ: 44.0, maxZ: 49.5, floorY: 0.8 },
-    { id: 'stands_south',   minX: -22.0, maxX: 22.0, minZ: 25.6, maxZ: 39.0, floorY: 3.4 },
+    { id: 'stands_south',   minX: -25.2, maxX: 25.2, minZ: 25.6, maxZ: 39.0, floorY: 3.4 },
+    { id: 'stands_west',    minX: -35.4, maxX: -25.2,minZ: 25.6, maxZ: 98.4, floorY: 3.4 },
+    { id: 'stands_east',    minX: 25.2,  maxX: 35.4, minZ: 25.6, maxZ: 98.4, floorY: 3.4 },
+    { id: 'stands_north',   minX: -25.2, maxX: 25.2, minZ: 88.2, maxZ: 98.4, floorY: 3.4 },
     { id: 'trophy_vip',     minX: 7.0,   maxX: 16.5, minZ: 13.5, maxZ: 25.6, floorY: 3.4 }
   ],
   ramps: [
@@ -50,10 +53,10 @@ var STADIUM_NAV_GRAPH = {
         { x: -5.0, y: 0.0, z: 17.8 },
         { x: -5.0, y: 3.4, z: 24.0 },
         { x: -5.0, y: 3.4, z: 25.8 },
-        { x: -5.0, y: 3.4, z: 37.8 }
+        { x: -5.0, y: 3.4, z: 27.4 }
       ],
       waypointsBackward: [
-        { x: -5.0, y: 3.4, z: 37.8 },
+        { x: -5.0, y: 3.4, z: 27.4 },
         { x: -5.0, y: 3.4, z: 25.8 },
         { x: -5.0, y: 3.4, z: 24.0 },
         { x: -5.0, y: 0.0, z: 17.8 }
@@ -65,10 +68,10 @@ var STADIUM_NAV_GRAPH = {
         { x: 5.0, y: 0.0, z: 17.8 },
         { x: 5.0, y: 3.4, z: 24.0 },
         { x: 5.0, y: 3.4, z: 25.8 },
-        { x: 5.0, y: 3.4, z: 37.8 }
+        { x: 5.0, y: 3.4, z: 27.4 }
       ],
       waypointsBackward: [
-        { x: 5.0, y: 3.4, z: 37.8 },
+        { x: 5.0, y: 3.4, z: 27.4 },
         { x: 5.0, y: 3.4, z: 25.8 },
         { x: 5.0, y: 3.4, z: 24.0 },
         { x: 5.0, y: 0.0, z: 17.8 }
@@ -78,6 +81,26 @@ var STADIUM_NAV_GRAPH = {
       from: 'stands_south', to: 'trophy_vip',
       waypointsForward: [{ x: 11.2, y: 3.4, z: 24.8 }],
       waypointsBackward: [{ x: 11.2, y: 3.4, z: 26.8 }]
+    },
+    {
+      from: 'stands_south', to: 'stands_west',
+      waypointsForward: [{ x: -24.5, y: 3.4, z: 27.4 }, { x: -33.2, y: 3.4, z: 27.4 }],
+      waypointsBackward: [{ x: -33.2, y: 3.4, z: 27.4 }, { x: -24.5, y: 3.4, z: 27.4 }]
+    },
+    {
+      from: 'stands_south', to: 'stands_east',
+      waypointsForward: [{ x: 24.5, y: 3.4, z: 27.4 }, { x: 33.2, y: 3.4, z: 27.4 }],
+      waypointsBackward: [{ x: 33.2, y: 3.4, z: 27.4 }, { x: 24.5, y: 3.4, z: 27.4 }]
+    },
+    {
+      from: 'stands_west', to: 'stands_north',
+      waypointsForward: [{ x: -33.2, y: 3.4, z: 96.4 }, { x: -24.5, y: 3.4, z: 96.4 }],
+      waypointsBackward: [{ x: -24.5, y: 3.4, z: 96.4 }, { x: -33.2, y: 3.4, z: 96.4 }]
+    },
+    {
+      from: 'stands_east', to: 'stands_north',
+      waypointsForward: [{ x: 33.2, y: 3.4, z: 96.4 }, { x: 24.5, y: 3.4, z: 96.4 }],
+      waypointsBackward: [{ x: 24.5, y: 3.4, z: 96.4 }, { x: 33.2, y: 3.4, z: 96.4 }]
     },
     {
       from: 'fan_concourse', to: 'player_tunnel',
@@ -100,7 +123,7 @@ var STADIUM_NAV_GRAPH = {
       waypointsBackward: [{ x: 0.0, y: 0.8, z: 43.6 }]
     }
   ],
-  outerBounds: { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, minY: 0.65, maxY: 18.0 },
+  outerBounds: { minX: -36.0, maxX: 36.0, minZ: -0.5, maxZ: 99.0, minY: 0.65, maxY: 18.0 },
   wallMargin: 0.36,
   dividerWalls: [
     // Cửa kính Turnstile hậu đường hầm Z = 0
@@ -124,15 +147,17 @@ var STADIUM_NAV_GRAPH = {
     { axis: 'z', pos: 49.5,  minSpan: -20.0, maxSpan: 20.0, minY: 0.8, maxY: 3.0, openings: [] },
     { axis: 'x', pos: -20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 3.0, openings: [] },
     { axis: 'x', pos: 20.0,  minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 3.0, openings: [] },
-    // Lan can kính trước Khán Đài Nam (Z = 39.2) & Tường sau hành lang Nam (Z = 25.6 mở cửa 2 thang Vomitory + cửa VIP)
-    { axis: 'z', pos: 39.2, minSpan: -22.0, maxSpan: 22.0, minY: 3.4, maxY: 6.5, openings: [] },
-    { axis: 'z', pos: 25.6, minSpan: -22.0, maxSpan: 22.0, minY: 3.4, maxY: 6.5, openings: [
+    // Tường sau Khán Đài Nam & Hành Lang Vòng 360° (Y = 3.4..6.8)
+    { axis: 'z', pos: 25.6, minSpan: -35.6, maxSpan: 35.6, minY: 3.4, maxY: 6.5, openings: [
+      { a1: -35.4, a2: -22.0, y1: 3.4, y2: 6.5 },
       { a1: -6.2, a2: -3.8, y1: 3.4, y2: 6.5 },
       { a1: 3.8, a2: 6.2, y1: 3.4, y2: 6.5 },
-      { a1: 7.2, a2: 16.2, y1: 3.4, y2: 6.5 }
+      { a1: 7.2, a2: 16.2, y1: 3.4, y2: 6.5 },
+      { a1: 22.0, a2: 35.4, y1: 3.4, y2: 6.5 }
     ] },
-    { axis: 'x', pos: -22.0, minSpan: 25.6, maxSpan: 39.2, minY: 3.4, maxY: 6.5, openings: [] },
-    { axis: 'x', pos: 22.0,  minSpan: 25.6, maxSpan: 39.2, minY: 3.4, maxY: 6.5, openings: [] },
+    { axis: 'x', pos: -35.5, minSpan: 25.6, maxSpan: 98.8, minY: 3.4, maxY: 6.8, openings: [] },
+    { axis: 'x', pos:  35.5, minSpan: 25.6, maxSpan: 98.8, minY: 3.4, maxY: 6.8, openings: [] },
+    { axis: 'z', pos:  98.8, minSpan: -35.6, maxSpan: 35.6, minY: 3.4, maxY: 6.8, openings: [] },
     // Tường ngoài giếng cầu thang Vomitory (X = ±6.36, Z = 14.48) chống lọt camera ra ngoài giếng thang
     { axis: 'x', pos: -6.36, minSpan: 14.48, maxSpan: 24.5, minY: 0.0, maxY: 4.0, openings: [] },
     { axis: 'x', pos:  6.36, minSpan: 14.48, maxSpan: 24.5, minY: 0.0, maxY: 4.0, openings: [] },
@@ -148,10 +173,15 @@ var STADIUM_NAV_GRAPH = {
     { minX: -3.5, maxX: 3.5, minZ: 0.0, maxZ: 20.5, yLow: 3.75, yHigh: 4.02 },
     // Trần toàn tuyến Đường Hầm Cầu Thủ (Z = 20.5..44.0)
     { minX: -2.6, maxX: 2.6, minZ: 20.5, maxZ: 44.0, yLow: 3.28, yHigh: 3.56 },
-    // Trần Hầm Cầu Thủ & 2 Phòng Thay Đồ Y = 3.8 (mở 2 lỗ thang Vomitory & mở ra sân sau Z = 44)
+    // Trần Hầm Cầu Thủ & 2 Phòng Thay Đồ Y = 3.8
     { minX: -14.5, maxX: 14.5, minZ: 24.0, maxZ: 36.5, yLow: 3.28, yHigh: 3.48 },
-    // Sàn Khán Đài Nam Y = 3.4
-    { minX: -22.0, maxX: 22.0, minZ: 25.6, maxZ: 39.2, yLow: 3.28, yHigh: 3.48 },
+    // Sàn Khán Đài Nam + Góc Tây/Đông Y = 3.4
+    { minX: -35.6, maxX: 35.6, minZ: 25.6, maxZ: 39.2, yLow: 3.28, yHigh: 3.48 },
+    // Sàn Khán Đài Tây & Đông + Hành lang vòng 360° Y = 3.4
+    { minX: -35.6, maxX: -25.2, minZ: 39.2, maxZ: 98.8, yLow: 3.28, yHigh: 3.48 },
+    { minX:  25.2, maxX:  35.6, minZ: 39.2, maxZ: 98.8, yLow: 3.28, yHigh: 3.48 },
+    // Sàn Khán Đài Bắc + Hành lang Bắc Y = 3.4
+    { minX: -25.2, maxX:  25.2, minZ: 88.0, maxZ: 98.8, yLow: 3.28, yHigh: 3.48 },
     // Sảnh Cúp Vàng VIP Y = 3.4
     { minX: 7.0,   maxX: 16.5, minZ: 13.5, maxZ: 25.6, yLow: 3.28, yHigh: 3.48 }
   ],
@@ -176,11 +206,48 @@ var STADIUM_NAV_GRAPH = {
   ]
 };
 
-function getStadiumSurfaceY(x, z, curY) {
-  if (typeof getNavGraphSurfaceY === 'function') {
-    if (z >= 23.8 && z <= 25.8 && ((x >= -6.4 && x <= -3.6) || (x >= 3.6 && x <= 6.4)) && (curY || 0) >= 2.2) return 3.4;
-    return getNavGraphSurfaceY(STADIUM_NAV_GRAPH, x, z, curY);
+function getStadiumTierY(x, z) {
+  // Khán Đài Nam (Z ∈ [29.4, 36.2], X ∈ [-21.5, 21.5])
+  if (z >= 29.4 && z <= 36.2 && x >= -21.5 && x <= 21.5) {
+    if (Math.abs(Math.abs(x) - 5.0) >= 1.05 && Math.abs(Math.abs(x) - 16.0) >= 0.95) {
+      if (z <= 31.8) return 4.96;
+      if (z <= 34.0) return 4.44;
+      if (z <= 36.0) return 3.92;
+    }
+    return 3.4;
   }
+  // Khán Đài Tây (X ∈ [-32.0, -27.2], Z ∈ [40.0, 87.0])
+  if (x <= -27.2 && x >= -32.0 && z >= 40.0 && z <= 87.0) {
+    if (Math.abs(z - 52.0) >= 1.1 && Math.abs(z - 67.0) >= 1.1 && Math.abs(z - 82.0) >= 1.1) {
+      if (x <= -30.4) return 4.96;
+      if (x <= -28.8) return 4.44;
+      return 3.92;
+    }
+    return 3.4;
+  }
+  // Khán Đài Đông (X ∈ [27.2, 32.0], Z ∈ [40.0, 87.0])
+  if (x >= 27.2 && x <= 32.0 && z >= 40.0 && z <= 87.0) {
+    if (Math.abs(z - 52.0) >= 1.1 && Math.abs(z - 67.0) >= 1.1 && Math.abs(z - 82.0) >= 1.1) {
+      if (x >= 30.4) return 4.96;
+      if (x >= 28.8) return 4.44;
+      return 3.92;
+    }
+    return 3.4;
+  }
+  // Khán Đài Bắc (Z ∈ [90.0, 94.8], X ∈ [-24.5, 24.5])
+  if (z >= 90.0 && z <= 94.8 && x >= -24.5 && x <= 24.5) {
+    if (Math.abs(x + 16.0) >= 1.1 && Math.abs(x) >= 1.1 && Math.abs(x - 16.0) >= 1.1) {
+      if (z >= 93.2) return 4.96;
+      if (z >= 91.6) return 4.44;
+      return 3.92;
+    }
+    return 3.4;
+  }
+  return 3.4;
+}
+
+function getStadiumSurfaceY(x, z, curY) {
+  if (z >= 23.8 && z <= 25.8 && ((x >= -6.4 && x <= -3.6) || (x >= 3.6 && x <= 6.4)) && (curY || 0) >= 2.2) return 3.4;
   if (x >= -6.2 && x <= -3.8 && z >= 18.0 && z <= 23.8) {
     return Math.max(0, Math.min(1, (z - 18.0) / 5.8)) * 3.4;
   }
@@ -190,14 +257,21 @@ function getStadiumSurfaceY(x, z, curY) {
   if (x >= -2.4 && x <= 2.4 && z >= 37.0 && z <= 44.0 && (curY || 0) <= 2.1) {
     return Math.max(0, Math.min(1, (z - 37.0) / 7.0)) * 0.8;
   }
-  if ((curY || 0) >= 2.2) return 3.4;
+  if ((curY || 0) >= 2.2) return getStadiumTierY(x, z);
+  if (typeof getNavGraphSurfaceY === 'function') {
+    return getNavGraphSurfaceY(STADIUM_NAV_GRAPH, x, z, curY);
+  }
   if (z >= 44.0) return 0.8;
   return 0.0;
 }
 
 function getStadiumZoneAt(x, y, z) {
   if ((y || 0) >= 2.2) {
-    return (z < 25.6 && x >= 7.0) ? 'trophy_vip' : 'stands_south';
+    if (z < 25.6 && x >= 7.0) return 'trophy_vip';
+    if (z >= 88.2 && x >= -25.2 && x <= 25.2) return 'stands_north';
+    if (x < -25.2) return 'stands_west';
+    if (x > 25.2) return 'stands_east';
+    return 'stands_south';
   }
   if (z >= 44.0) return 'pitchside';
   if (z >= 20.5) {
@@ -209,11 +283,52 @@ function getStadiumZoneAt(x, y, z) {
 }
 
 function createStadiumStools() {
-  // 6 ghế VIP trống ngay Hàng 1 Khán Đài Nam (Z = 37.2, Y = 3.4) nhìn thẳng xuống sân cỏ 11v11
+  // ~42 ghế trống rải đều cả 4 Khán Đài (Nam, Tây, Bắc, Đông — hàng 1..4) cho phép Heo ngồi tùy ý!
   var stools = [];
+  var id = 0;
+  // 0..5: 6 ghế VIP trung tâm Hàng 1 Khán Đài Nam (giữ nguyên ID 0..5 tương thích Test 195/199)
   var xs = [-1.8, -1.08, -0.36, 0.36, 1.08, 1.8];
   for (var i = 0; i < xs.length; i++) {
-    stools.push({ id: i, x: xs[i], y: 3.4, z: 37.2, lookX: 0.0, lookZ: 67.0 });
+    stools.push({ id: id++, x: xs[i], y: 3.4, z: 37.2, lookX: 0.0, lookZ: 67.0, stand: 'south' });
+  }
+  // Hàng 2..4 Khán Đài Nam
+  var sExtra = [
+    [-10.0, 3.92, 35.0], [-2.0, 3.92, 35.0], [2.0, 3.92, 35.0], [10.0, 3.92, 35.0],
+    [-10.0, 4.44, 32.8], [-1.5, 4.44, 32.8], [1.5, 4.44, 32.8], [10.0, 4.44, 32.8],
+    [-10.0, 4.96, 30.6], [10.0, 4.96, 30.6]
+  ];
+  for (var si = 0; si < sExtra.length; si++) {
+    stools.push({ id: id++, x: sExtra[si][0], y: sExtra[si][1], z: sExtra[si][2], lookX: 0.0, lookZ: 67.0, stand: 'south' });
+  }
+  // Khán Đài Tây (nhìn hướng +X vào tâm sân)
+  var wSeats = [
+    [-26.4, 3.40, 47.0], [-26.4, 3.40, 61.0], [-26.4, 3.40, 73.0],
+    [-28.0, 3.92, 56.0], [-28.0, 3.92, 77.0],
+    [-29.6, 4.44, 47.0], [-29.6, 4.44, 63.0],
+    [-31.2, 4.96, 73.0]
+  ];
+  for (var wi = 0; wi < wSeats.length; wi++) {
+    stools.push({ id: id++, x: wSeats[wi][0], y: wSeats[wi][1], z: wSeats[wi][2], lookX: 0.0, lookZ: 67.0, stand: 'west' });
+  }
+  // Khán Đài Đông (nhìn hướng -X vào tâm sân)
+  var eSeats = [
+    [26.4, 3.40, 47.0], [26.4, 3.40, 61.0], [26.4, 3.40, 73.0],
+    [28.0, 3.92, 56.0], [28.0, 3.92, 77.0],
+    [29.6, 4.44, 47.0], [29.6, 4.44, 63.0],
+    [31.2, 4.96, 73.0]
+  ];
+  for (var ei = 0; ei < eSeats.length; ei++) {
+    stools.push({ id: id++, x: eSeats[ei][0], y: eSeats[ei][1], z: eSeats[ei][2], lookX: 0.0, lookZ: 67.0, stand: 'east' });
+  }
+  // Khán Đài Bắc (nhìn hướng -Z vào tâm sân)
+  var nSeats = [
+    [-11.0, 3.40, 89.2], [-3.6, 3.40, 89.2], [3.6, 3.40, 89.2], [11.0, 3.40, 89.2],
+    [-8.0, 3.92, 90.8], [8.0, 3.92, 90.8],
+    [-4.0, 4.44, 92.4], [4.0, 4.44, 92.4],
+    [-11.0, 4.96, 94.0], [11.0, 4.96, 94.0]
+  ];
+  for (var ni = 0; ni < nSeats.length; ni++) {
+    stools.push({ id: id++, x: nSeats[ni][0], y: nSeats[ni][1], z: nSeats[ni][2], lookX: 0.0, lookZ: 67.0, stand: 'north' });
   }
   return stools;
 }
@@ -300,47 +415,73 @@ function createStadiumNpcs() {
   npcs.push({ x: 11.2, y: 3.4, z: 21.8, yaw: 0.0,  role: 'press', shirt: '#475569', hair: '#1C1917', moving: false, seated: false, phase: 0.8, carryProp: 'camera' });
   npcs.push({ x: -14.5,y: 0.8, z: 48.8, yaw: 0.2,  role: 'press', shirt: '#0F766E', hair: '#292524', moving: false, seated: false, phase: 1.5, carryProp: 'camera' });
 
-  // 7. Biển Cổ Động Viên Ngồi Đúng Trong Các Dãy Ghế Ergonomic (Hàng 1, 2, 3 Khán Đài Nam + Bắc + Tây + Đông)
+  // 7. Biển Cổ Động Viên Ngồi Kín 4 Mặt Khán Đài (Nam, Bắc, Tây, Đông — ~190+ CĐV 3D vẫy cờ, chừa ghế trống cho Heo!)
   var fanCols = ['#DC2626', '#FACC15', '#E11D48', '#FFFFFF'];
-  // Hàng 1 cánh Trái/Phải ngồi kín cạnh cụm 6 ghế VIP trống của chú Heo
-  var r1FanXs = [-16.2, -14.8, -13.4, -12.0, -10.6, -9.2, -7.8, 7.8, 9.2, 10.6, 12.0, 13.4, 14.8, 16.2];
-  for (var f1 = 0; f1 < r1FanXs.length; f1++) {
-    npcs.push({
-      x: r1FanXs[f1], y: 3.4, z: 37.2, yaw: 0.0,
-      role: 'vn_fan', shirt: fanCols[f1 % fanCols.length], hair: '#1C1917',
-      moving: false, seated: true, phase: f1 * 0.35,
-      carryProp: (f1 % 3 === 0) ? 'vn_flag' : 'none'
-    });
+  var stoolCheck = createStadiumStools();
+  function isReservedForPig(cx, cy, cz) {
+    for (var si = 0; si < stoolCheck.length; si++) {
+      if (Math.abs(stoolCheck[si].x - cx) < 1.05 && Math.abs(stoolCheck[si].z - cz) < 1.05 && Math.abs(stoolCheck[si].y - cy) < 0.45) return true;
+    }
+    return false;
   }
-  // Hàng 2 (Y = 3.85, Z = 34.8) & Hàng 3 (Y = 4.30, Z = 32.8) ngồi kín sau lưng
-  for (var f2 = 0; f2 < 10; f2++) {
-    var x2 = -15.6 + f2 * 3.45;
-    if (Math.abs(Math.abs(x2) - 5.0) < 1.1) x2 += (x2 < 0 ? -1.1 : 1.1);
-    npcs.push({
-      x: x2, y: 3.85, z: 34.8, yaw: 0.0,
-      role: 'vn_fan', shirt: fanCols[(f2 + 1) % fanCols.length], hair: '#292524',
-      moving: false, seated: true, phase: f2 * 0.45,
-      carryProp: (f2 % 2 === 0) ? 'vn_flag' : 'none'
-    });
-    npcs.push({
-      x: x2, y: 4.30, z: 32.8, yaw: 0.0,
-      role: 'vn_fan', shirt: fanCols[(f2 + 2) % fanCols.length], hair: '#1C1917',
-      moving: false, seated: true, phase: f2 * 0.55,
-      carryProp: (f2 % 3 === 1) ? 'vn_flag' : 'none'
-    });
+  // 7A. Khán Đài Nam (4 hàng)
+  var sRows = [
+    { y: 3.40, z: 37.2 }, { y: 3.92, z: 35.0 }, { y: 4.44, z: 32.8 }, { y: 4.96, z: 30.6 }
+  ];
+  for (var sr = 0; sr < sRows.length; sr++) {
+    for (var sx = -19.5; sx <= 19.6; sx += 2.2) {
+      if (Math.abs(Math.abs(sx) - 5.0) < 1.2 || Math.abs(Math.abs(sx) - 16.0) < 1.05) continue;
+      if (isReservedForPig(sx, sRows[sr].y, sRows[sr].z)) continue;
+      npcs.push({
+        x: sx, y: sRows[sr].y, z: sRows[sr].z, yaw: 0.0,
+        role: 'vn_fan', shirt: fanCols[(sr + Math.round(sx + 20)) % fanCols.length],
+        hair: sr % 2 === 0 ? '#1C1917' : '#292524',
+        moving: false, seated: true, phase: (sr * 0.7 + sx * 0.2),
+        carryProp: (Math.round(sx + sr) % 3 === 0) ? 'vn_flag' : 'none'
+      });
+    }
   }
-  // Khán đài Bắc, Tây, Đông
-  for (var fni = 0; fni < 8; fni++) {
-    npcs.push({
-      x: -18.0 + fni * 5.0, y: 3.8, z: 86.0, yaw: Math.PI,
-      role: 'vn_fan', shirt: fanCols[(fni + 1) % fanCols.length], hair: '#292524',
-      moving: false, seated: true, phase: fni * 0.55,
-      carryProp: (fni % 2 === 1) ? 'vn_flag' : 'none'
-    });
+  // 7B. Khán Đài Bắc (4 hàng dày đặc hướng -Z)
+  var nRows = [
+    { y: 3.40, z: 89.2 }, { y: 3.92, z: 90.8 }, { y: 4.44, z: 92.4 }, { y: 4.96, z: 94.0 }
+  ];
+  for (var nr = 0; nr < nRows.length; nr++) {
+    for (var nx = -22.0; nx <= 22.1; nx += 2.35) {
+      if (Math.abs(nx + 16.0) < 1.2 || Math.abs(nx) < 1.2 || Math.abs(nx - 16.0) < 1.2) continue;
+      if (isReservedForPig(nx, nRows[nr].y, nRows[nr].z)) continue;
+      npcs.push({
+        x: nx, y: nRows[nr].y, z: nRows[nr].z, yaw: Math.PI,
+        role: 'vn_fan', shirt: fanCols[(nr + Math.round(nx + 24)) % fanCols.length],
+        hair: nr % 2 === 0 ? '#292524' : '#1C1917',
+        moving: false, seated: true, phase: (nr * 0.6 + nx * 0.25),
+        carryProp: (Math.round(nx + nr) % 3 === 1) ? 'vn_flag' : 'none'
+      });
+    }
   }
-  for (var fwi = 0; fwi < 4; fwi++) {
-    npcs.push({ x: -25.4, y: 3.8, z: 56.0 + fwi * 7.2, yaw: Math.PI * 0.5,  role: 'vn_fan', shirt: '#DC2626', hair: '#1C1917', moving: false, seated: true, phase: fwi * 0.7, carryProp: 'vn_flag' });
-    npcs.push({ x:  25.4, y: 3.8, z: 56.0 + fwi * 7.2, yaw: -Math.PI * 0.5, role: 'vn_fan', shirt: '#DC2626', hair: '#292524', moving: false, seated: true, phase: fwi * 0.8, carryProp: 'vn_flag' });
+  // 7C. Khán Đài Tây (-X) & Khán Đài Đông (+X) — 4 hàng kín dọc sân
+  var sideOffsets = [
+    { x: 26.4, y: 3.40 }, { x: 28.0, y: 3.92 }, { x: 29.6, y: 4.44 }, { x: 31.2, y: 4.96 }
+  ];
+  for (var wr = 0; wr < sideOffsets.length; wr++) {
+    for (var wz = 42.5; wz <= 85.5; wz += 2.8) {
+      if (Math.abs(wz - 52.0) < 1.25 || Math.abs(wz - 67.0) < 1.25 || Math.abs(wz - 82.0) < 1.25) continue;
+      if (!isReservedForPig(-sideOffsets[wr].x, sideOffsets[wr].y, wz)) {
+        npcs.push({
+          x: -sideOffsets[wr].x, y: sideOffsets[wr].y, z: wz, yaw: Math.PI * 0.5,
+          role: 'vn_fan', shirt: fanCols[(wr + Math.round(wz)) % fanCols.length],
+          hair: '#1C1917', moving: false, seated: true, phase: wr * 0.5 + wz * 0.15,
+          carryProp: (Math.round(wz + wr) % 3 === 0) ? 'vn_flag' : 'none'
+        });
+      }
+      if (!isReservedForPig(sideOffsets[wr].x, sideOffsets[wr].y, wz)) {
+        npcs.push({
+          x: sideOffsets[wr].x, y: sideOffsets[wr].y, z: wz, yaw: -Math.PI * 0.5,
+          role: 'vn_fan', shirt: fanCols[(wr + Math.round(wz) + 1) % fanCols.length],
+          hair: '#292524', moving: false, seated: true, phase: wr * 0.5 + wz * 0.18,
+          carryProp: (Math.round(wz + wr) % 3 === 1) ? 'vn_flag' : 'none'
+        });
+      }
+    }
   }
   return npcs;
 }
@@ -382,7 +523,21 @@ function clampStadiumWalkPos(st, x, z, yArg) {
   var y = typeof yArg === 'number' ? yArg : (st && st.pig ? (st.pig.y || 0) : 0);
   var nx = x, nz = z;
 
-  // 1. Khán Đài Nam & Sảnh Cúp Vàng VIP (Y >= 2.2)
+  // 0. Ưu tiên hành lang & cầu thang Vomitory (X = ±5.0, Z ∈ [14.5, 25.8]) trước mọi nhánh khác để KHÔNG BAO GIỜ bị kẹt vào player_tunnel!
+  var inVomCorridor = ((nx >= -6.4 && nx <= -3.5) || (nx >= 3.5 && nx <= 6.4)) && nz >= 14.5 && nz <= 25.8;
+  if (inVomCorridor && (y >= 0.0 || nz >= 14.5)) {
+    var sxMid = nx < 0 ? -5.0 : 5.0;
+    if (nz >= 18.0) {
+      nx = Math.max(sxMid - 1.05, Math.min(sxMid + 1.05, nx));
+      nz = Math.max(18.0, Math.min(25.8, nz));
+      return { x: nx, z: nz };
+    }
+    nx = nx < 0 ? Math.max(-6.1, Math.min(-3.4, nx)) : Math.max(3.4, Math.min(6.1, nx));
+    nz = Math.max(14.7, Math.min(25.8, nz));
+    return { x: nx, z: nz };
+  }
+
+  // 1. Tầng Khán Đài 4 Mặt Liên Thông 360° & Sảnh Cúp Vàng VIP (Y >= 2.2)
   if (y >= 2.2) {
     if (nz < 25.6 && nx >= 7.0) {
       nx = Math.max(7.35, Math.min(16.1, nx));
@@ -394,13 +549,22 @@ function clampStadiumWalkPos(st, x, z, yArg) {
       return { x: nx, z: nz };
     }
     if (nz < 25.6 && ((nx >= -6.4 && nx <= -3.6) || (nx >= 3.6 && nx <= 6.4))) {
-      var sxMid = nx < 0 ? -5.0 : 5.0;
-      nx = Math.max(sxMid - 0.95, Math.min(sxMid + 0.95, nx));
+      var sxMid2 = nx < 0 ? -5.0 : 5.0;
+      nx = Math.max(sxMid2 - 0.95, Math.min(sxMid2 + 0.95, nx));
       nz = Math.max(18.0, Math.min(25.8, nz));
       return { x: nx, z: nz };
     }
-    nx = Math.max(-21.5, Math.min(21.5, nx));
-    nz = Math.max(25.85, Math.min(38.75, nz));
+    // Vành đai Khán Đài 360°: X ∈ [-35.2, 35.2], Z ∈ [25.85, 98.2] trừ lòng chảo sân cỏ (X ∈ [-25.4, 25.4], Z ∈ [38.9, 88.2])
+    nx = Math.max(-35.2, Math.min(35.2, nx));
+    nz = Math.max(25.85, Math.min(98.2, nz));
+    if (nx > -25.4 && nx < 25.4 && nz > 38.9 && nz < 88.2) {
+      var dSouth = nz - 38.9, dNorth = 88.2 - nz, dWest = nx - (-25.4), dEast = 25.4 - nx;
+      var mVoid = Math.min(dSouth, dNorth, dWest, dEast);
+      if (mVoid === dSouth) nz = 38.85;
+      else if (mVoid === dNorth) nz = 88.25;
+      else if (mVoid === dWest) nx = -25.45;
+      else nx = 25.45;
+    }
     return { x: nx, z: nz };
   }
 
@@ -475,7 +639,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
   return { x: nx, z: nz };
 }
 
-/* ==================== 2. ĐIỀU HƯỚNG LIÊN HOÀN QUA ĐƯỜNG HẦM 44M → KHÁN ĐÀI ==================== */
+/* ==================== 2. ĐIỀU HƯỚNG LIÊN HOÀN QUA ĐƯỜNG HẦM 44M → 4 KHÁN ĐÀI 360° ==================== */
 function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
   var p = st.pig;
   var eo = extraOpts || {};
@@ -485,8 +649,10 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
   p.pendingSeatId = typeof eo.seatChairId === 'number' ? eo.seatChairId : -1;
   p.pendingAction = eo.pendingAction || null;
 
+  var curY = p.y || 0;
+  var onAnyStair = (Math.abs(Math.abs(p.x) - 5.0) <= 1.35 && p.z >= 17.8 && p.z <= 24.2 && curY > 0.12 && curY < 3.28);
+
   if (targetKind === 'left_stair' || targetKind === 'right_stair' || targetKind === 'tunnel_ramp') {
-    var curY = p.y || 0;
     var wps = [];
     if (targetKind === 'left_stair' || targetKind === 'right_stair') {
       var sx = targetKind === 'left_stair' ? -5.0 : 5.0;
@@ -494,15 +660,23 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
         if (p.z < 25.6 && p.x >= 7.0) wps.push({ x: 11.2, y: 3.4, z: 26.8 });
         wps.push({ x: sx, y: 3.4, z: 25.8 });
         wps.push({ x: sx, y: 3.4, z: 24.0 });
+        if (!onAnyStair) {
+          wps.push({ x: sx, y: 0.0, z: 17.8 });
+          wps.push({ x: sx * 0.44, y: 0.0, z: 16.8 });
+        } else {
+          wps.push({ x: tx, y: targetFloorY, z: tz });
+        }
       } else {
         if (p.z >= 44.0) wps.push({ x: 0.0, y: 0.8, z: 43.6 });
         if (p.x < -2.4 && p.z >= 24.0 && p.z <= 35.5) wps.push({ x: -1.6, y: 0.0, z: 30.0 });
         if (p.x > 2.4 && p.z >= 24.0 && p.z <= 35.5) wps.push({ x: 1.6, y: 0.0, z: 30.0 });
-        if (p.z > 20.5) wps.push({ x: 0.0, y: 0.0, z: 19.8 });
-        var onVomNow = (Math.abs(Math.abs(p.x) - 5.0) <= 1.2 && p.z >= 18.0 && p.z <= 23.8 && curY > 0.15 && curY < 3.25);
-        if (!onVomNow) {
+        if (p.z > 20.5 && !onAnyStair) wps.push({ x: 0.0, y: 0.0, z: 19.8 });
+        if (!onAnyStair) {
           wps.push({ x: sx * 0.88, y: 0.0, z: 16.8 });
           wps.push({ x: sx, y: 0.0, z: 17.8 });
+          wps.push({ x: sx, y: 3.4, z: 25.8 });
+        } else {
+          wps.push({ x: tx, y: targetFloorY, z: tz });
         }
       }
     } else {
@@ -513,11 +687,16 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
         wps.push({ x: dxExit, y: 0.0, z: 17.8 });
         wps.push({ x: dxExit * 0.44, y: 0.0, z: 16.8 });
         wps.push({ x: 0.0, y: 0.0, z: 21.0 });
+      } else if (onAnyStair) {
+        var sxDn = p.x < 0 ? -5.0 : 5.0;
+        wps.push({ x: sxDn, y: 0.0, z: 17.8 });
+        wps.push({ x: sxDn * 0.44, y: 0.0, z: 16.8 });
+        wps.push({ x: 0.0, y: 0.0, z: 21.0 });
       } else if (p.z < 20.5) {
         wps.push({ x: 0.0, y: 0.0, z: 21.0 });
       }
+      wps.push({ x: tx, y: targetFloorY, z: tz });
     }
-    wps.push({ x: tx, y: targetFloorY, z: tz });
     p.waypoints = wps;
     p.targetX = wps[0].x; p.targetZ = wps[0].z;
     p.walking = true;
@@ -525,20 +704,31 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
   }
 
   if (typeof planNavGraphRealtimePath === 'function') {
-    var onAnyStair = (Math.abs(Math.abs(p.x) - 5.0) <= 1.25 && p.z > 18.1 && p.z < 23.7 && (p.y || 0) > 0.15 && (p.y || 0) < 3.25);
-    planNavGraphRealtimePath(STADIUM_NAV_GRAPH, st, tx, targetFloorY, tz, eo);
-    if (onAnyStair && p.waypoints && p.waypoints.length > 1) {
-      if (targetFloorY >= 2.2 && p.waypoints[0].z < 18.4) p.waypoints.shift();
-      else if (targetFloorY < 1.5 && p.waypoints[0].z > 23.5) {
-        while (p.waypoints.length > 1 && p.waypoints[0].y >= 3.0) p.waypoints.shift();
+    var navDestY = targetFloorY >= 2.2 ? 3.4 : targetFloorY;
+    var preWps = [];
+    var savedPx = p.x, savedPy = p.y, savedPz = p.z;
+    if (onAnyStair) {
+      var stX = p.x < 0 ? -5.0 : 5.0;
+      if (targetFloorY >= 2.2) {
+        preWps.push({ x: stX, y: 3.4, z: 24.0 });
+        preWps.push({ x: stX, y: 3.4, z: 25.8 });
+        p.x = stX; p.y = 3.4; p.z = 25.8;
+      } else {
+        preWps.push({ x: stX, y: 0.0, z: 17.8 });
+        preWps.push({ x: stX * 0.44, y: 0.0, z: 16.8 });
+        p.x = stX * 0.44; p.y = 0.0; p.z = 16.8;
       }
-      if (p.waypoints.length > 0) {
-        p.targetX = p.waypoints[0].x;
-        p.targetZ = p.waypoints[0].z;
-      }
+    }
+    planNavGraphRealtimePath(STADIUM_NAV_GRAPH, st, tx, navDestY, tz, eo);
+    if (preWps.length > 0) {
+      p.x = savedPx; p.y = savedPy; p.z = savedPz;
+      p.waypoints = preWps.concat(p.waypoints || []);
+      p.targetX = p.waypoints[0].x;
+      p.targetZ = p.waypoints[0].z;
     }
     var lastWp = p.waypoints && p.waypoints.length ? p.waypoints[p.waypoints.length - 1] : null;
     if (lastWp) {
+      lastWp.y = targetFloorY;
       var clampedEnd = clampStadiumWalkPos(st, lastWp.x, lastWp.z, lastWp.y);
       lastWp.x = clampedEnd.x;
       lastWp.z = clampedEnd.z;
@@ -591,7 +781,7 @@ function stepStadiumTps(st, dt) {
   st._lastDt = dt;
   var p = st.pig;
 
-  // 1. Chuyển động chú Heo dọc Đường Hầm 44m, Phòng Thay Đồ, Cầu Thang Vomitory & Ghế Khán Đài
+  // 1. Chuyển động chú Heo dọc Đường Hầm 44m, Phòng Thay Đồ, Cầu Thang Vomitory & 4 Khán Đài 360°
   if (!p.seated && p.walking) {
     var curWp = (p.waypoints && p.waypoints.length > 0) ? p.waypoints[0] : { x: p.targetX, z: p.targetZ };
     var dx = curWp.x - p.x, dz = curWp.z - p.z;
@@ -606,11 +796,11 @@ function stepStadiumTps(st, dt) {
         p.walking = false;
         if (p.pendingSeatId >= 0 && st.stools && st.stools[p.pendingSeatId]) {
           var sl = st.stools[p.pendingSeatId];
-          p.x = sl.x; p.z = sl.z; p.y = 3.4;
+          p.x = sl.x; p.z = sl.z; p.y = sl.y;
           p.yaw = Math.atan2(sl.lookX - sl.x, sl.lookZ - sl.z);
           p.seated = true; p.seatChairId = sl.id;
           p.pendingSeatId = -1;
-          st.toast = 'Đã ngồi đúng hàng ghế VIP Khán Đài! Bấm "Hô Vang Cổ Vũ" hoặc chạm sàn đứng dậy 📣⚽';
+          st.toast = 'Đã ngồi đúng ghế Khán Đài! Chạm lối đi bất kỳ để đứng dậy đi dạo tiếp 📣⚽';
           st.toastUntil = st.t + 4.2;
         }
         if (p.pendingAction) {
@@ -619,9 +809,9 @@ function stepStadiumTps(st, dt) {
         }
       }
     } else {
-      var onStairOrRamp = (Math.abs(Math.abs(p.x) - 5.0) <= 1.25 && p.z >= 18.0 && p.z <= 25.8) ||
+      var onStairOrRamp = (Math.abs(Math.abs(p.x) - 5.0) <= 1.35 && p.z >= 17.5 && p.z <= 25.8) ||
                           (Math.abs(p.x) <= 2.4 && p.z >= 37.0 && p.z <= 44.0);
-      var speedSt = onStairOrRamp ? 3.2 : 4.2;
+      var speedSt = onStairOrRamp ? 3.4 : 4.2;
       if (onStairOrRamp || typeof slidePigStep !== 'function') {
         var spd = Math.min(dist, speedSt * dt);
         var nx = p.x + (dx / dist) * spd;
@@ -702,9 +892,18 @@ function stepStadiumTps(st, dt) {
 function raySphereStadium(ox, oy, oz, dx, dy, dz, cx, cy, cz, rad) {
   var ocx = cx - ox, ocy = cy - oy, ocz = cz - oz;
   var proj = ocx * dx + ocy * dy + ocz * dz;
-  if (proj < 0.2 || proj > 60) return -1;
+  if (proj < 0.2 || proj > 95) return -1;
   var d2 = (ocx * ocx + ocy * ocy + ocz * ocz) - proj * proj;
   return d2 <= rad * rad ? proj : -1;
+}
+
+function isStadiumUpperFloorAt(x, z) {
+  if (z >= 13.5 && z < 25.6 && x >= 7.0 && x <= 16.5) return true;
+  if (x >= -35.5 && x <= 35.5 && z >= 25.6 && z <= 98.8) {
+    if (x > -25.2 && x < 25.2 && z > 39.2 && z < 88.0) return false;
+    return true;
+  }
+  return false;
 }
 
 function pickStadiumTarget3D(cam, st, sx, sy) {
@@ -716,6 +915,19 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
   var dl = Math.hypot(dx, dy, dz) || 1;
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
+
+  // 0. Chạm trực tiếp bất kỳ Ghế trống nào trên cả 4 Khán Đài (Nam, Tây, Bắc, Đông) để ngồi tùy ý!
+  var bestSeat = null, bestSeatT = 999;
+  if (((st.pig.y || 0) >= 1.8 || (st.pig.z || 0) >= 41.0) && st.stools && st.stools.length) {
+    for (var si = 0; si < st.stools.length; si++) {
+      var sl = st.stools[si];
+      var ts = raySphereStadium(ox, oy, oz, dx, dy, dz, sl.x, sl.y + 0.45, sl.z, 0.58);
+      if (ts > 0 && ts < bestSeatT) {
+        bestSeatT = ts;
+        bestSeat = { kind: 'seat', seatChairId: sl.id, x: sl.x, y: sl.y, z: sl.z, t: ts };
+      }
+    }
+  }
 
   // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory & Dốc Đường Hầm (rayRampQuad)
   var bestRamp = null;
@@ -740,7 +952,7 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 2. Chạm các cao độ sàn hợp lệ — Ưu tiên đúng tầng hiện tại của chú Heo
+  // 2. Chạm các cao độ sàn & 4 bậc ghế của cả 4 Khán Đài (Ưu tiên đúng tầng hiện tại)
   var floorHit = null, floorT = 999;
   if (dy < -0.02) {
     function tryFloor0() {
@@ -772,16 +984,24 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
       return null;
     }
     function tryStands() {
-      var tStand = (3.4 - oy) / dy;
-      if (tStand > 0.2 && tStand < 52) {
-        var sx2 = ox + dx * tStand, sz2 = oz + dz * tStand;
-        var inSouthStand = (sx2 >= -22.0 && sx2 <= 22.0 && sz2 >= 25.6 && sz2 <= 39.0);
-        var inVipHall    = (sx2 >= 7.0 && sx2 <= 16.5 && sz2 >= 13.5 && sz2 < 25.6);
-        if (inSouthStand || inVipHall) {
-          return { t: tStand, hit: { kind: 'floor', x: sx2, y: 3.4, z: sz2 } };
+      var tierLevels = [4.96, 4.44, 3.92, 3.40];
+      var bestTier = null;
+      for (var ti = 0; ti < tierLevels.length; ti++) {
+        var ty = tierLevels[ti];
+        if (oy <= ty + 0.05) continue;
+        var tStand = (ty - oy) / dy;
+        if (tStand > 0.2 && tStand < 92) {
+          var sx2 = ox + dx * tStand, sz2 = oz + dz * tStand;
+          if (!isStadiumUpperFloorAt(sx2, sz2)) continue;
+          var surfY = getStadiumTierY(sx2, sz2);
+          if (Math.abs(surfY - ty) < 0.28) {
+            if (!bestTier || tStand < bestTier.t) {
+              bestTier = { t: tStand, hit: { kind: 'floor', x: sx2, y: surfY, z: sz2 } };
+            }
+          }
         }
       }
-      return null;
+      return bestTier;
     }
     var picked = ((st.pig.y || 0) < 1.8)
       ? (tryFloor0() || tryPitchside() || tryStands())
@@ -792,17 +1012,21 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 3. Chạm Bất Kỳ Bức Tường Hầm / Phòng Thay Đồ / Khán Đài (Wall-Tap QĐ 268)
+  // 3. Chạm Bất Kỳ Bức Tường Hầm / Phòng Thay Đồ / Hành Lang 4 Khán Đài (ĐÃ KHOÉT CỬA VOMITORY Z ∈ [14.5, 19.8]!)
   var stadiumWalls = ((st.pig.y || 0) >= 1.8)
     ? [
-        { axis: 'x', pos: -22.0, minSpan: 25.6, maxSpan: 39.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1, minClamp: 26.2, maxClamp: 38.4 },
-        { axis: 'x', pos: 22.0, minSpan: 25.6, maxSpan: 39.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: -1, minClamp: 26.2, maxClamp: 38.4 },
-        { axis: 'z', pos: 25.6, minSpan: -22.0, maxSpan: 22.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1, minClamp: -21.2, maxClamp: 21.2 },
+        { axis: 'z', pos: 25.6, minSpan: -22.0, maxSpan: 22.0, minY: 3.4, maxY: 14.5, floorY: 3.4, inwardSign: 1, minClamp: -21.2, maxClamp: 21.2 },
+        { axis: 'x', pos: -35.5, minSpan: 25.6, maxSpan: 98.8, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1, minClamp: 26.2, maxClamp: 98.0 },
+        { axis: 'x', pos:  35.5, minSpan: 25.6, maxSpan: 98.8, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: -1, minClamp: 26.2, maxClamp: 98.0 },
+        { axis: 'z', pos:  98.8, minSpan: -35.5, maxSpan: 35.5, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: -1, minClamp: -34.8, maxClamp: 34.8 },
         { axis: 'z', pos: 13.5, minSpan: 7.0, maxSpan: 16.5, minY: 3.4, maxY: 8.5, floorY: 3.4, inwardSign: 1, minClamp: 7.5, maxClamp: 16.0 }
       ]
     : [
-        { axis: 'x', pos: -3.4, minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 0.6, maxClamp: 19.8 },
-        { axis: 'x', pos: 3.4, minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 0.6, maxClamp: 19.8 },
+        // Đường Hầm CĐV X = ±3.4 CHỈ CHẶN ĐOẠN TƯỜNG ĐẶC (chừa cửa vòm Vomitory Z ∈ [14.4, 19.9] để chạm cầu thang ăn 100%!)
+        { axis: 'x', pos: -3.4, minSpan: 0.0,  maxSpan: 14.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 0.6, maxClamp: 14.0 },
+        { axis: 'x', pos: -3.4, minSpan: 19.9, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 19.9, maxClamp: 20.2 },
+        { axis: 'x', pos:  3.4, minSpan: 0.0,  maxSpan: 14.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 0.6, maxClamp: 14.0 },
+        { axis: 'x', pos:  3.4, minSpan: 19.9, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 19.9, maxClamp: 20.2 },
         { axis: 'z', pos: 0.0, minSpan: -3.4, maxSpan: 3.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: -2.8, maxClamp: 2.8 },
         { axis: 'x', pos: -14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 24.6, maxClamp: 34.8 },
         { axis: 'x', pos: 14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 24.6, maxClamp: 34.8 },
@@ -810,13 +1034,17 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
         { axis: 'x', pos: 20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 6.5, floorY: 0.8, inwardSign: -1, minClamp: 44.4, maxClamp: 49.0 }
       ];
   var wallHit = (typeof pickWallWalkTarget3D === 'function')
-    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, stadiumWalls, (st.pig.y || 0) >= 1.8 ? 3.4 : 0.0, 0.55, 48)
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, stadiumWalls, (st.pig.y || 0) >= 1.8 ? 3.4 : 0.0, 0.55, 84)
     : null;
 
   var best = floorHit, bestT = floorT;
   if (bestRamp && bestRamp.t < bestT) {
     bestT = bestRamp.t;
     best = { kind: bestRamp.kind, x: bestRamp.x, y: bestRamp.y, z: bestRamp.z };
+  }
+  if (bestSeat && bestSeat.t < bestT + 0.5) {
+    bestT = bestSeat.t;
+    best = { kind: 'seat', seatChairId: bestSeat.seatChairId, x: bestSeat.x, y: bestSeat.y, z: bestSeat.z };
   }
   if (wallHit && wallHit.t < bestT) {
     best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
@@ -953,14 +1181,66 @@ function ensureStadiumCustomMeshes(wgl) {
   })();
 }
 
-// 4A. Ghế Gập FIFA Bucket Cong 3D Thật (chỉ 2 draw calls/ghế nhờ Custom VBO Mesh — nhẹ hơn hộp vuông mà chân thực gấp 10×!)
-function drawFifaSeatUnitWebgl(wgl, x, y, z, seatCol, isVip) {
+// 4A. Ghế Gập FIFA Bucket Cong 3D Thật (hỗ trợ xoay rotY cho cả 4 mặt Khán Đài!)
+function drawFifaSeatUnitWebgl(wgl, x, y, z, seatCol, isVip, rotY) {
   var dm = wgl.drawMesh;
-  dm('fifaSeatFrame', 'white', x, y, z, 0, 0, 0, 1, 1, 1, { tint: [0.14, 0.17, 0.22, 1], specPow: 80 });
-  dm('fifaSeatShell', 'fifaSeatFabricTex', x, y, z, 0, 0, 0, 1, 1, 1, { tint: seatCol, specPow: 64, rim: 0.24 });
+  var ry = rotY || 0;
+  dm('fifaSeatFrame', 'white', x, y, z, 0, ry, 0, 1, 1, 1, { tint: [0.14, 0.17, 0.22, 1], specPow: 80 });
+  dm('fifaSeatShell', 'fifaSeatFabricTex', x, y, z, 0, ry, 0, 1, 1, 1, { tint: seatCol, specPow: 64, rim: 0.24 });
   if (isVip) {
-    dm('box', 'white', x, y + 0.80, z - 0.19, -0.18, 0, 0, 0.26, 0.07, 0.06, { tint: [0.98, 0.82, 0.18, 1], specPow: 72 });
+    var ox = -Math.sin(ry) * 0.19, oz = -Math.cos(ry) * 0.19;
+    dm('box', 'white', x + ox, y + 0.80, z + oz, -0.18, ry, 0, 0.26, 0.07, 0.06, { tint: [0.98, 0.82, 0.18, 1], specPow: 72 });
   }
+}
+
+// 4E. Máy Bay Chở Khách Định Kỳ Bay Ngang Bầu Trời Đêm Trên SVĐ (mỗi ~18 giây)
+function drawStadiumAirplaneWebgl(wgl, st) {
+  var t = st.t || 0;
+  var cycle = 18.0, dur = 8.5, firstAt = 3.5;
+  if (t < firstAt) return;
+  var phase = (t - firstAt) % cycle;
+  if (phase > dur) return;
+  var u = phase / dur;
+  var sx = -66.0, sz = 40.0, ex = 66.0, ez = 94.0;
+  var px = sx + (ex - sx) * u;
+  var pz = sz + (ez - sz) * u;
+  var py = 27.5 + Math.sin(u * Math.PI) * 2.2;
+  var yaw = Math.atan2(ex - sx, ez - sz);
+  var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+  var dm = wgl.drawMesh;
+  function pt(lx, ly, lz, w, h, d, col, em) {
+    var wx = px + lx * cosY + lz * sinY;
+    var wz = pz - lx * sinY + lz * cosY;
+    dm('box', 'white', wx, py + ly, wz, 0, yaw, 0, w, h, d, { tint: col, emissive: em || 0 });
+  }
+  // Thân máy bay trắng sọc Đỏ-Vàng + buồng lái + 2 cánh chính + cánh đuôi + 2 động cơ
+  pt(0, 0, 0, 0.95, 0.95, 6.4, [0.96, 0.97, 0.99, 1], 0.22);
+  pt(0, 0.05, 3.35, 0.68, 0.62, 1.1, [0.94, 0.96, 0.98, 1], 0.22);
+  pt(0, 0.20, 2.75, 0.62, 0.28, 0.72, [0.22, 0.80, 1.0, 1], 1.2);
+  pt(0, 0.02, 0.0, 0.99, 0.14, 5.4, [0.86, 0.14, 0.14, 1], 0.35);
+  pt(0, 0.14, 0.2, 1.01, 0.10, 4.6, [0.98, 0.82, 0.18, 1], 0.85);
+  pt(0, -0.08, -0.2, 6.8, 0.14, 1.35, [0.90, 0.93, 0.97, 1], 0.20);
+  pt(-1.6, -0.32, 0.1, 0.48, 0.42, 1.05, [0.35, 0.40, 0.48, 1], 0.18);
+  pt( 1.6, -0.32, 0.1, 0.48, 0.42, 1.05, [0.35, 0.40, 0.48, 1], 0.18);
+  pt(0, 0.95, -2.55, 0.16, 1.45, 1.05, [0.86, 0.14, 0.14, 1], 0.35);
+  pt(0, 0.25, -2.75, 2.5, 0.12, 0.72, [0.90, 0.93, 0.97, 1], 0.20);
+  // Đèn chớp nháy dẫn đường Đỏ (trái), Lục (phải), Trắng (đuôi) + vệt khói trắng mờ dần
+  var blink = (Math.sin(t * 9.0) > 0) ? 1.8 : 0.75;
+  pt(-3.45, 0.0, -0.3, 0.22, 0.22, 0.22, [1.0, 0.18, 0.18, 1], blink);
+  pt( 3.45, 0.0, -0.3, 0.22, 0.22, 0.22, [0.18, 1.0, 0.42, 1], blink);
+  pt(0, 1.65, -2.95, 0.24, 0.24, 0.24, [1.0, 0.98, 0.86, 1], blink);
+  wgl.setBlend('alpha');
+  for (var ci = 1; ci <= 5; ci++) {
+    var alpha = Math.max(0.05, 0.42 - ci * 0.07);
+    var trailZ = -3.8 - ci * 2.1;
+    var wxL = px - 1.6 * cosY + trailZ * sinY;
+    var wzL = pz + 1.6 * sinY + trailZ * cosY;
+    var wxR = px + 1.6 * cosY + trailZ * sinY;
+    var wzR = pz - 1.6 * sinY + trailZ * cosY;
+    dm('sphere', 'white', wxL, py - 0.1, wzL, 0, 0, 0, 0.45 + ci * 0.16, 0.35, 0.45 + ci * 0.16, { tint: [0.92, 0.96, 1.0, alpha], emissive: 0.7 });
+    dm('sphere', 'white', wxR, py - 0.1, wzR, 0, 0, 0, 0.45 + ci * 0.16, 0.35, 0.45 + ci * 0.16, { tint: [0.92, 0.96, 1.0, alpha], emissive: 0.7 });
+  }
+  wgl.setBlend(null);
 }
 
 // 4B. Khoang Tủ Cầu Thủ 3D Nổi Khối (2 vách đứng, hộp đèn tên, áo đấu + quần 3D treo móc, ghế da & đôi giày đinh)
@@ -1103,9 +1383,9 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   ensureStadiumCustomMeshes(wgl);
   wgl.beginFrame(W, H, cam, atmo);
 
-  // A. CHÂN TRỜI SKYLINE ĐÊM QUANH SVĐ (BAO HẲN NGOÀI RANH SVĐ Z ∈ [-6, 110], X ∈ [-42, 42] — 0% CẮT ĐƯỜNG HẦM)
+  // A. CHÂN TRỜI SKYLINE ĐÊM QUANH SVĐ (BAO HẲN NGOÀI RANH SVĐ Z ∈ [-10, 110], X ∈ [-46, 46] — 0% CẮT ĐƯỜNG HẦM & TẦNG 2)
   if (typeof drawSaigonHorizonRing3D === 'function') {
-    drawSaigonHorizonRing3D(wgl, st, { forceNight: true, cx: 0, cz: 52.0, y: 18.0, rx: 42, rz: 58, widthX: 118, widthZ: 118, height: 36 });
+    drawSaigonHorizonRing3D(wgl, st, { forceNight: true, cx: 0, cz: 50.0, y: 18.0, rx: 46, rz: 60, widthX: 124, widthZ: 124, height: 36 });
   } else {
     dm('quad', 'skyNightDome', 0, 20.0, 98.0, 0, Math.PI, 0, 98, 38, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
   }
@@ -1273,9 +1553,17 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   }
   wgl.setBlend(null);
 
-  // F. KHÁN ĐÀI NAM 4 TẦNG BẬC THẬT + GHẾ BUCKET 3D CONG (CUSTOM VBO) + SẢNH CÚP VÀNG VIP (XÓA HỘP LƠ LỬNG Z=28.5!)
-  dm('box', 'standConcrete', 0.0, 3.34, 32.4, 0, 0, 0, 44.0, 0.12, 13.6, { tint: [0.80, 0.84, 0.88, 1], us: 10, vs: 4 });
-  // 3 Bậc Bê Tông Giật Cấp Thật phía sau hàng VIP (Y = 3.92, 4.44, 4.96) + 2 Cầu thang lối đi bậc vàng tại X = ±5.0
+  // F. KHÁN ĐÀI 4 MẶT LIÊN THÔNG 360° (NAM, TÂY, BẮC, ĐÔNG) + HÀNH LANG VÒNG + GHẾ BUCKET CONG + SẢNH CÚP VIP
+  var waveBoost = isWave ? Math.sin(st.t * 8.0) * 0.14 : 0.0;
+  // 1) Bệ tường bê tông quanh sân nâng đỡ Tầng 1 (Y = 0.8..3.34 — chừa trống miệng hầm X ∈ [-2.5, 2.5] tại Z = 39.2)
+  dm('box', 'standConcrete', -14.2, 2.07, 39.25, 0, 0, 0, 23.4, 2.54, 0.36, { tint: [0.24, 0.28, 0.34, 1] });
+  dm('box', 'standConcrete',  14.2, 2.07, 39.25, 0, 0, 0, 23.4, 2.54, 0.36, { tint: [0.24, 0.28, 0.34, 1] });
+  dm('box', 'standConcrete',   0.0, 2.07, 88.05, 0, 0, 0, 50.8, 2.54, 0.36, { tint: [0.24, 0.28, 0.34, 1] });
+  dm('box', 'standConcrete', -25.25,2.07, 63.65, 0, 0, 0, 0.36, 2.54, 49.0, { tint: [0.24, 0.28, 0.34, 1] });
+  dm('box', 'standConcrete',  25.25,2.07, 63.65, 0, 0, 0, 0.36, 2.54, 49.0, { tint: [0.24, 0.28, 0.34, 1] });
+
+  // 2) Khán Đài Nam + 2 Sàn Góc Tây Nam & Đông Nam (X ∈ [-35.6, 35.6], Z ∈ [25.6, 39.2], Y = 3.4)
+  dm('box', 'standConcrete', 0.0, 3.34, 32.4, 0, 0, 0, 71.2, 0.12, 13.6, { tint: [0.80, 0.84, 0.88, 1], us: 16, vs: 4 });
   var southTiers = [
     { z: 35.0, yTop: 3.92, h: 0.52, tint: [0.76, 0.80, 0.84, 1] },
     { z: 32.8, yTop: 4.44, h: 1.04, tint: [0.70, 0.74, 0.80, 1] },
@@ -1287,12 +1575,9 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     dm('box', 'standConcrete', -14.0, yc, stT.z, 0, 0, 0, 14.0, stT.h, 2.0, { tint: stT.tint });
     dm('box', 'standConcrete',   0.0, yc, stT.z, 0, 0, 0,  6.8, stT.h, 2.0, { tint: stT.tint });
     dm('box', 'standConcrete',  14.0, yc, stT.z, 0, 0, 0, 14.0, stT.h, 2.0, { tint: stT.tint });
-    // Mũi bậc vàng chống trượt dọc 2 cầu thang lối đi X = ±5.0
     dm('box', 'white', -5.0, 3.42, stT.z, 0, 0, 0, 2.2, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
     dm('box', 'white',  5.0, 3.42, stT.z, 0, 0, 0, 2.2, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
   }
-
-  // Lắp Dày Đặc GHẾ BUCKET FIFA 3D CONG THẬT (2 draw calls/ghế!) trên cả 4 hàng Khán Đài Nam!
   var rowDefs = [
     { z: 37.2, y: 3.40, vip: true },
     { z: 35.0, y: 3.92, vip: false },
@@ -1301,21 +1586,104 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   ];
   for (var ri2 = 0; ri2 < rowDefs.length; ri2++) {
     var rd = rowDefs[ri2];
-    dm('box', 'white', 0.0, rd.y + 0.06, rd.z - 0.02, 0, 0, 0, 36.0, 0.06, 0.10, { tint: [0.18, 0.22, 0.28, 1] });
-    for (var sx = -16.92; sx <= 16.93; sx += 0.72) {
-      if (Math.abs(Math.abs(sx) - 5.0) < 1.1) continue;
-      var distS = Math.abs(sx - p.x) + Math.abs(rd.z - p.z);
-      if (p.y >= 2.2 && distS > 28.0) continue;
-      if (p.y < 2.2 && (ri2 > 1 || Math.abs(sx) > 12.0)) continue; // Tối ưu nhẹ khi đang ở trong hầm tầng dưới
+    dm('box', 'white', 0.0, rd.y + 0.06, rd.z - 0.02, 0, 0, 0, 42.0, 0.06, 0.10, { tint: [0.18, 0.22, 0.28, 1] });
+    for (var sx = -19.8; sx <= 19.85; sx += 0.90) {
+      if (Math.abs(Math.abs(sx) - 5.0) < 1.1 || Math.abs(Math.abs(sx) - 16.0) < 1.0) continue;
+      var distS = Math.hypot(sx - cam.pos.x, rd.z - cam.pos.z);
+      if (distS > 30.0) continue;
       var isVipSeat = Math.abs(sx) < 2.2 && rd.vip;
-      var sCol = isVipSeat ? [0.96, 0.78, 0.14, 1] : ((Math.round((sx + 17) / 0.72 + ri2) % 5 === 0) ? [0.96, 0.76, 0.16, 1] : [0.84, 0.14, 0.14, 1]);
-      drawFifaSeatUnitWebgl(wgl, sx, rd.y, rd.z, sCol, isVipSeat);
+      var sCol = isVipSeat ? [0.96, 0.78, 0.14, 1] : ((Math.round((sx + 20) / 0.90 + ri2) % 5 === 0) ? [0.96, 0.76, 0.16, 1] : [0.84, 0.14, 0.14, 1]);
+      drawFifaSeatUnitWebgl(wgl, sx, rd.y, rd.z, sCol, isVipSeat, 0);
     }
   }
-  // Lan can kính bảo vệ Z = 39.15 nhìn thẳng xuống sân 11v11
-  dm('box', 'white', 0.0, 4.42, 39.15, 0, 0, 0, 44.0, 0.08, 0.08, { tint: [0.96, 0.78, 0.28, 1] });
+
+  // 3) Khán Đài Tây (X ∈ [-35.6, -25.2]) & Khán Đài Đông (X ∈ [25.2, 35.6]) + Hành Lang Vòng 360° (Z ∈ [39.2, 98.8])
+  dm('box', 'standConcrete', -30.4, 3.34, 69.0, 0, 0, 0, 10.4, 0.12, 59.6, { tint: [0.78, 0.82, 0.86, 1], us: 3, vs: 14 });
+  dm('box', 'standConcrete',  30.4, 3.34, 69.0, 0, 0, 0, 10.4, 0.12, 59.6, { tint: [0.78, 0.82, 0.86, 1], us: 3, vs: 14 });
+  // Dải LED dẫn đường trên Hành Lang Vòng 360° (Tây, Đông, Bắc)
+  dm('box', 'white', -33.6, 3.41, 63.0, 0, 0, 0, 0.24, 0.015, 68.0, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.45 });
+  dm('box', 'white',  33.6, 3.41, 63.0, 0, 0, 0, 0.24, 0.015, 68.0, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.45 });
+  dm('box', 'white',   0.0, 3.41, 96.8, 0, 0, 0, 67.2, 0.015, 0.24, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.45 });
+
+  var sideTiers = [
+    { off: 28.0, h: 0.52, tint: [0.76, 0.80, 0.84, 1] },
+    { off: 29.6, h: 1.04, tint: [0.70, 0.74, 0.80, 1] },
+    { off: 31.2, h: 1.56, tint: [0.64, 0.68, 0.74, 1] }
+  ];
+  var sideSegs = [[41.0, 50.8], [53.2, 65.8], [68.2, 80.8], [83.2, 87.5]];
+  for (var wti = 0; wti < sideTiers.length; wti++) {
+    var wt = sideTiers[wti];
+    var wyc = 3.40 + wt.h * 0.5;
+    for (var sgi = 0; sgi < sideSegs.length; sgi++) {
+      var sgMid = (sideSegs[sgi][0] + sideSegs[sgi][1]) * 0.5;
+      var sgLen = sideSegs[sgi][1] - sideSegs[sgi][0];
+      dm('box', 'standConcrete', -wt.off, wyc, sgMid, 0, 0, 0, 1.5, wt.h, sgLen, { tint: wt.tint });
+      dm('box', 'standConcrete',  wt.off, wyc, sgMid, 0, 0, 0, 1.5, wt.h, sgLen, { tint: wt.tint });
+    }
+    var sideVoms = [52.0, 67.0, 82.0];
+    for (var svi = 0; svi < sideVoms.length; svi++) {
+      dm('box', 'white', -wt.off, 3.42, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.2, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+      dm('box', 'white',  wt.off, 3.42, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.2, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+    }
+  }
+  // Ghế Bucket 3D cong Tây & Đông (chỉ render chi tiết gần camera <= 30m để giữ 60fps!)
+  var sideRowXs = [{ off: 26.4, y: 3.40 }, { off: 28.0, y: 3.92 }, { off: 29.6, y: 4.44 }, { off: 31.2, y: 4.96 }];
+  for (var sri = 0; sri < sideRowXs.length; sri++) {
+    var srInfo = sideRowXs[sri];
+    dm('box', 'white', -srInfo.off, srInfo.y + 0.06, 64.5, 0, 0, 0, 0.10, 0.06, 46.0, { tint: [0.18, 0.22, 0.28, 1] });
+    dm('box', 'white',  srInfo.off, srInfo.y + 0.06, 64.5, 0, 0, 0, 0.10, 0.06, 46.0, { tint: [0.18, 0.22, 0.28, 1] });
+    for (var sz = 42.0; sz <= 86.5; sz += 1.4) {
+      if (Math.abs(sz - 52.0) < 1.2 || Math.abs(sz - 67.0) < 1.2 || Math.abs(sz - 82.0) < 1.2) continue;
+      if (Math.hypot(-srInfo.off - cam.pos.x, sz - cam.pos.z) <= 30.0) {
+        drawFifaSeatUnitWebgl(wgl, -srInfo.off, srInfo.y, sz, (Math.round(sz + sri) % 5 === 0) ? [0.96, 0.76, 0.16, 1] : [0.84, 0.14, 0.14, 1], false, Math.PI * 0.5);
+      }
+      if (Math.hypot(srInfo.off - cam.pos.x, sz - cam.pos.z) <= 30.0) {
+        drawFifaSeatUnitWebgl(wgl, srInfo.off, srInfo.y, sz, (Math.round(sz + sri) % 5 === 0) ? [0.96, 0.76, 0.16, 1] : [0.84, 0.14, 0.14, 1], false, -Math.PI * 0.5);
+      }
+    }
+  }
+
+  // 4) Khán Đài Bắc (X ∈ [-25.2, 25.2], Z ∈ [88.0, 98.8], Y = 3.4..4.96) + 3 Cổng Vomitory Bắc
+  dm('box', 'standConcrete', 0.0, 3.34, 93.4, 0, 0, 0, 50.4, 0.12, 10.8, { tint: [0.78, 0.82, 0.86, 1], us: 12, vs: 3 });
+  var northTiers = [
+    { z: 90.8, h: 0.52, tint: [0.76, 0.80, 0.84, 1] },
+    { z: 92.4, h: 1.04, tint: [0.70, 0.74, 0.80, 1] },
+    { z: 94.0, h: 1.56, tint: [0.64, 0.68, 0.74, 1] }
+  ];
+  var northSegs = [[-24.2, -17.2], [-14.8, -1.2], [1.2, 14.8], [17.2, 24.2]];
+  for (var nti = 0; nti < northTiers.length; nti++) {
+    var nt = northTiers[nti];
+    var nyc = 3.40 + nt.h * 0.5;
+    for (var nsi = 0; nsi < northSegs.length; nsi++) {
+      var nMid = (northSegs[nsi][0] + northSegs[nsi][1]) * 0.5;
+      var nLen = northSegs[nsi][1] - northSegs[nsi][0];
+      dm('box', 'standConcrete', nMid, nyc, nt.z, 0, 0, 0, nLen, nt.h, 1.5, { tint: nt.tint });
+    }
+    for (var nvi2 = -16; nvi2 <= 16; nvi2 += 16) {
+      dm('box', 'white', nvi2, 3.42, nt.z, 0, 0, 0, 2.2, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+    }
+  }
+  var northRowZs = [{ z: 89.2, y: 3.40 }, { z: 90.8, y: 3.92 }, { z: 92.4, y: 4.44 }, { z: 94.0, y: 4.96 }];
+  for (var nri = 0; nri < northRowZs.length; nri++) {
+    var nrInfo = northRowZs[nri];
+    dm('box', 'white', 0.0, nrInfo.y + 0.06, nrInfo.z + 0.02, 0, 0, 0, 48.0, 0.06, 0.10, { tint: [0.18, 0.22, 0.28, 1] });
+    for (var nx2 = -23.0; nx2 <= 23.05; nx2 += 1.2) {
+      if (Math.abs(nx2 + 16.0) < 1.2 || Math.abs(nx2) < 1.2 || Math.abs(nx2 - 16.0) < 1.2) continue;
+      if (Math.hypot(nx2 - cam.pos.x, nrInfo.z - cam.pos.z) > 30.0) continue;
+      drawFifaSeatUnitWebgl(wgl, nx2, nrInfo.y, nrInfo.z, (Math.round(nx2 + 24 + nri) % 5 === 0) ? [0.96, 0.76, 0.16, 1] : [0.84, 0.14, 0.14, 1], false, Math.PI);
+    }
+  }
+
+  // 5) Lan can kính bảo vệ 4 mặt Khán Đài nhìn thẳng xuống sân 11v11
+  dm('box', 'white',   0.0, 4.42, 39.15, 0, 0, 0, 50.6, 0.08, 0.08, { tint: [0.96, 0.78, 0.28, 1] });
+  dm('box', 'white',   0.0, 4.42, 88.05, 0, 0, 0, 50.6, 0.08, 0.08, { tint: [0.96, 0.78, 0.28, 1] });
+  dm('box', 'white', -25.2, 4.42, 63.6,  0, 0, 0, 0.08, 0.08, 49.0, { tint: [0.96, 0.78, 0.28, 1] });
+  dm('box', 'white',  25.2, 4.42, 63.6,  0, 0, 0, 0.08, 0.08, 49.0, { tint: [0.96, 0.78, 0.28, 1] });
   wgl.setBlend('alpha');
-  dm('quad', 'white', 0.0, 3.92, 39.15, 0, 0, 0, 44.0, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.24] });
+  dm('quad', 'white',   0.0, 3.92, 39.15, 0, 0, 0, 50.6, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
+  dm('quad', 'white',   0.0, 3.92, 88.05, 0, 0, 0, 50.6, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
+  dm('quad', 'white', -25.2, 3.92, 63.6,  0, Math.PI * 0.5, 0, 49.0, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
+  dm('quad', 'white',  25.2, 3.92, 63.6,  0, Math.PI * 0.5, 0, 49.0, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
   wgl.setBlend(null);
 
   // Sảnh Cúp Vàng VIP nối sau Khán Đài Nam (X ∈ [7.0, 16.5], Z ∈ [13.5, 25.6], Y = 3.4)
@@ -1328,7 +1696,7 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('quad', 'vipPressBackdrop', 16.38, 5.15, 20.2,  0, -Math.PI * 0.5, 0, 6.4, 2.5, 1, { tint: [1, 1, 1, 1] });
   drawStadiumTrophyAndDrumWebgl(wgl, 11.2, 3.4, 18.6, st.t);
 
-  // G. SÂN CỎ 11v11 TRỐNG ĐỒNG (X ∈ [-22, 22], Z ∈ [52, 82], Y = 0.8) + CABIN KÍNH RECARO CONG + RÀO LED + 4 CỜ GÓC
+  // G. SÂN CỎ 11v11 TRỐNG ĐỒNG (X ∈ [-22, 22], Z ∈ [52, 82], Y = 0.8) + CABIN KÍNH RECARO CONG + RÀO LED 4 MẶT + 4 CỜ GÓC
   dm('box', 'pisteTrack', 0.0, 0.72, 66.0, 0, 0, 0, 56.0, 0.14, 44.0, { tint: [1, 1, 1, 1], us: 10, vs: 8 });
   dm('box', 'fifaGrass',  0.0, 0.804, 67.0, 0, 0, 0, 44.0, 0.016, 30.0, { tint: [1, 1, 1, 1], us: 11, vs: 7 });
   dm('box', 'white',  0.0,   0.818, 52.0, 0, 0, 0, 44.0, 0.01, 0.14, { tint: [1, 1, 1, 1], emissive: 0.25 });
@@ -1356,50 +1724,46 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   drawTechnicalDugoutWebgl(wgl, -7.6, 47.0, [0.86, 0.16, 0.16, 1]);
   drawTechnicalDugoutWebgl(wgl,  7.6, 47.0, [0.16, 0.42, 0.86, 1]);
 
-  dm('box', 'ledPitchBoard', 0.0, 1.25, 49.8, 0, 0, 0, 42.0, 0.9, 0.24, { tint: [1, 1, 1, 1], us: 5, vs: 1, emissive: 0.55 });
-  dm('box', 'ledPitchBoard', 0.0, 1.25, 84.2, 0, 0, 0, 46.0, 0.9, 0.24, { tint: [1, 1, 1, 1], us: 6, vs: 1, emissive: 0.55 });
+  dm('box', 'ledPitchBoard',   0.0,  1.25, 49.8, 0, 0, 0, 42.0, 0.9, 0.24, { tint: [1, 1, 1, 1], us: 5, vs: 1, emissive: 0.55 });
+  dm('box', 'ledPitchBoard',   0.0,  1.25, 84.2, 0, 0, 0, 46.0, 0.9, 0.24, { tint: [1, 1, 1, 1], us: 6, vs: 1, emissive: 0.55 });
+  dm('box', 'ledPitchBoard', -24.2,  1.25, 67.0, 0, 0, 0, 0.24, 0.9, 36.0, { tint: [1, 1, 1, 1], us: 5, vs: 1, emissive: 0.55 });
+  dm('box', 'ledPitchBoard',  24.2,  1.25, 67.0, 0, 0, 0, 0.24, 0.9, 36.0, { tint: [1, 1, 1, 1], us: 5, vs: 1, emissive: 0.55 });
 
-  // H. LÒNG CHẢO 3 MẶT KHÁN ĐÀI BẬC GIẬT CẤP THẬT (steppedStandBank VBO) + CỬA VOMITORY + CẦU THANG VÀNG + TIA ĐÈN PHA
-  var waveBoost = isWave ? Math.sin(st.t * 8.0) * 0.14 : 0.0;
-  // Khán Đài Bắc (2 tầng 6+6 bậc giật cấp thật!)
-  dm('steppedStandBank', 'grandstandRedGold', 0.0, 1.2 + waveBoost, 84.8, 0, 0, 0, 56.0, 4.4, 5.2, { tint: [1, 1, 1, 1], us: 7, vs: 1.5 });
-  dm('box', 'ribbonLedTex',                   0.0, 6.1,             89.6, 0, 0, 0, 56.0, 0.88, 0.34, { tint: [1, 1, 1, 1], us: 6, vs: 1, emissive: 0.82 });
-  dm('steppedStandBank', 'grandstandRedGold', 0.0, 6.5 - waveBoost, 90.0, 0, 0, 0, 60.0, 4.8, 5.6, { tint: [1, 1, 1, 1], us: 8, vs: 1.5 });
-  // Lối cầu thang vàng & 3 cửa hầm Vomitory tối sâu cắt vào Khán Đài Bắc
-  for (var nvi = -16; nvi <= 16; nvi += 16) {
-    dm('box', 'white', nvi, 3.6, 87.6, -0.68, 0, 0, 1.2, 0.18, 6.2, { tint: [0.96, 0.82, 0.22, 1] });
-    dm('box', 'white', nvi, 4.2, 88.2, 0, 0, 0, 2.4, 2.0, 0.9, { tint: [0.05, 0.06, 0.09, 1] });
-  }
+  // H. TẦNG 2 KHÁN ĐÀI LÙI SAU HÀNH LANG VÒNG 360° + DẢI LED RIBBON + MÁI VÒM TRỐNG ĐỒNG + ĐÈN PHA + MÁY BAY
+  dm('box', 'ribbonLedTex',                   0.0, 6.0,             99.0, 0, 0, 0, 70.0, 0.88, 0.34, { tint: [1, 1, 1, 1], us: 8, vs: 1, emissive: 0.82 });
+  dm('steppedStandBank', 'grandstandRedGold', 0.0, 6.4 - waveBoost, 99.6, 0, 0, 0, 72.0, 4.8, 5.6, { tint: [1, 1, 1, 1], us: 9, vs: 1.5 });
 
-  // Khán Đài Tây & Đông (2 tầng bậc giật cấp thật xoay ±90°!)
-  dm('steppedStandBank', 'grandstandRedGold', -24.6, 1.2 - waveBoost, 67.0, 0, -Math.PI * 0.5, 0, 46.0, 4.4, 5.0, { tint: [1, 1, 1, 1], us: 6, vs: 1.5 });
-  dm('box', 'ribbonLedTex',                   -29.4, 6.1,             67.0, 0,  0,             0,  0.34, 0.88, 46.0,{ tint: [1, 1, 1, 1], us: 5, vs: 1, emissive: 0.82 });
-  dm('steppedStandBank', 'grandstandRedGold', -29.8, 6.5 + waveBoost, 67.0, 0, -Math.PI * 0.5, 0, 50.0, 4.8, 5.4, { tint: [1, 1, 1, 1], us: 7, vs: 1.5 });
+  dm('box', 'ribbonLedTex',                   -35.7, 6.0,             64.0, 0, 0, 0, 0.34, 0.88, 72.0, { tint: [1, 1, 1, 1], us: 8, vs: 1, emissive: 0.82 });
+  dm('steppedStandBank', 'grandstandRedGold', -36.3, 6.4 + waveBoost, 64.0, 0, -Math.PI * 0.5, 0, 72.0, 4.8, 5.4, { tint: [1, 1, 1, 1], us: 9, vs: 1.5 });
 
-  dm('steppedStandBank', 'grandstandRedGold',  24.6, 1.2 + waveBoost, 67.0, 0,  Math.PI * 0.5, 0, 46.0, 4.4, 5.0, { tint: [1, 1, 1, 1], us: 6, vs: 1.5 });
-  dm('box', 'ribbonLedTex',                    29.4, 6.1,             67.0, 0,  0,             0,  0.34, 0.88, 46.0,{ tint: [1, 1, 1, 1], us: 5, vs: 1, emissive: 0.82 });
-  dm('steppedStandBank', 'grandstandRedGold',  29.8, 6.5 - waveBoost, 67.0, 0,  Math.PI * 0.5, 0, 50.0, 4.8, 5.4, { tint: [1, 1, 1, 1], us: 7, vs: 1.5 });
+  dm('box', 'ribbonLedTex',                    35.7, 6.0,             64.0, 0, 0, 0, 0.34, 0.88, 72.0, { tint: [1, 1, 1, 1], us: 8, vs: 1, emissive: 0.82 });
+  dm('steppedStandBank', 'grandstandRedGold',  36.3, 6.4 - waveBoost, 64.0, 0,  Math.PI * 0.5, 0, 72.0, 4.8, 5.4, { tint: [1, 1, 1, 1], us: 9, vs: 1.5 });
 
-  // Mái vòm Trống Đồng Đông Sơn + Giàn kèo thép không gian 4 cánh
-  dm('box', 'roofTrongDong', 0.0,   13.2, 91.0,  0.14, 0, 0, 62.0, 0.42, 8.6, { tint: [1, 1, 1, 1], us: 10, vs: 1, emissive: 0.18 });
-  dm('box', 'roofTrongDong', -30.5, 13.2, 67.0,  0, 0,  0.14, 8.6, 0.42, 52.0,{ tint: [1, 1, 1, 1], us: 8, vs: 1, emissive: 0.18 });
-  dm('box', 'roofTrongDong',  30.5, 13.2, 67.0,  0, 0, -0.14, 8.6, 0.42, 52.0,{ tint: [1, 1, 1, 1], us: 8, vs: 1, emissive: 0.18 });
-  dm('box', 'roofTrongDong', 0.0,   12.6, 30.0, -0.14, 0, 0, 54.0, 0.42, 7.8, { tint: [1, 1, 1, 1], us: 9, vs: 1, emissive: 0.18 });
-  for (var trk = -22; trk <= 22; trk += 11) {
-    dm('box', 'white', trk, 12.7, 87.2, 0.14, 0, 0, 0.28, 0.32, 7.8, { tint: [0.78, 0.84, 0.90, 1] });
+  // Tường bao kín phía sau Hành Lang Vòng 360° (chân Tầng 2)
+  dm('box', 'lockerWall', -35.6, 5.0, 62.2, 0, 0, 0, 0.24, 3.4, 73.2, { tint: [0.18, 0.22, 0.28, 1], us: 16, vs: 1 });
+  dm('box', 'lockerWall',  35.6, 5.0, 62.2, 0, 0, 0, 0.24, 3.4, 73.2, { tint: [0.18, 0.22, 0.28, 1], us: 16, vs: 1 });
+  dm('box', 'lockerWall',   0.0, 5.0, 98.8, 0, 0, 0, 71.2, 3.4, 0.24, { tint: [0.18, 0.22, 0.28, 1], us: 16, vs: 1 });
+
+  // Mái vòm Trống Đồng Đông Sơn + Giàn kèo thép không gian 4 cánh phủ trên Tầng 2
+  dm('box', 'roofTrongDong',   0.0, 13.6, 100.8,  0.14, 0, 0, 76.0, 0.42, 9.6, { tint: [1, 1, 1, 1], us: 12, vs: 1, emissive: 0.18 });
+  dm('box', 'roofTrongDong', -37.2, 13.6,  64.0,  0, 0,  0.14, 9.6, 0.42, 74.0,{ tint: [1, 1, 1, 1], us: 10, vs: 1, emissive: 0.18 });
+  dm('box', 'roofTrongDong',  37.2, 13.6,  64.0,  0, 0, -0.14, 9.6, 0.42, 74.0,{ tint: [1, 1, 1, 1], us: 10, vs: 1, emissive: 0.18 });
+  dm('box', 'roofTrongDong',   0.0, 12.6,  27.5, -0.14, 0, 0, 68.0, 0.42, 8.2, { tint: [1, 1, 1, 1], us: 11, vs: 1, emissive: 0.18 });
+  for (var trk = -24; trk <= 24; trk += 12) {
+    dm('box', 'white', trk, 13.1, 96.8, 0.14, 0, 0, 0.28, 0.32, 8.4, { tint: [0.78, 0.84, 0.90, 1] });
   }
 
   var sbTex = ensureStadiumScoreboardTex(wgl, st.vnScore, isGoalFlash);
-  dm('quad', sbTex,           0.0,   11.2, 89.2, 0, Math.PI, 0, 17.5, 4.4, 1, { tint: [1, 1, 1, 1], emissive: 1.0 });
-  dm('quad', 'bannerVnChamp', -24.5, 10.2, 67.0, 0, Math.PI * 0.5, 0, 22.0, 2.4, 1, { tint: [1, 1, 1, 1], emissive: 0.65 });
-  dm('quad', 'bannerVnChamp',  24.5, 10.2, 67.0, 0, -Math.PI * 0.5, 0, 22.0, 2.4, 1, { tint: [1, 1, 1, 1], emissive: 0.65 });
+  dm('quad', sbTex,           0.0,   11.6, 98.2, 0, Math.PI, 0, 19.5, 4.8, 1, { tint: [1, 1, 1, 1], emissive: 1.0 });
+  dm('quad', 'bannerVnChamp', -35.0, 10.6, 64.0, 0, Math.PI * 0.5, 0, 26.0, 2.6, 1, { tint: [1, 1, 1, 1], emissive: 0.65 });
+  dm('quad', 'bannerVnChamp',  35.0, 10.6, 64.0, 0, -Math.PI * 0.5, 0, 26.0, 2.6, 1, { tint: [1, 1, 1, 1], emissive: 0.65 });
 
-  drawFloodlightTowerWebgl(wgl, -26.0, 44.0,  Math.PI * 0.25);
-  drawFloodlightTowerWebgl(wgl,  26.0, 44.0, -Math.PI * 0.25);
-  drawFloodlightTowerWebgl(wgl, -26.0, 86.0,  Math.PI * 0.75);
-  drawFloodlightTowerWebgl(wgl,  26.0, 86.0, -Math.PI * 0.75);
+  drawFloodlightTowerWebgl(wgl, -36.0, 39.5,  Math.PI * 0.25);
+  drawFloodlightTowerWebgl(wgl,  36.0, 39.5, -Math.PI * 0.25);
+  drawFloodlightTowerWebgl(wgl, -36.0, 96.5,  Math.PI * 0.75);
+  drawFloodlightTowerWebgl(wgl,  36.0, 96.5, -Math.PI * 0.75);
 
-  // 4 Luồng Tia Sáng Đèn Pha Bán Trong Suốt Chiếu Xuống Sân Cỏ 11v11
+  // 4 Luồng Tia Sáng Đèn Pha Bán Trong Suốt Chiếu Xuống Sân Cỏ 11v11 + Máy Bay Bay Ngang Trời Đêm
   if (isOutdoor) {
     wgl.setBlend('add');
     var beams = [[-19.5, 51.5, 0.42, -0.42], [19.5, 51.5, 0.42, 0.42], [-19.5, 79.5, -0.42, -0.42], [19.5, 79.5, -0.42, 0.42]];
@@ -1409,6 +1773,7 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
       });
     }
     wgl.setBlend(null);
+    drawStadiumAirplaneWebgl(wgl, st);
   }
 
   // Quả bóng FIFA 3D trên sân cỏ
@@ -1417,11 +1782,13 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   wgl.setBlend(null);
   dm('sphere', 'white', st.ball.x, st.ball.y + 0.14, st.ball.z, 0, st.t * 3, 0, 0.34, 0.34, 0.34, { tint: [0.99, 0.99, 0.99, 1], specPow: 96 });
 
-  // I. TOÀN BỘ 22 CẦU THỦ + 3 TRỌNG TÀI + 2 HLV + 8 DỰ BỊ + AN NINH + CĐV NGỒI GHẾ & CHÚ HEO
+  // I. TOÀN BỘ 22 CẦU THỦ + 3 TRỌNG TÀI + 2 HLV + 8 DỰ BỊ + AN NINH + 185+ CĐV NGỒI 4 KHÁN ĐÀI & CHÚ HEO
   if (typeof drawHumanBillboardWebgl === 'function') {
     for (var hi = 0; hi < st.npcs.length; hi++) {
       var h = st.npcs[hi];
-      if (Math.hypot(h.x - cam.pos.x, h.z - cam.pos.z) > 74.0) continue;
+      var distCam = Math.hypot(h.x - cam.pos.x, h.z - cam.pos.z);
+      if (distCam > 82.0) continue;
+      h.skipShadow = distCam > 24.0;
       drawHumanBillboardWebgl(wgl, cam, h, st.t);
     }
   }

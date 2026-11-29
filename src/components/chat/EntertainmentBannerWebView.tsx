@@ -112,7 +112,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
         worldHeight: 164,
         viewWidth: 224,
         viewHeight: 116,
-        walkBounds: { minX: 20, maxX: 1340, minY: 66, maxY: 146 },
+        walkBounds: { minX: 50, maxX: 1322, minY: 68, maxY: 146 },
         initialX: 468,
         initialY: 112,
         initialCamX: 356,
@@ -120,12 +120,24 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
         speed: 62,
         hotspots: [
           {
+            id: 'accident_left',
+            x: 0,
+            y: 74,
+            w: 48,
+            h: 90,
+            standX: 54,
+            standY: 112,
+            standFace: -1,
+            actionType: 'look_window',
+            bubbleText: 'Phía trước có va chạm giao thông, CSGT đang phân luồng — đi lối khác nhé!',
+          },
+          {
             id: 'pho_old_quarter',
-            x: 8,
+            x: 42,
             y: 18,
-            w: 88,
+            w: 56,
             h: 56,
-            standX: 52,
+            standX: 70,
             standY: 82,
             standFace: -1,
             actionType: 'eat_snack',
@@ -212,33 +224,33 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
           },
           {
             id: 'bach_dang_wharf',
-            x: 856,
+            x: 846,
             y: 44,
-            w: 36,
+            w: 40,
             h: 48,
-            standX: 874,
-            standY: 82,
+            standX: 866,
+            standY: 80,
             standFace: 1,
             actionType: 'play_arcade',
             bubbleText: `Bến Bạch Đằng · Trạm Waterbus · ${gameTickets} vé`,
           },
           {
             id: 'pedestrian_bridge',
-            x: 892,
+            x: 890,
             y: 48,
-            w: 374,
+            w: 376,
             h: 34,
             standX: 1080,
-            standY: 70,
+            standY: 67,
             standFace: 1,
             actionType: 'look_window',
             bubbleText: 'Cầu Đi Bộ qua sông Sài Gòn · Chỉ dành cho người đi bộ!',
           },
           {
             id: 'ba_son_bridge',
-            x: 892,
+            x: 890,
             y: 94,
-            w: 374,
+            w: 376,
             h: 44,
             standX: 1080,
             standY: 112,
@@ -250,13 +262,25 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             id: 'thu_thiem_park',
             x: 1268,
             y: 44,
-            w: 90,
+            w: 54,
             h: 110,
-            standX: 1310,
+            standX: 1304,
             standY: 78,
             standFace: -1,
             actionType: 'jump_joy',
             bubbleText: 'Công viên Thủ Thiêm bên kia sông · Gió mát quá!',
+          },
+          {
+            id: 'pig_ban_sign',
+            x: 1322,
+            y: 46,
+            w: 38,
+            h: 118,
+            standX: 1318,
+            standY: 80,
+            standFace: 1,
+            actionType: 'look_window',
+            bubbleText: 'Biển CẤM HEO 🚫🐷! Chỉ xe cộ được đi tiếp sang hết đường Thủ Thiêm thôi!',
           },
         ],
       }),
@@ -471,22 +495,22 @@ var FB = {
     { x: 1240, dir: -1, sp: 9, shirt: '#8B5CF6', hair: '#3B2618' }
   ],
   vehicles: [
-    // Làn 0 (trên, đi sang trái dir: -1). Xe máy/xe hơi/xe tải chạy xuyên qua Cầu Ba Son sang Thủ Thiêm (canBridge: true)
-    { kind: 'moto', lane: 0, dir: -1, x: 1280, y: 101, w: 22, h: 16, sp: 34, canBridge: true, col: '#E0452B', riderCol: '#2563EB', helmCol: '#FFFFFF' },
-    { kind: 'car', lane: 0, dir: -1, x: 1120, y: 98, w: 40, h: 20, sp: 30, canBridge: true, col: '#F8FAFC' },
-    { kind: 'truck', lane: 0, dir: -1, x: 950, y: 96, w: 52, h: 24, sp: 24, canBridge: true, col: '#0284C7' },
-    { kind: 'police', lane: 0, dir: -1, x: 760, y: 101, w: 40, h: 20, sp: 34, canBridge: false, col: '#FFFFFF' },
-    { kind: 'bus', lane: 0, dir: -1, x: 580, y: 97, w: 66, h: 25, sp: 24, canBridge: false, col: '#2563EB' },
-    { kind: 'moto', lane: 0, dir: -1, x: 360, y: 104, w: 22, h: 16, sp: 36, canBridge: true, col: '#16A34A', riderCol: '#F4B93B', helmCol: '#1E293B' },
-    { kind: 'car', lane: 0, dir: -1, x: 170, y: 101, w: 40, h: 20, sp: 32, canBridge: true, col: '#DC2626' },
-    // Làn 1 (dưới, đi sang phải dir: 1). Xe máy/xe hơi/xe tải chạy qua Cầu Ba Son (canBridge: true), Container/Bus chạy Đại lộ
-    { kind: 'container', lane: 1, dir: 1, x: 30, y: 132, w: 82, h: 28, sp: 20, canBridge: false, col: '#EA580C' },
-    { kind: 'moto', lane: 1, dir: 1, x: 210, y: 136, w: 22, h: 16, sp: 36, canBridge: true, col: '#2563EB', riderCol: '#E0452B', helmCol: '#F4B93B' },
-    { kind: 'car', lane: 1, dir: 1, x: 340, y: 134, w: 40, h: 20, sp: 32, canBridge: true, col: '#1E3A8A' },
-    { kind: 'police', lane: 1, dir: 1, x: 530, y: 136, w: 40, h: 20, sp: 36, canBridge: false, col: '#FFFFFF' },
-    { kind: 'bus', lane: 1, dir: 1, x: 680, y: 134, w: 66, h: 25, sp: 24, canBridge: false, col: '#2563EB' },
-    { kind: 'truck', lane: 1, dir: 1, x: 960, y: 118, w: 52, h: 24, sp: 25, canBridge: true, col: '#16A34A' },
-    { kind: 'car', lane: 1, dir: 1, x: 1140, y: 119, w: 40, h: 20, sp: 31, canBridge: true, col: '#94A3B8' }
+    // Làn 0 (trên, đi sang trái dir: -1). Gặp nút quay đầu x ≈ 62..86 trước tai nạn trái sẽ bật xi-nhan rẽ sang Làn 1 (dir: 1) — 0% chạy xuyên tai nạn!
+    { kind: 'moto', lane: 0, dir: -1, x: 1280, y: 101, w: 22, h: 16, sp: 34, canBridge: true, turning: false, col: '#E0452B', riderCol: '#2563EB', helmCol: '#FFFFFF' },
+    { kind: 'car', lane: 0, dir: -1, x: 1120, y: 98, w: 40, h: 20, sp: 30, canBridge: true, turning: false, col: '#F8FAFC' },
+    { kind: 'truck', lane: 0, dir: -1, x: 950, y: 96, w: 52, h: 24, sp: 24, canBridge: true, turning: false, col: '#0284C7' },
+    { kind: 'police', lane: 0, dir: -1, x: 760, y: 101, w: 40, h: 20, sp: 34, canBridge: true, turning: false, col: '#FFFFFF' },
+    { kind: 'bus', lane: 0, dir: -1, x: 580, y: 97, w: 66, h: 25, sp: 24, canBridge: true, turning: false, col: '#2563EB' },
+    { kind: 'moto', lane: 0, dir: -1, x: 360, y: 104, w: 22, h: 16, sp: 36, canBridge: true, turning: false, col: '#16A34A', riderCol: '#F4B93B', helmCol: '#1E293B' },
+    { kind: 'car', lane: 0, dir: -1, x: 170, y: 101, w: 40, h: 20, sp: 32, canBridge: true, turning: false, col: '#DC2626' },
+    // Làn 1 (dưới, đi sang phải dir: 1): chạy liền mạch qua đoạn thuôn Bến Bạch Đằng -> Cầu Ba Son -> vượt biển Cấm Heo Thủ Thiêm bình thường!
+    { kind: 'container', lane: 1, dir: 1, x: 110, y: 132, w: 82, h: 28, sp: 20, canBridge: true, turning: false, col: '#EA580C' },
+    { kind: 'moto', lane: 1, dir: 1, x: 250, y: 136, w: 22, h: 16, sp: 36, canBridge: true, turning: false, col: '#2563EB', riderCol: '#E0452B', helmCol: '#F4B93B' },
+    { kind: 'car', lane: 1, dir: 1, x: 370, y: 134, w: 40, h: 20, sp: 32, canBridge: true, turning: false, col: '#1E3A8A' },
+    { kind: 'police', lane: 1, dir: 1, x: 530, y: 136, w: 40, h: 20, sp: 36, canBridge: true, turning: false, col: '#FFFFFF' },
+    { kind: 'bus', lane: 1, dir: 1, x: 680, y: 134, w: 66, h: 25, sp: 24, canBridge: true, turning: false, col: '#2563EB' },
+    { kind: 'truck', lane: 1, dir: 1, x: 960, y: 118, w: 52, h: 24, sp: 25, canBridge: true, turning: false, col: '#16A34A' },
+    { kind: 'car', lane: 1, dir: 1, x: 1140, y: 119, w: 40, h: 20, sp: 31, canBridge: true, turning: false, col: '#94A3B8' }
   ],
   boats: [
     { kind: 'cruise', dir: 1, x: 920, y: 139, w: 68, h: 22, sp: 10.5, phase: 0.4 },
@@ -576,31 +600,111 @@ function drawPigOnMoto(ctx, st, t, isDark) {
   ctx.restore();
 }
 
-/* Thuật toán Tránh Va Chạm 2 Lớp (0% va chạm giữa các xe & chú Heo lái xe máy) */
+function getSaigonVehicleTargetY(v, xPos) {
+  var isMoto = v.kind === 'moto';
+  var roadL0 = isMoto ? 102 : (v.kind === 'bus' ? 95 : 99);
+  var bridgeL0 = isMoto ? 98 : (v.kind === 'bus' ? 93 : 96);
+  var roadL1 = isMoto ? 136 : (v.kind === 'container' ? 128 : (v.kind === 'bus' ? 131 : 134));
+  var bridgeL1 = isMoto ? 119 : (v.kind === 'container' ? 110 : (v.kind === 'bus' ? 112 : 116));
+  var k = 0;
+  if (xPos >= 894) k = 1;
+  else if (xPos > 760) {
+    var t = (xPos - 760) / 134;
+    k = t * t * (3 - 2 * t);
+  }
+  return v.lane === 0 ? (roadL0 + (bridgeL0 - roadL0) * k) : (roadL1 + (bridgeL1 - roadL1) * k);
+}
+
+/* Bộ lọc đường đi chuẩn kiến trúc (chặn tai nạn trái, biển Cấm Heo phải & khóa mặt nước 2 bờ sông) */
+function enforceSaigonBridgePath(x, y, refY, _isTarget) {
+  var nx = Math.max(50, Math.min(1322, x));
+  var ny = Math.max(68, Math.min(146, y));
+  var basisY = typeof refY === 'number' ? refY : ny;
+
+  // 1. Trên Sông Sài Gòn (x ∈ [886, 1272]): chỉ được đi bộ trên mặt Cầu Đi Bộ (deckY) hoặc lái xe máy trên Cầu Ba Son
+  if (nx >= 886 && nx <= 1272) {
+    if (basisY < 88) {
+      var u = Math.max(0, Math.min(1, (nx - 890) / 378));
+      var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);
+      ny = Math.max(deckY - 1, Math.min(deckY + 2, ny));
+      if (ny < deckY - 1 || ny > deckY + 2) ny = deckY + 1;
+    } else {
+      ny = Math.max(100, Math.min(132, ny));
+    }
+    return { x: nx, y: ny };
+  }
+
+  // 2. Đoạn chuyển tiếp thuôn góc Bến Bạch Đằng (x ∈ [760, 886])
+  if (nx >= 760 && nx < 886) {
+    if (ny < 92) {
+      ny = Math.max(70, Math.min(88, ny));
+    } else {
+      var kt = (nx - 760) / 126;
+      var maxRoadY = Math.round(146 - 14 * kt);
+      ny = Math.max(98, Math.min(maxRoadY, ny));
+    }
+    return { x: nx, y: ny };
+  }
+
+  // 3. Bờ Đông Thủ Thiêm (x > 1272): vỉa hè công viên hoặc mặt đường nhựa 2 làn
+  if (nx > 1272) {
+    if (basisY < 92) {
+      ny = Math.max(71, Math.min(84, ny));
+    } else {
+      ny = Math.max(99, Math.min(132, ny));
+    }
+    return { x: nx, y: ny };
+  }
+
+  return { x: nx, y: ny };
+}
+
+/* Thuật toán Tránh Va Chạm 2 Lớp + Quay Đầu Trước Tai Nạn Trái (0% Ghost Xe) */
 function stepTrafficSafe(dt, pigSt) {
   var pigRiding = !!(pigSt && pigSt.y >= 94);
   var pigX = pigSt ? pigSt.x : -999;
   var pigY = pigSt ? pigSt.y : -999;
 
-  // Lớp 1: Các xe cộ trên Đại lộ & Cầu Ba Son tự giữ khoảng cách an toàn, không bao giờ đâm/đè nhau hay đụng chú Heo
   for (var i = 0; i < FB.vehicles.length; i++) {
     var v = FB.vehicles[i];
-    // Tự điều chỉnh y mượt khi chạy vào mặt Cầu Ba Son (x: 880..1270)
-    if (v.canBridge) {
-      var targetY = (v.x > 870 && v.x < 1275)
-        ? (v.lane === 0 ? 97 : 118)
-        : (v.lane === 0 ? 100 : 134);
-      v.y += (targetY - v.y) * Math.min(1, dt * 6);
-    }
-
     var curSp = v.sp * (1 + FB.boost * 0.35);
     var safeGap = 24;
+
+    // Nút quay đầu phân luồng trước hiện trường tai nạn trái (x: 62..88)
+    if (v.lane === 0 && v.dir < 0 && v.x <= 84) {
+      v.turning = true;
+      var l1Y = getSaigonVehicleTargetY({ kind: v.kind, lane: 1 }, v.x);
+      var lane1Blocked = false;
+      for (var tbi = 0; tbi < FB.vehicles.length; tbi++) {
+        if (tbi === i) continue;
+        var ob = FB.vehicles[tbi];
+        if (ob.lane === 1 && ob.x > 46 && ob.x < 146 && Math.abs(ob.x - v.x) < v.w + 22) {
+          lane1Blocked = true;
+          break;
+        }
+      }
+      if (!lane1Blocked || v.y > 114) {
+        v.x = Math.max(60, v.x - curSp * 0.28 * dt);
+        v.y += Math.min(l1Y - v.y, 68 * dt);
+        if (v.y >= l1Y - 1.5) {
+          v.y = l1Y;
+          v.lane = 1;
+          v.dir = 1;
+          v.turning = false;
+        }
+      }
+      continue;
+    }
+
+    // Điều chỉnh y mượt theo đoạn thuôn Bến Bạch Đằng & Cầu Ba Son
+    var targetY = getSaigonVehicleTargetY(v, v.x);
+    v.y += (targetY - v.y) * Math.min(1, dt * 6.5);
 
     // Tránh va chạm với các xe khác cùng làn
     for (var j = 0; j < FB.vehicles.length; j++) {
       if (i === j) continue;
       var o = FB.vehicles[j];
-      if (o.lane !== v.lane) continue;
+      if (o.lane !== v.lane || o.turning) continue;
       var distAhead = v.dir > 0 ? (o.x - (v.x + v.w)) : (v.x - (o.x + o.w));
       if (distAhead >= -4 && distAhead < safeGap) {
         curSp = Math.min(curSp, Math.max(0, (distAhead / safeGap) * o.sp * 0.7));
@@ -614,15 +718,23 @@ function stepTrafficSafe(dt, pigSt) {
       if (sameBand) {
         var gapToPig = v.dir > 0 ? (pigLeft - (v.x + v.w)) : (v.x - pigRight);
         if (gapToPig >= -6 && gapToPig < 34) {
-          curSp = 0; // Phanh dừng lịch sự nhường chú Heo
+          curSp = 0;
         }
       }
     }
 
     v.x += v.dir * curSp * dt;
-    var maxRight = v.canBridge ? 1390 : 875;
-    if (v.dir > 0 && v.x > maxRight) v.x = -v.w - 24;
-    if (v.dir < 0 && v.x < -v.w - 24) v.x = maxRight;
+    // Xe Làn 1 vượt qua cụm biển Cấm Heo tại Thủ Thiêm (x > 1388) thì vòng về Làn 0 từ biên phải
+    if (v.dir > 0 && v.x > 1388) {
+      v.lane = 0;
+      v.dir = -1;
+      v.turning = false;
+      v.x = 1386;
+      v.y = getSaigonVehicleTargetY(v, v.x);
+    }
+    if (v.dir < 0 && v.x < 60) {
+      v.x = 60;
+    }
   }
 
   // Lớp 2: Chú Heo chủ động lách khe an toàn trong lòng đường nếu đang chạy sát 1 xe cùng làn
@@ -634,9 +746,12 @@ function stepTrafficSafe(dt, pigSt) {
       var dy = pigSt.y - vehCenterY;
       if (overlapX && Math.abs(dy) < 18) {
         var pushDir = dy >= 0 ? 1 : -1;
-        pigSt.y = Math.max(96, Math.min(148, pigSt.y + pushDir * 48 * dt));
+        pigSt.y = Math.max(98, Math.min(146, pigSt.y + pushDir * 48 * dt));
       }
     }
+    var postF = enforceSaigonBridgePath(pigSt.x, pigSt.y, pigSt.y, false);
+    pigSt.x = postF.x;
+    pigSt.y = postF.y;
   }
 }
 
@@ -736,6 +851,9 @@ function funBanStart() {
   FB.pal = fbTimePalette(FB.hour);
   FB.bg = fbStatic(FB.pal);
   FB.pigSprites = buildPigSpriteSet();
+  if (window.__openRoom && typeof window.__openRoom.setPositionFilter === 'function') {
+    window.__openRoom.setPositionFilter(enforceSaigonBridgePath);
+  }
   var cv = document.getElementById('funCv');
   if (cv) {
     cv.addEventListener('pointerdown', function() { FB.boost = 1; }, { passive: true });

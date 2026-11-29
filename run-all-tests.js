@@ -10884,7 +10884,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   `)(mockDoc202);
 
   assert.ok(!stCheckRes.insideAnyBox && stCheckRes.openPos.z > 0.45, 'Opening Stadium camera must NOT spawn inside any Turnstile camBox (got ' + JSON.stringify(stCheckRes.openPos) + ')');
-  assert.ok(stCheckRes.horizonZ.every((hz) => hz < -2 || hz > 100 || Math.abs(hz - 52) < 5), 'Stadium Skyline Horizon Ring must lie strictly outside tunnel Z ∈ [0, 44] (got ' + JSON.stringify(stCheckRes.horizonZ) + ')');
+  assert.ok(stCheckRes.horizonZ.every((hz) => hz < -2 || hz > 100 || Math.abs(hz - 50) < 5), 'Stadium Skyline Horizon Ring must lie strictly outside tunnel Z ∈ [0, 44] (got ' + JSON.stringify(stCheckRes.horizonZ) + ')');
   assert.ok(Math.abs(stCheckRes.heldYaw - Math.PI * 0.85) < 0.05, 'Standing still must preserve 360° orbit angle (got ' + stCheckRes.heldYaw + ')');
   assert.ok(stCheckRes.wallSafeX > -3.26, 'Camera against left wall (-3.4) at zoom 6.5m must NEVER clip outside wall (got x=' + stCheckRes.wallSafeX + ')');
   assert.ok(stCheckRes.chasedYaw < 1.1, 'Walking after cooldown must softly chase behind pig.yaw (got ' + stCheckRes.chasedYaw + ')');
@@ -10892,4 +10892,263 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 202 Passed: SVĐ Mở Màn Sạch (pigZ=${stCheckRes.pigZ}, openCamZ=${stCheckRes.openPos.z.toFixed(2)}m, skylineZ=${JSON.stringify(stCheckRes.horizonZ)}) + Xoay 360° & Pinch/Wheel Zoom [1.35..6.5m] + Chống Xuyên Tường Sát Vách (x=${stCheckRes.wallSafeX.toFixed(2)}m > -3.4m) verified cleanly (Quyết định 269)`);
 }
 
-console.log('\n🎉 ALL 202 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (202/202)!');
+// =========================================================================
+// TEST 203: SVĐ THÔNG LỐI LÊN KHÁN ĐÀI, 4 KHÁN ĐÀI 360° NGỒI TÙY Ý, 185+ CĐV 4 MẶT & MÁY BAY BAY NGANG (QĐ 270)
+// =========================================================================
+{
+  const tpsSrc = fs.readFileSync('src/components/pixel/pixelTps3dEngine.ts', 'utf8');
+  const wglSrc = fs.readFileSync('src/components/pixel/pixelWebgl3dEngine.ts', 'utf8');
+  const bbSrc = fs.readFileSync('src/components/pixel/pixelTpsBillboards.ts', 'utf8');
+  const navSrc = fs.readFileSync('src/components/pixel/pixelNavGraph3d.ts', 'utf8');
+  const bdSrc = fs.readFileSync('src/components/pixel/saigonStreetBackdrop3d.ts', 'utf8');
+  const stWallSrc = fs.readFileSync('src/components/chat/stadium/stadiumWallArt.ts', 'utf8');
+  const stSceneSrc = fs.readFileSync('src/components/chat/stadium/stadiumTps3dScene.ts', 'utf8');
+  const dec203 = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const spec203 = fs.readFileSync('docs/TPS_3D_OPEN_WORLD_SPEC.md', 'utf8');
+  assert.ok(dec203.includes('Quyết định 270') && spec203.includes('QĐ 270'), 'Docs must sync Quyết định 270');
+
+  const extractRaw = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const shared203 = [extractRaw(tpsSrc), extractRaw(wglSrc), extractRaw(bbSrc), extractRaw(navSrc), extractRaw(bdSrc)].join('\n');
+
+  let draws203 = 0, nans203 = 0;
+  const chk203 = (a) => { for (let i = 0; i < a.length; i++) if (typeof a[i] === 'number' && !Number.isFinite(a[i])) nans203++; };
+  const mockGl203 = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, ARRAY_BUFFER: 3, ELEMENT_ARRAY_BUFFER: 4, STATIC_DRAW: 5,
+    TEXTURE_2D: 6, RGBA: 7, UNSIGNED_BYTE: 8, TEXTURE_WRAP_S: 9, TEXTURE_WRAP_T: 10, REPEAT: 11, CLAMP_TO_EDGE: 12,
+    TEXTURE_MIN_FILTER: 13, TEXTURE_MAG_FILTER: 14, LINEAR_MIPMAP_LINEAR: 15, LINEAR: 16, NEAREST: 99,
+    DEPTH_TEST: 17, BLEND: 18, SRC_ALPHA: 19, ONE: 20, ONE_MINUS_SRC_ALPHA: 21, COLOR_BUFFER_BIT: 22, DEPTH_BUFFER_BIT: 24,
+    FLOAT: 25, UNSIGNED_SHORT: 26, TRIANGLES: 27, TEXTURE0: 28,
+    createShader() { return {}; }, shaderSource() {}, compileShader() {},
+    createProgram() { return {}; }, attachShader() {}, linkProgram() {}, useProgram() {},
+    getAttribLocation() { return 0; }, getUniformLocation() { return {}; },
+    createBuffer() { return {}; }, bindBuffer() {}, bufferData() {},
+    createTexture() { return {}; }, bindTexture() {}, texImage2D() {}, texParameteri() {}, generateMipmap() {},
+    activeTexture() {}, viewport() {}, clearColor() {}, clear() {}, enable() {}, disable() {}, depthMask() {}, blendFunc() {},
+    enableVertexAttribArray() {}, vertexAttribPointer() {},
+    uniformMatrix4fv(_l, _t, v) { chk203(v); }, uniform1i() {}, uniform1f(_l, v) { chk203([v]); },
+    uniform2f(_l, a, b) { chk203([a, b]); }, uniform3f(_l, a, b, c) { chk203([a, b, c]); }, uniform4f(_l, a, b, c, d) { chk203([a, b, c, d]); },
+    drawElements() { draws203++; },
+  };
+  const mock2d203 = {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() {}, restore() {}, beginPath() {}, closePath() {}, clip() {}, translate() {}, rotate() {}, scale() {},
+    moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {}, arcTo() {}, rect() {}, arc() {}, ellipse() {},
+    fill() {}, stroke() {}, fillRect() {}, clearRect() {}, strokeRect() {}, fillText() {},
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+  };
+  const mockDoc203 = { createElement() { return { width: 256, height: 256, getContext(k) { return k === 'webgl' ? mockGl203 : mock2d203; } }; } };
+
+  const res203 = new Function('document', `
+    ${shared203}
+    ${extractRaw(stWallSrc)}
+    ${extractRaw(stSceneSrc)}
+    var cv = document.createElement('canvas'); cv.width = 390; cv.height = 760;
+    var wgl = createPixelWebglRenderer(cv);
+    buildStadiumProceduralTextures(wgl);
+    var st = createStadiumTpsState();
+    var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
+
+    // 1. Chạm thẳng qua cửa Vomitory trái từ trong Đường Hầm CĐV -> phải bắt đúng left_stair (KHÔNG bị tường X=-3.4 chặn!)
+    cam.pos = { x: 0.0, y: 1.5, z: 14.0 };
+    cam.lookX = -5.0; cam.lookY = 1.1; cam.lookZ = 19.8;
+    var fx = cam.lookX - cam.pos.x, fy = cam.lookY - cam.pos.y, fz = cam.lookZ - cam.pos.z;
+    var fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+    var rx = -fz, rz = fx, rl = Math.hypot(rx, rz); rx /= rl; rz /= rl;
+    cam.F = { x: fx, y: fy, z: fz }; cam.R = { x: rx, y: 0, z: rz };
+    cam.U = { x: -fy * rz, y: fx * rz - fz * rx, z: fy * rx };
+    cam.vw = 390; cam.vh = 760; cam.focal = 400;
+    var tapStair = pickStadiumTarget3D(cam, st, 195, 380);
+
+    // 2. Đi bộ từ (0, 0, 3.2) qua cầu thang Vomitory -> kiểm tra leo qua Z=21.0 không bị ép X=-2.05 & lên tới Khán Đài Nam
+    planStadiumRealtimePath(st, tapStair.x, tapStair.y, tapStair.z, { targetKind: tapStair.kind });
+    var sawMidStairClean = false;
+    for (var i = 0; i < 400; i++) {
+      stepStadiumTps(st, 0.04);
+      if (st.pig.z >= 20.5 && st.pig.z <= 22.5 && st.pig.x <= -3.8 && st.pig.y > 1.0 && st.pig.y < 2.8) {
+        sawMidStairClean = true;
+      }
+      if (!st.pig.walking) break;
+    }
+
+    // 3. Từ giữa cầu thang hoặc sảnh lên thẳng ghế Khán Đài Bắc (Hàng 4, Y=4.96) & Khán Đài Tây
+    var northSeat = null, westSeat = null;
+    for (var si = 0; si < st.stools.length; si++) {
+      if (st.stools[si].stand === 'north' && st.stools[si].y > 4.5) northSeat = st.stools[si];
+      if (st.stools[si].stand === 'west' && st.stools[si].y > 3.8) westSeat = st.stools[si];
+    }
+    planStadiumRealtimePath(st, northSeat.x, northSeat.y, northSeat.z, { targetKind: 'seat', seatChairId: northSeat.id });
+    for (var j = 0; j < 900; j++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var northSeatedOk = !!(st.pig.seated && Math.abs(st.pig.y - northSeat.y) < 0.05 && Math.abs(st.pig.z - northSeat.z) < 0.1);
+
+    planStadiumRealtimePath(st, westSeat.x, westSeat.y, westSeat.z, { targetKind: 'seat', seatChairId: westSeat.id });
+    for (var k = 0; k < 900; k++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var westSeatedOk = !!(st.pig.seated && Math.abs(st.pig.y - westSeat.y) < 0.05 && Math.abs(st.pig.x - westSeat.x) < 0.1);
+
+    // 4. Đếm CĐV cả 4 mặt & Render lúc máy bay đang bay ngang (t = 6.0s)
+    var fans = { south: 0, north: 0, west: 0, east: 0 };
+    for (var fi = 0; fi < st.npcs.length; fi++) {
+      var fn = st.npcs[fi];
+      if (fn.role !== 'vn_fan') continue;
+      if (fn.z < 42) fans.south++;
+      else if (fn.z > 87) fans.north++;
+      else if (fn.x < -20) fans.west++;
+      else if (fn.x > 20) fans.east++;
+    }
+    st.t = 6.0; // Trong pha bay ngang [3.5..12.0s]
+    cam.yaw = 0; cam.pitch = -0.24; cam.dist = 2.5;
+    renderStadiumWebglScene(wgl, cam, st, 390, 760);
+    var drawsWithPlane = 0;
+    var origDrawCountFn = wgl.drawMesh;
+    var planeDraws = 0;
+    wgl.drawMesh = function() { planeDraws++; return origDrawCountFn.apply(wgl, arguments); };
+    drawStadiumAirplaneWebgl(wgl, st);
+
+    return {
+      tapStairKind: tapStair ? tapStair.kind : 'none',
+      sawMidStairClean: sawMidStairClean,
+      northSeatedOk: northSeatedOk,
+      westSeatedOk: westSeatedOk,
+      stoolsCount: st.stools.length,
+      fans: fans,
+      planeDraws: planeDraws
+    };
+  `)(mockDoc203);
+
+  assert.strictEqual(res203.tapStairKind, 'left_stair', 'Tapping Vomitory stair through doorway from tunnel must hit left_stair (got ' + res203.tapStairKind + ')');
+  assert.strictEqual(res203.sawMidStairClean, true, 'Pig climbing Vomitory stair at Z=20.5..22.5 must stay at X <= -3.8 (never crushed to -2.05)');
+  assert.strictEqual(res203.northSeatedOk, true, 'Pig must climb via 360° concourse & sit on North Stand upper row (Y=4.96)');
+  assert.strictEqual(res203.westSeatedOk, true, 'Pig must walk around 360° concourse & sit on West Stand seat');
+  assert.ok(res203.stoolsCount >= 40, 'All 4 stands must provide >= 40 selectable seats (got ' + res203.stoolsCount + ')');
+  assert.ok(
+    res203.fans.south >= 30 && res203.fans.north >= 40 && res203.fans.west >= 30 && res203.fans.east >= 30,
+    'All 4 stands must have dense 3D fans (got ' + JSON.stringify(res203.fans) + ')'
+  );
+  assert.ok(res203.planeDraws >= 15, 'Overhead airplane must emit >= 15 mesh draws during flyover (got ' + res203.planeDraws + ')');
+  assert.strictEqual(nans203, 0, 'Stadium QĐ 270 4-stand & airplane render must emit 0 NaN values');
+
+  console.log(`✅ Test 203 Passed: SVĐ Thông Cầu Thang Vomitory (${res203.tapStairKind}, midStairClean=${res203.sawMidStairClean}) + 4 Khán Đài 360° Ngồi Tùy Ý (${res203.stoolsCount} ghế, north=${res203.northSeatedOk}, west=${res203.westSeatedOk}) + CĐV 4 Mặt (${JSON.stringify(res203.fans)}) + Máy Bay Bay Ngang (${res203.planeDraws} draws, 0 NaN — Quyết định 270) verified cleanly`);
+}
+
+// =========================================================================
+// TEST 204: BANNER TAB KHÁM PHÁ — TAI NẠN & QUAY ĐẦU TRÁI, BIỂN CẤM HEO PHẢI, KHỚP CẦU ĐƯỜNG & ART PRODUCTION EFFECTS (QĐ 271)
+// =========================================================================
+{
+  const dec204 = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const spec204 = fs.readFileSync('docs/PIXEL_OPEN_WORLD_SPEC.md', 'utf8');
+  const chat204 = fs.readFileSync('docs/screens/heocon/10-CHAT.md', 'utf8');
+  assert.ok(
+    dec204.includes('Quyết định 271') && spec204.includes('QĐ 271') && chat204.includes('Quyết định 271'),
+    'Docs must sync Quyết định 271'
+  );
+
+  const funSrc204 = fs.readFileSync('src/components/chat/EntertainmentBannerWebView.tsx', 'utf8');
+  const artSrc204 = fs.readFileSync('src/components/chat/hub/saigonPanoramaArt.ts', 'utf8');
+  const engSrc204 = fs.readFileSync('src/components/pixel/pixelOpenRoomEngine.ts', 'utf8');
+
+  assert.ok(
+    funSrc204.includes("id: 'accident_left'") &&
+      funSrc204.includes("id: 'pig_ban_sign'") &&
+      funSrc204.includes('minX: 50, maxX: 1322') &&
+      funSrc204.includes('function enforceSaigonBridgePath') &&
+      funSrc204.includes('function getSaigonVehicleTargetY') &&
+      artSrc204.includes('function drawLeftAccidentZoneStatic') &&
+      artSrc204.includes('function drawPigBanSignUnit') &&
+      artSrc204.includes('function drawLeftAccidentLiveFx') &&
+      artSrc204.includes('function drawRiverArtProductionFx') &&
+      engSrc204.includes('setPositionFilter'),
+    'EntertainmentBannerWebView, saigonPanoramaArt, and pixelOpenRoomEngine must implement QĐ 271 barriers, bridge continuity, and FX'
+  );
+
+  const artRaw204 = artSrc204.match(/return `([\s\S]*?)`;/)[1];
+  const fnArtCheck204 = new Function(artRaw204);
+  assert.ok(typeof fnArtCheck204 === 'function', 'saigonPanoramaArt script must compile with 0 syntax errors');
+
+  const engRaw204 = engSrc204
+    .replace(/\$\{cfgJson\}/g, 'CFG')
+    .match(/return `\s*\(function\(cfg\)\{([\s\S]*?)\}\)\(CFG\);\s*`;/)[1];
+
+  const inlineScript204 = funSrc204.match(/<script>\s*\(function\(\)\{([\s\S]*?)\}\)\(\);\s*<\/script>/)[1]
+    .replace('${artScript}', artRaw204)
+    .replace('${openRoomScript}', `(function(cfg){${engRaw204}})({
+      canvasId: 'funCv',
+      worldWidth: 1360,
+      worldHeight: 164,
+      viewWidth: 224,
+      viewHeight: 116,
+      walkBounds: { minX: 50, maxX: 1322, minY: 68, maxY: 146 },
+      initialX: 468,
+      initialY: 112,
+      initialCamX: 356,
+      initialCamY: 28,
+      speed: 62,
+      hotspots: []
+    });`)
+    .replace('if (document.readyState ===', 'funBanStart(); if (false && document.readyState ===');
+
+  let nanCount204 = 0, rectDraws204 = 0;
+  const chkNum = (n) => { if (typeof n !== 'number' || !Number.isFinite(n)) nanCount204++; };
+  const makeCtx204 = () => ({
+    imageSmoothingEnabled: false,
+    fillStyle: '#000', strokeStyle: '#000', globalAlpha: 1, font: '10px sans-serif',
+    canvas: { width: 1360, height: 164 },
+    save() {}, restore() {}, beginPath() {}, moveTo(x,y) { chkNum(x); chkNum(y); }, lineTo(x,y) { chkNum(x); chkNum(y); }, closePath() {}, fill() {}, rect(x,y,w,h) { chkNum(x); chkNum(y); chkNum(w); chkNum(h); }, clip() {},
+    translate(x,y) { chkNum(x); chkNum(y); }, scale(x,y) { chkNum(x); chkNum(y); },
+    fillRect(x,y,w,h) { chkNum(x); chkNum(y); chkNum(w); chkNum(h); rectDraws204++; },
+    drawImage() {}, getImageData(x,y,w,h) { return { data: new Uint8ClampedArray(Math.max(1, w * h * 4)) }; }
+  });
+  const mockWin204 = { addEventListener() {}, __openRoom: null };
+  const mockDoc204 = {
+    readyState: 'complete',
+    getElementById(id) {
+      return id === 'funCv'
+        ? { width: 224, height: 116, style: {}, addEventListener() {}, getContext() { return makeCtx204(); }, getBoundingClientRect() { return { left: 0, top: 0, width: 224, height: 116 }; } }
+        : null;
+    },
+    createElement() { return { width: 1360, height: 164, style: {}, getContext() { return makeCtx204(); } }; },
+    addEventListener() {}
+  };
+  let lastRafCb = null;
+  const simOut204 = new Function('window', 'document', 'requestAnimationFrame', 'performance', `
+    var exported = {};
+    ${inlineScript204.replace('window.__openRoom.setPositionFilter(enforceSaigonBridgePath);', 'window.__openRoom.setPositionFilter(enforceSaigonBridgePath); exported.stepTrafficSafe = stepTrafficSafe; exported.enforce = enforceSaigonBridgePath; exported.FB = FB; exported.fbStatic = fbStatic; exported.fbTimePalette = fbTimePalette; exported.drawLive = drawSaigonLiveTrafficAndRiver;')}
+    return exported;
+  `)(mockWin204, mockDoc204, (cb) => { lastRafCb = cb; }, { now: () => 1000 });
+
+  // Kiểm tra khóa biên trái/phải & khóa mặt sông
+  const leftClamp = simOut204.enforce(10, 112, 112, true);
+  const rightClamp = simOut204.enforce(1355, 80, 80, true);
+  const pedClamp = simOut204.enforce(1080, 84, 70, true); // Trên sông, tap gần Cầu Đi Bộ -> bám vòm deckY (67..69)
+  const basonClamp = simOut204.enforce(1080, 92, 112, true); // Trên sông, tap Cầu Ba Son -> bám mặt cầu (100..132)
+  assert.ok(leftClamp.x >= 50, 'Pig must stop at accident barrier x >= 50 (got ' + leftClamp.x + ')');
+  assert.ok(rightClamp.x <= 1322, 'Pig must stop before Cam Heo sign x <= 1322 (got ' + rightClamp.x + ')');
+  assert.ok(pedClamp.y >= 68 && pedClamp.y <= 70, 'Pig on Pedestrian Bridge must stay on bridge arch y=68..70 (got ' + pedClamp.y + ')');
+  assert.ok(basonClamp.y >= 100 && basonClamp.y <= 132, 'Pig on Ba Son Bridge must stay on traffic deck y=100..132 (got ' + basonClamp.y + ')');
+
+  // Kiểm tra khép kín giao thông 25 giây: 0 xe đâm vào tai nạn trái (x < 48), xe vẫn đi qua biển Cấm Heo bên phải (x > 1345)
+  let minVehX = 9999, maxVehX = -9999, sawVehiclePastRightSign = false;
+  for (let step = 0; step < 500; step++) {
+    simOut204.stepTrafficSafe(0.05, mockWin204.__openRoom.state);
+    for (const v of simOut204.FB.vehicles) {
+      if (v.x < minVehX) minVehX = v.x;
+      if (v.x > maxVehX) maxVehX = v.x;
+      if (v.x > 1345 && v.x <= 1388) sawVehiclePastRightSign = true;
+    }
+  }
+  assert.ok(minVehX >= 52, 'All active vehicles must U-turn before left accident x >= 52 (got minVehX=' + minVehX.toFixed(1) + ')');
+  assert.strictEqual(sawVehiclePastRightSign, true, 'Vehicles must flow past right Cam Heo sign onto Thu Thiem');
+
+  // Render cả 3 khung giờ (Sáng 10h, Chiều 17h, Tối 21h) kiểm tra 0 NaN & có drawCalls
+  for (const hr of [10, 17, 21]) {
+    const pal = simOut204.fbTimePalette(hr);
+    const stCv = simOut204.fbStatic(pal);
+    const liveCtx = makeCtx204();
+    simOut204.drawLive(liveCtx, 6.25, pal, simOut204.FB.vehicles, simOut204.FB.boats, simOut204.FB.pedestrians, mockWin204.__openRoom.state, null);
+    assert.ok(stCv && rectDraws204 > 1000, 'Static & live draw must render cleanly at hour=' + hr);
+  }
+  assert.strictEqual(nanCount204, 0, 'Saigon Panorama QĐ 271 must emit 0 NaN values across Day/Sunset/Night');
+
+  console.log(`✅ Test 204 Passed: Banner Khám Phá QĐ 271 (minPigX=${leftClamp.x}, maxPigX=${rightClamp.x}, minVehX=${minVehX.toFixed(1)}, rightSignTraffic=${sawVehiclePastRightSign}, pedY=${pedClamp.y}, basonY=${basonClamp.y}, rectDraws=${rectDraws204}, 0 NaN — Quyết định 271) verified cleanly`);
+}
+
+console.log('\n🎉 ALL 204 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (204/204)!');

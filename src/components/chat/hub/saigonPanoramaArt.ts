@@ -575,18 +575,127 @@ function drawSaigonLandmarks(c, pal) {
   R(c, 801, 59, 4, 9, '#94A3B8'); R(c, 800, 57, 6, 2, '#64748B'); R(c, 802, 60, 2, 2, isDark ? '#FFE08A' : '#E2E8F0');
 }
 
-/* ==================== 3. VỈA HÈ RỘNG + ĐẠI LỘ 2 LÀN (x: 0..868, y: 68..164) ==================== */
+/* ==================== 3. VỈA HÈ RỘNG + ĐẠI LỘ 2 LÀN + TAI NẠN TRÁI & DỐC CHUYỂN TIẾP BẾN BẠCH ĐẰNG ==================== */
+function drawLeftAccidentZoneStatic(c, pal) {
+  var isDark = pal.mode !== 'day';
+  // Vệt phanh đen dài dẫn vào hiện trường va chạm bên trái (x: 10..62)
+  c.save();
+  c.globalAlpha = 0.34;
+  R(c, 22, 107, 34, 1, '#111827');
+  R(c, 24, 113, 30, 1, '#111827');
+  R(c, 16, 137, 26, 1, '#111827');
+  c.restore();
+
+  // Mũi tên sơn trắng quay đầu U-Turn trên mặt đường tại nút phân luồng (x: 62..84, Làn 0 -> Làn 1)
+  c.save();
+  c.globalAlpha = 0.78;
+  R(c, 68, 108, 14, 2, '#E2E8F0');
+  R(c, 64, 110, 4, 24, '#E2E8F0');
+  R(c, 68, 132, 14, 2, '#E2E8F0');
+  R(c, 79, 130, 2, 6, '#E2E8F0');
+  R(c, 81, 131, 3, 4, '#E2E8F0');
+  R(c, 84, 132, 2, 2, '#E2E8F0');
+  c.restore();
+
+  // Xe 1 (Taxi vàng va chạm nhẹ nghiêng mũi sát tim đường x: 6..36, y: 108..126)
+  R(c, 7, 123, 28, 3, 'rgba(18,14,10,0.45)');
+  R(c, 6, 113, 30, 10, '#2B2118');
+  R(c, 7, 114, 28, 8, '#FACC15');
+  R(c, 12, 108, 16, 6, '#2B2118');
+  R(c, 13, 109, 14, 5, '#FDE047');
+  R(c, 15, 110, 5, 3, '#BAE6FD');
+  R(c, 21, 110, 5, 3, '#E0F2FE');
+  R(c, 17, 106, 6, 2, '#F8FAFC'); // Đèn nóc taxi
+  R(c, 33, 117, 4, 3, '#94A3B8'); // Nắp capo hơi bật nhô lên
+  E(c, 12, 123, 3.2, 3.2, '#18181B');
+  E(c, 29, 123, 3.2, 3.2, '#18181B');
+
+  // Xe 2 (Xe tay ga ngã nghiêng nhẹ va vào mũi taxi x: 26..44, y: 124..140)
+  R(c, 25, 136, 18, 3, 'rgba(18,14,10,0.40)');
+  R(c, 27, 128, 13, 6, '#2B2118');
+  R(c, 28, 129, 11, 4, '#38BDF8');
+  R(c, 29, 124, 5, 5, '#FFF8E6');
+  R(c, 35, 125, 3, 3, '#3B424C');
+  E(c, 29, 135, 2.8, 2.8, '#18181B');
+  E(c, 39, 135, 2.8, 2.8, '#18181B');
+
+  // Hàng rào đỏ-trắng "TAI NẠN / CẤM VÀO" chắn vỉa hè mép trái (x: 36..48, y: 78..95)
+  R(c, 37, 81, 2, 15, '#475569');
+  R(c, 45, 81, 2, 15, '#475569');
+  R(c, 35, 82, 14, 5, '#2B2118');
+  R(c, 36, 83, 12, 3, '#FFFFFF');
+  R(c, 37, 83, 3, 3, '#DC2626');
+  R(c, 43, 83, 3, 3, '#DC2626');
+
+  // Biển tam giác cảnh báo (!) bên cạnh hàng rào (x: 42, y: 74)
+  R(c, 41, 74, 1, 9, '#334155');
+  R(c, 38, 70, 7, 5, '#2B2118');
+  R(c, 39, 71, 5, 3, '#FACC15');
+  R(c, 41, 71, 1, 2, '#DC2626');
+
+  // Dãy 5 cọc tiêu cam-trắng xếp chéo chặn lòng đường bên trái (x: 42..50, y: 98..156)
+  var cones = [[42, 98], [44, 112], [46, 126], [47, 140], [49, 153]];
+  for (var ci = 0; ci < cones.length; ci++) {
+    var cx = cones[ci][0], cy = cones[ci][1];
+    R(c, cx - 2, cy + 4, 6, 2, '#2B2118');
+    R(c, cx - 1, cy - 1, 4, 5, '#EA580C');
+    R(c, cx, cy + 1, 2, 1, '#FFFFFF');
+  }
+  if (isDark) {
+    c.save();
+    c.globalAlpha = 0.20;
+    E(c, 34, 118, 10, 7, '#F59E0B');
+    c.restore();
+  }
+}
+
+function drawPigBanSignUnit(c, x, topY, poleBotY, hasBollard) {
+  // Cột sọc đỏ-trắng & bảng tròn biển báo Cấm Heo (🚫🐷)
+  R(c, x, topY + 12, 2, Math.max(4, poleBotY - (topY + 12)), '#CBD5E1');
+  for (var sy = topY + 14; sy < poleBotY; sy += 4) {
+    R(c, x, sy, 2, 2, '#DC2626');
+  }
+  // Bảng phụ nhỏ phía dưới biển tròn
+  R(c, x - 4, topY + 13, 10, 4, '#2B2118');
+  R(c, x - 3, topY + 14, 8, 2, '#FFFBF1');
+  R(c, x - 2, topY + 14, 2, 2, '#DC2626');
+  R(c, x + 1, topY + 14, 3, 2, '#2B2118');
+
+  // Viền tròn đỏ dày của biển báo Cấm
+  E(c, x + 1, topY + 6, 6.2, 6.2, '#2B2118');
+  E(c, x + 1, topY + 6, 5.4, 5.4, '#DC2626');
+  E(c, x + 1, topY + 6, 3.6, 3.6, '#FFFBF1');
+  // Mặt Heo Hồng mini bên trong biển
+  R(c, x - 2, topY + 4, 6, 4, '#F596A8');
+  R(c, x - 2, topY + 3, 2, 1, '#D96D85');
+  R(c, x + 2, topY + 3, 2, 1, '#D96D85');
+  R(c, x - 1, topY + 5, 1, 1, '#2B2118');
+  R(c, x + 2, topY + 5, 1, 1, '#2B2118');
+  R(c, x, topY + 6, 2, 1, '#FBC2CE');
+  // Gạch chéo đỏ cấm 45 độ xuyên qua mặt Heo
+  fbDrawLine(c, x - 3, topY + 2, x + 5, topY + 10, '#DC2626');
+  fbDrawLine(c, x - 3, topY + 3, x + 4, topY + 10, '#B91C1C');
+
+  // Hàng bollard thấp vàng-đen chặn vỉa hè (không chặn lòng đường)
+  if (hasBollard) {
+    R(c, x - 3, poleBotY + 1, 3, 9, '#2B2118');
+    R(c, x - 2, poleBotY + 2, 1, 7, '#FACC15');
+    R(c, x - 2, poleBotY + 4, 1, 2, '#18181B');
+  }
+}
+
 function drawAvenueAndSidewalk(c, pal) {
-  // Vỉa hè lát gạch rộng thoáng cho Chú Heo Mascot 24×20 đi dạo (y: 68..96)
-  R(c, 0, 68, 868, 28, '#DFCFB2');
-  R(c, 0, 68, 868, 1, '#2B2118');
-  for (var gx = 0; gx < 868; gx += 12) {
+  var isDark = pal.mode !== 'day';
+  // Vỉa hè lát gạch rộng thoáng cho Chú Heo Mascot 24×20 đi dạo (x: 0..848, y: 68..96)
+  R(c, 0, 68, 852, 28, '#DFCFB2');
+  R(c, 0, 68, 852, 1, '#2B2118');
+  for (var gx = 0; gx < 852; gx += 12) {
     R(c, gx, 69, 1, 25, 'rgba(43,33,24,0.12)');
   }
-  R(c, 0, 77, 868, 1, 'rgba(43,33,24,0.10)');
-  R(c, 0, 86, 868, 1, 'rgba(43,33,24,0.10)');
-  // Bó vỉa vạch trắng-đen (y: 94..96)
-  for (var kx = 0; kx < 862; kx += 12) {
+  R(c, 0, 77, 852, 1, 'rgba(43,33,24,0.10)');
+  R(c, 0, 86, 852, 1, 'rgba(43,33,24,0.10)');
+  // Bó vỉa vạch trắng-đen liền mạch tới đoạn thuôn Bến Bạch Đằng (x: 0..848, y: 94..96)
+  for (var kx = 0; kx < 848; kx += 12) {
     R(c, kx, 94, 6, 2, '#F5F5F5');
     R(c, kx + 6, 94, 6, 2, '#2B2118');
   }
@@ -597,16 +706,16 @@ function drawAvenueAndSidewalk(c, pal) {
     R(c, mx, 71, 4, 3, '#1D5AA6');
     R(c, mx + 1, 72, 2, 1, '#FFFBF1');
   }
-  // Hàng cây xanh & đèn đường dọc vỉa hè (đặt khe giữa các công trình, không che Cây Đa & Chùa Một Cột)
-  var lampXs = [100, 208, 318, 408, 530, 686, 858];
+  // Hàng cây xanh & đèn đường dọc vỉa hè
+  var lampXs = [100, 208, 318, 408, 530, 686, 838];
   for (var li = 0; li < lampXs.length; li++) {
     var lx = lampXs[li];
     // Trụ đèn cổ điển
     R(c, lx, 44, 2, 26, '#3B424C');
     R(c, lx - 2, 44, 6, 2, '#3B424C');
-    R(c, lx - 3, 46, 3, 3, pal.mode !== 'day' ? '#FFE891' : '#EAF2F8');
-    R(c, lx + 2, 46, 3, 3, pal.mode !== 'day' ? '#FFE891' : '#EAF2F8');
-    if (pal.mode !== 'day') {
+    R(c, lx - 3, 46, 3, 3, isDark ? '#FFE891' : '#EAF2F8');
+    R(c, lx + 2, 46, 3, 3, isDark ? '#FFE891' : '#EAF2F8');
+    if (isDark) {
       c.save();
       c.globalAlpha = 0.24;
       E(c, lx + 1, 48, 10, 8, '#FFE08A');
@@ -614,15 +723,15 @@ function drawAvenueAndSidewalk(c, pal) {
     }
   }
 
-  // Đại lộ nhựa 2 làn RỘNG RÃI (y: 96..164, tổng 68px chứa xe to bự)
-  R(c, 0, 96, 862, 68, '#3B3C42');
-  R(c, 0, 96, 862, 2, '#25262B');
-  R(c, 0, 162, 862, 2, '#2B2118');
-  // Đường vạch phân cách tim vàng đứt đoạn ở giữa (y: 129)
-  for (var dx = 6; dx < 854; dx += 22) {
+  // Đại lộ nhựa 2 làn đoạn phố chính (x: 0..760, y: 96..164)
+  R(c, 0, 96, 760, 68, '#3B3C42');
+  R(c, 0, 96, 760, 2, '#25262B');
+  R(c, 0, 162, 760, 2, '#2B2118');
+  // Đường vạch phân cách tim vàng đứt đoạn ở giữa (chừa khoảng mở x: 56..94 cho nút quay đầu!)
+  for (var dx = 98; dx < 752; dx += 22) {
     R(c, dx, 129, 13, 2, '#F4C44E');
   }
-  // Vạch ngựa vằn đi bộ lớn trước Chợ Bến Thành (x: 452..484) & SVĐ (x: 598..626)
+  // Vạch dừng & vạch ngựa vằn đi bộ lớn trước Chợ Bến Thành (x: 452..484) & SVĐ (x: 598..626)
   var zXs = [452, 598];
   for (var zi = 0; zi < zXs.length; zi++) {
     for (var zy = 100; zy < 158; zy += 7) {
@@ -634,63 +743,107 @@ function drawAvenueAndSidewalk(c, pal) {
   R(c, 457, 126, 22, 7, '#FFFFFF');
   R(c, 460, 126, 4, 7, '#D93B30');
   R(c, 471, 126, 4, 7, '#D93B30');
+
+  // Vẽ hiện trường va chạm giao thông nhẹ & nút quay đầu ở mép trái (x: 0..92)
+  drawLeftAccidentZoneStatic(c, pal);
 }
 
-/* ==================== 4. HAI BỜ SÔNG BẾN BẠCH ĐẰNG ↔ THỦ THIÊM (x: 856..1360, y: 50..164) ==================== */
+/* ==================== 4. HAI BỜ SÔNG BẾN BẠCH ĐẰNG ↔ THỦ THIÊM (KHỚP CẢNH ĐỒNG BỘ 0 VẾT GHÉP) ==================== */
 function drawBachDangRiverStatic(c, pal) {
   var isDark = pal.mode !== 'day';
 
-  // Mặt nước Sông Sài Gòn rộng sâu giữa 2 bờ (x: 892..1268, y: 56..164)
-  R(c, 892, 56, 376, 26, pal.waterTop);
-  R(c, 892, 82, 376, 40, pal.waterMid);
-  R(c, 892, 122, 376, 42, pal.waterBot);
-  // Bờ xa đối diện phía chân trời (y: 52..57)
-  R(c, 892, 52, 376, 5, pal.mode === 'night' ? '#1B2E2A' : '#3C6E47');
-  for (var tx = 898; tx < 1264; tx += 14) {
+  // Mặt nước Sông Sài Gòn kéo lọt xuống hẳn gầm đường dẫn vát (x: 760..1268, y: 56..164)
+  R(c, 760, 56, 508, 26, pal.waterTop);
+  R(c, 760, 82, 508, 40, pal.waterMid);
+  R(c, 760, 122, 508, 42, pal.waterBot);
+  // Bờ xa đối diện phía chân trời (x: 888..1268, y: 52..57)
+  R(c, 888, 52, 380, 5, pal.mode === 'night' ? '#1B2E2A' : '#3C6E47');
+  for (var tx = 896; tx < 1264; tx += 14) {
     E(c, tx, 51, 6, 3, pal.mode === 'night' ? '#243D36' : '#4D8A55');
   }
 
-  // ---- BỜ TÂY: BẾN BẠCH ĐẰNG (x: 856..896) ----
-  // Vỉa hè & kè đá công viên trên (y: 66..96) đón đầu Cầu Đi Bộ
-  R(c, 856, 68, 38, 28, '#D8C7A8');
-  R(c, 892, 68, 4, 28, '#8E8475');
-  R(c, 895, 68, 2, 28, '#2B2118');
-  // Đường dẫn nhựa 2 làn nối từ Đại lộ lên Cầu Ba Son (y: 96..138)
-  R(c, 856, 96, 40, 42, '#3B3C42');
-  R(c, 856, 96, 40, 2, '#E2E8F0');
-  R(c, 856, 136, 40, 2, '#E2E8F0');
-  R(c, 862, 116, 12, 2, '#F4C44E'); R(c, 880, 116, 12, 2, '#F4C44E');
-  // Kè đá phía dưới mặt đường dẫn (y: 138..164)
-  R(c, 856, 138, 38, 26, '#CBB896');
-  R(c, 892, 138, 4, 26, '#8E8475');
-  R(c, 895, 138, 2, 26, '#2B2118');
-  // Trạm chờ Saigon Waterbus mái cong xanh-vàng (x: 858..884, y: 50..68)
-  R(c, 860, 52, 24, 4, '#2563EB');
-  R(c, 862, 50, 20, 2, '#F4B93B');
-  R(c, 863, 56, 2, 12, '#4B5563'); R(c, 879, 56, 2, 12, '#4B5563');
-  R(c, 866, 61, 12, 5, '#FFF8E6');
-  // Biển báo "CHỈ ĐI BỘ" (tròn xanh dương + người đi bộ trắng) ngay đầu Cầu Đi Bộ
-  R(c, 887, 63, 1, 9, '#475569');
-  E(c, 887, 61, 3.5, 3.5, '#1D4ED8');
-  R(c, 887, 59, 1, 3, '#FFFFFF');
+  // ---- ĐOẠN CHUYỂN TIẾP THUÔN GÓC CHỮ V BẾN BẠCH ĐẰNG ↔ CẦU BA SON (x: 760..898) ----
+  // Thuôn mượt mép dưới mặt nhựa từ y=162 (x=760) lên y=138 (x=896) để nối liền vào Cầu Ba Son không vết cắt!
+  for (var px = 760; px <= 896; px++) {
+    var k = (px - 760) / 136;
+    var ks = k * k * (3 - 2 * k);
+    var roadBot = Math.round(162 - 24 * ks);
+    // Mặt đường dẫn thuôn mượt
+    R(c, px, 96, 1, roadBot - 96, '#3B3C42');
+    R(c, px, 96, 1, 2, px > 852 ? '#E8EFF5' : '#25262B');
+    // Thành kè đá nghiêng & rêu xanh bám dưới mép đường tiếp xúc nước sông
+    R(c, px, roadBot, 1, 3, '#CBD5E1');
+    R(c, px, roadBot + 3, 1, 3, '#7C8894');
+    R(c, px, roadBot + 6, 1, 2, '#3E6B48');
+    R(c, px, roadBot + 8, 1, 1, 'rgba(15,23,42,0.45)');
+    // Vạch tim đường vàng nâng mượt từ y=129 -> y=116
+    var centerY = Math.round(129 - 13 * ks);
+    if (((px - 760) % 20) < 11) {
+      R(c, px, centerY, 1, 2, '#F4C44E');
+    }
+    // Bó vỉa thuôn & vạch dẫn chevron hướng lên cầu
+    if (px >= 786 && px <= 874 && ((px - 786) % 14) < 3) {
+      R(c, px, roadBot - 5, 2, 3, 'rgba(226,232,240,0.65)');
+    }
+  }
 
-  // ---- BỜ ĐÔNG: CÔNG VIÊN & QUẢNG TRƯỜNG THỦ THIÊM (x: 1266..1360) ----
-  // Kè đá bờ Đông
+  // ---- BỜ TÂY: QUẢNG TRƯỜNG BẾN BẠCH ĐẰNG & DỐC KÍNH LỐI LÊN CẦU ĐI BỘ (x: 846..896) ----
+  // Nền đá lát quảng trường hòa vào vỉa hè phố (x: 846..894, y: 68..96)
+  R(c, 846, 68, 48, 28, '#DFCFB2');
+  R(c, 846, 68, 48, 1, '#2B2118');
+  for (var kx2 = 848; kx2 < 892; kx2 += 12) {
+    R(c, kx2, 94, 6, 2, '#F5F5F5');
+    R(c, kx2 + 6, 94, 6, 2, '#2B2118');
+  }
+  // Trạm chờ Saigon Waterbus mái cong đặt lùi gọn phía hậu quảng trường (x: 850..874, y: 48..66)
+  R(c, 852, 50, 22, 4, '#2563EB');
+  R(c, 854, 48, 18, 2, '#F4B93B');
+  R(c, 855, 54, 2, 12, '#4B5563'); R(c, 869, 54, 2, 12, '#4B5563');
+  R(c, 858, 59, 10, 5, '#FFF8E6');
+  // Bậc/dốc lát đá sáng & lan can kính xanh dẫn liên hoàn lên Cầu Đi Bộ (x: 866..896)
+  for (var rx = 866; rx <= 894; rx++) {
+    var ru = (rx - 866) / 28;
+    var rDeckY = Math.round(78 - ru * 6);
+    R(c, rx, rDeckY, 1, 6, '#E8EFF5');
+    R(c, rx, rDeckY + 6, 1, 1, '#2B2118');
+    R(c, rx, rDeckY - 4, 1, 4, 'rgba(186,230,253,0.52)');
+    R(c, rx, rDeckY - 5, 1, 1, isDark ? '#7DD3FC' : '#FFFFFF');
+  }
+  // Biển báo "CHỈ ĐI BỘ" (x: 879) & Cổng biển chỉ dẫn trên cao đầu Cầu Ba Son (x: 852)
+  R(c, 879, 62, 1, 9, '#475569');
+  E(c, 879, 60, 3.2, 3.2, '#1D4ED8');
+  R(c, 879, 58, 1, 3, '#FFFFFF');
+  // Khung cổng chỉ dẫn trên cao (Overhead Steel Gantry) nối nhịp phố -> Cầu Ba Son
+  R(c, 850, 84, 2, 12, '#64748B');
+  R(c, 850, 82, 42, 3, '#475569');
+  R(c, 856, 80, 30, 5, '#15803D');
+  R(c, 857, 81, 28, 3, '#16A34A');
+  R(c, 859, 82, 18, 1, '#FFFFFF');
+  R(c, 879, 82, 4, 1, '#FDE047');
+
+  // ---- BỜ ĐÔNG: CÔNG VIÊN & QUẢNG TRƯỜNG THỦ THIÊM (x: 1265..1360) ----
   R(c, 1265, 66, 4, 98, '#8E8475');
   R(c, 1264, 66, 2, 98, '#2B2118');
-  // Công viên cây xanh & lối dạo bộ đón đầu Cầu Đi Bộ (y: 64..96)
   R(c, 1269, 66, 91, 30, '#4E9A51');
-  R(c, 1269, 70, 91, 14, '#DFCFB2'); // Đường dạo bộ Thủ Thiêm
+  R(c, 1269, 70, 91, 14, '#DFCFB2');
   R(c, 1269, 70, 91, 1, '#2B2118');
   R(c, 1269, 84, 91, 1, '#2B2118');
-  // Hàng cây xanh & đèn công viên Thủ Thiêm
-  var ttTrees = [1284, 1314, 1344];
+  // Nhịp dốc đáp lan can kính từ Cầu Đi Bộ (x: 1266..1286) xuống lối dạo bộ Thủ Thiêm
+  for (var erx = 1266; erx <= 1286; erx++) {
+    var eru = (erx - 1266) / 20;
+    var eDeckY = Math.round(72 + eru * 3);
+    R(c, erx, eDeckY, 1, 5, '#E8EFF5');
+    R(c, erx, eDeckY - 4, 1, 4, 'rgba(186,230,253,0.48)');
+    R(c, erx, eDeckY - 5, 1, 1, isDark ? '#7DD3FC' : '#FFFFFF');
+  }
+  // Hàng cây xanh công viên Thủ Thiêm
+  var ttTrees = [1286, 1314, 1346];
   for (var ti = 0; ti < ttTrees.length; ti++) {
     R(c, ttTrees[ti], 56, 3, 12, '#6E472B');
     E(c, ttTrees[ti] + 1, 52, 8, 6, '#3B8242');
     E(c, ttTrees[ti], 50, 5, 4, '#56A859');
   }
-  // Đường nhựa 2 làn Thủ Thiêm nối tiếp đầu Cầu Ba Son (y: 96..138)
+  // Đường nhựa 2 làn Thủ Thiêm nối phẳng tắp đầu Cầu Ba Son (y: 96..138)
   R(c, 1268, 96, 92, 42, '#3B3C42');
   R(c, 1268, 96, 92, 2, '#E2E8F0');
   R(c, 1268, 136, 92, 2, '#E2E8F0');
@@ -701,14 +854,16 @@ function drawBachDangRiverStatic(c, pal) {
   R(c, 1269, 138, 91, 26, '#3F8446');
   R(c, 1269, 140, 91, 3, '#58A35C');
 
+  // Cụm 2 cột Biển Báo "CẤM HEO" bên phải Thủ Thiêm (x: 1328 & x: 1335 — xe cộ dưới đường đi qua bình thường!)
+  drawPigBanSignUnit(c, 1328, 48, 70, true);
+  drawPigBanSignUnit(c, 1336, 70, 94, false);
+
   // ---- CẦU ĐI BỘ QUA SÔNG SÀI GÒN (Tầng trên x: 890..1268, y: 54..76 — CHỈ ĐI BỘ) ----
-  // 4 Trụ cầu cắm xuống mặt sông
   var pPiers = [948, 1028, 1130, 1210];
   for (var pi = 0; pi < pPiers.length; pi++) {
     R(c, pPiers[pi], 70, 5, 16, '#A7B5C4');
     R(c, pPiers[pi], 70, 1, 16, '#E2E8F0');
   }
-  // Nhịp cầu vòm đôi uốn lượn bắt trọn từ Bến Bạch Đằng (890) sang Thủ Thiêm (1268)
   for (var pbx = 890; pbx <= 1268; pbx++) {
     var u = (pbx - 890) / 378;
     var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);
@@ -726,22 +881,18 @@ function drawBachDangRiverStatic(c, pal) {
     }
   }
 
-  // ---- CẦU BA SON (THỦ THIÊM 2) DÂY VĂNG TRẮNG (Tầng đường dẫn x: 888..1270, y: 98..136 — XE LƯU THÔNG) ----
-  // Trụ bê tông lớn dưới gầm cầu
+  // ---- CẦU BA SON (THỦ THIÊM 2) DÂY VĂNG TRẮNG (x: 888..1270, y: 96..138 — KHỚP 100% ĐƯỜNG DẪN) ----
   R(c, 962, 136, 7, 16, '#7C8E9E');
   R(c, 1074, 136, 12, 18, '#7C8E9E');
   R(c, 1192, 136, 7, 16, '#7C8E9E');
-  // Mặt cầu nhựa 2 làn rộng rãi cho xe máy, xe hơi, xe tải & Heo chạy xe máy
-  R(c, 888, 98, 382, 38, '#3D3F47');
-  R(c, 888, 96, 382, 3, '#E8EFF5'); // Lan can trên
-  R(c, 888, 95, 382, 1, isDark ? '#FFE08A' : '#FFFFFF');
-  R(c, 888, 135, 382, 3, '#CBD5E1'); // Lan can dưới
-  R(c, 888, 138, 382, 2, '#475569'); // Dầm thép gầm cầu
-  // Vạch phân làn vàng trên Cầu Ba Son (y: 116)
-  for (var bdx = 896; bdx < 1262; bdx += 20) {
+  R(c, 892, 96, 378, 42, '#3D3F47');
+  R(c, 892, 96, 378, 3, '#E8EFF5');
+  R(c, 892, 95, 378, 1, isDark ? '#FFE08A' : '#FFFFFF');
+  R(c, 892, 136, 378, 3, '#CBD5E1');
+  R(c, 892, 139, 378, 2, '#475569');
+  for (var bdx = 898; bdx < 1262; bdx += 20) {
     R(c, bdx, 116, 11, 2, '#F4C44E');
   }
-  // Tháp trụ nghiêng biểu tượng Cầu Ba Son vươn cao lên trời (từ y=96 nghiêng lên y=10)
   for (var py = 10; py <= 96; py++) {
     var pr = (96 - py) / 86;
     var pxMain = Math.round(1078 + pr * 18);
@@ -749,7 +900,6 @@ function drawBachDangRiverStatic(c, pal) {
     R(c, pxMain, py, pwMain, 1, '#FFFFFF');
     R(c, pxMain + pwMain - 1, py, 1, 1, '#9EB0C2');
   }
-  // Hệ 14 dây văng trắng xòe quạt 2 bên xuống thành cầu
   var cableCol = isDark ? '#FFE8A3' : '#F4F8FC';
   var leftTargets = [916, 940, 964, 988, 1012, 1036, 1058];
   for (var cl = 0; cl < leftTargets.length; cl++) {
@@ -931,6 +1081,13 @@ function drawVehicle(c, v, t, isDark) {
     drawWheel(c, x + 71, y + 23, 4.8);
     if (isDark) R(c, x + 81, y + 15, 14, 8, 'rgba(255,232,140,0.32)');
   }
+  // Đèn xi-nhan rẽ quay đầu nhấp nháy cam khi xe đang đổi làn trước hiện trường tai nạn trái
+  if (v.turning && Math.floor(t * 9) % 2 === 0) {
+    R(c, x + v.w - 3, y + Math.max(4, v.h - 7), 3, 3, '#F59E0B');
+    c.globalAlpha = 0.45;
+    E(c, x + v.w - 2, y + Math.max(5, v.h - 6), 5, 4, '#FDE047');
+    c.globalAlpha = 1;
+  }
   c.restore();
 }
 
@@ -1055,6 +1212,96 @@ function drawWavingVietnamFlag(c, x, y, w, h, poleH, t, withStar) {
   }
 }
 
+function drawLeftAccidentLiveFx(c, t, isDark) {
+  // Đèn hazard 4 góc nhấp nháy luân phiên trên 2 xe tai nạn nhẹ bên trái (x: 6..42)
+  var blink = Math.floor(t * 4.5) % 2 === 0;
+  if (blink) {
+    R(c, 7, 115, 2, 2, '#F59E0B'); R(c, 34, 115, 2, 2, '#F59E0B');
+    R(c, 28, 128, 2, 2, '#F59E0B'); R(c, 38, 128, 2, 2, '#F59E0B');
+    c.save();
+    c.globalAlpha = isDark ? 0.42 : 0.25;
+    E(c, 34, 117, 6, 4, '#FACC15');
+    E(c, 37, 128, 5, 4, '#FACC15');
+    c.restore();
+  }
+  // Làn khói tản nhiệt trắng xám bốc nhẹ từ nắp capo xe va chạm
+  for (var si = 0; si < 3; si++) {
+    var sp = (t * 0.8 + si * 0.33) % 1;
+    c.save();
+    c.globalAlpha = (1 - sp) * 0.48;
+    R(c, 32 + Math.round(Math.sin(t * 2.2 + si) * 2), Math.round(115 - sp * 14), 3, 2, '#E2E8F0');
+    c.restore();
+  }
+  // CSGT #2 điều tiết quay đầu tại nút phân luồng bên trái (x: 54, y: 95)
+  drawTrafficPolice(c, 54, 95, t + 0.9);
+}
+
+function drawRiverArtProductionFx(c, t, pal) {
+  var isDark = pal.mode !== 'day';
+  // 1. Sương mù khí quyển & Hòa sắc chuyển vùng Phố <-> Bờ sông (x: 800..1360)
+  c.save();
+  c.globalAlpha = isDark ? 0.14 : 0.11;
+  R(c, 810, 44, 548, 14, pal.mode === 'night' ? '#38BDF8' : (pal.mode === 'sunset' ? '#FDBA74' : '#E0F2FE'));
+  c.restore();
+
+  // 2. Bóng đổ gầm Cầu Ba Son & 4 trụ Cầu Đi Bộ lên mặt sông (clip gọn trong lòng sông)
+  c.save();
+  c.beginPath(); c.rect(760, 56, 508, 108); c.clip();
+  c.globalAlpha = isDark ? 0.28 : 0.20;
+  R(c, 892, 138, 376, 8, '#0F172A');
+  var pPiers = [948, 1028, 1130, 1210];
+  for (var pi = 0; pi < pPiers.length; pi++) {
+    R(c, pPiers[pi] + 1, 84, 6, 8, '#0F172A');
+    // Gợn sóng vòng tròn quanh chân trụ cầu
+    var rw = ((t * 1.4 + pi * 0.25) % 1);
+    c.save();
+    c.globalAlpha = (1 - rw) * 0.42;
+    R(c, pPiers[pi] - Math.round(rw * 4), 85 + Math.round(rw), 6 + Math.round(rw * 8), 1, pal.waterGlint);
+    c.restore();
+  }
+
+  // 3. Phản chiếu tháp Cầu Ba Son & dãy đèn sông rung theo sóng nước
+  c.globalAlpha = isDark ? 0.34 : 0.22;
+  for (var ry = 80; ry < 158; ry += 3) {
+    var waveShift = Math.round(Math.sin(t * 2.8 + ry * 0.45) * 2.2);
+    // Phản chiếu tháp trụ Cầu Ba Son (x ~ 1084)
+    if (ry > 138) {
+      R(c, 1082 + waveShift, ry, 7, 1, isDark ? '#FFE08A' : '#E2E8F0');
+    }
+    // Phản chiếu dãy đèn Cầu Đi Bộ & Bến Bạch Đằng dưới sông (y: 78..95)
+    if (ry >= 78 && ry <= 94) {
+      for (var glx = 908; glx < 1252; glx += 34) {
+        R(c, glx + waveShift, ry, 5, 1, pal.waterGlint);
+      }
+    }
+  }
+  c.restore();
+
+  // 4. Đèn cảnh báo chớp vàng trên đỉnh cụm biển Cấm Heo bên phải (x: 1328 & 1336) & đèn cổng Gantry (x: 871)
+  if (Math.floor(t * 3.6) % 2 === 0) {
+    R(c, 1328, 46, 2, 2, '#F59E0B');
+    R(c, 1336, 68, 2, 2, '#F59E0B');
+    c.save();
+    c.globalAlpha = isDark ? 0.38 : 0.20;
+    E(c, 1329, 47, 5, 4, '#FDE047');
+    c.restore();
+  }
+  if (isDark) {
+    c.save();
+    c.globalAlpha = 0.22;
+    E(c, 871, 82, 16, 4, '#22C55E');
+    c.restore();
+  }
+
+  // 5. Lá xanh bay nhẹ ở rặng cây Thủ Thiêm (x: 1272..1355)
+  for (var lf = 0; lf < 3; lf++) {
+    var lt = (t * 0.35 + lf * 0.34) % 1;
+    var lx2 = 1280 + lf * 28 + Math.round(Math.sin(t * 2 + lf) * 5);
+    var ly2 = Math.round(54 + lt * 22);
+    R(c, lx2, ly2, 2, 1, '#86EFAC');
+  }
+}
+
 function drawSaigonLiveTrafficAndRiver(c, t, pal, vehicles, boats, pedestrians, pigState, drawPigFn) {
   var isDark = pal.mode !== 'day';
 
@@ -1064,14 +1311,12 @@ function drawSaigonLiveTrafficAndRiver(c, t, pal, vehicles, boats, pedestrians, 
     c.save();
     c.globalAlpha = (1 - st) * 0.55;
     R(c, 73 + Math.round(Math.sin(t * 2.5 + si) * 2), Math.round(55 - st * 14), 3, 2, '#FFFDF7');
-    // Khói hương thanh tịnh bay lên từ lư hương đồng trước Tam Quan Chùa
     R(c, 769 + Math.round(Math.sin(t * 2.0 + si * 1.3) * 2), Math.round(57 - st * 16), 2, 2, '#F1F5F9');
     c.restore();
   }
 
   // 2. Cờ đỏ sao vàng Việt Nam CỠ LỚN bay phấp phới đầy tự hào trên SVĐ Thống Nhất (QĐ 230)
   drawWavingVietnamFlag(c, 608, 3, 26, 17, 25, t, true);
-  // 2 Lá cờ Việt Nam phụ bay phấp phới 2 bên khán đài SVĐ
   drawWavingVietnamFlag(c, 558, 12, 12, 8, 16, t + 0.8, true);
   drawWavingVietnamFlag(c, 658, 12, 12, 8, 16, t + 1.5, true);
 
@@ -1086,9 +1331,10 @@ function drawSaigonLiveTrafficAndRiver(c, t, pal, vehicles, boats, pedestrians, 
     c.restore();
   }
 
-  // 4. Sóng mặt sông & Người đi bộ trên Cầu Đi Bộ (CHỈ ĐI BỘ, không có xe)
+  // 4. Hiệu ứng Art Production mặt sông, sương mù hòa sắc & sóng nước + người đi bộ trên Cầu Đi Bộ
+  drawRiverArtProductionFx(c, t, pal);
   c.save();
-  c.beginPath(); c.rect(892, 56, 376, 108); c.clip();
+  c.beginPath(); c.rect(760, 56, 508, 108); c.clip();
   for (var wi = 0; wi < 20; wi++) {
     var wx = 896 + ((wi * 43 + Math.floor(t * 9 * (wi % 2 ? 1 : -1))) % 364 + 364) % 364;
     var wy = 78 + (wi * 13) % 82;
@@ -1103,7 +1349,8 @@ function drawSaigonLiveTrafficAndRiver(c, t, pal, vehicles, boats, pedestrians, 
   var pigY = pigState ? pigState.y : 80;
   if (drawPigFn && pigY < 94) drawPigFn();
 
-  // 6. Làn xe trên (Đại lộ + Cầu Ba Son, lane === 0)
+  // 6. Hiện trường tai nạn hazard + CSGT #2 bên trái & Làn xe trên (lane === 0)
+  drawLeftAccidentLiveFx(c, t, isDark);
   for (var vi = 0; vi < vehicles.length; vi++) {
     if (vehicles[vi].lane === 0) drawVehicle(c, vehicles[vi], t, isDark);
   }
@@ -1113,19 +1360,22 @@ function drawSaigonLiveTrafficAndRiver(c, t, pal, vehicles, boats, pedestrians, 
   // 7. CSGT áo vàng 12×22 đứng bục giữa giao lộ (x: 468, y: 130)
   drawTrafficPolice(c, 468, 130, t);
 
-  // 8. Làn xe dưới (Đại lộ + Cầu Ba Son, lane === 1)
+  // 8. Làn xe dưới (Đại lộ + Cầu Ba Son + Thủ Thiêm, lane === 1)
   for (var vj = 0; vj < vehicles.length; vj++) {
     if (vehicles[vj].lane === 1) drawVehicle(c, vehicles[vj], t, isDark);
   }
   // Nếu Heo đang lái xe máy ở làn dưới (y >= 126)
   if (drawPigFn && pigY >= 126) drawPigFn();
 
-  // 9. 3 Tàu thuyền lớn rẽ sóng chạy dưới gầm Cầu Ba Son trên Sông Sài Gòn (x: 894..1264, y: 136..164)
+  // 9. 3 Tàu thuyền lớn rẽ sóng chạy dưới gầm Cầu Ba Son trên Sông Sài Gòn (x: 840..1264, y: 136..164)
   c.save();
-  c.beginPath(); c.rect(894, 136, 372, 28); c.clip();
+  c.beginPath(); c.rect(840, 136, 426, 28); c.clip();
   for (var bi = 0; bi < boats.length; bi++) {
     drawRiverBoat(c, boats[bi], t, isDark);
   }
+  // Phủ bóng râm gầm Cầu Ba Son lên nóc tàu lúc đi qua gầm (y: 136..143)
+  c.globalAlpha = 0.24;
+  R(c, 892, 137, 376, 5, '#0F172A');
   c.restore();
 }
 `;

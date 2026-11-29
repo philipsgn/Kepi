@@ -64,7 +64,8 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
       }
       if (target) {
         planStadiumRealtimePath(st, target.x, target.y, target.z, {
-          targetKind: target.kind
+          targetKind: target.kind,
+          seatChairId: target.seatChairId
         });
         st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });
         postRN({ type: 'HAPTIC_LIGHT' });

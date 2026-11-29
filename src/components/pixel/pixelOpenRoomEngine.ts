@@ -119,6 +119,20 @@ export function buildOpenRoomEngineScript(config: OpenRoomConfig): string {
       notifyRoom('ROOM_ACTION', { id: hs.id, actionType: hs.actionType, text: hs.bubbleText, userTriggered: !!userTriggered });
     }
 
+    var filterPosFn = null;
+    function applyPosFilter(px, py, refY, isTarget) {
+      var cx = clamp(px, cfg.walkBounds.minX, cfg.walkBounds.maxX);
+      var cy = clamp(py, cfg.walkBounds.minY, cfg.walkBounds.maxY);
+      if (typeof filterPosFn === 'function') {
+        var res = filterPosFn(cx, cy, refY, isTarget);
+        if (res && typeof res.x === 'number' && typeof res.y === 'number') {
+          cx = clamp(res.x, cfg.walkBounds.minX, cfg.walkBounds.maxX);
+          cy = clamp(res.y, cfg.walkBounds.minY, cfg.walkBounds.maxY);
+        }
+      }
+      return { x: cx, y: cy };
+    }
+
     function handleRoomTap(clientX, clientY) {
       var rect = cv.getBoundingClientRect();
       if (!rect || !rect.width || !rect.height) return;
@@ -136,8 +150,9 @@ export function buildOpenRoomEngineScript(config: OpenRoomConfig): string {
         var hs = cfg.hotspots[i];
         if (wx >= hs.x && wx <= hs.x + hs.w && wy >= hs.y && wy <= hs.y + hs.h) {
           notifyRoom('HAPTIC_LIGHT');
-          state.tx = clamp(hs.standX, cfg.walkBounds.minX, cfg.walkBounds.maxX);
-          state.ty = clamp(hs.standY, cfg.walkBounds.minY, cfg.walkBounds.maxY);
+          var hsPt = applyPosFilter(hs.standX, hs.standY, state.y, true);
+          state.tx = hsPt.x;
+          state.ty = hsPt.y;
           state.pendingHotspot = hs;
           state.pendingUserTriggered = true;
           state.fastDash = !!hs.fastDash;
@@ -155,8 +170,9 @@ export function buildOpenRoomEngineScript(config: OpenRoomConfig): string {
       if (vy < cfg.viewHeight * 0.16 && state.camY > 1) nudgeY = -20;
       else if (vy > cfg.viewHeight * 0.84 && state.camY < maxCamY - 1) nudgeY = 20;
 
-      state.tx = clamp(wx + nudgeX, cfg.walkBounds.minX, cfg.walkBounds.maxX);
-      state.ty = clamp(wy + nudgeY, cfg.walkBounds.minY, cfg.walkBounds.maxY);
+      var tappedPt = applyPosFilter(wx + nudgeX, wy + nudgeY, wy, true);
+      state.tx = tappedPt.x;
+      state.ty = tappedPt.y;
       state.pendingHotspot = null;
       state.pendingUserTriggered = false;
       state.fastDash = false;
@@ -255,10 +271,14 @@ export function buildOpenRoomEngineScript(config: OpenRoomConfig): string {
       setHotspots: function(nextHotspots) {
         if (Array.isArray(nextHotspots)) cfg.hotspots = nextHotspots;
       },
+      setPositionFilter: function(fn) {
+        filterPosFn = typeof fn === 'function' ? fn : null;
+      },
       walkTo: function(x, y, hs) {
         var now = performance.now();
-        state.tx = clamp(x, cfg.walkBounds.minX, cfg.walkBounds.maxX);
-        state.ty = clamp(y, cfg.walkBounds.minY, cfg.walkBounds.maxY);
+        var wp = applyPosFilter(x, y, y, true);
+        state.tx = wp.x;
+        state.ty = wp.y;
         state.pendingHotspot = hs || null;
         state.action = null;
         state.panHoldUntil = 0;
@@ -290,14 +310,22 @@ export function buildOpenRoomEngineScript(config: OpenRoomConfig): string {
           var moved = false;
           if (!hitsObstacle(state.x + stepX, state.y)) { state.x += stepX; moved = true; }
           if (!hitsObstacle(state.x, state.y + stepY)) { state.y += stepY; moved = true; }
+          if (!state.fastDash && typeof filterPosFn === 'function') {
+            var fp = applyPosFilter(state.x, state.y, state.ty, false);
+            state.x = fp.x;
+            state.y = fp.y;
+          }
           if (!moved) {
             state.walking = false;
             state.tx = state.x;
             state.ty = state.y;
           }
         } else {
-          state.x = state.tx;
-          state.y = state.ty;
+          var endPt = state.fastDash
+            ? { x: state.tx, y: state.ty }
+            : applyPosFilter(state.tx, state.ty, state.ty, false);
+          state.x = endPt.x;
+          state.y = endPt.y;
           state.walking = false;
           state.fastDash = false;
           if (state.pendingHotspot) {
@@ -343,13 +371,17 @@ export function buildOpenRoomEngineScript(config: OpenRoomConfig): string {
           state.nextAutoAt = now + 4800 + Math.random() * 2800;
           if (cfg.hotspots.length > 0 && Math.random() < 0.5) {
             var pick = cfg.hotspots[Math.floor(Math.random() * cfg.hotspots.length)];
-            state.tx = clamp(pick.standX, cfg.walkBounds.minX, cfg.walkBounds.maxX);
-            state.ty = clamp(pick.standY, cfg.walkBounds.minY, cfg.walkBounds.maxY);
+            var roamPt = applyPosFilter(pick.standX, pick.standY, state.y, true);
+            state.tx = roamPt.x;
+            state.ty = roamPt.y;
             state.pendingHotspot = pick;
             state.pendingUserTriggered = false;
           } else {
-            state.tx = cfg.walkBounds.minX + Math.random() * (cfg.walkBounds.maxX - cfg.walkBounds.minX);
-            state.ty = cfg.walkBounds.minY + Math.random() * (cfg.walkBounds.maxY - cfg.walkBounds.minY);
+            var rndX = cfg.walkBounds.minX + Math.random() * (cfg.walkBounds.maxX - cfg.walkBounds.minX);
+            var rndY = cfg.walkBounds.minY + Math.random() * (cfg.walkBounds.maxY - cfg.walkBounds.minY);
+            var rndPt = applyPosFilter(rndX, rndY, rndY, true);
+            state.tx = rndPt.x;
+            state.ty = rndPt.y;
             state.pendingHotspot = null;
           }
         }
