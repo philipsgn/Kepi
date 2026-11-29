@@ -2182,7 +2182,7 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
   var isMoving = !!(h.moving || h.state === 'WALK');
   var stepPhase = (isMoving && !h.seated) ? (Math.sin(t * 10 + (h.phase || 0)) > 0.3 ? 1 : (Math.sin(t * 10 + (h.phase || 0)) < -0.3 ? -1 : 0)) : 0;
   var seated = (h.seated || h.state === 'SIT') ? 1 : 0;
-  var blink = ((t + (h.phase || 0)) % 4.1) < 0.14 ? 1 : 0;
+  var blink = (!h.skipShadow && ((t + (h.phase || 0)) % 4.1) < 0.14) ? 1 : 0;
   var eating = h.eating ? 1 : 0;
   var role = h.role || 'customer';
   var shirtHex = bbColorToHex(h.shirt, '#3B82F6');
@@ -2193,9 +2193,11 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
   var liftY = seated ? 0.24 : 0;
   var flipX = (angleKey === 'side' && rel < 0) ? -1 : 1;
 
-  wgl.setBlend('alpha');
-  dm('cyl', 'white', x, y + 0.012, z, 0, 0, 0, 0.44, 0.01, 0.44, { tint: [0.08, 0.07, 0.05, 0.30], emissive: 1.0 });
-  wgl.setBlend(null);
+  if (!h.skipShadow) {
+    wgl.setBlend('alpha');
+    dm('cyl', 'white', x, y + 0.012, z, 0, 0, 0, 0.44, 0.01, 0.44, { tint: [0.08, 0.07, 0.05, 0.30], emissive: 1.0 });
+    wgl.setBlend(null);
+  }
 
   dm('quad', texKey, x, y + liftY + 0.62, z, 0, faceCamYaw, 0, 1.32, 1.32, 1, {
     tint: [1, 1, 1, 1],
@@ -3318,6 +3320,135 @@ function buildMarketProceduralTextures(wgl) {
     wgl.registerTextureCanvas('artHandicraftRattan', rt, false);
   })();
 
+  // 16b. Bộ Texture Vật Liệu Quầy Sạp Sắc Cạnh & Biển Số Kiot Chợ Bến Thành 1914 (Quyết định 264)
+  (function() {
+    // 1) Inox xước sáng ánh kim & đinh tán viền (marketInoxTex)
+    var ix = mk(256, 256), ig = ix.getContext('2d');
+    ig.fillStyle = '#E2E8F0'; ig.fillRect(0, 0, 256, 256);
+    for (var iy = 0; iy < 256; iy += 4) {
+      ig.fillStyle = (iy % 8 === 0) ? '#F1F5F9' : '#CBD5E1';
+      ig.fillRect(0, iy, 256, 2);
+    }
+    ig.strokeStyle = '#64748B'; ig.lineWidth = 6; ig.strokeRect(3, 3, 250, 250);
+    ig.fillStyle = '#475569';
+    var rivets = [[14,14],[242,14],[14,242],[242,242]];
+    for (var rv = 0; rv < rivets.length; rv++) ig.fillRect(rivets[rv][0]-3, rivets[rv][1]-3, 6, 6);
+    wgl.registerTextureCanvas('marketInoxTex', ix, true);
+
+    // 2) Mái bạt sọc chợ truyền thống (awningRedTex, awningBlueTex, awningGreenTex)
+    function makeAwning(key, c1, c2, trim) {
+      var ac = mk(256, 256), ag = ac.getContext('2d');
+      for (var sx = 0; sx < 256; sx += 32) {
+        ag.fillStyle = ((sx / 32) % 2 === 0) ? c1 : c2;
+        ag.fillRect(sx, 0, 32, 236);
+        ag.fillStyle = 'rgba(0,0,0,0.08)';
+        ag.fillRect(sx + 28, 0, 4, 236);
+      }
+      ag.fillStyle = trim; ag.fillRect(0, 236, 256, 20);
+      ag.fillStyle = '#1E293B'; ag.fillRect(0, 232, 256, 4);
+      wgl.registerTextureCanvas(key, ac, true, true);
+    }
+    makeAwning('awningRedTex',   '#DC2626', '#FFFBEB', '#991B1B');
+    makeAwning('awningBlueTex',  '#1D4ED8', '#F8FAFC', '#1E3A8A');
+    makeAwning('awningGreenTex', '#15803D', '#FEFCE8', '#14532D');
+
+    // 3) Tủ gỗ chia 4×4 ô xếp cuộn vải lụa nhiều màu (fabricBoltsShelfTex) — gl.NEAREST
+    var fb = mk(256, 256), fg = fb.getContext('2d');
+    fg.fillStyle = '#5C341D'; fg.fillRect(0, 0, 256, 256);
+    var boltCols = ['#E11D48','#F59E0B','#0D9488','#2563EB','#9333EA','#16A34A','#EA580C','#DB2777'];
+    for (var r = 0; r < 4; r++) {
+      for (var cl = 0; cl < 4; cl++) {
+        var bx = 8 + cl * 62, by = 8 + r * 62;
+        fg.fillStyle = '#2B180E'; fg.fillRect(bx, by, 54, 54);
+        var col = boltCols[(r * 4 + cl) % boltCols.length];
+        fg.fillStyle = col; fg.fillRect(bx + 4, by + 10, 46, 34);
+        fg.fillStyle = '#FEF3C7'; fg.fillRect(bx + 18, by + 18, 18, 18);
+        fg.fillStyle = '#78350F'; fg.fillRect(bx + 23, by + 23, 8, 8);
+      }
+    }
+    wgl.registerTextureCanvas('fabricBoltsShelfTex', fb, false, true);
+
+    // 4) Kính tủ hàng ăn Inox khung nhôm có chả lụa, thịt quay & bánh mì treo (inoxGlassVitrineTex)
+    var vt = mk(256, 256), vg = vt.getContext('2d');
+    vg.fillStyle = 'rgba(224, 242, 254, 0.36)'; vg.fillRect(0, 0, 256, 256);
+    vg.strokeStyle = '#94A3B8'; vg.lineWidth = 10; vg.strokeRect(5, 5, 246, 246);
+    vg.fillStyle = '#CBD5E1'; vg.fillRect(6, 124, 244, 10); // Kệ chia tầng giữa
+    // Thanh treo đòn chả & bánh mì tầng trên
+    vg.fillStyle = '#E2E8F0'; vg.fillRect(10, 28, 236, 4);
+    for (var hi = 0; hi < 5; hi++) {
+      var hx = 28 + hi * 46;
+      vg.fillStyle = (hi % 2 === 0) ? '#DC2626' : '#D97706';
+      vg.fillRect(hx, 34, 24, 54);
+      vg.fillStyle = '#FEF08A'; vg.fillRect(hx + 2, 40, 20, 40);
+    }
+    // Khay inox thực phẩm tầng dưới
+    for (var ti = 0; ti < 3; ti++) {
+      var tx2 = 20 + ti * 76;
+      vg.fillStyle = '#F1F5F9'; vg.fillRect(tx2, 182, 64, 48);
+      vg.fillStyle = ti === 0 ? '#F59E0B' : (ti === 1 ? '#EF4444' : '#16A34A');
+      vg.fillRect(tx2 + 6, 174, 52, 24);
+    }
+    wgl.registerTextureCanvas('inoxGlassVitrineTex', vt, false, true);
+
+    // 5) Kệ hũ thủy tinh nắp đỏ đựng mứt, hạt điều, cà phê, tôm khô (dryJarsTrayTex)
+    var dj = mk(256, 256), dg = dj.getContext('2d');
+    dg.fillStyle = '#78350F'; dg.fillRect(0, 0, 256, 256);
+    for (var jrow = 0; jrow < 3; jrow++) {
+      var jy = 16 + jrow * 78;
+      dg.fillStyle = '#451A03'; dg.fillRect(8, jy + 54, 240, 10);
+      var jCols = ['#F59E0B', '#DC2626', '#7C2D12', '#16A34A', '#EA580C'];
+      for (var jc = 0; jc < 5; jc++) {
+        var jx = 18 + jc * 46;
+        dg.fillStyle = '#FFFBEB'; dg.fillRect(jx, jy + 12, 34, 42);
+        dg.fillStyle = jCols[(jrow + jc) % 5]; dg.fillRect(jx + 4, jy + 18, 26, 30);
+        dg.fillStyle = '#DC2626'; dg.fillRect(jx + 2, jy + 4, 30, 10); // Nắp đỏ
+      }
+    }
+    wgl.registerTextureCanvas('dryJarsTrayTex', dj, false, true);
+
+    // 6) Xô tôn hoa tươi & khay đá lạnh hải sản (flowerBucketRackTex & seafoodIceTex)
+    var fb2 = mk(256, 256), f2g = fb2.getContext('2d');
+    f2g.fillStyle = '#5C341D'; f2g.fillRect(0, 0, 256, 256);
+    var flC = ['#FACC15', '#F472B6', '#EF4444', '#FFFFFF', '#FB923C'];
+    for (var bki = 0; bki < 4; bki++) {
+      var bkx = 18 + bki * 58;
+      f2g.fillStyle = '#94A3B8'; f2g.fillRect(bkx, 150, 44, 92);
+      f2g.fillStyle = '#15803D'; f2g.fillRect(bkx + 6, 86, 32, 66);
+      f2g.fillStyle = flC[bki % flC.length];
+      f2g.fillRect(bkx + 2, 40, 40, 48);
+    }
+    wgl.registerTextureCanvas('flowerBucketRackTex', fb2, false, true);
+
+    var si2 = mk(256, 256), sg2 = si2.getContext('2d');
+    sg2.fillStyle = '#E0F2FE'; sg2.fillRect(0, 0, 256, 256);
+    for (var ice = 0; ice < 120; ice++) {
+      sg2.fillStyle = (ice % 2 === 0) ? '#BAE6FD' : '#FFFFFF';
+      sg2.fillRect((ice * 37) % 244, (ice * 61) % 244, 12, 10);
+    }
+    for (var sfi = 0; sfi < 4; sfi++) {
+      var sfx = 24 + sfi * 56;
+      sg2.fillStyle = (sfi % 2 === 0) ? '#EA580C' : '#64748B';
+      sg2.fillRect(sfx, 70 + (sfi % 2) * 58, 38, 22);
+    }
+    wgl.registerTextureCanvas('seafoodIceTex', si2, false, true);
+
+    // 7) 14 Biển hiệu sạp ki-ốt to-nhỏ-lẻ chi tiết
+    regSign('signSap108Vai',   '#881337', '#FDE047', 'SẠP 108 · VẢI LỤA & GẤM', 'VẢI TƠ TẰM · LỤA HÀ ĐÔNG · ÁO DÀI');
+    regSign('signSap305TuiDa', '#1E293B', '#FACC15', 'SẠP 305 · TÚI DA & VALI', 'BALO DU LỊCH · ĐỒNG HỒ · THẮT LƯNG');
+    regSign('signSap512MayTre','#7C2D12', '#FDE047', 'SẠP 512 · MÂY TRE & NÓN', 'NÓN LÁ BÀI THƠ · GIỎ CÓI · ĐÈN LỒNG');
+    regSign('signSap618ComTam','#991B1B', '#FDE047', 'SẠP 618 · CƠM TẤM SƯỜN', 'SƯỜN BÌ CHẢ · ỐP LA · CANH CHUA');
+    regSign('signSap704BanhXeo','#B45309','#FFFBEB', 'SẠP 704 · BÁNH XÈO MIỀN TÂY', 'BÁNH XÈO GIÒN · BÁNH MÌ THỊT');
+    regSign('signSap906CaPhe', '#451A03', '#FACC15', 'SẠP 906 · CÀ PHÊ CHỒN', 'RANG XAY TẠI CHỖ · TRÀ Ô LONG');
+    regSign('signGanhTraDa',   '#065F46', '#FDE047', 'GÁNH TRÀ ĐÁ & BÁNH TRÁNG', 'TRÀ TẮC 10K · BÁNH TRÁNG TRỘN');
+    regSign('signNuocMia',     '#15803D', '#FDE047', 'XE NƯỚC MÍA SIÊU SẠCH', 'CAM VẮT · DỪA XIÊM BẾN TRE');
+    regSign('signBanhTrang',   '#9F1239', '#FDE047', 'SẠP LẺ · BÁNH ƯỚC CHẢ LỤA', 'NEM CHUA · CHẢ BÒ ĐÀ NẴNG');
+    regSign('signGiaVi',       '#78350F', '#FDE047', 'SẠP 840 · GIA VỊ & MẮM', 'TIÊU PHÚ QUỐC · NƯỚC MẮM · TÔM KHÔ');
+    regSign('signSauRieng',    '#14532D', '#FDE047', 'SẠP 1015 · SẦU RIÊNG RI6', 'MĂNG CỤT · CHÔM CHÔM · BƠ SÁP');
+    regSign('signHoaTuoi',     '#831843', '#FDE047', 'HOA TƯƠI BẾN THÀNH', 'HOA SEN · HƯỚNG DƯƠNG · CÚC VÀNG');
+    regSign('signHaiSan',      '#0C4A6E', '#FDE047', 'HẢI SẢN CỬA BẮC', 'TÔM SÚ · CUA BIỂN · MỰC TƯƠI');
+    regSign('signAoThunSG',    '#1D4ED8', '#FDE047', 'SẠP 224 · I ♥ SAIGON', 'ÁO THUN LƯU NIỆM · NÓN KẾT');
+  })();
+
   // 17. Bộ Sprite Chú Heo 24×20 + Đầy Đủ Trang Phục Chợ Bến Thành (Áo Dài, Adidas & Nike) gl.NEAREST
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl, ['aodai', 'adidas_jacket', 'adidas_polo', 'adidas_jogger', 'nike_tee', 'nike_hoodie']);
@@ -3533,8 +3664,8 @@ function getMarketZoneAt(x, z) {
 }
 
 function createMarketStools() {
-  // 10 ghế đẩu inox tương tác (4 ghế Sạp 1044 + 6 ghế Đại Khu Ẩm Thực Z = 62..72)
-  return [
+  // 40 ghế đẩu inox tương tác (4 ghế Sạp 1044 + 36 ghế Đại Khu Ẩm Thực Z = 59..78)
+  var stools = [
     { id: 0, floorY: 0, x: -1.15, y: 0, z: 19.15, lookX: -1.15, lookZ: 20.1, yaw: 0 },
     { id: 1, floorY: 0, x: -0.38, y: 0, z: 19.15, lookX: -0.38, lookZ: 20.1, yaw: 0 },
     { id: 2, floorY: 0, x:  0.38, y: 0, z: 19.15, lookX:  0.38, lookZ: 20.1, yaw: 0 },
@@ -3543,77 +3674,289 @@ function createMarketStools() {
     { id: 5, floorY: 0, x: -5.4,  y: 0, z: 71.5,  lookX: -7.5,  lookZ: 71.5, yaw: -Math.PI * 0.5 },
     { id: 6, floorY: 0, x:  5.4,  y: 0, z: 62.5,  lookX:  7.5,  lookZ: 62.5, yaw:  Math.PI * 0.5 },
     { id: 7, floorY: 0, x:  5.4,  y: 0, z: 71.5,  lookX:  7.5,  lookZ: 71.5, yaw:  Math.PI * 0.5 },
-    { id: 8, floorY: 0, x: -1.6,  y: 0, z: 66.5,  lookX: -1.6,  lookZ: 68.0, yaw: 0 },
-    { id: 9, floorY: 0, x:  1.6,  y: 0, z: 66.5,  lookX:  1.6,  lookZ: 68.0, yaw: 0 }
+    { id: 8, floorY: 0, x: -1.4,  y: 0, z: 66.8,  lookX: -1.4,  lookZ: 68.4, yaw: 0 },
+    { id: 9, floorY: 0, x:  1.4,  y: 0, z: 66.8,  lookX:  1.4,  lookZ: 68.4, yaw: 0 }
   ];
+  var extraFoodSeats = [
+    [-5.4, 60.4, -Math.PI * 0.5], [-5.4, 64.6, -Math.PI * 0.5], [-5.4, 66.6, -Math.PI * 0.5],
+    [-5.4, 69.2, -Math.PI * 0.5], [-5.4, 73.6, -Math.PI * 0.5], [-5.4, 75.8, -Math.PI * 0.5],
+    [ 5.4, 60.4,  Math.PI * 0.5], [ 5.4, 64.6,  Math.PI * 0.5], [ 5.4, 66.6,  Math.PI * 0.5],
+    [ 5.4, 69.2,  Math.PI * 0.5], [ 5.4, 73.6,  Math.PI * 0.5], [ 5.4, 75.8,  Math.PI * 0.5],
+    [-16.8, 59.8, -Math.PI * 0.5], [-16.8, 62.2, -Math.PI * 0.5], [-16.8, 65.4, -Math.PI * 0.5],
+    [-16.8, 67.6, -Math.PI * 0.5], [-16.8, 70.6, -Math.PI * 0.5], [-16.8, 72.8, -Math.PI * 0.5],
+    [-16.8, 75.4, -Math.PI * 0.5], [-16.8, 77.6, -Math.PI * 0.5],
+    [ 16.8, 59.8,  Math.PI * 0.5], [ 16.8, 62.2,  Math.PI * 0.5], [ 16.8, 65.4,  Math.PI * 0.5],
+    [ 16.8, 67.6,  Math.PI * 0.5], [ 16.8, 70.6,  Math.PI * 0.5], [ 16.8, 72.8,  Math.PI * 0.5],
+    [ 16.8, 75.4,  Math.PI * 0.5], [ 16.8, 77.6,  Math.PI * 0.5],
+    [-0.5, 66.8, 0], [0.5, 66.8, 0]
+  ];
+  for (var ei = 0; ei < extraFoodSeats.length; ei++) {
+    var es = extraFoodSeats[ei];
+    stools.push({
+      id: 10 + ei, floorY: 0, x: es[0], y: 0, z: es[1],
+      lookX: es[0] + Math.sin(es[2]) * 1.4, lookZ: es[1] + Math.cos(es[2]) * 1.4, yaw: es[2]
+    });
+  }
+  return stools;
 }
 
+/* ==================== 1B. 120 HÀNG QUÁN TO–NHỎ–LẺ CHỢ BẾN THÀNH (CHUẨN BÀN CỜ SẮC CẠNH — QĐ 264) ==================== */
+var MARKET_STALLS = (function() {
+  var list = [];
+  function add(id, cx, cz, sw, sd, faceSide, kind, signTex, wallTex, bodyTex, awningTex, sizeTier) {
+    list.push({
+      id: id, cx: cx, cz: cz, sw: sw, sd: sd, faceSide: faceSide,
+      kind: kind, signTex: signTex, wallTex: wallTex, bodyTex: bodyTex || 'marketWood',
+      awningTex: awningTex || 'awningRedTex', sizeTier: sizeTier || 'med'
+    });
+  }
+
+  // 1. DÃY TƯỜNG TÂY (22 sạp dọc X = -19.8, sd = 4.4 -> X ∈ [-22.0, -17.6], faceSide: 'right')
+  add('ao_dai_huong_trinh', -19.8,  5.0, 3.4, 4.4, 'right', 'fabric',  'signHuongTrinh', 'artAoDaiFabric',  'marketWood',        'awningRedTex',  'large');
+  add('w1_ao_dai_2',        -19.8,  8.5, 3.2, 4.4, 'right', 'fabric',  'signSap108Vai',  'fabricBoltsShelfTex','marketWood',     'awningBlueTex', 'med');
+  add('w1_lua_ha_dong',     -19.8, 12.1, 3.4, 4.4, 'right', 'fabric',  'signSap108Vai',  'artAoDaiFabric',  'marketWood',        'awningRedTex',  'med');
+  add('saigon_tees',        -19.8, 15.8, 3.2, 4.4, 'right', 'fashion', 'signAoThunSG',   'artSaigonTees',   'marketWood',        'awningBlueTex', 'med');
+  add('fabric_silk_w1',     -19.8, 21.2, 3.0, 4.4, 'right', 'fabric',  'signSap108Vai',  'fabricBoltsShelfTex','marketWood',     'awningRedTex',  'large');
+  add('w1_vai_gam',         -19.8, 24.4, 3.0, 4.4, 'right', 'fabric',  'signHuongTrinh', 'artAoDaiFabric',  'marketWood',        'awningBlueTex', 'med');
+  add('w1_vai_ren',         -19.8, 27.6, 3.0, 4.4, 'right', 'fabric',  'signSap108Vai',  'fabricBoltsShelfTex','marketWood',     'awningGreenTex','med');
+  add('w1_may_ao_dai',      -19.8, 30.8, 3.0, 4.4, 'right', 'fabric',  'signHuongTrinh', 'artAoDaiFabric',  'marketWood',        'awningRedTex',  'med');
+  add('w1_khan_choang',     -19.8, 34.0, 3.0, 4.4, 'right', 'fabric',  'signSap108Vai',  'fabricBoltsShelfTex','marketWood',     'awningBlueTex', 'med');
+  add('gom_su_son_mai',     -19.8, 39.6, 3.4, 4.4, 'right', 'craft',   'signGomSu',      'artGomSonMai',    'marketWood',        'awningBlueTex', 'large');
+  add('w1_bat_trang',       -19.8, 43.2, 3.4, 4.4, 'right', 'craft',   'signGomSu',      'artGomSonMai',    'marketWood',        'awningRedTex',  'med');
+  add('w1_son_mai',         -19.8, 46.8, 3.4, 4.4, 'right', 'craft',   'signSap512MayTre','artHandicraftRattan','marketWood',     'awningBlueTex', 'med');
+  add('non_la_lantern',     -19.8, 50.4, 3.4, 4.4, 'right', 'craft',   'signNonLa',      'artNonLaRack',    'marketWood',        'awningRedTex',  'med');
+  add('w1_den_long',        -19.8, 54.0, 3.4, 4.4, 'right', 'craft',   'signSap512MayTre','artNonLaRack',    'marketWood',        'awningGreenTex','med');
+  add('banh_cuon_50k_fc',   -19.8, 60.8, 4.8, 4.4, 'right', 'food',    'signBanhCuon50k','artBanhCuonWall', 'marketCeramicTile', 'awningRedTex',  'large');
+  add('w1_banh_uot',        -19.8, 66.0, 4.8, 4.4, 'right', 'food',    'signBanhTrang',  'inoxGlassVitrineTex','marketCeramicTile','awningBlueTex','med');
+  add('banh_beo_20k_fc',    -19.8, 71.2, 4.8, 4.4, 'right', 'food',    'signBanhBeo20k', 'artBanhBeoWall',  'marketCeramicTile', 'awningRedTex',  'large');
+  add('w1_bun_dau',         -19.8, 76.4, 4.8, 4.4, 'right', 'food',    'signSap704BanhXeo','inoxGlassVitrineTex','marketCeramicTile','awningGreenTex','med');
+  add('flowers_west_n',     -19.8, 85.2, 4.6, 4.4, 'right', 'flower',  'signHoaTuoi',    'flowerBucketRackTex','marketWood',      'awningRedTex',  'large');
+  add('w1_hoa_sen',         -19.8, 90.2, 4.6, 4.4, 'right', 'flower',  'signHoaTuoi',    'artFreshFlowers', 'marketWood',        'awningGreenTex','med');
+  add('meat_veg_w2',        -19.8, 95.4, 4.6, 4.4, 'right', 'produce', 'signNgocHao1029', 'artTropicalFruits','marketWood',       'awningGreenTex','med');
+  add('w1_rau_da_lat',      -19.8,100.2, 4.4, 4.4, 'right', 'produce', 'signNgocHao1029', 'artFruitDisplay', 'marketWood',        'awningGreenTex','med');
+
+  // 2. DÃY TƯỜNG ĐÔNG (22 sạp dọc X = +19.8, sd = 4.4 -> X ∈ [17.6, 22.0], faceSide: 'left')
+  add('lien_sai_gon_823',    19.8,  5.0, 3.4, 4.4, 'left', 'produce', 'signLienSaiGon', 'artLienTeaShelves','marketWood',        'awningGreenTex','large');
+  add('e1_tra_sen',          19.8,  8.5, 3.2, 4.4, 'left', 'produce', 'signSap906CaPhe', 'dryJarsTrayTex',  'marketWood',        'awningRedTex',  'med');
+  add('e1_mut_tet',          19.8, 12.1, 3.4, 4.4, 'left', 'produce', 'signLienSaiGon', 'dryJarsTrayTex',  'marketWood',        'awningGreenTex','med');
+  add('balo_hats_east',      19.8, 15.8, 3.2, 4.4, 'left', 'fashion', 'signSap305TuiDa', 'artShoesBags',    'marketWood',        'awningBlueTex', 'med');
+  add('coffee_chon_e1',      19.8, 21.2, 3.0, 4.4, 'left', 'produce', 'signSap906CaPhe', 'artCoffeeSpices', 'marketWood',        'awningRedTex',  'large');
+  add('e1_ca_phe_phin',      19.8, 24.4, 3.0, 4.4, 'left', 'produce', 'signSap906CaPhe', 'dryJarsTrayTex',  'marketWood',        'awningGreenTex','med');
+  add('e1_hat_dieu',         19.8, 27.6, 3.0, 4.4, 'left', 'produce', 'signGiaVi',      'dryJarsTrayTex',  'marketWood',        'awningRedTex',  'med');
+  add('e1_hat_mac_ca',       19.8, 30.8, 3.0, 4.4, 'left', 'produce', 'signLienSaiGon', 'artCoffeeSpices', 'marketWood',        'awningGreenTex','med');
+  add('e1_banh_pia',         19.8, 34.0, 3.0, 4.4, 'left', 'produce', 'signGiaVi',      'artLienTeaShelves','marketWood',       'awningBlueTex', 'med');
+  add('dried_fruits_e',      19.8, 39.6, 3.4, 4.4, 'left', 'produce', 'signGiaVi',      'dryJarsTrayTex',  'marketWood',        'awningRedTex',  'large');
+  add('e1_tieu_phu_quoc',    19.8, 43.2, 3.4, 4.4, 'left', 'produce', 'signGiaVi',      'artCoffeeSpices', 'marketWood',        'awningGreenTex','med');
+  add('e1_nuoc_mam',         19.8, 46.8, 3.4, 4.4, 'left', 'produce', 'signGiaVi',      'dryJarsTrayTex',  'marketWood',        'awningRedTex',  'med');
+  add('seafood_dry_e',       19.8, 50.4, 3.4, 4.4, 'left', 'produce', 'signGiaVi',      'dryJarsTrayTex',  'marketWood',        'awningBlueTex', 'med');
+  add('e1_muc_kho',          19.8, 54.0, 3.4, 4.4, 'left', 'produce', 'signGiaVi',      'artCoffeeSpices', 'marketWood',        'awningRedTex',  'med');
+  add('che_3_mien_fc',       19.8, 60.8, 4.8, 4.4, 'left', 'food',    'signSap704BanhXeo','artCheSinhTo',   'marketCeramicTile', 'awningBlueTex', 'large');
+  add('e1_che_thai',         19.8, 66.0, 4.8, 4.4, 'left', 'food',    'signGanhTraDa',  'inoxGlassVitrineTex','marketCeramicTile','awningGreenTex','med');
+  add('sinhto_nuocmia_fc',   19.8, 71.2, 4.8, 4.4, 'left', 'food',    'signNuocMia',    'artCheSinhTo',    'marketCeramicTile', 'awningGreenTex','large');
+  add('e1_sua_dau_nanh',     19.8, 76.4, 4.8, 4.4, 'left', 'food',    'signNuocMia',    'inoxGlassVitrineTex','marketCeramicTile','awningRedTex', 'med');
+  add('seafood_east_n',      19.8, 85.2, 4.6, 4.4, 'left', 'seafood', 'signHaiSan',     'seafoodIceTex',   'marketCeramicTile', 'awningBlueTex', 'large');
+  add('e1_cua_bien',         19.8, 90.2, 4.6, 4.4, 'left', 'seafood', 'signHaiSan',     'artWetSeafood',   'marketCeramicTile', 'awningBlueTex', 'med');
+  add('live_fish_e2',        19.8, 95.4, 4.6, 4.4, 'left', 'seafood', 'signHaiSan',     'seafoodIceTex',   'marketCeramicTile', 'awningBlueTex', 'med');
+  add('e1_oc_ngheu',         19.8,100.2, 4.4, 4.4, 'left', 'seafood', 'signHaiSan',     'artWetSeafood',   'marketCeramicTile', 'awningGreenTex','med');
+
+  // 3. DÃY SẠP LẺ / GÁNH HÀNG / XE ĐẨY GIỮA TÂY (14 sạp lẻ X = -13.1, X ∈ [-13.9, -12.3], sw = 1.6..1.8, sd = 1.6)
+  var w2Mini = [
+    ['w2_m1', 6.2, 'food',    'signNuocMia',   'inoxGlassVitrineTex','right'],
+    ['w2_m2', 10.0,'food',    'signGanhTraDa', 'inoxGlassVitrineTex','left'],
+    ['w2_m3', 13.4,'fashion', 'signAoThunSG',  'artShoesBags',       'right'],
+    ['w2_m4', 24.4,'fabric',  'signSap108Vai', 'fabricBoltsShelfTex','right'],
+    ['w2_m5', 28.4,'craft',   'signNonLa',     'artNonLaRack',       'left'],
+    ['w2_m6', 32.4,'fabric',  'signHuongTrinh','artAoDaiFabric',     'right'],
+    ['w2_m7', 42.5,'craft',   'signSap512MayTre','artHandicraftRattan','right'],
+    ['w2_m8', 46.8,'craft',   'signNonLa',     'artNonLaRack',       'left'],
+    ['w2_m9', 51.2,'craft',   'signGomSu',     'artGomSonMai',       'right'],
+    ['w2_m10',63.5,'food',    'signGanhTraDa', 'inoxGlassVitrineTex','right'],
+    ['w2_m11',69.0,'food',    'signBanhTrang', 'inoxGlassVitrineTex','left'],
+    ['w2_m12',74.5,'food',    'signNuocMia',   'artCheSinhTo',       'right'],
+    ['w2_m13',87.0,'produce', 'signSauRieng',  'artFruitDisplay',    'right'],
+    ['w2_m14',94.0,'flower',  'signHoaTuoi',   'flowerBucketRackTex','left']
+  ];
+  for (var wi = 0; wi < w2Mini.length; wi++) {
+    var wm = w2Mini[wi];
+    add(wm[0], -13.1, wm[1], 1.7, 1.6, wm[5], wm[2], wm[3], wm[4], 'marketWood', (wi % 2 === 0 ? 'awningGreenTex' : 'awningRedTex'), 'mini');
+  }
+
+  // 4. DÃY SẠP LẺ / GÁNH HÀNG ĐÔNG + ĐẢO NGỌC HẢO 1029 (16 sạp X = +13.1 & X ∈ [10.5, 13.2])
+  add('ngoc_hao_1029',    11.1, 20.4, 2.8, 1.3, 'left',  'produce', 'signNgocHao1029', 'artFruitDisplay',   'marketWood', 'awningGreenTex', 'large');
+  add('e2_ngoc_hao_xoai', 12.5, 20.4, 2.8, 1.3, 'right', 'produce', 'signSauRieng',    'artTropicalFruits', 'marketWood', 'awningGreenTex', 'med');
+  var e2Mini = [
+    ['e2_m1', 6.2, 'fashion', 'signSap305TuiDa','artShoesBags',       'left'],
+    ['e2_m2', 10.0,'produce', 'signLienSaiGon','dryJarsTrayTex',     'right'],
+    ['e2_m3', 13.4,'food',    'signNuocMia',   'inoxGlassVitrineTex','left'],
+    ['e2_m4', 25.0,'produce', 'signSap906CaPhe','dryJarsTrayTex',    'left'],
+    ['e2_m5', 29.0,'produce', 'signGiaVi',     'artCoffeeSpices',    'right'],
+    ['e2_m6', 33.0,'fashion', 'signAoThunSG',  'artSaigonTees',      'left'],
+    ['e2_m7', 42.5,'produce', 'signGiaVi',     'dryJarsTrayTex',     'left'],
+    ['e2_m8', 46.8,'produce', 'signSap906CaPhe','artCoffeeSpices',   'right'],
+    ['e2_m9', 51.2,'craft',   'signSap512MayTre','artHandicraftRattan','left'],
+    ['e2_m10',63.5,'food',    'signNuocMia',   'artCheSinhTo',       'left'],
+    ['e2_m11',69.0,'food',    'signGanhTraDa', 'inoxGlassVitrineTex','right'],
+    ['e2_m12',74.5,'food',    'signBanhTrang', 'inoxGlassVitrineTex','left'],
+    ['e2_m13',87.0,'seafood', 'signHaiSan',    'seafoodIceTex',      'left'],
+    ['e2_m14',94.0,'produce', 'signSauRieng',  'artTropicalFruits',  'right']
+  ];
+  for (var ei2 = 0; ei2 < e2Mini.length; ei2++) {
+    var em = e2Mini[ei2];
+    add(em[0], 13.1, em[1], 1.7, 1.6, em[5], em[2], em[3], em[4], 'marketWood', (ei2 % 2 === 0 ? 'awningBlueTex' : 'awningGreenTex'), 'mini');
+  }
+
+  // 5. DÃY GIỮA TÂY (19 sạp X = -8.1, sd = 3.8 -> X ∈ [-10.0, -6.2], faceSide: 'right', chừa X = -5.4/-4.8!)
+  add('adidas_stall',       -8.1,  5.2, 3.0, 3.8, 'right', 'fashion', 'signAdidasMarket', 'artAdidasMarket', 'marketWood', 'awningBlueTex',  'large');
+  add('w3_adidas_shoes',    -8.1,  8.4, 2.8, 3.8, 'right', 'fashion', 'signAdidasMarket', 'artAdidasMarket', 'marketWood', 'awningBlueTex',  'med');
+  add('shoes_bags_west',    -8.1, 11.4, 2.6, 3.8, 'right', 'fashion', 'signShoesBags',    'artShoesBags',    'marketWood', 'awningRedTex',   'med');
+  add('w3_vali_west',       -8.1, 14.4, 2.6, 3.8, 'right', 'fashion', 'signSap305TuiDa',  'artShoesBags',    'marketWood', 'awningBlueTex',  'med');
+  add('jackets_jogger_w2',  -8.1, 25.2, 3.0, 3.8, 'right', 'fashion', 'signAoThunSG',     'artSaigonTees',   'marketWood', 'awningRedTex',   'med');
+  add('w3_jean_kaki',       -8.1, 28.6, 3.0, 3.8, 'right', 'fabric',  'signSap108Vai',    'fabricBoltsShelfTex','marketWood','awningBlueTex', 'med');
+  add('w3_so_mi_nam',       -8.1, 32.2, 3.0, 3.8, 'right', 'fabric',  'signHuongTrinh',   'artAoDaiFabric',  'marketWood', 'awningRedTex',   'med');
+  add('rattan_wood_craft',  -8.1, 41.6, 3.6, 3.8, 'right', 'craft',   'signSap512MayTre', 'artHandicraftRattan','marketWood','awningGreenTex','large');
+  add('w3_gio_coi',         -8.1, 45.6, 3.6, 3.8, 'right', 'craft',   'signNonLa',        'artNonLaRack',    'marketWood', 'awningRedTex',   'med');
+  add('w3_tranh_theu',      -8.1, 49.6, 3.6, 3.8, 'right', 'craft',   'signGomSu',        'artGomSonMai',    'marketWood', 'awningBlueTex',  'med');
+  add('w3_luu_niem_mini',   -8.1, 53.0, 2.4, 3.8, 'right', 'craft',   'signNonLa',        'artHandicraftRattan','marketWood','awningGreenTex','mini');
+  add('pho_hutieu_fc',      -8.1, 61.8, 4.0, 3.8, 'right', 'food',    'signPhoHuTieu',    'artPhoHuTieu',    'marketCeramicTile', 'awningRedTex',  'large');
+  add('w3_hu_tieu_nam_vang',-8.1, 66.2, 4.0, 3.8, 'right', 'food',    'signPhoHuTieu',    'inoxGlassVitrineTex','marketCeramicTile','awningBlueTex','med');
+  add('bunbo_mam_fc',       -8.1, 70.6, 4.0, 3.8, 'right', 'food',    'signBunBoComTam',  'artBunBoComTam',  'marketCeramicTile', 'awningRedTex',  'large');
+  add('w3_bun_rieu_cua',    -8.1, 75.0, 4.0, 3.8, 'right', 'food',    'signBanhCuon50k',  'inoxGlassVitrineTex','marketCeramicTile','awningGreenTex','med');
+  add('tropical_w1',        -8.1, 86.2, 3.6, 3.8, 'right', 'produce', 'signSauRieng',     'artTropicalFruits','marketWood', 'awningGreenTex','large');
+  add('w3_mang_cut',        -8.1, 90.4, 3.6, 3.8, 'right', 'produce', 'signNgocHao1029',  'artFruitDisplay', 'marketWood', 'awningGreenTex', 'med');
+  add('durian_mango_w',     -8.1, 95.0, 3.8, 3.8, 'right', 'produce', 'signSauRieng',     'artTropicalFruits','marketWood', 'awningRedTex',   'large');
+  add('w3_buoi_da_xanh',    -8.1, 99.6, 3.8, 3.8, 'right', 'produce', 'signNgocHao1029',  'artFruitDisplay', 'marketWood', 'awningGreenTex', 'med');
+
+  // 6. DÃY GIỮA ĐÔNG (19 sạp X = +8.1, sd = 3.8 -> X ∈ [6.2, 10.0], faceSide: 'left', chừa X = +4.8/+5.4!)
+  add('nike_stall',          8.1,  5.2, 3.0, 3.8, 'left', 'fashion', 'signNikeMarket',   'artNikeMarket',   'marketWood', 'awningRedTex',   'large');
+  add('e3_nike_running',     8.1,  8.4, 2.8, 3.8, 'left', 'fashion', 'signNikeMarket',   'artNikeMarket',   'marketWood', 'awningBlueTex',  'med');
+  add('bags_watches_east',   8.1, 11.4, 2.6, 3.8, 'left', 'fashion', 'signShoesBags',    'artShoesBags',    'marketWood', 'awningBlueTex',  'med');
+  add('e3_dong_ho_mat_kinh', 8.1, 14.4, 2.6, 3.8, 'left', 'fashion', 'signSap305TuiDa',  'artShoesBags',    'marketWood', 'awningRedTex',   'med');
+  add('dresses_shirts_e2',   8.1, 25.2, 3.0, 3.8, 'left', 'fabric',  'signHuongTrinh',   'artAoDaiFabric',  'marketWood', 'awningRedTex',   'med');
+  add('e3_dam_lua',          8.1, 28.6, 3.0, 3.8, 'left', 'fabric',  'signSap108Vai',    'fabricBoltsShelfTex','marketWood','awningBlueTex','med');
+  add('e3_ao_thun_sg',       8.1, 32.2, 3.0, 3.8, 'left', 'fashion', 'signAoThunSG',     'artSaigonTees',   'marketWood', 'awningGreenTex', 'med');
+  add('tea_spices_e',        8.1, 41.6, 3.6, 3.8, 'left', 'produce', 'signLienSaiGon',   'artLienTeaShelves','marketWood','awningGreenTex', 'large');
+  add('e3_hat_sen_mut',      8.1, 45.6, 3.6, 3.8, 'left', 'produce', 'signLienSaiGon',   'dryJarsTrayTex',  'marketWood', 'awningRedTex',   'med');
+  add('e3_yen_sao',          8.1, 49.6, 3.6, 3.8, 'left', 'produce', 'signGiaVi',        'dryJarsTrayTex',  'marketWood', 'awningGreenTex', 'med');
+  add('e3_socola_vn',        8.1, 53.0, 2.4, 3.8, 'left', 'produce', 'signSap906CaPhe',  'artCoffeeSpices', 'marketWood', 'awningBlueTex',  'mini');
+  add('com_tam_suon_fc',     8.1, 61.8, 4.0, 3.8, 'left', 'food',    'signSap618ComTam', 'artBunBoComTam',  'marketCeramicTile', 'awningRedTex',  'large');
+  add('e3_bun_thit_nuong',   8.1, 66.2, 4.0, 3.8, 'left', 'food',    'signSap618ComTam', 'inoxGlassVitrineTex','marketCeramicTile','awningGreenTex','med');
+  add('banhxeo_banhmi_fc',   8.1, 70.6, 4.0, 3.8, 'left', 'food',    'signBanhXeoBanhMi','artBanhXeoBanhMi','marketCeramicTile', 'awningBlueTex', 'large');
+  add('e3_goi_cuon_bo_bia',  8.1, 75.0, 4.0, 3.8, 'left', 'food',    'signSap704BanhXeo', 'inoxGlassVitrineTex','marketCeramicTile','awningRedTex','med');
+  add('tropical_e1',         8.1, 86.2, 3.6, 3.8, 'left', 'produce', 'signNgocHao1029',  'artTropicalFruits','marketWood', 'awningGreenTex','large');
+  add('e3_thanh_long_mit',   8.1, 90.4, 3.6, 3.8, 'left', 'produce', 'signSauRieng',     'artFruitDisplay', 'marketWood', 'awningRedTex',   'med');
+  add('juice_coconut_e',     8.1, 95.0, 3.8, 3.8, 'left', 'food',    'signNuocMia',      'artCheSinhTo',    'marketWood', 'awningGreenTex', 'large');
+  add('e3_dua_xiem_bo',      8.1, 99.6, 3.8, 3.8, 'left', 'produce', 'signNgocHao1029',  'artTropicalFruits','marketWood', 'awningGreenTex','med');
+
+  // 7. 8 KI-ỐT ĐẢO TRUNG TÂM ĐA MẶT + 2 SẠP LẺ ĐẦU HỒI (10 sạp trục giữa -> Tổng 120 SẠP!)
+  // Sạp 1044 chia đôi lưng đấu lưng quay Nam/Bắc (Z ∈ [19.8, 22.8])
+  add('sap_1044',           0.0, 20.5, 3.5, 1.4, 'front', 'food',   'signSap1044',     'inoxGlassVitrineTex', 'marketCeramicTile', 'awningRedTex', 'large');
+  add('sap_1044_back',      0.0, 22.1, 3.5, 1.4, 'back',  'food',   'signKhuAnUong',   'artPhoHuTieu',    'marketCeramicTile', 'awningRedTex',   'med');
+  // Đảo Lưu Niệm Trung Tâm chia 4 ki-ốt góc quay 4 hướng (Z ∈ [42.0, 50.0])
+  add('central_souvenir',  -1.1, 44.0, 3.6, 2.2, 'left',  'craft',  'signAoThunSG',    'artSaigonTees',   'marketWood',        'awningBlueTex',  'large');
+  add('c_souvenir_ne',      1.1, 44.0, 3.6, 2.2, 'right', 'craft',  'signNonLa',       'artNonLaRack',    'marketWood',        'awningRedTex',   'med');
+  add('c_souvenir_sw',     -1.1, 48.0, 3.6, 2.2, 'left',  'craft',  'signGomSu',       'artGomSonMai',    'marketWood',        'awningGreenTex', 'med');
+  add('c_souvenir_se',      1.1, 48.0, 3.6, 2.2, 'right', 'produce','signSap906CaPhe', 'dryJarsTrayTex',  'marketWood',        'awningRedTex',   'med');
+  // Đảo Ẩm Thực Trung Tâm chia 2 ki-ốt lớn + 2 xe đẩy nhỏ ở 2 đầu (Z ∈ [67.8, 74.2])
+  add('food_island_center', 0.0, 69.4, 4.0, 2.8, 'front', 'food',   'signSap1044',     'artBunBoComTam',  'marketCeramicTile', 'awningRedTex',   'large');
+  add('c_food_back',        0.0, 72.5, 4.0, 2.8, 'back',  'food',   'signSap618ComTam','inoxGlassVitrineTex','marketCeramicTile','awningBlueTex','med');
+  add('c_mini_tra_1044',   -1.4, 24.4, 1.3, 1.3, 'left',  'food',   'signGanhTraDa',   'artCheSinhTo',    'marketWood',        'awningGreenTex', 'mini');
+  add('c_mini_banhtrang',   1.4, 24.4, 1.3, 1.3, 'right', 'food',   'signBanhTrang',   'inoxGlassVitrineTex','marketWood',       'awningRedTex',   'mini');
+  return list;
+})();
+
+var MARKET_STALL_AABBS = MARKET_STALLS.map(function(s) {
+  var wx = (s.faceSide === 'left' || s.faceSide === 'right') ? s.sd : s.sw;
+  var wz = (s.faceSide === 'left' || s.faceSide === 'right') ? s.sw : s.sd;
+  return {
+    id: s.id,
+    x1: Number((s.cx - wx * 0.5).toFixed(2)),
+    z1: Number((s.cz - wz * 0.5).toFixed(2)),
+    x2: Number((s.cx + wx * 0.5).toFixed(2)),
+    z2: Number((s.cz + wz * 0.5).toFixed(2))
+  };
+});
+
 function createMarketNpcs() {
-  // 56 NPCs chen chúc tấp nập xuyên suốt 108m chiều sâu (16 tiểu thương/đầu bếp, 8 thực khách ngồi, 32 khách đi bộ)
+  // 1.024 NPCs VÀO RA LIÊN TỤC 60FPS: 108 tiểu thương + 40 thực khách ngồi ăn + 560 dòng khách Cửa Nam ↔ Cửa Bắc + 316 khách dạo ngã tư sạp (QĐ 264)
   var npcs = [];
   var shirts = ['#E11D48', '#2563EB', '#16A34A', '#D97706', '#0EA5E9', '#9333EA', '#EA580C', '#0D9488'];
   var hairs  = ['#1C1917', '#292524', '#451A03', '#3F2E21'];
 
-  // 1. 16 Tiểu thương & Đầu bếp đứng tại các cụm sạp suốt Z = 6..98
-  var vendors = [
-    [-14.8, 7.5,  Math.PI * 0.5, 'waiter', '#E11D48', 'none'],
-    [-4.8,  6.5, -Math.PI * 0.5, 'waiter', '#0F172A', 'none'],
-    [ 4.8,  6.5,  Math.PI * 0.5, 'waiter', '#EA580C', 'none'],
-    [14.8,  7.5, -Math.PI * 0.5, 'waiter', '#15803D', 'none'],
-    [-14.8, 25.0, Math.PI * 0.5, 'waiter', '#DB2777', 'none'],
-    [14.8,  25.0,-Math.PI * 0.5, 'waiter', '#047857', 'none'],
-    [-0.2,  23.4, Math.PI,       'chef',   '#FFFFFF', 'bowl'],
-    [11.6,  18.0, 0,             'waiter', '#16A34A', 'tray'],
-    [-14.8, 44.0, Math.PI * 0.5, 'waiter', '#1D4ED8', 'none'],
-    [14.8,  44.0,-Math.PI * 0.5, 'waiter', '#78350F', 'none'],
-    [-5.4,  63.0, Math.PI * 0.5, 'chef',   '#FFFFFF', 'bowl'],
-    [-5.4,  71.0, Math.PI * 0.5, 'chef_noodle', '#FFFFFF', 'bowl'],
-    [ 5.4,  63.0,-Math.PI * 0.5, 'waiter', '#B45309', 'tray'],
-    [ 5.4,  71.0,-Math.PI * 0.5, 'waiter', '#065F46', 'tray'],
-    [-8.5,  83.0, 0,             'waiter', '#15803D', 'none'],
-    [ 8.5,  83.0, 0,             'waiter', '#0C4A6E', 'none']
-  ];
-  for (var vi = 0; vi < vendors.length; vi++) {
-    var vd = vendors[vi];
+  // 1. 108 Tiểu thương & Đầu bếp đứng quầy tại các sạp trong 120 sạp
+  for (var vi = 0; vi < 108; vi++) {
+    var s = MARKET_STALLS[vi % MARKET_STALLS.length];
+    var wx = (s.faceSide === 'left' || s.faceSide === 'right') ? s.sd : s.sw;
+    var wz = (s.faceSide === 'left' || s.faceSide === 'right') ? s.sw : s.sd;
+    var vx = s.cx, vz = s.cz, vyaw = 0;
+    if (s.faceSide === 'right') { vx = s.cx + wx * 0.5 + 0.52; vyaw = Math.PI * 0.5; }
+    else if (s.faceSide === 'left') { vx = s.cx - wx * 0.5 - 0.52; vyaw = -Math.PI * 0.5; }
+    else if (s.faceSide === 'front') { vz = s.cz - wz * 0.5 - 0.52; vyaw = Math.PI; }
+    else { vz = s.cz + wz * 0.5 + 0.52; vyaw = 0; }
+    var vrole = (s.kind === 'food') ? (vi % 2 === 0 ? 'chef' : 'chef_noodle') : 'waiter';
+    var vshirt = vrole === 'waiter' ? shirts[(vi * 3) % shirts.length] : '#FFFFFF';
+    var vprop = (s.kind === 'food') ? (vi % 2 === 0 ? 'bowl' : 'tray') : 'none';
     npcs.push({
-      id: 'mk_v_' + vi, x: vd[0], y: 0, z: vd[1], yaw: vd[2],
-      role: vd[3], shirt: vd[4], hair: hairs[vi % 4], carryProp: vd[5],
-      moving: false, seated: false, phase: vi * 0.5
+      id: 'mk_v_' + vi, x: vx, y: 0, z: vz, yaw: vyaw,
+      role: vrole, shirt: vshirt, hair: hairs[vi % 4], carryProp: vprop,
+      moving: false, seated: false, phase: (vi % 16) * 0.35
     });
   }
 
-  // 2. 8 Thực khách ngồi ăn tấp nập tại Sạp 1044 & Đại Khu Ẩm Thực
-  var eaters = [
-    [-1.15, 19.15, 0], [1.15, 19.15, 0],
-    [-5.4, 62.5, -Math.PI * 0.5], [-5.4, 71.5, -Math.PI * 0.5],
-    [ 5.4, 62.5,  Math.PI * 0.5], [ 5.4, 71.5,  Math.PI * 0.5],
-    [-1.6, 66.5, 0], [1.6, 66.5, 0]
-  ];
-  for (var ei = 0; ei < eaters.length; ei++) {
+  // 2. 40 Thực khách ngồi ghế đẩu ăn tấp nập (giữ nguyên chỗ 19.15m x=0.38/-0.38 cho chú Heo!)
+  var stoolsRef = createMarketStools();
+  var eatCount = 0;
+  for (var si = 0; si < stoolsRef.length && eatCount < 40; si++) {
+    if (si === 1 || si === 2) continue; // Chừa 2 ghế giữa Sạp 1044 cho chú Heo
+    var stSeat = stoolsRef[si];
     npcs.push({
-      id: 'mk_eat_' + ei, x: eaters[ei][0], y: 0, z: eaters[ei][1], yaw: eaters[ei][2],
-      role: 'customer', shirt: shirts[(ei + 2) % shirts.length], hair: hairs[ei % 4],
-      moving: false, seated: true, eating: true, phase: ei * 0.8
+      id: 'mk_eat_' + eatCount, x: stSeat.x, y: 0, z: stSeat.z, yaw: stSeat.yaw,
+      role: 'customer', shirt: shirts[(eatCount + 2) % shirts.length], hair: hairs[eatCount % 4],
+      moving: false, seated: true, eating: true, phase: (eatCount % 10) * 0.55
     });
+    eatCount++;
+  }
+  while (eatCount < 40) {
+    npcs.push({
+      id: 'mk_eat_' + eatCount, x: (eatCount % 2 === 0 ? -5.4 : 5.4), y: 0, z: 61.2 + (eatCount % 6) * 2.4,
+      yaw: (eatCount % 2 === 0 ? -Math.PI * 0.5 : Math.PI * 0.5),
+      role: 'customer', shirt: shirts[eatCount % shirts.length], hair: hairs[eatCount % 4],
+      moving: false, seated: true, eating: true, phase: eatCount * 0.4
+    });
+    eatCount++;
   }
 
-  // 3. 32 Khách đi bộ chen chúc dọc trục 108m & các ngã tư hành lang
-  for (var wi = 0; wi < 32; wi++) {
-    var laneX = (wi % 4 === 0) ? -2.2 : ((wi % 4 === 1) ? 2.2 : ((wi % 4 === 2) ? -12.6 : 12.6));
-    var zA = 4.0 + ((wi * 13) % 72);
-    var zB = Math.min(103.0, zA + 18.0 + (wi % 5) * 4.0);
-    var crossX = (wi % 2 === 0) ? laneX + 3.6 : laneX - 3.6;
+  // 3. 560 DÒNG NGƯỜI VÀO RA LIÊN TỤC 2 CHIỀU QUA CỬA NAM (Z = -6) ↔ CỬA BẮC (Z = 114)
+  var streamLanes = [-16.1, -15.3, -14.5, -11.5, -10.7, -4.8, -3.7, -2.9, 2.9, 3.7, 4.8, 10.7, 11.5, 14.5, 15.3, 16.1];
+  for (var wi = 0; wi < 560; wi++) {
+    var laneIdx = wi % streamLanes.length;
+    var baseX = streamLanes[laneIdx] + (((wi * 37) % 7) - 3) * 0.08;
+    var zPos = -5.5 + ((wi * 19.3) % 119.0);
+    var dir = (wi % 2 === 0) ? 1 : -1;
+    // Khi gần cửa trước/sau, thu gọn làn hướng về trung tâm cổng Cửa Nam/Bắc [-2.8, 2.8]
     npcs.push({
-      id: 'mk_walk_' + wi,
-      x: laneX, y: 0, z: (wi % 2 === 0) ? zA : zB, yaw: (wi % 2 === 0) ? 0 : Math.PI,
+      id: 'mk_stream_' + wi,
+      x: baseX, y: 0, z: zPos, yaw: dir > 0 ? 0 : Math.PI,
       role: 'customer', shirt: shirts[wi % shirts.length], hair: hairs[(wi + 1) % 4],
-      moving: true, seated: false, phase: wi * 0.43, stepIdx: 0,
-      pts: [
-        { x: laneX, z: zA },
-        { x: laneX, z: zB },
-        { x: Math.max(-22.0, Math.min(22.0, crossX)), z: zB },
-        { x: Math.max(-22.0, Math.min(22.0, crossX)), z: zA }
-      ]
+      moving: true, seated: false, stream: true, dir: dir,
+      baseX: baseX, speed: 1.15 + (wi % 5) * 0.22,
+      phase: (wi % 17) * 0.37
+    });
+  }
+
+  // 4. 316 KHÁCH DẠO CHỢ RẼ NGANG QUA LẠI CÁC NGÃ TƯ HÀNG QUÁN
+  var crossZ = [18.0, 36.6, 56.8, 81.2, 103.6];
+  for (var ci = 0; ci < 316; ci++) {
+    var cz = crossZ[ci % crossZ.length] + ((ci % 3) - 1) * 0.45;
+    var xSpan = 38.0;
+    var cxPos = -18.5 + ((ci * 23.7) % xSpan);
+    var cdir = (ci % 2 === 0) ? 1 : -1;
+    npcs.push({
+      id: 'mk_browse_' + ci,
+      x: cxPos, y: 0, z: cz, yaw: cdir > 0 ? Math.PI * 0.5 : -Math.PI * 0.5,
+      role: 'customer', shirt: shirts[(ci + 3) % shirts.length], hair: hairs[(ci + 2) % 4],
+      moving: true, seated: false, crossLoop: true, dir: cdir,
+      baseZ: cz, speed: 0.95 + (ci % 4) * 0.18,
+      phase: (ci % 13) * 0.48
     });
   }
   return npcs;
@@ -3649,9 +3992,9 @@ function createMarketTpsState() {
     },
     stools: stools,
     npcs: npcs,
-    southPeople: npcs.slice(0, 16),
-    foodPeople: npcs.slice(16, 36),
-    fruitPeople: npcs.slice(36, 56),
+    southPeople: npcs.slice(0, 20),
+    foodPeople: npcs.slice(20, 44),
+    fruitPeople: npcs.slice(44, 68),
     traffic: traffic,
     backVehicles: backVehicles,
     southGateOpen: 0.0,
@@ -3661,57 +4004,11 @@ function createMarketTpsState() {
     exiting: false,
     onZoneChanged: null,
     ripples: [],
-    toast: 'Chợ Bến Thành 48×108m · Tấp nập 56 người! Chỉ có 2 lối ra Trước (Sông Bạch Đằng) & Sau (Lê Thánh Tôn) 🏪',
-    toastUntil: 5.0,
+    toast: 'Chợ Bến Thành 120 Sạp Chi Tiết · 1.024 Người Vào Ra Liên Tục Cửa Nam ↔ Cửa Bắc! 🏪',
+    toastUntil: 5.2,
     t: 0
   };
 }
-
-var MARKET_STALL_AABBS = [
-  // Dải 1 (Z: 3..18): Cửa Nam Thời Trang, Thể Thao Adidas/Nike, Giày, Túi, Vải Áo Dài
-  { id: 'ao_dai_huong_trinh', x1: -21.6, z1:  3.0, x2: -16.5, z2: 12.5 },
-  { id: 'saigon_tees',        x1: -21.6, z1: 13.6, x2: -16.5, z2: 18.2 },
-  { id: 'adidas_stall',       x1:  -9.2, z1:  3.5, x2:  -5.6, z2:  9.5 },
-  { id: 'shoes_bags_west',    x1:  -9.2, z1: 10.6, x2:  -5.6, z2: 14.2 },
-  { id: 'nike_stall',         x1:   5.6, z1:  3.5, x2:   9.2, z2:  9.5 },
-  { id: 'bags_watches_east',  x1:   5.6, z1: 10.6, x2:   9.2, z2: 14.2 },
-  { id: 'lien_sai_gon_823',   x1:  16.5, z1:  3.0, x2:  21.6, z2: 12.5 },
-  { id: 'balo_hats_east',     x1:  16.5, z1: 13.6, x2:  21.6, z2: 18.2 },
-  // Dải 2 (Z: 18.8..36): Sạp 1044, Đảo 1029 Ngọc Hảo, Vải Sợi & May Sẵn
-  { id: 'sap_1044',           x1: -1.75, z1: 19.7, x2:  1.75, z2: 22.9 },
-  { id: 'ngoc_hao_1029',      x1:  9.95, z1: 18.8, x2: 13.25, z2: 22.0 },
-  { id: 'fabric_silk_w1',     x1: -21.6, z1: 20.5, x2: -16.5, z2: 31.5 },
-  { id: 'jackets_jogger_w2',  x1:  -9.5, z1: 25.5, x2:  -5.8, z2: 34.0 },
-  { id: 'dresses_shirts_e2',  x1:   5.4, z1: 25.5, x2:   9.2, z2: 34.0 },
-  { id: 'coffee_chon_e1',     x1:  16.5, z1: 20.5, x2:  21.6, z2: 31.5 },
-  // Dải 3 (Z: 38..56): Mỹ Nghệ Tây & Đồ Khô Đông & Đảo Lưu Niệm Trung Tâm
-  { id: 'gom_su_son_mai',     x1: -21.6, z1: 38.0, x2: -16.5, z2: 47.0 },
-  { id: 'non_la_lantern',     x1: -21.6, z1: 48.2, x2: -16.5, z2: 56.0 },
-  { id: 'rattan_wood_craft',  x1: -11.5, z1: 40.0, x2:  -6.5, z2: 51.0 },
-  { id: 'central_souvenir',   x1:  -2.5, z1: 42.0, x2:   2.5, z2: 50.0 },
-  { id: 'tea_spices_e',       x1:   6.5, z1: 40.0, x2:  11.5, z2: 51.0 },
-  { id: 'dried_fruits_e',     x1:  16.5, z1: 38.0, x2:  21.6, z2: 47.0 },
-  { id: 'seafood_dry_e',      x1:  16.5, z1: 48.2, x2:  21.6, z2: 56.0 },
-  // Dải 4 (Z: 58..80): Đại Khu Ẩm Thực Toàn Bộ Món Việt Nam (12 cụm quầy + bàn ăn)
-  { id: 'pho_hutieu_fc',      x1: -11.5, z1: 59.0, x2:  -6.8, z2: 65.5 },
-  { id: 'bunbo_mam_fc',       x1: -11.5, z1: 68.0, x2:  -6.8, z2: 75.5 },
-  { id: 'banh_cuon_50k_fc',   x1: -21.6, z1: 59.5, x2: -16.5, z2: 67.5 },
-  { id: 'banh_beo_20k_fc',    x1: -21.6, z1: 69.0, x2: -16.5, z2: 77.0 },
-  { id: 'com_tam_suon_fc',    x1:   6.8, z1: 59.0, x2:  11.5, z2: 65.5 },
-  { id: 'banhxeo_banhmi_fc',  x1:   6.8, z1: 68.0, x2:  11.5, z2: 75.5 },
-  { id: 'che_3_mien_fc',      x1:  16.5, z1: 59.5, x2:  21.6, z2: 67.5 },
-  { id: 'sinhto_nuocmia_fc',  x1:  16.5, z1: 69.0, x2:  21.6, z2: 77.0 },
-  { id: 'food_island_center', x1:  -2.2, z1: 67.5, x2:   2.2, z2: 74.5 },
-  // Dải 5 (Z: 82..103): Khu Trái Cây Nhiệt Đới Đủ Loại, Hoa Tươi & Hải Sản Tươi Sống Cửa Bắc
-  { id: 'tropical_w1',        x1: -11.5, z1: 83.5, x2:  -5.5, z2: 92.5 },
-  { id: 'tropical_e1',        x1:   5.5, z1: 83.5, x2:  11.5, z2: 92.5 },
-  { id: 'flowers_west_n',     x1: -21.6, z1: 83.5, x2: -16.5, z2: 93.5 },
-  { id: 'seafood_east_n',     x1:  16.5, z1: 83.5, x2:  21.6, z2: 93.5 },
-  { id: 'meat_veg_w2',        x1: -21.6, z1: 95.0, x2: -16.5, z2: 102.0 },
-  { id: 'durian_mango_w',     x1: -11.5, z1: 95.5, x2:  -6.2, z2: 102.0 },
-  { id: 'juice_coconut_e',    x1:   6.2, z1: 95.5, x2:  11.5, z2: 102.0 },
-  { id: 'live_fish_e2',       x1:  16.5, z1: 95.0, x2:  21.6, z2: 102.0 }
-];
 
 function clampMarketWalkPos(st, x, z) {
   var nx = Math.max(-23.4, Math.min(23.4, x));
@@ -3753,8 +4050,8 @@ function routeAroundMarketObstacles(startPt, endPt) {
   var out = [];
   var cur = startPt;
   var obs = MARKET_STALL_AABBS;
-  for (var iter = 0; iter < 8; iter++) {
-    var hitBox = null, pad = 0.28;
+  for (var iter = 0; iter < 12; iter++) {
+    var hitBox = null, pad = 0.22;
     for (var i = 0; i < obs.length; i++) {
       if (marketSegHitsBox(cur.x, cur.z, endPt.x, endPt.z, obs[i], pad)) {
         hitBox = obs[i];
@@ -3763,19 +4060,19 @@ function routeAroundMarketObstacles(startPt, endPt) {
     }
     if (!hitBox) break;
     var cands = [
-      { x: hitBox.x1 - 0.52, z: hitBox.z1 - 0.52, y: 0 },
-      { x: hitBox.x2 + 0.52, z: hitBox.z1 - 0.52, y: 0 },
-      { x: hitBox.x1 - 0.52, z: hitBox.z2 + 0.52, y: 0 },
-      { x: hitBox.x2 + 0.52, z: hitBox.z2 + 0.52, y: 0 }
+      { x: hitBox.x1 - 0.42, z: hitBox.z1 - 0.42, y: 0 },
+      { x: hitBox.x2 + 0.42, z: hitBox.z1 - 0.42, y: 0 },
+      { x: hitBox.x1 - 0.42, z: hitBox.z2 + 0.42, y: 0 },
+      { x: hitBox.x2 + 0.42, z: hitBox.z2 + 0.42, y: 0 }
     ];
     var best = null, bestScore = 99999;
     for (var ci = 0; ci < cands.length; ci++) {
       var cp = cands[ci];
       if (cp.x < -23.2 || cp.x > 23.2 || cp.z < 0.8 || cp.z > 107.2) continue;
-      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.20) continue;
+      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.18) continue;
       var blocked = false;
       for (var j = 0; j < obs.length; j++) {
-        if (marketSegHitsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.16)) { blocked = true; break; }
+        if (marketSegHitsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.14)) { blocked = true; break; }
       }
       if (blocked) continue;
       var stillHits = marketSegHitsBox(cp.x, cp.z, endPt.x, endPt.z, hitBox, pad) ? 40 : 0;
@@ -3853,18 +4150,34 @@ function stepMarketNpcs(st, dt) {
   if (!st.npcs) return;
   for (var i = 0; i < st.npcs.length; i++) {
     var n = st.npcs[i];
-    if (!n.pts || !n.pts.length) continue;
-    var tgt = n.pts[(n.stepIdx + 1) % n.pts.length];
-    var dx = tgt.x - n.x, dz = tgt.z - n.z;
-    var d = Math.hypot(dx, dz);
-    if (d < 0.14) {
-      n.x = tgt.x; n.z = tgt.z;
-      n.stepIdx = (n.stepIdx + 1) % n.pts.length;
-    } else {
-      var spd = Math.min(d, (1.25 + (i % 3) * 0.18) * dt);
-      n.x += (dx / d) * spd;
-      n.z += (dz / d) * spd;
-      n.yaw = Math.atan2(dx, dz);
+    if (n.stream) {
+      n.z += n.dir * n.speed * dt;
+      if (n.dir > 0 && n.z > 114.0) n.z = -5.5;
+      else if (n.dir < 0 && n.z < -6.0) n.z = 113.5;
+      var edgeFrac = (n.z < 4.0) ? Math.min(1, Math.max(0, (4.0 - n.z) / 4.2))
+        : ((n.z > 104.0) ? Math.min(1, Math.max(0, (n.z - 104.0) / 4.2)) : 0);
+      var gateX = Math.max(-2.6, Math.min(2.6, n.baseX));
+      n.x = n.baseX * (1 - edgeFrac * 0.85) + gateX * (edgeFrac * 0.85) + Math.sin(st.t * 1.4 + n.phase) * 0.14;
+      n.yaw = n.dir > 0 ? 0 : Math.PI;
+    } else if (n.crossLoop) {
+      n.x += n.dir * n.speed * dt;
+      if (n.dir > 0 && n.x > 17.4) n.dir = -1;
+      else if (n.dir < 0 && n.x < -17.4) n.dir = 1;
+      n.z = n.baseZ + Math.sin(st.t * 1.1 + n.phase) * 0.22;
+      n.yaw = n.dir > 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+    } else if (n.pts && n.pts.length) {
+      var tgt = n.pts[(n.stepIdx + 1) % n.pts.length];
+      var dx = tgt.x - n.x, dz = tgt.z - n.z;
+      var d = Math.hypot(dx, dz);
+      if (d < 0.14) {
+        n.x = tgt.x; n.z = tgt.z;
+        n.stepIdx = (n.stepIdx + 1) % n.pts.length;
+      } else {
+        var spd = Math.min(d, (1.25 + (i % 3) * 0.18) * dt);
+        n.x += (dx / d) * spd;
+        n.z += (dz / d) * spd;
+        n.yaw = Math.atan2(dx, dz);
+      }
     }
   }
 }
@@ -4261,90 +4574,209 @@ function renderMarketWebglScene(wgl, cam, st, W, H) {
     dm('quad', 'signCuaBac', 0.0, 4.35, 107.94, 0, Math.PI, 0, 6.2, 1.15, 1, { tint: [1,1,1,1] });
   }
 
-  /* ---------------- C. CÁC CỤM SẠP HÀNG SUỐT 108M (DISTANCE CULLED 32M GIỮ 60FPS) ---------------- */
-  function drawStallBlock(x, z, w, d, wallTex, signTex, bodyTex, faceSide) {
-    if (!inRangeZ(z - d * 0.5, z + d * 0.5, 32)) return;
-    dm('box', bodyTex || 'marketWood', x, 0.44, z, 0, 0, 0, w, 0.88, d, { tint: [1,1,1,1], us: 2, vs: 1 });
-    var ry = faceSide === 'left' ? -Math.PI * 0.5 : (faceSide === 'right' ? Math.PI * 0.5 : (faceSide === 'back' ? Math.PI : 0));
-    var ox = faceSide === 'left' ? -w * 0.52 : (faceSide === 'right' ? w * 0.52 : 0);
-    var oz = faceSide === 'front' ? -d * 0.52 : (faceSide === 'back' ? d * 0.52 : 0);
-    var span = (faceSide === 'left' || faceSide === 'right') ? d * 0.92 : w * 0.92;
-    if (signTex) dm('quad', signTex, x + ox, 2.95, z + oz, 0, ry, 0, span, 0.72, 1, { tint: [1,1,1,1] });
-    if (wallTex) dm('quad', wallTex, x + ox, 1.68, z + oz, 0, ry, 0, span * 0.96, 1.48, 1, { tint: [1,1,1,1] });
+  /* ---------------- C. 120 SẠP & TỦ HÀNG 3D ĐA BỘ PHẬN SẮC CẠNH SUỐT 108M (LOD 2 TẦNG 60FPS — QĐ 264) ---------------- */
+  function dLoc(s, cR, sR, ry, mesh, tex, lx, ly, lz, rrx, rry, rrz, sx, sy, sz, opts) {
+    dm(mesh, tex, s.cx + lx * cR + lz * sR, ly, s.cz - lx * sR + lz * cR, rrx || 0, ry + (rry || 0), rrz || 0, sx, sy, sz, opts);
   }
 
-  // Dải 1 & 2 (Z: 3..36): Thời Trang, Adidas, Nike, Giày, Túi, Hương Trinh 415, Liên Sài Gòn 823, Sạp 1044, Đảo 1029
-  drawStallBlock(-19.05, 7.75, 5.0, 9.4, 'artAoDaiFabric',  'signHuongTrinh', 'marketWood', 'right');
-  drawStallBlock(-19.05, 15.9, 5.0, 4.4, 'artSaigonTees',   'signSaigonTees', 'marketWood', 'right');
-  drawStallBlock(-7.4,   6.5,  3.5, 5.8, 'artAdidasMarket', 'signAdidasMarket', 'marketWood', 'right');
-  drawStallBlock(-7.4,  12.4,  3.5, 3.4, 'artShoesBags',    'signShoesBags',  'marketWood', 'right');
-  drawStallBlock( 7.4,   6.5,  3.5, 5.8, 'artNikeMarket',   'signNikeMarket', 'marketWood', 'left');
-  drawStallBlock( 7.4,  12.4,  3.5, 3.4, 'artShoesBags',    'signShoesBags',  'marketWood', 'left');
-  drawStallBlock( 19.05, 7.75, 5.0, 9.4, 'artLienTeaShelves','signLienSaiGon','marketWood', 'left');
-  drawStallBlock( 19.05, 15.9, 5.0, 4.4, 'artCoffeeSpices', 'signCoffeeSpices','marketWood','left');
-
-  // Dải 2 (Z: 18..36): Sạp 1044 trung tâm + Đảo 1029 Ngọc Hảo + Dãy vải sợi
-  if (inRangeZ(18, 36, 32)) {
-    dm('quad', 'signKhuAnUong', 0.0, 4.05, 19.0, 0, 0, 0, 5.0, 0.95, 1, { tint: [1,1,1,1] });
-    dm('box', 'marketCeramicTile', 0, 0.46, 21.3, 0, 0, 0, 3.4, 0.92, 3.0, { tint: [1,1,1,1], us: 2, vs: 1 });
-    dm('box', 'white', 0, 0.96, 21.3, 0, 0, 0, 3.5, 0.08, 3.1, { tint: [0.88, 0.91, 0.94, 1], specPow: 64 });
-    dm('quad', 'signSap1044', 0, 2.45, 22.95, 0, Math.PI, 0, 3.6, 1.10, 1, { tint: [1,1,1,1] });
-    if (nearCam(0, 21.3)) {
-      drawMarketPropPhoPotWebgl(wgl, -0.85, 1.0, 20.9);
-      drawMarketPropPhoPotWebgl(wgl, -0.15, 1.0, 21.3);
-      drawMarketPropCoconutClusterWebgl(wgl, 1.05, 1.0, 20.6);
-      drawMarketPropBanhBeoTrayWebgl(wgl, 0.10, 1.0, 20.1);
+  function drawStallOverheadStructure(s, cR, sR, ry, near, frameCol, poleH) {
+    var sw = s.sw, sd = s.sd, hw = sw * 0.5, hd = sd * 0.5;
+    // 2 Cột khung thép mảnh mặt tiền + xà ngang đỉnh (bám cạnh sắc nét)
+    dLoc(s, cR, sR, ry, 'box', 'white', -hw + 0.06, poleH * 0.5, hd - 0.06, 0, 0, 0, 0.07, poleH, 0.07, { tint: frameCol });
+    dLoc(s, cR, sR, ry, 'box', 'white',  hw - 0.06, poleH * 0.5, hd - 0.06, 0, 0, 0, 0.07, poleH, 0.07, { tint: frameCol });
+    dLoc(s, cR, sR, ry, 'box', 'white', 0, poleH - 0.04, hd - 0.06, 0, 0, 0, sw, 0.08, 0.07, { tint: frameCol });
+    // Mái bạt sọc chợ truyền thống nghiêng 16° nhô ra lối đi + biển hiệu hộp đèn
+    dLoc(s, cR, sR, ry, 'box', s.awningTex || 'awningRedTex', 0, poleH + 0.06, 0.14, 0.28, 0, 0, sw + 0.14, 0.06, sd * 0.72 + 0.35, { tint: [1,1,1,1], us: 2, vs: 1 });
+    if (s.signTex) {
+      dLoc(s, cR, sR, ry, 'box', 'white', 0, poleH + 0.24, hd + 0.06, 0, 0, 0, sw * 0.90, 0.48, 0.06, { tint: [0.16, 0.12, 0.10, 1] });
+      dLoc(s, cR, sR, ry, 'quad', s.signTex, 0, poleH + 0.24, hd + 0.10, 0, 0, 0, sw * 0.88, 0.44, 1, { tint: [1,1,1,1] });
     }
-    dm('box', 'marketWood', 11.6, 0.42, 20.4, 0, 0, 0, 3.2, 0.84, 3.0, { tint: [0.22, 0.58, 0.28, 1] });
-    dm('box', 'artFruitDisplay', 11.6, 0.94, 20.4, 0, 0, 0, 2.7, 0.20, 2.4, { tint: [1,1,1,1] });
-    dm('quad', 'signNgocHao1029', 11.6, 2.65, 20.4, 0, 0, 0, 3.4, 0.72, 1, { tint: [1,1,1,1] });
-    drawStallBlock(-19.05, 26.0, 5.0, 10.6, 'artAoDaiFabric',  'signHuongTrinh',  'marketWood', 'right');
-    drawStallBlock(-7.65,  29.8, 3.6,  8.2, 'artAdidasMarket', 'signAdidasMarket','marketWood', 'right');
-    drawStallBlock( 7.3,   29.8, 3.6,  8.2, 'artNikeMarket',   'signNikeMarket',  'marketWood', 'left');
-    drawStallBlock( 19.05, 26.0, 5.0, 10.6, 'artCoffeeSpices', 'signCoffeeSpices','marketWood', 'left');
-  }
-
-  // Dải 3 (Z: 38..56): Khu Mỹ Nghệ Tây, Đảo Lưu Niệm Trung Tâm & Đồ Khô Đông
-  drawStallBlock(-19.05, 42.5, 5.0, 8.8, 'artGomSonMai',        'signGomSu',       'marketWood', 'right');
-  drawStallBlock(-19.05, 52.1, 5.0, 7.6, 'artNonLaRack',        'signNonLa',       'marketWood', 'right');
-  drawStallBlock(-9.0,   45.5, 4.8, 10.6,'artHandicraftRattan', 'signCuaTay',      'marketWood', 'right');
-  drawStallBlock( 0.0,   46.0, 4.8, 7.8, 'artSaigonTees',       'signSaigonTees',  'marketWood', 'front');
-  drawStallBlock( 9.0,   45.5, 4.8, 10.6,'artLienTeaShelves',   'signLienSaiGon',  'marketWood', 'left');
-  drawStallBlock( 19.05, 42.5, 5.0, 8.8, 'artCoffeeSpices',     'signCuaDong',     'marketWood', 'left');
-  drawStallBlock( 19.05, 52.1, 5.0, 7.6, 'artCoffeeSpices',     'signCoffeeSpices','marketWood', 'left');
-
-  // Dải 4 (Z: 58..80): Đại Khu Ẩm Thực Toàn Bộ Món Ăn Việt Nam 2 Dãy Sầm Uất
-  drawStallBlock(-9.15,  62.2, 4.5, 6.2, 'artPhoHuTieu',    'signPhoHuTieu',    'marketCeramicTile', 'right');
-  drawStallBlock(-9.15,  71.7, 4.5, 7.2, 'artBunBoComTam',  'signBunBoComTam',  'marketCeramicTile', 'right');
-  drawStallBlock(-19.05, 63.5, 5.0, 7.8, 'artBanhCuonWall', 'signBanhCuon50k',  'marketCeramicTile', 'right');
-  drawStallBlock(-19.05, 73.0, 5.0, 7.8, 'artBanhBeoWall',  'signBanhBeo20k',   'marketWood',        'right');
-  drawStallBlock( 9.15,  62.2, 4.5, 6.2, 'artBanhXeoBanhMi','signBanhXeoBanhMi','marketCeramicTile', 'left');
-  drawStallBlock( 9.15,  71.7, 4.5, 7.2, 'artCheSinhTo',    'signCheSinhTo',    'marketCeramicTile', 'left');
-  drawStallBlock( 19.05, 63.5, 5.0, 7.8, 'artCheSinhTo',    'signCheSinhTo',    'marketWood',        'left');
-  drawStallBlock( 19.05, 73.0, 5.0, 7.8, 'artPhoHuTieu',    'signPhoHuTieu',    'marketCeramicTile', 'left');
-  drawStallBlock( 0.0,   71.0, 4.2, 6.8, 'artBunBoComTam',  'signSap1044',      'marketCeramicTile', 'front');
-
-  // Dải 5 (Z: 82..103): Khu Trái Cây Nhiệt Đới 3D Khổng Lồ, Hoa Tươi & Hải Sản Tươi Sống Cửa Bắc
-  drawStallBlock(-8.5,   88.0, 5.8, 8.8, 'artTropicalFruits','signNgocHao1029',  'marketWood', 'right');
-  drawStallBlock( 8.5,   88.0, 5.8, 8.8, 'artTropicalFruits','signNgocHao1029',  'marketWood', 'left');
-  drawStallBlock(-19.05, 88.5, 5.0, 9.6, 'artFreshFlowers',  'signFreshFlowers', 'marketWood', 'right');
-  drawStallBlock( 19.05, 88.5, 5.0, 9.6, 'artWetSeafood',    'signWetSeafood',   'marketCeramicTile', 'left');
-  drawStallBlock(-19.05, 98.5, 5.0, 6.8, 'artWetSeafood',    'signWetSeafood',   'marketCeramicTile', 'right');
-  drawStallBlock(-8.85,  98.7, 5.2, 6.2, 'artFruitDisplay',  'signNgocHao1029',  'marketWood', 'right');
-  drawStallBlock( 8.85,  98.7, 5.2, 6.2, 'artCheSinhTo',     'signCheSinhTo',    'marketWood', 'left');
-  drawStallBlock( 19.05, 98.5, 5.0, 6.8, 'artFreshFlowers',  'signFreshFlowers', 'marketWood', 'left');
-
-  if (nearCam(-8.5, 88.0)) {
-    var tCols = [[0.65, 0.42, 0.06, 1], [0.50, 0.14, 0.68, 1], [0.88, 0.12, 0.18, 1], [0.98, 0.80, 0.08, 1], [0.16, 0.72, 0.32, 1]];
-    for (var tfi = 0; tfi < 5; tfi++) {
-      dm('sphere', 'white', -9.8 + tfi * 0.65, 1.08, 87.5, 0, 0, 0, 0.30, 0.26, 0.30, { tint: tCols[tfi] });
+    if (near && s.sizeTier !== 'mini') {
+      dLoc(s, cR, sR, ry, 'sphere', 'white', -hw * 0.45, poleH - 0.14, hd + 0.18, 0, 0, 0, 0.10, 0.10, 0.10, { tint: [1.0, 0.92, 0.58, 1], emissive: 1.4 });
+      dLoc(s, cR, sR, ry, 'sphere', 'white',  hw * 0.45, poleH - 0.14, hd + 0.18, 0, 0, 0, 0.10, 0.10, 0.10, { tint: [1.0, 0.92, 0.58, 1], emissive: 1.4 });
     }
   }
 
-  // 10 Ghế đẩu inox & món ăn khi ngồi
+  // LOẠI A: Xe Đẩy / Quầy Tủ Kính Inox Ẩm Thực (chân thép, toe-kick, mặt Inox nhô mép, tủ kính 2 tầng, nồi khói & chồng tô)
+  function drawFoodCartVitrineStall3D(s, cR, sR, ry, t, near) {
+    var sw = s.sw, sd = s.sd, hd = sd * 0.5, hw = sw * 0.5;
+    // Chân đế thụt lùi & 4 chân trụ sắc cạnh + thân quầy gạch men viền inox
+    dLoc(s, cR, sR, ry, 'box', 'white', 0, 0.06, 0, 0, 0, 0, sw - 0.16, 0.12, sd - 0.16, { tint: [0.20, 0.24, 0.28, 1] });
+    dLoc(s, cR, sR, ry, 'box', s.bodyTex || 'marketCeramicTile', 0, 0.48, 0, 0, 0, 0, sw - 0.06, 0.72, sd - 0.08, { tint: [1,1,1,1], us: 2, vs: 1 });
+    // Mặt bàn Inox xước nhô mép 0.12m (overhang counter lip)
+    dLoc(s, cR, sR, ry, 'box', 'marketInoxTex', 0, 0.87, 0.05, 0, 0, 0, sw + 0.10, 0.07, sd + 0.08, { tint: [1,1,1,1], specPow: 96 });
+    // Tủ kính trưng bày nửa trái (khung nhôm 2 tầng + vách kính + khay đồ ăn bên trong)
+    var gx = -hw * 0.28, gw = sw * 0.44, gd = Math.min(0.68, sd * 0.36), gz = hd - gd * 0.5 - 0.08;
+    dLoc(s, cR, sR, ry, 'box', 'inoxGlassVitrineTex', gx, 1.30, gz, 0, 0, 0, gw, 0.80, gd, { tint: [1,1,1,1] });
+    if (near) {
+      dLoc(s, cR, sR, ry, 'box', 'marketInoxTex', gx - gw * 0.48, 1.30, gz + gd * 0.48, 0, 0, 0, 0.04, 0.82, 0.04, { tint: [0.85, 0.90, 0.95, 1], specPow: 96 });
+      dLoc(s, cR, sR, ry, 'box', 'marketInoxTex', gx + gw * 0.48, 1.30, gz + gd * 0.48, 0, 0, 0, 0.04, 0.82, 0.04, { tint: [0.85, 0.90, 0.95, 1], specPow: 96 });
+      dLoc(s, cR, sR, ry, 'box', 'marketInoxTex', gx, 1.71, gz, 0, 0, 0, gw + 0.04, 0.04, gd + 0.04, { tint: [0.90, 0.94, 0.98, 1], specPow: 96 });
+      // Nồi nước lèo Inox + chồng tô sứ + lọ gia vị trên nửa mặt bàn phải
+      var px = hw * 0.34, pz = hd - 0.34;
+      dLoc(s, cR, sR, ry, 'cyl', 'marketInoxTex', px, 1.12, pz, 0, 0, 0, 0.44, 0.42, 0.44, { tint: [0.86, 0.90, 0.95, 1], specPow: 96 });
+      dLoc(s, cR, sR, ry, 'cyl', 'white', px, 1.34, pz, 0, 0, 0, 0.38, 0.02, 0.38, { tint: [0.92, 0.56, 0.14, 1] });
+      dLoc(s, cR, sR, ry, 'cup', 'white', px - 0.42, 0.99, pz, 0, 0, 0, 0.18, 0.16, 0.18, { tint: [0.98, 0.98, 0.97, 1] });
+      dLoc(s, cR, sR, ry, 'cyl', 'white', px + 0.36, 0.98, pz, 0, 0, 0, 0.12, 0.14, 0.12, { tint: [0.92, 0.22, 0.18, 1] });
+      if (s.wallTex) dLoc(s, cR, sR, ry, 'quad', s.wallTex, 0, 1.62, -hd + 0.12, 0, 0, 0, sw * 0.84, 1.10, 1, { tint: [1,1,1,1] });
+    }
+    drawStallOverheadStructure(s, cR, sR, ry, near, [0.15, 0.34, 0.54, 1], 2.55);
+  }
+
+  // LOẠI B: Ki-ốt Vải Vóc & Áo Dài (quầy gỗ chỉ viền, tủ ô vải cuộn nhiều màu, sào treo Áo Dài 3D rủ & cuộn vải dựng chéo)
+  function drawFabricAoDaiBooth3D(s, cR, sR, ry, near) {
+    var sw = s.sw, sd = s.sd, hd = sd * 0.5, hw = sw * 0.5;
+    // Bệ gỗ thụt chân + thân tủ có thanh nẹp chỉ viền + mặt bàn nhô mép gỗ bóng
+    dLoc(s, cR, sR, ry, 'box', 'white', 0, 0.06, 0, 0, 0, 0, sw - 0.14, 0.12, sd - 0.14, { tint: [0.22, 0.12, 0.06, 1] });
+    dLoc(s, cR, sR, ry, 'box', 'marketWood', 0, 0.45, 0, 0, 0, 0, sw - 0.04, 0.68, sd - 0.06, { tint: [1,1,1,1], us: 2, vs: 1 });
+    dLoc(s, cR, sR, ry, 'box', 'marketWood', 0, 0.82, 0.05, 0, 0, 0, sw + 0.10, 0.07, sd + 0.08, { tint: [1.14, 1.06, 0.96, 1] });
+    // Tủ gỗ cao sau lưng chứa 4x4 ô cuộn vải lụa
+    dLoc(s, cR, sR, ry, 'box', 'marketWood', 0, 1.48, -hd + 0.24, 0, 0, 0, sw - 0.08, 1.38, 0.44, { tint: [0.92, 0.86, 0.78, 1] });
+    dLoc(s, cR, sR, ry, 'quad', s.wallTex || 'fabricBoltsShelfTex', 0, 1.50, -hd + 0.48, 0, 0, 0, sw * 0.88, 1.24, 1, { tint: [1,1,1,1] });
+    if (near) {
+      // Sào Inox treo Áo Dài / Áo Lụa rủ đa màu phía trước trên cao
+      dLoc(s, cR, sR, ry, 'cyl', 'marketInoxTex', 0, 2.22, hd - 0.22, 0, 0, Math.PI * 0.5, 0.03, sw * 0.82, 0.03, { tint: [0.92, 0.95, 0.98, 1], specPow: 96 });
+      var dressCols = [[0.86, 0.12, 0.24, 1], [0.96, 0.72, 0.12, 1], [0.12, 0.58, 0.52, 1], [0.22, 0.42, 0.88, 1]];
+      var hangN = s.sizeTier === 'mini' ? 2 : 4;
+      for (var hi = 0; hi < hangN; hi++) {
+        var hx = (hi - (hangN - 1) * 0.5) * (sw * 0.20);
+        dLoc(s, cR, sR, ry, 'box', 'white', hx, 1.88, hd - 0.22, 0, 0, 0, 0.24, 0.62, 0.08, { tint: dressCols[hi % dressCols.length] });
+      }
+      // 3 cuộn vải trụ đứng/nằm bày trên mặt quầy gỗ
+      var boltCols = [[0.92, 0.18, 0.44, 1], [0.96, 0.76, 0.14, 1], [0.14, 0.64, 0.54, 1]];
+      for (var bi = 0; bi < 3; bi++) {
+        dLoc(s, cR, sR, ry, 'cyl', 'white', -hw * 0.45 + bi * 0.34, 0.94, hd - 0.22, Math.PI * 0.5, 0, 0, 0.14, 0.52, 0.14, { tint: boltCols[bi] });
+      }
+    }
+    drawStallOverheadStructure(s, cR, sR, ry, near, [0.46, 0.22, 0.12, 1], 2.58);
+  }
+
+  // LOẠI C: Gian Thời Trang Adidas / Nike / Giày Túi (kệ giày nghiêng 3 tầng, sào chữ T treo áo, hộp giày xếp chồng)
+  function drawFashionSneakerBoutiqueStall3D(s, cR, sR, ry, near) {
+    var sw = s.sw, sd = s.sd, hd = sd * 0.5, hw = sw * 0.5;
+    dLoc(s, cR, sR, ry, 'box', 'white', 0, 0.05, 0, 0, 0, 0, sw - 0.12, 0.10, sd - 0.12, { tint: [0.10, 0.12, 0.16, 1] });
+    dLoc(s, cR, sR, ry, 'box', s.bodyTex || 'marketWood', 0, 0.42, 0, 0, 0, 0, sw - 0.04, 0.64, sd - 0.06, { tint: [0.24, 0.26, 0.32, 1] });
+    dLoc(s, cR, sR, ry, 'box', 'white', 0, 0.77, 0.05, 0, 0, 0, sw + 0.08, 0.06, sd + 0.06, { tint: [0.92, 0.94, 0.96, 1], specPow: 64 });
+    // Vách bảng hàng LED sau lưng
+    dLoc(s, cR, sR, ry, 'box', 'white', 0, 1.54, -hd + 0.20, 0, 0, 0, sw - 0.10, 1.48, 0.34, { tint: [0.12, 0.14, 0.18, 1] });
+    if (s.wallTex) dLoc(s, cR, sR, ry, 'quad', s.wallTex, 0, 1.54, -hd + 0.39, 0, 0, 0, sw * 0.88, 1.32, 1, { tint: [1,1,1,1] });
+    if (near) {
+      // Kệ bậc trưng bày giày & túi xách 2 tầng + hộp giày nhiều màu
+      dLoc(s, cR, sR, ry, 'box', 'white', -hw * 0.32, 0.92, hd - 0.30, 0, 0, 0, sw * 0.40, 0.24, 0.44, { tint: [0.16, 0.20, 0.26, 1] });
+      dLoc(s, cR, sR, ry, 'box', 'white', -hw * 0.32, 1.12, hd - 0.36, 0, 0, 0, sw * 0.34, 0.16, 0.24, { tint: [0.88, 0.24, 0.18, 1] });
+      dLoc(s, cR, sR, ry, 'box', 'white', -hw * 0.42, 1.12, hd - 0.22, 0, 0, 0, 0.24, 0.12, 0.14, { tint: [0.96, 0.96, 0.98, 1] });
+      // Giá sào chữ T treo 3 áo thể thao rủ màu sắc nổi bật bên phải quầy
+      dLoc(s, cR, sR, ry, 'cyl', 'white', hw * 0.38, 1.24, hd - 0.28, 0, 0, 0, 0.04, 0.88, 0.04, { tint: [0.22, 0.25, 0.30, 1] });
+      dLoc(s, cR, sR, ry, 'cyl', 'white', hw * 0.38, 1.66, hd - 0.28, 0, 0, Math.PI * 0.5, 0.03, sw * 0.38, 0.03, { tint: [0.88, 0.92, 0.96, 1] });
+      var teeCols = [[0.10, 0.32, 0.78, 1], [0.94, 0.94, 0.96, 1], [0.86, 0.18, 0.22, 1]];
+      for (var ti = 0; ti < 3; ti++) {
+        dLoc(s, cR, sR, ry, 'box', 'white', hw * 0.38 + (ti - 1) * 0.24, 1.42, hd - 0.28, 0, 0, 0, 0.18, 0.42, 0.06, { tint: teeCols[ti] });
+      }
+    }
+    drawStallOverheadStructure(s, cR, sR, ry, near, [0.12, 0.14, 0.18, 1], 2.58);
+  }
+
+  // LOẠI D: Sạp Bậc Thang Trái Cây / Đồ Khô / Gia Vị (bậc thang nghiêng 3 cấp, rổ thúng tre, trái cây 3D/hũ nắp đỏ & cân Nhơn Hòa)
+  function drawProduceSpiceTieredStall3D(s, cR, sR, ry, near) {
+    var sw = s.sw, sd = s.sd, hd = sd * 0.5, hw = sw * 0.5;
+    // Khung chân gỗ thô mộc lộ khe thoáng dưới gầm + 3 bậc thang giật cấp
+    dLoc(s, cR, sR, ry, 'box', 'white', -hw + 0.12, 0.28,  hd - 0.12, 0, 0, 0, 0.10, 0.56, 0.10, { tint: [0.42, 0.25, 0.12, 1] });
+    dLoc(s, cR, sR, ry, 'box', 'white',  hw - 0.12, 0.28,  hd - 0.12, 0, 0, 0, 0.10, 0.56, 0.10, { tint: [0.42, 0.25, 0.12, 1] });
+    dLoc(s, cR, sR, ry, 'box', 'marketWood', 0, 0.52,  hd * 0.45, 0, 0, 0, sw, 0.14, sd * 0.42, { tint: [1.08, 0.98, 0.88, 1] });
+    dLoc(s, cR, sR, ry, 'box', 'marketWood', 0, 0.82,  0.0,       0, 0, 0, sw, 0.18, sd * 0.40, { tint: [1,1,1,1] });
+    dLoc(s, cR, sR, ry, 'box', 'marketWood', 0, 1.14, -hd * 0.45, 0, 0, 0, sw, 0.22, sd * 0.36, { tint: [0.92, 0.84, 0.76, 1] });
+    if (s.wallTex && sd > 2.0) {
+      dLoc(s, cR, sR, ry, 'quad', s.wallTex, 0, 1.72, -hd + 0.16, 0, 0, 0, sw * 0.86, 1.05, 1, { tint: [1,1,1,1] });
+    }
+    if (near) {
+      // Các thúng/rổ đan tre vành gỗ + trái cây nhiều màu hoặc hũ gia vị nắp đỏ trên 2 bậc thấp/trung
+      var baskN = s.sizeTier === 'mini' ? 2 : 4;
+      var fCols = [[0.96, 0.78, 0.10, 1], [0.22, 0.64, 0.20, 1], [0.88, 0.14, 0.24, 1], [0.92, 0.46, 0.10, 1]];
+      for (var bi = 0; bi < baskN; bi++) {
+        var bx = (bi - (baskN - 1) * 0.5) * (sw * 0.22);
+        var bz = (bi % 2 === 0) ? hd * 0.45 : 0.0;
+        var by = (bi % 2 === 0) ? 0.62 : 0.94;
+        dLoc(s, cR, sR, ry, 'cyl', 'marketWood', bx, by, bz, 0, 0, 0, 0.42, 0.10, 0.42, { tint: [0.86, 0.66, 0.36, 1] });
+        dLoc(s, cR, sR, ry, 'sphere', 'white', bx, by + 0.09, bz, 0, 0, 0, 0.30, 0.18, 0.30, { tint: fCols[bi % fCols.length] });
+      }
+      // Cân đồng hồ Nhơn Hòa xanh lá đặt trên góc phải mặt quầy
+      dLoc(s, cR, sR, ry, 'box', 'white', hw * 0.64, 0.72, hd * 0.52, 0, 0, 0, 0.22, 0.26, 0.22, { tint: [0.10, 0.56, 0.24, 1] });
+      dLoc(s, cR, sR, ry, 'cyl', 'white', hw * 0.64, 0.88, hd * 0.52, 0, 0, 0, 0.26, 0.04, 0.26, { tint: [0.85, 0.88, 0.92, 1], specPow: 80 });
+    }
+    drawStallOverheadStructure(s, cR, sR, ry, near, [0.12, 0.46, 0.22, 1], 2.55);
+  }
+
+  // LOẠI E: Sạp Mỹ Nghệ Nón Lá / Hoa Tươi Xô Tôn / Hải Sản Khay Đá & Xe Gánh Lẻ Nhỏ
+  function drawMiniCartAndCraftStall3D(s, cR, sR, ry, near) {
+    var sw = s.sw, sd = s.sd, hd = sd * 0.5, hw = sw * 0.5;
+    var isSea = s.kind === 'seafood';
+    var isFlw = s.kind === 'flower';
+    // Khung 4 chân sắt sơn đen + mặt bàn nghiêng/khay đá hoặc xô hoa
+    dLoc(s, cR, sR, ry, 'box', 'white', -hw + 0.10, 0.38,  hd - 0.10, 0, 0, 0, 0.08, 0.76, 0.08, { tint: [0.18, 0.20, 0.24, 1] });
+    dLoc(s, cR, sR, ry, 'box', 'white',  hw - 0.10, 0.38,  hd - 0.10, 0, 0, 0, 0.08, 0.76, 0.08, { tint: [0.18, 0.20, 0.24, 1] });
+    if (s.sizeTier === 'mini' && near) {
+      // Bánh xe đẩy nhỏ 2 bên cho sạp lẻ/gánh hàng
+      dLoc(s, cR, sR, ry, 'cyl', 'white', -hw + 0.06, 0.14, 0, 0, 0, Math.PI * 0.5, 0.26, 0.07, 0.26, { tint: [0.10, 0.12, 0.15, 1] });
+      dLoc(s, cR, sR, ry, 'cyl', 'white',  hw - 0.06, 0.14, 0, 0, 0, Math.PI * 0.5, 0.26, 0.07, 0.26, { tint: [0.10, 0.12, 0.15, 1] });
+    }
+    dLoc(s, cR, sR, ry, 'box', isSea ? 'seafoodIceTex' : 'marketWood', 0, 0.78, 0.04, 0, 0, 0, sw + 0.06, 0.12, sd + 0.04, { tint: isSea ? [1,1,1,1] : [1.05, 0.96, 0.88, 1] });
+    if (s.wallTex && sd > 2.0) {
+      dLoc(s, cR, sR, ry, 'quad', s.wallTex, 0, 1.56, -hd + 0.18, 0, 0, 0, sw * 0.86, 1.20, 1, { tint: [1,1,1,1] });
+    }
+    if (near) {
+      if (isFlw) {
+        var bCols = [[0.96, 0.82, 0.12, 1], [0.94, 0.42, 0.64, 1], [0.92, 0.16, 0.20, 1]];
+        for (var fi = 0; fi < 3; fi++) {
+          var fx = (fi - 1) * (sw * 0.26);
+          dLoc(s, cR, sR, ry, 'cyl', 'marketInoxTex', fx, 0.98, hd - 0.28, 0, 0, 0, 0.24, 0.28, 0.24, { tint: [0.78, 0.84, 0.90, 1] });
+          dLoc(s, cR, sR, ry, 'sphere', 'white', fx, 1.20, hd - 0.28, 0, 0, 0, 0.34, 0.22, 0.34, { tint: bCols[fi] });
+        }
+      } else if (isSea) {
+        dLoc(s, cR, sR, ry, 'box', 'seafoodIceTex', 0, 0.90, 0.10, 0.10, 0, 0, sw * 0.86, 0.10, sd * 0.62, { tint: [1,1,1,1], specPow: 64 });
+        dLoc(s, cR, sR, ry, 'cyl', 'white', -hw * 0.35, 0.98, hd - 0.26, 0, 0, 0, 0.36, 0.12, 0.36, { tint: [0.92, 0.34, 0.14, 1] });
+      } else {
+        // Giàn treo 3 chiếc nón lá 3D hình nón trên thanh sắt ngang & bình gốm men lam
+        var nonN = s.sizeTier === 'mini' ? 2 : 3;
+        for (var ni = 0; ni < nonN; ni++) {
+          var nx = (ni - (nonN - 1) * 0.5) * (sw * 0.26);
+          dLoc(s, cR, sR, ry, 'cone', 'white', nx, 2.18, hd - 0.20, 0, 0, 0, 0.42, 0.32, 0.42, { tint: [0.92, 0.78, 0.42, 1] });
+        }
+        dLoc(s, cR, sR, ry, 'cup', 'white', -hw * 0.30, 0.98, hd - 0.25, 0, 0, 0, 0.22, 0.28, 0.22, { tint: [0.16, 0.38, 0.78, 1] });
+      }
+    }
+    drawStallOverheadStructure(s, cR, sR, ry, near, [0.48, 0.24, 0.12, 1], 2.52);
+  }
+
+  for (var si2 = 0; si2 < MARKET_STALLS.length; si2++) {
+    var s = MARKET_STALLS[si2];
+    if (!inRangeZ(s.cz - 3.5, s.cz + 3.5, 32)) continue;
+    var distS = Math.hypot(s.cx - cam.pos.x, s.cz - cam.pos.z);
+    if (distS > 34.0) continue;
+    var near = distS <= 16.0;
+    var ry = s.faceSide === 'right' ? Math.PI * 0.5 : (s.faceSide === 'left' ? -Math.PI * 0.5 : (s.faceSide === 'front' ? Math.PI : 0));
+    var cR = Math.cos(ry), sR = Math.sin(ry);
+    if (s.kind === 'food') drawFoodCartVitrineStall3D(s, cR, sR, ry, st.t, near);
+    else if (s.kind === 'fabric') drawFabricAoDaiBooth3D(s, cR, sR, ry, near);
+    else if (s.kind === 'fashion') drawFashionSneakerBoutiqueStall3D(s, cR, sR, ry, near);
+    else if (s.kind === 'produce') drawProduceSpiceTieredStall3D(s, cR, sR, ry, near);
+    else drawMiniCartAndCraftStall3D(s, cR, sR, ry, near);
+  }
+
+  // Biển vòm Khu Ăn Uống Sạp 1044 & Cụm nồi phở/dừa trên mặt quầy trung tâm
+  if (inRangeZ(18, 26, 30)) {
+    dm('quad', 'signKhuAnUong', 0.0, 4.05, 19.0, 0, Math.PI, 0, 5.0, 0.95, 1, { tint: [1,1,1,1] });
+    if (nearCam(0, 21.0, 18)) {
+      drawMarketPropPhoPotWebgl(wgl, -0.85, 0.96, 20.4);
+      drawMarketPropPhoPotWebgl(wgl,  0.15, 0.96, 20.5);
+      drawMarketPropCoconutClusterWebgl(wgl, 1.15, 0.96, 20.3);
+      drawMarketPropBanhBeoTrayWebgl(wgl, -0.35, 0.96, 20.1);
+    }
+  }
+
+  // 40 Ghế đẩu inox (distance culled 24m) & món ăn khi ngồi
   for (var si = 0; si < st.stools.length; si++) {
     var sl = st.stools[si];
-    if (!nearCam(sl.x, sl.z, 28)) continue;
+    if (!nearCam(sl.x, sl.z, 24)) continue;
     dm('cyl', 'white', sl.x, 0.24, sl.z, 0, 0, 0, 0.24, 0.48, 0.24, { tint: [0.64, 0.70, 0.78, 1], specPow: 80 });
     dm('cyl', 'white', sl.x, 0.49, sl.z, 0, 0, 0, 0.40, 0.05, 0.40, { tint: [0.90, 0.93, 0.96, 1], specPow: 96 });
   }
@@ -4354,20 +4786,29 @@ function renderMarketWebglScene(wgl, cam, st, W, H) {
     dm('cyl', 'white', st.pig.x, 1.12, st.pig.z + (st.pig.z < 24 ? 0.65 : 0), 0, 0, 0, 0.22, 0.02, 0.22, { tint: dCol });
   }
 
-  // Đèn & Quạt Trần (distance culled 34m)
+  // Đèn & Quạt Trần (distance culled 32m)
   for (var zL = 8.0; zL <= 100.0; zL += 16.0) {
-    if (!inRangeZ(zL - 6, zL + 6, 34)) continue;
+    if (!inRangeZ(zL - 6, zL + 6, 32)) continue;
     drawMarketHangingLampWebgl(wgl, -3.5, zL, [0.96, 0.62, 0.08, 1]);
     drawMarketHangingLampWebgl(wgl,  3.5, zL, [0.96, 0.62, 0.08, 1]);
     drawMarketCeilingFanWebgl(wgl, 0, zL, st.t, zL * 0.1);
   }
 
-  /* ---------------- D. 56 NPC CHEN CHÚC TẤP NẬP (DISTANCE CULLING 30M) & CHÚ HEO 24×20 ---------------- */
+  /* ---------------- D. 1.024 NPC VÀO RA LIÊN TỤC (FRUSTUM + 2-TIER LOD CULLING 60FPS) & CHÚ HEO 24×20 ---------------- */
   if (st.npcs && typeof drawHumanBillboardWebgl === 'function') {
+    var fX = cam.F ? cam.F.x : 0, fZ = cam.F ? cam.F.z : 1;
+    var renderedNpcs = 0;
     for (var npi = 0; npi < st.npcs.length; npi++) {
       var npc = st.npcs[npi];
-      if (!nearCam(npc.x, npc.z, 30.0)) continue;
+      var dxC = npc.x - cam.pos.x, dzC = npc.z - cam.pos.z;
+      var distSq = dxC * dxC + dzC * dzC;
+      if (distSq > 576.0) continue; // > 24m
+      var fwd = dxC * fX + dzC * fZ;
+      if (fwd < -2.2) continue; // Sau lưng camera
+      npc.skipShadow = distSq > 144.0; // > 12m: tắt bóng chân tiết kiệm 50% draw calls
       drawHumanBillboardWebgl(wgl, cam, npc, st.t);
+      renderedNpcs++;
+      if (renderedNpcs >= 260) break;
     }
   }
   if (typeof drawPigBillboardWebgl === 'function') {
