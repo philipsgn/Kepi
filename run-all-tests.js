@@ -9331,8 +9331,8 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   `
   );
   const adRes = adRun(mockDoc, mockCv, regTexNames);
-  assert.ok(adRes.obsCount >= 22, 'Adidas Mega Mall 2-floor must have >= 22 obstacle/stall zones (got ' + adRes.obsCount + ')');
-  assert.strictEqual(adRes.npcCount, 14, 'Adidas Mega Mall 2-floor must have 14 NPCs (got ' + adRes.npcCount + ')');
+  assert.ok(adRes.obsCount >= 46, 'Adidas Mega Mall 2-floor dense layout must have >= 46 obstacle/stall zones (got ' + adRes.obsCount + ')');
+  assert.strictEqual(adRes.npcCount, 30, 'Adidas Mega Mall 2-floor dense layout must have 30 NPCs (got ' + adRes.npcCount + ')');
   assert.strictEqual(adRes.zoneCount, 5, 'Adidas Mega Mall 2-floor must unite 5 seamless zones');
   assert.strictEqual(adRes.rampCount, 1, 'Adidas Mega Mall 2-floor must have 14-step staircase ramp');
   assert.ok(adRes.detourCount >= 2, 'routeAroundAdidasObstacles must detour around center Predator island (wps=' + adRes.detourCount + ')');
@@ -9929,4 +9929,118 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 195 Passed: SVĐ Trống Đồng Senior Art [${res195.counts.home}v${res195.counts.away} + ${res195.counts.refs} refs + ${res195.counts.coaches} coaches + ${res195.counts.subs} subs + ${res195.counts.stewards} stewards + ${res195.counts.fans} 3D fans, 44m Hầm→Tủ 3D→Ghế Ergonomic, draws=${draws}, 0 NaN — Quyết định 262] verified cleanly`);
 }
 
-console.log('\n🎉 ALL 195 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (195/195)!');
+// =========================================================================
+// TEST 196: ADIDAS MALL FLAGSHIP MẬT ĐỘ CHẬT LỐI — 46+ QUẦY KỆ, 6 THỂ LOẠI TRƯNG BÀY, 6 MODELS CẦU THỦ PIXEL & 30 NPCS (QĐ 263)
+// =========================================================================
+{
+  const decDoc = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const tpsDoc = fs.readFileSync('docs/TPS_3D_OPEN_WORLD_SPEC.md', 'utf8');
+  const tpsEng = fs.readFileSync('src/components/pixel/pixelTps3dEngine.ts', 'utf8');
+  const wglEng = fs.readFileSync('src/components/pixel/pixelWebgl3dEngine.ts', 'utf8');
+  const bbEng = fs.readFileSync('src/components/pixel/pixelTpsBillboards.ts', 'utf8');
+  const navEng = fs.readFileSync('src/components/pixel/pixelNavGraph3d.ts', 'utf8');
+  const adWall = fs.readFileSync('src/components/chat/adidas/adidasWallArt.ts', 'utf8');
+  const adScene = fs.readFileSync('src/components/chat/adidas/adidasTps3dScene.ts', 'utf8');
+
+  assert.ok(
+    decDoc.includes('Quyết định 263') &&
+      tpsDoc.includes('QĐ 263') &&
+      adScene.includes('drawAdidasGlassShoeTower3D') &&
+      adScene.includes('drawAdidasWallWardrobeCabinet3D') &&
+      adScene.includes('drawAdidasDoubleRack3D') &&
+      adScene.includes('drawAdidasPegboardIsland3D') &&
+      adScene.includes('drawAdidasTieredFoldTable3D') &&
+      adScene.includes('drawAdidasPlayerStandee3D'),
+    'QĐ 263 docs and all 6 Adidas dense display fixture helpers must exist cleanly'
+  );
+
+  const extractRaw = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const regTex = [];
+  let nans = 0, draws = 0;
+  const chk = (a) => { for (let i = 0; i < a.length; i++) if (typeof a[i] === 'number' && !Number.isFinite(a[i])) nans++; };
+  const mockGl = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, ARRAY_BUFFER: 3, ELEMENT_ARRAY_BUFFER: 4, STATIC_DRAW: 5,
+    TEXTURE_2D: 6, RGBA: 7, UNSIGNED_BYTE: 8, TEXTURE_WRAP_S: 9, TEXTURE_WRAP_T: 10, REPEAT: 11, CLAMP_TO_EDGE: 12,
+    TEXTURE_MIN_FILTER: 13, TEXTURE_MAG_FILTER: 14, LINEAR_MIPMAP_LINEAR: 15, LINEAR: 16, NEAREST: 99,
+    DEPTH_TEST: 17, BLEND: 18, SRC_ALPHA: 19, ONE: 20, ONE_MINUS_SRC_ALPHA: 21, COLOR_BUFFER_BIT: 22, DEPTH_BUFFER_BIT: 24,
+    FLOAT: 25, UNSIGNED_SHORT: 26, TRIANGLES: 27, TEXTURE0: 28,
+    createShader() { return {}; }, shaderSource() {}, compileShader() {},
+    createProgram() { return {}; }, attachShader() {}, linkProgram() {}, useProgram() {},
+    getAttribLocation() { return 0; }, getUniformLocation() { return {}; },
+    createBuffer() { return {}; }, bindBuffer() {}, bufferData() {},
+    createTexture() { return {}; }, bindTexture() {}, texImage2D() {}, texParameteri() {}, generateMipmap() {},
+    activeTexture() {}, viewport() {}, clearColor() {}, clear() {}, enable() {}, disable() {}, depthMask() {}, blendFunc() {},
+    enableVertexAttribArray() {}, vertexAttribPointer() {},
+    uniformMatrix4fv(_l, _t, v) { chk(v); }, uniform1i() {}, uniform1f(_l, v) { chk([v]); },
+    uniform2f(_l, a, b) { chk([a, b]); }, uniform3f(_l, a, b, c) { chk([a, b, c]); }, uniform4f(_l, a, b, c, d) { chk([a, b, c, d]); },
+    drawElements() { draws++; },
+  };
+  const mock2d = {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() {}, restore() {}, beginPath() {}, closePath() {}, clip() {}, translate() {}, rotate() {}, scale() {},
+    moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {}, arcTo() {}, rect() {}, arc() {}, ellipse() {},
+    fill() {}, stroke() {}, fillRect() {}, clearRect() {}, strokeRect() {}, fillText() {},
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+  };
+  const mockDoc = { createElement() { return { width: 256, height: 256, getContext() { return mock2d; } }; } };
+  const mockCv = { getContext(kind) { return kind === 'webgl' ? mockGl : mock2d; } };
+
+  const res196 = new Function(
+    'document',
+    'cv',
+    'regTex',
+    extractRaw(tpsEng) + '\n' + extractRaw(wglEng) + '\n' + extractRaw(bbEng) + '\n' + extractRaw(navEng) + '\n' +
+      extractRaw(adWall) + '\n' + extractRaw(adScene) + `
+    var wgl = createPixelWebglRenderer(cv);
+    var origReg = wgl.registerTextureCanvas;
+    wgl.registerTextureCanvas = function(k, c, r, n) { regTex.push(k); return origReg(k, c, r, n); };
+    buildAdidasProceduralTextures(wgl);
+    var st = createAdidasTpsState();
+    var cam = createTpsCamera({ yaw: 0.04, pitch: -0.30, dist: 4.85, targetHeight: 0.72 });
+    renderAdidasWebglScene(wgl, cam, st, 390, 844);
+
+    // Lách qua các sào đồ chật Tầng 1 từ cửa (0,0,2.2) -> giữa sảnh (1.8,0,8.2) -> Khu Thể thao (-3.8,0,21.5)
+    planAdidasRealtimePath(st, 1.8, 0, 8.2, null);
+    for (var i = 0; i < 200; i++) { stepAdidasTps(st, 0.05); if (!st.pig.walking) break; }
+    var reachedAisle1 = Math.hypot(st.pig.x - 1.8, st.pig.z - 8.2) < 0.85;
+
+    planAdidasRealtimePath(st, -3.8, 0, 21.5, null);
+    for (var j = 0; j < 260; j++) { stepAdidasTps(st, 0.05); if (!st.pig.walking) break; }
+    var reachedSports = Math.hypot(st.pig.x + 3.8, st.pig.z - 21.5) < 0.85;
+
+    // Lên Tầng 2 đi giữa Sào đôi/Tủ kính/Standee tới Khu SALE (2.0, 3.4, 10.2)
+    planAdidasRealtimePath(st, 2.0, 3.4, 10.2, null);
+    for (var k = 0; k < 420; k++) { stepAdidasTps(st, 0.05); if (!st.pig.walking) break; }
+    renderAdidasWebglScene(wgl, cam, st, 390, 844);
+    var reachedF2 = Math.abs(st.pig.y - 3.4) < 0.08 && Math.hypot(st.pig.x - 2.0, st.pig.z - 10.2) < 0.85;
+
+    return {
+      f1Stalls: getAdidasObstacles(0).length,
+      f2Stalls: getAdidasObstacles(3.4).length,
+      totalStalls: getAdidasObstacles(0).length + getAdidasObstacles(3.4).length,
+      npcCount: st.npcs.length,
+      reachedAisle1: reachedAisle1,
+      reachedSports: reachedSports,
+      reachedF2: reachedF2
+    };
+  `
+  )(mockDoc, mockCv, regTex);
+
+  const reqTex196 = [
+    'playerModelStrikerTex', 'playerModelWingerTex', 'playerModelKeeperTex',
+    'playerModelVnCaptainTex', 'playerModelMidfieldTex', 'playerModelFreestyleTex',
+    'shoeboxStackTex', 'capBagPegboardTex', 'vitrineShelvesTex'
+  ];
+  for (const tk of reqTex196) {
+    assert.ok(regTex.includes(tk), 'Adidas must register crisp pixel footballer model / display texture: ' + tk);
+  }
+  assert.strictEqual(nans, 0, 'Adidas Dense Retail WebGL scene must emit 0 NaN values');
+  assert.ok(res196.totalStalls >= 46, 'Adidas must pack >= 46 display stalls across 2 floors (got ' + res196.totalStalls + ')');
+  assert.strictEqual(res196.npcCount, 30, 'Adidas must have 30 bustling shoppers & staff across 2 floors');
+  assert.ok(res196.reachedAisle1 && res196.reachedSports && res196.reachedF2, 'Pig must weave smoothly through tight 1.4-1.8m aisles across both floors without AABB jam');
+
+  console.log(`✅ Test 196 Passed: Adidas 2 Tầng Mật Độ Chật Lối [${res196.totalStalls} cụm (${res196.f1Stalls} T1 + ${res196.f2Stalls} T2), 6 Models Cầu Thủ Pixel, ${res196.npcCount} NPCs, draws=${draws}, 0 NaN — Quyết định 263] verified cleanly`);
+}
+
+console.log('\n🎉 ALL 196 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (196/196)!');

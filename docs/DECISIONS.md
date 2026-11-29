@@ -1737,3 +1737,20 @@
         3. **Khán Đài & Ghế Ngồi Tả Thực Tuyệt Đối (4 Hàng Giật Cấp + Ghế Ergonomic Đúc Khít):** Trên `stands_south` dựng **4 bậc thang bê tông giật cấp có viền vàng chống trượt + cầu thang lối đi có tay vịn**, lắp **56+ ghế gập FIFA điêu khắc đa bộ phận** (thanh dầm thép, chân trụ, mặt ngồi cong, tựa lưng nghiêng 10°, tay vịn đen giữ cốc) phối màu Cờ Đỏ Sao Vàng, chừa cụm ghế VIP hàng đầu cho chú Heo ngồi xen giữa hàng chục CĐV đang ngồi kín dãy!
         4. **Senior Art Sân Cỏ 11v11, Cabin Kỹ Thuật Recaro & Mái Vòm Giàn Thép Trống Đồng:** Sân cỏ `X ∈ [-22, 22], Z ∈ [52, 82]` bổ sung **4 cột cờ phạt góc**, khung thành có **cột chống lưới sau chữ L**, **2 Cabin Kỹ Thuật mái vòm kính cong acrylic + 6 ghế Recaro mỗi bên** cho HLV & dự bị, **4 mặt khán đài phân tầng 3 lớp có lan can & dải LED Ribbon Board chạy quanh**, và **hệ giàn thép không gian + vòng Trống Đồng phát sáng** trên mái vòm.
     - *Tài Liệu Đồng Bộ:* `docs/TPS_3D_OPEN_WORLD_SPEC.md`, `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumWallArt.ts`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `src/components/chat/StadiumBannerWebView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 263 (2026-11-29): Adidas Mall Flagship 2 Tầng Mật Độ Chật Lối (46+ Quầy Kệ, Đủ 6 Thể Loại Tủ Móc Treo, 6 Models Cầu Thủ Bóng Đá Pixel & 30 NPCs Chen Chúc):**
+    - *Bối cảnh:* Diện tích Shop Adidas 2 tầng (`720m²`) trước đây mới chỉ bày `22` cụm kệ thưa thớt trên nền sàn trống rộng `4–6m`, thiếu tủ kính sneaker, thiếu tường pegboard phụ kiện, thiếu sào treo dày đặc và thiếu tranh model cầu thủ bóng đá. Người dùng yêu cầu qua `/grill-me /plan` nhồi dày đặc quầy hàng, đủ thể loại tủ kệ treo móc, chật kín lối đi và thêm nhiều ảnh models cầu thủ bóng đá sắc nét từng pixel.
+    - *Giải pháp kỹ thuật:*
+        1. **46+ Cụm Quầy Kệ Đóng Kín 2 Tầng (`getAdidasObstacles` — Lối đi hẹp `1.4–1.8m` lách AABB mượt):**
+            - Giữ nguyên mặt tiền `Z = 0` bám sát Hub Banner (2 cửa sổ Tầng 1 + 3 vòm Tầng 2 + xe chạy ngoài phố 60fps), cầu thang 14 bậc `X ∈ [-9.6, -7.4]` & vòm thông phòng `X = 6.0`.
+            - Tăng từ `22` lên **`46` cụm quầy kệ** (`32` Tầng 1 + `14` Tầng 2), vẫn giữ thông thoáng đường dẫn Test 190 (`(0, 2.2) -> (0, 10.5)` né `pred_island`), Test 191 (`Khu SALE -50%` & `(-7.6, 3.4, 4.2)` không rớt lỗ thang) và Test 193 (`0` clip).
+        2. **Đủ Bộ 6 Thể Loại Trưng Bày Chuyên Nghiệp (`adidasTps3dScene.ts`):**
+            - (1) `drawAdidasGlassShoeTower3D`: Tủ kính LED 4 tầng trưng bày sneaker + tháp hộp giày xếp chồng (`shoeboxStackTex`, `vitrineShelvesTex`).
+            - (2) `drawAdidasWallWardrobeCabinet3D`: Tủ gỗ âm tường 3 khoang treo áo đấu/khoác 3D + ngăn gấp áo dưới gầm.
+            - (3) `drawAdidasDoubleRack3D` & `drawAdidasRoundCarouselRack3D`: Sào đôi 2 tầng 8–10 móc & Giá tròn 360° treo kín Polo/Khoác/Hoodie/Jogger đa hướng.
+            - (4) `drawAdidasTieredFoldTable3D`: Đảo bậc thang bày chồng áo gấp + Dép Adilette + Rổ bóng đá.
+            - (5) `drawAdidasPegboardIsland3D`: Kệ & tường Pegboard (`capBagPegboardTex`) treo chi chít nón lưỡi trai, balo, túi chéo, vớ cao cổ.
+            - (6) `drawAdidasPlayerStandee3D`: Standee hộp đèn LED 2 mặt & Giàn Mannequin thể thao đặt dọc lối đi chính.
+        3. **Bộ 6 Ảnh Models Cầu Thủ Bóng Đá Pixel-Art (`adidasWallArt.ts` — `512×256` & `512×512`, `gl.NEAREST`):** Bổ sung `playerModelStrikerTex` (#10 Predator sút volley), `playerModelWingerTex` (#7 F50 rê bóng), `playerModelKeeperTex` (#1 GK bay người cản phá), `playerModelVnCaptainTex` (#10 ĐT Việt Nam × 3 Sọc), `playerModelMidfieldTex` (#19 Copa Pure) và `playerModelFreestyleTex` (Street Samba/Jogger).
+        4. **`30 NPCs` Đông Đúc Mua Sắm & Tối Ưu 60fps:** Mở rộng `createAdidasNpcs()` lên `30` nhân vật (`6` nhân viên, `1` thủ môn `gk`, `23` khách đi dạo chọn đồ, cầm hộp giày & leo cầu thang 2 tầng) kết hợp Distance Culling `~18m` cho móc áo/giày chi tiết nhỏ bên trong tủ.
+    - *Tài Liệu Đồng Bộ:* `docs/TPS_3D_OPEN_WORLD_SPEC.md`, `docs/DECISIONS.md`, `src/components/chat/adidas/adidasWallArt.ts`, `src/components/chat/adidas/adidasTps3dScene.ts`, `run-all-tests.js`.

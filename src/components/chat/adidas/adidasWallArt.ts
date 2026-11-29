@@ -633,6 +633,163 @@ function buildAdidasProceduralTextures(wgl) {
     wgl.registerTextureCanvas('vnCollectionSign', vc2, false);
   })();
 
+  // 17c. Bộ 6 Tranh & Hộp Đèn LED Model Cầu Thủ Bóng Đá Pixel-Art Sắc Nét + 3 Texture Kệ Dày Đặc (QĐ 263)
+  (function() {
+    function drawFootballPlayerPixelModel(g, cx, cy, u, cfg) {
+      function px(ox, oy, w, h, col) {
+        g.fillStyle = col;
+        g.fillRect(Math.round(cx + ox * u), Math.round(cy + oy * u), Math.max(1, Math.round(w * u)), Math.max(1, Math.round(h * u)));
+      }
+      var kit = cfg.kit || '#DC2626';
+      var shortCol = cfg.shortCol || '#111827';
+      var stripe = cfg.stripe || '#FFFBF1';
+      var skin = cfg.skin || '#FDBA74';
+      var hair = cfg.hair || '#1C1917';
+      var pose = cfg.pose || 'volley';
+
+      // Đổ bóng sân cỏ dưới chân
+      g.fillStyle = 'rgba(0,0,0,0.28)';
+      g.beginPath(); g.ellipse(cx, cy + 28 * u, 16 * u, 4 * u, 0, 0, Math.PI * 2); g.fill();
+
+      // Hai chân + Tất cao 3 sọc + Giày đinh Predator/F50 chi tiết từng pixel
+      if (pose === 'dive') {
+        px(-20, 6, 12, 5, shortCol); px(-28, 8, 9, 4, skin);
+        px(-35, 7, 8, 5, '#FFFBF1'); px(-36, 11, 9, 3, '#111827');
+        px(10, 4, 12, 5, shortCol); px(20, 5, 9, 4, skin);
+        px(27, 4, 8, 5, '#FFFBF1'); px(28, 8, 9, 3, '#111827');
+      } else {
+        var kLift = pose === 'volley' ? -7 : -3;
+        px(-7, 6, 6, 9, shortCol); px(-7, 8, 1, 7, stripe); px(-5, 8, 1, 7, stripe);
+        px(-7, 15, 5, 10, '#FFFBF1'); px(-7, 16, 5, 2, kit);
+        px(-8, 25, 8, 4, '#111827'); px(-7, 26, 4, 2, stripe);
+        px(1, 6 + kLift * 0.4, 6, 9, shortCol); px(5, 8 + kLift * 0.4, 1, 7, stripe);
+        px(2, 15 + kLift, 5, 9, '#FFFBF1'); px(2, 16 + kLift, 5, 2, kit);
+        px(1, 24 + kLift, 9, 4, kit); px(3, 25 + kLift, 4, 2, '#FACC15');
+        px(1, 28 + kLift, 8, 1, '#FFFFFF');
+      }
+
+      // Thân áo đấu 3 sọc + Số áo trước/sau + Tay vung
+      px(-10, -14, 20, 21, '#111827');
+      px(-9, -13, 18, 19, kit);
+      px(-13, -12, 4, 10, kit); px(-12, -12, 1, 8, stripe);
+      px(9, -12, 4, 10, kit);  px(11, -12, 1, 8, stripe);
+      // Cẳng tay & găng tay nếu là GK
+      px(-14, -2, 4, 7, skin); px(10, -3, 4, 7, skin);
+      if (cfg.gkGloves) {
+        px(-16, 2, 5, 6, '#FACC15'); px(11, -8, 5, 6, '#FACC15');
+      }
+      // Logo 3 sọc ngực & số áo
+      px(-7, -10, 4, 3, stripe);
+      g.fillStyle = cfg.numCol || '#FDE047';
+      g.font = 'bold ' + Math.round(10 * u) + 'px monospace';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(cfg.num || '10', cx, cy - 1 * u);
+
+      // Cổ + Đầu + Tóc + Mắt/Mũi/Miệng cười sắc nét
+      px(-3, -17, 6, 3, skin);
+      px(-7, -30, 14, 13, '#111827');
+      px(-6, -29, 12, 11, skin);
+      px(-7, -32, 14, 5, hair); px(-7, -29, 3, 4, hair); px(4, -29, 3, 4, hair);
+      px(-4, -25, 2, 3, '#111827'); px(2, -25, 2, 3, '#111827');
+      px(-4, -22, 2, 1, '#FB7185'); px(2, -22, 2, 1, '#FB7185');
+      px(-2, -20, 4, 1, '#7C2D12');
+
+      // Quả bóng World Cup / Cúp / Nón lá
+      var bx = pose === 'dive' ? 16 * u : 14 * u;
+      var by = pose === 'dive' ? -10 * u : 14 * u;
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(cx + bx, cy + by, 5.2 * u, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#0F172A'; g.lineWidth = Math.max(1.5, u); g.stroke();
+      g.fillStyle = '#0F172A'; g.beginPath(); g.arc(cx + bx, cy + by, 2.0 * u, 0, Math.PI * 2); g.fill();
+    }
+
+    function mkModelPoster(key, bg1, bg2, title, sub, cfg) {
+      var c = mkCanvas(512, 256), g = c.getContext('2d');
+      var grd = g.createLinearGradient(0, 0, 512, 256);
+      grd.addColorStop(0, bg1); grd.addColorStop(1, bg2);
+      g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
+      g.fillStyle = 'rgba(255,255,255,0.08)';
+      for (var st = -1; st <= 1; st++) {
+        g.beginPath(); g.moveTo(40 + st * 48, 256); g.lineTo(74 + st * 48, 256);
+        g.lineTo(190 + st * 48, 0); g.lineTo(156 + st * 48, 0); g.closePath(); g.fill();
+      }
+      drawAdidasPerfLogo2D(g, 68, 54, 16, '#FACC15');
+      drawFootballPlayerPixelModel(g, 368, 138, 3.3, cfg);
+      g.fillStyle = '#FFFFFF'; g.font = 'bold 28px monospace'; g.textAlign = 'left';
+      g.fillText(title, 34, 134);
+      g.fillStyle = '#FDE047'; g.font = 'bold 17px monospace';
+      g.fillText(sub, 34, 174);
+      g.fillStyle = '#4ADE80'; g.font = 'bold 14px monospace';
+      g.fillText('★ ADIDAS FOOTBALL PRO SERIES ★', 34, 214);
+      g.strokeStyle = '#F4B93B'; g.lineWidth = 8; g.strokeRect(4, 4, 504, 248);
+      wgl.registerTextureCanvas(key, c, false, true);
+    }
+
+    mkModelPoster('playerModelStrikerTex',   '#450A0A', '#0F172A', 'PREDATOR #10', 'VOLLEY CHÍNH XÁC',        { kit: '#DC2626', stripe: '#FFFBF1', shortCol: '#111827', num: '10', hair: '#1C1917', pose: 'volley' });
+    mkModelPoster('playerModelWingerTex',    '#1E3A8A', '#0F172A', 'F50 SPEED #7', 'BỨT TỐC ĐƯỜNG BIÊN',     { kit: '#FFFBF1', stripe: '#111827', shortCol: '#1D4ED8', num: '7',  numCol: '#DC2626', hair: '#451A03', pose: 'run' });
+    mkModelPoster('playerModelKeeperTex',    '#064E3B', '#090D16', 'GK PRO #1',    'CỨU THUA XUẤT THẦN',     { kit: '#16A34A', stripe: '#FACC15', shortCol: '#0F172A', num: '1',  hair: '#111827', pose: 'dive', gkGloves: true });
+    mkModelPoster('playerModelVnCaptainTex', '#7F1D1D', '#991B1B', 'VIỆT NAM #10', 'VÔ ĐỊCH × 3 SỌC',       { kit: '#DA251D', stripe: '#FDE047', shortCol: '#991B1B', num: '10', numCol: '#FDE047', hair: '#1C1917', pose: 'volley' });
+    mkModelPoster('playerModelMidfieldTex',  '#312E81', '#0F172A', 'COPA PURE #19','NHẠC TRƯỞNG SÂN CỎ',     { kit: '#2563EB', stripe: '#FFFBF1', shortCol: '#0F172A', num: '19', numCol: '#FDE047', hair: '#292524', pose: 'run' });
+    mkModelPoster('playerModelFreestyleTex', '#3F2719', '#181B22', 'ORIGINALS VIP','JOGGER + SAMBA OG',      { kit: '#111827', stripe: '#FFFFFF', shortCol: '#334155', num: '88', numCol: '#4ADE80', hair: '#1E293B', pose: 'volley' });
+
+    // Kệ tháp hộp giày xếp chồng (shoeboxStackTex)
+    var sb2 = mkCanvas(256, 256), sbg2 = sb2.getContext('2d');
+    sbg2.fillStyle = '#3B2314'; sbg2.fillRect(0, 0, 256, 256);
+    var boxCols = ['#1D4ED8', '#111827', '#EA580C', '#0F766E'];
+    for (var br = 0; br < 4; br++) {
+      for (var bc = 0; bc < 3; bc++) {
+        var bx = 10 + bc * 80, by = 14 + br * 60;
+        sbg2.fillStyle = boxCols[(br + bc) % boxCols.length];
+        sbg2.fillRect(bx, by, 72, 50);
+        sbg2.strokeStyle = '#FFFBF1'; sbg2.lineWidth = 2; sbg2.strokeRect(bx, by, 72, 50);
+        sbg2.fillStyle = '#FFFBF1'; sbg2.fillRect(bx + 8, by + 18, 56, 6);
+        sbg2.fillStyle = '#FACC15'; sbg2.font = 'bold 11px monospace'; sbg2.fillText('SZ 41-43', bx + 12, by + 40);
+      }
+    }
+    wgl.registerTextureCanvas('shoeboxStackTex', sb2, false, true);
+
+    // Tường Pegboard treo chi chít nón, balo, túi chéo, vớ cao cổ (capBagPegboardTex)
+    var pb = mkCanvas(512, 256), pbg = pb.getContext('2d');
+    pbg.fillStyle = '#E2D4BC'; pbg.fillRect(0, 0, 512, 256);
+    pbg.fillStyle = '#9C8A6E';
+    for (var hy = 16; hy < 246; hy += 20) {
+      for (var hx = 16; hx < 498; hx += 20) pbg.fillRect(hx, hy, 3, 3);
+    }
+    pbg.fillStyle = '#181B22'; pbg.fillRect(10, 10, 492, 34);
+    pbg.fillStyle = '#FDE047'; pbg.font = 'bold 20px monospace'; pbg.textAlign = 'center';
+    pbg.fillText('★ PEGBOARD PHỤ KIỆN: NÓN · BALO · TÚI CHÉO · VỚ ★', 256, 33);
+    var pCols = ['#111827', '#DC2626', '#1D4ED8', '#0F766E', '#78350F', '#EAB308'];
+    for (var pi = 0; pi < 6; pi++) {
+      var px2 = 48 + pi * 82;
+      // Hàng trên: Nón lưỡi trai 3 sọc
+      pbg.fillStyle = pCols[pi]; pbg.fillRect(px2 - 22, 62, 44, 24);
+      pbg.fillStyle = '#2B180E'; pbg.fillRect(px2 - 14, 86, 42, 7);
+      pbg.fillStyle = '#FFFFFF'; pbg.fillRect(px2 - 6, 66, 12, 5);
+      // Hàng giữa: Balo / Túi chéo
+      pbg.fillStyle = pCols[(pi + 2) % 6]; pbg.fillRect(px2 - 22, 112, 44, 58);
+      pbg.strokeStyle = '#111827'; pbg.lineWidth = 2; pbg.strokeRect(px2 - 22, 112, 44, 58);
+      pbg.fillStyle = '#FFFFFF'; pbg.fillRect(px2 - 14, 126, 28, 4); pbg.fillRect(px2 - 14, 134, 28, 4);
+      // Hàng dưới: Vớ cao cổ & Bình nước
+      pbg.fillStyle = '#FFFBF1'; pbg.fillRect(px2 - 18, 188, 14, 46);
+      pbg.fillStyle = pCols[pi]; pbg.fillRect(px2 - 18, 194, 14, 7);
+      pbg.fillStyle = '#38BDF8'; pbg.fillRect(px2 + 8, 192, 14, 42);
+    }
+    wgl.registerTextureCanvas('capBagPegboardTex', pb, false, true);
+
+    // Kệ Tủ Kính LED 4 tầng trưng bày sneaker & đồ gấp (vitrineShelvesTex)
+    var vt = mkCanvas(512, 256), vtg = vt.getContext('2d');
+    vtg.fillStyle = '#141822'; vtg.fillRect(0, 0, 512, 256);
+    vtg.strokeStyle = '#38BDF8'; vtg.lineWidth = 6; vtg.strokeRect(4, 4, 504, 248);
+    for (var sh = 0; sh < 3; sh++) {
+      var sy = 76 + sh * 78;
+      vtg.fillStyle = '#E0F2FE'; vtg.fillRect(14, sy, 484, 5);
+      for (var si = 0; si < 5; si++) {
+        var sx = 58 + si * 98;
+        drawPixelSneakerIcon(vtg, sx, sy - 22, 58, 36, pCols[(sh + si) % 4], '#FFFBF1', '#D9A05B');
+      }
+    }
+    wgl.registerTextureCanvas('vitrineShelvesTex', vt, false, true);
+  })();
+
   // 18. Đăng ký 4 bộ trang phục Chú Heo 24×20 (gl.NEAREST)
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl, ['adidas_jacket', 'adidas_polo', 'adidas_jogger', 'adidas_kit']);
