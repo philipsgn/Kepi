@@ -658,6 +658,92 @@ function buildMarketProceduralTextures(wgl) {
     regSign('signHoaTuoi',     '#831843', '#FDE047', 'HOA TƯƠI BẾN THÀNH', 'HOA SEN · HƯỚNG DƯƠNG · CÚC VÀNG');
     regSign('signHaiSan',      '#0C4A6E', '#FDE047', 'HẢI SẢN CỬA BẮC', 'TÔM SÚ · CUA BIỂN · MỰC TƯƠI');
     regSign('signAoThunSG',    '#1D4ED8', '#FDE047', 'SẠP 224 · I ♥ SAIGON', 'ÁO THUN LƯU NIỆM · NÓN KẾT');
+
+    // 8) 6 Texture Đặc Tả Chuyên Món Sắc Cạnh (Quyết định 265 — gl.NEAREST)
+    makeAwning('awningYellowTex', '#D97706', '#FFFBEB', '#92400E');
+
+    // 8a. Vỉ nướng sườn Cơm Tấm & 6 khay Sườn Bì Chả Ốp La (comTamGrillTex)
+    var ct = mk(256, 256), cg = ct.getContext('2d');
+    cg.fillStyle = '#CBD5E1'; cg.fillRect(0, 0, 256, 256);
+    cg.strokeStyle = '#475569'; cg.lineWidth = 6; cg.strokeRect(4, 4, 248, 248);
+    // 6 khay cơm tấm màu sắc rõ rệt (sườn cánh gián, bì sợi vàng, chả trứng viền cam, ốp la, đồ chua, mỡ hành)
+    var trayData = [
+      ['#7C2D12', '#451A03'], ['#FDE047', '#CA8A04'], ['#FB923C', '#FEF08A'],
+      ['#FFFFFF', '#F59E0B'], ['#F97316', '#FEF3C7'], ['#16A34A', '#4ADE80']
+    ];
+    for (var tri = 0; tri < 6; tri++) {
+      var tx = 14 + (tri % 3) * 78, ty = 16 + Math.floor(tri / 3) * 116;
+      cg.fillStyle = '#94A3B8'; cg.fillRect(tx, ty, 70, 98);
+      cg.fillStyle = trayData[tri][0]; cg.fillRect(tx + 6, ty + 6, 58, 86);
+      cg.fillStyle = trayData[tri][1];
+      if (tri === 3) { cg.beginPath(); cg.arc(tx + 35, ty + 48, 16, 0, Math.PI * 2); cg.fill(); }
+      else { for (var k = 0; k < 4; k++) cg.fillRect(tx + 10, ty + 14 + k * 19, 50, 8); }
+    }
+    wgl.registerTextureCanvas('comTamGrillTex', ct, false, true);
+
+    // 8b. Chảo gang Bánh Xèo vàng rực kẹp tôm đỏ & mẹt rau sống xanh ngắt (banhXeoPanTex)
+    var bx = mk(256, 256), bg = bx.getContext('2d');
+    bg.fillStyle = '#78350F'; bg.fillRect(0, 0, 256, 256);
+    bg.fillStyle = '#FEF3C7'; bg.fillRect(10, 10, 236, 236);
+    for (var pi = 0; pi < 2; pi++) {
+      var px2 = 68 + pi * 120, py2 = 76;
+      bg.fillStyle = '#1E293B'; bg.beginPath(); bg.arc(px2, py2, 46, 0, Math.PI * 2); bg.fill();
+      bg.fillStyle = '#FACC15'; bg.beginPath(); bg.arc(px2, py2, 38, 0, Math.PI * 2); bg.fill();
+      bg.fillStyle = '#DC2626'; bg.fillRect(px2 - 16, py2 - 12, 14, 10); bg.fillRect(px2 + 4, py2 + 2, 14, 10);
+      bg.fillStyle = '#15803D'; bg.fillRect(px2 - 6, py2 - 4, 12, 6);
+    }
+    // Mẹt tre rau sống xanh & tô nước mắm ớt phía dưới
+    bg.fillStyle = '#D97706'; bg.fillRect(18, 142, 148, 92);
+    bg.fillStyle = '#16A34A'; bg.fillRect(26, 150, 132, 76);
+    bg.fillStyle = '#4ADE80'; for (var lf = 0; lf < 8; lf++) bg.fillRect(32 + lf * 15, 158 + (lf % 2) * 24, 12, 24);
+    bg.fillStyle = '#FFFFFF'; bg.beginPath(); bg.arc(204, 188, 30, 0, Math.PI * 2); bg.fill();
+    bg.fillStyle = '#EA580C'; bg.beginPath(); bg.arc(204, 188, 22, 0, Math.PI * 2); bg.fill();
+    wgl.registerTextureCanvas('banhXeoPanTex', bx, false, true);
+
+    // 8c. 8 Nồi Chè 3 Miền Cầu Vồng Sắc Nét (cheRainbowTex)
+    var cr = mk(256, 256), crg = cr.getContext('2d');
+    crg.fillStyle = '#E0F2FE'; crg.fillRect(0, 0, 256, 256);
+    crg.strokeStyle = '#0284C7'; crg.lineWidth = 6; crg.strokeRect(4, 4, 248, 248);
+    var cheCols = ['#991B1B','#FACC15','#16A34A','#1C1917','#FFFBEB','#F472B6','#F97316','#DC2626'];
+    for (var chi = 0; chi < 8; chi++) {
+      var chx = 36 + (chi % 4) * 60, chy = 68 + Math.floor(chi / 4) * 116;
+      crg.fillStyle = '#94A3B8'; crg.beginPath(); crg.arc(chx, chy, 26, 0, Math.PI * 2); crg.fill();
+      crg.fillStyle = cheCols[chi]; crg.beginPath(); crg.arc(chx, chy, 21, 0, Math.PI * 2); crg.fill();
+      crg.fillStyle = 'rgba(255,255,255,0.45)'; crg.fillRect(chx - 10, chy - 12, 8, 6);
+    }
+    wgl.registerTextureCanvas('cheRainbowTex', cr, false, true);
+
+    // 8d. Tủ Kính Phở / Bún Bò Treo Thịt Nạm, Hành Lá & Bánh Phở (phoMeatCabinetTex)
+    var pm = mk(256, 256), pmg = pm.getContext('2d');
+    pmg.fillStyle = 'rgba(240, 249, 255, 0.42)'; pmg.fillRect(0, 0, 256, 256);
+    pmg.strokeStyle = '#64748B'; pmg.lineWidth = 10; pmg.strokeRect(5, 5, 246, 246);
+    pmg.fillStyle = '#94A3B8'; pmg.fillRect(6, 134, 244, 10);
+    // 3 tảng thịt nạm & bắp bò treo móc thép trên cao
+    for (var mi = 0; mi < 3; mi++) {
+      var mx = 34 + mi * 72;
+      pmg.fillStyle = '#CBD5E1'; pmg.fillRect(mx + 18, 12, 4, 20);
+      pmg.fillStyle = mi === 1 ? '#DC2626' : '#9A3412'; pmg.fillRect(mx, 32, 42, 74);
+      pmg.fillStyle = '#FECACA'; pmg.fillRect(mx + 8, 44, 10, 48);
+    }
+    // Tầng dưới: ụ bánh phở trắng & bó hành ngò xanh rì
+    pmg.fillStyle = '#FFFBEB'; pmg.fillRect(20, 166, 118, 68);
+    pmg.fillStyle = '#15803D'; pmg.fillRect(150, 164, 86, 70);
+    pmg.fillStyle = '#4ADE80'; for (var hl = 0; hl < 5; hl++) pmg.fillRect(156 + hl * 15, 170, 8, 56);
+    wgl.registerTextureCanvas('phoMeatCabinetTex', pm, false, true);
+
+    // 8e. Bao Tải Đay Cà Phê & Đồ Khô (burlapCoffeeTex)
+    var bc = mk(256, 256), bcg = bc.getContext('2d');
+    bcg.fillStyle = '#A16207'; bcg.fillRect(0, 0, 256, 256);
+    for (var by2 = 0; by2 < 256; by2 += 8) {
+      bcg.fillStyle = (by2 % 16 === 0) ? '#854D0E' : '#CA8A04';
+      bcg.fillRect(0, by2, 256, 4);
+    }
+    for (var bx2 = 0; bx2 < 256; bx2 += 8) {
+      bcg.fillStyle = 'rgba(69,26,3,0.22)';
+      bcg.fillRect(bx2, 0, 3, 256);
+    }
+    bcg.fillStyle = '#DC2626'; bcg.fillRect(0, 44, 256, 14); // Dây buộc miệng bao đỏ
+    wgl.registerTextureCanvas('burlapCoffeeTex', bc, true, true);
   })();
 
   // 17. Bộ Sprite Chú Heo 24×20 + Đầy Đủ Trang Phục Chợ Bến Thành (Áo Dài, Adidas & Nike) gl.NEAREST
