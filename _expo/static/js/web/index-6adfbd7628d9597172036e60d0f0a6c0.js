@@ -2027,7 +2027,9 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   var isAnyChef = role === 'chef' || role === 'chef_butcher' || role === 'chef_noodle';
   var isBarista = role === 'barista' || role === 'cafe_waiter';
   var pantsCol = (role === 'vn_player' || role === 'vn_captain' || role === 'sub_home') ? '#991B1B' :
-    ((role === 'away_player' || role === 'sub_away') ? '#1E3A8A' : (role === 'monk' ? '#78350F' : '#1E293B'));
+    ((role === 'away_player' || role === 'sub_away') ? '#1E3A8A' :
+    ((role === 'monk' || role === 'monk_chant' || role === 'duong_tang') ? '#78350F' :
+    (role === 'ton_ngo_khong' ? '#B45309' : (role === 'arhat_sage' ? '#475569' : '#1E293B'))));
 
   // 1. Chân / Quần
   if (!seated) {
@@ -2040,7 +2042,12 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   // 2. Thân áo & Đồng phục đặc trưng từng địa danh
   var bodyFill = isBarista ? '#4A5D36' :
     (role === 'adidas_staff' ? '#111827' :
-    (role === 'monk' ? '#B45309' :
+    ((role === 'monk' || role === 'monk_chant') ? '#B45309' :
+    (role === 'duong_tang' ? '#B91C1C' :
+    (role === 'ton_ngo_khong' ? '#D97706' :
+    (role === 'tru_bat_gioi' ? '#1F2937' :
+    (role === 'sa_tang' ? '#581C87' :
+    (role === 'arhat_sage' ? (shirtHex || '#CBD5E1') :
     (role === 'worshipper' ? '#64748B' :
     (role === 'vn_player' || role === 'vn_captain' || role === 'vn_fan' ? '#DC2626' :
     (role === 'vn_coach' ? '#1E3A8A' :
@@ -2051,7 +2058,7 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
     (role === 'away_player' ? '#2563EB' :
     (role === 'gk' ? (shirtHex || '#16A34A') :
     (role === 'referee' || role === 'linesman' ? '#0F172A' :
-    (role === 'press' ? '#475569' : (shirtHex || '#3B82F6'))))))))))))));
+    (role === 'press' ? '#475569' : (shirtHex || '#3B82F6')))))))))))))))))));
 
   hr(-6, -21, 12, 13, '#2B2118');
   hr(-5, -20, 10, 11, bodyFill);
@@ -2073,9 +2080,40 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   } else if (role === 'adidas_staff') {
     hr(-5, -20, 1, 8, '#FFFFFF'); hr(4, -20, 1, 8, '#FFFFFF');
     hr(-3, -18, 3, 1, '#F8FAFC');
-  } else if (role === 'monk') {
+  } else if (role === 'monk' || role === 'monk_chant') {
     hr(-5, -20, 5, 11, '#D97706');
     hr(-2, -17, 2, 2, '#FACC15');
+    if (role === 'monk_chant') {
+      hr(-4, -19, 8, 2, '#F59E0B'); // Dải y hậu vàng tụng kinh
+      hr(-2, -15, 4, 3, '#FCD5B5'); // Chắp tay niệm kinh trước ngực
+    }
+  } else if (role === 'duong_tang') {
+    // Áo cà sa đỏ son gấm thêu vàng của Thầy Đường Tăng (Đường Tam Tạng)
+    hr(-5, -20, 10, 11, '#B91C1C');
+    hr(-5, -20, 10, 2, '#FACC15');
+    hr(-5, -15, 10, 1, '#FDE047');
+    hr(-1, -20, 2, 11, '#FACC15');
+    hr(-4, -12, 8, 2, '#F59E0B');
+  } else if (role === 'ton_ngo_khong') {
+    // Giáp vàng-đỏ + khăn da hổ của Tề Thiên Đại Thánh Tôn Ngộ Không
+    hr(-5, -20, 10, 6, '#FACC15');
+    hr(-4, -19, 8, 4, '#DC2626');
+    hr(-5, -14, 10, 4, '#CA8A04');
+    hr(-3, -13, 2, 2, '#451A03'); hr(1, -12, 2, 2, '#451A03'); // Vằn da hổ
+  } else if (role === 'tru_bat_gioi') {
+    // Áo đen viền vàng cổ + bụng tròn Trư Bát Giới
+    hr(-5, -20, 10, 11, '#1F2937');
+    hr(-4, -19, 8, 2, '#EAB308');
+    hr(-4, -14, 8, 4, '#374151');
+  } else if (role === 'sa_tang') {
+    // Áo tím sẫm + tràng hạt gỗ lớn đeo cổ Sa Tăng
+    hr(-5, -20, 10, 11, '#4C1D95');
+    hr(-4, -19, 2, 2, '#D97706'); hr(-1, -18, 2, 2, '#F59E0B'); hr(2, -19, 2, 2, '#D97706');
+  } else if (role === 'arhat_sage') {
+    // Đạo bào tiên thánh / La Hán viền vàng thanh khiết
+    hr(-5, -20, 10, 11, shirtHex || '#E2E8F0');
+    hr(-5, -20, 2, 11, '#D97706'); hr(3, -20, 2, 11, '#D97706');
+    hr(-4, -14, 8, 2, '#FACC15');
   } else if (role === 'vn_player' || role === 'vn_captain' || role === 'vn_fan') {
     hr(-2, -17, 4, 3, '#FFFF00');
     if (role === 'vn_captain') hr(-5, -18, 2, 2, '#FACC15');
@@ -2129,18 +2167,42 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
     hr(4, -16, 4, 2, '#FCD5B5'); hr(6, -19, 5, 6, '#15803D'); hr(7, -18, 3, 4, '#F8FAFC');
   } else if (carryProp === 'ball') {
     hr(5, -10, 4, 4, '#FFFFFF'); hr(6, -9, 2, 2, '#1E293B');
+  } else if (carryProp === 'mallet') {
+    // Dùi gõ mõ gỗ tụng kinh
+    hr(4, -16, 4, 2, '#FCD5B5'); hr(7, -18, 2, 6, '#78350F'); hr(6, -20, 4, 3, '#DC2626');
+  } else if (carryProp === 'khakkhara') {
+    // Tích Trượng Vàng 9 vòng của Thầy Đường Tăng
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -33, 2, 28, '#FACC15');
+    hr(5, -35, 6, 4, '#FDE047'); hr(6, -34, 4, 2, '#B91C1C');
+  } else if (carryProp === 'ruyi_staff') {
+    // Gậy Như Ý Kim Cô Bổng (đỏ hai đầu bọc vàng)
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -34, 2, 30, '#DC2626');
+    hr(6, -34, 4, 4, '#FACC15'); hr(6, -8, 4, 4, '#FACC15');
+  } else if (carryProp === 'rake') {
+    // Cửu Xỉ Đinh Ba của Trư Bát Giới
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -31, 2, 26, '#94A3B8');
+    hr(4, -33, 8, 3, '#CBD5E1'); hr(4, -35, 2, 3, '#E2E8F0'); hr(7, -35, 2, 3, '#E2E8F0'); hr(10, -35, 2, 3, '#E2E8F0');
+  } else if (carryProp === 'crescent_staff') {
+    // Bảo Trượng Nguyệt Nha của Sa Tăng
+    hr(5, -18, 3, 2, '#FCD5B5'); hr(7, -32, 2, 27, '#78350F');
+    hr(5, -34, 6, 3, '#CBD5E1'); hr(6, -35, 4, 2, '#F8FAFC');
+  } else if (carryProp === 'whisk') {
+    // Phất trần tiên thánh / La Hán
+    hr(5, -17, 3, 2, '#FCD5B5'); hr(7, -23, 2, 8, '#B45309'); hr(5, -28, 6, 6, '#F8FAFC');
   } else if (eating) {
     hr(4, -18, 4, 1, '#D97706');
   }
 
   // 4. Đầu & Khuôn mặt pixel chi tiết 1:1 drawHumanTps3D (CHỈ vẽ mặt khi angleKey === 'front'!)
+  var isBaldMonk = (role === 'monk' || role === 'monk_chant' || role === 'duong_tang' || role === 'sa_tang');
+  var faceCol = role === 'ton_ngo_khong' ? '#FBBF24' : (role === 'tru_bat_gioi' ? '#FBC2CE' : '#FFD8B8');
   hr(-5, -31, 10, 10, '#2B2118');
   if (angleKey === 'back') {
-    if (role === 'monk') hr(-4, -30, 8, 8, '#FFD8B8');
+    if (isBaldMonk) hr(-4, -30, 8, 8, faceCol);
     else hr(-4, -30, 8, 8, hairHex || '#2B2118');
   } else {
-    hr(-4, -30, 8, 8, '#FFD8B8');
-    if (role !== 'monk') {
+    hr(-4, -30, 8, 8, faceCol);
+    if (!isBaldMonk) {
       hr(-4, -31, 8, 3, hairHex || '#2B2118');
     }
     if (angleKey === 'front') {
@@ -2151,18 +2213,33 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
       }
       hr(-3, -25, 1, 1, '#F472B6'); hr(2, -25, 1, 1, '#F472B6'); // Má hồng
       hr(-1, -24, 2, 1, '#A65432'); // Miệng cười
+      if (role === 'arhat_sage') {
+        hr(-2, -23, 4, 4, '#F8FAFC'); // Râu bạc tiên thánh / La Hán
+      } else if (role === 'tru_bat_gioi') {
+        hr(-7, -28, 3, 5, '#F596A8'); hr(4, -28, 3, 5, '#F596A8'); // Tai to Trư Bát Giới
+        hr(-2, -25, 4, 2, '#F472B6');
+      }
     } else {
       // Góc nghiêng: thấy 1 bên mắt & tóc bên thái dương (không lộ mặt chính diện)
       hr(1, -27, 2, 2, '#2B2118');
-      if (role !== 'monk') hr(-4, -30, 3, 6, hairHex || '#2B2118');
+      if (!isBaldMonk) hr(-4, -30, 3, 6, hairHex || '#2B2118');
     }
   }
 
-  // Mũ đặc trưng (Đầu bếp / Barista / An Ninh)
+  // Mũ đặc trưng (Đầu bếp / Barista / An Ninh / Thầy Đường Tăng / Tôn Ngộ Không / Sa Tăng)
   if (isAnyChef) {
     hr(-5, -37, 10, 6, '#2B2118'); hr(-4, -36, 8, 5, '#FFFFFF');
   } else if (isBarista || role === 'steward') {
     hr(-5, -34, 10, 4, '#2B2118'); hr(-4, -33, 8, 3, role === 'steward' ? '#0F172A' : '#556B3E'); hr(-4, -31, 9, 1, role === 'steward' ? '#FACC15' : '#3B4D2B');
+  } else if (role === 'duong_tang') {
+    // Mũ Tỳ Lư 5 cánh đỏ-vàng đặc trưng của Thầy Đường Tăng
+    hr(-5, -35, 10, 5, '#2B2118'); hr(-4, -34, 8, 4, '#DC2626');
+    hr(-4, -36, 2, 3, '#FACC15'); hr(-1, -37, 2, 4, '#FDE047'); hr(2, -36, 2, 3, '#FACC15');
+  } else if (role === 'ton_ngo_khong') {
+    // Vòng Kim Cô vàng sáng rực trên trán Tôn Ngộ Không
+    hr(-5, -31, 10, 2, '#FACC15'); hr(-1, -32, 2, 2, '#FEF08A');
+  } else if (role === 'sa_tang') {
+    hr(-5, -31, 10, 2, '#D97706');
   }
   return c;
 }
@@ -2206,7 +2283,8 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
     wgl.setBlend(null);
   }
 
-  dm('quad', texKey, x, y + liftY + 0.62, z, 0, faceCamYaw, 0, 1.32, 1.32, 1, {
+  var chantBob = role === 'monk_chant' ? Math.sin(t * 8.05 + (h.phase || 0) * 0.25) * 0.045 : 0;
+  dm('quad', texKey, x, y + liftY + 0.62 + chantBob, z, 0, faceCamYaw, 0, 1.32, 1.32, 1, {
     tint: [1, 1, 1, 1],
     emissive: 1.0,
     us: flipX,
@@ -6977,7 +7055,7 @@ function renderCathedralTpsScene(ctx, cam, st, W, H) {
 }
 `}},848,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PagodaTempleView",{enumerable:!0,get:function(){return u}}),r(_d[0]);var t=e(r(_d[1])),o=e(r(_d[2])),n=e(r(_d[3])),c=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[4])),l=r(_d[5]),s=r(_d[6]),d=r(_d[7]);const u=({onBack:e})=>{const t=()=>{c.impactAsync(c.ImpactFeedbackStyle.Light).catch(()=>{}),e()};return(0,d.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,d.jsx)(s.PagodaTempleBannerWebView,{active:!0,onExitToHub:t}),(0,d.jsx)(o.default,{style:f.floatingBackBtn,onPress:t,activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},accessibilityLabel:"Quay l\u1ea1i Kh\xe1m ph\xe1",children:(0,d.jsx)(l.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.6})})]})},f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#3A2D25'},floatingBackBtn:{position:'absolute',top:14,left:14,width:38,height:38,borderRadius:19,backgroundColor:'rgba(255, 251, 241, 0.88)',borderWidth:2.5,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20}})},849,[39,80,270,154,775,777,850,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PagodaTempleBannerWebView",{enumerable:!0,get:function(){return s}});var n=r(_d[0]),t=(function(n){if(n&&n.__esModule)return n;var t={};return n&&Object.keys(n).forEach(function(e){if('default'!==e){var l=Object.getOwnPropertyDescriptor(n,e);Object.defineProperty(t,e,l.get?l:{enumerable:!0,get:function(){return n[e]}})}}),t.default=n,t})(r(_d[1])),e=r(_d[2]),l=r(_d[3]),o=r(_d[4]),c=r(_d[5]);const s=({active:s=!0,onExitToHub:d,onExitPagoda:p})=>{const u=(0,n.useRef)(null);(0,n.useEffect)(()=>()=>{u.current&&clearTimeout(u.current)},[]);const f=(0,n.useMemo)(()=>(0,l.buildPagodaWallArtScript)(),[]),h=(0,n.useMemo)(()=>(0,o.buildPagodaTps3dSceneScript)(),[]),v=(0,n.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var pillBtn = document.getElementById('ctxPillBtn');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildPagodaProceduralTextures === 'function') {\n    buildPagodaProceduralTextures(wgl);\n  }\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createPagodaTpsState();\n  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.30, dist: 4.55, targetHeight: 0.72 });\n  var fallbackBounds = { minX: -6.2, maxX: 16.8, minZ: 0.0, maxZ: 27.6, maxY: 4.5 };\n  var currentActionId = null;\n  var exitSent = false;\n\n  function updateContextPill() {\n    if (!pillBtn) return;\n    var p = st.pig;\n    var actId = null;\n    var label = '';\n    var bg = '#F4B93B';\n    var fg = '#2B2118';\n\n    if (p.seated) {\n      actId = 'sip_tea';\n      label = '\ud83c\udf75 Nh\xe2m nhi tr\xe0 sen n\xf3ng';\n    } else if (st.zone === 'main_hall' && p.z >= 21.4 && p.z <= 25.2 && Math.abs(p.x) <= 2.4) {\n      actId = 'offer_incense';\n      label = '\ud83d\ude4f D\xe2ng h\u01b0\u01a1ng c\u1ea7u b\xecnh an';\n      bg = '#991B1B';\n      fg = '#FDE047';\n    } else if (st.zone === 'bell_tea' && p.x >= 7.2 && p.x <= 11.4 && p.z >= 8.4 && p.z <= 13.8) {\n      actId = 'ring_bell';\n      label = '\ud83d\udd14 Th\u1ec9nh \u0110\u1ea1i H\u1ed3ng Chung';\n      bg = '#991B1B';\n      fg = '#FDE047';\n    } else if (st.zone === 'bell_tea' && p.x >= 11.2 && p.x <= 16.2 && p.z >= 7.2 && p.z <= 12.0) {\n      actId = 'sit_tea';\n      label = '\ud83c\udf75 Ng\u1ed3i th\u01b0\u1edfng Thi\u1ec1n Tr\xe0';\n    } else if (st.zone === 'garden' && p.z <= 2.3 && Math.abs(p.x) <= 2.4 && p.y < 0.25) {\n      actId = 'exit_pagoda';\n      label = '\ud83d\udeaa Ra l\u1ea1i \u0110\u1ea1i L\u1ed9 S\xe0i G\xf2n';\n    }\n\n    currentActionId = actId;\n    if (actId) {\n      pillBtn.textContent = label;\n      pillBtn.style.background = bg;\n      pillBtn.style.color = fg;\n      pillBtn.hidden = false;\n    } else {\n      pillBtn.hidden = true;\n    }\n  }\n\n  if (pillBtn) {\n    pillBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      if (!currentActionId) return;\n      postRN({ type: 'HAPTIC_MEDIUM' });\n      runPagodaContextAction(st, currentActionId);\n    });\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickPagodaTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: getPagodaSurfaceY(hit.x, hit.z, st.pig.y), z: hit.z, pendingAction: null };\n      }\n      if (target) {\n        // Seated Auto-Stand: planPagodaRealtimePath t\u1ef1 \u0111\u1eb7t pig.seated = false v\xe0 d\u1eabn Heo \u0111i ngay!\n        planPagodaRealtimePath(st, target.x, target.y, target.z, target.pendingAction);\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: target.pendingAction ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepPagodaTps(st, dt);\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        postRN({ type: 'EXIT_PAGODA' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderPagodaWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, fallbackBounds);\n        renderPagodaTpsScene(ctx, cam, st, W, H);\n      }\n      updateContextPill();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,c.jsx)(e.WebglTpsBannerShell,{title:"Ng\xf4i Ch\xf9a C\u1ed5 K\xednh & V\u01b0\u1eddn Ch\xf9a WebGL 3D",backgroundHex:"#4A2418",active:s,wallArtScript:f,sceneScript:h,initScript:v,onPayload:n=>{if(n&&'EXIT_PAGODA'===n.type){const n=p||d;n&&(t.impactAsync(t.ImpactFeedbackStyle.Medium).catch(()=>{}),u.current&&clearTimeout(u.current),u.current=setTimeout(()=>n(),120))}}})}},850,[39,775,837,851,852,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PagodaTempleBannerWebView",{enumerable:!0,get:function(){return c}});var n=r(_d[0]),e=(function(n){if(n&&n.__esModule)return n;var e={};return n&&Object.keys(n).forEach(function(t){if('default'!==t){var o=Object.getOwnPropertyDescriptor(n,t);Object.defineProperty(e,t,o.get?o:{enumerable:!0,get:function(){return n[t]}})}}),e.default=n,e})(r(_d[1])),t=r(_d[2]),o=r(_d[3]),l=r(_d[4]),s=r(_d[5]);const c=({active:c=!0,onExitToHub:u,onExitPagoda:d})=>{const p=(0,n.useRef)(null);(0,n.useEffect)(()=>()=>{p.current&&clearTimeout(p.current)},[]);const f=(0,n.useMemo)(()=>(0,o.buildPagodaWallArtScript)(),[]),h=(0,n.useMemo)(()=>(0,l.buildPagodaTps3dSceneScript)(),[]),v=(0,n.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var pillBtn = document.getElementById('ctxPillBtn');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildPagodaProceduralTextures === 'function') {\n    buildPagodaProceduralTextures(wgl);\n  }\n\n  // ==================== \xc2M THANH PH\xd2NG CH\xd9A 0-CDN WEB AUDIO (Q\u0110 267) ====================\n  function createPagodaAudioEngine() {\n    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);\n    var ac = null, master = null, droneGain = null;\n    var muted = false, unlocked = false, lastBeat = -1, lastBellAt = 0;\n\n    function ensureCtx() {\n      if (!AC || muted) return null;\n      if (!ac) {\n        try {\n          ac = new AC();\n          master = ac.createGain();\n          master.gain.value = 0.24;\n          master.connect(ac.destination);\n          // H\u1ee3p \xe2m thi\u1ec1n tr\u1ea7m \u1ea5m ph\xf2ng ch\xf9a (110Hz A2 + 165Hz E3 qua Lowpass 240Hz)\n          var lp = ac.createBiquadFilter();\n          lp.type = 'lowpass'; lp.frequency.value = 240;\n          droneGain = ac.createGain();\n          droneGain.gain.value = 0.045;\n          lp.connect(droneGain); droneGain.connect(master);\n          var o1 = ac.createOscillator(), o2 = ac.createOscillator();\n          o1.type = 'sine'; o1.frequency.value = 110;\n          o2.type = 'triangle'; o2.frequency.value = 164.81;\n          o1.connect(lp); o2.connect(lp);\n          o1.start(); o2.start();\n        } catch (_e) { ac = null; }\n      }\n      if (ac && ac.state === 'suspended') {\n        try { ac.resume(); } catch (_e) {}\n      }\n      return ac;\n    }\n\n    function playWoodenFish() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      // Ti\u1ebfng m\xf5 g\u1ed7 tr\u1ea7m tr\xf2n (580Hz -> 410Hz + h\xe0i b\u1eadc hai 1120Hz)\n      var o = a.createOscillator(), g = a.createGain();\n      o.type = 'triangle';\n      o.frequency.setValueAtTime(610, now);\n      o.frequency.exponentialRampToValueAtTime(420, now + 0.085);\n      g.gain.setValueAtTime(0.001, now);\n      g.gain.linearRampToValueAtTime(0.18, now + 0.006);\n      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);\n      o.connect(g); g.connect(master);\n      o.start(now); o.stop(now + 0.15);\n    }\n\n    function playTempleChime() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      var freqs = [1480, 2960, 4420];\n      for (var i = 0; i < freqs.length; i++) {\n        var o = a.createOscillator(), g = a.createGain();\n        o.type = 'sine';\n        o.frequency.setValueAtTime(freqs[i], now);\n        var amp = i === 0 ? 0.11 : (i === 1 ? 0.045 : 0.02);\n        g.gain.setValueAtTime(0.0001, now);\n        g.gain.linearRampToValueAtTime(amp, now + 0.012);\n        g.gain.exponentialRampToValueAtTime(0.0001, now + (2.4 - i * 0.45));\n        o.connect(g); g.connect(master);\n        o.start(now); o.stop(now + 2.5);\n      }\n    }\n\n    function playGreatBell() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      // \u0110\u1ea1i H\u1ed3ng Chung c\u1ed5 5 h\u1ecda \xe2m \u0111\u1ed3ng ng\xe2n vang 6.5s\n      var partials = [[110, 0.24, 6.4], [218, 0.13, 5.1], [329, 0.08, 3.8], [472, 0.045, 2.7], [660, 0.025, 1.9]];\n      for (var i = 0; i < partials.length; i++) {\n        var o = a.createOscillator(), g = a.createGain();\n        o.type = 'sine';\n        o.frequency.setValueAtTime(partials[i][0], now);\n        g.gain.setValueAtTime(0.0001, now);\n        g.gain.linearRampToValueAtTime(partials[i][1], now + 0.025);\n        g.gain.exponentialRampToValueAtTime(0.0001, now + partials[i][2]);\n        o.connect(g); g.connect(master);\n        o.start(now); o.stop(now + partials[i][2] + 0.1);\n      }\n    }\n\n    function unlock() {\n      unlocked = true;\n      if (!muted) ensureCtx();\n    }\n\n    function setMuted(m) {\n      muted = !!m;\n      if (ac) {\n        try {\n          if (muted && ac.state === 'running') ac.suspend();\n          else if (!muted && unlocked && ac.state === 'suspended') ac.resume();\n        } catch (_e) {}\n      } else if (!muted && unlocked) {\n        ensureCtx();\n      }\n    }\n\n    function tick(st) {\n      if (!unlocked || muted || window.__isActive === false) return;\n      if (st.soundEvent === 'bell') {\n        st.soundEvent = null;\n        playGreatBell();\n        lastBellAt = st.t;\n      } else if (st.soundEvent === 'chime') {\n        st.soundEvent = null;\n        playTempleChime();\n      }\n      if (st.chantBeat !== lastBeat) {\n        lastBeat = st.chantBeat;\n        // Ti\u1ebfng m\xf5 g\u1ed7 r\xf5 nh\u1ea5t trong \u0110\u1ea1i H\xf9ng B\u1ea3o \u0110i\u1ec7n, d\u1ecbu h\u01a1n \u1edf Ti\u1ec1n \u0110\u01b0\u1eddng & Thi\u1ec1n Tr\xe0\n        if (master) master.gain.value = (st.zone === 'main_hall') ? 0.28 : 0.15;\n        playWoodenFish();\n        if (lastBeat > 0 && lastBeat % 8 === 0) playTempleChime();\n        if (st.t - lastBellAt > 28.0) { lastBellAt = st.t; playGreatBell(); }\n      }\n    }\n\n    function pause() {\n      if (ac && ac.state === 'running') { try { ac.suspend(); } catch (_e) {} }\n    }\n\n    return {\n      unlock: unlock, setMuted: setMuted, isMuted: function() { return muted; },\n      playWoodenFish: playWoodenFish, playTempleChime: playTempleChime, playGreatBell: playGreatBell,\n      tick: tick, pause: pause\n    };\n  }\n\n  var pagodaAudio = createPagodaAudioEngine();\n  var audioBtn = document.createElement('button');\n  audioBtn.id = 'pagodaAudioBtn';\n  audioBtn.textContent = '\ud83d\udd0a';\n  audioBtn.setAttribute('aria-label', 'B\u1eadt t\u1eaft \xe2m thanh ph\xf2ng ch\xf9a');\n  audioBtn.style.cssText = 'position:fixed;top:14px;right:14px;z-index:20;width:42px;height:42px;border-radius:14px;border:3px solid #2B2118;background:#FFFBF1;color:#2B2118;font-size:18px;font-weight:900;box-shadow:0 3px 0 #2B2118;cursor:pointer;display:flex;align-items:center;justify-content:center;';\n  audioBtn.addEventListener('click', function(e) {\n    e.stopPropagation();\n    pagodaAudio.unlock();\n    pagodaAudio.setMuted(!pagodaAudio.isMuted());\n    audioBtn.textContent = pagodaAudio.isMuted() ? '\ud83d\udd07' : '\ud83d\udd0a';\n    if (!pagodaAudio.isMuted()) pagodaAudio.playTempleChime();\n  });\n  document.body.appendChild(audioBtn);\n\n  function unlockOnGesture() { pagodaAudio.unlock(); }\n  cv.addEventListener('pointerdown', unlockOnGesture, { passive: true });\n  cv.addEventListener('touchstart', unlockOnGesture, { passive: true });\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createPagodaTpsState();\n  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.26, dist: 4.75, targetHeight: 0.72 });\n  var fallbackBounds = { minX: -10.5, maxX: 16.8, minZ: 0.0, maxZ: 44.5, maxY: 9.0 };\n  var currentActionId = null;\n  var exitSent = false;\n\n  function updateContextPill() {\n    if (!pillBtn) return;\n    var p = st.pig;\n    var actId = null;\n    var label = '';\n    var bg = '#F4B93B';\n    var fg = '#2B2118';\n\n    if (p.chanting) {\n      actId = 'offer_incense';\n      label = '\ud83d\ude4f Ch\u1eafp tay ni\u1ec7m Ph\u1eadt & D\xe2ng h\u01b0\u01a1ng';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (p.seated) {\n      actId = 'sip_tea';\n      label = '\ud83c\udf75 Nh\xe2m nhi tr\xe0 sen n\xf3ng';\n    } else if (st.zone === 'main_hall' && p.z >= 31.6 && p.z <= 37.0 && Math.abs(p.x) <= 3.6) {\n      actId = 'offer_incense';\n      label = '\ud83d\ude4f Th\u1eafp Nhang \u0110\u1ea1i L\u01b0 H\u01b0\u01a1ng C\xfang Ph\u1eadt';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (st.zone === 'main_hall' && p.z >= 22.0 && p.z < 31.6 && Math.abs(p.x) <= 3.2) {\n      actId = 'join_chant';\n      label = '\ud83d\udcff Qu\u1ef3 T\u1ee5ng Kinh C\xf9ng 12 S\u01b0 Th\u1ea7y';\n      bg = '#B45309'; fg = '#FEF08A';\n    } else if (st.zone === 'garden' && p.z >= 5.2 && p.z <= 9.2 && Math.abs(p.x) <= 2.4) {\n      actId = 'offer_incense';\n      label = '\ud83d\ude4f Th\u1eafp Nhang B\xe1i Ph\u1eadt Di L\u1eb7c';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (st.zone === 'bell_tea' && p.x >= 7.2 && p.x <= 11.4 && p.z >= 8.4 && p.z <= 13.8) {\n      actId = 'ring_bell';\n      label = '\ud83d\udd14 Th\u1ec9nh \u0110\u1ea1i H\u1ed3ng Chung';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (st.zone === 'bell_tea' && p.x >= 11.2 && p.x <= 16.2 && p.z >= 7.2 && p.z <= 12.0) {\n      actId = 'sit_tea';\n      label = '\ud83c\udf75 Ng\u1ed3i th\u01b0\u1edfng Thi\u1ec1n Tr\xe0';\n    } else if (st.zone === 'garden' && p.z <= 2.3 && Math.abs(p.x) <= 2.4 && p.y < 0.25) {\n      actId = 'exit_pagoda';\n      label = '\ud83d\udeaa Ra l\u1ea1i \u0110\u1ea1i L\u1ed9 S\xe0i G\xf2n';\n    }\n\n    currentActionId = actId;\n    if (actId) {\n      pillBtn.textContent = label;\n      pillBtn.style.background = bg;\n      pillBtn.style.color = fg;\n      pillBtn.hidden = false;\n    } else {\n      pillBtn.hidden = true;\n    }\n  }\n\n  if (pillBtn) {\n    pillBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      pagodaAudio.unlock();\n      if (!currentActionId) return;\n      postRN({ type: 'HAPTIC_MEDIUM' });\n      runPagodaContextAction(st, currentActionId);\n      pagodaAudio.tick(st);\n    });\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      pagodaAudio.unlock();\n      var target = wgl ? pickPagodaTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: getPagodaSurfaceY(hit.x, hit.z, st.pig.y), z: hit.z, pendingAction: null };\n      }\n      if (target) {\n        planPagodaRealtimePath(st, target.x, target.y, target.z, target.pendingAction);\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: target.pendingAction ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepPagodaTps(st, dt);\n      pagodaAudio.tick(st);\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        pagodaAudio.pause();\n        postRN({ type: 'EXIT_PAGODA' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderPagodaWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, fallbackBounds);\n        renderPagodaTpsScene(ctx, cam, st, W, H);\n      }\n      updateContextPill();\n    } else {\n      pagodaAudio.pause();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,s.jsx)(t.WebglTpsBannerShell,{title:"Ng\xf4i Ch\xf9a C\u1ed5 K\xednh & V\u01b0\u1eddn Ch\xf9a WebGL 3D",backgroundHex:"#4A2418",active:c,wallArtScript:f,sceneScript:h,initScript:v,onPayload:n=>{if(n&&'EXIT_PAGODA'===n.type){const n=d||u;n&&(e.impactAsync(e.ImpactFeedbackStyle.Medium).catch(()=>{}),p.current&&clearTimeout(p.current),p.current=setTimeout(()=>n(),120))}}})}},850,[39,775,837,851,852,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildPagodaWallArtScript=function(){return String.raw`
 /* ==================== 1. BỘ SINH TEXTURE THỦ TỤC WEBGL 3D NGÔI CHÙA CỔ KÍNH ==================== */
 function makePagodaSeedRng(seed) {
@@ -7262,7 +7340,165 @@ function buildPagodaProceduralTextures(wgl) {
     wgl.registerTextureCanvas('skyBackdrop', sc, false);
   })();
 
-  // 15. Bộ Sprite Heo 24×20 Đồng Bộ Toàn App (gl.NEAREST)
+  // 15. Bộ 8 Texture Thiêng Liêng Cổ Tự Khép Kín & Tượng Phật Điêu Khắc (QĐ 267)
+  // 15a. Kết cấu vàng ròng thếp cổ có nếp áo cà sa & ánh kim (goldBuddhaTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d'), rng = makePagodaSeedRng(2671);
+    var gr = g.createLinearGradient(0, 0, 256, 256);
+    gr.addColorStop(0, '#FDE047'); gr.addColorStop(0.45, '#EAB308'); gr.addColorStop(1, '#B45309');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    for (var f = 0; f < 14; f++) {
+      g.strokeStyle = f % 2 === 0 ? 'rgba(254,249,195,0.34)' : 'rgba(120,53,15,0.28)';
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(0, f * 20);
+      g.quadraticCurveTo(128, f * 20 + 26, 256, f * 20 - 6);
+      g.stroke();
+    }
+    for (var s = 0; s < 140; s++) {
+      g.fillStyle = rng() > 0.5 ? 'rgba(255,251,235,0.22)' : 'rgba(146,64,14,0.16)';
+      g.fillRect(rng() * 256, rng() * 256, 4, 4);
+    }
+    wgl.registerTextureCanvas('goldBuddhaTex', c, true);
+  })();
+
+  // 15b. Vân cánh sen hồng-vàng mượt cho Đài Sen ngàn cánh (lotusPetalTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d');
+    var gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, '#FBCFE8'); gr.addColorStop(0.55, '#EC4899'); gr.addColorStop(1, '#9D174D');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(254,240,138,0.45)'; g.lineWidth = 3;
+    for (var x = 16; x < 256; x += 32) {
+      g.beginPath(); g.moveTo(x, 256); g.quadraticCurveTo(x + 6, 128, x, 10); g.stroke();
+    }
+    g.fillStyle = '#FDE047'; g.fillRect(0, 0, 256, 10);
+    wgl.registerTextureCanvas('lotusPetalTex', c, true);
+  })();
+
+  // 15c. Đồng hun cổ chạm song long & mây cuốn cho Đại Lư Hương tam túc (bronzeDragonTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d'), rng = makePagodaSeedRng(2673);
+    g.fillStyle = '#523414'; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = '#92400E'; g.fillRect(0, 18, 256, 22); g.fillRect(0, 214, 256, 22);
+    g.strokeStyle = '#F59E0B'; g.lineWidth = 4;
+    for (var x = 16; x < 256; x += 32) {
+      g.strokeRect(x - 10, 22, 20, 14);
+      g.strokeRect(x - 10, 218, 20, 14);
+    }
+    // Họa tiết rồng uốn & vân mây thếp vàng giữa bụng lư
+    g.strokeStyle = '#D97706'; g.lineWidth = 6;
+    g.beginPath();
+    for (var dx = 0; dx <= 256; dx += 16) {
+      var dy = 128 + Math.sin(dx * 0.05) * 34;
+      if (dx === 0) g.moveTo(dx, dy); else g.lineTo(dx, dy);
+    }
+    g.stroke();
+    g.fillStyle = '#FDE047';
+    g.beginPath(); g.arc(128, 128, 18, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#B91C1C';
+    g.beginPath(); g.arc(128, 128, 10, 0, Math.PI * 2); g.fill();
+    for (var p = 0; p < 160; p++) {
+      g.fillStyle = rng() > 0.5 ? 'rgba(217,119,6,0.16)' : 'rgba(28,16,6,0.22)';
+      g.fillRect(rng() * 256, rng() * 256, 6, 4);
+    }
+    wgl.registerTextureCanvas('bronzeDragonTex', c, true);
+  })();
+
+  // 15d. Bích họa mây ngũ sắc, hạc tiên & sen vàng trên tường cao Chánh Điện (celestialMuralTex)
+  (function() {
+    var c = mkCanvas(512, 256), g = c.getContext('2d');
+    var gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, '#3D150D'); gr.addColorStop(0.55, '#5C2214'); gr.addColorStop(1, '#2D0F09');
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+    g.strokeStyle = '#D97706'; g.lineWidth = 10; g.strokeRect(8, 8, 496, 240);
+    g.strokeStyle = '#FDE047'; g.lineWidth = 2; g.strokeRect(20, 20, 472, 216);
+    // Mây ngũ sắc cuộn vàng-đỏ
+    var clouds = [[96, 86], [256, 64], [416, 88], [164, 168], [348, 166]];
+    for (var ci = 0; ci < clouds.length; ci++) {
+      var cx = clouds[ci][0], cy = clouds[ci][1];
+      g.fillStyle = 'rgba(245,158,11,0.34)';
+      g.beginPath(); g.ellipse(cx, cy, 46, 16, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(254,240,138,0.48)';
+      g.beginPath(); g.ellipse(cx - 12, cy - 6, 26, 12, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(cx + 18, cy - 4, 22, 10, 0, 0, Math.PI * 2); g.fill();
+    }
+    // Vòng Pháp Luân & Sen Vàng trung tâm bích họa
+    g.strokeStyle = '#FACC15'; g.lineWidth = 4;
+    g.beginPath(); g.arc(256, 134, 42, 0, Math.PI * 2); g.stroke();
+    for (var r = 0; r < 8; r++) {
+      var a = (r * Math.PI) / 4;
+      g.beginPath(); g.moveTo(256, 134); g.lineTo(256 + Math.cos(a) * 52, 134 + Math.sin(a) * 52); g.stroke();
+    }
+    // Đôi Hạc Tiên trắng bay hai bên
+    var cranes = [110, 402];
+    for (var h = 0; h < cranes.length; h++) {
+      var hx = cranes[h];
+      g.fillStyle = '#FFFBEB';
+      g.beginPath(); g.ellipse(hx, 132, 22, 9, h === 0 ? -0.2 : 0.2, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(hx, 114, 28, 7, h === 0 ? 0.35 : -0.35, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#DC2626'; g.beginPath(); g.arc(hx + (h === 0 ? 18 : -18), 124, 4, 0, Math.PI * 2); g.fill();
+    }
+    wgl.registerTextureCanvas('celestialMuralTex', c, false);
+  })();
+
+  // 15e. Hoành phi Tiền Đường "HOAN HỈ · DI LẶC PHẬT ĐƯỜNG" (diLacPlaque)
+  makePlaque('diLacPlaque', 'HOAN HỈ · DI LẶC PHẬT ĐƯỜNG', '#7F1D1D', '#F59E0B', '#FDE047', 32);
+
+  // 15f. Nền hốc gỗ sơn son thếp vàng ánh nến Vách Vạn Phật (vanPhatNicheTex)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d');
+    g.fillStyle = '#4A120A'; g.fillRect(0, 0, 256, 256);
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 5; col++) {
+        var nx = col * 51 + 4, ny = row * 64 + 6;
+        g.fillStyle = '#781D0F'; g.fillRect(nx, ny, 43, 52);
+        var rad = g.createRadialGradient(nx + 21, ny + 26, 3, nx + 21, ny + 26, 22);
+        rad.addColorStop(0, 'rgba(254,240,138,0.85)');
+        rad.addColorStop(0.6, 'rgba(217,119,6,0.38)');
+        rad.addColorStop(1, 'rgba(74,18,10,0.0)');
+        g.fillStyle = rad; g.fillRect(nx, ny, 43, 52);
+        g.strokeStyle = '#D97706'; g.lineWidth = 2; g.strokeRect(nx, ny, 43, 52);
+      }
+    }
+    wgl.registerTextureCanvas('vanPhatNicheTex', c, false);
+  })();
+
+  // 15g. Chữ kinh Phật / chữ Vạn ánh kim trong suốt bay khi Sư Thầy tụng kinh (chantScriptTex)
+  (function() {
+    var c = mkCanvas(256, 128), g = c.getContext('2d');
+    g.clearRect(0, 0, 256, 128);
+    g.fillStyle = 'rgba(254,240,138,0.92)';
+    g.font = 'bold 34px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('卍 NAM MÔ A DI ĐÀ 卍', 128, 48, 240);
+    g.fillStyle = 'rgba(251,191,36,0.78)';
+    g.font = 'bold 20px serif';
+    g.fillText('· QUÁN TỰ TẠI · TÂM AN LẠC ·', 128, 92, 240);
+    wgl.registerTextureCanvas('chantScriptTex', c, false);
+  })();
+
+  // 15h. Trần kèo gỗ lim chạm chữ Vạn cổ kín ấm trầm (templeTimberCeiling)
+  (function() {
+    var c = mkCanvas(256, 256), g = c.getContext('2d');
+    g.fillStyle = '#2A0F0A'; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = '#522014'; g.lineWidth = 10;
+    for (var y = 0; y < 256; y += 64) {
+      g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke();
+    }
+    for (var x = 0; x < 256; x += 64) {
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke();
+    }
+    g.strokeStyle = 'rgba(217,119,6,0.34)'; g.lineWidth = 2;
+    for (var ry = 32; ry < 256; ry += 64) {
+      for (var rx = 32; rx < 256; rx += 64) {
+        g.strokeRect(rx - 18, ry - 18, 36, 36);
+        g.beginPath(); g.arc(rx, ry, 8, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    wgl.registerTextureCanvas('templeTimberCeiling', c, true);
+  })();
+
+  // 16. Bộ Sprite Heo 24×20 Đồng Bộ Toàn App (gl.NEAREST)
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl);
   }
@@ -7421,13 +7657,13 @@ function drawPagodaWalls3D(ctx, cam) {
 }
 `}},851,[]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildPagodaTps3dSceneScript=function(){return String.raw`
-/* ==================== 1. ĐỒ THỊ KHÔNG GIAN LIÊN HOÀN PAGODA_NAV_GRAPH (QĐ 250) ==================== */
+/* ==================== 1. ĐỒ THỊ KHÔNG GIAN CỔ TỰ KHÉP KÍN 3 GIAN SÂU RỘNG (QĐ 267) ==================== */
 var PAGODA_NAV_GRAPH = {
   zones: [
-    { id: 'garden',        minX: -6.2, maxX:  6.2, minZ:  0.0, maxZ: 14.8, floorY: 0.00 },
-    { id: 'main_hall',     minX: -5.8, maxX:  5.8, minZ: 14.8, maxZ: 27.6, floorY: 0.48 },
-    { id: 'east_corridor', minX:  5.8, maxX:  8.6, minZ: 14.8, maxZ: 17.6, floorY: 0.48 },
-    { id: 'bell_tea',      minX:  6.2, maxX: 16.8, minZ:  5.6, maxZ: 14.8, floorY: 0.36 }
+    { id: 'garden',        minX:  -7.2, maxX:  6.2, minZ:  0.0, maxZ: 14.8, floorY: 0.00 },
+    { id: 'main_hall',     minX: -10.5, maxX: 10.5, minZ: 14.8, maxZ: 44.5, floorY: 0.48 },
+    { id: 'east_corridor', minX:   5.8, maxX:  8.6, minZ: 14.8, maxZ: 17.6, floorY: 0.48 },
+    { id: 'bell_tea',      minX:   6.2, maxX: 16.8, minZ:  5.6, maxZ: 14.8, floorY: 0.36 }
   ],
   ramps: [
     { id: 'tam_cap',       axis: 'z', minX: -2.0, maxX: 2.0, minZ: 14.0, maxZ: 15.4, zStart: 14.0, zEnd: 15.4, yStart: 0.00, yEnd: 0.48 },
@@ -7437,8 +7673,8 @@ var PAGODA_NAV_GRAPH = {
   edges: [
     {
       from: 'garden', to: 'main_hall',
-      waypointsForward:  [{ x: 0.0, y: 0.00, z: 13.5 }, { x: 0.0, y: 0.48, z: 15.8 }],
-      waypointsBackward: [{ x: 0.0, y: 0.48, z: 15.8 }, { x: 0.0, y: 0.00, z: 13.5 }]
+      waypointsForward:  [{ x: 0.0, y: 0.00, z: 13.5 }, { x: 0.0, y: 0.48, z: 16.2 }],
+      waypointsBackward: [{ x: 0.0, y: 0.48, z: 16.2 }, { x: 0.0, y: 0.00, z: 13.5 }]
     },
     {
       from: 'garden', to: 'bell_tea',
@@ -7460,79 +7696,88 @@ var PAGODA_NAV_GRAPH = {
 
 var PAGODA_NAV_CONFIG = {
   wallMargin: 0.38,
-  outerBounds: { minX: -6.2, maxX: 16.8, minZ: -1.8, maxZ: 27.6, minY: 0.45, maxY: 6.2 },
+  outerBounds: { minX: -10.5, maxX: 16.8, minZ: -1.2, maxZ: 44.5, minY: 0.45, maxY: 9.1 },
   zones: PAGODA_NAV_GRAPH.zones,
   dividerWalls: [
-    // Tường ngăn Garden <-> Main Hall (cửa Chánh Điện X ∈ [-2.0, 2.0])
-    { axis: 'z', pos: 14.8, minSpan: -6.2, maxSpan: 6.2, minY: 0, maxY: 4.6, openings: [{ a1: -2.0, a2: 2.0, y1: 0, y2: 3.05 }] },
-    // Tường ngăn Garden <-> Bell & Tea (Cổng Vòm Tre Z ∈ [10.4, 13.0])
-    { axis: 'x', pos: 6.2, minSpan: 0.0, maxSpan: 14.8, minY: 0, maxY: 4.3, openings: [{ a1: 10.4, a2: 13.0, y1: 0, y2: 2.55 }] },
-    // Tường ngăn Main Hall <-> East Corridor (cửa Đông Z ∈ [15.2, 17.2])
-    { axis: 'x', pos: 5.8, minSpan: 14.8, maxSpan: 27.6, minY: 0.48, maxY: 4.6, openings: [{ a1: 15.2, a2: 17.2, y1: 0.48, y2: 2.95 }] },
-    // Tường ngăn Bell & Tea <-> East Corridor (cửa Bắc Nhà Chuông X ∈ [6.4, 8.4])
-    { axis: 'z', pos: 14.8, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.3, openings: [{ a1: 6.4, a2: 8.4, y1: 0.36, y2: 2.75 }] },
-    // Các tường bao chữ L bên ngoài chống camera lọt ra khoảng không
-    { axis: 'z', pos: 0.0,  minSpan: -6.2, maxSpan: 6.2,  minY: 0, maxY: 3.6, openings: [{ a1: -1.75, a2: 1.75, y1: 0, y2: 2.9 }] },
-    { axis: 'z', pos: 5.6,  minSpan: 6.2,  maxSpan: 16.8, minY: 0, maxY: 4.3, openings: [] },
-    { axis: 'x', pos: 8.6,  minSpan: 14.8, maxSpan: 17.6, minY: 0, maxY: 4.0, openings: [] },
-    { axis: 'z', pos: 17.6, minSpan: 5.8,  maxSpan: 8.6,  minY: 0, maxY: 4.0, openings: [] },
-    { axis: 'x', pos: -5.8, minSpan: 14.8, maxSpan: 27.6, minY: 0, maxY: 4.6, openings: [] },
-    { axis: 'x', pos: 16.8, minSpan: 5.6,  maxSpan: 14.8, minY: 0, maxY: 4.3, openings: [] },
-    { axis: 'z', pos: 27.6, minSpan: -5.8, maxSpan: 5.8,  minY: 0, maxY: 4.6, openings: [] }
+    // Tường ngăn Tiền Đường <-> Chánh Điện (cửa Tam Cấp X ∈ [-2.0, 2.0])
+    { axis: 'z', pos: 14.8, minSpan: -7.2, maxSpan: 6.2, minY: 0, maxY: 6.2, openings: [{ a1: -2.0, a2: 2.0, y1: 0, y2: 3.35 }] },
+    // Tường ngăn Tiền Đường <-> Nhà Chuông (Cổng Vòm Tre Z ∈ [10.4, 13.0])
+    { axis: 'x', pos: 6.2,  minSpan: 0.0,  maxSpan: 14.8, minY: 0, maxY: 6.2, openings: [{ a1: 10.4, a2: 13.0, y1: 0, y2: 2.65 }] },
+    // Tường ngăn Tiền Sảnh Chánh Điện <-> Hành Lang Đông (Z ∈ [14.8, 17.6], cửa Đông Z ∈ [15.2, 17.2])
+    { axis: 'x', pos: 5.8,  minSpan: 14.8, maxSpan: 17.6, minY: 0.48, maxY: 5.6, openings: [{ a1: 15.2, a2: 17.2, y1: 0.48, y2: 3.05 }] },
+    // Tường ngăn Nhà Chuông <-> Hành Lang Đông (cửa Bắc Nhà Chuông X ∈ [6.4, 8.4])
+    { axis: 'z', pos: 14.8, minSpan: 6.2,  maxSpan: 16.8, minY: 0.36, maxY: 4.5, openings: [{ a1: 6.4, a2: 8.4, y1: 0.36, y2: 2.85 }] },
+    // Tường giật cấp mở rộng Đại Hùng Bảo Điện tại Z = 17.6 (cánh Tây X ∈ [-10.5, -5.8] & cánh Đông X ∈ [5.8, 10.5])
+    { axis: 'z', pos: 17.6, minSpan: -10.5, maxSpan: -5.8, minY: 0.48, maxY: 9.6, openings: [] },
+    { axis: 'z', pos: 17.6, minSpan:  5.8,  maxSpan: 10.5, minY: 0.48, maxY: 9.6, openings: [] },
+    // Tường bao kín 100% toàn bộ 3 gian cổ tự
+    { axis: 'z', pos: 0.0,   minSpan: -7.2,  maxSpan: 6.2,  minY: 0, maxY: 6.2, openings: [{ a1: -1.75, a2: 1.75, y1: 0, y2: 3.0 }] },
+    { axis: 'x', pos: -7.2,  minSpan: 0.0,   maxSpan: 14.8, minY: 0, maxY: 6.2, openings: [] },
+    { axis: 'x', pos: -5.8,  minSpan: 14.8,  maxSpan: 17.6, minY: 0, maxY: 6.2, openings: [] },
+    { axis: 'x', pos: -10.5, minSpan: 17.6,  maxSpan: 44.5, minY: 0, maxY: 9.6, openings: [] },
+    { axis: 'x', pos:  10.5, minSpan: 17.6,  maxSpan: 44.5, minY: 0, maxY: 9.6, openings: [] },
+    { axis: 'z', pos:  44.5, minSpan: -10.5, maxSpan: 10.5, minY: 0, maxY: 9.6, openings: [] },
+    { axis: 'z', pos:  5.6,  minSpan: 6.2,   maxSpan: 16.8, minY: 0, maxY: 4.5, openings: [] },
+    { axis: 'x', pos:  8.6,  minSpan: 14.8,  maxSpan: 17.6, minY: 0, maxY: 4.2, openings: [] },
+    { axis: 'x', pos: 16.8,  minSpan: 5.6,   maxSpan: 14.8, minY: 0, maxY: 4.5, openings: [] }
   ],
   camBoxes: [
-    // Phật đài Chánh Điện & Đại Hồng Chung tránh camera xoay dính sau tượng/chuông
-    { x1: -2.9, y1: 0.48, z1: 25.4, x2: 2.9, y2: 4.2, z2: 27.5 },
-    { x1:  8.2, y1: 0.36, z1: 10.4, x2: 10.2, y2: 3.8, z2: 12.4 }
+    // Phật Đài Đại Phật Tổ Như Lai & Đại Hồng Chung & Đế Phật Di Lặc
+    { x1: -7.8, y1: 0.48, z1: 38.2, x2: 7.8,  y2: 8.6, z2: 44.2 },
+    { x1:  8.0, y1: 0.36, z1: 10.2, x2: 10.4, y2: 3.8, z2: 12.6 },
+    { x1: -1.4, y1: 0.0,  z1: 8.6,  x2: 1.4,  y2: 3.2, z2: 10.6 }
   ]
 };
 
+// Khí quyển Cổ Tự Khép Kín Ấm Trầm, Ánh Nến Vàng Hổ Phách & Khói Trầm Huyền Ảo (QĐ 267)
 var PAGODA_ATMOSPHERE = {
-  clearColor: [0.96, 0.87, 0.66, 1.0],
-  hemiLow:    [0.32, 0.24, 0.16],
-  hemiHigh:   [0.78, 0.68, 0.50],
-  sunDir:     [0.34, 0.78, -0.52],
-  sunCol:     [1.06, 0.90, 0.64],
-  wrapBias:   0.48,
+  clearColor: [0.14, 0.08, 0.05, 1.0],
+  hemiLow:    [0.24, 0.14, 0.08],
+  hemiHigh:   [0.64, 0.46, 0.26],
+  sunDir:     [0.22, 0.84, -0.48],
+  sunCol:     [0.98, 0.78, 0.44],
+  wrapBias:   0.52,
   lights: [
-    { pos: [0.0,  3.2, 25.8], col: [1.28, 0.94, 0.38] }, // Hào quang Phật Đài Chánh Điện
-    { pos: [0.0,  3.0, 19.6], col: [0.96, 0.62, 0.28] }, // Đèn lồng Chánh Điện & Hành lang
-    { pos: [11.8, 3.1, 10.6], col: [1.05, 0.78, 0.42] }, // Đèn giấy Thiền Trà & Đại Hồng Chung
-    { pos: [0.0,  3.6,  6.8], col: [0.68, 0.58, 0.42] }  // Ánh nắng Vườn Chùa
+    { pos: [ 0.0, 5.6, 39.2], col: [1.55, 1.12, 0.44] }, // Hào quang Đại Phật Tổ Như Lai 6.5m
+    { pos: [ 0.0, 3.8, 34.4], col: [1.22, 0.76, 0.30] }, // Ánh nến & Đại Lư Hương tam túc
+    { pos: [ 0.0, 5.2, 24.5], col: [1.02, 0.64, 0.28] }, // Đèn lồng lụa đỏ giữa Đại Hùng Bảo Điện
+    { pos: [ 0.0, 3.6,  8.2], col: [1.10, 0.78, 0.36] }  // Ánh đèn ấm Tiền Đường Phật Di Lặc & Thiền Trà
   ],
-  outdoorRect: [1.0, 14.8, 0.0, 1.0],
-  fogCol:     [0.88, 0.78, 0.58],
-  fogParams:  [19.0, 36.0, 0.35]
+  outdoorRect: [0.0, 0.0, 0.0, 0.0],
+  fogCol:     [0.18, 0.10, 0.06],
+  fogParams:  [20.0, 48.0, 0.38]
 };
 
 var PAGODA_OBSTACLES = [
-  // Garden
-  { x1: -5.25, z1:  3.55, x2: -1.05, z2:  9.75 }, // Hồ Sen & Chùa Một Cột
-  { x1:  3.25, z1:  5.75, x2:  5.05, z2:  7.95 }, // Cây Đa Cổ Thụ
-  // Main Hall (6 cột + Lư hương + Phật Đài)
-  { x1: -4.48, z1: 17.52, x2: -3.92, z2: 18.08 },
-  { x1:  3.92, z1: 17.52, x2:  4.48, z2: 18.08 },
-  { x1: -4.48, z1: 21.32, x2: -3.92, z2: 21.88 },
-  { x1:  3.92, z1: 21.32, x2:  4.48, z2: 21.88 },
-  { x1: -4.48, z1: 25.12, x2: -3.92, z2: 25.68 },
-  { x1:  3.92, z1: 25.12, x2:  4.48, z2: 25.68 },
-  { x1: -0.85, z1: 23.20, x2:  0.85, z2: 24.50 }, // Lư hương
-  { x1: -3.20, z1: 25.40, x2:  3.20, z2: 27.30 }, // Phật Đài
-  // Bell & Tea Hall
+  // Gian 1: Tiền Đường Mái Che (Hồ Sen Nội Viện cánh trái, Điện Phật Di Lặc giữa, Bát Hương Tiền Đường, Kinh Các cánh phải, 2 Hộ Pháp)
+  { x1: -6.45, z1:  3.60, x2: -2.65, z2:  9.80 }, // Hồ Sen Nội Viện & Chùa Một Cột
+  { x1:  3.45, z1:  3.80, x2:  5.35, z2:  6.40 }, // Tủ Kinh Các & Bồ Đề Nội Viện
+  { x1: -1.35, z1:  8.55, x2:  1.35, z2: 10.65 }, // Bệ Tượng Phật Di Lặc Hoan Hỉ
+  { x1: -0.62, z1:  7.05, x2:  0.62, z2:  8.10 }, // Bát Hương Tiền Đường
+  { x1: -3.55, z1: 12.75, x2: -2.15, z2: 14.15 }, // Hộ Pháp Trái (Ông Thiện)
+  { x1:  2.15, z1: 12.75, x2:  3.55, z2: 14.15 }, // Hộ Pháp Phải (Ông Ác)
+  // Gian 2: Đại Hùng Bảo Điện (12 Cột Lim Đỏ X = ±6.6, 2 Dãy Án Kinh Sư Thầy, Đại Lư Hương, Phật Đài 3 Tầng)
+  { x1: -7.05, z1: 17.55, x2: -6.15, z2: 18.45 }, { x1:  6.15, z1: 17.55, x2:  7.05, z2: 18.45 },
+  { x1: -7.05, z1: 22.05, x2: -6.15, z2: 22.95 }, { x1:  6.15, z1: 22.05, x2:  7.05, z2: 22.95 },
+  { x1: -7.05, z1: 26.55, x2: -6.15, z2: 27.45 }, { x1:  6.15, z1: 26.55, x2:  7.05, z2: 27.45 },
+  { x1: -7.05, z1: 31.05, x2: -6.15, z2: 31.95 }, { x1:  6.15, z1: 31.05, x2:  7.05, z2: 31.95 },
+  { x1: -7.05, z1: 35.55, x2: -6.15, z2: 36.45 }, { x1:  6.15, z1: 35.55, x2:  7.05, z2: 36.45 },
+  { x1: -5.85, z1: 22.40, x2: -2.65, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Trái
+  { x1:  2.65, z1: 22.40, x2:  5.85, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Phải
+  { x1: -1.15, z1: 33.90, x2:  1.15, z2: 35.75 }, // Đại Lư Hương Đồng Tam Túc Chạm Rồng
+  { x1: -7.90, z1: 38.00, x2:  7.90, z2: 44.20 }, // Đại Phật Đài (Phật Tổ Như Lai + Quan Âm + Địa Tạng)
+  // Gian 3: Nhà Chuông & Thiền Trà
   { x1:  7.95, z1: 10.25, x2: 10.45, z2: 12.55 }, // Đại Hồng Chung
-  { x1: 13.05, z1:  8.75, x2: 14.55, z2: 10.45 }  // Bàn trà TÂM AN
+  { x1: 13.05, z1:  8.75, x2: 14.55, z2: 10.45 }  // Bàn Trà TÂM AN
 ];
 
 function getPagodaSurfaceY(x, z, curY) {
-  // 1. 3 Bậc Đá Tam Cấp (garden <-> main_hall)
   if (x >= -2.0 && x <= 2.0 && z >= 14.0 && z <= 15.4) {
     return Math.max(0, Math.min(0.48, ((z - 14.0) / 1.4) * 0.48));
   }
-  // 2. 2 Bậc Đá Cổng Vòm Tre (garden <-> bell_tea)
   if (x >= 5.6 && x <= 7.0 && z >= 10.4 && z <= 13.0) {
     return Math.max(0, Math.min(0.36, ((x - 5.6) / 1.4) * 0.36));
   }
-  // 3. 1 Bậc Đá Hành Lang Đông (bell_tea <-> east_corridor)
   if (x >= 6.2 && x <= 8.4 && z >= 14.6 && z <= 15.2) {
     return 0.36 + Math.max(0, Math.min(1, (z - 14.6) / 0.6)) * 0.12;
   }
@@ -7543,82 +7788,136 @@ function getPagodaSurfaceY(x, z, curY) {
 
 function getPagodaZoneAt(x, z) {
   if (x >= 6.2 && z <= 14.8) return 'bell_tea';
-  if (z >= 14.8 && x >= 5.8) return 'east_corridor';
+  if (z >= 14.8 && z <= 17.6 && x >= 5.8) return 'east_corridor';
   if (z >= 14.8) return 'main_hall';
   return 'garden';
 }
 
 function createPagodaNpcs() {
-  return [
-    {
-      id: 'garden_monk', role: 'monk', shirt: '#D97706', hair: '#C29B70',
-      x: 1.75, y: 0.0, z: 4.8, yaw: 0, state: 'WALK', timer: 0, stepIdx: 0, phase: 0.4,
-      pts: [
-        { x: 1.75, y: 0.0, z: 3.4 },
-        { x: 1.75, y: 0.0, z: 11.4 },
-        { x: 1.75, y: 0.0, z: 11.4, wait: 2.2, yaw: -Math.PI * 0.5 },
-        { x: 1.75, y: 0.0, z: 3.4 }
-      ]
-    },
-    {
-      id: 'corridor_monk', role: 'monk', shirt: '#B45309', hair: '#C29B70',
-      x: 7.4, y: 0.48, z: 16.2, yaw: -Math.PI * 0.5, state: 'WALK', timer: 0, stepIdx: 1, phase: 1.2,
-      pts: [
-        { x: 3.4, y: 0.48, z: 16.2 },
-        { x: 7.4, y: 0.48, z: 16.2 },
-        { x: 7.4, y: 0.36, z: 12.2 },
-        { x: 9.2, y: 0.36, z: 9.4, wait: 3.0, yaw: 0 },
-        { x: 7.4, y: 0.36, z: 12.2 },
-        { x: 7.4, y: 0.48, z: 16.2 }
-      ]
-    },
-    {
-      id: 'hall_monk', role: 'monk', shirt: '#D97706', hair: '#C29B70',
-      x: -2.0, y: 0.48, z: 21.8, yaw: 0, state: 'SIT', seated: true, moving: false, timer: 99, stepIdx: 0, phase: 0.2, pts: null
-    },
-    {
-      id: 'hall_worshipper', role: 'worshipper', shirt: '#64748B', hair: '#1C1917',
-      x: 2.0, y: 0.48, z: 21.8, yaw: 0, state: 'SIT', seated: true, moving: false, timer: 99, stepIdx: 0, phase: 1.5, pts: null
-    },
-    {
-      id: 'garden_worshipper', role: 'worshipper', shirt: '#475569', hair: '#2B2118',
-      x: -0.9, y: 0.0, z: 10.6, yaw: 0, state: 'WALK', timer: 0, stepIdx: 0, phase: 2.1,
-      pts: [
-        { x: -0.8, y: 0.0, z: 8.6 },
-        { x:  0.0, y: 0.0, z: 13.5 },
-        { x:  0.0, y: 0.48, z: 16.2 },
-        { x:  0.0, y: 0.48, z: 21.8, wait: 3.8, yaw: 0 },
-        { x:  0.0, y: 0.48, z: 16.2 },
-        { x:  0.0, y: 0.0, z: 13.5 }
-      ]
-    },
-    {
-      id: 'tea_master', role: 'monk', shirt: '#B45309', hair: '#C29B70',
-      x: 15.05, y: 0.36, z: 9.6, yaw: -Math.PI * 0.5, state: 'SIT', seated: true, moving: false, timer: 99, stepIdx: 0, phase: 0.8, pts: null
+  var list = [];
+  // 1. 12 Sư Thầy Tụng Kinh Quỳ 2 Hàng Đối Xứng Trong Đại Hùng Bảo Điện (X = ±3.4, ±5.1; Z = 23.2, 26.6, 30.0)
+  var chantRows = [23.2, 26.6, 30.0];
+  var chantCols = [-5.1, -3.4, 3.4, 5.1];
+  for (var ri = 0; ri < chantRows.length; ri++) {
+    for (var ci = 0; ci < chantCols.length; ci++) {
+      var isLead = (ri === 2 && Math.abs(chantCols[ci]) < 4.0);
+      list.push({
+        id: 'chant_monk_' + ri + '_' + ci,
+        role: 'monk_chant',
+        shirt: '#B45309',
+        hair: '#C29B70',
+        carryProp: isLead ? 'mallet' : 'none',
+        x: chantCols[ci], y: 0.48, z: chantRows[ri],
+        yaw: 0, state: 'SIT', seated: true, moving: false,
+        timer: 99, stepIdx: 0, phase: (ri * 4 + ci) * 0.35, pts: null
+      });
     }
-  ];
+  }
+
+  // 2. Thầy Đường Tăng (Đường Tam Tạng) & 3 Đồ Đệ Tây Du Ký Hành Lễ Trước Đại Phật Đài
+  list.push({
+    id: 'duong_tang', role: 'duong_tang', shirt: '#B91C1C', hair: '#C29B70', carryProp: 'khakkhara',
+    x: -1.85, y: 0.48, z: 32.8, yaw: 0.22, state: 'STAND', seated: false, moving: false, timer: 99, stepIdx: 0, phase: 0.1, pts: null
+  });
+  list.push({
+    id: 'ton_ngo_khong', role: 'ton_ngo_khong', shirt: '#D97706', hair: '#92400E', carryProp: 'ruyi_staff',
+    x: -3.25, y: 0.48, z: 33.4, yaw: 0.35, state: 'STAND', seated: false, moving: false, timer: 99, stepIdx: 0, phase: 0.5, pts: null
+  });
+  list.push({
+    id: 'tru_bat_gioi', role: 'tru_bat_gioi', shirt: '#1F2937', hair: '#1C1917', carryProp: 'rake',
+    x: 1.95, y: 0.48, z: 32.8, yaw: -0.22, state: 'STAND', seated: false, moving: false, timer: 99, stepIdx: 0, phase: 0.9, pts: null
+  });
+  list.push({
+    id: 'sa_tang', role: 'sa_tang', shirt: '#581C87', hair: '#292524', carryProp: 'crescent_staff',
+    x: 3.35, y: 0.48, z: 33.4, yaw: -0.35, state: 'STAND', seated: false, moving: false, timer: 99, stepIdx: 0, phase: 1.3, pts: null
+  });
+
+  // 3. 8 Chư Vị La Hán / Tiên Thánh Ngự Trang Nghiêm Dọc 2 Bên Tường Đại Hùng Bảo Điện
+  var sageZs = [20.4, 25.4, 30.4, 35.4];
+  var sageCols = ['#E2E8F0', '#FDE68A', '#CCFBF1', '#FED7AA'];
+  for (var si = 0; si < sageZs.length; si++) {
+    list.push({
+      id: 'arhat_left_' + si, role: 'arhat_sage', shirt: sageCols[si], hair: '#F8FAFC', carryProp: si % 2 === 0 ? 'whisk' : 'none',
+      x: -8.95, y: 0.72, z: sageZs[si], yaw: Math.PI * 0.5, state: 'STAND', seated: false, moving: false, timer: 99, stepIdx: 0, phase: si * 0.6, pts: null
+    });
+    list.push({
+      id: 'arhat_right_' + si, role: 'arhat_sage', shirt: sageCols[(si + 2) % 4], hair: '#F8FAFC', carryProp: si % 2 === 1 ? 'whisk' : 'none',
+      x: 8.95, y: 0.72, z: sageZs[si], yaw: -Math.PI * 0.5, state: 'STAND', seated: false, moving: false, timer: 99, stepIdx: 0, phase: si * 0.6 + 0.4, pts: null
+    });
+  }
+
+  // 4. 4 Nhà Sư & Phật Tử Hành Hương Liên Hoàn Giữa Tiền Đường ↔ Đại Điện ↔ Nhà Chuông Thiền Trà
+  list.push({
+    id: 'garden_monk', role: 'monk', shirt: '#D97706', hair: '#C29B70', carryProp: 'none',
+    x: 2.15, y: 0.0, z: 4.8, yaw: 0, state: 'WALK', timer: 0, stepIdx: 0, phase: 0.4,
+    pts: [
+      { x: 2.15, y: 0.0, z: 3.4 },
+      { x: 2.15, y: 0.0, z: 11.4 },
+      { x: 2.15, y: 0.0, z: 11.4, wait: 2.2, yaw: -Math.PI * 0.5 },
+      { x: 2.15, y: 0.0, z: 3.4 }
+    ]
+  });
+  list.push({
+    id: 'corridor_monk', role: 'monk', shirt: '#B45309', hair: '#C29B70', carryProp: 'none',
+    x: 7.4, y: 0.48, z: 16.2, yaw: -Math.PI * 0.5, state: 'WALK', timer: 0, stepIdx: 1, phase: 1.2,
+    pts: [
+      { x: 3.4, y: 0.48, z: 16.2 },
+      { x: 7.4, y: 0.48, z: 16.2 },
+      { x: 7.4, y: 0.36, z: 12.2 },
+      { x: 9.2, y: 0.36, z: 9.4, wait: 3.0, yaw: 0 },
+      { x: 7.4, y: 0.36, z: 12.2 },
+      { x: 7.4, y: 0.48, z: 16.2 }
+    ]
+  });
+  list.push({
+    id: 'hall_worshipper', role: 'worshipper', shirt: '#64748B', hair: '#1C1917', carryProp: 'none',
+    x: -1.65, y: 0.48, z: 20.6, yaw: 0, state: 'WALK', timer: 0, stepIdx: 0, phase: 2.1,
+    pts: [
+      { x: -1.65, y: 0.48, z: 19.2 },
+      { x: -1.65, y: 0.48, z: 31.2, wait: 3.6, yaw: 0.2 },
+      { x:  1.65, y: 0.48, z: 31.2, wait: 3.2, yaw: -0.2 },
+      { x:  1.65, y: 0.48, z: 19.2 }
+    ]
+  });
+  list.push({
+    id: 'tea_master', role: 'monk', shirt: '#B45309', hair: '#C29B70', carryProp: 'none',
+    x: 15.05, y: 0.36, z: 9.6, yaw: -Math.PI * 0.5, state: 'SIT', seated: true, moving: false, timer: 99, stepIdx: 0, phase: 0.8, pts: null
+  });
+  return list;
 }
 
 function createPagodaTpsState() {
   var npcs = createPagodaNpcs();
   var smokeParticles = [];
-  for (var i = 0; i < 12; i++) {
+  // 24 làn khói trầm tại Đại Lư Hương Chánh Điện (Z=34.8) & 10 làn tại Bát Hương Tiền Đường (Z=7.55)
+  for (var i = 0; i < 24; i++) {
     smokeParticles.push({
-      x: ((i % 3) - 1) * 0.12,
-      y: 1.48 + (i / 12) * 1.4,
-      z: 23.85 + ((i % 2) - 0.5) * 0.08,
-      phase: i * 0.55
+      x: ((i % 5) - 2) * 0.14,
+      y: 2.05 + (i / 24) * 2.6,
+      z: 34.80 + ((i % 3) - 1) * 0.10,
+      baseY: 2.05, maxY: 4.85,
+      phase: i * 0.42
+    });
+  }
+  for (var j = 0; j < 10; j++) {
+    smokeParticles.push({
+      x: ((j % 3) - 1) * 0.10,
+      y: 1.35 + (j / 10) * 1.5,
+      z: 7.55 + ((j % 2) - 0.5) * 0.08,
+      baseY: 1.35, maxY: 3.05,
+      phase: j * 0.65 + 2.0
     });
   }
 
   return {
     zone: 'garden',
     pig: {
-      x: 0.25, y: 0.0, z: 4.5, yaw: 0.0,
-      targetX: 0.25, targetZ: 4.5,
+      x: 0.25, y: 0.0, z: 3.4, yaw: 0.0,
+      targetX: 0.25, targetZ: 3.4,
       waypoints: [],
       walking: false,
       seated: false,
+      chanting: false,
       seatChairId: -1,
       pendingSeatId: -1,
       pendingAction: null,
@@ -7629,6 +7928,8 @@ function createPagodaTpsState() {
     incenseGlow: 0,
     bellRingTimer: 0,
     bellSwingPhase: 0,
+    chantBeat: 0,
+    soundEvent: null,
     exitFade: 0,
     exiting: false,
     ripples: [],
@@ -7641,38 +7942,44 @@ function clampPagodaWalkPos(st, x, z, curY) {
   var pad = 0.34;
   var curZone = getPagodaZoneAt(st.pig ? st.pig.x : x, st.pig ? st.pig.z : z);
 
-  // Giữ trong biên tường khu chữ L, chỉ thông qua đúng các cửa & bậc đá
-  if (nx < -6.2 + pad) nx = -6.2 + pad;
+  // Biên ngoài cổ tự khép kín 3 gian
   if (nz < 0.65) nz = 0.65;
-  if (nz > 27.6 - pad) nz = 27.6 - pad;
+  if (nz > 44.1) nz = 44.1;
   if (nx > 16.8 - pad) nx = 16.8 - pad;
+  if (nz < 14.8) {
+    if (nx < -7.2 + pad) nx = -7.2 + pad;
+  } else if (nz < 17.6) {
+    if (nx < -5.8 + pad) nx = -5.8 + pad;
+  } else {
+    if (nx < -10.5 + pad) nx = -10.5 + pad;
+    if (nx >  10.5 - pad) nx =  10.5 - pad;
+  }
 
   if (nz < 5.6 + pad && nx > 6.2 - pad) {
     if (curZone === 'bell_tea') nz = 5.6 + pad;
     else nx = 6.2 - pad;
   }
-  if (nz > 14.8 - pad && nx > 8.6 - pad) {
+  if (nz > 14.8 - pad && nz < 17.6 && nx > 8.6 - pad) {
     if (curZone === 'bell_tea') nz = 14.8 - pad;
     else nx = 8.6 - pad;
   }
-  if (nz > 17.6 - pad && nx > 5.8 - pad) {
-    if (curZone === 'east_corridor') nz = 17.6 - pad;
-    else nx = 5.8 - pad;
+  if (curZone === 'east_corridor' && nz > 17.6 - pad) {
+    nz = 17.6 - pad;
   }
 
-  // Tường ngăn Garden <-> Main Hall (Z = 14.8), chỉ mở tại Cửa Chánh Điện X ∈ [-2.0, 2.0]
+  // Tường ngăn Tiền Đường <-> Chánh Điện (Z = 14.8), mở tại cửa Tam Cấp X ∈ [-2.0, 2.0]
   if (nx < 5.8 && Math.abs(nz - 14.8) < pad && Math.abs(nx) > 2.0 - pad) {
     nz = (st.pig && st.pig.z >= 14.8) ? (14.8 + pad) : (14.8 - pad);
   }
-  // Tường ngăn Garden <-> Bell & Tea (X = 6.2), chỉ mở tại Cổng Vòm Tre Z ∈ [10.4, 13.0]
+  // Tường ngăn Tiền Đường <-> Nhà Chuông (X = 6.2), mở tại Cổng Vòm Tre Z ∈ [10.4, 13.0]
   if (nz < 14.8 && Math.abs(nx - 6.2) < pad && (nz < 10.4 + pad || nz > 13.0 - pad)) {
     nx = (st.pig && st.pig.x >= 6.2) ? (6.2 + pad) : (6.2 - pad);
   }
-  // Tường ngăn Main Hall <-> East Corridor (X = 5.8), chỉ mở tại Z ∈ [15.2, 17.2]
-  if (nz >= 14.8 && Math.abs(nx - 5.8) < pad && (nz < 15.2 + pad || nz > 17.2 - pad)) {
+  // Tường ngăn Tiền Sảnh Chánh Điện <-> Hành Lang Đông (X = 5.8, Z ∈ [14.8, 17.6]), mở tại Z ∈ [15.2, 17.2]
+  if (nz >= 14.8 && nz <= 17.6 && Math.abs(nx - 5.8) < pad && (nz < 15.2 + pad || nz > 17.2 - pad)) {
     nx = (st.pig && st.pig.x >= 5.8) ? (5.8 + pad) : (5.8 - pad);
   }
-  // Tường ngăn Bell & Tea <-> East Corridor (Z = 14.8), chỉ mở tại X ∈ [6.4, 8.4]
+  // Tường ngăn Nhà Chuông <-> Hành Lang Đông (Z = 14.8), mở tại X ∈ [6.4, 8.4]
   if (nx >= 6.2 && Math.abs(nz - 14.8) < pad && (nx < 6.4 + pad || nx > 8.4 - pad)) {
     nz = (st.pig && st.pig.z >= 14.8) ? (14.8 + pad) : (14.8 - pad);
   }
@@ -7734,7 +8041,7 @@ function insertPagodaObstacleDetours(startX, startZ, wps) {
       for (var ci = 0; ci < corners.length; ci++) {
         var c = corners[ci];
         if (Math.abs(c.x - 6.2) < 0.3 && c.z < 14.8 && (c.z < 10.4 || c.z > 13.0)) continue;
-        if (c.x < -5.85 || c.x > 16.45 || c.z < 0.7 || c.z > 27.2) continue;
+        if (c.x < -10.1 || c.x > 16.45 || c.z < 0.7 || c.z > 43.8) continue;
         var len = Math.hypot(c.x - cx, c.z - cz) + Math.hypot(wp.x - c.x, wp.z - c.z);
         if (len < bestLen) { bestLen = len; bestC = c; }
       }
@@ -7750,8 +8057,9 @@ function insertPagodaObstacleDetours(startX, startZ, wps) {
 
 function planPagodaRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
   var p = st.pig;
-  // Seated Auto-Stand (QĐ 250): chạm sàn/vật thể khi đang ngồi lập tức đứng dậy!
+  // Seated Auto-Stand: chạm sàn/vật thể khi đang ngồi trà hoặc quỳ tụng kinh lập tức đứng dậy!
   p.seated = false;
+  p.chanting = false;
   p.eating = false;
 
   if (typeof planNavGraphRealtimePath === 'function') {
@@ -7766,7 +8074,6 @@ function planPagodaRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
     }
     return;
   }
-  // Fallback cho Canvas2D / Test 182
   p.pendingAction = pendingAction || null;
   p.waypoints = insertPagodaObstacleDetours(p.x, p.z, [{ x: tx, y: targetFloorY || 0, z: tz }]);
   p.targetX = p.waypoints[0].x;
@@ -7778,18 +8085,25 @@ function runPagodaContextAction(st, actionId) {
   if (!st || !actionId) return;
   var p = st.pig;
   if (actionId === 'offer_incense') {
-    st.incenseGlow = 4.5;
+    st.incenseGlow = 5.5;
+    st.soundEvent = 'chime';
     p.yaw = 0;
     p.walking = false;
+  } else if (actionId === 'join_chant') {
+    p.x = 0.0; p.y = 0.48; p.z = 27.8;
+    p.yaw = 0;
+    p.seated = true; p.chanting = true; p.walking = false; p.eating = false;
+    st.soundEvent = 'chime';
   } else if (actionId === 'ring_bell') {
-    st.bellRingTimer = 3.4;
+    st.bellRingTimer = 4.6;
     st.bellSwingPhase = 0;
+    st.soundEvent = 'bell';
     p.yaw = Math.atan2(9.2 - p.x, 11.4 - p.z);
     p.walking = false;
   } else if (actionId === 'sit_tea') {
     p.x = 12.55; p.y = 0.36; p.z = 9.6;
     p.yaw = Math.PI * 0.5;
-    p.seated = true; p.walking = false; p.eating = false;
+    p.seated = true; p.chanting = false; p.walking = false; p.eating = false;
   } else if (actionId === 'sip_tea') {
     p.eating = true;
   } else if (actionId === 'exit_pagoda') {
@@ -7801,7 +8115,7 @@ function stepPagodaNpcs(st, dt) {
   if (!st.npcs) return;
   for (var i = 0; i < st.npcs.length; i++) {
     var n = st.npcs[i];
-    if (!n.pts || n.state === 'SIT') {
+    if (!n.pts || n.state === 'SIT' || n.state === 'STAND') {
       n.moving = false;
       continue;
     }
@@ -7836,14 +8150,15 @@ function stepPagodaNpcs(st, dt) {
 function stepPagodaTps(st, dt) {
   st.t += dt;
   st._lastDt = dt;
+  st.chantBeat = Math.floor(st.t / 0.78);
   var p = st.pig;
 
   stepPagodaNpcs(st, dt);
 
   for (var si = 0; si < st.smokeParticles.length; si++) {
     var sp = st.smokeParticles[si];
-    sp.y += dt * 0.42;
-    if (sp.y > 2.95) sp.y = 1.46;
+    sp.y += dt * 0.44;
+    if (sp.y > (sp.maxY || 4.6)) sp.y = sp.baseY || 2.05;
   }
 
   if (!p.seated && p.walking) {
@@ -7865,7 +8180,7 @@ function stepPagodaTps(st, dt) {
       }
     } else {
       var onRamp = (p.y > 0.02 && p.y < 0.46);
-      var speedPg = onRamp ? 2.6 : 3.6;
+      var speedPg = onRamp ? 2.6 : 3.8;
       if (onRamp || typeof slidePigStep !== 'function') {
         var spd = Math.min(dist, speedPg * dt);
         var next = clampPagodaWalkPos(st, p.x + (dx / dist) * spd, p.z + (dz / dist) * spd, p.y);
@@ -7904,11 +8219,11 @@ function stepPagodaTps(st, dt) {
   }
 }
 
-/* ==================== 2. RAYCAST 3D ĐA TẦNG + BẬC ĐÁ + ĐẠO CỤ CHÙA ==================== */
+/* ==================== 2. RAYCAST 3D ĐA GIAN + BẬC ĐÁ + ĐẠO CỤ THIÊNG LIÊNG ==================== */
 function pagodaRaySphere(ox, oy, oz, dx, dy, dz, cx, cy, cz, rad) {
   var ocx = cx - ox, ocy = cy - oy, ocz = cz - oz;
   var proj = ocx * dx + ocy * dy + ocz * dz;
-  if (proj < 0.2 || proj > 28) return -1;
+  if (proj < 0.2 || proj > 42) return -1;
   var d2 = (ocx * ocx + ocy * ocy + ocz * ocz) - proj * proj;
   return d2 <= rad * rad ? proj : -1;
 }
@@ -7923,9 +8238,15 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Vật thể tương tác (Lư hương, Đại Hồng Chung, Bàn trà TÂM AN, Cổng Tam Quan)
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 1.15, 23.85, 0.85) > 0) {
-    return { kind: 'action', x: 0.0, y: 0.48, z: 22.55, pendingAction: 'offer_incense' };
+  // 1. Vật thể tương tác (Đại Lư Hương Chánh Điện, Bát Hương Tiền Đường, Bồ Đoàn Tụng Kinh, Đại Hồng Chung, Bàn Trà, Tam Quan)
+  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 1.45, 34.80, 1.15) > 0) {
+    return { kind: 'action', x: 0.0, y: 0.48, z: 33.1, pendingAction: 'offer_incense' };
+  }
+  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 1.05, 7.55, 0.85) > 0) {
+    return { kind: 'action', x: 0.0, y: 0.0, z: 6.35, pendingAction: 'offer_incense' };
+  }
+  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 0.72, 27.8, 0.78) > 0) {
+    return { kind: 'action', x: 0.0, y: 0.48, z: 27.8, pendingAction: 'join_chant' };
   }
   if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 9.2, 1.65, 11.4, 1.15) > 0) {
     return { kind: 'action', x: 9.2, y: 0.36, z: 9.35, pendingAction: 'ring_bell' };
@@ -7938,7 +8259,7 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
     var td = (0.15 - oz) / dz;
     if (td > 0.3 && td < 20) {
       var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 2.85 && Math.abs(ddx) <= 1.75) {
+      if (ddy >= 0 && ddy <= 2.95 && Math.abs(ddx) <= 1.75) {
         return { kind: 'exit', x: 0.0, y: 0.0, z: 1.15, pendingAction: 'exit_pagoda' };
       }
     }
@@ -7959,11 +8280,12 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
   // 3. Sàn đa cao độ (Y = 0.48 -> Y = 0.36 -> Y = 0.00)
   if (dy < -0.025) {
     var tMain = (0.48 - oy) / dy;
-    if (tMain > 0.2 && tMain < 32) {
+    if (tMain > 0.2 && tMain < 46) {
       var xm = ox + dx * tMain, zm = oz + dz * tMain;
-      var inMain = (xm >= -5.8 && xm <= 5.8 && zm >= 14.8 && zm <= 27.6);
+      var inVest = (xm >= -5.8 && xm <= 5.8 && zm >= 14.8 && zm <= 17.6);
+      var inWide = (xm >= -10.5 && xm <= 10.5 && zm >= 17.6 && zm <= 44.5);
       var inCorr = (xm >= 5.8 && xm <= 8.6 && zm >= 15.2 && zm <= 17.6);
-      if (inMain || inCorr) return { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
+      if (inVest || inWide || inCorr) return { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
     }
     var tBell = (0.36 - oy) / dy;
     if (tBell > 0.2 && tBell < 32) {
@@ -7975,7 +8297,7 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
     var tGar = (0.0 - oy) / dy;
     if (tGar > 0.2 && tGar < 32) {
       var xg = ox + dx * tGar, zg = oz + dz * tGar;
-      if (xg >= -6.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
+      if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
         return { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
       }
     }
@@ -7983,203 +8305,490 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
   return null;
 }
 
-/* ==================== 3. RENDER WEBGL 3D QUẦN THỂ TAM BẢO HỢP NHẤT (QĐ 250) ==================== */
+/* ==================== 3. 6 CUSTOM SCULPTED WEBGL VBO MESHES CỔ TỰ (QĐ 267) ==================== */
+function ensurePagodaCustomMeshes(wgl) {
+  if (!wgl || typeof wgl.registerMesh !== 'function' || wgl.hasMesh('giantBuddhaBody')) return;
+
+  function addBox(p, n, u, ix, cx, cy, cz, sx, sy, sz) {
+    var hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+    var faces = [
+      [[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz], 0,0,1],
+      [[cx+hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz-hz],[cx-hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz-hz], 0,0,-1],
+      [[cx-hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz], 0,1,0],
+      [[cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz+hz],[cx-hx,cy-hy,cz+hz], 0,-1,0],
+      [[cx+hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz+hz], 1,0,0],
+      [[cx-hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz-hz], -1,0,0]
+    ];
+    for (var fi = 0; fi < faces.length; fi++) {
+      var f = faces[fi], base = p.length / 3;
+      for (var k = 0; k < 4; k++) { p.push(f[k][0], f[k][1], f[k][2]); n.push(f[4], f[5], f[6]); }
+      u.push(0,1, 1,1, 1,0, 0,0);
+      ix.push(base, base+1, base+2, base, base+2, base+3);
+    }
+  }
+
+  // Hàm xoay tròn điêu khắc (Lathe) tạo tượng tròn mượt, pháp tuyến chuẩn ngoài, 0 NaN
+  function addLathe(p, n, u, ix, prof, segs, ox, oy, oz, sx, sz) {
+    var base = p.length / 3;
+    var rows = prof.length;
+    var stride = segs + 1;
+    var rx = sx || 1, rz = sz || 1;
+    for (var r = 0; r < rows; r++) {
+      var rad = prof[r][0], py = prof[r][1];
+      var rPrev = prof[Math.max(0, r - 1)], rNext = prof[Math.min(rows - 1, r + 1)];
+      var dr = rNext[0] - rPrev[0], dy = rNext[1] - rPrev[1];
+      for (var s = 0; s <= segs; s++) {
+        var ang = (s / segs) * Math.PI * 2;
+        var ca = Math.cos(ang), sa = Math.sin(ang);
+        p.push(ox + ca * rad * rx, oy + py, oz + sa * rad * rz);
+        var nx = ca * dy / rx, ny = -dr, nz = sa * dy / rz;
+        var nl = Math.hypot(nx, ny, nz) || 1;
+        n.push(nx / nl, ny / nl, nz / nl);
+        u.push(s / segs, r / Math.max(1, rows - 1));
+      }
+    }
+    for (var r2 = 0; r2 < rows - 1; r2++) {
+      for (var s2 = 0; s2 < segs; s2++) {
+        var a = base + r2 * stride + s2, b = a + 1, c = a + stride, d = c + 1;
+        ix.push(a, c, b, b, c, d);
+      }
+    }
+  }
+
+  // 1) giantBuddhaBody — Tượng Đại Phật Tổ Như Lai ngồi kiết già tọa thiền cao uy nghi (1 draw call!)
+  (function() {
+    var p = [], n = [], u = [], ix = [];
+    // Đùi xếp bằng kiết già rộng vững chãi (elip dẹt mặt trước)
+    addLathe(p, n, u, ix, [
+      [0.05, 0.00], [0.88, 0.06], [0.96, 0.24], [0.84, 0.44], [0.56, 0.54], [0.10, 0.56]
+    ], 14, 0, 0, 0, 1.38, 0.88);
+    // Thân áo cà sa uy nghi, eo thon, vai rộng bo tròn, cổ 3 ngấn, đầu hiền từ & nhục kế ốc xoắn
+    addLathe(p, n, u, ix, [
+      [0.54, 0.44], [0.58, 0.72], [0.54, 1.06], [0.68, 1.42], [0.74, 1.72],
+      [0.56, 1.92], [0.24, 2.02], [0.22, 2.18], [0.36, 2.34], [0.42, 2.58],
+      [0.39, 2.82], [0.26, 2.98], [0.22, 3.06], [0.21, 3.22], [0.12, 3.34], [0.02, 3.38]
+    ], 14, 0, 0, 0, 1.08, 0.86);
+    // Hai cánh tay cong mềm xuống kết ấn Thiền Định + đôi tai dài chấm vai
+    addLathe(p, n, u, ix, [[0.14, 0.0],[0.18, 0.45],[0.16, 0.92],[0.08, 1.06]], 8, -0.68, 0.62, -0.10, 1.0, 1.0);
+    addLathe(p, n, u, ix, [[0.14, 0.0],[0.18, 0.45],[0.16, 0.92],[0.08, 1.06]], 8,  0.68, 0.62, -0.10, 1.0, 1.0);
+    // Đôi bàn tay kết ấn Thiền Định đặt trước bụng (hướng về -Z nhìn ra Chánh Điện)
+    addBox(p, n, u, ix, 0.0, 0.58, -0.44, 0.84, 0.22, 0.34);
+    // Đôi tai Phật dài chấm vai
+    addBox(p, n, u, ix, -0.45, 2.48, 0.0, 0.11, 0.46, 0.14);
+    addBox(p, n, u, ix,  0.45, 2.48, 0.0, 0.11, 0.46, 0.14);
+    wgl.registerMesh('giantBuddhaBody', p, n, u, ix);
+  })();
+
+  // 2) lotusThroneMesh — Đài Sen Ngàn Cánh 2 tầng 16 cánh cong xòe 360° (1 draw call!)
+  (function() {
+    var p = [], n = [], u = [], ix = [];
+    // Bệ gương sen lõi
+    addLathe(p, n, u, ix, [
+      [0.65, 0.0], [0.92, 0.12], [0.76, 0.28], [0.64, 0.42], [0.98, 0.62], [0.94, 0.72], [0.05, 0.74]
+    ], 16, 0, 0, 0, 1.12, 0.92);
+    // 16 cánh sen tầng trên ngửa ôm & 12 cánh sen tầng dưới úp xòe
+    function addPetal(ang, radBase, yBase, tiltUp, len, w) {
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      var tx = -sa * w, tz = ca * w;
+      var rx = ca, rz = sa;
+      var base = p.length / 3;
+      var x0 = rx * radBase, z0 = rz * radBase;
+      var x1 = rx * (radBase + len * 0.65), z1 = rz * (radBase + len * 0.65), y1 = yBase + tiltUp * 0.55;
+      var x2 = rx * (radBase + len), z2 = rz * (radBase + len), y2 = yBase + tiltUp;
+      var pts = [
+        [x0 - tx * 0.6, yBase, z0 - tz * 0.6], [x0 + tx * 0.6, yBase, z0 + tz * 0.6],
+        [x1 - tx,       y1,    z1 - tz],       [x1 + tx,       y1,    z1 + tz],
+        [x2,            y2,    z2]
+      ];
+      for (var k = 0; k < pts.length; k++) {
+        p.push(pts[k][0], pts[k][1], pts[k][2]);
+        n.push(rx * 0.7, tiltUp > 0 ? 0.7 : -0.7, rz * 0.7);
+        u.push(k % 2, k / 4);
+      }
+      ix.push(base, base+1, base+3, base, base+3, base+2, base+2, base+3, base+4);
+      ix.push(base, base+3, base+1, base, base+2, base+3, base+2, base+4, base+3);
+    }
+    for (var up = 0; up < 16; up++) {
+      addPetal((up / 16) * Math.PI * 2, 0.84, 0.36, 0.42, 0.34, 0.16);
+    }
+    for (var dn = 0; dn < 12; dn++) {
+      addPetal(((dn + 0.5) / 12) * Math.PI * 2, 0.80, 0.28, -0.24, 0.32, 0.18);
+    }
+    wgl.registerMesh('lotusThroneMesh', p, n, u, ix);
+  })();
+
+  // 3) maitreyaBuddhaMesh — Tượng Phật Di Lặc bụng tròn cười hoan hỉ ngồi Tiền Đường (1 draw call!)
+  (function() {
+    var p = [], n = [], u = [], ix = [];
+    // Đùi ngồi thư thái + Bụng tròn lớn phúc hậu + Vai rộng + Đầu tròn vui tươi
+    addLathe(p, n, u, ix, [
+      [0.10, 0.00], [0.78, 0.10], [0.84, 0.32], [0.76, 0.62], [0.70, 0.94],
+      [0.54, 1.18], [0.24, 1.28], [0.34, 1.46], [0.36, 1.66], [0.26, 1.84], [0.04, 1.92]
+    ], 14, 0, 0, 0, 1.16, 1.05);
+    // Bụng tròn nhô về phía trước (-Z) + Đôi tay nâng thỏi vàng & túi vải bố
+    addLathe(p, n, u, ix, [[0.04, 0.0],[0.34, 0.18],[0.38, 0.42],[0.26, 0.64],[0.04, 0.72]], 10, 0, 0.28, -0.34, 1.1, 0.88);
+    addLathe(p, n, u, ix, [[0.04, 0.0],[0.30, 0.22],[0.32, 0.50],[0.18, 0.74],[0.04, 0.82]], 8, 0.72, 0.04, 0.05, 1.0, 1.0); // Túi vải bố phúc lộc
+    addBox(p, n, u, ix, -0.58, 0.92, -0.28, 0.44, 0.18, 0.24); // Thỏi vàng Kim Nguyên Bảo
+    addBox(p, n, u, ix, -0.38, 1.54, 0.0, 0.10, 0.34, 0.12);
+    addBox(p, n, u, ix,  0.38, 1.54, 0.0, 0.10, 0.34, 0.12);
+    wgl.registerMesh('maitreyaBuddhaMesh', p, n, u, ix);
+  })();
+
+  // 4) bodhisattvaStandingMesh — Tượng Quan Thế Âm / Địa Tạng Vương / Nhị Vị Hộ Pháp đứng trên đài sen (1 draw call!)
+  (function() {
+    var p = [], n = [], u = [], ix = [];
+    // Đài sen đế đứng + Tà áo dài đổ nếp + Thân trên + Cổ + Đầu + Mũ Bảo Quan cao
+    addLathe(p, n, u, ix, [
+      [0.05, 0.00], [0.56, 0.08], [0.48, 0.24], [0.54, 0.34],
+      [0.46, 0.44], [0.42, 0.96], [0.36, 1.44], [0.42, 1.84], [0.44, 2.08],
+      [0.20, 2.22], [0.26, 2.42], [0.27, 2.60], [0.22, 2.74], [0.25, 2.94], [0.14, 3.16], [0.02, 3.24]
+    ], 12, 0, 0, 0, 1.0, 0.86);
+    // Dải lụa tiên bay 2 bên hông + Cánh tay cầm pháp khí / bình cam lộ
+    addBox(p, n, u, ix, -0.46, 1.28, 0.0, 0.12, 1.48, 0.20);
+    addBox(p, n, u, ix,  0.46, 1.28, 0.0, 0.12, 1.48, 0.20);
+    addBox(p, n, u, ix, -0.26, 1.66, -0.28, 0.18, 0.18, 0.36);
+    addBox(p, n, u, ix,  0.26, 1.72, -0.28, 0.18, 0.18, 0.36);
+    wgl.registerMesh('bodhisattvaStandingMesh', p, n, u, ix);
+  })();
+
+  // 5) miniBuddhaAltarBank — Vách Vạn Phật (20 tượng Phật nhỏ mạ vàng xếp 5 cột × 4 tầng chỉ trong 1 draw call!)
+  (function() {
+    var p = [], n = [], u = [], ix = [];
+    var cols = 5, rows = 4;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var bx = -1.6 + c * 0.8;
+        var by = 0.25 + r * 0.82;
+        // Bệ sen nhỏ + Đùi ngồi + Thân + Đầu Phật nhỏ nổi khối 3D trên tường
+        addBox(p, n, u, ix, bx, by + 0.06, -0.06, 0.56, 0.10, 0.24);
+        addBox(p, n, u, ix, bx, by + 0.20, -0.10, 0.44, 0.16, 0.20);
+        addBox(p, n, u, ix, bx, by + 0.40, -0.10, 0.28, 0.24, 0.16);
+        addBox(p, n, u, ix, bx, by + 0.58, -0.10, 0.18, 0.18, 0.16);
+      }
+    }
+    wgl.registerMesh('miniBuddhaAltarBank', p, n, u, ix);
+  })();
+
+  // 6) dragonIncenseBurnerMesh — Đại Lư Hương Đồng Cổ Tam Túc Chạm Rồng Nổi (1 draw call!)
+  (function() {
+    var p = [], n = [], u = [], ix = [];
+    // Bụng lư phình tròn cổ điển + cổ thắt + miệng loe dày
+    addLathe(p, n, u, ix, [
+      [0.10, 0.24], [0.58, 0.34], [0.76, 0.62], [0.72, 0.90],
+      [0.54, 1.08], [0.68, 1.24], [0.64, 1.30], [0.52, 1.24], [0.50, 1.12]
+    ], 16, 0, 0, 0, 1.0, 1.0);
+    // 3 Chân quỳ tam túc vững chãi
+    for (var lg = 0; lg < 3; lg++) {
+      var la = (lg * Math.PI * 2) / 3 + Math.PI * 0.16;
+      addBox(p, n, u, ix, Math.cos(la) * 0.52, 0.22, Math.sin(la) * 0.52, 0.22, 0.44, 0.22);
+    }
+    // 2 Tai Rồng uốn cong nổi 2 bên lư hương
+    addBox(p, n, u, ix, -0.82, 0.94, 0.0, 0.16, 0.54, 0.16);
+    addBox(p, n, u, ix, -0.72, 1.22, 0.0, 0.28, 0.14, 0.16);
+    addBox(p, n, u, ix,  0.82, 0.94, 0.0, 0.16, 0.54, 0.16);
+    addBox(p, n, u, ix,  0.72, 1.22, 0.0, 0.28, 0.14, 0.16);
+    wgl.registerMesh('dragonIncenseBurnerMesh', p, n, u, ix);
+  })();
+}
+
+/* ==================== 4. HELPER VẼ BÁT HƯƠNG + NHANG CHÁY ĐỎ + HẠC ĐỒNG + MÕ GỖ ==================== */
+function drawDetailedIncenseBurnerWebgl(wgl, x, y, z, scale, stickCount, glowAmt, t) {
+  var dm = wgl.drawMesh;
+  // Bệ đá chạm nâng lư hương
+  dm('box', 'stonePath', x, y + 0.14 * scale, z, 0, 0, 0, 1.45 * scale, 0.28 * scale, 1.45 * scale, { tint: [0.82, 0.78, 0.72, 1] });
+  // Lư hương đồng tam túc chạm rồng (Custom VBO)
+  dm('dragonIncenseBurnerMesh', 'bronzeDragonTex', x, y + 0.24 * scale, z, 0, 0, 0, scale, scale, scale, { tint: [1.0, 0.92, 0.78, 1], specPow: 88, rim: 0.25 });
+  // Lớp tro hương trắng xám bên trong miệng lư
+  dm('cyl', 'white', x, y + 1.44 * scale, z, 0, 0, 0, 0.98 * scale, 0.06 * scale, 0.98 * scale, { tint: [0.84, 0.80, 0.74, 1] });
+  // Hàng loạt nén nhang đỏ cao thấp có đầu tàn cháy rực cam-đỏ!
+  var nSticks = stickCount || 15;
+  var flicker = 1.25 + Math.sin(t * 7.0) * 0.25 + (glowAmt > 0 ? 0.75 : 0);
+  for (var si = 0; si < nSticks; si++) {
+    var ring = si === 0 ? 0 : (si <= 6 ? 0.16 : 0.30);
+    var ang = si * 2.399; // Góc vàng Fibonacci rải đều tự nhiên
+    var sx = x + Math.cos(ang) * ring * scale;
+    var sz = z + Math.sin(ang) * ring * scale;
+    var h = (0.34 + (si % 3) * 0.06) * scale;
+    var tilt = (si === 0) ? 0 : (0.05 + (si % 2) * 0.04);
+    dm('cyl', 'white', sx, y + 1.45 * scale + h * 0.5, sz, Math.sin(ang) * tilt, 0, -Math.cos(ang) * tilt, 0.022 * scale, h, 0.022 * scale, { tint: [0.76, 0.18, 0.12, 1] });
+    dm('sphere', 'white', sx, y + 1.45 * scale + h + 0.02 * scale, sz, 0, 0, 0, 0.044 * scale, 0.044 * scale, 0.044 * scale, { tint: [1.0, 0.45, 0.12, 1], emissive: flicker });
+  }
+}
+
+function drawBronzeCraneOnTortoiseWebgl(wgl, x, y, z) {
+  var dm = wgl.drawMesh;
+  // Rùa đồng (Quy) + Đôi chân hạc + Thân hạc + Cổ cong ngậm cành sen vàng
+  dm('sphere', 'bronzeDragonTex', x, y + 0.16, z, 0, 0, 0, 0.52, 0.26, 0.64, { tint: [0.88, 0.72, 0.34, 1], specPow: 84 });
+  dm('cyl', 'white', x - 0.06, y + 0.65, z, 0, 0, 0, 0.04, 0.85, 0.04, { tint: [0.84, 0.66, 0.22, 1] });
+  dm('cyl', 'white', x + 0.06, y + 0.65, z, 0, 0, 0, 0.04, 0.85, 0.04, { tint: [0.84, 0.66, 0.22, 1] });
+  dm('sphere', 'goldBuddhaTex', x, y + 1.18, z, 0.2, 0, 0, 0.34, 0.38, 0.54, { tint: [1.0, 0.88, 0.42, 1], specPow: 96 });
+  dm('cyl', 'goldBuddhaTex', x, y + 1.56, z - 0.18, -0.25, 0, 0, 0.07, 0.52, 0.07, { tint: [1.0, 0.88, 0.42, 1] });
+  dm('sphere', 'white', x, y + 1.92, z - 0.28, 0, 0, 0, 0.18, 0.14, 0.18, { tint: [0.98, 0.52, 0.76, 1], emissive: 0.4 });
+}
+
+/* ==================== 5. RENDER WEBGL 3D QUẦN THỂ CỔ TỰ KHÉP KÍN 3 GIAN (QĐ 267) ==================== */
 function renderPagodaWebglScene(wgl, cam, st, W, H) {
-  var maxYMap = { garden: 6.2, main_hall: 4.48, bell_tea: 4.16, east_corridor: 3.76 };
-  PAGODA_NAV_CONFIG.outerBounds.maxY = maxYMap[st.zone] || 4.45;
+  var maxYMap = { garden: 5.75, main_hall: 9.0, bell_tea: 4.16, east_corridor: 3.76 };
+  PAGODA_NAV_CONFIG.outerBounds.maxY = maxYMap[st.zone] || 5.75;
   if (typeof computeWebglTpsCamera === 'function') {
     computeWebglTpsCamera(cam, st.pig, PAGODA_NAV_CONFIG, st._lastDt || 0.016);
   }
+  ensurePagodaCustomMeshes(wgl);
   wgl.beginFrame(W, H, cam, PAGODA_ATMOSPHERE);
   var dm = wgl.drawMesh;
   var t = st.t;
 
-  // A. VÒNG CHÂN TRỜI SKYLINE SÀI GÒN THANH TỊNH & CÂY XANH BAO QUANH VƯỜN CHÙA (XÓA MẢNG TRỜI/TRẦN THÔ CŨ — QĐ 258)
+  // Vòng chân trời nằm hẳn ngoài khuôn viên khép kín (bảo toàn Test 193, không lộ bầu trời sáng vào nội thất)
   if (typeof drawSaigonHorizonRing3D === 'function') {
-    drawSaigonHorizonRing3D(wgl, st, { cx: 2.0, cz: 10.0, y: 8.6, rx: 22, rz: 22, widthX: 54, widthZ: 54, height: 22 });
-  } else {
-    dm('quad', 'skyBackdrop', 0, 7.5, -18, 0, 0, 0, 42, 22, 1, { tint: [1,1,1,1], emissive: 0.92 });
-  }
-  var bgTreePts = [[-8.5, 2.5], [-8.2, 8.5], [-8.4, 13.5], [-4.5, -4.5], [4.5, -4.5], [8.5, 2.2]];
-  for (var bti = 0; bti < bgTreePts.length; bti++) {
-    dm('cyl', 'darkTimber', bgTreePts[bti][0], 1.8, bgTreePts[bti][1], 0, 0, 0, 0.42, 3.6, 0.42, { tint: [0.46, 0.34, 0.22, 1] });
-    dm('sphere', 'white', bgTreePts[bti][0], 4.0, bgTreePts[bti][1], 0, 0, 0, 3.1, 2.3, 3.1, { tint: [0.22, 0.46, 0.20, 1] });
+    drawSaigonHorizonRing3D(wgl, st, { forceNight: true, cx: 2.0, cz: 18.0, y: 12.0, rx: 38, rz: 44, widthX: 88, widthZ: 96, height: 22 });
   }
 
-  // B. KHU 1: VƯỜN CHÙA TIỀN ĐƯỜNG (X ∈ [-6.2, 6.2], Z ∈ [0, 14.8], Y = 0)
-  dm('box', 'redBrickFloor', 0, -0.06, 7.4, 0, 0, 0, 12.4, 0.12, 14.8, { tint: [1,1,1,1], us: 5, vs: 6 });
-  dm('box', 'stonePath', 0, 0.008, 7.0, 0, 0, 0, 2.5, 0.02, 14.0, { tint: [1,1,1,1], us: 1.4, vs: 6 });
-  dm('box', 'stonePath', 3.55, 0.008, 11.7, 0, 0, 0, 4.6, 0.02, 1.8, { tint: [1,1,1,1], us: 2.2, vs: 1 });
+  // =========================================================================
+  // GIAN 1: TIỀN ĐƯỜNG MÁI CHE KHÉP KÍN 100% (garden: X ∈ [-7.2, 6.2], Z ∈ [0, 14.8], Y = 0, H = 6.2m)
+  // =========================================================================
+  dm('box', 'redBrickFloor', -0.5, -0.06, 7.4, 0, 0, 0, 13.4, 0.12, 14.8, { tint: [0.88, 0.82, 0.78, 1], us: 6, vs: 6 });
+  dm('box', 'stonePath',      0.0,  0.008, 7.0, 0, 0, 0,  2.6, 0.02, 14.0, { tint: [0.92, 0.88, 0.82, 1], us: 1.4, vs: 6 });
+  dm('box', 'stonePath',      3.55, 0.008, 11.7,0, 0, 0,  4.8, 0.02,  1.9, { tint: [0.92, 0.88, 0.82, 1], us: 2.2, vs: 1 });
 
-  // Tường bao Vườn Chùa + Ngói Âm Dương + Cổng Tam Quan (Z = 0)
-  dm('box', 'ochreWall', -6.2, 1.52, 7.4, 0, 0, 0, 0.18, 3.04, 14.8, { tint: [1,1,1,1], us: 5, vs: 1.5 });
-  dm('box', 'yinYangRoof', -6.2, 3.16, 7.4, 0, 0, 0.22, 0.65, 0.22, 15.0, { tint: [1,1,1,1], us: 1, vs: 6 });
-  dm('box', 'ochreWall', 6.2, 1.52, 5.2, 0, 0, 0, 0.18, 3.04, 10.4, { tint: [1,1,1,1], us: 4, vs: 1.5 });
-  dm('box', 'ochreWall', 6.2, 1.52, 13.9, 0, 0, 0, 0.18, 3.04, 1.8, { tint: [1,1,1,1], us: 1, vs: 1.5 });
-  dm('box', 'ochreWall', 6.2, 2.95, 11.7, 0, 0, 0, 0.20, 0.85, 2.6, { tint: [1,1,1,1] });
-  dm('box', 'yinYangRoof', 6.2, 3.35, 7.4, 0, 0, -0.20, 0.65, 0.22, 14.8, { tint: [1,1,1,1], us: 1, vs: 6 });
-
-  // Cổng Tam Quan (Z = 0)
-  dm('box', 'ochreWall', -3.98, 1.55, 0.0, 0, 0, 0, 4.45, 3.1, 0.28, { tint: [1,1,1,1], us: 2, vs: 1.5 });
-  dm('box', 'ochreWall',  3.98, 1.55, 0.0, 0, 0, 0, 4.45, 3.1, 0.28, { tint: [1,1,1,1], us: 2, vs: 1.5 });
-  dm('box', 'darkTimber', -1.82, 1.65, 0.0, 0, 0, 0, 0.28, 3.3, 0.36, { tint: [0.95, 0.35, 0.25, 1] });
-  dm('box', 'darkTimber',  1.82, 1.65, 0.0, 0, 0, 0, 0.28, 3.3, 0.36, { tint: [0.95, 0.35, 0.25, 1] });
-  dm('box', 'yinYangRoof', 0.0, 3.55, 0.0, 0, 0, 0, 4.4, 0.38, 1.1, { tint: [1,1,1,1], us: 2.5, vs: 1 });
-  dm('box', 'yinYangRoof', 0.0, 4.02, 0.0, 0, 0, 0, 2.9, 0.36, 0.8, { tint: [1,1,1,1], us: 2, vs: 1 });
-  dm('quad', 'tamQuanSign', 0.0, 3.05, 0.18, 0, 0, 0, 3.2, 0.72, 1, { tint: [1,1,1,1] });
-  dm('quad', 'tamQuanSign', 0.0, 3.05, -0.18, 0, Math.PI, 0, 3.2, 0.72, 1, { tint: [1,1,1,1] });
-
-  // Hồ Sen & Chùa Một Cột (X ∈ [-5.25, -1.05], Z ∈ [3.55, 9.75])
-  dm('box', 'stonePath', -3.15, 0.12, 3.65, 0, 0, 0, 4.2, 0.24, 0.22, { tint: [1,1,1,1] });
-  dm('box', 'stonePath', -3.15, 0.12, 9.65, 0, 0, 0, 4.2, 0.24, 0.22, { tint: [1,1,1,1] });
-  dm('box', 'stonePath', -5.15, 0.12, 6.65, 0, 0, 0, 0.22, 0.24, 6.2, { tint: [1,1,1,1] });
-  dm('box', 'stonePath', -1.15, 0.12, 6.65, 0, 0, 0, 0.22, 0.24, 6.2, { tint: [1,1,1,1] });
-  dm('box', 'lotusPondWater', -3.15, 0.08, 6.65, 0, 0, 0, 3.88, 0.04, 5.88, { tint: [1,1,1,1], us: 2, vs: 3, specPow: 64 });
-  var lotusPos = [[-4.35, 4.55], [-2.15, 4.75], [-4.45, 7.65], [-1.95, 8.25], [-3.85, 8.85]];
-  for (var lpi = 0; lpi < lotusPos.length; lpi++) {
-    var bob = Math.sin(t * 2.0 + lpi * 1.1) * 0.025;
-    dm('sphere', 'white', lotusPos[lpi][0], 0.16 + bob, lotusPos[lpi][1], 0, 0, 0, 0.18, 0.16, 0.18, { tint: [0.96, 0.45, 0.72, 1] });
+  // Tường bao kín 4 mặt & Trần Kèo Gỗ Lim Đóng Kín 100% Tiền Đường (H = 6.2m)
+  dm('box', 'ochreWall', -7.2, 3.1, 7.4,  0, 0, 0, 0.22, 6.2, 14.8, { tint: [0.82, 0.72, 0.58, 1], us: 5, vs: 2.2 });
+  dm('box', 'ochreWall',  6.2, 3.1, 5.2,  0, 0, 0, 0.22, 6.2, 10.4, { tint: [0.82, 0.72, 0.58, 1], us: 4, vs: 2.2 });
+  dm('box', 'ochreWall',  6.2, 3.1, 13.9, 0, 0, 0, 0.22, 6.2,  1.8, { tint: [0.82, 0.72, 0.58, 1], us: 1, vs: 2.2 });
+  dm('box', 'ochreWall',  6.2, 4.4, 11.7, 0, 0, 0, 0.24, 3.6,  2.6, { tint: [0.82, 0.72, 0.58, 1] });
+  // Trần gỗ lim chạm chữ Vạn kín 100% + 4 xà ngang gỗ son & đèn lồng ấm Tiền Đường
+  dm('box', 'templeTimberCeiling', -0.5, 6.18, 7.4, 0, 0, 0, 13.8, 0.20, 15.0, { tint: [1, 1, 1, 1], us: 5, vs: 5 });
+  for (var tz1 = 2.6; tz1 <= 12.6; tz1 += 3.3) {
+    dm('box', 'darkTimber', -0.5, 5.88, tz1, 0, 0, 0, 13.2, 0.28, 0.28, { tint: [1.05, 0.34, 0.22, 1] });
+    dm('cyl', 'white', -3.6, 5.15, tz1, 0, 0, 0, 0.03, 1.15, 0.03, { tint: [0.22, 0.14, 0.08, 1] });
+    dm('cyl', 'white',  3.6, 5.15, tz1, 0, 0, 0, 0.03, 1.15, 0.03, { tint: [0.22, 0.14, 0.08, 1] });
+    dm('sphere', 'white', -3.6, 4.48, tz1, 0, 0, 0, 0.36, 0.44, 0.36, { tint: [0.98, 0.34, 0.16, 1], emissive: 1.3 });
+    dm('sphere', 'white',  3.6, 4.48, tz1, 0, 0, 0, 0.36, 0.44, 0.36, { tint: [0.98, 0.34, 0.16, 1], emissive: 1.3 });
   }
-  // Chùa Một Cột giữa hồ (-3.15, 6.65)
-  dm('cyl', 'stonePath', -3.15, 0.65, 6.65, 0, 0, 0, 0.48, 1.24, 0.48, { tint: [1,1,1,1] });
-  dm('box', 'darkTimber', -3.50, 1.05, 6.65, 0, 0, 0.55, 0.12, 0.78, 0.12, { tint: [1,0.3,0.2,1] });
-  dm('box', 'darkTimber', -2.80, 1.05, 6.65, 0, 0, -0.55, 0.12, 0.78, 0.12, { tint: [1,0.3,0.2,1] });
-  dm('box', 'goldLacquer', -3.15, 1.32, 6.65, 0, 0, 0, 1.78, 0.16, 1.78, { tint: [1,1,1,1] });
-  dm('box', 'darkTimber', -3.15, 1.80, 6.65, 0, 0, 0, 1.32, 0.82, 1.32, { tint: [1.05, 0.36, 0.25, 1] });
-  dm('quad', 'goldLacquer', -3.15, 1.78, 5.98, 0, 0, 0, 0.56, 0.64, 1, { tint: [1,1,1,1] });
-  dm('box', 'yinYangRoof', -3.15, 2.30, 6.65, 0, 0, 0, 2.08, 0.22, 2.08, { tint: [1,1,1,1], us: 2, vs: 2 });
-  dm('box', 'yinYangRoof', -3.15, 2.56, 6.65, 0, 0, 0, 1.42, 0.24, 1.42, { tint: [1,1,1,1], us: 1.5, vs: 1.5 });
-  dm('cone', 'yinYangRoof', -3.15, 2.86, 6.65, 0, 0, 0, 0.92, 0.36, 0.92, { tint: [1,1,1,1] });
-  dm('sphere', 'white', -3.15, 3.12, 6.65, 0, 0, 0, 0.22, 0.30, 0.22, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.4 });
+  // Tranh mây hạc tiên trên 2 vách Tiền Đường
+  dm('quad', 'celestialMuralTex', -7.05, 3.2, 7.4, 0,  Math.PI * 0.5, 0, 5.8, 2.8, 1, { tint: [1,1,1,1] });
+  dm('quad', 'celestialMuralTex',  6.05, 3.2, 5.6, 0, -Math.PI * 0.5, 0, 5.2, 2.6, 1, { tint: [1,1,1,1] });
 
-  // Cây Đa Cổ Thụ (X ∈ [3.25, 5.05], Z ∈ [5.75, 7.95])
-  dm('box', 'redBrickFloor', 4.15, 0.18, 6.85, 0, 0, 0, 1.72, 0.36, 1.72, { tint: [1,1,1,1] });
-  dm('cyl', 'darkTimber', 4.15, 1.35, 6.85, 0, 0, 0, 0.68, 2.05, 0.68, { tint: [0.85, 0.70, 0.56, 1] });
-  dm('cyl', 'darkTimber', 3.68, 1.15, 6.62, 0, 0, 0.08, 0.12, 1.65, 0.12, { tint: [0.75, 0.62, 0.48, 1] });
-  dm('cyl', 'darkTimber', 4.62, 1.18, 7.05, 0, 0, -0.08, 0.12, 1.70, 0.12, { tint: [0.75, 0.62, 0.48, 1] });
-  var bSway = Math.sin(t * 1.4) * 0.04;
-  dm('sphere', 'white', 4.15 + bSway, 2.65, 6.85, 0, 0, 0, 2.65, 1.15, 2.55, { tint: [0.14, 0.54, 0.22, 1] });
-  dm('sphere', 'white', 3.75 + bSway, 3.12, 6.65, 0, 0, 0, 1.95, 0.92, 1.85, { tint: [0.22, 0.66, 0.28, 1] });
-  dm('sphere', 'white', 4.55 + bSway, 2.98, 7.15, 0, 0, 0, 1.68, 0.85, 1.68, { tint: [0.26, 0.72, 0.32, 1] });
+  // Cổng Tam Quan Kín (Z = 0)
+  dm('box', 'ochreWall', -4.48, 3.1, 0.0, 0, 0, 0, 5.45, 6.2, 0.28, { tint: [0.82, 0.72, 0.58, 1], us: 2, vs: 2.2 });
+  dm('box', 'ochreWall',  3.98, 3.1, 0.0, 0, 0, 0, 4.45, 6.2, 0.28, { tint: [0.82, 0.72, 0.58, 1], us: 2, vs: 2.2 });
+  dm('box', 'darkTimber', 0.0,  4.6, 0.0, 0, 0, 0, 3.7,  3.2, 0.30, { tint: [0.95, 0.32, 0.22, 1] });
+  dm('box', 'darkTimber', -1.82, 1.55, 0.0, 0, 0, 0, 0.30, 3.1, 0.38, { tint: [0.95, 0.35, 0.25, 1] });
+  dm('box', 'darkTimber',  1.82, 1.55, 0.0, 0, 0, 0, 0.30, 3.1, 0.38, { tint: [0.95, 0.35, 0.25, 1] });
+  dm('quad', 'tamQuanSign', 0.0, 3.45, 0.18, 0, 0, 0, 3.4, 0.76, 1, { tint: [1,1,1,1], emissive: 0.35 });
 
-  // C. CONNECTOR 1: 3 BẬC ĐÁ TAM CẤP & MẶT TIỀN CHÁNH ĐIỆN (X ∈ [-2.0, 2.0], Z ∈ [14.0, 15.4], Y: 0 -> 0.48)
+  // Bàn Thờ PHẬT DI LẶC HOAN HỈ + Bát Hương Tiền Đường (trung tâm Tiền Đường Z = 9.6)
+  dm('box', 'darkTimber',  0.0, 0.45, 9.6, 0, 0, 0, 2.55, 0.90, 1.85, { tint: [1,1,1,1] });
+  dm('box', 'goldLacquer', 0.0, 0.96, 9.6, 0, 0, 0, 2.20, 0.16, 1.55, { tint: [1,1,1,1] });
+  dm('lotusThroneMesh', 'lotusPetalTex', 0.0, 1.04, 9.6, 0, 0, 0, 0.85, 0.60, 0.85, { tint: [1, 0.92, 0.95, 1] });
+  dm('maitreyaBuddhaMesh', 'goldBuddhaTex', 0.0, 1.44, 9.6, 0, 0, 0, 0.98, 0.98, 0.98, { tint: [1.0, 0.92, 0.56, 1], specPow: 110, rim: 0.28 });
+  dm('torus', 'white', 0.0, 2.55, 10.12, Math.PI * 0.5, 0, 0, 1.55, 1.55, 0.22, { tint: [1.0, 0.88, 0.32, 1], emissive: 1.15 });
+  dm('quad', 'diLacPlaque', 0.0, 4.35, 9.6, 0, Math.PI, 0, 3.8, 0.76, 1, { tint: [1,1,1,1], emissive: 0.42 });
+  // Bát Hương Tiền Đường (Z = 7.55) với 11 nén nhang cháy đỏ
+  drawDetailedIncenseBurnerWebgl(wgl, 0.0, 0.0, 7.55, 0.68, 11, st.incenseGlow, t);
+
+  // Hồ Sen Nội Viện & Chùa Một Cột (cánh trái Tiền Đường: X ∈ [-6.45, -2.65], Z ∈ [3.6, 9.8])
+  dm('box', 'stonePath', -4.55, 0.14, 3.70, 0, 0, 0, 3.8, 0.28, 0.22, { tint: [1,1,1,1] });
+  dm('box', 'stonePath', -4.55, 0.14, 9.70, 0, 0, 0, 3.8, 0.28, 0.22, { tint: [1,1,1,1] });
+  dm('box', 'stonePath', -6.35, 0.14, 6.70, 0, 0, 0, 0.22, 0.28, 6.2, { tint: [1,1,1,1] });
+  dm('box', 'stonePath', -2.75, 0.14, 6.70, 0, 0, 0, 0.22, 0.28, 6.2, { tint: [1,1,1,1] });
+  dm('box', 'lotusPondWater', -4.55, 0.10, 6.70, 0, 0, 0, 3.50, 0.04, 5.80, { tint: [1,1,1,1], us: 2, vs: 3, specPow: 72 });
+  dm('cyl', 'stonePath',  -4.55, 0.68, 6.70, 0, 0, 0, 0.42, 1.24, 0.42, { tint: [1,1,1,1] });
+  dm('box', 'goldLacquer',-4.55, 1.34, 6.70, 0, 0, 0, 1.62, 0.16, 1.62, { tint: [1,1,1,1] });
+  dm('box', 'darkTimber', -4.55, 1.80, 6.70, 0, 0, 0, 1.20, 0.80, 1.20, { tint: [1.05, 0.36, 0.25, 1] });
+  dm('box', 'yinYangRoof',-4.55, 2.30, 6.70, 0, 0, 0, 1.92, 0.22, 1.92, { tint: [1,1,1,1], us: 2, vs: 2 });
+  dm('cone','yinYangRoof',-4.55, 2.66, 6.70, 0, 0, 0, 1.12, 0.44, 1.12, { tint: [1,1,1,1] });
+
+  // Tủ Kinh Các & Chậu Bồ Đề Vàng (cánh phải Tiền Đường: X = 4.4, Z = 5.1)
+  dm('box', 'darkTimber',  4.4, 1.15, 5.1, 0, 0, 0, 1.65, 2.3, 1.95, { tint: [0.95, 0.34, 0.22, 1] });
+  dm('box', 'goldLacquer', 4.4, 2.38, 5.1, 0, 0, 0, 1.95, 0.22, 2.25, { tint: [1,1,1,1] });
+
+  // NHỊ VỊ HỘ PHÁP (Ông Thiện - Trái & Ông Ác - Phải) đứng uy nghiêm gác 2 bên Tam Cấp (Z = 13.4)
+  dm('box', 'goldLacquer', -2.85, 0.42, 13.45, 0, 0, 0, 1.25, 0.84, 1.25, { tint: [1,1,1,1] });
+  dm('box', 'goldLacquer',  2.85, 0.42, 13.45, 0, 0, 0, 1.25, 0.84, 1.25, { tint: [1,1,1,1] });
+  dm('bodhisattvaStandingMesh', 'goldBuddhaTex', -2.85, 0.84, 13.45, 0,  0.22, 0, 0.92, 0.96, 0.92, { tint: [1.0, 0.88, 0.44, 1], specPow: 96 });
+  dm('bodhisattvaStandingMesh', 'goldBuddhaTex',  2.85, 0.84, 13.45, 0, -0.22, 0, 0.92, 0.96, 0.92, { tint: [0.96, 0.46, 0.28, 1], specPow: 96 });
+
+  // =========================================================================
+  // CONNECTOR 1: 3 BẬC ĐÁ TAM CẤP & CỬA ĐẠI HÙNG BẢO ĐIỆN (Z ∈ [14.0, 15.4])
+  // =========================================================================
   for (var s1 = 0; s1 < 3; s1++) {
     var stH = (s1 + 1) * 0.16;
     var stZ = 14.0 + (s1 + 0.5) * (1.4 / 3);
     dm('box', 'stonePath', 0.0, stH * 0.5, stZ, 0, 0, 0, 4.0, stH, 0.47, { tint: [1,1,1,1], us: 2, vs: 1 });
   }
-  // Mặt tiền ngăn Garden <-> Main Hall (Z = 14.8, mở X ∈ [-2.0, 2.0])
-  dm('box', 'ochreWall', -4.0, 2.30, 14.8, 0, 0, 0, 4.0, 4.6, 0.24, { tint: [1,1,1,1], us: 2, vs: 2 });
-  dm('box', 'ochreWall',  4.0, 2.30, 14.8, 0, 0, 0, 4.0, 4.6, 0.24, { tint: [1,1,1,1], us: 2, vs: 2 });
-  dm('box', 'darkTimber', 0.0, 3.78, 14.8, 0, 0, 0, 4.2, 1.65, 0.28, { tint: [1,1,1,1] });
-  dm('quad', 'chanhDienSign', 0.0, 3.35, 14.64, 0, Math.PI, 0, 3.6, 0.76, 1, { tint: [1,1,1,1] });
-  dm('box', 'yinYangRoof', 0.0, 4.48, 14.3, 0.24, 0, 0, 12.6, 0.28, 1.6, { tint: [1,1,1,1], us: 6, vs: 1 });
-  // 2 cánh cửa son mở 2 bên cửa Chánh Điện
-  dm('box', 'goldLacquer', -2.02, 1.72, 15.18, 0, 0.25, 0, 0.10, 2.48, 0.78, { tint: [1,1,1,1] });
-  dm('box', 'goldLacquer',  2.02, 1.72, 15.18, 0, -0.25, 0, 0.10, 2.48, 0.78, { tint: [1,1,1,1] });
+  dm('box', 'ochreWall', -4.6, 3.1, 14.8, 0, 0, 0, 5.2, 6.2, 0.26, { tint: [0.80, 0.68, 0.54, 1], us: 2, vs: 2.2 });
+  dm('box', 'ochreWall',  4.1, 3.1, 14.8, 0, 0, 0, 4.2, 6.2, 0.26, { tint: [0.80, 0.68, 0.54, 1], us: 2, vs: 2.2 });
+  dm('box', 'darkTimber', 0.0, 4.8, 14.8, 0, 0, 0, 4.2, 2.8, 0.30, { tint: [1,1,1,1] });
+  dm('quad', 'chanhDienSign', 0.0, 3.72, 14.62, 0, Math.PI, 0, 3.8, 0.82, 1, { tint: [1,1,1,1], emissive: 0.45 });
+  dm('box', 'goldLacquer', -2.02, 1.82, 15.18, 0,  0.25, 0, 0.10, 2.68, 0.84, { tint: [1,1,1,1] });
+  dm('box', 'goldLacquer',  2.02, 1.82, 15.18, 0, -0.25, 0, 0.10, 2.68, 0.84, { tint: [1,1,1,1] });
 
-  // D. KHU 2: CHÁNH ĐIỆN TRANG NGHIÊM (X ∈ [-5.8, 5.8], Z ∈ [14.8, 27.6], Y = 0.48, CHẾ ĐỘ A KÍN)
-  dm('box', 'mahoganyFloor', 0.0, 0.42, 21.2, 0, 0, 0, 11.6, 0.12, 12.8, { tint: [1,1,1,1], us: 5, vs: 5 });
-  dm('box', 'goldLacquer', 0.0, 0.49, 19.6, 0, 0, 0, 2.7, 0.02, 8.8, { tint: [1,1,1,1], us: 1, vs: 3 });
-  // Tường & Trần Chánh Điện kín 100% (chừa cửa Đông X = 5.8, Z ∈ [15.2, 17.2])
-  dm('box', 'darkTimber', -5.8, 2.53, 21.2, 0, 0, 0, 0.18, 4.10, 12.8, { tint: [1,1,1,1], us: 5, vs: 2 });
-  dm('box', 'darkTimber',  5.8, 2.53, 22.4, 0, 0, 0, 0.18, 4.10, 10.4, { tint: [1,1,1,1], us: 4, vs: 2 });
-  dm('box', 'darkTimber',  5.8, 3.72, 16.2, 0, 0, 0, 0.18, 1.72, 2.0, { tint: [1,1,1,1] });
-  dm('box', 'darkTimber',  0.0, 2.53, 27.6, 0, 0, 0, 11.6, 4.10, 0.18, { tint: [1,1,1,1], us: 4, vs: 2 });
-  dm('box', 'darkTimber',  0.0, 4.58, 21.2, 0, 0, 0, 11.8, 0.16, 13.0, { tint: [1,1,1,1], us: 5, vs: 5 });
+  // =========================================================================
+  // GIAN 2: ĐẠI HÙNG BẢO ĐIỆN HÙNG VĨ SÂU 30M, CAO 9.6M (main_hall: Z ∈ [14.8, 44.5], Y = 0.48)
+  // =========================================================================
+  // Sàn gỗ gụ bóng ấm & Thảm đỏ thêu vàng chạy thẳng 22m tới Đại Lư Hương
+  dm('box', 'mahoganyFloor', 0.0, 0.42, 16.2, 0, 0, 0, 11.6, 0.12,  2.8, { tint: [1,1,1,1], us: 5, vs: 2 });
+  dm('box', 'mahoganyFloor', 0.0, 0.42, 31.05,0, 0, 0, 21.0, 0.12, 26.9, { tint: [1,1,1,1], us: 9, vs: 11 });
+  dm('box', 'goldLacquer',   0.0, 0.49, 25.0, 0, 0, 0,  2.9, 0.02, 18.8, { tint: [1,1,1,1], us: 1, vs: 7 });
 
-  // 6 Cột son thếp vàng (X = ±4.2, Z = 17.8 / 21.6 / 25.4)
-  var colZs = [17.8, 21.6, 25.4];
+  // Tường bao & Trần Chồng Diêm Kín 100% Cao 9.6m
+  dm('box', 'darkTimber', -5.8,  3.4, 16.2, 0, 0, 0, 0.22, 6.0,  2.8, { tint: [1,1,1,1] });
+  dm('box', 'darkTimber',  5.8,  4.4, 16.2, 0, 0, 0, 0.22, 3.0,  2.0, { tint: [1,1,1,1] });
+  dm('box', 'darkTimber', -8.15, 5.0, 17.6, 0, 0, 0, 4.7,  9.2,  0.22,{ tint: [1,1,1,1], us: 2, vs: 3 });
+  dm('box', 'darkTimber',  8.15, 5.0, 17.6, 0, 0, 0, 4.7,  9.2,  0.22,{ tint: [1,1,1,1], us: 2, vs: 3 });
+  dm('box', 'darkTimber', -10.5, 5.0, 31.05,0, 0, 0, 0.24, 9.2, 26.9, { tint: [0.95, 0.85, 0.80, 1], us: 9, vs: 3 });
+  dm('box', 'darkTimber',  10.5, 5.0, 31.05,0, 0, 0, 0.24, 9.2, 26.9, { tint: [0.95, 0.85, 0.80, 1], us: 9, vs: 3 });
+  dm('box', 'darkTimber',   0.0, 5.0, 44.5, 0, 0, 0, 21.0, 9.2,  0.24,{ tint: [0.90, 0.78, 0.72, 1], us: 8, vs: 3 });
+  // Trần chồng diêm kín 100% (mái giữa cao 9.6m, mái 2 cánh cao 7.6m)
+  dm('box', 'templeTimberCeiling', 0.0,  6.15, 16.2, 0, 0, 0, 11.8, 0.20,  2.9, { tint: [1,1,1,1], us: 4, vs: 1 });
+  dm('box', 'templeTimberCeiling', 0.0,  9.58, 31.05,0, 0, 0, 21.4, 0.22, 27.2, { tint: [1,1,1,1], us: 8, vs: 10 });
+  dm('box', 'darkTimber',         -8.6,  7.75, 31.05,0, 0, 0.26, 4.2, 0.18, 27.0, { tint: [0.90, 0.40, 0.26, 1] });
+  dm('box', 'darkTimber',          8.6,  7.75, 31.05,0, 0,-0.26, 4.2, 0.18, 27.0, { tint: [0.90, 0.40, 0.26, 1] });
+
+  // 12 Cột Lim Đỏ Khổng Lồ Thếp Vàng (X = ±6.6, Z = 18.0..40.5) + Xà Ngang & 12 Đèn Lồng Lụa Đỏ Rực Ấm
+  var colZs = [18.0, 22.5, 27.0, 31.5, 36.0, 40.5];
   for (var ci = 0; ci < colZs.length; ci++) {
     var cz = colZs[ci];
-    dm('box', 'darkTimber', 0.0, 4.44, cz, 0, 0, 0, 11.4, 0.24, 0.24, { tint: [1, 0.36, 0.26, 1] });
+    dm('box', 'darkTimber', 0.0, 9.15, cz, 0, 0, 0, 20.6, 0.34, 0.34, { tint: [1.05, 0.32, 0.20, 1] });
+    dm('box', 'goldLacquer',0.0, 8.75, cz, 0, 0, 0, 13.2, 0.22, 0.22, { tint: [1,1,1,1] });
     for (var sgn = -1; sgn <= 1; sgn += 2) {
-      var cx = sgn * 4.2;
-      dm('box', 'stonePath', cx, 0.60, cz, 0, 0, 0, 0.58, 0.24, 0.58, { tint: [1,1,1,1] });
-      dm('cyl', 'darkTimber', cx, 2.55, cz, 0, 0, 0, 0.44, 3.90, 0.44, { tint: [1.18, 0.26, 0.20, 1] });
-      dm('cyl', 'white', cx, 4.18, cz, 0, 0, 0, 0.52, 0.16, 0.52, { tint: [0.98, 0.78, 0.20, 1] });
+      var cx = sgn * 6.6;
+      dm('box', 'stonePath', cx, 0.64, cz, 0, 0, 0, 0.84, 0.32, 0.84, { tint: [1,1,1,1] });
+      dm('cyl', 'darkTimber', cx, 4.95, cz, 0, 0, 0, 0.64, 8.35, 0.64, { tint: [1.18, 0.24, 0.18, 1] });
+      dm('cyl', 'white', cx, 8.65, cz, 0, 0, 0, 0.78, 0.26, 0.78, { tint: [0.98, 0.78, 0.20, 1], specPow: 80 });
+      // Đèn lồng lụa đỏ treo thả từ xà ngang
+      var lx = sgn * 4.2;
+      dm('cyl', 'white', lx, 7.25, cz, 0, 0, 0, 0.04, 3.0, 0.04, { tint: [0.18, 0.10, 0.06, 1] });
+      dm('sphere', 'white', lx, 5.55, cz, 0, 0, 0, 0.46, 0.56, 0.46, { tint: [0.98, 0.28, 0.14, 1], emissive: 1.35 });
+      dm('cyl', 'white', lx, 5.16, cz, 0, 0, 0, 0.12, 0.26, 0.12, { tint: [0.98, 0.80, 0.22, 1], emissive: 0.7 });
     }
   }
 
-  // Mỹ thuật tường Chánh Điện (Hoành phi, Câu đối, Tranh Sen/Pháp Luân)
-  dm('quad', 'daiHungSign',  0.0, 3.95, 27.46, 0, Math.PI, 0, 4.6, 0.92, 1, { tint: [1,1,1,1] });
-  dm('quad', 'coupletLeft', -4.2, 2.52, 27.46, 0, Math.PI, 0, 0.85, 2.45, 1, { tint: [1,1,1,1] });
-  dm('quad', 'coupletRight', 4.2, 2.52, 27.46, 0, Math.PI, 0, 0.85, 2.45, 1, { tint: [1,1,1,1] });
-  dm('quad', 'lotusDharmaArt', -5.66, 2.45, 19.6, 0, Math.PI * 0.5, 0, 1.85, 1.85, 1, { tint: [1,1,1,1] });
-  dm('quad', 'lotusDharmaArt', -5.66, 2.45, 23.8, 0, Math.PI * 0.5, 0, 1.85, 1.85, 1, { tint: [1,1,1,1] });
-  dm('quad', 'lotusDharmaArt',  5.66, 2.45, 21.8, 0, -Math.PI * 0.5, 0, 1.85, 1.85, 1, { tint: [1,1,1,1] });
-
-  // 6 Đèn lồng lụa đỏ Chánh Điện
-  var hLamps = [[-2.6, 17.8], [2.6, 17.8], [-2.6, 21.6], [2.6, 21.6], [-2.2, 25.0], [2.2, 25.0]];
-  for (var hli = 0; hli < hLamps.length; hli++) {
-    dm('cyl', 'white', hLamps[hli][0], 4.10, hLamps[hli][1], 0, 0, 0, 0.03, 0.85, 0.03, { tint: [0.18,0.12,0.08,1] });
-    dm('sphere', 'white', hLamps[hli][0], 3.55, hLamps[hli][1], 0, 0, 0, 0.34, 0.42, 0.34, { tint: [0.96, 0.28, 0.16, 1], emissive: 1.25 });
+  // Bích Họa Mây Hạc Tiên & Hoa Sen Pháp Luân Dọc Tường Đại Điện + 8 Bệ Gỗ Chư Vị La Hán (X = ±9.0)
+  var muralZs = [22.0, 29.0, 35.5];
+  for (var mi = 0; mi < muralZs.length; mi++) {
+    dm('quad', 'celestialMuralTex', -10.32, 5.6, muralZs[mi], 0,  Math.PI * 0.5, 0, 5.4, 2.7, 1, { tint: [1,1,1,1], emissive: 0.24 });
+    dm('quad', 'celestialMuralTex',  10.32, 5.6, muralZs[mi], 0, -Math.PI * 0.5, 0, 5.4, 2.7, 1, { tint: [1,1,1,1], emissive: 0.24 });
+  }
+  var sagePedZs = [20.4, 25.4, 30.4, 35.4];
+  for (var spi2 = 0; spi2 < sagePedZs.length; spi2++) {
+    dm('box', 'goldLacquer', -8.95, 0.60, sagePedZs[spi2], 0, 0, 0, 1.35, 0.24, 1.35, { tint: [1,1,1,1] });
+    dm('box', 'goldLacquer',  8.95, 0.60, sagePedZs[spi2], 0, 0, 0, 1.35, 0.24, 1.35, { tint: [1,1,1,1] });
   }
 
-  // 3 Chiếu lạy / Bồ đoàn đỏ vàng
-  var matsX = [-2.0, 0.0, 2.0];
-  for (var mxi = 0; mxi < matsX.length; mxi++) {
-    dm('box', 'goldLacquer', matsX[mxi], 0.53, 21.8, 0, 0, 0, 0.96, 0.10, 0.96, { tint: [1,1,1,1] });
+  // KHU 12 SƯ THẦY QUỲ TỤNG KINH: Bồ Đoàn + Án Kinh Gỗ + Mõ Gỗ Đập Nhịp + Chữ Kinh Vàng Bay Nhẹ
+  var cRows = [23.2, 26.6, 30.0];
+  var cCols = [-5.1, -3.4, 3.4, 5.1];
+  var fishPulse = Math.abs(Math.sin((t / 0.78) * Math.PI)) * 0.04;
+  for (var cr = 0; cr < cRows.length; cr++) {
+    for (var cc = 0; cc < cCols.length; cc++) {
+      dm('box', 'goldLacquer', cCols[cc], 0.54, cRows[cr], 0, 0, 0, 0.92, 0.12, 0.92, { tint: [1,1,1,1] });
+      // Án kinh gỗ nhỏ + Cuộn kinh vàng trước mặt mỗi Sư Thầy
+      dm('box', 'darkTimber', cCols[cc], 0.78, cRows[cr] + 0.72, 0, 0, 0, 0.76, 0.46, 0.36, { tint: [0.85, 0.42, 0.22, 1] });
+      dm('box', 'white',      cCols[cc], 1.03, cRows[cr] + 0.72, -0.22, 0, 0, 0.54, 0.04, 0.28, { tint: [0.98, 0.92, 0.74, 1] });
+      if (Math.abs(cCols[cc]) < 4.0) {
+        // Mõ gỗ tròn sơn son gõ theo nhịp tụng kinh
+        dm('sphere', 'white', cCols[cc] + (cCols[cc] < 0 ? 0.48 : -0.48), 1.08 + fishPulse, cRows[cr] + 0.72, 0, 0, 0, 0.24, 0.20, 0.24, { tint: [0.74, 0.20, 0.12, 1], specPow: 64 });
+      }
+    }
+  }
+  // Bồ Đoàn Trung Tâm dành cho Chú Heo quỳ tụng kinh cùng 12 Sư Thầy (0.0, 0.48, 27.8)
+  dm('box', 'goldLacquer', 0.0, 0.54, 27.8, 0, 0, 0, 1.08, 0.12, 1.08, { tint: [1.0, 0.92, 0.62, 1], emissive: st.pig.chanting ? 0.55 : 0.15 });
+
+  // ĐẠI LƯ HƯƠNG ĐỒNG TAM TÚC CHẠM RỒNG + 19 NÉN NHANG CHÁY ĐỎ + 2 BÁT HƯƠNG PHỤ + ĐÔI HẠC ĐỒNG + ĐÔI CHÂN NẾN (Z = 34.8)
+  drawDetailedIncenseBurnerWebgl(wgl, 0.0, 0.48, 34.80, 1.05, 19, st.incenseGlow, t);
+  drawDetailedIncenseBurnerWebgl(wgl, -2.55, 0.48, 35.15, 0.56, 9, st.incenseGlow, t);
+  drawDetailedIncenseBurnerWebgl(wgl,  2.55, 0.48, 35.15, 0.56, 9, st.incenseGlow, t);
+  // Đôi Chân Nến Vàng Rực Cháy Bập Bùng (X = ±3.85, Z = 35.4)
+  var candleFlicker = 1.45 + Math.sin(t * 11.0) * 0.25;
+  for (var cSgn = -1; cSgn <= 1; cSgn += 2) {
+    dm('cyl', 'goldBuddhaTex', cSgn * 3.85, 1.38, 35.4, 0, 0, 0, 0.24, 1.80, 0.24, { tint: [1, 0.88, 0.42, 1], specPow: 96 });
+    dm('cyl', 'white',         cSgn * 3.85, 2.48, 35.4, 0, 0, 0, 0.14, 0.46, 0.14, { tint: [0.92, 0.16, 0.14, 1] });
+    dm('cone', 'white',        cSgn * 3.85, 2.86, 35.4, 0, 0, 0, 0.14, 0.30, 0.14, { tint: [1.0, 0.82, 0.26, 1], emissive: candleFlicker });
+  }
+  // Đôi Hạc Đồng Cưỡi Rùa (X = ±5.05, Z = 36.2)
+  drawBronzeCraneOnTortoiseWebgl(wgl, -5.05, 0.48, 36.2);
+  drawBronzeCraneOnTortoiseWebgl(wgl,  5.05, 0.48, 36.2);
+
+  // =========================================================================
+  // ĐẠI PHẬT ĐÀI 3 TẦNG: ĐẠI PHẬT TỔ NHƯ LAI 6.5M + QUAN ÂM & ĐỊA TẠNG + VÁCH VẠN PHẬT (80 TƯỢNG NHỎ!)
+  // =========================================================================
+  dm('box', 'darkTimber',  0.0, 0.96, 40.9, 0, 0, 0, 15.2, 0.96, 5.4, { tint: [1,1,1,1], us: 6, vs: 2 });
+  dm('box', 'goldLacquer', 0.0, 1.78, 41.1, 0, 0, 0, 12.6, 0.68, 4.4, { tint: [1,1,1,1], us: 5, vs: 1 });
+  dm('box', 'goldLacquer', 0.0, 2.38, 41.0, 0, 0, 0,  6.4, 0.56, 3.2, { tint: [1.0, 0.92, 0.68, 1], us: 3, vs: 1 });
+  // Mâm Ngũ Quả & Đôi Bình Hoa Sen Lớn Trên Bàn Thờ Tam Bảo
+  dm('cyl', 'white', 0.0, 2.22, 38.9, 0, 0, 0, 0.92, 0.16, 0.92, { tint: [0.96, 0.78, 0.22, 1], specPow: 88 });
+  dm('sphere','white', -0.22, 2.40, 38.9, 0, 0, 0, 0.22, 0.22, 0.22, { tint: [0.96, 0.56, 0.12, 1] });
+  dm('sphere','white',  0.22, 2.40, 38.9, 0, 0, 0, 0.22, 0.22, 0.22, { tint: [0.22, 0.78, 0.28, 1] });
+  dm('sphere','white',  0.00, 2.48, 38.8, 0, 0, 0, 0.24, 0.24, 0.24, { tint: [0.94, 0.22, 0.22, 1] });
+  for (var vSgn = -1; vSgn <= 1; vSgn += 2) {
+    dm('cyl', 'white',    vSgn * 2.45, 2.52, 39.0, 0, 0, 0, 0.36, 0.76, 0.36, { tint: [0.92, 0.72, 0.22, 1], specPow: 96 });
+    dm('sphere', 'white', vSgn * 2.45, 3.04, 39.0, 0, 0, 0, 0.34, 0.28, 0.34, { tint: [0.98, 0.44, 0.72, 1] });
   }
 
-  // Phật Đài & Tượng Phật Vàng 12 Tia Hào Quang (Z ∈ [25.4, 27.3])
-  dm('box', 'darkTimber',  0.0, 0.72, 26.35, 0, 0, 0, 5.4, 0.48, 1.85, { tint: [1,1,1,1] });
-  dm('box', 'goldLacquer', 0.0, 1.18, 26.45, 0, 0, 0, 4.2, 0.46, 1.50, { tint: [1,1,1,1] });
-  dm('cyl', 'white', -2.05, 1.68, 26.15, 0, 0, 0, 0.30, 0.52, 0.30, { tint: [0.85, 0.62, 0.18, 1] });
-  dm('cyl', 'white',  2.05, 1.68, 26.15, 0, 0, 0, 0.30, 0.52, 0.30, { tint: [0.85, 0.62, 0.18, 1] });
-  dm('sphere', 'white', -2.05, 2.02, 26.15, 0, 0, 0, 0.24, 0.20, 0.24, { tint: [0.96, 0.45, 0.72, 1] });
-  dm('sphere', 'white',  2.05, 2.02, 26.15, 0, 0, 0, 0.24, 0.20, 0.24, { tint: [0.96, 0.45, 0.72, 1] });
-  // Tòa sen + Tượng Phật Vàng
-  dm('cyl', 'white', 0.0, 1.56, 26.40, 0, 0, 0, 1.68, 0.28, 1.32, { tint: [0.95, 0.42, 0.68, 1] });
-  dm('cyl', 'white', 0.0, 1.76, 26.40, 0, 0, 0, 1.38, 0.14, 1.08, { tint: [0.99, 0.84, 0.22, 1] });
-  dm('box', 'white', 0.0, 1.98, 26.35, 0, 0, 0, 1.16, 0.32, 0.78, { tint: [0.98, 0.78, 0.18, 1], specPow: 64 });
-  dm('cyl', 'white', 0.0, 2.48, 26.40, 0, 0, 0, 0.74, 0.74, 0.56, { tint: [0.96, 0.72, 0.14, 1], specPow: 64 });
-  dm('sphere', 'white', 0.0, 3.06, 26.40, 0, 0, 0, 0.46, 0.46, 0.46, { tint: [0.99, 0.84, 0.26, 1], specPow: 64 });
-  dm('sphere', 'white', 0.0, 3.34, 26.40, 0, 0, 0, 0.20, 0.16, 0.20, { tint: [0.95, 0.72, 0.12, 1] });
-  // 12 Tia Hào Quang Vàng xoay chậm phía sau tượng
-  var haloPulse = 1 + Math.sin(t * 2.8) * 0.05 + (st.incenseGlow > 0 ? 0.14 : 0);
-  dm('torus', 'white', 0.0, 2.95, 26.82, Math.PI * 0.5, 0, 0, 1.95 * haloPulse, 1.95 * haloPulse, 0.25, { tint: [0.99, 0.88, 0.28, 1], emissive: st.incenseGlow > 0 ? 1.55 : 1.18 });
-  for (var ray = 0; ray < 12; ray++) {
-    var rAng = t * 0.35 + (ray * Math.PI * 2) / 12;
-    dm('box', 'white', Math.cos(rAng) * 1.15 * haloPulse, 2.95 + Math.sin(rAng) * 1.15 * haloPulse, 26.86, 0, 0, rAng, 0.72 * haloPulse, 0.07, 0.04, { tint: [0.99, 0.90, 0.32, 1], emissive: 1.3 });
+  // 1) ĐẠI PHẬT TỔ NHƯ LAI (PHẬT THÍCH CA) NGỒI KIẾT GIÀ TỌA THIỀN CAO ~6.5M (Custom VBO!)
+  dm('lotusThroneMesh', 'lotusPetalTex', 0.0, 2.64, 41.0, 0, 0, 0, 1.95, 1.32, 1.85, { tint: [1.0, 0.92, 0.96, 1], specPow: 72 });
+  dm('giantBuddhaBody', 'goldBuddhaTex', 0.0, 3.42, 41.0, 0, 0, 0, 1.48, 1.42, 1.42, { tint: [1.0, 0.94, 0.62, 1], specPow: 120, rim: 0.34 });
+  // Hào Quang Đại Phật 24 Tia Vàng Rực Xoay Chậm
+  var haloP = 1.0 + Math.sin(t * 2.6) * 0.04 + (st.incenseGlow > 0 ? 0.14 : 0) + (st.pig.chanting ? 0.08 : 0);
+  dm('torus', 'white', 0.0, 6.25, 42.15, Math.PI * 0.5, 0, 0, 3.65 * haloP, 3.65 * haloP, 0.34, { tint: [1.0, 0.90, 0.32, 1], emissive: st.incenseGlow > 0 ? 1.65 : 1.25 });
+  dm('torus', 'white', 0.0, 6.25, 42.20, Math.PI * 0.5, 0, 0, 2.45 * haloP, 2.45 * haloP, 0.24, { tint: [1.0, 0.95, 0.55, 1], emissive: 1.4 });
+  for (var ray = 0; ray < 16; ray++) {
+    var rAng = t * 0.28 + (ray * Math.PI * 2) / 16;
+    dm('box', 'white', Math.cos(rAng) * 2.15 * haloP, 6.25 + Math.sin(rAng) * 2.15 * haloP, 42.26, 0, 0, rAng, 1.45 * haloP, 0.10, 0.05, { tint: [1.0, 0.92, 0.38, 1], emissive: 1.35 });
   }
 
-  // Lư Hương Đồng & Khói Trầm (Z ∈ [23.2, 24.5])
-  dm('box', 'stonePath', 0.0, 0.60, 23.85, 0, 0, 0, 1.12, 0.24, 1.12, { tint: [1,1,1,1] });
-  dm('cup', 'white', 0.0, 1.05, 23.85, 0, 0, 0, 0.88, 0.66, 0.88, { tint: [0.58, 0.38, 0.14, 1], specPow: 72 });
-  dm('torus', 'white', 0.0, 1.38, 23.85, Math.PI * 0.5, 0, 0, 0.82, 0.82, 0.25, { tint: [0.95, 0.72, 0.18, 1] });
-  for (var sk = -1; sk <= 1; sk++) {
-    dm('cyl', 'white', sk * 0.12, 1.52, 23.85, 0, 0, sk * 0.08, 0.03, 0.32, 0.03, { tint: [0.76, 0.16, 0.14, 1] });
-    dm('sphere', 'white', sk * 0.14, 1.68, 23.85, 0, 0, 0, 0.05, 0.05, 0.05, { tint: [1.0, 0.65, 0.20, 1], emissive: st.incenseGlow > 0 ? 1.8 : 1.2 });
-  }
+  // 2) NHỊ VỊ BỒ TÁT ĐỨNG HAI BÊN ĐẠI PHẬT: QUAN THẾ ÂM (Trái - Áo Trắng Ngọc) & ĐỊA TẠNG VƯƠNG (Phải - Áo Vàng Đỏ)
+  dm('lotusThroneMesh', 'lotusPetalTex', -4.75, 2.12, 40.6, 0, 0, 0, 0.96, 0.65, 0.96, { tint: [1, 0.94, 0.96, 1] });
+  dm('bodhisattvaStandingMesh', 'white', -4.75, 2.52, 40.6, 0, 0.12, 0, 1.08, 1.15, 1.08, { tint: [0.96, 0.98, 1.0, 1], specPow: 96, rim: 0.32 });
+  dm('torus', 'white', -4.75, 5.42, 41.35, Math.PI * 0.5, 0, 0, 1.45, 1.45, 0.20, { tint: [0.94, 0.98, 1.0, 1], emissive: 1.15 });
 
-  // E. CONNECTOR 2: CỔNG VÒM TRE + 2 BẬC ĐÁ (X ∈ [5.6, 7.0], Z ∈ [10.4, 13.0], Y: 0 -> 0.36)
+  dm('lotusThroneMesh', 'lotusPetalTex',  4.75, 2.12, 40.6, 0, 0, 0, 0.96, 0.65, 0.96, { tint: [1, 0.92, 0.86, 1] });
+  dm('bodhisattvaStandingMesh', 'goldBuddhaTex', 4.75, 2.52, 40.6, 0, -0.12, 0, 1.08, 1.15, 1.08, { tint: [1.0, 0.84, 0.42, 1], specPow: 108, rim: 0.30 });
+  dm('torus', 'white',  4.75, 5.42, 41.35, Math.PI * 0.5, 0, 0, 1.45, 1.45, 0.20, { tint: [1.0, 0.86, 0.30, 1], emissive: 1.15 });
+
+  // 3) VÁCH VẠN PHẬT — 80 TƯỢNG PHẬT NHỎ MẠ VÀNG XẾP TẦNG TRONG HỐC ĐÈN ẤM (4 MẢNG × 20 TƯỢNG = 80 TƯỢNG, CHỈ 4 DRAWS!)
+  dm('quad', 'vanPhatNicheTex', -7.25, 4.35, 44.32, 0, Math.PI, 0, 4.4, 3.6, 1, { tint: [1,1,1,1], emissive: 0.55 });
+  dm('quad', 'vanPhatNicheTex',  7.25, 4.35, 44.32, 0, Math.PI, 0, 4.4, 3.6, 1, { tint: [1,1,1,1], emissive: 0.55 });
+  dm('miniBuddhaAltarBank', 'goldBuddhaTex', -7.25, 2.65, 44.22, 0, 0, 0, 1.05, 1.05, 1.05, { tint: [1.0, 0.90, 0.44, 1], specPow: 96, emissive: 0.18 });
+  dm('miniBuddhaAltarBank', 'goldBuddhaTex',  7.25, 2.65, 44.22, 0, 0, 0, 1.05, 1.05, 1.05, { tint: [1.0, 0.90, 0.44, 1], specPow: 96, emissive: 0.18 });
+
+  dm('quad', 'vanPhatNicheTex', -10.30, 4.35, 40.6, 0,  Math.PI * 0.5, 0, 4.4, 3.6, 1, { tint: [1,1,1,1], emissive: 0.55 });
+  dm('quad', 'vanPhatNicheTex',  10.30, 4.35, 40.6, 0, -Math.PI * 0.5, 0, 4.4, 3.6, 1, { tint: [1,1,1,1], emissive: 0.55 });
+  dm('miniBuddhaAltarBank', 'goldBuddhaTex', -10.18, 2.65, 40.6, 0, -Math.PI * 0.5, 0, 1.05, 1.05, 1.05, { tint: [1.0, 0.90, 0.44, 1], specPow: 96, emissive: 0.18 });
+  dm('miniBuddhaAltarBank', 'goldBuddhaTex',  10.18, 2.65, 40.6, 0,  Math.PI * 0.5, 0, 1.05, 1.05, 1.05, { tint: [1.0, 0.90, 0.44, 1], specPow: 96, emissive: 0.18 });
+
+  // Hoành Phi "ĐẠI HÙNG BẢO ĐIỆN" & Đôi Câu Đối Sơn Son Thếp Vàng Cực Lớn
+  dm('quad', 'daiHungSign',  0.0,  8.55, 44.28, 0, Math.PI, 0, 6.8, 1.35, 1, { tint: [1,1,1,1], emissive: 0.48 });
+  dm('quad', 'coupletLeft', -3.4,  6.20, 44.28, 0, Math.PI, 0, 1.05, 3.6, 1, { tint: [1,1,1,1], emissive: 0.35 });
+  dm('quad', 'coupletRight', 3.4,  6.20, 44.28, 0, Math.PI, 0, 1.05, 3.6, 1, { tint: [1,1,1,1], emissive: 0.35 });
+
+  // =========================================================================
+  // CONNECTOR 2 + GIAN 3: CỔNG VÒM TRE, HÀNH LANG ĐÔNG & NHÀ CHUÔNG – THIỀN TRÀ KHÉP KÍN
+  // =========================================================================
   dm('box', 'stonePath', 5.95, 0.09, 11.7, 0, 0, 0, 0.70, 0.18, 2.55, { tint: [1,1,1,1] });
   dm('box', 'stonePath', 6.65, 0.18, 11.7, 0, 0, 0, 0.70, 0.36, 2.55, { tint: [1,1,1,1] });
   dm('cyl', 'white', 6.2, 1.25, 10.48, 0, 0, 0, 0.18, 2.45, 0.18, { tint: [0.38, 0.58, 0.16, 1] });
   dm('cyl', 'white', 6.2, 1.25, 12.92, 0, 0, 0, 0.18, 2.45, 0.18, { tint: [0.38, 0.58, 0.16, 1] });
   dm('arch', 'white', 6.2, 2.38, 11.7, 0, Math.PI * 0.5, 0, 2.6, 0.65, 0.28, { tint: [0.46, 0.68, 0.18, 1] });
-  dm('quad', 'thienTraSign', 6.04, 2.68, 11.7, 0, -Math.PI * 0.5, 0, 2.35, 0.52, 1, { tint: [1,1,1,1] });
+  dm('quad', 'thienTraSign', 6.04, 2.68, 11.7, 0, -Math.PI * 0.5, 0, 2.35, 0.52, 1, { tint: [1,1,1,1], emissive: 0.35 });
 
-  // F. KHU 3: HÀNH LANG MÁI CHE ĐÔNG (X ∈ [5.8, 8.6], Z ∈ [14.8, 17.6], CHẾ ĐỘ A KÍN)
+  // Hành Lang Mái Che Đông (X ∈ [5.8, 8.6], Z ∈ [14.8, 17.6])
   dm('box', 'stonePath', 7.2, 0.42, 16.4, 0, 0, 0, 2.8, 0.12, 2.4, { tint: [1,1,1,1] });
   dm('box', 'stonePath', 7.3, 0.21, 14.9, 0, 0, 0, 2.2, 0.42, 0.6, { tint: [1,1,1,1] });
-  dm('box', 'ochreWall', 8.6, 2.15, 16.2, 0, 0, 0, 0.16, 3.7, 2.8, { tint: [1,1,1,1] });
+  dm('box', 'ochreWall', 8.6, 2.15, 16.2, 0, 0, 0, 0.16, 3.7, 2.8, { tint: [0.82, 0.72, 0.58, 1] });
   dm('quad', 'bambooWindow', 8.50, 2.15, 16.2, 0, -Math.PI * 0.5, 0, 1.8, 1.55, 1, { tint: [1,1,1,1] });
-  dm('box', 'ochreWall', 7.2, 2.15, 17.6, 0, 0, 0, 2.8, 3.7, 0.16, { tint: [1,1,1,1] });
-  dm('box', 'yinYangRoof', 7.2, 3.88, 16.2, 0, 0, 0, 3.0, 0.18, 3.0, { tint: [1,1,1,1], us: 2, vs: 2 });
-  dm('sphere', 'white', 7.2, 3.35, 16.2, 0, 0, 0, 0.24, 0.28, 0.24, { tint: [0.99, 0.90, 0.56, 1], emissive: 1.25 });
+  dm('box', 'templeTimberCeiling', 7.2, 3.88, 16.2, 0, 0, 0, 3.0, 0.18, 3.0, { tint: [1,1,1,1], us: 2, vs: 2 });
+  dm('sphere', 'white', 7.2, 3.35, 16.2, 0, 0, 0, 0.24, 0.28, 0.24, { tint: [0.99, 0.86, 0.48, 1], emissive: 1.25 });
 
-  // G. KHU 4: NHÀ CHUÔNG & THIỀN TRÀ CÁNH ĐÔNG (X ∈ [6.2, 16.8], Z ∈ [5.6, 14.8], Y = 0.36, CHẾ ĐỘ A KÍN)
+  // Nhà Chuông & Thiền Trà Cánh Đông (X ∈ [6.2, 16.8], Z ∈ [5.6, 14.8], Y = 0.36)
   dm('box', 'teaWoodFloor', 11.5, 0.30, 10.2, 0, 0, 0, 10.6, 0.12, 9.2, { tint: [1,1,1,1], us: 5, vs: 4 });
-  dm('box', 'ochreWall', 16.8, 2.28, 10.2, 0, 0, 0, 0.18, 3.92, 9.2, { tint: [1,1,1,1], us: 4, vs: 2 });
-  dm('box', 'ochreWall', 11.5, 2.28,  5.6, 0, 0, 0, 10.6, 3.92, 0.18, { tint: [1,1,1,1], us: 4, vs: 2 });
-  // Tường Bắc Nhà Chuông Z = 14.8 (chừa cửa Bắc nối east_corridor X ∈ [6.4, 8.4])
-  dm('box', 'ochreWall', 12.6, 2.28, 14.8, 0, 0, 0, 8.4, 3.92, 0.18, { tint: [1,1,1,1], us: 3.5, vs: 2 });
-  dm('box', 'ochreWall',  7.4, 3.48, 14.8, 0, 0, 0, 2.2, 1.52, 0.18, { tint: [1,1,1,1] });
-  dm('box', 'darkTimber', 11.5, 4.24, 10.2, 0, 0, 0, 10.8, 0.16, 9.4, { tint: [1,1,1,1], us: 4, vs: 4 });
+  dm('box', 'ochreWall', 16.8, 2.28, 10.2, 0, 0, 0, 0.18, 3.92, 9.2, { tint: [0.82, 0.72, 0.58, 1], us: 4, vs: 2 });
+  dm('box', 'ochreWall', 11.5, 2.28,  5.6, 0, 0, 0, 10.6, 3.92, 0.18, { tint: [0.82, 0.72, 0.58, 1], us: 4, vs: 2 });
+  dm('box', 'ochreWall', 12.6, 2.28, 14.8, 0, 0, 0, 8.4, 3.92, 0.18, { tint: [0.82, 0.72, 0.58, 1], us: 3.5, vs: 2 });
+  dm('box', 'ochreWall',  7.4, 3.48, 14.8, 0, 0, 0, 2.2, 1.52, 0.18, { tint: [0.82, 0.72, 0.58, 1] });
+  dm('box', 'templeTimberCeiling', 11.5, 4.24, 10.2, 0, 0, 0, 10.8, 0.18, 9.4, { tint: [1,1,1,1], us: 4, vs: 4 });
 
-  // Cửa sổ trúc & Thư pháp "TÂM AN" / "TĨNH TÂM" / Biển "ĐẠI HỒNG CHUNG"
   dm('quad', 'bambooWindow', 10.6, 2.28, 5.72, 0, 0, 0, 2.4, 1.75, 1, { tint: [1,1,1,1] });
   dm('quad', 'tinhTamScroll', 14.4, 2.38, 5.72, 0, 0, 0, 1.45, 1.75, 1, { tint: [1,1,1,1] });
   dm('quad', 'bambooWindow', 16.68, 2.28, 7.1, 0, -Math.PI * 0.5, 0, 1.85, 1.65, 1, { tint: [1,1,1,1] });
@@ -8187,14 +8796,13 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
   dm('quad', 'tamAnScroll', 16.68, 2.42, 9.6, 0, -Math.PI * 0.5, 0, 2.35, 2.05, 1, { tint: [1,1,1,1] });
   dm('quad', 'bellSign', 10.2, 3.35, 14.68, 0, Math.PI, 0, 3.2, 0.72, 1, { tint: [1,1,1,1] });
 
-  // Đèn giấy ấm Nhà Chuông & Thiền Trà
   var tLamps = [[8.6, 8.2], [11.8, 8.2], [13.8, 11.8], [9.6, 13.0]];
   for (var tli = 0; tli < tLamps.length; tli++) {
     dm('cyl', 'white', tLamps[tli][0], 3.85, tLamps[tli][1], 0, 0, 0, 0.03, 0.68, 0.03, { tint: [0.22,0.14,0.08,1] });
-    dm('sphere', 'white', tLamps[tli][0], 3.42, tLamps[tli][1], 0, 0, 0, 0.30, 0.34, 0.30, { tint: [0.99, 0.90, 0.62, 1], emissive: 1.2 });
+    dm('sphere', 'white', tLamps[tli][0], 3.42, tLamps[tli][1], 0, 0, 0, 0.30, 0.34, 0.30, { tint: [0.99, 0.88, 0.54, 1], emissive: 1.25 });
   }
 
-  // Đại Hồng Chung (9.2, 0.36, 11.4) AABB X ∈ [7.95, 10.45], Z ∈ [10.25, 12.55]
+  // Đại Hồng Chung (9.2, 0.36, 11.4)
   dm('box', 'stonePath', 9.2, 0.48, 11.4, 0, 0, 0, 2.40, 0.24, 2.20, { tint: [1,1,1,1] });
   var bellCols = [[-1.02, -0.92], [1.02, -0.92], [-1.02, 0.92], [1.02, 0.92]];
   for (var bci = 0; bci < bellCols.length; bci++) {
@@ -8202,38 +8810,36 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
   }
   dm('box', 'goldLacquer', 9.2, 3.22, 11.4, 0, 0, 0, 2.48, 0.24, 0.34, { tint: [1,1,1,1] });
   var bSwing = st.bellRingTimer > 0 ? Math.sin(st.bellSwingPhase) * 0.14 * Math.min(1, st.bellRingTimer / 1.5) : Math.sin(t * 0.8) * 0.012;
-  dm('cyl', 'white', 9.2 + bSwing * 0.5, 2.86, 11.4, 0, 0, bSwing, 0.22, 0.44, 0.22, { tint: [0.80, 0.58, 0.14, 1] });
-  dm('cone', 'white', 9.2 + bSwing, 2.28, 11.4, 0, 0, bSwing, 0.98, 0.72, 0.98, { tint: [0.46, 0.36, 0.20, 1], specPow: 72 });
-  dm('cup', 'white', 9.2 + bSwing * 1.15, 1.54, 11.4, 0, 0, bSwing, 1.18, 0.84, 1.18, { tint: [0.38, 0.30, 0.16, 1], specPow: 72 });
+  dm('cyl', 'bronzeDragonTex', 9.2 + bSwing * 0.5, 2.86, 11.4, 0, 0, bSwing, 0.22, 0.44, 0.22, { tint: [0.90, 0.72, 0.28, 1] });
+  dm('cone', 'bronzeDragonTex', 9.2 + bSwing, 2.28, 11.4, 0, 0, bSwing, 0.98, 0.72, 0.98, { tint: [0.78, 0.64, 0.38, 1], specPow: 80 });
+  dm('cup', 'bronzeDragonTex', 9.2 + bSwing * 1.15, 1.54, 11.4, 0, 0, bSwing, 1.18, 0.84, 1.18, { tint: [0.72, 0.58, 0.34, 1], specPow: 80 });
   var strikeOff = st.bellRingTimer > 0 ? -Math.abs(Math.sin(st.bellSwingPhase)) * 0.34 : 0;
   dm('cyl', 'darkTimber', 10.42 + strikeOff, 1.62, 11.4, 0, 0, Math.PI * 0.5, 0.16, 0.92, 0.16, { tint: [0.78, 0.48, 0.22, 1] });
   if (st.bellRingTimer > 0) {
     wgl.setBlend('add');
     for (var rw = 0; rw < 3; rw++) {
-      var rp = ((3.4 - st.bellRingTimer) * 1.05 + rw * 0.33) % 1;
-      dm('torus', 'white', 9.2, 1.72, 11.4, Math.PI * 0.5, 0, 0, 0.8 + rp * 2.2, 0.8 + rp * 2.2, 0.22, { tint: [0.99, 0.88, 0.32, (1 - rp) * 0.65], emissive: 1.3 });
+      var rp = ((4.6 - st.bellRingTimer) * 0.95 + rw * 0.33) % 1;
+      dm('torus', 'white', 9.2, 1.72, 11.4, Math.PI * 0.5, 0, 0, 0.8 + rp * 2.4, 0.8 + rp * 2.4, 0.22, { tint: [0.99, 0.88, 0.32, (1 - rp) * 0.65], emissive: 1.3 });
     }
     wgl.setBlend(null);
   }
 
-  // Bàn Trà Bát Tràng & Chiếu Thiền TÂM AN (13.8, 0.36, 9.6) AABB X ∈ [13.05, 14.55], Z ∈ [8.75, 10.45]
+  // Bàn Trà Bát Tràng & Chiếu Thiền TÂM AN (13.8, 0.36, 9.6)
   dm('box', 'sedgeMat', 13.8, 0.37, 9.6, 0, 0, 0, 3.8, 0.02, 3.4, { tint: [1,1,1,1] });
   dm('box', 'darkTimber', 13.8, 0.74, 9.6, 0, 0, 0, 1.36, 0.09, 1.56, { tint: [0.72, 0.46, 0.28, 1] });
   var tLegs = [[-0.54, -0.62], [0.54, -0.62], [-0.54, 0.62], [0.54, 0.62]];
   for (var tli2 = 0; tli2 < tLegs.length; tli2++) {
     dm('box', 'darkTimber', 13.8 + tLegs[tli2][0], 0.54, 9.6 + tLegs[tli2][1], 0, 0, 0, 0.12, 0.36, 0.12, { tint: [0.46, 0.28, 0.16, 1] });
   }
-  // Đệm thiền cho Heo (12.55, 0.36, 9.6) & Thiền sư (15.05, 0.36, 9.6)
   dm('box', 'white', 12.55, 0.43, 9.6, 0, 0, 0, 0.72, 0.12, 0.72, { tint: [0.30, 0.49, 0.08, 1] });
   dm('box', 'white', 15.05, 0.43, 9.6, 0, 0, 0, 0.72, 0.12, 0.72, { tint: [0.30, 0.49, 0.08, 1] });
-  // Bộ ấm trà Bát Tràng trên bàn
   dm('sphere', 'white', 13.80, 0.87, 9.55, 0, 0, 0, 0.18, 0.14, 0.18, { tint: [0.85, 0.92, 0.96, 1], specPow: 84 });
   dm('cyl', 'white', 13.80, 0.93, 9.55, 0, 0, 0, 0.07, 0.03, 0.07, { tint: [0.16, 0.36, 0.65, 1] });
   dm('cup', 'white', 13.52, 0.82, 9.75, 0, 0, 0, 0.06, 0.05, 0.06, { tint: [0.96, 0.98, 0.99, 1] });
   dm('cup', 'white', 14.08, 0.82, 9.45, 0, 0, 0, 0.06, 0.05, 0.06, { tint: [0.96, 0.98, 0.99, 1] });
   dm('cyl', 'white', 13.80, 0.90, 9.15, 0, 0, 0, 0.10, 0.22, 0.10, { tint: [0.10, 0.46, 0.24, 1] });
 
-  // H. 6 NPC PIXEL BILLBOARD (monk & worshipper) + CHÚ HEO MASCOT 24×20 (gl.NEAREST)
+  // H. 28 NPC THIÊNG LIÊNG (12 Sư Thầy Tụng Kinh + Đường Tăng + Ngộ Không + Bát Giới + Sa Tăng + 8 La Hán + 4 Sư/Phật Tử) + CHÚ HEO 24×20
   if (typeof drawHumanBillboardWebgl === 'function' && st.npcs) {
     for (var ni = 0; ni < st.npcs.length; ni++) {
       drawHumanBillboardWebgl(wgl, cam, st.npcs[ni], t);
@@ -8243,7 +8849,14 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, t, false);
   }
 
-  // I. VÒNG SÓNG CHẠM SÀN & KHÓI TRẦM BAY LÊN
+  // I. CHỮ KINH PHẬT ÁNH KIM BAY NHẸ + KHÓI TRẦM XOẮN + VÒNG SÓNG CHẠM SÀN
+  wgl.setBlend('alpha');
+  var chantFloat = (t * 0.42) % 1.0;
+  var chantAlpha = Math.sin(chantFloat * Math.PI) * (st.pig.chanting ? 0.72 : 0.44);
+  dm('quad', 'chantScriptTex', -4.2, 2.35 + chantFloat * 1.45, 26.6, 0, Math.PI, 0, 2.8, 1.15, 1, { tint: [1.0, 0.92, 0.56, chantAlpha], emissive: 1.3 });
+  dm('quad', 'chantScriptTex',  4.2, 2.65 + ((chantFloat + 0.5) % 1.0) * 1.45, 26.6, 0, Math.PI, 0, 2.8, 1.15, 1, { tint: [1.0, 0.92, 0.56, Math.sin(((chantFloat + 0.5) % 1.0) * Math.PI) * 0.48], emissive: 1.3 });
+  wgl.setBlend(null);
+
   wgl.setBlend('add');
   for (var ri = 0; ri < st.ripples.length; ri++) {
     var rp = st.ripples[ri];
@@ -8252,36 +8865,33 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
   }
   for (var spi = 0; spi < st.smokeParticles.length; spi++) {
     var sp = st.smokeParticles[spi];
-    var prog = (sp.y - 1.46) / 1.5;
-    var sAlpha = Math.max(0.04, (1 - prog) * (st.incenseGlow > 0 ? 0.45 : 0.24));
-    dm('sphere', 'white', sp.x + Math.sin(t * 2.2 + sp.phase) * 0.09, sp.y, sp.z, 0, 0, 0, 0.09 + prog * 0.12, 0.11 + prog * 0.12, 0.09 + prog * 0.12, { tint: [0.98, 0.94, 0.84, sAlpha], emissive: 1.0 });
+    var span = Math.max(0.5, (sp.maxY || 4.6) - (sp.baseY || 2.0));
+    var prog = (sp.y - (sp.baseY || 2.0)) / span;
+    var sAlpha = Math.max(0.03, (1 - prog) * (st.incenseGlow > 0 ? 0.48 : 0.26));
+    dm('sphere', 'white', sp.x + Math.sin(t * 2.0 + sp.phase) * 0.14, sp.y, sp.z + Math.cos(t * 1.6 + sp.phase) * 0.08, 0, 0, 0, 0.10 + prog * 0.18, 0.13 + prog * 0.18, 0.10 + prog * 0.18, { tint: [0.98, 0.92, 0.78, sAlpha], emissive: 1.0 });
   }
   wgl.setBlend(null);
 }
 
-/* ==================== 4. FALLBACK CANVAS2D CHO HEADLESS TEST 182 & THIẾT BỊ KHÔNG WEBGL ==================== */
+/* ==================== 6. FALLBACK CANVAS2D CHO HEADLESS TEST 182 & THIẾT BỊ KHÔNG WEBGL ==================== */
 function renderPagodaTpsScene(ctx, cam, st, W, H) {
   var t = st.t;
-  // Bầu trời vàng ấm thanh tịnh
-  ctx.fillStyle = '#F5E4BE';
+  ctx.fillStyle = '#3A1E12';
   ctx.fillRect(0, 0, W, H);
 
-  // Sân Vườn Chùa & Lối đá phiến (Y = 0)
-  drawPoly3D(ctx, cam, [[-6.2, 0, 0], [6.2, 0, 0], [6.2, 0, 14.8], [-6.2, 0, 14.8]], '#A64B2A', '#7C2D12', 1);
+  drawPoly3D(ctx, cam, [[-7.2, 0, 0], [6.2, 0, 0], [6.2, 0, 14.8], [-7.2, 0, 14.8]], '#A64B2A', '#7C2D12', 1);
   for (var tz = 0; tz < 14.8; tz += 2.2) {
-    drawPoly3D(ctx, cam, [[-6.2, 0.004, tz], [6.2, 0.004, tz], [6.2, 0.004, tz + 1.0], [-6.2, 0.004, tz + 1.0]], '#B55835', '#8A3B1E', 0.4);
+    drawPoly3D(ctx, cam, [[-7.2, 0.004, tz], [6.2, 0.004, tz], [6.2, 0.004, tz + 1.0], [-7.2, 0.004, tz + 1.0]], '#B55835', '#8A3B1E', 0.4);
   }
-  drawPoly3D(ctx, cam, [[-1.25, 0.01, 0], [1.25, 0.01, 0], [1.25, 0.01, 14.0], [-1.25, 0.01, 14.0]], '#D6CFC2', '#8C857B', 1);
+  drawPoly3D(ctx, cam, [[-1.3, 0.01, 0], [1.3, 0.01, 0], [1.3, 0.01, 14.0], [-1.3, 0.01, 14.0]], '#D6CFC2', '#8C857B', 1);
 
-  // Tường bao Vườn Chùa & Cổng Tam Quan (Z = 0)
-  drawPoly3D(ctx, cam, [[-6.2, 0, 0], [-6.2, 0, 14.8], [-6.2, 3.05, 14.8], [-6.2, 3.05, 0]], '#D4A359', '#926227', 1);
-  drawPoly3D(ctx, cam, [[6.2, 0, 10.4], [6.2, 0, 0], [6.2, 3.05, 0], [6.2, 3.05, 10.4]], '#C48E42', '#926227', 1);
-  drawPoly3D(ctx, cam, [[-6.2, 0, 14.8], [-2.0, 0, 14.8], [-2.0, 3.2, 14.8], [-6.2, 3.2, 14.8]], '#C9954A', '#926227', 1);
-  drawPoly3D(ctx, cam, [[2.0, 0, 14.8], [6.2, 0, 14.8], [6.2, 3.2, 14.8], [2.0, 3.2, 14.8]], '#C9954A', '#926227', 1);
+  drawPoly3D(ctx, cam, [[-7.2, 0, 0], [-7.2, 0, 14.8], [-7.2, 4.2, 14.8], [-7.2, 4.2, 0]], '#8C5B2C', '#5C341D', 1);
+  drawPoly3D(ctx, cam, [[6.2, 0, 10.4], [6.2, 0, 0], [6.2, 4.2, 0], [6.2, 4.2, 10.4]], '#7C4E24', '#5C341D', 1);
+  drawPoly3D(ctx, cam, [[-7.2, 0, 14.8], [-2.0, 0, 14.8], [-2.0, 4.2, 14.8], [-7.2, 4.2, 14.8]], '#855529', '#5C341D', 1);
+  drawPoly3D(ctx, cam, [[2.0, 0, 14.8], [6.2, 0, 14.8], [6.2, 4.2, 14.8], [2.0, 4.2, 14.8]], '#855529', '#5C341D', 1);
 
-  // Sàn Chánh Điện (Y = 0.48), Hành Lang Đông & Nhà Chuông Thiền Trà (Y = 0.36)
-  drawPoly3D(ctx, cam, [[-5.8, 0.48, 14.8], [5.8, 0.48, 14.8], [5.8, 0.48, 27.6], [-5.8, 0.48, 27.6]], '#5C261B', '#38150E', 1);
-  drawPoly3D(ctx, cam, [[-1.35, 0.49, 15.2], [1.35, 0.49, 15.2], [1.35, 0.49, 23.0], [-1.35, 0.49, 23.0]], '#991B1B', '#F59E0B', 1.2);
+  drawPoly3D(ctx, cam, [[-10.5, 0.48, 17.6], [10.5, 0.48, 17.6], [10.5, 0.48, 44.5], [-10.5, 0.48, 44.5]], '#5C261B', '#38150E', 1);
+  drawPoly3D(ctx, cam, [[-1.45, 0.49, 15.2], [1.45, 0.49, 15.2], [1.45, 0.49, 34.0], [-1.45, 0.49, 34.0]], '#991B1B', '#F59E0B', 1.2);
   drawPoly3D(ctx, cam, [[5.8, 0.48, 15.2], [8.6, 0.48, 15.2], [8.6, 0.48, 17.6], [5.8, 0.48, 17.6]], '#A8A29E', '#57534E', 1);
   drawPoly3D(ctx, cam, [[6.2, 0.36, 5.6], [16.8, 0.36, 5.6], [16.8, 0.36, 14.8], [6.2, 0.36, 14.8]], '#7C5230', '#4A2C1A', 1);
 
@@ -8289,82 +8899,34 @@ function renderPagodaTpsScene(ctx, cam, st, W, H) {
     drawPagodaWalls3D(ctx, cam);
   }
 
-  for (var ri = 0; ri < st.ripples.length; ri++) {
-    var rp = st.ripples[ri];
-    var rPr = projectPoint3D(cam, rp.x, (rp.y || 0) + 0.02, rp.z);
-    if (rPr) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(244,185,59,' + (1 - rp.t / 0.75).toFixed(2) + ')';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(rPr.sx, rPr.sy, (6 + rp.t * 28), (3 + rp.t * 12), 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-    }
-  }
-
   var items = [];
   function pushItem(wx, wz, fn) {
     items.push({ d: Math.hypot(wx - cam.pos.x, wz - cam.pos.z), fn: fn });
   }
-
-  // Hồ Sen & Chùa Một Cột (-3.15, 6.65)
-  pushItem(-3.15, 6.65, function() {
-    drawBox3D(ctx, cam, -3.15, 0, 3.65, 4.1, 0.24, 0.22, { top: '#D6D3D1', front: '#A8A29E', side: '#78716C', stroke: '#44403C' });
-    drawBox3D(ctx, cam, -3.15, 0, 9.65, 4.1, 0.24, 0.22, { top: '#D6D3D1', front: '#A8A29E', side: '#78716C', stroke: '#44403C' });
-    drawPoly3D(ctx, cam, [[-5.05, 0.08, 3.76], [-1.25, 0.08, 3.76], [-1.25, 0.08, 9.54], [-5.05, 0.08, 9.54]], '#0D9488', '#115E59', 1);
-    drawBox3D(ctx, cam, -3.15, 0.08, 6.65, 0.48, 1.15, 0.48, { top: '#D6D3D1', front: '#A8A29E', side: '#78716C', stroke: '#44403C' });
-    drawBox3D(ctx, cam, -3.15, 1.22, 6.65, 1.72, 0.14, 1.72, { top: '#991B1B', front: '#7F1D1D', side: '#5C1111', stroke: '#2B180E' });
-    drawBox3D(ctx, cam, -3.15, 1.36, 6.65, 1.32, 0.82, 1.32, { top: '#991B1B', front: '#B91C1C', side: '#7F1D1D', stroke: '#450A0A' });
-    drawBox3D(ctx, cam, -3.15, 2.18, 6.65, 1.98, 0.22, 1.98, { top: '#B91C1C', front: '#991B1B', side: '#7F1D1D', stroke: '#450A0A' });
-    drawBox3D(ctx, cam, -3.15, 2.40, 6.65, 1.34, 0.24, 1.34, { top: '#DC2626', front: '#B91C1C', side: '#991B1B', stroke: '#450A0A' });
-    drawBox3D(ctx, cam, -3.15, 2.64, 6.65, 0.18, 0.34, 0.18, { top: '#FEF08A', front: '#FACC15', side: '#CA8A04', stroke: '#78350F' });
+  pushItem(0, 9.6, function() {
+    drawBox3D(ctx, cam, 0, 0, 9.6, 2.4, 0.9, 1.8, { top: '#991B1B', front: '#7F1D1D', side: '#5C1111', stroke: '#F59E0B' });
+    drawBox3D(ctx, cam, 0, 0.9, 9.6, 1.2, 1.4, 1.0, { top: '#FEF08A', front: '#FACC15', side: '#CA8A04', stroke: '#92400E' });
   });
-
-  // Cây Đa Cổ Thụ (4.15, 6.85)
-  pushItem(4.15, 6.85, function() {
-    drawBox3D(ctx, cam, 4.15, 0, 6.85, 1.75, 0.36, 1.75, { top: '#B45309', front: '#9A3412', side: '#7C2D12', stroke: '#451A03' });
-    drawBox3D(ctx, cam, 4.15, 0.36, 6.85, 0.68, 1.95, 0.68, { top: '#78350F', front: '#5C341D', side: '#4A2C1A', stroke: '#2B180E' });
-    drawBox3D(ctx, cam, 4.15, 2.08, 6.85, 2.55, 0.72, 2.45, { top: '#22C55E', front: '#15803D', side: '#166534', stroke: '#14532D' });
-    drawBox3D(ctx, cam, 3.80, 2.66, 6.65, 1.85, 0.56, 1.75, { top: '#4ADE80', front: '#16A34A', side: '#15803D', stroke: '#14532D' });
+  pushItem(-4.55, 6.7, function() {
+    drawPoly3D(ctx, cam, [[-6.3, 0.1, 3.8], [-2.8, 0.1, 3.8], [-2.8, 0.1, 9.6], [-6.3, 0.1, 9.6]], '#0D9488', '#115E59', 1);
+    drawBox3D(ctx, cam, -4.55, 0.1, 6.7, 0.44, 1.2, 0.44, { top: '#D6D3D1', front: '#A8A29E', side: '#78716C', stroke: '#44403C' });
+    drawBox3D(ctx, cam, -4.55, 1.3, 6.7, 1.5, 1.1, 1.5, { top: '#B91C1C', front: '#991B1B', side: '#7F1D1D', stroke: '#450A0A' });
   });
-
-  // 3 Bậc Đá Tam Cấp (X ∈ [-2.0, 2.0], Z ∈ [14.0, 15.4])
-  pushItem(0, 14.7, function() {
-    for (var s = 0; s < 3; s++) {
-      drawBox3D(ctx, cam, 0, 0, 14.23 + s * 0.47, 4.0, (s + 1) * 0.16, 0.47, { top: '#E7E5E4', front: '#A8A29E', side: '#78716C', stroke: '#44403C' });
-    }
-  });
-
-  // Cổng Vòm Tre + 2 Bậc Đá (X ∈ [5.6, 7.0], Z ∈ [10.4, 13.0])
-  pushItem(6.2, 11.7, function() {
-    drawBox3D(ctx, cam, 6.2, 0, 10.48, 0.22, 2.35, 0.22, { top: '#65A30D', front: '#4D7C0F', side: '#3F6212', stroke: '#1A2E05' });
-    drawBox3D(ctx, cam, 6.2, 0, 12.92, 0.22, 2.35, 0.22, { top: '#65A30D', front: '#4D7C0F', side: '#3F6212', stroke: '#1A2E05' });
-    drawBox3D(ctx, cam, 6.2, 2.24, 11.70, 0.30, 0.22, 2.60, { top: '#84CC16', front: '#4D7C0F', side: '#3F6212', stroke: '#1A2E05' });
-  });
-
-  // 6 Cột Chánh Điện + Lư Hương + Phật Đài (Y = 0.48)
-  var pZs = [17.8, 21.6, 25.4];
+  var pZs = [18.0, 22.5, 27.0, 31.5, 36.0, 40.5];
   for (var pi = 0; pi < pZs.length; pi++) {
     (function(pz) {
-      pushItem(-4.2, pz, function() {
-        drawBox3D(ctx, cam, -4.2, 0.48, pz, 0.46, 3.85, 0.46, { top: '#991B1B', front: '#B91C1C', side: '#7F1D1D', stroke: '#450A0A' });
-      });
-      pushItem(4.2, pz, function() {
-        drawBox3D(ctx, cam,  4.2, 0.48, pz, 0.46, 3.85, 0.46, { top: '#991B1B', front: '#B91C1C', side: '#7F1D1D', stroke: '#450A0A' });
-      });
+      pushItem(-6.6, pz, function() { drawBox3D(ctx, cam, -6.6, 0.48, pz, 0.64, 6.5, 0.64, { top: '#991B1B', front: '#B91C1C', side: '#7F1D1D', stroke: '#450A0A' }); });
+      pushItem( 6.6, pz, function() { drawBox3D(ctx, cam,  6.6, 0.48, pz, 0.64, 6.5, 0.64, { top: '#991B1B', front: '#B91C1C', side: '#7F1D1D', stroke: '#450A0A' }); });
     })(pZs[pi]);
   }
-  pushItem(0, 23.85, function() {
-    drawBox3D(ctx, cam, 0, 0.48, 23.85, 1.12, 0.26, 1.12, { top: '#78716C', front: '#57534E', side: '#44403C', stroke: '#292524' });
-    drawBox3D(ctx, cam, 0, 0.74, 23.85, 0.86, 0.66, 0.86, { top: '#92400E', front: '#78350F', side: '#5C2D0C', stroke: '#F59E0B' });
+  pushItem(0, 34.8, function() {
+    drawBox3D(ctx, cam, 0, 0.48, 34.8, 1.4, 0.28, 1.4, { top: '#78716C', front: '#57534E', side: '#44403C', stroke: '#292524' });
+    drawBox3D(ctx, cam, 0, 0.76, 34.8, 1.1, 0.95, 1.1, { top: '#92400E', front: '#78350F', side: '#5C2D0C', stroke: '#F59E0B' });
   });
-  pushItem(0, 26.35, function() {
-    drawBox3D(ctx, cam, 0, 0.48, 26.35, 5.4, 0.48, 1.85, { top: '#7C2D12', front: '#5C1D14', side: '#4A1810', stroke: '#2B180E' });
-    drawBox3D(ctx, cam, 0, 0.96, 26.40, 1.85, 0.30, 1.35, { top: '#F472B6', front: '#EC4899', side: '#BE185D', stroke: '#FDE047' });
-    drawBox3D(ctx, cam, 0, 1.26, 26.40, 1.18, 0.42, 0.78, { top: '#FEF08A', front: '#FACC15', side: '#CA8A04', stroke: '#92400E' });
-    drawBox3D(ctx, cam, 0, 1.68, 26.40, 0.78, 0.74, 0.54, { top: '#FEF08A', front: '#F59E0B', side: '#D97706', stroke: '#92400E' });
+  pushItem(0, 41.0, function() {
+    drawBox3D(ctx, cam, 0, 0.48, 41.0, 12.0, 1.5, 4.4, { top: '#7C2D12', front: '#5C1D14', side: '#4A1810', stroke: '#2B180E' });
+    drawBox3D(ctx, cam, 0, 2.0, 41.0, 3.2, 4.5, 2.2, { top: '#FEF08A', front: '#FACC15', side: '#CA8A04', stroke: '#92400E' });
   });
-
-  // Đại Hồng Chung (9.2, 0.36, 11.4) & Bàn trà TÂM AN (13.8, 0.36, 9.6)
   pushItem(9.2, 11.4, function() {
     drawBox3D(ctx, cam, 9.2, 0.36, 11.4, 2.40, 0.24, 2.20, { top: '#A8A29E', front: '#78716C', side: '#57534E', stroke: '#292524' });
     drawBox3D(ctx, cam, 9.2, 1.10, 11.4, 1.18, 1.18, 1.18, { top: '#6B5630', front: '#4E3F22', side: '#3B2F19', stroke: '#D97706' });
@@ -8374,7 +8936,6 @@ function renderPagodaTpsScene(ctx, cam, st, W, H) {
     drawBatTrangTeapotSprite3D(ctx, cam, 13.8, 0.85, 9.55);
   });
 
-  // 6 NPCs + Chú Heo Mascot
   for (var ni = 0; ni < st.npcs.length; ni++) {
     (function(npc) {
       pushItem(npc.x, npc.z, function() { drawHumanTps3D(ctx, cam, npc, t); });
