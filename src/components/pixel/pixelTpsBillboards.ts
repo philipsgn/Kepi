@@ -409,7 +409,7 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
   var isMoving = !!(h.moving || h.state === 'WALK');
   var stepPhase = (isMoving && !h.seated) ? (Math.sin(t * 10 + (h.phase || 0)) > 0.3 ? 1 : (Math.sin(t * 10 + (h.phase || 0)) < -0.3 ? -1 : 0)) : 0;
   var seated = (h.seated || h.state === 'SIT') ? 1 : 0;
-  var blink = ((t + (h.phase || 0)) % 4.1) < 0.14 ? 1 : 0;
+  var blink = (!h.skipShadow && ((t + (h.phase || 0)) % 4.1) < 0.14) ? 1 : 0;
   var eating = h.eating ? 1 : 0;
   var role = h.role || 'customer';
   var shirtHex = bbColorToHex(h.shirt, '#3B82F6');
@@ -420,9 +420,11 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
   var liftY = seated ? 0.24 : 0;
   var flipX = (angleKey === 'side' && rel < 0) ? -1 : 1;
 
-  wgl.setBlend('alpha');
-  dm('cyl', 'white', x, y + 0.012, z, 0, 0, 0, 0.44, 0.01, 0.44, { tint: [0.08, 0.07, 0.05, 0.30], emissive: 1.0 });
-  wgl.setBlend(null);
+  if (!h.skipShadow) {
+    wgl.setBlend('alpha');
+    dm('cyl', 'white', x, y + 0.012, z, 0, 0, 0, 0.44, 0.01, 0.44, { tint: [0.08, 0.07, 0.05, 0.30], emissive: 1.0 });
+    wgl.setBlend(null);
+  }
 
   dm('quad', texKey, x, y + liftY + 0.62, z, 0, faceCamYaw, 0, 1.32, 1.32, 1, {
     tint: [1, 1, 1, 1],

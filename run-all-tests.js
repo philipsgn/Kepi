@@ -10043,4 +10043,132 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   console.log(`✅ Test 196 Passed: Adidas 2 Tầng Mật Độ Chật Lối [${res196.totalStalls} cụm (${res196.f1Stalls} T1 + ${res196.f2Stalls} T2), 6 Models Cầu Thủ Pixel, ${res196.npcCount} NPCs, draws=${draws}, 0 NaN — Quyết định 263] verified cleanly`);
 }
 
-console.log('\n🎉 ALL 196 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (196/196)!');
+// =========================================================================
+// TEST 197: CHỢ BẾN THÀNH 120 SẠP ĐA CHI TIẾT SẮC CẠNH & 1.024 NGƯỜI VÀO RA LIÊN TỤC 60FPS (QĐ 264)
+// =========================================================================
+{
+  const decDoc = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const tpsDoc = fs.readFileSync('docs/TPS_3D_OPEN_WORLD_SPEC.md', 'utf8');
+  const tpsEng = fs.readFileSync('src/components/pixel/pixelTps3dEngine.ts', 'utf8');
+  const wglEng = fs.readFileSync('src/components/pixel/pixelWebgl3dEngine.ts', 'utf8');
+  const bbEng = fs.readFileSync('src/components/pixel/pixelTpsBillboards.ts', 'utf8');
+  const navEng = fs.readFileSync('src/components/pixel/pixelNavGraph3d.ts', 'utf8');
+  const bdEng = fs.readFileSync('src/components/pixel/saigonStreetBackdrop3d.ts', 'utf8');
+  const mktWall = fs.readFileSync('src/components/chat/market/marketWallArt.ts', 'utf8');
+  const mktScene = fs.readFileSync('src/components/chat/market/marketTps3dScene.ts', 'utf8');
+
+  assert.ok(
+    decDoc.includes('Quyết định 264') &&
+      tpsDoc.includes('QĐ 264') &&
+      bbEng.includes('if (!h.skipShadow)') &&
+      mktScene.includes('drawFoodCartVitrineStall3D') &&
+      mktScene.includes('drawFabricAoDaiBooth3D') &&
+      mktScene.includes('drawFashionSneakerBoutiqueStall3D') &&
+      mktScene.includes('drawProduceSpiceTieredStall3D') &&
+      mktScene.includes('drawMiniCartAndCraftStall3D'),
+    'QĐ 264 docs, 5 multi-part 3D stall builders and LOD skipShadow optimization must be implemented'
+  );
+
+  const extractRaw = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const regTex = [];
+  let nans = 0, draws = 0;
+  const chk = (a) => { for (let i = 0; i < a.length; i++) if (typeof a[i] === 'number' && !Number.isFinite(a[i])) nans++; };
+  const mockGl = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, ARRAY_BUFFER: 3, ELEMENT_ARRAY_BUFFER: 4, STATIC_DRAW: 5,
+    TEXTURE_2D: 6, RGBA: 7, UNSIGNED_BYTE: 8, TEXTURE_WRAP_S: 9, TEXTURE_WRAP_T: 10, REPEAT: 11, CLAMP_TO_EDGE: 12,
+    TEXTURE_MIN_FILTER: 13, TEXTURE_MAG_FILTER: 14, LINEAR_MIPMAP_LINEAR: 15, LINEAR: 16, NEAREST: 99,
+    DEPTH_TEST: 17, BLEND: 18, SRC_ALPHA: 19, ONE: 20, ONE_MINUS_SRC_ALPHA: 21, COLOR_BUFFER_BIT: 22, DEPTH_BUFFER_BIT: 24,
+    FLOAT: 25, UNSIGNED_SHORT: 26, TRIANGLES: 27, TEXTURE0: 28,
+    createShader() { return {}; }, shaderSource() {}, compileShader() {},
+    createProgram() { return {}; }, attachShader() {}, linkProgram() {}, useProgram() {},
+    getAttribLocation() { return 0; }, getUniformLocation() { return {}; },
+    createBuffer() { return {}; }, bindBuffer() {}, bufferData() {},
+    createTexture() { return {}; }, bindTexture() {}, texImage2D() {}, texParameteri() {}, generateMipmap() {},
+    activeTexture() {}, viewport() {}, clearColor() {}, clear() {}, enable() {}, disable() {}, depthMask() {}, blendFunc() {},
+    enableVertexAttribArray() {}, vertexAttribPointer() {},
+    uniformMatrix4fv(_l, _t, v) { chk(v); }, uniform1i() {}, uniform1f(_l, v) { chk([v]); },
+    uniform2f(_l, a, b) { chk([a, b]); }, uniform3f(_l, a, b, c) { chk([a, b, c]); }, uniform4f(_l, a, b, c, d) { chk([a, b, c, d]); },
+    drawElements() { draws++; },
+  };
+  const mock2d = {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() {}, restore() {}, beginPath() {}, closePath() {}, clip() {}, translate() {}, rotate() {}, scale() {},
+    moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {}, arcTo() {}, rect() {}, arc() {}, ellipse() {},
+    fill() {}, stroke() {}, fillRect() {}, clearRect() {}, strokeRect() {}, fillText() {},
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+  };
+  const mockDoc = { createElement() { return { width: 256, height: 256, getContext() { return mock2d; } }; } };
+  const mockCv = { getContext(kind) { return kind === 'webgl' ? mockGl : mock2d; } };
+
+  const res197 = new Function(
+    'document',
+    'cv',
+    'regTex',
+    extractRaw(tpsEng) + '\n' + extractRaw(wglEng) + '\n' + extractRaw(bbEng) + '\n' + extractRaw(navEng) + '\n' +
+      extractRaw(bdEng) + '\n' + extractRaw(mktWall) + '\n' + extractRaw(mktScene) + `
+    var wgl = createPixelWebglRenderer(cv);
+    var origReg = wgl.registerTextureCanvas;
+    wgl.registerTextureCanvas = function(k, c, r, n) { regTex.push(k); return origReg(k, c, r, n); };
+    buildMarketProceduralTextures(wgl);
+    var st = createMarketTpsState();
+    var cam = createTpsCamera({ yaw: 0.06, pitch: -0.32, dist: 4.75, targetHeight: 0.76 });
+
+    // Đếm đủ 5 loại sạp + kích thước to-vừa-lẻ
+    var kinds = {}, sizes = {};
+    for (var si = 0; si < MARKET_STALLS.length; si++) {
+      var s = MARKET_STALLS[si];
+      kinds[s.kind] = (kinds[s.kind] || 0) + 1;
+      sizes[s.sizeTier] = (sizes[s.sizeTier] || 0) + 1;
+    }
+
+    // Kiểm tra dòng 1.024 người di chuyển & vòng lặp qua cả Cửa Nam (z <= 0) lẫn Cửa Bắc (z >= 108)
+    var s0z = st.npcs.filter(function(n) { return n.stream; })[0].z;
+    for (var fi = 0; fi < 40; fi++) stepMarketTps(st, 0.05);
+    var s1z = st.npcs.filter(function(n) { return n.stream; })[0].z;
+    var hasSouthStream = st.npcs.some(function(n) { return n.stream && n.z <= 0.5; });
+    var hasNorthStream = st.npcs.some(function(n) { return n.stream && n.z >= 107.5; });
+
+    // Render tại Cửa Nam -> Khu Ẩm Thực Z=66 -> Cửa Bắc Z=100 kiểm tra draw call budget & 0 NaN
+    renderMarketWebglScene(wgl, cam, st, 390, 844);
+    planMarketRealtimePath(st, -3.5, 0, 66.0, null);
+    for (var mi = 0; mi < 450; mi++) { stepMarketTps(st, 0.05); if (!st.pig.walking) break; }
+    var reachedFoodZone = Math.hypot(st.pig.x + 3.5, st.pig.z - 66.0) < 1.2;
+    renderMarketWebglScene(wgl, cam, st, 390, 844);
+
+    return {
+      stallCount: MARKET_STALLS.length,
+      aabbCount: MARKET_STALL_AABBS.length,
+      stoolCount: st.stools.length,
+      npcCount: st.npcs.length,
+      kindsCount: Object.keys(kinds).length,
+      hasMini: (sizes.mini || 0) >= 24,
+      hasLarge: (sizes.large || 0) >= 16,
+      streamMoved: Math.abs(s1z - s0z) > 0.5,
+      hasSouthStream: hasSouthStream,
+      hasNorthStream: hasNorthStream,
+      reachedFoodZone: reachedFoodZone
+    };
+  `
+  )(mockDoc, mockCv, regTex);
+
+  const reqTex197 = [
+    'marketInoxTex', 'awningRedTex', 'awningBlueTex', 'awningGreenTex',
+    'fabricBoltsShelfTex', 'inoxGlassVitrineTex', 'dryJarsTrayTex',
+    'flowerBucketRackTex', 'seafoodIceTex',
+    'signSap108Vai', 'signSap618ComTam', 'signGanhTraDa', 'signNuocMia'
+  ];
+  for (const tk of reqTex197) {
+    assert.ok(regTex.includes(tk), 'Ben Thanh QĐ 264 must register detailed stall material/sign texture: ' + tk);
+  }
+  assert.strictEqual(nans, 0, 'Ben Thanh QĐ 264 must emit 0 NaN values');
+  assert.ok(res197.stallCount >= 100 && res197.aabbCount === res197.stallCount, 'Ben Thanh must have >= 100 detailed stalls with matched AABBs (got ' + res197.stallCount + ')');
+  assert.ok(res197.kindsCount >= 5 && res197.hasMini && res197.hasLarge, 'Stalls must cover >= 5 specialized architectural types plus large/medium/mini tiers');
+  assert.ok(res197.npcCount >= 1000 && res197.streamMoved && res197.hasSouthStream && res197.hasNorthStream, 'Crowd must simulate >= 1000 continuous people streaming between South & North Gates (got ' + res197.npcCount + ')');
+  assert.ok(res197.reachedFoodZone, 'Pig must weave smoothly through dense 120-stall checkerboard to Food Court Z=66');
+  assert.ok(draws > 600 && draws <= 7000, '2-frame combined WebGL draw count must stay detailed yet 60fps-safe (got ' + draws + ')');
+
+  console.log(`✅ Test 197 Passed: Chợ Bến Thành Sắc Cạnh [${res197.stallCount} sạp to-nhỏ-lẻ (5 kiến trúc), ${res197.stoolCount} ghế, ${res197.npcCount} người vào/ra liên tục, draws(2frames)=${draws}, 0 NaN — Quyết định 264] verified cleanly`);
+}
+
+console.log('\n🎉 ALL 197 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (197/197)!');

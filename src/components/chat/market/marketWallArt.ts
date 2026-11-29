@@ -531,6 +531,135 @@ function buildMarketProceduralTextures(wgl) {
     wgl.registerTextureCanvas('artHandicraftRattan', rt, false);
   })();
 
+  // 16b. Bộ Texture Vật Liệu Quầy Sạp Sắc Cạnh & Biển Số Kiot Chợ Bến Thành 1914 (Quyết định 264)
+  (function() {
+    // 1) Inox xước sáng ánh kim & đinh tán viền (marketInoxTex)
+    var ix = mk(256, 256), ig = ix.getContext('2d');
+    ig.fillStyle = '#E2E8F0'; ig.fillRect(0, 0, 256, 256);
+    for (var iy = 0; iy < 256; iy += 4) {
+      ig.fillStyle = (iy % 8 === 0) ? '#F1F5F9' : '#CBD5E1';
+      ig.fillRect(0, iy, 256, 2);
+    }
+    ig.strokeStyle = '#64748B'; ig.lineWidth = 6; ig.strokeRect(3, 3, 250, 250);
+    ig.fillStyle = '#475569';
+    var rivets = [[14,14],[242,14],[14,242],[242,242]];
+    for (var rv = 0; rv < rivets.length; rv++) ig.fillRect(rivets[rv][0]-3, rivets[rv][1]-3, 6, 6);
+    wgl.registerTextureCanvas('marketInoxTex', ix, true);
+
+    // 2) Mái bạt sọc chợ truyền thống (awningRedTex, awningBlueTex, awningGreenTex)
+    function makeAwning(key, c1, c2, trim) {
+      var ac = mk(256, 256), ag = ac.getContext('2d');
+      for (var sx = 0; sx < 256; sx += 32) {
+        ag.fillStyle = ((sx / 32) % 2 === 0) ? c1 : c2;
+        ag.fillRect(sx, 0, 32, 236);
+        ag.fillStyle = 'rgba(0,0,0,0.08)';
+        ag.fillRect(sx + 28, 0, 4, 236);
+      }
+      ag.fillStyle = trim; ag.fillRect(0, 236, 256, 20);
+      ag.fillStyle = '#1E293B'; ag.fillRect(0, 232, 256, 4);
+      wgl.registerTextureCanvas(key, ac, true, true);
+    }
+    makeAwning('awningRedTex',   '#DC2626', '#FFFBEB', '#991B1B');
+    makeAwning('awningBlueTex',  '#1D4ED8', '#F8FAFC', '#1E3A8A');
+    makeAwning('awningGreenTex', '#15803D', '#FEFCE8', '#14532D');
+
+    // 3) Tủ gỗ chia 4×4 ô xếp cuộn vải lụa nhiều màu (fabricBoltsShelfTex) — gl.NEAREST
+    var fb = mk(256, 256), fg = fb.getContext('2d');
+    fg.fillStyle = '#5C341D'; fg.fillRect(0, 0, 256, 256);
+    var boltCols = ['#E11D48','#F59E0B','#0D9488','#2563EB','#9333EA','#16A34A','#EA580C','#DB2777'];
+    for (var r = 0; r < 4; r++) {
+      for (var cl = 0; cl < 4; cl++) {
+        var bx = 8 + cl * 62, by = 8 + r * 62;
+        fg.fillStyle = '#2B180E'; fg.fillRect(bx, by, 54, 54);
+        var col = boltCols[(r * 4 + cl) % boltCols.length];
+        fg.fillStyle = col; fg.fillRect(bx + 4, by + 10, 46, 34);
+        fg.fillStyle = '#FEF3C7'; fg.fillRect(bx + 18, by + 18, 18, 18);
+        fg.fillStyle = '#78350F'; fg.fillRect(bx + 23, by + 23, 8, 8);
+      }
+    }
+    wgl.registerTextureCanvas('fabricBoltsShelfTex', fb, false, true);
+
+    // 4) Kính tủ hàng ăn Inox khung nhôm có chả lụa, thịt quay & bánh mì treo (inoxGlassVitrineTex)
+    var vt = mk(256, 256), vg = vt.getContext('2d');
+    vg.fillStyle = 'rgba(224, 242, 254, 0.36)'; vg.fillRect(0, 0, 256, 256);
+    vg.strokeStyle = '#94A3B8'; vg.lineWidth = 10; vg.strokeRect(5, 5, 246, 246);
+    vg.fillStyle = '#CBD5E1'; vg.fillRect(6, 124, 244, 10); // Kệ chia tầng giữa
+    // Thanh treo đòn chả & bánh mì tầng trên
+    vg.fillStyle = '#E2E8F0'; vg.fillRect(10, 28, 236, 4);
+    for (var hi = 0; hi < 5; hi++) {
+      var hx = 28 + hi * 46;
+      vg.fillStyle = (hi % 2 === 0) ? '#DC2626' : '#D97706';
+      vg.fillRect(hx, 34, 24, 54);
+      vg.fillStyle = '#FEF08A'; vg.fillRect(hx + 2, 40, 20, 40);
+    }
+    // Khay inox thực phẩm tầng dưới
+    for (var ti = 0; ti < 3; ti++) {
+      var tx2 = 20 + ti * 76;
+      vg.fillStyle = '#F1F5F9'; vg.fillRect(tx2, 182, 64, 48);
+      vg.fillStyle = ti === 0 ? '#F59E0B' : (ti === 1 ? '#EF4444' : '#16A34A');
+      vg.fillRect(tx2 + 6, 174, 52, 24);
+    }
+    wgl.registerTextureCanvas('inoxGlassVitrineTex', vt, false, true);
+
+    // 5) Kệ hũ thủy tinh nắp đỏ đựng mứt, hạt điều, cà phê, tôm khô (dryJarsTrayTex)
+    var dj = mk(256, 256), dg = dj.getContext('2d');
+    dg.fillStyle = '#78350F'; dg.fillRect(0, 0, 256, 256);
+    for (var jrow = 0; jrow < 3; jrow++) {
+      var jy = 16 + jrow * 78;
+      dg.fillStyle = '#451A03'; dg.fillRect(8, jy + 54, 240, 10);
+      var jCols = ['#F59E0B', '#DC2626', '#7C2D12', '#16A34A', '#EA580C'];
+      for (var jc = 0; jc < 5; jc++) {
+        var jx = 18 + jc * 46;
+        dg.fillStyle = '#FFFBEB'; dg.fillRect(jx, jy + 12, 34, 42);
+        dg.fillStyle = jCols[(jrow + jc) % 5]; dg.fillRect(jx + 4, jy + 18, 26, 30);
+        dg.fillStyle = '#DC2626'; dg.fillRect(jx + 2, jy + 4, 30, 10); // Nắp đỏ
+      }
+    }
+    wgl.registerTextureCanvas('dryJarsTrayTex', dj, false, true);
+
+    // 6) Xô tôn hoa tươi & khay đá lạnh hải sản (flowerBucketRackTex & seafoodIceTex)
+    var fb2 = mk(256, 256), f2g = fb2.getContext('2d');
+    f2g.fillStyle = '#5C341D'; f2g.fillRect(0, 0, 256, 256);
+    var flC = ['#FACC15', '#F472B6', '#EF4444', '#FFFFFF', '#FB923C'];
+    for (var bki = 0; bki < 4; bki++) {
+      var bkx = 18 + bki * 58;
+      f2g.fillStyle = '#94A3B8'; f2g.fillRect(bkx, 150, 44, 92);
+      f2g.fillStyle = '#15803D'; f2g.fillRect(bkx + 6, 86, 32, 66);
+      f2g.fillStyle = flC[bki % flC.length];
+      f2g.fillRect(bkx + 2, 40, 40, 48);
+    }
+    wgl.registerTextureCanvas('flowerBucketRackTex', fb2, false, true);
+
+    var si2 = mk(256, 256), sg2 = si2.getContext('2d');
+    sg2.fillStyle = '#E0F2FE'; sg2.fillRect(0, 0, 256, 256);
+    for (var ice = 0; ice < 120; ice++) {
+      sg2.fillStyle = (ice % 2 === 0) ? '#BAE6FD' : '#FFFFFF';
+      sg2.fillRect((ice * 37) % 244, (ice * 61) % 244, 12, 10);
+    }
+    for (var sfi = 0; sfi < 4; sfi++) {
+      var sfx = 24 + sfi * 56;
+      sg2.fillStyle = (sfi % 2 === 0) ? '#EA580C' : '#64748B';
+      sg2.fillRect(sfx, 70 + (sfi % 2) * 58, 38, 22);
+    }
+    wgl.registerTextureCanvas('seafoodIceTex', si2, false, true);
+
+    // 7) 14 Biển hiệu sạp ki-ốt to-nhỏ-lẻ chi tiết
+    regSign('signSap108Vai',   '#881337', '#FDE047', 'SẠP 108 · VẢI LỤA & GẤM', 'VẢI TƠ TẰM · LỤA HÀ ĐÔNG · ÁO DÀI');
+    regSign('signSap305TuiDa', '#1E293B', '#FACC15', 'SẠP 305 · TÚI DA & VALI', 'BALO DU LỊCH · ĐỒNG HỒ · THẮT LƯNG');
+    regSign('signSap512MayTre','#7C2D12', '#FDE047', 'SẠP 512 · MÂY TRE & NÓN', 'NÓN LÁ BÀI THƠ · GIỎ CÓI · ĐÈN LỒNG');
+    regSign('signSap618ComTam','#991B1B', '#FDE047', 'SẠP 618 · CƠM TẤM SƯỜN', 'SƯỜN BÌ CHẢ · ỐP LA · CANH CHUA');
+    regSign('signSap704BanhXeo','#B45309','#FFFBEB', 'SẠP 704 · BÁNH XÈO MIỀN TÂY', 'BÁNH XÈO GIÒN · BÁNH MÌ THỊT');
+    regSign('signSap906CaPhe', '#451A03', '#FACC15', 'SẠP 906 · CÀ PHÊ CHỒN', 'RANG XAY TẠI CHỖ · TRÀ Ô LONG');
+    regSign('signGanhTraDa',   '#065F46', '#FDE047', 'GÁNH TRÀ ĐÁ & BÁNH TRÁNG', 'TRÀ TẮC 10K · BÁNH TRÁNG TRỘN');
+    regSign('signNuocMia',     '#15803D', '#FDE047', 'XE NƯỚC MÍA SIÊU SẠCH', 'CAM VẮT · DỪA XIÊM BẾN TRE');
+    regSign('signBanhTrang',   '#9F1239', '#FDE047', 'SẠP LẺ · BÁNH ƯỚC CHẢ LỤA', 'NEM CHUA · CHẢ BÒ ĐÀ NẴNG');
+    regSign('signGiaVi',       '#78350F', '#FDE047', 'SẠP 840 · GIA VỊ & MẮM', 'TIÊU PHÚ QUỐC · NƯỚC MẮM · TÔM KHÔ');
+    regSign('signSauRieng',    '#14532D', '#FDE047', 'SẠP 1015 · SẦU RIÊNG RI6', 'MĂNG CỤT · CHÔM CHÔM · BƠ SÁP');
+    regSign('signHoaTuoi',     '#831843', '#FDE047', 'HOA TƯƠI BẾN THÀNH', 'HOA SEN · HƯỚNG DƯƠNG · CÚC VÀNG');
+    regSign('signHaiSan',      '#0C4A6E', '#FDE047', 'HẢI SẢN CỬA BẮC', 'TÔM SÚ · CUA BIỂN · MỰC TƯƠI');
+    regSign('signAoThunSG',    '#1D4ED8', '#FDE047', 'SẠP 224 · I ♥ SAIGON', 'ÁO THUN LƯU NIỆM · NÓN KẾT');
+  })();
+
   // 17. Bộ Sprite Chú Heo 24×20 + Đầy Đủ Trang Phục Chợ Bến Thành (Áo Dài, Adidas & Nike) gl.NEAREST
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl, ['aodai', 'adidas_jacket', 'adidas_polo', 'adidas_jogger', 'nike_tee', 'nike_hoodie']);
