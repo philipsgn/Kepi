@@ -48,20 +48,26 @@ __d(function(g,r,i,a,m,_e,_d){"use strict";function n(n){return n&&n.__esModule?
 __d(function(g,r,_i,_a,m,_e,_d){"use strict";function t(t){return t&&t.__esModule?t:{default:t}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PIXEL_KINDS",{enumerable:!0,get:function(){return C}}),_e.lngLatToWorld=function(t,e,i){const l=256*Math.pow(2,i),o=(t+180)/360*l,n=Math.sin(e*Math.PI/180),a=Math.max(-.9999,Math.min(.9999,n)),s=(.5-Math.log((1+a)/(1-a))/(4*Math.PI))*l;return{x:o,y:s}},_e.worldToLngLat=function(t,e,i){const l=256*Math.pow(2,i),o=t/l*360-180,n=Math.PI-2*Math.PI*e/l,a=180/Math.PI*Math.atan(.5*(Math.exp(n)-Math.exp(-n)));return{lng:o,lat:a}},_e.haversineM=w,_e.extractDistrictFromNameOrCoords=T,_e.mapTransactionsToSpendPoints=P,_e.buildPlaces=R,Object.defineProperty(_e,"drawPinCanvas",{enumerable:!0,get:function(){return S}}),Object.defineProperty(_e,"drawPigFaceCanvas",{enumerable:!0,get:function(){return v}}),Object.defineProperty(_e,"renderKindVectorIcon",{enumerable:!0,get:function(){return k}}),Object.defineProperty(_e,"PixelKindThumb",{enumerable:!0,get:function(){return E}}),_e.openExternalMapDirections=M,Object.defineProperty(_e,"PiggySpendMapView",{enumerable:!0,get:function(){return W}}),Object.defineProperty(_e,"__REGRESSION_META",{enumerable:!0,get:function(){return O}});var e=r(_d[0]),i=t(r(_d[1])),l=t(r(_d[2])),o=t(r(_d[3]));r(_d[4]);var n=t(r(_d[5])),a=t(r(_d[6])),s=t(r(_d[7])),d=t(r(_d[8])),c=t(r(_d[9])),h=r(_d[10]),u=r(_d[11]),p=t(u),f=(function(t){if(t&&t.__esModule)return t;var e={};return t&&Object.keys(t).forEach(function(i){if('default'!==i){var l=Object.getOwnPropertyDescriptor(t,i);Object.defineProperty(e,i,l.get?l:{enumerable:!0,get:function(){return t[i]}})}}),e.default=t,e})(r(_d[12])),x=r(_d[13]),y=r(_d[14]),b=r(_d[15]),B=r(_d[16]);const C={food:{name:'Qu\xe1n \u0103n',color:'#E0452B',glyph:['.....','#####','#####','.###.','.....']},cafe:{name:'C\xe0 ph\xea, tr\xe0',color:'#D9822B',glyph:['.#.#.','.....','#####','#...#','.###.']},market:{name:'Ch\u1ee3',color:'#5E9A57',glyph:['#####','#.#.#','#####','#...#','#####']},shop:{name:'C\u1eeda h\xe0ng',color:'#E8548C',glyph:['.###.','#####','#####','#####','#####']},gym:{name:'Th\u1ec3 thao',color:'#4B6FA5',glyph:['##.##','#####','#####','#####','##.##']},gas:{name:'X\u0103ng xe',color:'#7A7A84',glyph:['..#..','.###.','#####','#####','.###.']},pharm:{name:'Nh\xe0 thu\u1ed1c',color:'#3FA796',glyph:['..#..','..#..','#####','..#..','..#..']},fun:{name:'Gi\u1ea3i tr\xed',color:'#8A5BB5',glyph:['..#..','#####','.###.','##.##','#...#']}};function w(t,e,i,l){const o=t=>t*Math.PI/180,n=o(i-t),a=o(l-e),s=Math.sin(n/2)**2+Math.cos(o(t))*Math.cos(o(i))*Math.sin(a/2)**2;return 12742e3*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))}function j(t){return t>=1e6?(t/1e6).toFixed(1).replace(/\.0$/,'')+'tr':t>=1e3?Math.round(t/1e3)+'k':String(t)}function F(t){const e=Math.max(0,(Date.now()-t)/36e5);return e<1?'V\u1eeba xong':e<24?`${Math.floor(e)} gi\u1edd tr\u01b0\u1edbc`:e<48?'H\xf4m qua':`${Math.floor(e/24)} ng\xe0y tr\u01b0\u1edbc`}function T(t,e,i){const l=(t||'').toLowerCase(),o=[[/qu\u1eadn\s*1\b/i,'Qu\u1eadn 1'],[/qu\u1eadn\s*3\b/i,'Qu\u1eadn 3'],[/qu\u1eadn\s*4\b/i,'Qu\u1eadn 4'],[/qu\u1eadn\s*5\b/i,'Qu\u1eadn 5'],[/qu\u1eadn\s*7\b/i,'Qu\u1eadn 7'],[/qu\u1eadn\s*10\b/i,'Qu\u1eadn 10'],[/b\xecnh th\u1ea1nh/i,'B\xecnh Th\u1ea1nh'],[/ph\xfa nhu\u1eadn/i,'Ph\xfa Nhu\u1eadn'],[/t\xe2n b\xecnh/i,'T\xe2n B\xecnh'],[/th\u1ee7 \u0111\u1ee9c/i,'Th\u1ee7 \u0110\u1ee9c'],[/g\xf2 v\u1ea5p/i,'G\xf2 V\u1ea5p'],[/ho\xe0n ki\u1ebfm/i,'Ho\xe0n Ki\u1ebfm'],[/ba \u0111\xecnh/i,'Ba \u0110\xecnh'],[/\u0111\u1ed1ng \u0111a/i,'\u0110\u1ed1ng \u0110a'],[/c\u1ea7u gi\u1ea5y/i,'C\u1ea7u Gi\u1ea5y'],[/h\u1ea3i ch\xe2u/i,'H\u1ea3i Ch\xe2u']];for(const[t,e]of o)if(t.test(l))return e;if(t.includes(',')){const e=t.split(',').map(t=>t.trim()).filter(Boolean);if(e.length>=2){const t=e[e.length-1];if(t.length<=24&&!t.toLowerCase().includes('vi\u1ec7t nam'))return t}}return''}function P(t){return t.filter(t=>'EXPENSE'===t.type&&'CANCELLED'!==t.status&&('number'==typeof t.lat&&'number'==typeof t.lng&&Number.isFinite(t.lat)&&Number.isFinite(t.lng)||Boolean(t.location_name))).map((t,e)=>{let i='food';const l=String(t.category||'').toLowerCase(),o=String(t.description||'').toLowerCase();l.includes('cafe')||o.includes('cafe')||o.includes('c\xe0 ph\xea')||o.includes('tr\xe0')?i='cafe':l.includes('xe')||l.includes('di')||o.includes('x\u0103ng')||o.includes('grab')?i='gas':l.includes('mua')||o.includes('qu\u1ea7n')||o.includes('\xe1o')||o.includes('shop')?i='shop':l.includes('ch\u1ee3')||o.includes('ch\u1ee3')||o.includes('si\xeau th\u1ecb')?i='market':l.includes('gym')||o.includes('gym')||o.includes('th\u1ec3 thao')?i='gym':l.includes('thu\u1ed1c')||o.includes('thu\u1ed1c')||o.includes('d\u01b0\u1ee3c')?i='pharm':(l.includes('game')||o.includes('phim')||o.includes('vui')||o.includes('gi\u1ea3i tr\xed'))&&(i='fun');const n=String(t.location_name||t.description||t.category||`\u0110\u1ecba \u0111i\u1ec3m #${e+1}`).trim(),a='number'==typeof t.lat&&Number.isFinite(t.lat)?t.lat:null,s='number'==typeof t.lng&&Number.isFinite(t.lng)?t.lng:null;let d=String(t.district||'').trim();return d&&'Vi\u1ec7t Nam'!==d&&'TP. H\u1ed3 Ch\xed Minh'!==d&&'Khu v\u1ef1c quen'!==d||(d=T(n)),{id:String(t.id||`tx-${e}`),name:n,district:d,kind:i,amount:Number(t.amount)||0,ts:new Date(t.occurred_at||t.created_at||Date.now()).getTime(),lat:a,lng:s,photoUrl:t.thumbnail_url||t.photo_url||null}})}function R(t){const e=[];return t.forEach(t=>{let i=null;for(let l=0;l<e.length;l++){const o=e[l].lat,n=e[l].lng,a=null!==o&&null!==n&&null!==t.lat&&null!==t.lng&&w(o,n,t.lat,t.lng)<=40,s=e[l].name.toLowerCase().trim()===t.name.toLowerCase().trim();if(a||s&&t.name.length>3){i=e[l];break}}i?(i.visits+=1,i.total+=t.amount,t.ts>i.lastTs&&(i.lastTs=t.ts),t.photoUrl&&!i.photoUrls.includes(t.photoUrl)&&(i.photoUrls.unshift(t.photoUrl),i.photoUrl=t.photoUrl),!i.district&&t.district&&(i.district=t.district),null!==i.lat&&null!==i.lng||null===t.lat||null===t.lng||(i.lat=t.lat,i.lng=t.lng)):e.push({id:`place-${t.id}`,name:t.name,district:t.district||'',kind:t.kind,lat:t.lat,lng:t.lng,visits:1,total:t.amount,lastTs:t.ts,photoUrl:t.photoUrl||null,photoUrls:t.photoUrl?[t.photoUrl]:[]})}),e}const S=(t="#E0452B",e=3)=>(0,B.jsxs)(p.default,{width:18,height:24,viewBox:"0 0 9 12",children:[(0,B.jsx)(u.Rect,{x:2,y:0,width:5,height:1,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:1,y:1,width:7,height:1,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:0,y:2,width:9,height:5,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:1,y:7,width:7,height:1,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:2,y:8,width:5,height:1,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:3,y:9,width:3,height:2,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:4,y:11,width:1,height:1,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:2,y:1,width:5,height:1,fill:t}),(0,B.jsx)(u.Rect,{x:1,y:2,width:7,height:5,fill:t}),(0,B.jsx)(u.Rect,{x:2,y:7,width:5,height:1,fill:t}),(0,B.jsx)(u.Rect,{x:3,y:8,width:3,height:1,fill:t}),(0,B.jsx)(u.Rect,{x:4,y:9,width:1,height:1,fill:t}),(0,B.jsx)(u.Rect,{x:3,y:3,width:3,height:3,fill:"#FFFBF1"})]}),v=(t=22)=>(0,B.jsxs)(p.default,{width:t,height:t,viewBox:"0 0 16 16",children:[(0,B.jsx)(u.Rect,{x:2,y:2,width:3,height:3,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:11,y:2,width:3,height:3,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:3,y:3,width:1,height:1,fill:"#F9B8C4"}),(0,B.jsx)(u.Rect,{x:12,y:3,width:1,height:1,fill:"#F9B8C4"}),(0,B.jsx)(u.Rect,{x:3,y:4,width:10,height:9,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:2,y:5,width:12,height:7,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:4,y:5,width:8,height:7,fill:"#F9B8C4"}),(0,B.jsx)(u.Rect,{x:3,y:6,width:10,height:5,fill:"#F9B8C4"}),(0,B.jsx)(u.Rect,{x:5,y:7,width:1,height:2,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:10,y:7,width:1,height:2,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:6,y:9,width:4,height:3,fill:"#F08DA4"}),(0,B.jsx)(u.Rect,{x:7,y:10,width:1,height:1,fill:"#2B2118"}),(0,B.jsx)(u.Rect,{x:8,y:10,width:1,height:1,fill:"#2B2118"})]}),k=(t,e,i)=>{switch(t){case'food':return(0,B.jsx)(h.Utensils,{size:e,color:i,strokeWidth:2});case'cafe':return(0,B.jsx)(h.Coffee,{size:e,color:i,strokeWidth:2});case'market':return(0,B.jsx)(h.ShoppingBag,{size:e,color:i,strokeWidth:2});case'shop':return(0,B.jsx)(h.Store,{size:e,color:i,strokeWidth:2});case'gym':return(0,B.jsx)(h.Dumbbell,{size:e,color:i,strokeWidth:2});case'gas':return(0,B.jsx)(h.Fuel,{size:e,color:i,strokeWidth:2});case'pharm':return(0,B.jsx)(h.Pill,{size:e,color:i,strokeWidth:2});default:return(0,B.jsx)(h.Sparkles,{size:e,color:i,strokeWidth:2})}},E=({kind:t,size:e=52,photoUrl:i})=>{if(i)return(0,B.jsx)(l.default,{source:{uri:i},style:{width:e,height:e,borderRadius:10},resizeMode:"cover"});const o=(C[t]||C.food).color;return(0,B.jsx)(c.default,{style:[I.pThumb,{width:e,height:e,backgroundColor:`${o}18`,borderColor:'#2B2118',borderWidth:2,borderRadius:12,alignItems:'center',justifyContent:'center'}],children:k(t,Math.round(.48*e),o)})};function M(t,e,l,n){if(f.impactAsync(f.ImpactFeedbackStyle.Light),null!==t&&null!==e&&Number.isFinite(t)&&Number.isFinite(e)){const i=`https://www.google.com/maps/dir/?api=1&destination=${t},${e}&travelmode=driving`;let l=i;return void o.default.canOpenURL(l).then(t=>o.default.openURL(t?l:i)).catch(()=>{o.default.openURL(i).catch(()=>{})})}const a=[l,n].filter(Boolean).join(', ');if(!a)return void i.default.alert('Ch\u01b0a c\xf3 \u0111\u1ecba ch\u1ec9','\u0110\u1ecba \u0111i\u1ec3m n\xe0y ch\u01b0a c\xf3 t\u1ecda \u0111\u1ed9 ho\u1eb7c t\xean \u0111\u01b0\u1eddng \u0111\u1ec3 ch\u1ec9 \u0111\u01b0\u1eddng.');const s=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;o.default.openURL(s).catch(()=>{})}const W=({onBack:t,onEnterMarket:l})=>{const{transactions:o,updateTransaction:a}=(0,x.useTransactionStore)(),[u,p]=(0,e.useState)('recent14'),[C,v]=(0,e.useState)((0,y.getCachedLocationSync)());(0,e.useEffect)(()=>{let t=!0;return(0,y.getCurrentPositionSafeAsync)(5e3,!1).then(e=>{t&&e&&v(e)}),()=>{t=!1}},[]);const k=(0,e.useMemo)(()=>P(o),[o]),W=(0,e.useMemo)(()=>R(k),[k]),O=(0,e.useMemo)(()=>o.filter(t=>'EXPENSE'===t.type&&'CANCELLED'!==t.status&&Boolean(t.photo_url||t.thumbnail_url)&&(!t.lat||!t.lng||!t.location_name)),[o]),L=(0,e.useCallback)(async()=>{f.impactAsync(f.ImpactFeedbackStyle.Light);const t=await(0,y.getQuickPinCoordsIfOptedIn)(6e3);if(!t)return void i.default.alert('Ch\u01b0a c\xf3 v\u1ecb tr\xed','Vui l\xf2ng b\u1eadt quy\u1ec1n V\u1ecb tr\xed & "T\u1ef1 g\u1eafn v\u1ecb tr\xed khi l\u01b0u chi \u1edf tab Ch\u1ee5p" trong C\xe0i \u0111\u1eb7t.');const e=await(0,y.reverseGeocodePlaceAsync)(t.lat,t.lng);e?(O.forEach(i=>{a(i.id,{lat:t.lat,lng:t.lng,location_name:e.shortPlaceName,district:e.district||T(e.shortPlaceName)})}),f.notificationAsync(f.NotificationFeedbackType.Success),i.default.alert('\u0110\xe3 g\u1eafn v\u1ecb tr\xed!',`\u0110\xe3 g\u1eafn "${e.shortPlaceName}" cho ${O.length} \u1ea3nh.`)):i.default.alert('Kh\xf4ng l\u1ea5y \u0111\u01b0\u1ee3c \u0111\u1ecba ch\u1ec9','Thi\u1ebft b\u1ecb ch\u01b0a x\xe1c \u0111\u1ecbnh \u0111\u01b0\u1ee3c t\xean \u0111\u01b0\u1eddng/qu\u1eadn th\u1eadt.')},[O,a]),_=(0,e.useMemo)(()=>{let t=[...W];const e=Date.now();if('recent14'===u){const i=t.filter(t=>e-t.lastTs<=12096e5);t=i.sort((t,e)=>e.lastTs-t.lastTs)}else'frequent'===u?t=t.sort((t,e)=>e.visits-t.visits||e.total-t.total):'trail'===u?t=t.sort((t,e)=>(C&&null!==t.lat&&null!==t.lng?w(C.lat,C.lng,t.lat,t.lng):Number.MAX_SAFE_INTEGER)-(C&&null!==e.lat&&null!==e.lng?w(C.lat,C.lng,e.lat,e.lng):Number.MAX_SAFE_INTEGER)):'top'===u&&(t=t.sort((t,e)=>e.total-t.total||e.visits-t.visits));return t},[W,u,C]),A=(0,e.useMemo)(()=>{const t=W.reduce((t,e)=>t+e.visits,0),e=W.reduce((t,e)=>t+e.total,0),i=new Set(W.map(t=>t.district.trim()).filter(Boolean)),l=[...W].sort((t,e)=>e.visits-t.visits)[0]||null;return{totalPlaces:W.length,totalVisits:t,totalAmount:e,totalDistricts:i.size,topPlace:l}},[W]),z=(0,e.useMemo)(()=>{const t={};return W.forEach(e=>{const i=(e.district||'').trim();i&&(t[i]=(t[i]||0)+e.visits)}),Object.keys(t).map(e=>({district:e,count:t[e]})).sort((t,e)=>e.count-t.count)},[W]);return(0,B.jsxs)(c.default,{style:I.container,children:[(0,B.jsxs)(c.default,{style:I.topHeader,children:[(0,B.jsx)(d.default,{style:I.iconBtn,onPress:()=>{f.impactAsync(f.ImpactFeedbackStyle.Light),t()},activeOpacity:.8,accessibilityLabel:"Quay l\u1ea1i",children:(0,B.jsx)(h.ArrowLeft,{size:18,color:"#2B2118",strokeWidth:2.8})}),(0,B.jsx)(c.default,{style:I.titleWrap,children:(0,B.jsx)(s.default,{style:I.titleText,children:"Qu\xe1n quen"})}),(0,B.jsx)(c.default,{style:I.headerSpacer})]}),(0,B.jsxs)(n.default,{style:I.scrollBody,contentContainerStyle:I.scrollContent,showsVerticalScrollIndicator:!1,children:[(0,B.jsx)(b.BenThanhStreetBannerWebView,{active:!0,onEnterMarket:l}),(0,B.jsxs)(c.default,{style:I.heroPassportCard,children:[(0,B.jsxs)(c.default,{style:I.psCompactRow,children:[(0,B.jsxs)(c.default,{style:I.psCompactCol,children:[(0,B.jsx)(s.default,{style:I.psgridLabel,children:"\u0110\xe3 gh\xe9"}),(0,B.jsxs)(s.default,{style:I.psgridValue,numberOfLines:1,children:[A.totalPlaces," qu\xe1n",A.totalDistricts>0?` \xb7 ${A.totalDistricts} qu\u1eadn`:'']})]}),(0,B.jsx)(c.default,{style:I.psCompactDivider}),(0,B.jsxs)(c.default,{style:I.psCompactCol,children:[(0,B.jsx)(s.default,{style:I.psgridLabel,children:"Qu\xe1n ru\u1ed9t"}),(0,B.jsx)(s.default,{style:I.psgridValue,numberOfLines:1,children:A.topPlace?A.topPlace.name:'\u2014'})]}),(0,B.jsx)(c.default,{style:I.psCompactDivider}),(0,B.jsxs)(c.default,{style:[I.psCompactCol,{alignItems:'flex-end'}],children:[(0,B.jsx)(s.default,{style:I.psgridLabel,children:"T\u1ed5ng chi"}),(0,B.jsx)(s.default,{style:I.psgridValue,numberOfLines:1,children:j(A.totalAmount)})]})]}),z.length>0&&(0,B.jsx)(c.default,{style:I.psstamps,children:z.map((t,e)=>(0,B.jsx)(c.default,{style:[I.psstamp,{transform:[{rotate:e%2==0?'-2deg':'2deg'}]}],children:(0,B.jsxs)(s.default,{style:I.psstampText,children:[t.district," \xb7 ",t.count]})},t.district))})]}),O.length>0&&(0,B.jsxs)(d.default,{style:I.retroTagBanner,activeOpacity:.85,onPress:L,children:[(0,B.jsx)(h.Camera,{size:16,color:"#2B2118",strokeWidth:2}),(0,B.jsxs)(s.default,{style:I.retroTagText,children:["B\u1ea1n c\xf3 ",(0,B.jsxs)(s.default,{style:I.retroTagBold,children:[O.length," \u1ea3nh"]})," ch\u01b0a g\u1eafn v\u1ecb tr\xed"]}),(0,B.jsx)(c.default,{style:I.retroTagBtn,children:(0,B.jsx)(s.default,{style:I.retroTagBtnText,children:"G\u1eafn v\u1ecb tr\xed hi\u1ec7n t\u1ea1i"})})]}),(0,B.jsx)(c.default,{style:I.filterPillsRow,children:[{id:'recent14',label:'G\u1ea7n \u0111\xe2y',icon:t=>(0,B.jsx)(h.Clock,{size:14,color:t?'#FFFBF1':'#2B2118',strokeWidth:2})},{id:'frequent',label:'Quen',icon:t=>(0,B.jsx)(h.Star,{size:14,color:t?'#FFFBF1':'#2B2118',strokeWidth:2})},{id:'trail',label:'G\u1ea7n b\u1ea1n',icon:t=>(0,B.jsx)(h.LocateFixed,{size:14,color:t?'#FFFBF1':'#2B2118',strokeWidth:2})},{id:'top',label:'Chi nhi\u1ec1u',icon:t=>(0,B.jsx)(h.Coins,{size:14,color:t?'#FFFBF1':'#2B2118',strokeWidth:2})}].map(t=>{const e=u===t.id;return(0,B.jsxs)(d.default,{style:[I.pillBtn,e&&I.pillBtnActive],activeOpacity:.8,onPress:()=>{f.impactAsync(f.ImpactFeedbackStyle.Light),p(t.id)},children:[t.icon(e),(0,B.jsx)(s.default,{style:[I.pillText,e&&I.pillTextActive],children:t.label})]},t.id)})}),0===_.length?(0,B.jsxs)(c.default,{style:I.emptyCard,children:[(0,B.jsx)(c.default,{style:I.emptyIconWrap,children:S('#2B2118',3)}),(0,B.jsx)(s.default,{style:I.emptyTitle,children:'recent14'===u?'Ch\u01b0a c\xf3 qu\xe1n n\xe0o trong 14 ng\xe0y g\u1ea7n \u0111\xe2y':'Ch\u01b0a c\xf3 \u0111\u1ecba \u0111i\u1ec3m chi ti\xeau n\xe0o'}),(0,B.jsx)(s.default,{style:I.emptyDesc,children:"Ch\u1ee5p \u1ea3nh \u1edf Tab Ch\u1ee5p \u0111\u1ec3 l\u01b0u l\u1ea1i \u0111\u1ecba \u0111i\u1ec3m v\xe0 qu\xe1n quen t\u1ea1i \u0111\xe2y nh\xe9."})]}):(0,B.jsx)(c.default,{style:I.placeList,children:_.map(t=>{const e=C&&null!==t.lat&&null!==t.lng?w(C.lat,C.lng,t.lat,t.lng):null;return(0,B.jsxs)(c.default,{style:I.placeCard,children:[(0,B.jsx)(c.default,{style:I.cardThumbWrap,children:(0,B.jsx)(E,{kind:t.kind,size:52,photoUrl:t.photoUrl})}),(0,B.jsxs)(c.default,{style:I.cardInfoCol,children:[(0,B.jsx)(s.default,{style:I.cardPlaceName,numberOfLines:1,children:t.name}),Boolean(t.district)&&(0,B.jsx)(s.default,{style:I.cardAddress,numberOfLines:1,children:t.district}),(0,B.jsxs)(c.default,{style:I.cardBadgeRow,children:[(0,B.jsx)(c.default,{style:I.badgePill,children:(0,B.jsxs)(s.default,{style:I.badgePillText,children:["Gh\xe9 ",t.visits," l\u1ea7n"]})}),(0,B.jsx)(c.default,{style:[I.badgePill,I.badgePillAmount],children:(0,B.jsxs)(s.default,{style:I.badgePillAmountText,children:[j(t.total)," t\u1ed5ng"]})}),null!==e&&(0,B.jsx)(c.default,{style:I.badgePill,children:(0,B.jsx)(s.default,{style:I.badgePillText,children:(i=e,i<1e3?`${Math.round(i)} m`:`${(i/1e3).toFixed(1).replace('.',',')} km`)})})]}),(0,B.jsxs)(s.default,{style:I.cardLastText,numberOfLines:1,children:["G\u1ea7n nh\u1ea5t ",F(t.lastTs)]})]}),(0,B.jsxs)(d.default,{style:I.directionBtn,activeOpacity:.8,onPress:()=>M(t.lat,t.lng,t.name,t.district),accessibilityLabel:`Ch\u1ec9 \u0111\u01b0\u1eddng t\u1edbi ${t.name}`,children:[(0,B.jsx)(h.MapPin,{size:14,color:"#FFFBF1",strokeWidth:2}),(0,B.jsx)(s.default,{style:I.directionBtnText,children:"Ch\u1ec9 \u0111\u01b0\u1eddng"})]})]},t.id);var i})})]})]})},I=a.default.create({container:{flex:1,backgroundColor:'#F6EEDC'},topHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:14,paddingVertical:8,backgroundColor:'#F6EEDC',borderBottomWidth:0,gap:8},iconBtn:{width:38,height:38,borderRadius:12,borderWidth:2.5,borderColor:'#2B2118',backgroundColor:'#FFFBF1',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:3},iconBtnActive:{backgroundColor:'#F4B93B'},titleWrap:{flex:1,flexDirection:'row',alignItems:'center',gap:8},titleText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:22,letterSpacing:.3,color:'#2B2118',lineHeight:26},headerSpacer:{width:38},scrollBody:{flex:1},scrollContent:{paddingHorizontal:14,paddingTop:6,paddingBottom:110,gap:10},heroPassportCard:{padding:10,borderRadius:20,borderWidth:3,borderColor:'#2B2118',backgroundColor:'#FFFBF1',shadowColor:'#2B2118',shadowOffset:{width:0,height:4},shadowOpacity:1,shadowRadius:0,elevation:4,gap:8},psCompactRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8},psCompactCol:{flex:1,minWidth:0},psCompactDivider:{width:1.5,height:28,backgroundColor:'#E8DEC8'},psgridLabel:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:10,color:'#85735E',textTransform:'uppercase',letterSpacing:.4},psgridValue:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:14,color:'#2B2118',marginTop:1,fontVariant:['tabular-nums']},psstamps:{flexDirection:'row',flexWrap:'wrap',gap:6,paddingTop:6,borderTopWidth:1.5,borderTopColor:'#E8DEC8'},psstamp:{paddingHorizontal:10,paddingVertical:3,borderRadius:10,borderWidth:2.5,borderColor:'#2B2118',backgroundColor:'#FFFBF1'},psstampText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:12,color:'#2B2118'},retroTagBanner:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,paddingVertical:9,paddingHorizontal:12,borderRadius:16,borderWidth:2.5,borderColor:'#2B2118',backgroundColor:'#F4B93B'},retroTagText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:12,color:'#2B2118',flex:1},retroTagBold:{fontWeight:'900'},retroTagBtn:{paddingHorizontal:10,paddingVertical:5,borderRadius:999,backgroundColor:'#FFFBF1',borderWidth:2,borderColor:'#2B2118'},retroTagBtnText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:11,color:'#2B2118'},filterPillsRow:{flexDirection:'row',gap:6},pillBtn:{flex:1,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:4,paddingVertical:7,paddingHorizontal:6,borderRadius:999,borderWidth:2.5,borderColor:'#2B2118',backgroundColor:'#FFFBF1',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},pillBtnActive:{backgroundColor:'#2B2118'},pillText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:11.5,color:'#2B2118'},pillTextActive:{color:'#FFFBF1'},placeList:{gap:10},placeCard:{flexDirection:'row',alignItems:'center',padding:12,borderRadius:22,borderWidth:3,borderColor:'#2B2118',backgroundColor:'#FFFBF1',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:3,gap:12},cardThumbWrap:{width:52,height:52,borderRadius:12,borderWidth:2.5,borderColor:'#2B2118',overflow:'hidden',backgroundColor:'#F6EEDC',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},pThumb:{width:52,height:52,borderRadius:10,backgroundColor:'#EDE3CC',alignItems:'center',justifyContent:'center'},cardInfoCol:{flex:1,minWidth:0,gap:2},cardPlaceName:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:15,color:'#2B2118'},cardAddress:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12,color:'#85735E'},cardBadgeRow:{flexDirection:'row',flexWrap:'wrap',alignItems:'center',gap:5,marginTop:4,marginBottom:2},badgePill:{paddingHorizontal:7,paddingVertical:2,borderRadius:999,backgroundColor:'#F6EEDC',borderWidth:2,borderColor:'#2B2118'},badgePillText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:10.5,color:'#2B2118'},badgePillAmount:{backgroundColor:'#E6F3DF'},badgePillAmountText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:10.5,color:'#2B2118'},cardLastText:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:11,color:'#85735E'},directionBtn:{flexDirection:'row',alignItems:'center',gap:4,paddingHorizontal:10,paddingVertical:8,borderRadius:14,borderWidth:2.5,borderColor:'#2B2118',backgroundColor:'#F4B93B',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},directionBtnText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:11.5,color:'#2B2118'},emptyCard:{padding:20,borderRadius:22,borderWidth:3,borderColor:'#2B2118',backgroundColor:'#FFFBF1',alignItems:'center',gap:8,shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:3},emptyIconWrap:{marginBottom:4},emptyTitle:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:15,color:'#2B2118',textAlign:'center'},emptyDesc:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12,color:'#85735E',textAlign:'center',lineHeight:18}}),O={engine:'PlaceCheckinStreet',selectedPlacePhotoUrl:'selectedPlace.photoUrl',stylesPThumb:'styles.pThumb',visaStampsClass:'psstamps',pixelGlyphs:'PIXEL_KINDS',aliases:['Qu\xe1n Quen','PixelIconBack','backButton','PixelIconCrosshair','PixelIconClock','PixelIconStar','PixelIconCoin','PixelIconMapPin','PixelIconCameraMini','NativeSlippyTile','PanResponder.create','GeoJSONSource','buildHeoconOsmVectorStyle','maps.track-asia.com/styles/v2/streets.json','https://tiles.track-asia.com/raster-tiles/v2/${z}/${x}/${y}.png','server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map','tile.openstreetmap.org','OpenFreeMap','OpenStreetMap','SAIGON_RIVER_COORDS','SAIGON_ARTERIAL_ROADS','SAIGON_PARKS','Qu\u1ea7n \u0111\u1ea3o Ho\xe0ng Sa (Vi\u1ec7t Nam)','Qu\u1ea7n \u0111\u1ea3o Tr\u01b0\u1eddng Sa (Vi\u1ec7t Nam)','function flyTo','zoomIn','memoizedSource','webViewContainer','mpReal','vnMap','data-m="pixel"','data-m="real"','CARTO','[lng, lat]','loadMapLibreModule',"execEnv === 'storeClient'",'MapLibreGL.Map','MapLibreGL.Camera','MapLibreGL.Marker','lngLat={[p.lng, p.lat]}','pigfly-places-cluster-src','cluster={true}','clusterRadius={40}','resolveActiveVectorSourceUrlAsync','https://tiles.openfreemap.org/styles/liberty']}},833,[39,147,219,262,29,177,80,229,270,154,777,776,775,947,935,834,60]);
 __d(function(g,r,i,a,m,_e2,_d){"use strict";function n(n){return n&&n.__esModule?n:{default:n}}Object.defineProperty(_e2,'__esModule',{value:!0}),Object.defineProperty(_e2,"BEN_THANH_STALLS",{enumerable:!0,get:function(){return y}}),Object.defineProperty(_e2,"BenThanhStreetBannerWebView",{enumerable:!0,get:function(){return R}});var e=r(_d[0]);r(_d[1]);var t=n(r(_d[2])),x=n(r(_d[3])),o=n(r(_d[4])),c=n(r(_d[5])),s=n(r(_d[6])),h=r(_d[7]),B=(function(n){if(n&&n.__esModule)return n;var e={};return n&&Object.keys(n).forEach(function(t){if('default'!==t){var x=Object.getOwnPropertyDescriptor(n,t);Object.defineProperty(e,t,x.get?x:{enumerable:!0,get:function(){return n[t]}})}}),e.default=n,e})(r(_d[8])),d=r(_d[9]),l=r(_d[10]),p=r(_d[11]),F=r(_d[12]);h.WebView;const y=[{name:'Ph\u1edf b\xf2',price:'55k',kind:'food'},{name:'B\xfan b\xf2',price:'50k',kind:'food'},{name:'Tr\xe0 \u0111\xe1 v\u1ec9a h\xe8',price:'5k',kind:'food'},{name:'C\xe0 ph\xea b\u1ec7t',price:'25k',kind:'food'},{name:'B\xe1nh m\xec',price:'25k',kind:'food'},{name:'C\u01a1m t\u1ea5m',price:'45k',kind:'food'},{name:'B\xe1nh x\xe8o',price:'40k',kind:'food'},{name:'Ch\xe8 Ba M\xe0u',price:'20k',kind:'food'},{name:'N\xf3n l\xe1 & \xc1o d\xe0i',price:'120k',kind:'souvenir'},{name:'G\u1ed1m & S\u01a1n m\xe0i',price:'150k',kind:'souvenir'},{name:'B\xe1nh p\xeda & C\xe0 ph\xea',price:'95k',kind:'souvenir'},{name:'L\u1ed3ng \u0111\xe8n & Heo \u0111\u1ea5t',price:'80k',kind:'souvenir'}],R=({active:n=!0,onEnterMarket:x})=>{(0,e.useRef)(null);const h=(0,e.useRef)(null),R=(0,e.useRef)(null),{transactions:b}=(0,l.useTransactionStore)(),f=(0,e.useMemo)(()=>b.filter(n=>('CONFIRMED'===n.status||!n.status)&&(null!=n.lat&&null!=n.lng||Boolean(n.location_name))).length,[b]),[w,P]=(0,e.useState)(0),[E,C]=(0,e.useState)('Heo gh\xe9 Ph\u1edf b\xf2 \xb7 55k'),A=(0,e.useMemo)(()=>(0,p.buildOpenRoomEngineScript)({canvasId:'psCv',worldWidth:584,worldHeight:160,viewWidth:192,viewHeight:100,walkBounds:{minX:20,maxX:560,minY:84,maxY:148},initialX:256,initialY:86,initialCamX:185,initialCamY:0,speed:44,hotspots:[{id:'ben_thanh_gate',x:238,y:4,w:92,h:66,standX:283,standY:84,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:"\u0110ang b\u01b0\u1edbc v\xe0o Ch\u1ee3 B\u1ebfn Th\xe0nh..."},{id:'real_places',x:16,y:10,w:72,h:48,standX:52,standY:86,standFace:1,actionType:'check_ledger',bubbleText:`B\u1ea1n \u0111\xe3 l\u01b0u ${f} qu\xe1n quen th\u1eadt!`},{id:'xich_lo',x:108,y:112,w:64,h:44,standX:140,standY:146,standFace:1,actionType:'jump_joy',bubbleText:`X\xedch l\xf4 S\xe0i G\xf2n \xb7 ${f} \u0111i\u1ec3m check-in`},{id:'cafe_bet_square',x:268,y:110,w:92,h:46,standX:314,standY:146,standFace:-1,actionType:'sip_coffee',bubbleText:"Qu\u1ea3ng tr\u01b0\u1eddng c\xe0 ph\xea b\u1ec7t & \u0110\xe8n l\u1ed3ng H\u1ed9i An"},{id:'banh_trang_cart',x:420,y:110,w:76,h:46,standX:458,standY:146,standFace:1,actionType:'eat_snack',bubbleText:"Xe b\xe1nh tr\xe1ng tr\u1ed9n ph\u1ed1 \u0111i b\u1ed9 \u0111\xeam!"}]}),[f]),v=n=>{Number(n.index);try{h.current?.contentWindow?.postMessage(JSON.stringify(n),'*')}catch(n){}};(0,e.useEffect)(()=>{},[n]);const k=n=>{B.impactAsync(B.ImpactFeedbackStyle.Light),P(n);const e=y[n];e&&C(`Heo gh\xe9 ${e.name} \xb7 ${e.price}`),v({type:'GO_TO',index:n})};(0,e.useEffect)(()=>()=>{R.current&&clearTimeout(R.current)},[]);(0,e.useEffect)(()=>{if('undefined'==typeof window)return;const n=n=>{try{const t='string'==typeof n.data?JSON.parse(n.data):n.data;(e=t)&&('STALL_VISIT'===e.type?('number'==typeof e.index&&P(e.index),e.label&&C(e.label)):'HAPTIC_LIGHT'===e.type?B.impactAsync(B.ImpactFeedbackStyle.Light).catch(()=>{}):'ROOM_ACTION'===e.type&&(e.text&&C(String(e.text)),'ben_thanh_gate'===e.id&&e.userTriggered&&x&&(B.impactAsync(B.ImpactFeedbackStyle.Medium).catch(()=>{}),R.current&&clearTimeout(R.current),R.current=setTimeout(()=>{x()},120))))}catch(n){}var e};return window.addEventListener('message',n),()=>window.removeEventListener('message',n)},[x]);const X=(0,e.useMemo)(()=>`<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">\n<style>\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}\nhtml,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#8F76CC;display:flex;align-items:center;justify-content:center}\n#psCv{\n  width:100%;\n  height:100%;\n  display:block;\n  image-rendering:pixelated;\n  image-rendering:-webkit-crisp-edges;\n  image-rendering:-moz-crisp-edges;\n  image-rendering:crisp-edges;\n  touch-action:none;\n  cursor:pointer;\n}\n</style>\n<script>\nwindow.onerror = function(msg, src, line) {\n  if (window.ReactNativeWebView) {\n    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'JS_ERROR', msg: String(msg), line: line }));\n  }\n  return false;\n};\n<\/script>\n</head>\n<body>\n<canvas id="psCv" width="192" height="100" role="img" aria-label="Ph\u1ed1 \u1ea9m th\u1ef1c v\xe0 \u0111\u1ed3 l\u01b0u ni\u1ec7m Ch\u1ee3 B\u1ebfn Th\xe0nh"></canvas>\n<script>\n(function(){\n'use strict';\nvar VW = 192, VH = 100, WORLD_W = 584;\nvar PBI = '#2B2118';\nvar reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\nvar isActive = true;\n\nfunction notify(type, data) {\n  var msg = JSON.stringify(Object.assign({ type: type }, data || {}));\n  if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {\n    window.ReactNativeWebView.postMessage(msg);\n  } else if (window.parent && window.parent !== window) {\n    window.parent.postMessage(msg, '*');\n  }\n}\n\nfunction mulberry32(a){\n  return function(){\n    a|=0; a=a+0x6D2B79F5|0;\n    var t=Math.imul(a^a>>>15,1|a);\n    t=t+Math.imul(t^t>>>7,61|t)^t;\n    return((t^t>>>14)>>>0)/4294967296;\n  };\n}\nfunction R(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}\nfunction E(c,cx,cy,rx,ry,col){\n  c.fillStyle=col;\n  for(var y=-ry;y<=ry;y++)for(var x=-rx;x<=rx;x++)if((x*x)/(rx*rx)+(y*y)/(ry*ry)<=1)c.fillRect(cx+x,cy+y,1,1);\n}\nfunction mk(w,h,fn){\n  var cv=document.createElement('canvas');cv.width=w;cv.height=h;\n  var ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;fn(ctx);return cv;\n}\n\n// Sprite Heo 24x20 chu\u1ea9n prototype\nvar PAL={o:'#4B2B21',p:'#F9B8C4',s:'#EE90A6',n:'#F08DA4',h:'#FFE3E8',k:'#2B2118',g:'#F4B93B',G:'#B97A14',w:'#FFFFFF'};\nfunction shape(c,rows,fill,ox,oy){\n  c.fillStyle=PAL.o;\n  for(var d=0;d<4;d++){var ax=[[-1,0],[1,0],[0,-1],[0,1]][d][0],ay=[[-1,0],[1,0],[0,-1],[0,1]][d][1];\n    for(var i=0;i<rows.length;i++)c.fillRect(ox+rows[i][1]+ax,oy+rows[i][0]+ay,rows[i][2]-rows[i][1]+1,1);}\n  c.fillStyle=fill;\n  for(var i=0;i<rows.length;i++)c.fillRect(ox+rows[i][1],oy+rows[i][0],rows[i][2]-rows[i][1]+1,1);\n}\nfunction drawPigSprite(c,o){\n  var ox=1,oy=3,sleep=o.pose==='sleep',eat=o.pose==='eat',walk=o.pose==='walk',sad=o.mood==='sad'&&!o.happy;\n  var bob=(walk&&o.frame===1)?-1:0;\n  var bodyDy=sleep?3:bob,headDy=sleep?5:eat?4:sad?1:bob,headDx=sleep?-1:eat?1:0;\n  if(!sleep){\n    var raised=function(i){return walk&&(o.frame===0?(i===1||i===2):(i===0||i===3));};\n    var legs=[[3,PAL.p],[9,PAL.p],[6,PAL.s],[12,PAL.s]];\n    [2,3,0,1].forEach(function(i){var x=legs[i][0];\n      var rows=[[11,x,x+1],[12,x,x+1],[13,x,x+1]];if(!raised(i))rows.push([14,x,x+1]);\n      shape(c,rows,legs[i][1],ox,oy);});\n  }\n  shape(c,[[4,0,1],[5,0,0],[6,0,1]],PAL.p,ox,oy+bodyDy+(o.tail?1:0));\n  shape(c,[[4,4,12],[5,3,13],[6,2,14],[7,2,14],[8,2,14],[9,2,14],[10,2,14],[11,3,13]],PAL.p,ox,oy+bodyDy);\n  R(c,ox+5,oy+bodyDy+5,3,1,PAL.h);\n  var hx=ox+headDx,hy=oy+headDy,hp=function(x,y,col){R(c,hx+x,hy+y,1,1,col);};\n  shape(c,[[6,20,21],[7,20,21],[8,20,21]],PAL.n,hx,hy);\n  shape(c,[[3,14,18],[4,13,19],[5,13,19],[6,13,19],[7,13,19],[8,13,19],[9,14,18]],PAL.p,hx,hy);\n  shape(c,[[1,15,16],[2,14,17]],PAL.p,hx,hy);R(c,hx+14,hy+3,5,1,PAL.p);hp(16,2,PAL.s);\n  R(c,hx+14,hy+4,2,1,PAL.h);\n  hp(21,6,PAL.k);hp(21,8,PAL.k);\n  if(o.happy){hp(16,6,PAL.k);hp(17,5,PAL.k);hp(18,6,PAL.k);}\n  else if(o.blink||sleep||eat){hp(16,6,PAL.k);hp(17,6,PAL.k);}\n  else{R(c,hx+16,hy+5,2,2,PAL.k);hp(16,5,PAL.w);}\n  if(sad){hp(16,4,PAL.k);hp(17,3,PAL.k);hp(18,7,'#7EC8F0');hp(18,8,'#7EC8F0');}\n  else{hp(17,8,PAL.s);hp(18,8,PAL.s);}\n  R(c,ox+11,oy+bodyDy+9,2,1,PAL.g);R(c,ox+11,oy+bodyDy+10,2,1,PAL.G);\n}\n\nvar hp=mk(24,20,function(){}), hpx=hp.getContext('2d');\n\nvar PB_CX=[24,70,116,162,208,256,304,352,400,448,496,544];\nvar PB_DISH=[\n  {n:'Ph\u1edf b\xf2',p:'55k'},\n  {n:'B\xfan b\xf2',p:'50k'},\n  {n:'Tr\xe0 \u0111\xe1 v\u1ec9a h\xe8',p:'5k'},\n  {n:'C\xe0 ph\xea b\u1ec7t',p:'25k'},\n  {n:'B\xe1nh m\xec',p:'25k'},\n  {n:'C\u01a1m t\u1ea5m',p:'45k'},\n  {n:'B\xe1nh x\xe8o',p:'40k'},\n  {n:'Ch\xe8 Ba M\xe0u',p:'20k'},\n  {n:'N\xf3n l\xe1 & \xc1o d\xe0i',p:'120k'},\n  {n:'G\u1ed1m & S\u01a1n m\xe0i',p:'150k'},\n  {n:'B\xe1nh p\xeda & C\xe0 ph\xea',p:'95k'},\n  {n:'L\u1ed3ng \u0111\xe8n & Heo \u0111\u1ea5t',p:'80k'}\n];\n\nfunction pbUmb(x,cx,y,w,c1,c2){\n  var l=cx-(w>>1);\n  R(x,l+2,y-2,w-4,2,c1);R(x,l,y,w,3,c1);\n  for(var k=0;k<w;k+=6)R(x,l+k+2,y-2,3,5,c2);\n  R(x,l,y+3,w,1,PBI);R(x,cx,y+4,1,14,PBI);\n}\nfunction pbCounter(x,cx,col){\n  R(x,cx-12,63,24,12,PBI);R(x,cx-11,64,22,10,col);R(x,cx-12,62,24,2,'#C49A6E');\n}\nfunction pbBowl(x,ox,oy,broth,top){\n  R(x,ox+1,oy+4,9,3,'#FFFBF1');R(x,ox+2,oy+7,7,1,'#FFFBF1');\n  R(x,ox+1,oy+3,9,1,broth);R(x,ox+3,oy+2,2,1,top);R(x,ox+6,oy+2,2,1,'#6BBF59');\n  R(x,ox+8,oy,1,4,'#8A5A34');\n}\nfunction pbIcon(x,i,ox,oy){\n  if(i===0)pbBowl(x,ox,oy,'#E8C77A','#B5473A');\n  else if(i===1)pbBowl(x,ox,oy,'#E0452B','#F9B8C4');\n  else if(i===2){R(x,ox+3,oy+1,5,7,'#CFEFF6');R(x,ox+4,oy+2,2,2,'#FFFFFF');R(x,ox+3,oy+5,5,3,'#E8B96B');R(x,ox+7,oy,1,4,'#E0452B');}\n  else if(i===3){R(x,ox+2,oy+3,6,5,'#FFFBF1');R(x,ox+3,oy+4,4,1,'#6B4A2B');R(x,ox+8,oy+4,2,2,'#FFFBF1');R(x,ox+4,oy,1,2,'#B9B3C4');}\n  else if(i===4){R(x,ox+1,oy+3,9,4,'#D9A55B');R(x,ox+2,oy+2,7,1,'#E8B96B');R(x,ox+2,oy+4,7,1,'#6BBF59');R(x,ox+3,oy+5,5,1,'#F9B8C4');}\n  else if(i===5){R(x,ox+1,oy+2,9,5,'#FFFBF1');R(x,ox+2,oy+3,4,3,'#9E4528');R(x,ox+7,oy+3,2,2,'#F4B93B');R(x,ox+6,oy+5,2,1,'#6BBF59');}\n  else if(i===6){R(x,ox+1,oy+3,9,4,'#F4B93B');R(x,ox+2,oy+2,7,2,'#FFE08A');R(x,ox+4,oy+4,3,1,'#5E9A57');}\n  else if(i===7){R(x,ox+3,oy+1,5,7,'#CFEFF6');R(x,ox+3,oy+3,5,2,'#E0452B');R(x,ox+3,oy+5,5,2,'#F4B93B');R(x,ox+3,oy+6,5,2,'#5E9A57');}\n  else if(i===8){R(x,ox+2,oy+3,7,2,'#E7D3A0');R(x,ox+4,oy+1,3,2,'#E7D3A0');R(x,ox+5,oy+5,1,2,'#E0452B');}\n  else if(i===9){R(x,ox+4,oy+1,3,1,'#3F8F95');R(x,ox+3,oy+2,5,5,'#6DB7C9');R(x,ox+4,oy+7,3,1,'#3F8F95');}\n  else if(i===10){R(x,ox+2,oy+2,7,5,'#E0452B');R(x,ox+3,oy+3,5,3,'#F4B93B');}\n  else{R(x,ox+3,oy+1,5,6,'#F9B8C4');R(x,ox+4,oy+2,3,3,'#F4B93B');R(x,ox+5,oy,1,2,'#E0452B');}\n}\n\nfunction getStreetTimePalette(){\n  var h=new Date().getHours();\n  if(h>=6&&h<16){\n    return {mode:'day',bands:['#6FB5F7','#85C2FA','#9CD0FC','#B4DCFE','#CCE7FF','#E0F2FE','#EBF7FF','#F4FAFF'],skyline:'#7BA9DF',plaza1:'#E6D6BC',plaza2:'#DAC5A3',lanternGlow:false};\n  }\n  if(h>=16&&h<19){\n    return {mode:'sunset',bands:['#6B5FC0','#8F76CC','#B685CB','#E391BF','#F8A6B0','#FFC096','#FFDA9C','#FFEBB8'],skyline:'#7B66AE',plaza1:'#D8C3A5',plaza2:'#CBB292',lanternGlow:true};\n  }\n  return {mode:'night',bands:['#161A36','#1F264D','#2B3363','#384178','#444C88','#525894','#5F649E','#6D71A8'],skyline:'#232952',plaza1:'#B8A48A',plaza2:'#A89378',lanternGlow:true};\n}\nvar ST_PAL=getStreetTimePalette();\n\nfunction drawTouristStanding(c,px,py,shirt,pants,hatType){\n  R(c,px-1,py-1,7,2,'rgba(43,33,24,0.24)'); // b\xf3ng ti\u1ebfp x\xfac 2px\n  R(c,px,py-4,2,4,pants);R(c,px+3,py-4,2,4,pants);\n  R(c,px,py-9,5,5,shirt);\n  R(c,px+1,py-12,3,3,'#F4C9A0');\n  if(hatType==='nonla'){\n    R(c,px-1,py-13,7,1,'#E8C56E');R(c,px,py-14,5,1,'#F7DF94');R(c,px+1,py-15,3,1,'#FFF1C2');\n  }else if(hatType==='bucket'){\n    R(c,px-1,py-13,7,1,'#FFFBF1');R(c,px+1,py-15,3,2,'#D8CFC0');\n  }else{\n    R(c,px+1,py-13,3,1,PBI);\n  }\n}\n\nfunction drawTouristEating(c,tx,ty,shirt1,shirt2,stoolCol,foodCol){\n  // B\xf3ng ti\u1ebfp x\xfac b\xe0n gh\u1ebf d\u01b0\u1edbi s\xe0n\n  R(c,tx-9,ty+7,26,2,'rgba(43,33,24,0.22)');\n  // Gh\u1ebf nh\u1ef1a tr\xe1i + Ng\u01b0\u1eddi ng\u1ed3i tr\xe1i\n  R(c,tx-8,ty+2,6,5,PBI);R(c,tx-7,ty+3,4,3,stoolCol);\n  R(c,tx-7,ty-4,5,6,shirt1);R(c,tx-6,ty-7,3,3,'#F4C9A0');R(c,tx-6,ty-8,3,1,PBI);\n  // B\xe0n inox th\u1ea5p + t\xf4/\u0111\u0129a th\u1ee9c \u0103n + ly n\u01b0\u1edbc\n  R(c,tx,ty-2,10,5,PBI);R(c,tx+1,ty-1,8,2,'#DCE4EE');R(c,tx+4,ty+3,2,4,PBI);\n  R(c,tx+2,ty-4,3,2,foodCol);R(c,tx+6,ty-4,2,2,'#FFFBF1');\n  // Gh\u1ebf nh\u1ef1a ph\u1ea3i + Ng\u01b0\u1eddi ng\u1ed3i ph\u1ea3i (\u0111\u1ed9i m\u0169/n\xf3n)\n  R(c,tx+11,ty+2,6,5,PBI);R(c,tx+12,ty+3,4,3,stoolCol==='#2563EB'?'#E0452B':'#2563EB');\n  R(c,tx+11,ty-4,5,6,shirt2);R(c,tx+12,ty-7,3,3,'#F4C9A0');\n  R(c,tx+10,ty-8,7,1,'#F7DF94');R(c,tx+12,ty-9,3,1,'#FFF1C2');\n}\n\nvar skyTile=mk(VW,66,function(x){\n  var bands=ST_PAL.bands;\n  for(var i=0;i<bands.length;i++){\n    R(x,0,i*8,VW,8,bands[i]);\n    if(i<bands.length-1){for(var px=0;px<VW;px+=2)R(x,px,i*8+7,1,1,bands[i+1]);}\n  }\n  R(x,0,60,VW,6,bands[bands.length-1]);\n  if(ST_PAL.mode==='night'){\n    E(x,150,24,8,8,'#FFF8D6');E(x,153,22,6,6,bands[2]); // tr\u0103ng khuy\u1ebft\n  }else if(ST_PAL.mode==='day'){\n    E(x,150,22,11,11,'#FFF3B0');E(x,150,22,8,8,'#FFF9D6');\n  }else{\n    E(x,150,34,17,17,'#FFE9A8');E(x,150,34,13,13,'#FFF6CF');\n    R(x,136,36,28,1,'#FFC096');R(x,138,40,24,1,'#FFDA9C');R(x,141,44,18,2,'#FFEBB8');\n  }\n});\n\nvar worldBg=mk(WORLD_W,VH,function(x){\n  var rd=mulberry32(19);\n  // T\xf2a nh\xe0 xa ch\xe2n tr\u1eddi\n  for(var tx=8;tx<WORLD_W;tx+=28){\n    var h=18+((rd()*22)|0), w=10+((rd()*12)|0);\n    R(x,tx,64-h,w,h,ST_PAL.skyline);R(x,tx+2,64-h-3,2,3,ST_PAL.skyline);\n  }\n  // NH\xc0 PH\u1ed0 D\u1eccC CON PH\u1ed0 + CH\u1ee2 B\u1ebeN TH\xc0NH \u1ede TRUNG T\xc2M (x=242..330)\n  var HC=['#F2C9A0','#E8A0A8','#A8CBA0','#F5E0A0','#9FC4DC','#D9A8D0'];\n  var hx=0, idx=0;\n  while(hx<WORLD_W){\n    if(hx>=238 && hx<328){\n      // KHU V\u1ef0C C\u1eecA NAM CH\u1ee2 B\u1ebeN TH\xc0NH 1:1 THEO \u1ea2NH 2 (M\u1eb7t ti\u1ec1n kem v\xe0ng, th\xe1p \u0111\u1ed3ng h\u1ed3, ch\u1eef xanh CH\u1ee2 B\u1ebeN TH\xc0NH, 4 c\xe2y bonsai & v\u1ea1ch sang \u0111\u01b0\u1eddng)\n      var bx=238, bw=90;\n      R(x,bx,32,bw,32,PBI);R(x,bx+2,34,bw-4,30,'#F7E3B5'); // hai c\xe1nh c\u1eeda v\xf2m kem v\xe0ng\n      R(x,bx,29,bw,4,'#C4603A');R(x,bx+2,28,bw-4,2,'#9E4528'); // m\xe1i ng\xf3i \u0111\u1ecf hai c\xe1nh\n      // Kh\u1ed1i c\u1ed5ng ch\xednh gi\u1eefa + Th\xe1p \u0111\u1ed3ng h\u1ed3 bi\u1ec3u t\u01b0\u1ee3ng\n      R(x,bx+28,24,34,40,PBI);R(x,bx+29,25,32,39,'#F9E9C2');\n      R(x,bx+34,8,22,20,PBI);R(x,bx+35,9,20,19,'#FAF0D4');\n      R(x,bx+32,6,26,3,'#9E4528');R(x,bx+44,2,2,4,'#6B7280'); // m\xe1i th\xe1p & c\u1ed9t thu l\xf4i\n      // M\u1eb7t \u0111\u1ed3ng h\u1ed3 xanh ng\u1ecdc + kim\n      E(x,bx+45,16,5,5,PBI);E(x,bx+45,16,4,4,'#DCEEFA');\n      R(x,bx+45,13,1,3,'#2E6B47');R(x,bx+45,16,3,1,'#2E6B47');\n      // D\xf2ng ch\u1eef xanh "CH\u1ee2 B\u1ebeN TH\xc0NH" & Ph\xf9 \u0111i\xeau nh\u1ecf b\xean d\u01b0\u1edbi\n      R(x,bx+32,23,26,2,'#2E6B47');\n      R(x,bx+42,27,6,5,PBI);R(x,bx+43,28,4,3,'#D49B35');\n      // C\u1ed5ng v\xf2m ch\xednh t\u1ed1i s\xe2u (m\u1eddi v\xe0o l\xf2ng ch\u1ee3)\n      R(x,bx+37,38,16,26,PBI);R(x,bx+38,39,14,25,'#23202E');E(x,bx+45,39,7,6,'#23202E');\n      R(x,bx+40,42,10,4,'rgba(255,224,138,0.28)'); // \xe1nh s\xe1ng h\u1eaft t\u1eeb b\xean trong ch\u1ee3\n      // 2 d\xe3y c\u1eeda cu\u1ed1n x\xe1m hai b\xean c\u1ed5ng\n      R(x,bx+16,42,10,22,PBI);R(x,bx+17,43,8,21,'#9CA3AF');\n      R(x,bx+64,42,10,22,PBI);R(x,bx+65,43,8,21,'#9CA3AF');\n      // 4 c\xe2y bonsai t\u1ec9a t\u1ea7ng xanh m\u01b0\u1edbt trong ch\u1eadu \u0111\u1ecf\n      [bx+6,bx+28,bx+61,bx+83].forEach(function(tx){\n        R(x,tx-3,60,6,4,'#A65434');R(x,tx-1,54,2,6,'#6E4223');\n        R(x,tx-4,51,8,3,'#3E8A47');R(x,tx-3,47,6,3,'#52A85C');R(x,tx-2,44,4,3,'#6BC473');\n      });\n      // V\u1ea1ch k\u1ebb \u0111\u01b0\u1eddng tr\u1eafng cho ng\u01b0\u1eddi \u0111i b\u1ed9 ngay tr\u01b0\u1edbc c\u1ed5ng (y=80..98)\n      for(var zy=81;zy<97;zy+=4){R(x,bx+33,zy,24,2,'#EAE4D7');}\n      hx=328; continue;\n    }\n    var w=28+((rd()*10)|0), h=26+((rd()*14)|0), top=64-h;\n    R(x,hx,top,w,h,PBI);R(x,hx+1,top+1,w-2,h-1,HC[idx%HC.length]);\n    R(x,hx,top,w,2,'#4B3F86');R(x,hx+2,top+2,w-4,1,'rgba(255,255,255,.35)');\n    var rows=((h-12)/9)|0;\n    for(var r=0;r<rows;r++)for(var k=0;k<2;k++){\n      var wx=hx+5+k*((w-14)>>1)+k*2, wy=top+6+r*9;\n      R(x,wx,wy,7,6,PBI);R(x,wx+1,wy+1,5,4,rd()<.55?'#FFE08A':'#2B2A5E');R(x,wx-1,wy+6,9,1,'#8A5A34');\n    }\n    R(x,hx+w-1,top,1,h,'rgba(0,0,0,.18)');\n    if(idx%2===0){R(x,hx+w-6,35,5,13,'#E0452B');R(x,hx+w-5,37,3,1,'#F4B93B');}\n    hx+=w; idx++;\n  }\n  // V\u1ec9a h\xe8, l\u1ec1 \u0111\u01b0\u1eddng, l\xf2ng \u0111\u01b0\u1eddng su\u1ed1t 584px\n  R(x,0,64,WORLD_W,12,'#D8CDB8');for(var xx=0;xx<WORLD_W;xx+=12)R(x,xx,64,1,12,'#C4B8A0');R(x,0,64,WORLD_W,1,PBI);\n  R(x,0,76,WORLD_W,2,'#F4E7A8');R(x,0,78,WORLD_W,1,PBI);R(x,0,79,WORLD_W,21,'#4A4658');\n  for(var xx=4;xx<WORLD_W;xx+=20)R(x,xx,92,9,1,'#F4E7A8');\n\n  // 0 PH\u1ede B\xd2\n  var cx=PB_CX[0];pbUmb(x,cx,48,28,'#E0452B','#FFFBF1');pbCounter(x,cx,'#8A5A34');E(x,cx-3,61,6,4,'#9AA0AE');R(x,cx-9,59,12,2,'#CFD3DC');R(x,cx+5,58,6,2,'#FFFBF1');R(x,cx+5,60,6,2,'#FFFBF1');R(x,cx-8,66,16,7,'#E0452B');pbIcon(x,0,cx-5,66);\n  // 1 B\xdaN B\xd2\n  cx=PB_CX[1];pbUmb(x,cx,48,28,'#F08A2B','#FFF1D0');pbCounter(x,cx,'#6B4A2B');R(x,cx-9,58,6,2,'#FFFBF1');R(x,cx-9,60,6,2,'#FFFBF1');E(x,cx+3,61,6,4,'#C0562B');R(x,cx-2,59,10,2,'#E8A07A');R(x,cx-8,66,16,7,'#F4B93B');pbIcon(x,1,cx-5,66);\n  // 2 TR\xc0 \u0110\xc1 V\u1ec8A H\xc8\n  cx=PB_CX[2];R(x,cx-8,46,16,9,PBI);R(x,cx-7,47,14,7,'#8EC9E8');pbIcon(x,2,cx-5,46);R(x,cx,55,1,6,PBI);R(x,cx-12,63,24,4,PBI);R(x,cx-11,64,22,2,'#F9B8C4');R(x,cx-11,67,2,8,PBI);R(x,cx+9,67,2,8,PBI);R(x,cx-10,56,7,8,PBI);R(x,cx-9,57,5,6,'#3E9A57');\n  [[-16,'#E0452B'],[11,'#4B6FA5'],[-5,'#F4B93B']].forEach(function(s){var sx=cx+s[0],sy=s[0]===-5?73:70;R(x,sx,sy,7,3,PBI);R(x,sx+1,sy,5,2,s[1]);R(x,sx+1,sy+3,1,3,PBI);R(x,sx+5,sy+3,1,3,PBI);});\n  // 3 C\xc0 PH\xca B\u1ec6T\n  cx=PB_CX[3];R(x,cx+7,50,4,26,'#6B4A2B');E(x,cx+9,47,14,9,'#3E7A3A');E(x,cx+9,45,10,6,'#5E9A57');R(x,cx-15,73,26,3,PBI);R(x,cx-14,74,24,1,'#E7C76A');\n  [[-9,'#4B6FA5',false],[1,'#F9B8C4',true]].forEach(function(p){var bx=cx+p[0];R(x,bx-1,63,7,8,PBI);R(x,bx,64,5,6,p[1]);E(x,bx+2,60,3,3,PBI);E(x,bx+2,60,2,2,'#F2C9A0');if(p[2]){R(x,bx-3,57,11,1,PBI);R(x,bx-2,56,9,1,'#E7D3A0');R(x,bx,55,5,1,'#E7D3A0');}});\n  // 4 B\xc1NH M\xcc\n  cx=PB_CX[4];R(x,cx-15,49,30,3,PBI);for(var k=0;k<30;k+=6)R(x,cx-14+k,50,3,2,k%12?'#FFFBF1':'#E0452B');R(x,cx-13,55,26,13,PBI);R(x,cx-12,56,24,11,'#CFEFF6');R(x,cx-10,59,11,2,'#D9A55B');R(x,cx-8,62,13,2,'#E8B96B');R(x,cx-13,67,26,7,'#4B6FA5');R(x,cx-8,69,16,4,'#F4B93B');pbIcon(x,4,cx-5,66);\n  // 5 C\u01a0M T\u1ea4M\n  cx=PB_CX[5];pbUmb(x,cx,48,28,'#3E9A57','#FFFBF1');pbCounter(x,cx,'#A65E38');R(x,cx-9,59,18,3,'#4A4658');R(x,cx-6,57,5,2,'#9E4528');R(x,cx+1,57,5,2,'#B5473A');R(x,cx-8,66,16,7,'#F08A2B');pbIcon(x,5,cx-5,66);\n  // 6 B\xc1NH X\xc8O\n  cx=PB_CX[6];pbUmb(x,cx,48,28,'#F4B93B','#FFFBF1');pbCounter(x,cx,'#6B4A2B');E(x,cx-4,60,6,3,'#3A3A44');E(x,cx-4,60,4,2,'#F4B93B');R(x,cx+4,58,6,4,'#5E9A57');R(x,cx-8,66,16,7,'#5E9A57');pbIcon(x,6,cx-5,66);\n  // 7 CH\xc8 BA M\xc0U\n  cx=PB_CX[7];R(x,cx-13,52,26,15,PBI);R(x,cx-12,53,24,13,'#FFFBF1');R(x,cx-10,56,5,5,'#E0452B');R(x,cx-3,56,5,5,'#F4B93B');R(x,cx+4,56,5,5,'#5E9A57');R(x,cx-13,67,26,7,'#E8548C');pbIcon(x,7,cx-5,66);\n  // 8 L\u01afU NI\u1ec6M: N\xd3N L\xc1 & \xc1O D\xc0I\n  cx=PB_CX[8];R(x,cx-15,47,30,3,PBI);for(var k=0;k<30;k+=6)R(x,cx-14+k,48,3,2,k%12?'#FFFBF1':'#4B6FA5');R(x,cx-14,50,28,24,PBI);R(x,cx-13,51,26,22,'#FFF6E5');\n  // Treo \xe1o d\xe0i h\u1ed3ng & \u0111\u1ecf + n\xf3n l\xe1\n  R(x,cx-10,54,5,11,'#F9B8C4');R(x,cx-3,54,5,11,'#E0452B');R(x,cx+5,55,7,2,'#E7D3A0');R(x,cx+7,53,3,2,'#E7D3A0');pbIcon(x,8,cx-5,66);\n  // 9 L\u01afU NI\u1ec6M: G\u1ed0M & S\u01a0N M\xc0I\n  cx=PB_CX[9];pbUmb(x,cx,48,28,'#4B6FA5','#FFFBF1');pbCounter(x,cx,'#8A5A34');R(x,cx-9,56,4,6,'#6DB7C9');R(x,cx-2,55,5,7,'#3F8F95');R(x,cx+5,57,5,5,'#E0452B');R(x,cx-8,66,16,7,'#3F8F95');pbIcon(x,9,cx-5,66);\n  // 10 \u0110\u1eb6C S\u1ea2N: B\xc1NH P\xcdA & C\xc0 PH\xca QU\xc0\n  cx=PB_CX[10];pbUmb(x,cx,48,28,'#E0452B','#F4B93B');pbCounter(x,cx,'#6B4A2B');R(x,cx-9,56,6,6,'#F4B93B');R(x,cx-1,56,6,6,'#E0452B');R(x,cx+7,57,4,5,'#6B4A2B');R(x,cx-8,66,16,7,'#E0452B');pbIcon(x,10,cx-5,66);\n  // 11 L\u1ed2NG \u0110\xc8N & HEO \u0110\u1ea4T L\u01afU NI\u1ec6M\n  cx=PB_CX[11];R(x,cx-15,47,30,3,PBI);R(x,cx-14,50,28,24,PBI);R(x,cx-13,51,26,22,'#2B1B2E');\n  E(x,cx-7,56,3,4,'#E0452B');E(x,cx,55,3,4,'#F4B93B');E(x,cx+7,56,3,4,'#F9B8C4');\n  R(x,cx-9,65,5,4,'#F9B8C4');R(x,cx-1,65,5,4,'#F4B93B');R(x,cx+6,65,5,4,'#F9B8C4');pbIcon(x,11,cx-5,66);\n\n  // DU KH\xc1CH \u0110\u1ee8NG L\u1ef0A M\xd3N D\u1eccC V\u1ec8A H\xc8 TR\xcaN TR\u01af\u1edaC C\xc1C QU\u1ea6Y \u0102N & QU\u1ea6Y L\u01afU NI\u1ec6M\n  drawTouristStanding(x, 40, 75, '#E0452B', '#1F2937', 'nonla');\n  drawTouristStanding(x, 86, 75, '#38BDF8', '#374151', 'bucket');\n  drawTouristStanding(x, 140, 75, '#F4B93B', '#1F2937', 'none');\n  drawTouristStanding(x, 192, 75, '#EC4899', '#374151', 'nonla');\n  drawTouristStanding(x, 368, 75, '#10B981', '#1F2937', 'bucket');\n  drawTouristStanding(x, 418, 75, '#FFFBF1', '#4B6FA5', 'nonla');\n  drawTouristStanding(x, 472, 75, '#F97316', '#1F2937', 'bucket');\n  drawTouristStanding(x, 524, 75, '#A855F7', '#1F2937', 'none');\n});\n\nvar cv=document.getElementById('psCv'), X=cv.getContext('2d');\nX.imageSmoothingEnabled=false;\n\nvar PB={i:0,px:PB_CX[0]-12,tx:PB_CX[0]-12,camX:0,dir:1,mode:'eat',tm:2.6,hop:0,t:0,last:0,spk:[],run:false};\nfunction pbGo(i){\n  i=((i%PB_DISH.length)+PB_DISH.length)%PB_DISH.length;\n  PB.i=i;PB.tx=PB_CX[i]-12;PB.hop=0.5;\n  if(reduced){PB.px=PB.tx;PB.mode='eat';PB.dir=1;PB.camX=Math.max(0,Math.min(WORLD_W-VW,PB.px+12-96));notify('STALL_VISIT',{index:i,label:'Heo gh\xe9 '+PB_DISH[i].n+' \xb7 '+PB_DISH[i].p});draw(3);}\n  else{PB.mode='walk';PB.dir=PB.tx<PB.px?-1:1;}\n}\nwindow.__pbGo=pbGo;\nwindow.__pbSetActive=function(v){isActive=!!v;if(isActive&&!PB.run&&!reduced){PB.run=true;PB.last=performance.now();requestAnimationFrame(frame);}};\n\nfunction pbSteam(x,sx,sy,t,n){\n  for(var k=0;k<n;k++){\n    var ph=(t*0.7+k/n)%1, yy=sy-ph*13, xx=sx+Math.round(Math.sin((t+k)*3)*1.6);\n    R(x,xx,Math.round(yy),2,2,'rgba(255,251,241,'+(0.85*(1-ph)).toFixed(2)+')');\n  }\n}\nfunction pbHeart(x,hx,hy,c){\n  R(x,hx,hy,2,1,c);R(x,hx+3,hy,2,1,c);R(x,hx-1,hy+1,7,1,c);R(x,hx,hy+2,5,1,c);R(x,hx+1,hy+3,3,1,c);R(x,hx+2,hy+4,1,1,c);\n}\nfunction fbRider(x,rx,ry,t,rev){\n  var bob=(t*12|0)%2;\n  R(x,rx,ry+bob,10,4,'#E0452B');R(x,rx+1,ry+4,2,2,PBI);R(x,rx+7,ry+4,2,2,PBI);\n  R(x,rx+(rev?2:4),ry-5+bob,4,5,'#4B6FA5');E(x,rx+(rev?4:6),ry-7+bob,2,2,'#F9B8C4');R(x,rx+(rev?3:5),ry-9+bob,4,2,'#F4B93B');\n}\n\nfunction draw(t){\n  var cx=Math.round(PB.camX);\n  X.drawImage(skyTile,0,0);\n  // M\xe2y tr\xf4i ch\u1eadm\n  [[0,8,9],[1,20,13]].forEach(function(c){\n    var mox=((t*c[2]+c[0]*90)%(VW+50))-25;\n    R(X,Math.round(mox),c[1],20,4,'#FFE6EE');R(X,Math.round(mox+4),c[1]-3,11,4,'#FFE6EE');\n  });\n  // Th\u1ebf gi\u1edbi ph\u1ed1 Ch\u1ee3 B\u1ebfn Th\xe0nh c\u1eaft theo camX!\n  X.drawImage(worldBg,cx,0,VW,VH,0,0,VW,VH);\n\n  // D\xe2y \u0111\xe8n nh\u1ea5p nh\xe1y d\u1ecdc th\u1ebf gi\u1edbi\n  var cols=['#FF8A6B','#FFE08A','#8EE0B0'];\n  for(var xx=0;xx<VW;xx++){\n    var wx=xx+cx;\n    R(X,xx,36+Math.round(4*Math.sin((wx%48)/48*Math.PI)),1,1,PBI);\n    if(wx%6===3){var dy=Math.round(4*Math.sin((wx%48)/48*Math.PI));R(X,xx,37+dy,2,2,cols[(((wx/6)|0)+Math.floor(t*2))%3]);}\n  }\n  // H\u01a1i n\xf3ng b\u1ed1c l\xean t\u1eeb c\xe1c qu\u1ea7y ph\u1edf, b\xfan, c\xe0 ph\xea, c\u01a1m t\u1ea5m, b\xe1nh x\xe8o\n  [PB_CX[0]-3,PB_CX[1]+3,PB_CX[3]-6,PB_CX[5]-4,PB_CX[6]-4].forEach(function(sx){\n    var screenX=sx-cx;\n    if(screenX>-10 && screenX<VW+10) pbSteam(X,screenX,57,t,2);\n  });\n  // Xe m\xe1y ch\u1ea1y ngang l\xf2ng \u0111\u01b0\u1eddng tr\xean th\u1ebf gi\u1edbi\n  var moto1=(WORLD_W+40-((t*32)%(WORLD_W+90)))-cx;\n  if(moto1>-20&&moto1<VW+20) fbRider(X,Math.round(moto1),85,t,false);\n  var moto2=(((t*24+220)%(WORLD_W+90))-30)-cx;\n  if(moto2>-20&&moto2<VW+20) fbRider(X,Math.round(moto2),81,t,true);\n\n  // M\u0169i t\xean v\xe0ng nh\u1ea5p nh\xf4 ch\u1ec9 qu\xe1n \u0111\xedch\n  if(PB.mode==='walk'){\n    var ax=PB_CX[PB.i]-cx, b=Math.round(Math.sin(t*6)*2), ay=42+b;\n    if(ax>-10 && ax<VW+10){\n      R(X,ax-3,ay+1,7,1,PBI);R(X,ax-2,ay+2,5,1,PBI);R(X,ax-1,ay+3,3,1,PBI);\n      R(X,ax-3,ay,7,1,'#F4B93B');R(X,ax-2,ay+1,5,1,'#F4B93B');R(X,ax-1,ay+2,3,1,'#F4B93B');R(X,ax,ay+3,1,1,'#F4B93B');\n    }\n  }\n\n  // V\u1ebd ch\xfa heo theo t\u1ecda \u0111\u1ed9 m\xe0n h\xecnh (px - camX)\n  var jy=PB.hop>0?-Math.round(Math.abs(Math.sin(PB.hop*10))*6):0, py=79+jy, eat=PB.mode==='eat';\n  hpx.clearRect(0,0,24,20);\n  drawPigSprite(hpx,{pose:eat?'eat':'walk',frame:eat?0:(t*5|0)%2,happy:PB.hop>0||eat,blink:(t%4)<0.15,tail:Math.floor(t*3)%2===1});\n  var px=Math.round(PB.px)-cx;\n  X.save();\n  if(PB.dir<0){X.translate(px+24,py);X.scale(-1,1);X.drawImage(hp,0,0,24,20,0,0,24,20);}\n  else X.drawImage(hp,0,0,24,20,px,py,24,20);\n  X.restore();\n\n  // Bong b\xf3ng m\xf3n \u0103n / \u0111\u1ed3 l\u01b0u ni\u1ec7m tr\xean \u0111\u1ea7u heo\n  if(eat||PB.hop>0){\n    var bx=Math.max(2,Math.min(VW-22,px+12-10)), by=py-17;\n    R(X,bx,by,20,15,PBI);R(X,bx+1,by+1,18,13,'#FFFBF1');\n    R(X,bx+8,by+15,4,2,PBI);R(X,bx+9,by+15,2,1,'#FFFBF1');\n    pbIcon(X,PB.i,bx+4,by+3);\n  }\n  if(eat){var h=(t*2)%1;pbHeart(X,px+14,Math.round(py-26-h*8),'#E0452B');}\n\n  PB.spk=PB.spk.filter(function(s){s.l-=0.03;return s.l>0;});\n  PB.spk.forEach(function(s){s.x+=s.vx;s.y+=s.vy;R(X,Math.round(s.x)-cx,Math.round(s.y),2,2,s.c);});\n\n  R(X,0,0,VW,2,PBI);R(X,0,VH-2,VW,2,PBI);\n}\n\nfunction drawLowerVietnamSquare(X, camX, camY, t) {\n  // T\u1ea7ng d\u01b0\u1edbi m\u1edf r\u1ed9ng (y: 100..160): Ph\u1ed1 L\u1ec5 H\u1ed9i \u1ea8m Th\u1ef1c 2 b\xean \u0111\u01b0\u1eddng, d\xe3y b\xe0n gh\u1ebf nh\u1ef1a du kh\xe1ch ng\u1ed3i \u0103n u\u1ed1ng & \u0111\xe8n l\u1ed3ng H\u1ed9i An\n  X.save();\n  X.translate(-Math.round(camX), -Math.round(camY));\n  for (var sx = 0; sx < WORLD_W; sx += 16) {\n    for (var sy = 100; sy < 160; sy += 16) {\n      R(X, sx, sy, 16, 16, ((sx / 16 + sy / 16) % 2 === 0) ? ST_PAL.plaza1 : ST_PAL.plaza2);\n    }\n  }\n  R(X, 0, 100, WORLD_W, 2, PBI);\n\n  // D\xe2y \u0111\xe8n l\u1ed3ng H\u1ed9i An gi\u0103ng d\u1ecdc ph\u1ed1 l\u1ec5 h\u1ed9i (t\u1ecfa s\xe1ng ban \u0111\xeam/chi\u1ec1u)\n  R(X, 0, 105, WORLD_W, 1, PBI);\n  var lanCols = ['#E0452B', '#F4B93B', '#38BDF8', '#EC4899'];\n  for (var lx = 20; lx < WORLD_W - 10; lx += 32) {\n    var col = lanCols[((lx / 32) | 0) % lanCols.length];\n    var ly = 110 + Math.round(Math.sin(t * 2.2 + lx * 0.2) * 0.9);\n    if (ST_PAL.lanternGlow) {\n      X.save();\n      X.globalAlpha = 0.22;\n      E(X, lx, ly, 7, 7, '#FFE08A');\n      X.restore();\n    }\n    E(X, lx, ly, 4, 4, PBI);\n    E(X, lx, ly, 3, 3, col);\n  }\n\n  // H\xe0ng qu\xe1n v\u1ec9a h\xe8 ph\xeda d\u01b0\u1edbi: 5 nh\xf3m b\xe0n inox + gh\u1ebf nh\u1ef1a xanh/\u0111\u1ecf c\xf3 du kh\xe1ch ng\u1ed3i \u0103n & tr\xf2 chuy\u1ec7n\n  drawTouristEating(X, 46, 134, '#E0452B', '#38BDF8', '#2563EB', '#F4B93B');   // Qu\xe1n Ph\u1edf & Tr\xe0 \u0111\xe1\n  drawTouristEating(X, 198, 136, '#10B981', '#F43F5E', '#E0452B', '#FFE08A');  // Qu\xe1n B\xe1nh X\xe8o & Ch\xe8\n  drawTouristEating(X, 294, 132, '#4B6FA5', '#F9B8C4', '#2563EB', '#8A5A34');  // Qu\u1ea3ng tr\u01b0\u1eddng C\xe0 ph\xea b\u1ec7t\n  drawTouristEating(X, 376, 136, '#F59E0B', '#FFFBF1', '#E0452B', '#E0452B');  // Qu\xe1n Xi\xean n\u01b0\u1edbng\n  drawTouristEating(X, 518, 134, '#EC4899', '#3B82F6', '#2563EB', '#5E9A57');  // Tr\xe0 chanh & Qu\xe0 ph\u1ed1 \u0111\xeam\n\n  // X\xedch l\xf4 S\xe0i G\xf2n (x: 118, y: 122)\n  R(X, 118, 122, 24, 16, PBI); R(X, 119, 123, 22, 14, '#4B6FA5');\n  R(X, 116, 116, 28, 6, '#F4B93B');\n  E(X, 122, 140, 4, 4, PBI); E(X, 138, 140, 4, 4, PBI); E(X, 152, 140, 4, 4, PBI);\n  R(X, 142, 128, 12, 3, PBI);\n\n  // Xe b\xe1nh tr\xe1ng tr\u1ed9n (x: 428, y: 118) + Du kh\xe1ch \u0111\u1ee9ng ch\u1edd mua \u0111\u1ed3\n  R(X, 428, 118, 44, 24, PBI); R(X, 429, 119, 42, 10, '#DCEEFA'); R(X, 429, 129, 42, 12, '#5E9A57');\n  R(X, 426, 114, 48, 4, '#E0452B');\n  E(X, 436, 144, 4, 4, PBI); E(X, 464, 144, 4, 4, PBI);\n  drawTouristStanding(X, 418, 144, '#38BDF8', '#1F2937', 'nonla');\n  drawTouristStanding(X, 478, 144, '#F4B93B', '#374151', 'bucket');\n  X.restore();\n}\n\nfunction step(dt, now){\n  PB.t+=dt;\n  if(PB.hop>0) PB.hop=Math.max(0,PB.hop-dt);\n  if (window.__openRoom) {\n    var rm = window.__openRoom.state;\n    window.__openRoom.step(dt, now);\n    PB.px = rm.x - 12;\n    PB.py = rm.y;\n    PB.dir = rm.facing;\n    PB.mode = rm.walking ? 'walk' : 'eat';\n    PB.camX = rm.camX;\n    PB.camY = rm.camY;\n  }\n}\n\nfunction frame(now){\n  if(!isActive){PB.run=false;return;}\n  var dt=Math.min(0.05,(now-PB.last)/1000);PB.last=now;\n  step(dt, now);\n  var camY = PB.camY || 0;\n  X.save();\n  X.translate(0, -Math.round(camY));\n  draw(PB.t);\n  X.restore();\n  drawLowerVietnamSquare(X, PB.camX, camY, PB.t);\n  // N\u1ebfu heo \u0111ang \u1edf t\u1ea7ng d\u01b0\u1edbi (y > 96), v\u1ebd heo n\u1ed5i tr\xean qu\u1ea3ng tr\u01b0\u1eddng \u0111\xeam\n  if (PB.py && PB.py > 96) {\n    var pxScreen = Math.round(PB.px - PB.camX);\n    var pyScreen = Math.round(PB.py - 20 - camY);\n    hpx.clearRect(0, 0, 24, 20);\n    drawPigSprite(hpx, { pose: PB.mode === 'walk' ? 'walk' : 'stand', frame: ((PB.t * 6) | 0) % 2, happy: PB.hop > 0, blink: (PB.t % 4) < 0.15, tail: true });\n    X.save();\n    if (PB.dir < 0) { X.translate(pxScreen + 24, pyScreen); X.scale(-1, 1); X.drawImage(hp, 0, 0, 24, 20, 0, 0, 24, 20); }\n    else X.drawImage(hp, 0, 0, 24, 20, pxScreen, pyScreen, 24, 20);\n    X.restore();\n  }\n  if(window.__openRoom)window.__openRoom.drawOverlays(X, now);\n  requestAnimationFrame(frame);\n}\n\nwindow.addEventListener('message',function(ev){\n  try{\n    var d=JSON.parse(ev.data);\n    if(d&&d.type==='GO_TO') {\n      var idx = Number(d.index) || 0;\n      pbGo(idx);\n      if (window.__openRoom && PB_CX[idx] !== undefined) {\n        window.__openRoom.walkTo(PB_CX[idx], 86);\n      }\n    }\n  }catch(e){}\n});\n\n${A}\n\nPB.px=256-12; PB.tx=PB.px; PB.camX=185;\nif(reduced){draw(3);}else{PB.run=true;PB.last=performance.now();requestAnimationFrame(frame);}\n})();\n<\/script>\n</body>\n</html>`,[A]);(0,e.useMemo)(()=>({html:X}),[X]);return(0,F.jsxs)(s.default,{style:u.wrapper,children:[(0,F.jsxs)(s.default,{style:u.bannerFrame,children:[(0,F.jsx)("iframe",{ref:h,srcDoc:X,style:{width:'100%',height:'100%',border:'none'},title:"Ben Thanh Street Banner"}),(0,F.jsxs)(s.default,{style:u.floatingToast,pointerEvents:"none",children:[(0,F.jsx)(d.PixelIconStar,{size:12}),(0,F.jsx)(o.default,{style:u.floatingToastText,numberOfLines:1,children:E})]})]}),(0,F.jsx)(t.default,{horizontal:!0,showsHorizontalScrollIndicator:!1,contentContainerStyle:u.stallChipsRow,children:y.map((n,e)=>{const t=w===e;return(0,F.jsx)(c.default,{style:[u.stallChip,t&&u.stallChipActive],onPress:()=>k(e),activeOpacity:.8,children:(0,F.jsx)(o.default,{style:[u.stallChipText,t&&u.stallChipTextActive],children:n.name})},n.name)})})]})},u=x.default.create({wrapper:{gap:8},bannerFrame:{position:'relative',width:'100%',aspectRatio:1.92,borderRadius:22,borderWidth:3,borderColor:'#2B2118',overflow:'hidden',backgroundColor:'#8F76CC',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:3},webContainer:{flex:1,width:'100%',backgroundColor:'#8F76CC'},webStyle:{flex:1,width:'100%',backgroundColor:'#8F76CC'},floatingToast:{position:'absolute',top:7,alignSelf:'center',flexDirection:'row',alignItems:'center',gap:5,paddingHorizontal:10,paddingVertical:3,borderRadius:999,backgroundColor:'#FFFBF1',borderWidth:2,borderColor:'#2B2118',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},floatingToastText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:11.5,color:'#2B2118'},stallChipsRow:{gap:6,paddingVertical:2},stallChip:{paddingHorizontal:10,paddingVertical:5,borderRadius:999,borderWidth:2,borderColor:'#2B2118',backgroundColor:'#FFFBF1',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},stallChipActive:{backgroundColor:'#F4B93B'},stallChipText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:11.5,color:'#2B2118'},stallChipTextActive:{fontFamily:'Baloo2_800ExtraBold'}})},834,[39,29,177,80,229,270,154,959,775,825,947,829,60]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"BenThanhMarketView",{enumerable:!0,get:function(){return b}});var t=r(_d[0]),o=e(r(_d[1])),n=e(r(_d[2])),s=e(r(_d[3])),l=r(_d[4]),u=r(_d[5]),c=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[6])),d=r(_d[7]),f=r(_d[8]),h=r(_d[9]),p=r(_d[10]);const b=({onBack:e})=>{const o=(0,l.useSafeAreaInsets)(),{transactions:b}=(0,d.useTransactionStore)(),T=(0,t.useMemo)(()=>{const e=b.filter(e=>('CONFIRMED'===e.status||!e.status)&&'INCOME'!==e.type);let t=0,o=0,n=0;return e.forEach(e=>{const s=String(e.category||'').toLowerCase();s.includes('mua')||s.includes('shopping')||s.includes('qu\u1ea7n')?t+=e.amount||0:(s.includes('\u0103n')||s.includes('u\u1ed1ng')||s.includes('food')||s.includes('cafe'))&&(o+=e.amount||0),(null!=e.lat&&null!=e.lng||Boolean(e.location_name))&&(n+=1)}),{shoppingTotalText:(0,f.formatVND)(t),foodTotalText:(0,f.formatVND)(o),visitsCount:n}},[b]);return(0,p.jsxs)(s.default,{style:y.fullscreenContainer,children:[(0,p.jsx)(h.BenThanhMarketBannerWebView,{active:!0,shoppingTotalText:T.shoppingTotalText,foodTotalText:T.foodTotalText,visitsCount:T.visitsCount,onExitToMap:e}),(0,p.jsx)(n.default,{style:[y.floatingBackBtn,{top:Math.max(o.top,10)+6}],onPress:()=>{c.impactAsync(c.ImpactFeedbackStyle.Light),e()},activeOpacity:.8,accessibilityLabel:"Quay l\u1ea1i",hitSlop:{top:10,bottom:10,left:10,right:10},children:(0,p.jsx)(u.ArrowLeft,{size:18,color:"#2B2118",strokeWidth:2.8})})]})},y=o.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#3A2D25'},floatingBackBtn:{position:'absolute',left:12,width:36,height:36,borderRadius:18,borderWidth:2,borderColor:'#2B2118',backgroundColor:'rgba(255, 251, 241, 0.82)',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:.9,shadowRadius:0,elevation:4,zIndex:20}})},835,[39,80,270,154,311,777,775,947,780,836,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"BenThanhMarketBannerWebView",{enumerable:!0,get:function(){return l}});var n=r(_d[0]),t=(function(n){if(n&&n.__esModule)return n;var t={};return n&&Object.keys(n).forEach(function(e){if('default'!==e){var o=Object.getOwnPropertyDescriptor(n,e);Object.defineProperty(t,e,o.get?o:{enumerable:!0,get:function(){return n[e]}})}}),t.default=n,t})(r(_d[1])),e=r(_d[2]),o=r(_d[3]),s=r(_d[4]),c=r(_d[5]);const l=({active:l=!0,shoppingTotalText:p="0\u0111",foodTotalText:d="0\u0111",visitsCount:u=0,selectedZone:f,onExitToMap:h,onSelectZoneFromCanvas:_})=>{const x=(0,n.useRef)(null),y=(0,n.useRef)(null),b=(0,n.useRef)(0),[M,z]=(0,n.useState)(null);(0,n.useEffect)(()=>()=>{x.current&&clearTimeout(x.current)},[]),(0,n.useEffect)(()=>{if('number'!=typeof f)return;if(y.current===f)return void(y.current=null);const n=['south_hall','south_hall','food_court','fruit_craft'][f]||'south_hall';b.current+=1,z({type:'NAV_ZONE',zone:n,seq:b.current})},[f]);const v=(0,n.useMemo)(()=>(0,o.buildMarketWallArtScript)(),[]),k=(0,n.useMemo)(()=>(0,s.buildMarketTps3dSceneScript)(),[]),T=(0,n.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var ctxBtn = document.getElementById('ctxPillBtn');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildMarketProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createMarketTpsState();\n  st.onZoneChanged = function(zoneId) {\n    postRN({ type: 'SELECT_ZONE', zone: zoneId });\n  };\n  var cam = createTpsCamera({ yaw: 0.06, pitch: -0.32, dist: 4.75, targetHeight: 0.76 });\n  var marketBounds = { minX: -24.0, maxX: 24.0, minZ: 0.0, maxZ: 108.0, maxY: 7.6 };\n  var currentAction = null;\n  var exitSent = false;\n\n  window.__handleVenueCmd = function(cmd) {\n    if (!cmd) return;\n    if (cmd.type === 'NAV_ZONE' && cmd.zone && cmd.zone !== st.zone) {\n      navigateMarketToZone(st, cmd.zone);\n    }\n  };\n\n  function resolveContextAction() {\n    var p = st.pig;\n    // 1. CH\u1ec8 c\xf3 2 l\u1ed1i tho\xe1t: C\u1eeda Nam (tr\u01b0\u1edbc Z = 0) & C\u1eeda B\u1eafc (sau Z = 108)\n    if ((p.z <= 2.6 && Math.abs(p.x) <= 3.6) || (p.z >= 105.4 && Math.abs(p.x) <= 3.6)) {\n      return { id: 'exit_market', label: '\ud83d\udeaa Ra kh\u1ecfi Ch\u1ee3 B\u1ebfn Th\xe0nh' };\n    }\n    // 2. S\u1ea1p Adidas & Nike & Gi\xe0y D\xe9p/Vali & V\u1ea3i \xc1o D\xe0i H\u01b0\u01a1ng Trinh (Khu tr\u01b0\u1edbc Z = 2..36)\n    if (p.x <= -3.5 && p.x >= -11.5 && p.z >= 2.5 && p.z <= 10.5) {\n      return { id: 'try_adidas', label: '\ud83e\udde5 Th\u1eed \xe1o Adidas 3 S\u1ecdc (S\u1ea1p 208)' };\n    }\n    if (p.x >= 3.5 && p.x <= 11.5 && p.z >= 2.5 && p.z <= 10.5) {\n      return { id: 'try_nike', label: '\ud83d\udc55 Th\u1eed \xe1o Nike Swoosh (S\u1ea1p 212)' };\n    }\n    if (Math.abs(p.x) >= 3.5 && Math.abs(p.x) <= 11.5 && p.z >= 10.5 && p.z <= 15.0) {\n      return { id: 'buy_shoes_bags', label: '\ud83d\udc5f Xem Gi\xe0y, Vali & \u0110\u1ed3ng H\u1ed3 306' };\n    }\n    if (p.x <= -13.5 && p.z >= 2.0 && p.z <= 33.0) {\n      return { id: 'try_aodai', label: p.wearingAoDai ? '\ud83d\udc58 C\u1ea5t \xc1o D\xe0i L\u1ee5a' : '\ud83d\udc58 \u01af\u1edbm \xc1o D\xe0i H\u01b0\u01a1ng Trinh 415' };\n    }\n    // 3. Khu \u1ea8m Th\u1ef1c (S\u1ea1p 1044 + \u0110\u1ea1i S\u1ea3nh \u1ea8m Th\u1ef1c Z = 58..78.5)\n    if (p.seated) {\n      return { id: 'eat_banhcuon', label: '\ud83c\udf5c Th\u01b0\u1edfng th\u1ee9c M\xf3n Vi\u1ec7t & D\u1eeba Xi\xeam' };\n    }\n    if (Math.abs(p.x) <= 2.8 && p.z >= 17.6 && p.z <= 23.5) {\n      return { id: 'sit_food', label: '\ud83e\ude91 Ng\u1ed3i gh\u1ebf inox S\u1ea1p 1044' };\n    }\n    if (Math.abs(p.x) <= 13.0 && p.z >= 58.0 && p.z <= 78.5) {\n      return { id: 'eat_banhcuon', label: '\ud83e\udd5e \u0102n Ph\u1edf, C\u01a1m T\u1ea5m, B\xe1nh X\xe8o & Ch\xe8' };\n    }\n    // 4. Tr\xe1i C\xe2y 1029 Ng\u1ecdc H\u1ea3o & V\u01b0\u1eddn Tr\xe1i C\xe2y/Hoa/H\u1ea3i S\u1ea3n C\u1eeda B\u1eafc (Z = 81..103.5)\n    if ((p.x >= 8.2 && p.x <= 15.0 && p.z >= 17.0 && p.z <= 23.8) || (Math.abs(p.x) <= 12.5 && p.z >= 81.0 && p.z <= 95.0)) {\n      return { id: 'buy_mango', label: '\ud83e\udd6d Ch\u1ecdn S\u1ea7u Ri\xeang, M\u0103ng C\u1ee5t & Xo\xe0i C\xe1t' };\n    }\n    if (p.z >= 82.0 && p.z <= 103.5 && Math.abs(p.x) >= 13.5) {\n      return { id: 'buy_seafood_flower', label: '\ud83e\udd9e Mua Hoa T\u01b0\u01a1i & H\u1ea3i S\u1ea3n C\u1eeda B\u1eafc' };\n    }\n    // 5. \u0110\u1ed3 Kh\xf4, C\xe0 Ph\xea C\xe1nh \u0110\xf4ng & M\u1ef9 Ngh\u1ec7 C\xe1nh T\xe2y (Z = 0..58)\n    if (p.x >= 13.5 && p.z <= 58.0) {\n      return { id: 'buy_coffee_dry', label: '\u2615 Mua C\xe0 Ph\xea, Tr\xe0 Sen & M\u1ee9t C\u1eeda \u0110\xf4ng' };\n    }\n    if (p.x <= -13.5 && p.z >= 36.0 && p.z <= 58.0) {\n      return { id: 'buy_craft', label: '\ud83c\udffa Xem G\u1ed1m B\xe1t Tr\xe0ng & N\xf3n L\xe1 C\u1eeda T\xe2y' };\n    }\n    return null;\n  }\n\n  function runContextAction(act) {\n    if (!act) return;\n    postRN({ type: 'HAPTIC_MEDIUM' });\n    if (act.id === 'try_aodai') {\n      planMarketRealtimePath(st, -14.8, 0, 7.8, { pendingAction: 'try_aodai' });\n    } else if (act.id === 'try_adidas') {\n      planMarketRealtimePath(st, -4.8, 0, 6.5, { pendingAction: 'try_adidas' });\n    } else if (act.id === 'try_nike') {\n      planMarketRealtimePath(st, 4.8, 0, 6.5, { pendingAction: 'try_nike' });\n    } else if (act.id === 'buy_shoes_bags') {\n      planMarketRealtimePath(st, -4.8, 0, 12.2, { pendingAction: 'buy_shoes_bags' });\n    } else if (act.id === 'sit_food') {\n      planMarketRealtimePath(st, -0.38, 0, 19.15, { seatChairId: 1, pendingAction: 'sit_food' });\n    } else if (act.id === 'eat_banhcuon') {\n      if (st.pig.seated) {\n        st.pig.eating = true;\n        st.pig.ateFood = true;\n      } else if (st.pig.z >= 48.0) {\n        planMarketRealtimePath(st, -2.5, 0, 62.5, { seatChairId: 4, pendingAction: 'eat_banhcuon' });\n      } else {\n        planMarketRealtimePath(st, 0.38, 0, 19.15, { seatChairId: 2, pendingAction: 'eat_banhcuon' });\n      }\n    } else if (act.id === 'buy_mango') {\n      if (st.pig.z >= 60.0) {\n        planMarketRealtimePath(st, st.pig.x < 0 ? -8.5 : 8.5, 0, 82.5, { pendingAction: 'buy_mango' });\n      } else {\n        planMarketRealtimePath(st, 11.6, 0, 18.0, { pendingAction: 'buy_mango' });\n      }\n    } else if (act.id === 'buy_seafood_flower') {\n      planMarketRealtimePath(st, st.pig.x < 0 ? -14.8 : 14.8, 0, 88.0, { pendingAction: 'buy_seafood_flower' });\n    } else if (act.id === 'buy_coffee_dry') {\n      planMarketRealtimePath(st, 14.8, 0, 7.8, { pendingAction: 'buy_coffee_dry' });\n    } else if (act.id === 'buy_craft') {\n      planMarketRealtimePath(st, -14.8, 0, 42.5, { pendingAction: 'buy_craft' });\n    } else if (act.id === 'exit_market') {\n      if (!st.exiting) {\n        st.exiting = true;\n      }\n    }\n  }\n\n  if (ctxBtn) {\n    ctxBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      runContextAction(currentAction);\n    });\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickMarketTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) {\n          var cl = clampMarketWalkPos(st, hit.x, hit.z);\n          target = { kind: 'floor', x: cl.x, y: 0, z: cl.z };\n        }\n      }\n      if (target) {\n        var actionMap = {\n          aodai: 'try_aodai',\n          try_adidas: 'try_adidas',\n          try_nike: 'try_nike',\n          buy_shoes: 'buy_shoes_bags',\n          fruit: 'buy_mango',\n          buy_fresh: 'buy_seafood_flower',\n          buy_coffee: 'buy_coffee_dry',\n          buy_craft: 'buy_craft',\n          exit: 'exit_market'\n        };\n        if (target.kind === 'stool' && target.stool) {\n          planMarketRealtimePath(st, target.x, 0, target.z, { seatChairId: target.stool.id, pendingAction: 'sit_food' });\n          st.ripples.push({ x: target.x, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_MEDIUM' });\n        } else if (target.kind === 'food') {\n          planMarketRealtimePath(st, target.x, 0, target.z, { seatChairId: target.stoolId || 1, dish: target.dish || 'banhcuon', pendingAction: 'eat_banhcuon' });\n          st.ripples.push({ x: target.x, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_MEDIUM' });\n        } else if (actionMap[target.kind]) {\n          planMarketRealtimePath(st, target.x, 0, target.z, { pendingAction: actionMap[target.kind] });\n          st.ripples.push({ x: target.x, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_MEDIUM' });\n        } else {\n          planMarketRealtimePath(st, target.x, 0, target.z, {});\n          st.ripples.push({ x: target.x, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_LIGHT' });\n        }\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepMarketTps(st, dt);\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        postRN({ type: 'EXIT_MARKET' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderMarketWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, 0, st.pig.z, W, H, marketBounds);\n        renderMarketTpsScene(ctx, cam, st, W, H);\n      }\n      currentAction = resolveContextAction();\n      if (ctxBtn) {\n        if (currentAction) {\n          ctxBtn.textContent = currentAction.label;\n          ctxBtn.hidden = false;\n        } else {\n          ctxBtn.hidden = true;\n        }\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,c.jsx)(e.WebglTpsBannerShell,{title:"Ch\u1ee3 B\u1ebfn Th\xe0nh S\xe0i G\xf2n WebGL 3D",backgroundHex:"#2B180E",active:l,wallArtScript:v,sceneScript:k,initScript:T,commandPayload:M,onPayload:n=>{if(n)if('SELECT_ZONE'===n.type&&_){const t='food_court'===n.zone?2:'fruit_craft'===n.zone?3:1;y.current=t,_(t)}else'EXIT_MARKET'===n.type&&h&&(t.impactAsync(t.ImpactFeedbackStyle.Medium).catch(()=>{}),x.current&&clearTimeout(x.current),x.current=setTimeout(()=>h(),120))}})}},836,[39,775,837,843,844,60]);
-__d(function(g,r,i,a,m,_e2,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e2,'__esModule',{value:!0}),Object.defineProperty(_e2,"WebglTpsBannerShell",{enumerable:!0,get:function(){return b}});var n=r(_d[0]);r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),s=r(_d[4]),c=(function(e){if(e&&e.__esModule)return e;var n={};return e&&Object.keys(e).forEach(function(t){if('default'!==t){var o=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(n,t,o.get?o:{enumerable:!0,get:function(){return e[t]}})}}),n.default=e,n})(r(_d[5])),d=r(_d[6]),l=r(_d[7]),p=r(_d[8]),u=r(_d[9]),w=r(_d[10]),f=r(_d[11]);s.WebView;const b=({title:e,backgroundHex:t="#2B2118",active:s=!0,wallArtScript:b,sceneScript:h,initScript:v,commandPayload:x,onPayload:S})=>{(0,n.useRef)(null);const _=(0,n.useRef)(null),M=(0,n.useRef)(S);M.current=S;const E=e=>{const n=JSON.stringify(e);try{_.current?.contentWindow?.postMessage(n,'*')}catch(e){}};(0,n.useEffect)(()=>{E({type:'SET_ACTIVE',active:s})},[s]),(0,n.useEffect)(()=>{x&&E(x)},[x]);const R=n=>{n&&('HAPTIC_LIGHT'===n.type?c.impactAsync(c.ImpactFeedbackStyle.Light).catch(()=>{}):'HAPTIC_MEDIUM'===n.type?c.impactAsync(c.ImpactFeedbackStyle.Medium).catch(()=>{}):'JS_ERROR'===n.type&&console.warn('[WebglTpsBannerShell]',e,n.message,n.line),M.current?.(n))};(0,n.useEffect)(()=>{if('undefined'==typeof window)return;const e=e=>{try{const n='string'==typeof e.data?JSON.parse(e.data):e.data;R(n)}catch(e){}};return window.addEventListener('message',e),()=>window.removeEventListener('message',e)},[]);const k=(0,n.useMemo)(()=>(0,d.buildTps3dEngineScript)(),[]),B=(0,n.useMemo)(()=>(0,l.buildPixelWebgl3dEngineScript)(),[]),O=(0,n.useMemo)(()=>(0,p.buildPixelTpsBillboardsScript)(),[]),P=(0,n.useMemo)(()=>(0,u.buildPixelNavGraph3dScript)(),[]),N=(0,n.useMemo)(()=>(0,w.buildSaigonStreetBackdrop3dScript)(),[]),T=(0,n.useMemo)(()=>`<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }\n  html, body { width: 100%; height: 100%; overflow: hidden; background: ${t}; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }\n  canvas {\n    display: block; width: 100%; height: 100%;\n    touch-action: none; cursor: grab;\n  }\n  canvas:active { cursor: grabbing; }\n  .ctx-pill-bar {\n    position: fixed; bottom: 26px; left: 16px; right: 16px;\n    display: flex; justify-content: center; pointer-events: none; z-index: 15;\n  }\n  .ctx-pill-btn {\n    pointer-events: auto;\n    background: #F4B93B; color: #2B2118;\n    border: 3px solid #2B2118; border-radius: 16px;\n    padding: 10px 18px; font-size: 14px; font-weight: 900;\n    box-shadow: 0 4px 0 #2B2118; cursor: pointer;\n  }\n  .ctx-pill-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2B2118; }\n  [hidden] { display: none !important; }\n</style>\n</head>\n<body>\n<canvas id="tpsCv"></canvas>\n<div class="ctx-pill-bar"><button id="ctxPillBtn" class="ctx-pill-btn" hidden></button></div>\n<script>\nwindow.onerror = function(msg, src, line, col) {\n  try {\n    var payload = JSON.stringify({ type: 'JS_ERROR', message: String(msg), line: line, col: col });\n    if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(payload);\n    else if (window.parent && window.parent !== window) window.parent.postMessage(payload, '*');\n  } catch(e) {}\n};\nfunction postRN(obj) {\n  try {\n    var s = JSON.stringify(obj);\n    if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(s);\n    else if (window.parent && window.parent !== window) window.parent.postMessage(s, '*');\n  } catch(e) {}\n}\nwindow.__isActive = ${s?'true':'false'};\nwindow.__onHostCmd = function(cmd) {\n  if (!cmd) return;\n  if (cmd.type === 'SET_ACTIVE') window.__isActive = !!cmd.active;\n  if (typeof window.__handleVenueCmd === 'function') window.__handleVenueCmd(cmd);\n};\nif (typeof window !== 'undefined') {\n  window.addEventListener('message', function(ev) {\n    try {\n      var d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;\n      window.__onHostCmd(d);\n    } catch(e) {}\n  });\n}\n${k}\n${B}\n${O}\n${P}\n${N}\n${b}\n${h}\n${v}\n<\/script>\n</body>\n</html>`,[e,t,s,k,B,O,P,N,b,h,v]);(0,n.useMemo)(()=>({html:T}),[T]);return(0,f.jsx)(o.default,{style:[y.container,{backgroundColor:t}],children:(0,f.jsx)("iframe",{ref:_,title:e,srcDoc:T,style:{width:'100%',height:'100%',border:'none',display:'block'}})})},y=t.default.create({container:{flex:1,width:'100%'},webView:{flex:1,width:'100%'}})},837,[39,29,80,154,959,775,838,839,840,841,842,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"BenThanhMarketBannerWebView",{enumerable:!0,get:function(){return u}});var e=r(_d[0]),n=(function(e){if(e&&e.__esModule)return e;var n={};return e&&Object.keys(e).forEach(function(t){if('default'!==t){var o=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(n,t,o.get?o:{enumerable:!0,get:function(){return e[t]}})}}),n.default=e,n})(r(_d[1])),t=r(_d[2]),o=r(_d[3]),c=r(_d[4]),s=r(_d[5]);const u=({active:u=!0,shoppingTotalText:l="0\u0111",foodTotalText:d="0\u0111",visitsCount:f=0,selectedZone:p,onExitToMap:h,onSelectZoneFromCanvas:v})=>{const w=(0,e.useRef)(null),M=(0,e.useRef)(null),x=(0,e.useRef)(0),[T,y]=(0,e.useState)(null);(0,e.useEffect)(()=>()=>{w.current&&clearTimeout(w.current)},[]),(0,e.useEffect)(()=>{if('number'!=typeof p)return;if(M.current===p)return void(M.current=null);const e=['south_hall','south_hall','food_court','fruit_craft'][p]||'south_hall';x.current+=1,y({type:'NAV_ZONE',zone:e,seq:x.current})},[p]);const _=(0,e.useMemo)(()=>(0,o.buildMarketWallArtScript)(),[]),z=(0,e.useMemo)(()=>(0,c.buildMarketTps3dSceneScript)(),[]),b=(0,e.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildMarketProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createMarketTpsState();\n  st.onZoneChanged = function(zoneId) {\n    postRN({ type: 'SELECT_ZONE', zone: zoneId });\n  };\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });\n  var marketBounds = { minX: -24.0, maxX: 24.0, minZ: 0.0, maxZ: 108.0, maxY: 7.6 };\n\n  window.__handleVenueCmd = function(cmd) {\n    if (!cmd) return;\n    if (cmd.type === 'NAV_ZONE' && cmd.zone && cmd.zone !== st.zone) {\n      navigateMarketToZone(st, cmd.zone);\n    }\n  };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickMarketTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) {\n          var cl = clampMarketWalkPos(st, hit.x, hit.z);\n          target = { kind: 'floor', x: cl.x, y: 0, z: cl.z };\n        }\n      }\n      if (target) {\n        planMarketRealtimePath(st, target.x, 0, target.z, {});\n        st.ripples.push({ x: target.x, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepMarketTps(st, dt);\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderMarketWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, 0, st.pig.z, W, H, marketBounds);\n        renderMarketTpsScene(ctx, cam, st, W, H);\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,s.jsx)(t.WebglTpsBannerShell,{title:"Ch\u1ee3 B\u1ebfn Th\xe0nh S\xe0i G\xf2n WebGL 3D",backgroundHex:"#2B180E",active:u,wallArtScript:_,sceneScript:z,initScript:b,commandPayload:T,onPayload:e=>{if(e)if('SELECT_ZONE'===e.type&&v){const n='food_court'===e.zone?2:'fruit_craft'===e.zone?3:1;M.current=n,v(n)}else'EXIT_MARKET'===e.type&&h&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),w.current&&clearTimeout(w.current),w.current=setTimeout(()=>h(),120))}})}},836,[39,775,837,843,844,60]);
+__d(function(g,r,i,a,m,_e2,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e2,'__esModule',{value:!0}),Object.defineProperty(_e2,"WebglTpsBannerShell",{enumerable:!0,get:function(){return y}});var n=r(_d[0]);r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),s=r(_d[4]),c=(function(e){if(e&&e.__esModule)return e;var n={};return e&&Object.keys(e).forEach(function(t){if('default'!==t){var o=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(n,t,o.get?o:{enumerable:!0,get:function(){return e[t]}})}}),n.default=e,n})(r(_d[5])),d=r(_d[6]),l=r(_d[7]),u=r(_d[8]),w=r(_d[9]),p=r(_d[10]),f=r(_d[11]);s.WebView;const y=({title:e,backgroundHex:t="#2B2118",active:s=!0,wallArtScript:y,sceneScript:h,initScript:v,commandPayload:S,onPayload:_})=>{(0,n.useRef)(null);const M=(0,n.useRef)(null),E=(0,n.useRef)(_);E.current=_;const R=e=>{const n=JSON.stringify(e);try{M.current?.contentWindow?.postMessage(n,'*')}catch(e){}};(0,n.useEffect)(()=>{R({type:'SET_ACTIVE',active:s})},[s]),(0,n.useEffect)(()=>{S&&R(S)},[S]);const O=n=>{n&&('HAPTIC_LIGHT'===n.type?c.impactAsync(c.ImpactFeedbackStyle.Light).catch(()=>{}):'HAPTIC_MEDIUM'===n.type?c.impactAsync(c.ImpactFeedbackStyle.Medium).catch(()=>{}):'JS_ERROR'===n.type&&console.warn('[WebglTpsBannerShell]',e,n.message,n.line),E.current?.(n))};(0,n.useEffect)(()=>{if('undefined'==typeof window)return;const e=e=>{try{const n='string'==typeof e.data?JSON.parse(e.data):e.data;O(n)}catch(e){}};return window.addEventListener('message',e),()=>window.removeEventListener('message',e)},[]);const k=(0,n.useMemo)(()=>(0,d.buildTps3dEngineScript)(),[]),x=(0,n.useMemo)(()=>(0,l.buildPixelWebgl3dEngineScript)(),[]),N=(0,n.useMemo)(()=>(0,u.buildPixelTpsBillboardsScript)(),[]),P=(0,n.useMemo)(()=>(0,w.buildPixelNavGraph3dScript)(),[]),T=(0,n.useMemo)(()=>(0,p.buildSaigonStreetBackdrop3dScript)(),[]),C=(0,n.useMemo)(()=>`<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }\n  html, body { width: 100%; height: 100%; overflow: hidden; background: ${t}; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }\n  canvas {\n    display: block; width: 100%; height: 100%;\n    touch-action: none; cursor: grab;\n  }\n  canvas:active { cursor: grabbing; }\n  [hidden] { display: none !important; }\n</style>\n</head>\n<body>\n<canvas id="tpsCv"></canvas>\n<script>\nwindow.onerror = function(msg, src, line, col) {\n  try {\n    var payload = JSON.stringify({ type: 'JS_ERROR', message: String(msg), line: line, col: col });\n    if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(payload);\n    else if (window.parent && window.parent !== window) window.parent.postMessage(payload, '*');\n  } catch(e) {}\n};\nfunction postRN(obj) {\n  try {\n    var s = JSON.stringify(obj);\n    if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(s);\n    else if (window.parent && window.parent !== window) window.parent.postMessage(s, '*');\n  } catch(e) {}\n}\nwindow.__isActive = ${s?'true':'false'};\nwindow.__onHostCmd = function(cmd) {\n  if (!cmd) return;\n  if (cmd.type === 'SET_ACTIVE') window.__isActive = !!cmd.active;\n  if (typeof window.__handleVenueCmd === 'function') window.__handleVenueCmd(cmd);\n};\nif (typeof window !== 'undefined') {\n  window.addEventListener('message', function(ev) {\n    try {\n      var d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;\n      window.__onHostCmd(d);\n    } catch(e) {}\n  });\n}\n${k}\n${x}\n${N}\n${P}\n${T}\n${y}\n${h}\n${v}\n<\/script>\n</body>\n</html>`,[e,t,s,k,x,N,P,T,y,h,v]);(0,n.useMemo)(()=>({html:C}),[C]);return(0,f.jsx)(o.default,{style:[b.container,{backgroundColor:t}],children:(0,f.jsx)("iframe",{ref:M,title:e,srcDoc:C,style:{width:'100%',height:'100%',border:'none',display:'block'}})})},b=t.default.create({container:{flex:1,width:'100%'},webView:{flex:1,width:'100%'}})},837,[39,29,80,154,959,775,838,839,840,841,842,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildTps3dEngineScript=function(){return String.raw`
 /* ==================== 1. HỆ CHIẾU PHỐI CẢNH 3D & CAMERA TPS 360° ==================== */
 function createTpsCamera(opts) {
-  var d = (opts && typeof opts.dist === 'number') ? opts.dist : 3.9;
+  var rawD = (opts && typeof opts.dist === 'number') ? opts.dist : 2.0;
+  var d = Math.max(1.75, Math.min(2.30, rawD));
+  var yw = (opts && typeof opts.yaw === 'number') ? opts.yaw : 0;
+  var rawPitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : -0.22;
   return {
-    yaw: (opts && typeof opts.yaw === 'number') ? opts.yaw : 0,
-    pitch: (opts && typeof opts.pitch === 'number') ? opts.pitch : -0.34,
+    yaw: yw,
+    baseYaw: yw,
+    yawOffset: 0,
+    maxYawOffset: (opts && typeof opts.maxYawOffset === 'number') ? opts.maxYawOffset : Math.PI * 0.25,
+    pitch: Math.max(-0.36, Math.min(-0.14, rawPitch)),
     dist: d,
     curDist: d,
-    targetHeight: (opts && typeof opts.targetHeight === 'number') ? opts.targetHeight : 0.95,
+    targetHeight: (opts && typeof opts.targetHeight === 'number') ? opts.targetHeight : 0.62,
     fovFactor: 0.86,
-    pos: { x: 0, y: 2.4, z: -4 },
+    pos: { x: 0, y: 1.15, z: -2.0 },
     F: { x: 0, y: 0, z: 1 },
     R: { x: 1, y: 0, z: 0 },
     U: { x: 0, y: 1, z: 0 },
@@ -85,6 +91,7 @@ function updateTpsCamera(cam, targetX, targetY, targetZ, vw, vh, bounds) {
   cam.vw = (typeof vw === 'number' && isFinite(vw) && vw > 0) ? vw : (cam.vw || 360);
   cam.vh = (typeof vh === 'number' && isFinite(vh) && vh > 0) ? vh : (cam.vh || 640);
   cam.focal = Math.min(cam.vw, cam.vh) * cam.fovFactor;
+  cam.dist = Math.max(1.75, Math.min(2.30, cam.dist || 2.0));
   var sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
   var sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
   cam.F.x = sy * cp;
@@ -175,10 +182,12 @@ function bindTpsCanvasGestures(cv, cam, opts) {
   var dragging = false, moved = false, activeId = null;
   var lastX = 0, lastY = 0, startX = 0, startY = 0;
   var activePts = {};
-  var pinchStartD = 0, pinchStartDist = 4.85;
-  var minPitch = (opts && typeof opts.minPitch === 'number') ? opts.minPitch : -0.56;
-  var maxPitch = (opts && typeof opts.maxPitch === 'number') ? opts.maxPitch : -0.10;
+  var minPitch = (opts && typeof opts.minPitch === 'number') ? Math.max(-0.42, opts.minPitch) : -0.36;
+  var maxPitch = (opts && typeof opts.maxPitch === 'number') ? Math.min(-0.12, opts.maxPitch) : -0.14;
   var dragSlop = (opts && typeof opts.dragSlop === 'number') ? opts.dragSlop : 13;
+  cam._gestureBound = true;
+  if (typeof cam.baseYaw !== 'number') cam.baseYaw = cam.yaw || 0;
+  if (typeof cam.yawOffset !== 'number') cam.yawOffset = 0;
 
   function getPt(e) {
     if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -197,9 +206,7 @@ function bindTpsCanvasGestures(cv, cam, opts) {
     activePts[pid] = { x: pt.x, y: pt.y };
     var ks = activeKeys();
     if (ks.length >= 2) {
-      var p1 = activePts[ks[0]], p2 = activePts[ks[1]];
-      pinchStartD = Math.max(20, Math.hypot(p2.x - p1.x, p2.y - p1.y));
-      pinchStartDist = Math.max(2.2, Math.min(6.8, cam.dist || 4.85));
+      // Khóa chặt camera sát đít chú Heo: vô hiệu hóa pinch zoom ra xa
       dragging = true; moved = true; activeId = null;
       return;
     }
@@ -217,9 +224,8 @@ function bindTpsCanvasGestures(cv, cam, opts) {
     if (activePts[pid]) activePts[pid] = { x: pt.x, y: pt.y };
     var ks = activeKeys();
     if (ks.length >= 2) {
-      var p1 = activePts[ks[0]], p2 = activePts[ks[1]];
-      var d = Math.max(20, Math.hypot(p2.x - p1.x, p2.y - p1.y));
-      cam.dist = Math.max(2.2, Math.min(6.8, pinchStartDist * (pinchStartD / d)));
+      // Khóa chặt camera sát đít chú Heo (không cho phép zoom rời chú Heo)
+      cam.dist = Math.max(1.75, Math.min(2.30, cam.dist || 2.0));
       cam.lastManualOrbitAt = Date.now();
       moved = true;
       if (e.cancelable) e.preventDefault();
@@ -229,8 +235,11 @@ function bindTpsCanvasGestures(cv, cam, opts) {
     var dx = pt.x - lastX, dy = pt.y - lastY;
     if (Math.hypot(pt.x - startX, pt.y - startY) > dragSlop) moved = true;
     if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) cam.lastManualOrbitAt = Date.now();
-    cam.yaw -= dx * 0.0085;
-    cam.pitch = Math.max(minPitch, Math.min(maxPitch, cam.pitch - dy * 0.0055));
+    // Tắt xoay 360°: chỉ cho liếc nhẹ trái/phải trong ±45° quanh lưng chú Heo (QĐ 268)
+    var maxOff = (typeof cam.maxYawOffset === 'number') ? cam.maxYawOffset : Math.PI * 0.25;
+    cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, (cam.yawOffset || 0) - dx * 0.0065));
+    cam.yaw = normalizeAngle((typeof cam.baseYaw === 'number' ? cam.baseYaw : 0) + cam.yawOffset);
+    cam.pitch = Math.max(minPitch, Math.min(maxPitch, cam.pitch - dy * 0.0045));
     lastX = pt.x; lastY = pt.y;
     if (e.cancelable) e.preventDefault();
   }
@@ -271,7 +280,8 @@ function bindTpsCanvasGestures(cv, cam, opts) {
   }
   function onWheel(e) {
     if (typeof e.deltaY !== 'number') return;
-    cam.dist = Math.max(2.2, Math.min(6.8, (cam.dist || 4.85) + e.deltaY * 0.0035));
+    // Khóa chặt camera sát đít Heo: chỉ rung nhẹ trong 1.75..2.30m, không bao giờ rời Heo
+    cam.dist = Math.max(1.75, Math.min(2.30, (cam.dist || 2.0) + e.deltaY * 0.001));
     cam.lastManualOrbitAt = Date.now();
     if (e.cancelable) e.preventDefault();
   }
@@ -1699,26 +1709,38 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   var nowMs = (typeof Date !== 'undefined' && Date.now) ? Date.now() : 0;
   var manualCooldown = cam.lastManualOrbitAt ? (nowMs - cam.lastManualOrbitAt) : 99999;
 
-  // Khống chế dải xoay dọc an toàn chống cắm sàn/ngước trần
+  // Khống chế dải xoay dọc sát đít chú Heo (chống cắm sàn/ngước trần)
   if (typeof cam.pitch === 'number') {
-    cam.pitch = Math.max(-0.62, Math.min(-0.10, cam.pitch));
+    cam.pitch = Math.max(-0.36, Math.min(-0.14, cam.pitch));
+  } else {
+    cam.pitch = -0.22;
   }
 
-  // Soft-Chase Yaw: tự bám nhẹ theo lưng chú Heo khi đi bộ (tạm nhường 1.6s khi user vừa xoay tay)
-  if (pig && pig.walking && !pig.seated && typeof pig.yaw === 'number' && manualCooldown > 1600) {
-    cam.yaw = wglLerpAngle(cam.yaw || 0, pig.yaw, wglExpRate(1.35, stepDt));
+  // Khóa sát đít Heo (QĐ 268): Tắt xoay 360°, giữ góc liếc ±45° quanh lưng Heo & tự bám đuôi khi đi
+  var maxOff = (typeof cam.maxYawOffset === 'number') ? cam.maxYawOffset : Math.PI * 0.25;
+  if (typeof cam.baseYaw !== 'number') cam.baseYaw = (pig && typeof pig.yaw === 'number') ? pig.yaw : (cam.yaw || 0);
+  if (typeof cam.yawOffset !== 'number') cam.yawOffset = 0;
+
+  if (pig && pig.walking && typeof pig.yaw === 'number') {
+    cam.baseYaw = wglLerpAngle(cam.baseYaw, pig.yaw, wglExpRate(6.5, stepDt));
+    if (manualCooldown > 650) {
+      cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(5.2, stepDt);
+    }
+    cam.yaw = wglLerpAngle(cam.yaw || 0, cam.baseYaw + cam.yawOffset, wglExpRate(8.5, stepDt));
+  } else if (cam._gestureBound) {
+    if (manualCooldown > 850) {
+      cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(3.6, stepDt);
+    }
+    cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, cam.yawOffset));
+    cam.yaw = cam.baseYaw + cam.yawOffset;
   }
 
-  // Dynamic Action Zoom: tự lùi nhẹ +0.38m khi chạy, thu gần -0.35m khi ngồi/nghỉ
-  var targetDynZoom = (pig && pig.walking) ? 0.38 : ((pig && pig.seated) ? -0.35 : 0);
-  if (typeof cam.dynZoom !== 'number' || !isFinite(cam.dynZoom)) cam.dynZoom = targetDynZoom;
-  else cam.dynZoom += (targetDynZoom - cam.dynZoom) * wglExpRate(4.5, stepDt);
-
-  var baseDist = Math.max(2.2, Math.min(6.8, cam.dist || 4.85));
-  var dist = Math.max(2.0, Math.min(7.2, baseDist + cam.dynZoom));
+  // Khóa chặt khoảng cách sát sau đít chú Heo (1.75m..2.30m — không zoom xa rời khỏi chú Heo)
+  var dist = Math.max(1.75, Math.min(2.30, cam.dist || 2.0));
+  cam.dist = dist;
   var sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
   var sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
-  var tx = pig.x, ty = (pig.y || 0) + (cam.targetHeight || 0.72), tz = pig.z;
+  var tx = pig.x, ty = (pig.y || 0) + (cam.targetHeight || 0.62), tz = pig.z;
   var bx = -sy * cp, by = -sp, bz = -cy * cp;
   var tHit = dist;
   var wm = (navConfig && typeof navConfig.wallMargin === 'number') ? navConfig.wallMargin : 0.38;
@@ -1726,7 +1748,6 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   // Tìm zone AABB chứa (pig.x, pig.y, pig.z) hoặc bao ngoại vi
   var outer = navConfig && navConfig.outerBounds ? navConfig.outerBounds : { minX: -5.8, maxX: 5.8, minZ: 0.1, maxZ: 14.6, minY: 0.45, maxY: 6.5 };
   if (navConfig && (navConfig.outerBounds || (navConfig.zones && navConfig.zones.length))) {
-    // Raycast trên vùng biên ngoài trước, rồi raycast vách ngăn, sàn lửng slabs & cột tủ camBoxes
     var mnX = outer.minX + wm, mxX = outer.maxX - wm;
     var mnZ = outer.minZ + wm, mxZ = outer.maxZ - wm;
     var mnY = (typeof outer.minY === 'number' ? outer.minY : 0.65) + (pig.y || 0) * 0.85;
@@ -1743,7 +1764,7 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   var desiredDist = Math.max(0.75, tHit);
   if (typeof cam.curDist !== 'number' || !isFinite(cam.curDist)) cam.curDist = desiredDist;
   if (desiredDist < cam.curDist) cam.curDist += (desiredDist - cam.curDist) * wglExpRate(18, stepDt);
-  else cam.curDist += (desiredDist - cam.curDist) * wglExpRate(4.4, stepDt);
+  else cam.curDist += (desiredDist - cam.curDist) * wglExpRate(6.5, stepDt);
 
   var floorBase = pig.y || 0;
   var ex = tx + bx * cam.curDist;
@@ -1752,17 +1773,17 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   var clampedTarget = clampCamPosSafe(tx, ty, tz, ex, ey, ez, floorBase, outer, navConfig);
   ex = clampedTarget.x; ey = clampedTarget.y; ez = clampedTarget.z;
 
-  var targetLookX = pig.x + sy * 1.1;
-  var targetLookY = floorBase + 1.05;
-  var targetLookZ = pig.z + cy * 1.1;
+  var targetLookX = pig.x + sy * 0.90;
+  var targetLookY = floorBase + 0.82;
+  var targetLookZ = pig.z + cy * 0.90;
 
   if (!cam.cafeInited || !cam.pos || !isFinite(cam.pos.x)) {
     cam.cafeInited = true;
     cam.pos = { x: ex, y: ey, z: ez };
     cam.lookX = targetLookX; cam.lookY = targetLookY; cam.lookZ = targetLookZ;
   } else {
-    var posRate = wglExpRate(12, stepDt);
-    var lookRate = wglExpRate(14, stepDt);
+    var posRate = wglExpRate(16, stepDt);
+    var lookRate = wglExpRate(16, stepDt);
     var npx = cam.pos.x + (ex - cam.pos.x) * posRate;
     var npy = cam.pos.y + (ey - cam.pos.y) * posRate;
     var npz = cam.pos.z + (ez - cam.pos.z) * posRate;
@@ -2498,6 +2519,58 @@ function slidePigStep(p, wx, wz, speed, dt, clampFn) {
     p._stuckTimer = 0;
   }
   return { x: best.x, z: best.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.42 };
+}
+
+/* ==================== 5. RAYCAST CHẠM TƯỜNG ĐI THẲNG TỚI CHÂN TƯỜNG (WALL-TAP QĐ 268) ==================== */
+function pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, defaultFloorY, padArg, maxRayDist) {
+  if (!wallSpecs || !wallSpecs.length) return null;
+  var pad = (typeof padArg === 'number') ? padArg : 0.48;
+  var bestT = (typeof maxRayDist === 'number') ? maxRayDist : 48.0;
+  var bestHit = null;
+
+  for (var i = 0; i < wallSpecs.length; i++) {
+    var w = wallSpecs[i];
+    var t = -1, hx = 0, hy = 0, hz = 0, spanCoord = 0;
+    if (w.axis === 'x') {
+      if (Math.abs(dx) < 0.0005) continue;
+      t = (w.pos - ox) / dx;
+      if (t <= 0.25 || t >= bestT) continue;
+      hy = oy + dy * t;
+      hz = oz + dz * t;
+      if (hy < w.minY || hy > w.maxY || hz < w.minSpan || hz > w.maxSpan) continue;
+      var inX = (typeof w.inwardSign === 'number') ? w.inwardSign : (ox < w.pos ? -1 : 1);
+      hx = w.pos + inX * pad;
+      hz = Math.max(w.minSpan + pad, Math.min(w.maxSpan - pad, hz));
+      spanCoord = hz;
+    } else {
+      if (Math.abs(dz) < 0.0005) continue;
+      t = (w.pos - oz) / dz;
+      if (t <= 0.25 || t >= bestT) continue;
+      hx = ox + dx * t;
+      hy = oy + dy * t;
+      if (hy < w.minY || hy > w.maxY || hx < w.minSpan || hx > w.maxSpan) continue;
+      var inZ = (typeof w.inwardSign === 'number') ? w.inwardSign : (oz < w.pos ? -1 : 1);
+      hz = w.pos + inZ * pad;
+      hx = Math.max(w.minSpan + pad, Math.min(w.maxSpan - pad, hx));
+      spanCoord = hx;
+    }
+    if (typeof w.minClamp === 'number' || typeof w.maxClamp === 'number') {
+      var mn = (typeof w.minClamp === 'number') ? w.minClamp : -999;
+      var mx = (typeof w.maxClamp === 'number') ? w.maxClamp : 999;
+      if (w.axis === 'x') hz = Math.max(mn, Math.min(mx, hz));
+      else hx = Math.max(mn, Math.min(mx, hx));
+    }
+    bestT = t;
+    bestHit = {
+      kind: 'wall',
+      t: t,
+      x: hx,
+      y: (typeof w.floorY === 'number') ? w.floorY : (defaultFloorY || 0),
+      z: hz,
+      span: spanCoord
+    };
+  }
+  return bestHit;
 }
 `}},841,[]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildSaigonStreetBackdrop3dScript=function(){return String.raw`
@@ -4622,61 +4695,35 @@ function pickMarketTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Ghế đẩu inox
-  if (st.stools) {
-    var bestS = null, bestT = 999;
-    for (var i = 0; i < st.stools.length; i++) {
-      var sl = st.stools[i];
-      var ht = rayMarketSphere(ox, oy, oz, dx, dy, dz, sl.x, 0.32, sl.z, 0.55);
-      if (ht > 0 && ht < bestT) { bestT = ht; bestS = sl; }
-    }
-    if (bestS) return { kind: 'stool', stool: bestS, x: bestS.x, y: 0, z: bestS.z };
-  }
-
-  // 2. Các cụm sạp suốt 108m + ĐÚNG 2 LỐI RA (Z=0 & Z=108)
-  var spots = [
-    { cx: -19.0, cy: 1.0, cz:  7.8, r: 2.5, tgt: { kind: 'aodai',      x: -14.8, y: 0, z:  7.8 } },
-    { cx:  -7.4, cy: 1.0, cz:  6.5, r: 2.0, tgt: { kind: 'try_adidas', x:  -4.8, y: 0, z:  6.5 } },
-    { cx:   7.4, cy: 1.0, cz:  6.5, r: 2.0, tgt: { kind: 'try_nike',   x:   4.8, y: 0, z:  6.5 } },
-    { cx:  -7.4, cy: 0.9, cz: 12.4, r: 1.8, tgt: { kind: 'buy_shoes',  x:  -4.8, y: 0, z: 12.4 } },
-    { cx:   7.4, cy: 0.9, cz: 12.4, r: 1.8, tgt: { kind: 'buy_shoes',  x:   4.8, y: 0, z: 12.4 } },
-    { cx:  19.0, cy: 1.0, cz:  7.8, r: 2.5, tgt: { kind: 'buy_coffee', x:  14.8, y: 0, z:  7.8 } },
-    { cx:   0.0, cy: 0.9, cz: 21.3, r: 2.0, tgt: { kind: 'food',       x: -0.38, y: 0, z: 19.15, stoolId: 1, dish: 'banhcuon' } },
-    { cx:  11.6, cy: 0.9, cz: 20.4, r: 2.0, tgt: { kind: 'fruit',      x:  11.6, y: 0, z: 18.0 } },
-    { cx: -19.0, cy: 1.0, cz: 42.5, r: 2.5, tgt: { kind: 'buy_craft',  x: -14.8, y: 0, z: 42.5 } },
-    { cx:  19.0, cy: 1.0, cz: 42.5, r: 2.5, tgt: { kind: 'buy_coffee', x:  14.8, y: 0, z: 42.5 } },
-    { cx:  -9.0, cy: 0.9, cz: 62.5, r: 2.2, tgt: { kind: 'food',       x:  -5.4, y: 0, z: 62.5, stoolId: 4, dish: 'pho' } },
-    { cx:  -9.0, cy: 0.9, cz: 71.5, r: 2.2, tgt: { kind: 'food',       x:  -5.4, y: 0, z: 71.5, stoolId: 5, dish: 'bunbo' } },
-    { cx:   9.0, cy: 0.9, cz: 62.5, r: 2.2, tgt: { kind: 'food',       x:   5.4, y: 0, z: 62.5, stoolId: 6, dish: 'banhxeo' } },
-    { cx:   9.0, cy: 0.9, cz: 71.5, r: 2.2, tgt: { kind: 'food',       x:   5.4, y: 0, z: 71.5, stoolId: 7, dish: 'che' } },
-    { cx:  -8.5, cy: 1.0, cz: 88.0, r: 2.6, tgt: { kind: 'fruit',      x:  -8.5, y: 0, z: 82.5 } },
-    { cx:   8.5, cy: 1.0, cz: 88.0, r: 2.6, tgt: { kind: 'fruit',      x:   8.5, y: 0, z: 82.5 } },
-    { cx: -19.0, cy: 1.0, cz: 88.0, r: 2.4, tgt: { kind: 'buy_fresh',  x: -14.8, y: 0, z: 88.0 } },
-    { cx:  19.0, cy: 1.0, cz: 88.0, r: 2.4, tgt: { kind: 'buy_fresh',  x:  14.8, y: 0, z: 88.0 } },
-    // Chỉ 2 lối ra duy nhất: Lối Trước (Z = 0) & Lối Sau (Z = 108)
-    { cx:   0.0, cy: 1.6, cz:   0.1, r: 2.4, tgt: { kind: 'exit',      x:  0.0,  y: 0, z:   1.2 } },
-    { cx:   0.0, cy: 1.6, cz: 107.9, r: 2.4, tgt: { kind: 'exit',      x:  0.0,  y: 0, z: 106.8 } }
-  ];
-  var bestSpot = null, bestSpotT = 999;
-  for (var si = 0; si < spots.length; si++) {
-    var sp = spots[si];
-    var ts = rayMarketSphere(ox, oy, oz, dx, dy, dz, sp.cx, sp.cy, sp.cz, sp.r);
-    if (ts > 0 && ts < bestSpotT) { bestSpotT = ts; bestSpot = sp.tgt; }
-  }
-  if (bestSpot) return bestSpot;
-
-  // 3. Chạm sàn trong toàn đại sảnh 48m × 108m
+  // 1. Chạm sàn trong toàn đại sảnh 48m × 108m (Pure Sightseeing — QĐ 268)
+  var floorHit = null, floorT = 999;
   if (dy < -0.025) {
     var tFloor = -oy / dy;
     if (tFloor > 0.2 && tFloor < 48) {
       var fx = ox + dx * tFloor, fz = oz + dz * tFloor;
       if (fx >= -24.0 && fx <= 24.0 && fz >= 0.0 && fz <= 108.0) {
         var cl = clampMarketWalkPos(st, fx, fz);
-        return { kind: 'floor', x: cl.x, y: 0, z: cl.z };
+        floorT = tFloor;
+        floorHit = { kind: 'floor', x: cl.x, y: 0, z: cl.z };
       }
     }
   }
-  return null;
+
+  // 2. Chạm Tường / Gian Hàng Quanh Chợ (Wall-Tap QĐ 268)
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, [
+        { axis: 'x', pos: -24.0, minSpan: 0.0, maxSpan: 108.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: 1, minClamp: 0.8, maxClamp: 107.2 },
+        { axis: 'x', pos: 24.0, minSpan: 0.0, maxSpan: 108.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: -1, minClamp: 0.8, maxClamp: 107.2 },
+        { axis: 'z', pos: 0.0, minSpan: -24.0, maxSpan: 24.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: 1, minClamp: -23.0, maxClamp: 23.0 },
+        { axis: 'z', pos: 108.0, minSpan: -24.0, maxSpan: 24.0, minY: 0.0, maxY: 7.6, floorY: 0.0, inwardSign: -1, minClamp: -23.0, maxClamp: 23.0 }
+      ], 0.0, 0.85, 56)
+    : null;
+
+  if (wallHit && (!floorHit || wallHit.t < floorT)) {
+    var clW = clampMarketWalkPos(st, wallHit.x, wallHit.z);
+    return { kind: 'wall', x: clW.x, y: 0, z: clW.z };
+  }
+  return floorHit;
 }
 
 /* ==================== 3. RENDER WEBGL 3D CHỢ 48×108M + KHUÔN VIÊN XE CỘ DỌC SÔNG BẠCH ĐẰNG MỜ SƯƠNG ==================== */
@@ -5578,7 +5625,7 @@ function renderMarketTpsScene(ctx, cam, st, W, H) {
 }
 `}},844,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"NotreDameCathedralView",{enumerable:!0,get:function(){return u}}),r(_d[0]);var t=e(r(_d[1])),o=e(r(_d[2])),n=e(r(_d[3])),c=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[4])),l=r(_d[5]),s=r(_d[6]),d=r(_d[7]);const u=({onBack:e})=>{const t=()=>{c.impactAsync(c.ImpactFeedbackStyle.Light).catch(()=>{}),e()};return(0,d.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,d.jsx)(s.NotreDameCathedralBannerWebView,{active:!0,onExitToHub:t}),(0,d.jsx)(o.default,{style:f.floatingBackBtn,onPress:t,activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},accessibilityLabel:"Quay l\u1ea1i Kh\xe1m ph\xe1",children:(0,d.jsx)(l.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.6})})]})},f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#3A2D25'},floatingBackBtn:{position:'absolute',top:14,left:14,width:38,height:38,borderRadius:19,backgroundColor:'rgba(255, 251, 241, 0.88)',borderWidth:2.5,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20}})},845,[39,80,270,154,775,777,846,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"NotreDameCathedralBannerWebView",{enumerable:!0,get:function(){return s}});var t=r(_d[0]),n=(function(t){if(t&&t.__esModule)return t;var n={};return t&&Object.keys(t).forEach(function(e){if('default'!==e){var l=Object.getOwnPropertyDescriptor(t,e);Object.defineProperty(n,e,l.get?l:{enumerable:!0,get:function(){return t[e]}})}}),n.default=t,n})(r(_d[1])),e=r(_d[2]),l=r(_d[3]),c=r(_d[4]),o=r(_d[5]);const s=({active:s=!0,onExitCathedral:d,onExitToHub:u})=>{const p=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{p.current&&clearTimeout(p.current)},[]);const h=(0,t.useMemo)(()=>(0,l.buildCathedralWallArtScript)(),[]),f=(0,t.useMemo)(()=>(0,c.buildCathedralTps3dSceneScript)(),[]),x=(0,t.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var ctxPillBtn = document.getElementById('ctxPillBtn');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildCathedralProceduralTextures === 'function') {\n    buildCathedralProceduralTextures(wgl);\n  }\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createCathedralTpsState();\n  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.26, dist: 4.85, targetHeight: 0.72 });\n  var cathedralBounds = { minX: -15.2, maxX: 6.0, minZ: 0.0, maxZ: 24.4, maxY: 7.8 };\n  var currentAction = null;\n  var exitSent = false;\n\n  function syncContextPill() {\n    if (!ctxPillBtn) return;\n    var act = getCathedralContextAction(st);\n    currentAction = act;\n    if (act) {\n      if (ctxPillBtn.textContent !== act.label) ctxPillBtn.textContent = act.label;\n      ctxPillBtn.hidden = false;\n    } else {\n      ctxPillBtn.hidden = true;\n    }\n  }\n\n  function triggerContextAction(act) {\n    if (!act) return;\n    postRN({ type: 'HAPTIC_MEDIUM' });\n    if (act.id === 'light_candle') {\n      lightCathedralCandle(st);\n    } else if (act.id === 'pray_mary') {\n      prayCathedralMary(st);\n    } else if (act.id === 'inspect_organ') {\n      inspectCathedralOrgan(st);\n    } else if (act.id === 'ring_bell') {\n      ringCathedralBell(st);\n    } else if (act.id === 'dip_holy_water') {\n      dipCathedralHolyWater(st);\n    } else if (act.id === 'exit_cathedral') {\n      st.exiting = true;\n    }\n  }\n\n  if (ctxPillBtn) {\n    ctxPillBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      triggerContextAction(currentAction);\n    });\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickCathedralTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: st.pig.y >= 3.2 ? 4.0 : (hit.z >= 14.8 ? 0.45 : 0), z: hit.z };\n      }\n      if (target) {\n        planCathedralRealtimePath(st, target.x, target.y, target.z, target.pendingAction || null, target);\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: target.pendingAction ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepCathedralTps(st, dt);\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        postRN({ type: 'EXIT_CATHEDRAL' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderCathedralWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, cathedralBounds);\n        renderCathedralTpsScene(ctx, cam, st, W, H);\n      }\n      syncContextPill();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,o.jsx)(e.WebglTpsBannerShell,{title:"Nh\xe0 Th\u1edd \u0110\u1ee9c B\xe0 S\xe0i G\xf2n WebGL 3D",backgroundHex:"#2C1D16",active:s,wallArtScript:h,sceneScript:f,initScript:x,onPayload:t=>{if(t&&'EXIT_CATHEDRAL'===t.type){const t=d||u;t&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),p.current&&clearTimeout(p.current),p.current=setTimeout(()=>t(),120))}}})}},846,[39,775,837,847,848,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"NotreDameCathedralBannerWebView",{enumerable:!0,get:function(){return s}});var e=r(_d[0]),t=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){if('default'!==n){var c=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,c.get?c:{enumerable:!0,get:function(){return e[n]}})}}),t.default=e,t})(r(_d[1])),n=r(_d[2]),c=r(_d[3]),l=r(_d[4]),o=r(_d[5]);const s=({active:s=!0,onExitCathedral:d,onExitToHub:u})=>{const h=(0,e.useRef)(null);(0,e.useEffect)(()=>()=>{h.current&&clearTimeout(h.current)},[]);const p=(0,e.useMemo)(()=>(0,c.buildCathedralWallArtScript)(),[]),f=(0,e.useMemo)(()=>(0,l.buildCathedralTps3dSceneScript)(),[]),v=(0,e.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildCathedralProceduralTextures === 'function') {\n    buildCathedralProceduralTextures(wgl);\n  }\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createCathedralTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });\n  var cathedralBounds = { minX: -15.2, maxX: 6.0, minZ: 0.0, maxZ: 24.4, maxY: 7.8 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickCathedralTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: st.pig.y >= 3.2 ? 4.0 : (hit.z >= 14.8 ? 0.45 : 0), z: hit.z };\n      }\n      if (target) {\n        planCathedralRealtimePath(st, target.x, target.y, target.z, null, target);\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepCathedralTps(st, dt);\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderCathedralWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, cathedralBounds);\n        renderCathedralTpsScene(ctx, cam, st, W, H);\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,o.jsx)(n.WebglTpsBannerShell,{title:"Nh\xe0 Th\u1edd \u0110\u1ee9c B\xe0 S\xe0i G\xf2n WebGL 3D",backgroundHex:"#2C1D16",active:s,wallArtScript:p,sceneScript:f,initScript:v,onPayload:e=>{if(e&&'EXIT_CATHEDRAL'===e.type){const e=d||u;e&&(t.impactAsync(t.ImpactFeedbackStyle.Medium).catch(()=>{}),h.current&&clearTimeout(h.current),h.current=setTimeout(()=>e(),120))}}})}},846,[39,775,837,847,848,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildCathedralWallArtScript=function(){return String.raw`
 /* ==================== 1. BỘ SINH TEXTURE THỦ TỤC WEBGL 3D NHÀ THỜ ĐỨC BÀ (QĐ 250) ==================== */
 function cathSeedRng(seed) {
@@ -6596,43 +6643,9 @@ function pickCathedralTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Hotspots vật thể tương tác đặc trưng
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 2.1, 0.55, 1.4, 0.72) > 0) {
-    return { kind: 'hotspot', x: 1.45, y: 0.0, z: 1.4, pendingAction: 'dip_holy_water' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, -3.2, 1.05, 18.9, 0.85) > 0) {
-    return { kind: 'hotspot', x: -2.25, y: 0.45, z: 18.9, pendingAction: 'light_candle' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 3.2, 1.05, 18.9, 0.85) > 0) {
-    return { kind: 'hotspot', x: 2.25, y: 0.45, z: 18.9, pendingAction: 'light_candle' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 0, 2.0, 23.12, 1.35) > 0) {
-    return { kind: 'hotspot', x: 0, y: 0.45, z: 21.85, pendingAction: 'pray_mary' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, 0, 1.2, 20.65, 1.45) > 0) {
-    return { kind: 'hotspot', x: 0, y: 0.45, z: 19.35, pendingAction: 'pray_mary' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, -11.3, 5.6, 13.75, 2.45) > 0) {
-    return { kind: 'hotspot', x: -11.3, y: 4.0, z: 12.2, pendingAction: 'inspect_organ' };
-  }
-  if (cathRaySphereDist(ox, oy, oz, dx, dy, dz, -11.6, 6.1, 6.2, 1.55) > 0) {
-    return { kind: 'hotspot', x: -11.6, y: 4.0, z: 7.4, pendingAction: 'ring_bell' };
-  }
-
-  // Cửa gỗ lớn lối ra (Z = 0)
-  if (dz < -0.02) {
-    var td = (0.20 - oz) / dz;
-    if (td > 0.3 && td < 22) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 3.15 && Math.abs(ddx) <= 1.55) {
-        return { kind: 'hotspot', x: 0, y: 0, z: 0.72, pendingAction: 'exit_cathedral' };
-      }
-    }
-  }
-
-  // 2. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (rayRampQuad)
+  // 1. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (rayRampQuad)
+  var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
-    var bestRamp = null;
     for (var ri = 0; ri < CATHEDRAL_NAV_GRAPH.ramps.length; ri++) {
       var rmp = CATHEDRAL_NAV_GRAPH.ramps[ri];
       var rh = rayRampQuad(ox, oy, oz, dx, dy, dz, rmp);
@@ -6640,37 +6653,72 @@ function pickCathedralTarget3D(cam, st, sx, sy) {
         bestRamp = rh;
       }
     }
-    if (bestRamp) {
-      return { kind: 'stair', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, exactY: bestRamp.y, isRampTap: true };
-    }
   }
 
-  // 3. Bắn tia xuống 3 cao độ sàn: Gác Chuông (Y=4.0) -> Cung Thánh (Y=0.45) -> Thánh Đường (Y=0)
+  // 2. Bắn tia xuống 3 cao độ sàn: Gác Chuông (Y=4.0) -> Cung Thánh (Y=0.45) -> Thánh Đường (Y=0)
+  var floorHit = null, floorT = 999;
   if (dy < -0.02) {
     var t4 = (4.0 - oy) / dy;
     if (t4 > 0.2 && t4 < 34) {
       var x4 = ox + dx * t4, z4 = oz + dz * t4;
       var inStairHole = (x4 >= -7.55 && x4 <= -6.0 && z4 >= 7.9 && z4 <= 12.9);
       if (x4 >= -15.2 && x4 <= -6.0 && z4 >= 4.0 && z4 <= 14.8 && !inStairHole) {
-        return { kind: 'floor', x: x4, y: 4.0, z: z4 };
+        floorT = t4;
+        floorHit = { kind: 'floor', x: x4, y: 4.0, z: z4 };
       }
     }
-    var ts = (0.45 - oy) / dy;
-    if (ts > 0.2 && ts < 34) {
-      var xs = ox + dx * ts, zs = oz + dz * ts;
-      if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
-        return { kind: 'floor', x: xs, y: 0.45, z: zs };
+    if (!floorHit) {
+      var ts = (0.45 - oy) / dy;
+      if (ts > 0.2 && ts < 34) {
+        var xs = ox + dx * ts, zs = oz + dz * ts;
+        if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
+          floorT = ts;
+          floorHit = { kind: 'floor', x: xs, y: 0.45, z: zs };
+        }
       }
     }
-    var t0 = (0.0 - oy) / dy;
-    if (t0 > 0.2 && t0 < 36) {
-      var x0 = ox + dx * t0, z0 = oz + dz * t0;
-      if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
-        return { kind: 'floor', x: x0, y: 0.0, z: z0 };
+    if (!floorHit) {
+      var t0 = (0.0 - oy) / dy;
+      if (t0 > 0.2 && t0 < 36) {
+        var x0 = ox + dx * t0, z0 = oz + dz * t0;
+        if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
+          floorT = t0;
+          floorHit = { kind: 'floor', x: x0, y: 0.0, z: z0 };
+        }
       }
     }
   }
-  return null;
+
+  // 3. Chạm Bất Kỳ Bức Tường Thánh Đường / Gác Chuông (Wall-Tap QĐ 268)
+  var cathWalls = ((st.pig.y || 0) >= 3.0)
+    ? [
+        { axis: 'x', pos: -15.2, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: 4.4, maxClamp: 14.3 },
+        { axis: 'x', pos: -6.0, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: 4.4, maxClamp: 14.3 },
+        { axis: 'z', pos: 4.0, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: -14.7, maxClamp: -6.4 },
+        { axis: 'z', pos: 14.8, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: -14.7, maxClamp: -6.4 }
+      ]
+    : [
+        { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.5 },
+        { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 14.5 },
+        { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: -5.5, maxClamp: 5.5 },
+        { axis: 'z', pos: 24.4, minSpan: -5.5, maxSpan: 5.5, minY: 0.0, maxY: 7.8, floorY: 0.45, inwardSign: -1, minClamp: -5.0, maxClamp: 5.0 }
+      ];
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, cathWalls, 0.0, 0.55, 34)
+    : null;
+  if (wallHit && wallHit.z >= 14.8 && (st.pig.y || 0) < 3.0) {
+    wallHit.y = 0.45;
+  }
+
+  var best = floorHit, bestT = floorT;
+  if (bestRamp && bestRamp.t < bestT) {
+    bestT = bestRamp.t;
+    best = { kind: 'stair', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, exactY: bestRamp.y, isRampTap: true };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 /* ==================== 4. RENDER WEBGL 3D TOÀN CẢNH NHÀ THỜ ĐỨC BÀ HỢP NHẤT (QĐ 250) ==================== */
@@ -7055,7 +7103,7 @@ function renderCathedralTpsScene(ctx, cam, st, W, H) {
 }
 `}},848,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PagodaTempleView",{enumerable:!0,get:function(){return u}}),r(_d[0]);var t=e(r(_d[1])),o=e(r(_d[2])),n=e(r(_d[3])),c=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[4])),l=r(_d[5]),s=r(_d[6]),d=r(_d[7]);const u=({onBack:e})=>{const t=()=>{c.impactAsync(c.ImpactFeedbackStyle.Light).catch(()=>{}),e()};return(0,d.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,d.jsx)(s.PagodaTempleBannerWebView,{active:!0,onExitToHub:t}),(0,d.jsx)(o.default,{style:f.floatingBackBtn,onPress:t,activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},accessibilityLabel:"Quay l\u1ea1i Kh\xe1m ph\xe1",children:(0,d.jsx)(l.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.6})})]})},f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#3A2D25'},floatingBackBtn:{position:'absolute',top:14,left:14,width:38,height:38,borderRadius:19,backgroundColor:'rgba(255, 251, 241, 0.88)',borderWidth:2.5,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20}})},849,[39,80,270,154,775,777,850,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PagodaTempleBannerWebView",{enumerable:!0,get:function(){return c}});var n=r(_d[0]),e=(function(n){if(n&&n.__esModule)return n;var e={};return n&&Object.keys(n).forEach(function(t){if('default'!==t){var o=Object.getOwnPropertyDescriptor(n,t);Object.defineProperty(e,t,o.get?o:{enumerable:!0,get:function(){return n[t]}})}}),e.default=n,e})(r(_d[1])),t=r(_d[2]),o=r(_d[3]),l=r(_d[4]),s=r(_d[5]);const c=({active:c=!0,onExitToHub:u,onExitPagoda:d})=>{const p=(0,n.useRef)(null);(0,n.useEffect)(()=>()=>{p.current&&clearTimeout(p.current)},[]);const f=(0,n.useMemo)(()=>(0,o.buildPagodaWallArtScript)(),[]),h=(0,n.useMemo)(()=>(0,l.buildPagodaTps3dSceneScript)(),[]),v=(0,n.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var pillBtn = document.getElementById('ctxPillBtn');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildPagodaProceduralTextures === 'function') {\n    buildPagodaProceduralTextures(wgl);\n  }\n\n  // ==================== \xc2M THANH PH\xd2NG CH\xd9A 0-CDN WEB AUDIO (Q\u0110 267) ====================\n  function createPagodaAudioEngine() {\n    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);\n    var ac = null, master = null, droneGain = null;\n    var muted = false, unlocked = false, lastBeat = -1, lastBellAt = 0;\n\n    function ensureCtx() {\n      if (!AC || muted) return null;\n      if (!ac) {\n        try {\n          ac = new AC();\n          master = ac.createGain();\n          master.gain.value = 0.24;\n          master.connect(ac.destination);\n          // H\u1ee3p \xe2m thi\u1ec1n tr\u1ea7m \u1ea5m ph\xf2ng ch\xf9a (110Hz A2 + 165Hz E3 qua Lowpass 240Hz)\n          var lp = ac.createBiquadFilter();\n          lp.type = 'lowpass'; lp.frequency.value = 240;\n          droneGain = ac.createGain();\n          droneGain.gain.value = 0.045;\n          lp.connect(droneGain); droneGain.connect(master);\n          var o1 = ac.createOscillator(), o2 = ac.createOscillator();\n          o1.type = 'sine'; o1.frequency.value = 110;\n          o2.type = 'triangle'; o2.frequency.value = 164.81;\n          o1.connect(lp); o2.connect(lp);\n          o1.start(); o2.start();\n        } catch (_e) { ac = null; }\n      }\n      if (ac && ac.state === 'suspended') {\n        try { ac.resume(); } catch (_e) {}\n      }\n      return ac;\n    }\n\n    function playWoodenFish() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      // Ti\u1ebfng m\xf5 g\u1ed7 tr\u1ea7m tr\xf2n (580Hz -> 410Hz + h\xe0i b\u1eadc hai 1120Hz)\n      var o = a.createOscillator(), g = a.createGain();\n      o.type = 'triangle';\n      o.frequency.setValueAtTime(610, now);\n      o.frequency.exponentialRampToValueAtTime(420, now + 0.085);\n      g.gain.setValueAtTime(0.001, now);\n      g.gain.linearRampToValueAtTime(0.18, now + 0.006);\n      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);\n      o.connect(g); g.connect(master);\n      o.start(now); o.stop(now + 0.15);\n    }\n\n    function playTempleChime() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      var freqs = [1480, 2960, 4420];\n      for (var i = 0; i < freqs.length; i++) {\n        var o = a.createOscillator(), g = a.createGain();\n        o.type = 'sine';\n        o.frequency.setValueAtTime(freqs[i], now);\n        var amp = i === 0 ? 0.11 : (i === 1 ? 0.045 : 0.02);\n        g.gain.setValueAtTime(0.0001, now);\n        g.gain.linearRampToValueAtTime(amp, now + 0.012);\n        g.gain.exponentialRampToValueAtTime(0.0001, now + (2.4 - i * 0.45));\n        o.connect(g); g.connect(master);\n        o.start(now); o.stop(now + 2.5);\n      }\n    }\n\n    function playGreatBell() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      // \u0110\u1ea1i H\u1ed3ng Chung c\u1ed5 5 h\u1ecda \xe2m \u0111\u1ed3ng ng\xe2n vang 6.5s\n      var partials = [[110, 0.24, 6.4], [218, 0.13, 5.1], [329, 0.08, 3.8], [472, 0.045, 2.7], [660, 0.025, 1.9]];\n      for (var i = 0; i < partials.length; i++) {\n        var o = a.createOscillator(), g = a.createGain();\n        o.type = 'sine';\n        o.frequency.setValueAtTime(partials[i][0], now);\n        g.gain.setValueAtTime(0.0001, now);\n        g.gain.linearRampToValueAtTime(partials[i][1], now + 0.025);\n        g.gain.exponentialRampToValueAtTime(0.0001, now + partials[i][2]);\n        o.connect(g); g.connect(master);\n        o.start(now); o.stop(now + partials[i][2] + 0.1);\n      }\n    }\n\n    function unlock() {\n      unlocked = true;\n      if (!muted) ensureCtx();\n    }\n\n    function setMuted(m) {\n      muted = !!m;\n      if (ac) {\n        try {\n          if (muted && ac.state === 'running') ac.suspend();\n          else if (!muted && unlocked && ac.state === 'suspended') ac.resume();\n        } catch (_e) {}\n      } else if (!muted && unlocked) {\n        ensureCtx();\n      }\n    }\n\n    function tick(st) {\n      if (!unlocked || muted || window.__isActive === false) return;\n      if (st.soundEvent === 'bell') {\n        st.soundEvent = null;\n        playGreatBell();\n        lastBellAt = st.t;\n      } else if (st.soundEvent === 'chime') {\n        st.soundEvent = null;\n        playTempleChime();\n      }\n      if (st.chantBeat !== lastBeat) {\n        lastBeat = st.chantBeat;\n        // Ti\u1ebfng m\xf5 g\u1ed7 r\xf5 nh\u1ea5t trong \u0110\u1ea1i H\xf9ng B\u1ea3o \u0110i\u1ec7n, d\u1ecbu h\u01a1n \u1edf Ti\u1ec1n \u0110\u01b0\u1eddng & Thi\u1ec1n Tr\xe0\n        if (master) master.gain.value = (st.zone === 'main_hall') ? 0.28 : 0.15;\n        playWoodenFish();\n        if (lastBeat > 0 && lastBeat % 8 === 0) playTempleChime();\n        if (st.t - lastBellAt > 28.0) { lastBellAt = st.t; playGreatBell(); }\n      }\n    }\n\n    function pause() {\n      if (ac && ac.state === 'running') { try { ac.suspend(); } catch (_e) {} }\n    }\n\n    return {\n      unlock: unlock, setMuted: setMuted, isMuted: function() { return muted; },\n      playWoodenFish: playWoodenFish, playTempleChime: playTempleChime, playGreatBell: playGreatBell,\n      tick: tick, pause: pause\n    };\n  }\n\n  var pagodaAudio = createPagodaAudioEngine();\n  var audioBtn = document.createElement('button');\n  audioBtn.id = 'pagodaAudioBtn';\n  audioBtn.textContent = '\ud83d\udd0a';\n  audioBtn.setAttribute('aria-label', 'B\u1eadt t\u1eaft \xe2m thanh ph\xf2ng ch\xf9a');\n  audioBtn.style.cssText = 'position:fixed;top:14px;right:14px;z-index:20;width:42px;height:42px;border-radius:14px;border:3px solid #2B2118;background:#FFFBF1;color:#2B2118;font-size:18px;font-weight:900;box-shadow:0 3px 0 #2B2118;cursor:pointer;display:flex;align-items:center;justify-content:center;';\n  audioBtn.addEventListener('click', function(e) {\n    e.stopPropagation();\n    pagodaAudio.unlock();\n    pagodaAudio.setMuted(!pagodaAudio.isMuted());\n    audioBtn.textContent = pagodaAudio.isMuted() ? '\ud83d\udd07' : '\ud83d\udd0a';\n    if (!pagodaAudio.isMuted()) pagodaAudio.playTempleChime();\n  });\n  document.body.appendChild(audioBtn);\n\n  function unlockOnGesture() { pagodaAudio.unlock(); }\n  cv.addEventListener('pointerdown', unlockOnGesture, { passive: true });\n  cv.addEventListener('touchstart', unlockOnGesture, { passive: true });\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createPagodaTpsState();\n  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.26, dist: 4.75, targetHeight: 0.72 });\n  var fallbackBounds = { minX: -10.5, maxX: 16.8, minZ: 0.0, maxZ: 44.5, maxY: 9.0 };\n  var currentActionId = null;\n  var exitSent = false;\n\n  function updateContextPill() {\n    if (!pillBtn) return;\n    var p = st.pig;\n    var actId = null;\n    var label = '';\n    var bg = '#F4B93B';\n    var fg = '#2B2118';\n\n    if (p.chanting) {\n      actId = 'offer_incense';\n      label = '\ud83d\ude4f Ch\u1eafp tay ni\u1ec7m Ph\u1eadt & D\xe2ng h\u01b0\u01a1ng';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (p.seated) {\n      actId = 'sip_tea';\n      label = '\ud83c\udf75 Nh\xe2m nhi tr\xe0 sen n\xf3ng';\n    } else if (st.zone === 'main_hall' && p.z >= 31.6 && p.z <= 37.0 && Math.abs(p.x) <= 3.6) {\n      actId = 'offer_incense';\n      label = '\ud83d\ude4f Th\u1eafp Nhang \u0110\u1ea1i L\u01b0 H\u01b0\u01a1ng C\xfang Ph\u1eadt';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (st.zone === 'main_hall' && p.z >= 22.0 && p.z < 31.6 && Math.abs(p.x) <= 3.2) {\n      actId = 'join_chant';\n      label = '\ud83d\udcff Qu\u1ef3 T\u1ee5ng Kinh C\xf9ng 12 S\u01b0 Th\u1ea7y';\n      bg = '#B45309'; fg = '#FEF08A';\n    } else if (st.zone === 'garden' && p.z >= 5.2 && p.z <= 9.2 && Math.abs(p.x) <= 2.4) {\n      actId = 'offer_incense';\n      label = '\ud83d\ude4f Th\u1eafp Nhang B\xe1i Ph\u1eadt Di L\u1eb7c';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (st.zone === 'bell_tea' && p.x >= 7.2 && p.x <= 11.4 && p.z >= 8.4 && p.z <= 13.8) {\n      actId = 'ring_bell';\n      label = '\ud83d\udd14 Th\u1ec9nh \u0110\u1ea1i H\u1ed3ng Chung';\n      bg = '#991B1B'; fg = '#FDE047';\n    } else if (st.zone === 'bell_tea' && p.x >= 11.2 && p.x <= 16.2 && p.z >= 7.2 && p.z <= 12.0) {\n      actId = 'sit_tea';\n      label = '\ud83c\udf75 Ng\u1ed3i th\u01b0\u1edfng Thi\u1ec1n Tr\xe0';\n    } else if (st.zone === 'garden' && p.z <= 2.3 && Math.abs(p.x) <= 2.4 && p.y < 0.25) {\n      actId = 'exit_pagoda';\n      label = '\ud83d\udeaa Ra l\u1ea1i \u0110\u1ea1i L\u1ed9 S\xe0i G\xf2n';\n    }\n\n    currentActionId = actId;\n    if (actId) {\n      pillBtn.textContent = label;\n      pillBtn.style.background = bg;\n      pillBtn.style.color = fg;\n      pillBtn.hidden = false;\n    } else {\n      pillBtn.hidden = true;\n    }\n  }\n\n  if (pillBtn) {\n    pillBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      pagodaAudio.unlock();\n      if (!currentActionId) return;\n      postRN({ type: 'HAPTIC_MEDIUM' });\n      runPagodaContextAction(st, currentActionId);\n      pagodaAudio.tick(st);\n    });\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      pagodaAudio.unlock();\n      var target = wgl ? pickPagodaTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: getPagodaSurfaceY(hit.x, hit.z, st.pig.y), z: hit.z, pendingAction: null };\n      }\n      if (target) {\n        planPagodaRealtimePath(st, target.x, target.y, target.z, target.pendingAction);\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: target.pendingAction ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepPagodaTps(st, dt);\n      pagodaAudio.tick(st);\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        pagodaAudio.pause();\n        postRN({ type: 'EXIT_PAGODA' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderPagodaWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, fallbackBounds);\n        renderPagodaTpsScene(ctx, cam, st, W, H);\n      }\n      updateContextPill();\n    } else {\n      pagodaAudio.pause();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,s.jsx)(t.WebglTpsBannerShell,{title:"Ng\xf4i Ch\xf9a C\u1ed5 K\xednh & V\u01b0\u1eddn Ch\xf9a WebGL 3D",backgroundHex:"#4A2418",active:c,wallArtScript:f,sceneScript:h,initScript:v,onPayload:n=>{if(n&&'EXIT_PAGODA'===n.type){const n=d||u;n&&(e.impactAsync(e.ImpactFeedbackStyle.Medium).catch(()=>{}),p.current&&clearTimeout(p.current),p.current=setTimeout(()=>n(),120))}}})}},850,[39,775,837,851,852,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PagodaTempleBannerWebView",{enumerable:!0,get:function(){return c}});var n=r(_d[0]),e=(function(n){if(n&&n.__esModule)return n;var e={};return n&&Object.keys(n).forEach(function(t){if('default'!==t){var o=Object.getOwnPropertyDescriptor(n,t);Object.defineProperty(e,t,o.get?o:{enumerable:!0,get:function(){return n[t]}})}}),e.default=n,e})(r(_d[1])),t=r(_d[2]),o=r(_d[3]),l=r(_d[4]),s=r(_d[5]);const c=({active:c=!0,onExitToHub:u,onExitPagoda:d})=>{const p=(0,n.useRef)(null);(0,n.useEffect)(()=>()=>{p.current&&clearTimeout(p.current)},[]);const f=(0,n.useMemo)(()=>(0,o.buildPagodaWallArtScript)(),[]),h=(0,n.useMemo)(()=>(0,l.buildPagodaTps3dSceneScript)(),[]),v=(0,n.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildPagodaProceduralTextures === 'function') {\n    buildPagodaProceduralTextures(wgl);\n  }\n\n  // ==================== \xc2M THANH PH\xd2NG CH\xd9A 0-CDN WEB AUDIO (Q\u0110 267) ====================\n  function createPagodaAudioEngine() {\n    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);\n    var ac = null, master = null, droneGain = null;\n    var muted = false, unlocked = false, lastBeat = -1, lastBellAt = 0;\n\n    function ensureCtx() {\n      if (!AC || muted) return null;\n      if (!ac) {\n        try {\n          ac = new AC();\n          master = ac.createGain();\n          master.gain.value = 0.24;\n          master.connect(ac.destination);\n          // H\u1ee3p \xe2m thi\u1ec1n tr\u1ea7m \u1ea5m ph\xf2ng ch\xf9a (110Hz A2 + 165Hz E3 qua Lowpass 240Hz)\n          var lp = ac.createBiquadFilter();\n          lp.type = 'lowpass'; lp.frequency.value = 240;\n          droneGain = ac.createGain();\n          droneGain.gain.value = 0.045;\n          lp.connect(droneGain); droneGain.connect(master);\n          var o1 = ac.createOscillator(), o2 = ac.createOscillator();\n          o1.type = 'sine'; o1.frequency.value = 110;\n          o2.type = 'triangle'; o2.frequency.value = 164.81;\n          o1.connect(lp); o2.connect(lp);\n          o1.start(); o2.start();\n        } catch (_e) { ac = null; }\n      }\n      if (ac && ac.state === 'suspended') {\n        try { ac.resume(); } catch (_e) {}\n      }\n      return ac;\n    }\n\n    function playWoodenFish() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      // Ti\u1ebfng m\xf5 g\u1ed7 tr\u1ea7m tr\xf2n (580Hz -> 410Hz + h\xe0i b\u1eadc hai 1120Hz)\n      var o = a.createOscillator(), g = a.createGain();\n      o.type = 'triangle';\n      o.frequency.setValueAtTime(610, now);\n      o.frequency.exponentialRampToValueAtTime(420, now + 0.085);\n      g.gain.setValueAtTime(0.001, now);\n      g.gain.linearRampToValueAtTime(0.18, now + 0.006);\n      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);\n      o.connect(g); g.connect(master);\n      o.start(now); o.stop(now + 0.15);\n    }\n\n    function playTempleChime() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      var freqs = [1480, 2960, 4420];\n      for (var i = 0; i < freqs.length; i++) {\n        var o = a.createOscillator(), g = a.createGain();\n        o.type = 'sine';\n        o.frequency.setValueAtTime(freqs[i], now);\n        var amp = i === 0 ? 0.11 : (i === 1 ? 0.045 : 0.02);\n        g.gain.setValueAtTime(0.0001, now);\n        g.gain.linearRampToValueAtTime(amp, now + 0.012);\n        g.gain.exponentialRampToValueAtTime(0.0001, now + (2.4 - i * 0.45));\n        o.connect(g); g.connect(master);\n        o.start(now); o.stop(now + 2.5);\n      }\n    }\n\n    function playGreatBell() {\n      var a = ensureCtx(); if (!a || !master) return;\n      var now = a.currentTime;\n      // \u0110\u1ea1i H\u1ed3ng Chung c\u1ed5 5 h\u1ecda \xe2m \u0111\u1ed3ng ng\xe2n vang 6.5s\n      var partials = [[110, 0.24, 6.4], [218, 0.13, 5.1], [329, 0.08, 3.8], [472, 0.045, 2.7], [660, 0.025, 1.9]];\n      for (var i = 0; i < partials.length; i++) {\n        var o = a.createOscillator(), g = a.createGain();\n        o.type = 'sine';\n        o.frequency.setValueAtTime(partials[i][0], now);\n        g.gain.setValueAtTime(0.0001, now);\n        g.gain.linearRampToValueAtTime(partials[i][1], now + 0.025);\n        g.gain.exponentialRampToValueAtTime(0.0001, now + partials[i][2]);\n        o.connect(g); g.connect(master);\n        o.start(now); o.stop(now + partials[i][2] + 0.1);\n      }\n    }\n\n    function unlock() {\n      unlocked = true;\n      if (!muted) ensureCtx();\n    }\n\n    function setMuted(m) {\n      muted = !!m;\n      if (ac) {\n        try {\n          if (muted && ac.state === 'running') ac.suspend();\n          else if (!muted && unlocked && ac.state === 'suspended') ac.resume();\n        } catch (_e) {}\n      } else if (!muted && unlocked) {\n        ensureCtx();\n      }\n    }\n\n    function tick(st) {\n      if (!unlocked || muted || window.__isActive === false) return;\n      if (st.soundEvent === 'bell') {\n        st.soundEvent = null;\n        playGreatBell();\n        lastBellAt = st.t;\n      } else if (st.soundEvent === 'chime') {\n        st.soundEvent = null;\n        playTempleChime();\n      }\n      if (st.chantBeat !== lastBeat) {\n        lastBeat = st.chantBeat;\n        // Ti\u1ebfng m\xf5 g\u1ed7 r\xf5 nh\u1ea5t trong \u0110\u1ea1i H\xf9ng B\u1ea3o \u0110i\u1ec7n, d\u1ecbu h\u01a1n \u1edf Ti\u1ec1n \u0110\u01b0\u1eddng & Thi\u1ec1n Tr\xe0\n        if (master) master.gain.value = (st.zone === 'main_hall') ? 0.28 : 0.15;\n        playWoodenFish();\n        if (lastBeat > 0 && lastBeat % 8 === 0) playTempleChime();\n        if (st.t - lastBellAt > 28.0) { lastBellAt = st.t; playGreatBell(); }\n      }\n    }\n\n    function pause() {\n      if (ac && ac.state === 'running') { try { ac.suspend(); } catch (_e) {} }\n    }\n\n    return {\n      unlock: unlock, setMuted: setMuted, isMuted: function() { return muted; },\n      playWoodenFish: playWoodenFish, playTempleChime: playTempleChime, playGreatBell: playGreatBell,\n      tick: tick, pause: pause\n    };\n  }\n\n  var pagodaAudio = createPagodaAudioEngine();\n  var audioBtn = document.createElement('button');\n  audioBtn.id = 'pagodaAudioBtn';\n  audioBtn.textContent = '\ud83d\udd0a';\n  audioBtn.setAttribute('aria-label', 'B\u1eadt t\u1eaft \xe2m thanh ph\xf2ng ch\xf9a');\n  audioBtn.style.cssText = 'position:fixed;top:14px;right:14px;z-index:20;width:42px;height:42px;border-radius:14px;border:3px solid #2B2118;background:#FFFBF1;color:#2B2118;font-size:18px;font-weight:900;box-shadow:0 3px 0 #2B2118;cursor:pointer;display:flex;align-items:center;justify-content:center;';\n  audioBtn.addEventListener('click', function(e) {\n    e.stopPropagation();\n    pagodaAudio.unlock();\n    pagodaAudio.setMuted(!pagodaAudio.isMuted());\n    audioBtn.textContent = pagodaAudio.isMuted() ? '\ud83d\udd07' : '\ud83d\udd0a';\n    if (!pagodaAudio.isMuted()) pagodaAudio.playTempleChime();\n  });\n  document.body.appendChild(audioBtn);\n\n  function unlockOnGesture() { pagodaAudio.unlock(); }\n  cv.addEventListener('pointerdown', unlockOnGesture, { passive: true });\n  cv.addEventListener('touchstart', unlockOnGesture, { passive: true });\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createPagodaTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });\n  var fallbackBounds = { minX: -10.5, maxX: 16.8, minZ: 0.0, maxZ: 44.5, maxY: 9.0 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      pagodaAudio.unlock();\n      var target = wgl ? pickPagodaTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: getPagodaSurfaceY(hit.x, hit.z, st.pig.y), z: hit.z };\n      }\n      if (target) {\n        planPagodaRealtimePath(st, target.x, target.y, target.z, null);\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepPagodaTps(st, dt);\n      pagodaAudio.tick(st);\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderPagodaWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, fallbackBounds);\n        renderPagodaTpsScene(ctx, cam, st, W, H);\n      }\n    } else {\n      pagodaAudio.pause();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,s.jsx)(t.WebglTpsBannerShell,{title:"Ng\xf4i Ch\xf9a C\u1ed5 K\xednh & V\u01b0\u1eddn Ch\xf9a WebGL 3D",backgroundHex:"#4A2418",active:c,wallArtScript:f,sceneScript:h,initScript:v,onPayload:n=>{if(n&&'EXIT_PAGODA'===n.type){const n=d||u;n&&(e.impactAsync(e.ImpactFeedbackStyle.Medium).catch(()=>{}),p.current&&clearTimeout(p.current),p.current=setTimeout(()=>n(),120))}}})}},850,[39,775,837,851,852,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildPagodaWallArtScript=function(){return String.raw`
 /* ==================== 1. BỘ SINH TEXTURE THỦ TỤC WEBGL 3D NGÔI CHÙA CỔ KÍNH ==================== */
 function makePagodaSeedRng(seed) {
@@ -8238,46 +8286,17 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Vật thể tương tác (Đại Lư Hương Chánh Điện, Bát Hương Tiền Đường, Bồ Đoàn Tụng Kinh, Đại Hồng Chung, Bàn Trà, Tam Quan)
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 1.45, 34.80, 1.15) > 0) {
-    return { kind: 'action', x: 0.0, y: 0.48, z: 33.1, pendingAction: 'offer_incense' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 1.05, 7.55, 0.85) > 0) {
-    return { kind: 'action', x: 0.0, y: 0.0, z: 6.35, pendingAction: 'offer_incense' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 0.0, 0.72, 27.8, 0.78) > 0) {
-    return { kind: 'action', x: 0.0, y: 0.48, z: 27.8, pendingAction: 'join_chant' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 9.2, 1.65, 11.4, 1.15) > 0) {
-    return { kind: 'action', x: 9.2, y: 0.36, z: 9.35, pendingAction: 'ring_bell' };
-  }
-  if (pagodaRaySphere(ox, oy, oz, dx, dy, dz, 13.8, 0.72, 9.6, 0.85) > 0 ||
-      pagodaRaySphere(ox, oy, oz, dx, dy, dz, 12.55, 0.55, 9.6, 0.65) > 0) {
-    return { kind: 'action', x: 12.55, y: 0.36, z: 9.6, pendingAction: 'sit_tea' };
-  }
-  if (dz < -0.02) {
-    var td = (0.15 - oz) / dz;
-    if (td > 0.3 && td < 20) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 2.95 && Math.abs(ddx) <= 1.75) {
-        return { kind: 'exit', x: 0.0, y: 0.0, z: 1.15, pendingAction: 'exit_pagoda' };
-      }
-    }
-  }
-
-  // 2. Raycast 3 cụm Bậc Đá (rayRampQuad)
+  // 1. Raycast 3 cụm Bậc Đá (rayRampQuad)
+  var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
-    var bestRamp = null;
     for (var ri = 0; ri < PAGODA_NAV_GRAPH.ramps.length; ri++) {
       var rh = rayRampQuad(ox, oy, oz, dx, dy, dz, PAGODA_NAV_GRAPH.ramps[ri]);
       if (rh && (!bestRamp || rh.t < bestRamp.t)) bestRamp = rh;
     }
-    if (bestRamp) {
-      return { kind: 'ramp', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, pendingAction: null };
-    }
   }
 
-  // 3. Sàn đa cao độ (Y = 0.48 -> Y = 0.36 -> Y = 0.00)
+  // 2. Sàn đa cao độ (Y = 0.48 -> Y = 0.36 -> Y = 0.00)
+  var floorHit = null, floorT = 999;
   if (dy < -0.025) {
     var tMain = (0.48 - oy) / dy;
     if (tMain > 0.2 && tMain < 46) {
@@ -8285,24 +8304,59 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
       var inVest = (xm >= -5.8 && xm <= 5.8 && zm >= 14.8 && zm <= 17.6);
       var inWide = (xm >= -10.5 && xm <= 10.5 && zm >= 17.6 && zm <= 44.5);
       var inCorr = (xm >= 5.8 && xm <= 8.6 && zm >= 15.2 && zm <= 17.6);
-      if (inVest || inWide || inCorr) return { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
-    }
-    var tBell = (0.36 - oy) / dy;
-    if (tBell > 0.2 && tBell < 32) {
-      var xb = ox + dx * tBell, zb = oz + dz * tBell;
-      if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
-        return { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
+      if (inVest || inWide || inCorr) {
+        floorT = tMain;
+        floorHit = { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
       }
     }
-    var tGar = (0.0 - oy) / dy;
-    if (tGar > 0.2 && tGar < 32) {
-      var xg = ox + dx * tGar, zg = oz + dz * tGar;
-      if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
-        return { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
+    if (!floorHit) {
+      var tBell = (0.36 - oy) / dy;
+      if (tBell > 0.2 && tBell < 32) {
+        var xb = ox + dx * tBell, zb = oz + dz * tBell;
+        if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
+          floorT = tBell;
+          floorHit = { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
+        }
+      }
+    }
+    if (!floorHit) {
+      var tGar = (0.0 - oy) / dy;
+      if (tGar > 0.2 && tGar < 32) {
+        var xg = ox + dx * tGar, zg = oz + dz * tGar;
+        if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
+          floorT = tGar;
+          floorHit = { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
+        }
       }
     }
   }
-  return null;
+
+  // 3. Chạm Bất Kỳ Bức Tường Chùa (Tiền Đường, Hiên Chuông-Trà, Đại Hùng Bảo Điện — Wall-Tap QĐ 268)
+  var pagodaWalls = [
+    { axis: 'x', pos: -7.2, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.2 },
+    { axis: 'x', pos: 6.2, minSpan: 0.0, maxSpan: 5.6, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 5.5 },
+    { axis: 'z', pos: 0.0, minSpan: -7.2, maxSpan: 6.2, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: -6.6, maxClamp: 5.6 },
+    { axis: 'x', pos: 16.8, minSpan: 5.6, maxSpan: 14.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.0, maxClamp: 14.2 },
+    { axis: 'z', pos: 5.6, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: 1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'z', pos: 14.8, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'x', pos: -10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: 1, minClamp: 18.0, maxClamp: 43.8 },
+    { axis: 'x', pos: 10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: 18.0, maxClamp: 43.8 },
+    { axis: 'z', pos: 44.5, minSpan: -10.5, maxSpan: 10.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: -9.8, maxClamp: 9.8 },
+    { axis: 'x', pos: -5.8, minSpan: 14.8, maxSpan: 17.6, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: 1, minClamp: 15.0, maxClamp: 17.4 }
+  ];
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, pagodaWalls, 0.0, 0.55, 46)
+    : null;
+
+  var best = floorHit, bestT = floorT;
+  if (bestRamp && bestRamp.t < bestT) {
+    bestT = bestRamp.t;
+    best = { kind: 'ramp', x: bestRamp.x, y: bestRamp.y, z: bestRamp.z, pendingAction: null };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z, pendingAction: null };
+  }
+  return best;
 }
 
 /* ==================== 3. 6 CUSTOM SCULPTED WEBGL VBO MESHES CỔ TỰ (QĐ 267) ==================== */
@@ -8955,7 +9009,7 @@ function renderPagodaTpsScene(ctx, cam, st, W, H) {
 }
 `}},852,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PhoRestaurantView",{enumerable:!0,get:function(){return l}}),r(_d[0]),r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),n=e(r(_d[4])),c=r(_d[5]),u=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[6])),s=r(_d[7]),d=r(_d[8]);const l=({onBack:e})=>(0,d.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,d.jsx)(s.PhoRestaurantBannerWebView,{onExitPho:e}),(0,d.jsx)(o.default,{style:f.backButton,onPress:()=>{u.impactAsync(u.ImpactFeedbackStyle.Light).catch(()=>{}),e()},activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},children:(0,d.jsx)(c.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.8})})]}),f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#2B2118'},backButton:{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:14,backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20}})},853,[39,29,80,270,154,777,775,854,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PhoRestaurantBannerWebView",{enumerable:!0,get:function(){return d}});var n=r(_d[0]),t=(function(n){if(n&&n.__esModule)return n;var t={};return n&&Object.keys(n).forEach(function(e){if('default'!==e){var o=Object.getOwnPropertyDescriptor(n,e);Object.defineProperty(t,e,o.get?o:{enumerable:!0,get:function(){return n[e]}})}}),t.default=n,t})(r(_d[1])),e=r(_d[2]),o=r(_d[3]),l=r(_d[4]),c=r(_d[5]);const d=({onExitPho:d})=>{const s=(0,n.useRef)(null);(0,n.useEffect)(()=>()=>{s.current&&clearTimeout(s.current)},[]);const u=(0,n.useMemo)(()=>(0,l.buildPhoVnWallArtScript)(),[]),p=(0,n.useMemo)(()=>(0,o.buildPhoTps3dSceneScript)(),[]),w=(0,n.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var pillBtn = document.getElementById('ctxPillBtn');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildPhoProceduralTextures === 'function') buildPhoProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var world = createPhoTpsWorld();\n  var cam = createTpsCamera({ yaw: 0.06, pitch: -0.32, dist: 4.7, targetHeight: 0.72 });\n  var phoBounds = { minX: -6.0, maxX: 6.0, minZ: 0.0, maxZ: 14.8, maxY: 3.85 };\n  var currentAction = null;\n  var lastPillKey = '';\n  var exitSent = false;\n  var keys = {};\n\n  function syncCtxPill() {\n    if (!pillBtn) return;\n    var act = getPhoContextAction(world);\n    currentAction = act;\n    var key = act ? (act.id + ':' + act.label) : '';\n    if (key === lastPillKey) return;\n    lastPillKey = key;\n    if (!act) {\n      pillBtn.hidden = true;\n      pillBtn.textContent = '';\n    } else {\n      pillBtn.hidden = false;\n      pillBtn.textContent = act.label;\n    }\n  }\n\n  if (pillBtn) {\n    pillBtn.addEventListener('pointerdown', function(e) { e.stopPropagation(); });\n    pillBtn.addEventListener('touchstart', function(e) { e.stopPropagation(); }, { passive: true });\n    pillBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      if (!currentAction) return;\n      postRN({ type: 'HAPTIC_MEDIUM' });\n      if (currentAction.id === 'exit_pho') {\n        world.exiting = true;\n        return;\n      }\n      if (currentAction.id === 'waiting_pho' || currentAction.id === 'eating_now') return;\n      triggerPhoAction(world, currentAction.id, currentAction.seatRef);\n    });\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickPhoTarget3D(cam, world, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, z: hit.z, seatRef: null, actionTag: null };\n      }\n      if (target) {\n        planPhoRealtimePath(world, target.x, target.z, target.seatRef || null, target.actionTag || null);\n        world.ripples.push({ x: target.x, z: target.z, t: 0 });\n        world.targetMarker = { x: target.x, z: target.z, ttl: 0.9 };\n        postRN({ type: target.kind === 'seat' ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  window.addEventListener('keydown', function(e) { keys[String(e.key || '').toLowerCase()] = true; });\n  window.addEventListener('keyup', function(e) { keys[String(e.key || '').toLowerCase()] = false; });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      var fwd = (keys['w'] || keys['arrowup'] ? 1 : 0) - (keys['s'] || keys['arrowdown'] ? 1 : 0);\n      var strafe = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);\n      if (fwd !== 0 || strafe !== 0) {\n        if (world.pig.seated) {\n          planPhoRealtimePath(world, world.pig.x, world.pig.z, null, null);\n        }\n        var strafeSign = wgl ? -1 : 1;\n        var mx = Math.sin(cam.yaw) * fwd + Math.cos(cam.yaw) * strafe * strafeSign;\n        var mz = Math.cos(cam.yaw) * fwd - Math.sin(cam.yaw) * strafe * strafeSign;\n        var ml = Math.hypot(mx, mz) || 1;\n        var cl = clampPigWorldPos(world, world.pig.x + (mx / ml) * 3.5 * dt, world.pig.z + (mz / ml) * 3.5 * dt);\n        world.pig.x = cl.x; world.pig.z = cl.z;\n        world.pig.tx = cl.x; world.pig.tz = cl.z;\n        world.pig.waypoints = [];\n        world.pig.yaw = Math.atan2(mx, mz);\n        world.pig.walking = true;\n      }\n\n      stepPhoTpsWorld(world, dt);\n      if (world.exiting && !exitSent && world.exitFade >= 0.85) {\n        exitSent = true;\n        postRN({ type: 'EXIT_PHO' });\n      }\n\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderPhoWebglScene(wgl, cam, world, W, H);\n      } else {\n        ctx.imageSmoothingEnabled = false;\n        ctx.setTransform(1, 0, 0, 1, 0, 0);\n        ctx.clearRect(0, 0, W, H);\n        updateTpsCamera(cam, world.pig.x, world.pig.seated ? 0.38 : 0, world.pig.z, W, H, phoBounds);\n        renderPhoTps3D(ctx, cam, world);\n      }\n      syncCtxPill();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,c.jsx)(e.WebglTpsBannerShell,{title:"Qu\xe1n Ph\u1edf C\u1ed5 Truy\u1ec1n WebGL 3D",backgroundHex:"#2B2118",wallArtScript:u,sceneScript:p,initScript:w,onPayload:n=>{n&&'EXIT_PHO'===n.type&&d&&(t.impactAsync(t.ImpactFeedbackStyle.Medium).catch(()=>{}),s.current&&clearTimeout(s.current),s.current=setTimeout(()=>d(),120))}})}},854,[39,775,837,855,856,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PhoRestaurantBannerWebView",{enumerable:!0,get:function(){return c}});var e=r(_d[0]),n=(function(e){if(e&&e.__esModule)return e;var n={};return e&&Object.keys(e).forEach(function(t){if('default'!==t){var o=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(n,t,o.get?o:{enumerable:!0,get:function(){return e[t]}})}}),n.default=e,n})(r(_d[1])),t=r(_d[2]),o=r(_d[3]),l=r(_d[4]),s=r(_d[5]);const c=({onExitPho:c})=>{const d=(0,e.useRef)(null);(0,e.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const w=(0,e.useMemo)(()=>(0,l.buildPhoVnWallArtScript)(),[]),u=(0,e.useMemo)(()=>(0,o.buildPhoTps3dSceneScript)(),[]),p=(0,e.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildPhoProceduralTextures === 'function') buildPhoProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var world = createPhoTpsWorld();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });\n  var phoBounds = { minX: -6.0, maxX: 6.0, minZ: 0.0, maxZ: 14.8, maxY: 3.85 };\n  var keys = {};\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickPhoTarget3D(cam, world, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, z: hit.z };\n      }\n      if (target) {\n        planPhoRealtimePath(world, target.x, target.z, null, null);\n        world.ripples.push({ x: target.x, z: target.z, t: 0 });\n        world.targetMarker = { x: target.x, z: target.z, ttl: 0.9 };\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  window.addEventListener('keydown', function(e) { keys[String(e.key || '').toLowerCase()] = true; });\n  window.addEventListener('keyup', function(e) { keys[String(e.key || '').toLowerCase()] = false; });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      var fwd = (keys['w'] || keys['arrowup'] ? 1 : 0) - (keys['s'] || keys['arrowdown'] ? 1 : 0);\n      var strafe = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);\n      if (fwd !== 0 || strafe !== 0) {\n        var strafeSign = wgl ? -1 : 1;\n        var mx = Math.sin(cam.yaw) * fwd + Math.cos(cam.yaw) * strafe * strafeSign;\n        var mz = Math.cos(cam.yaw) * fwd - Math.sin(cam.yaw) * strafe * strafeSign;\n        var ml = Math.hypot(mx, mz) || 1;\n        var cl = clampPigWorldPos(world, world.pig.x + (mx / ml) * 3.5 * dt, world.pig.z + (mz / ml) * 3.5 * dt);\n        world.pig.x = cl.x; world.pig.z = cl.z;\n        world.pig.tx = cl.x; world.pig.tz = cl.z;\n        world.pig.waypoints = [];\n        world.pig.yaw = Math.atan2(mx, mz);\n        world.pig.walking = true;\n      }\n\n      stepPhoTpsWorld(world, dt);\n\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderPhoWebglScene(wgl, cam, world, W, H);\n      } else {\n        ctx.imageSmoothingEnabled = false;\n        ctx.setTransform(1, 0, 0, 1, 0, 0);\n        ctx.clearRect(0, 0, W, H);\n        updateTpsCamera(cam, world.pig.x, 0, world.pig.z, W, H, phoBounds);\n        renderPhoTps3D(ctx, cam, world);\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,s.jsx)(t.WebglTpsBannerShell,{title:"Qu\xe1n Ph\u1edf C\u1ed5 Truy\u1ec1n WebGL 3D",backgroundHex:"#2B2118",wallArtScript:w,sceneScript:u,initScript:p,onPayload:e=>{e&&'EXIT_PHO'===e.type&&c&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>c(),120))}})}},854,[39,775,837,855,856,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildPhoTps3dSceneScript=function(){return String.raw`
 /* ==================== 0. CẤU HÌNH ĐIỀU HƯỚNG NỘI THẤT KÍN 100% (PHO_NAV_CONFIG) ==================== */
 var PHO_NAV_CONFIG = {
@@ -9453,76 +9507,47 @@ function pickPhoTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Raycast 12 ghế ngồi tương tác
-  var bestSeat = null, bestSeatT = 999;
-  for (var ti = 0; ti < st.tables.length; ti++) {
-    var tb = st.tables[ti];
-    for (var si = 0; si < tb.seats.length; si++) {
-      var se = tb.seats[si];
-      if (!se.occupant || se.occupant === 'PIG') {
-        var ht = phoRaySphereDist(ox, oy, oz, dx, dy, dz, se.x, 0.38, se.z, 0.56);
-        if (ht > 0 && ht < bestSeatT) {
-          bestSeatT = ht;
-          bestSeat = { table: tb, seat: se };
-        }
-      }
-    }
-  }
-  if (bestSeat) {
-    return { kind: 'seat', x: bestSeat.seat.x, z: bestSeat.seat.z, seatRef: bestSeat, actionTag: 'sit_seat' };
-  }
-
-  // 1b. Raycast 6 bàn gỗ lim -> chọn ghế trống của bàn đó
-  var bestTable = null, bestTbT = 999;
-  for (var t2 = 0; t2 < st.tables.length; t2++) {
-    var tbl = st.tables[t2];
-    var htb = phoRaySphereDist(ox, oy, oz, dx, dy, dz, tbl.x, 0.58, tbl.z, 0.88);
-    if (htb > 0 && htb < bestTbT) {
-      for (var s2 = 0; s2 < tbl.seats.length; s2++) {
-        if (!tbl.seats[s2].occupant) {
-          bestTbT = htb;
-          bestTable = { table: tbl, seat: tbl.seats[s2] };
-          break;
-        }
-      }
-    }
-  }
-  if (bestTable) {
-    return { kind: 'seat', x: bestTable.seat.x, z: bestTable.seat.z, seatRef: bestTable, actionTag: 'sit_seat' };
-  }
-
-  // 2. Raycast Quầy Bếp Lửa Mở (Z ∈ [9.85, 11.6], X ∈ [-5.8, 1.8])
-  if (Math.abs(dz) > 0.02) {
-    var tk = (10.6 - oz) / dz;
-    if (tk > 0.3 && tk < 22) {
-      var kx = ox + dx * tk, ky = oy + dy * tk;
-      if (kx >= -5.6 && kx <= 1.75 && ky >= 0 && ky <= 2.1) {
-        return { kind: 'kitchen', x: Math.max(-4.5, Math.min(1.4, kx)), z: 12.1, seatRef: null, actionTag: 'watch_chef' };
-      }
-    }
-  }
-
-  // 3. Raycast Cửa Gỗ 2 Cánh (Z = 0, |X| <= 1.45, Y ∈ [0, 2.55])
-  if (dz < -0.02) {
-    var td = (0.08 - oz) / dz;
-    if (td > 0.3 && td < 20) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (Math.abs(ddx) <= 1.45 && ddy >= 0 && ddy <= 2.55) {
-        return { kind: 'exit', x: 0, z: 0.85, seatRef: null, actionTag: 'exit_pho' };
-      }
-    }
-  }
-
-  // 4. Raycast Mặt Sàn (Y = 0)
+  // 1. Raycast Mặt Sàn (Y = 0) & Tường / Quầy Bếp (Wall-Tap QĐ 268 — Pure Sightseeing)
+  var bestFloor = null, bestFloorT = 999;
   if (dy < -0.02) {
     var tf = -oy / dy;
     if (tf > 0.2 && tf < 32) {
-      var fx = Math.max(-5.25, Math.min(5.25, ox + dx * tf));
-      var fz = Math.max(0.7, Math.min(14.1, oz + dz * tf));
-      return { kind: 'floor', x: fx, z: fz, seatRef: null, actionTag: null };
+      var fx = ox + dx * tf, fz = oz + dz * tf;
+      if (fx >= -5.9 && fx <= 5.9 && fz >= 0.1 && fz <= 14.7) {
+        bestFloorT = tf;
+        bestFloor = {
+          kind: 'floor',
+          x: Math.max(-5.25, Math.min(5.25, fx)),
+          y: 0,
+          z: Math.max(0.7, Math.min(14.1, fz)),
+          seatRef: null,
+          actionTag: null
+        };
+      }
     }
   }
-  return null;
+
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, [
+        { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 3.85, inwardSign: 1, minClamp: 0.7, maxClamp: 14.1 },
+        { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 3.85, inwardSign: -1, minClamp: 0.7, maxClamp: 14.1 },
+        { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 3.85, inwardSign: 1, minClamp: -5.25, maxClamp: 5.25 },
+        { axis: 'z', pos: 14.8, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 3.85, inwardSign: -1, minClamp: -5.25, maxClamp: 5.25 },
+        { axis: 'z', pos: 10.6, minSpan: -6.0, maxSpan: 1.8, minY: 0.0, maxY: 1.85, minClamp: -5.25, maxClamp: 1.8 }
+      ], 0.0, 0.75, 32)
+    : null;
+
+  if (wallHit && (!bestFloor || wallHit.t < bestFloorT)) {
+    return {
+      kind: 'wall',
+      x: Math.max(-5.25, Math.min(5.25, wallHit.x)),
+      y: 0,
+      z: Math.max(0.7, Math.min(14.1, wallHit.z)),
+      seatRef: null,
+      actionTag: null
+    };
+  }
+  return bestFloor;
 }
 
 /* ==================== 3. VẼ WEBGL 3D QUÁN PHỞ CỔ TRUYỀN 1990S (CHẾ ĐỘ A KÍN 100%, QĐ 250) ==================== */
@@ -9621,7 +9646,7 @@ function renderPhoWebglScene(wgl, cam, st, W, H) {
 
   // A0. Ngoại cảnh mặt phố đồng bộ Tab Banner Khám phá (Đại lộ 2 làn xe chạy + Sông Bạch Đằng + Skyline 3 sắc)
   if (typeof drawSaigonStreetBackdrop3D === 'function') {
-    drawSaigonStreetBackdrop3D(wgl, w, w.traffic, {
+    drawSaigonStreetBackdrop3D(wgl, st, st.traffic, {
       centerX: 0.0,
       frontZ: 0.0,
       width: 58,
@@ -10675,7 +10700,7 @@ function drawPhoVnCultureWalls3D(ctx, cam, t) {
 }
 `}},856,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"CafeTpsView",{enumerable:!0,get:function(){return l}}),r(_d[0]),r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),n=e(r(_d[4])),c=r(_d[5]),s=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[6])),u=r(_d[7]),d=r(_d[8]);const l=({onBack:e,onOpenChat:t})=>(0,d.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,d.jsx)(u.CafeTpsBannerWebView,{onExitCafe:e,onOpenChat:t}),(0,d.jsx)(o.default,{style:f.backButton,onPress:()=>{s.impactAsync(s.ImpactFeedbackStyle.Light).catch(()=>{}),e()},activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},children:(0,d.jsx)(c.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.8})})]}),f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#364627'},backButton:{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:14,backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20}})},857,[39,29,80,270,154,777,775,858,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"CafeTpsBannerWebView",{enumerable:!0,get:function(){return p}});var e=r(_d[0]),t=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){if('default'!==n){var s=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,s.get?s:{enumerable:!0,get:function(){return e[n]}})}}),t.default=e,t})(r(_d[1])),n=r(_d[2]),s=r(_d[3]),c=r(_d[4]),o=r(_d[5]),l=r(_d[6]);const p=({onExitCafe:p,onOpenChat:u})=>{const d=(0,e.useRef)(null);(0,e.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const f=(0,e.useMemo)(()=>(s.buildCafeWebgl3dEngineScript,(0,c.buildCafeVnWallArtScript)()),[]),h=(0,e.useMemo)(()=>(0,o.buildCafeTps3dSceneScript)(),[]),x=(0,e.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createCafeWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildCafeProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createCafeTpsState();\n  st.onRequestOpenChat = function() {\n    postRN({ type: 'HAPTIC_MEDIUM' });\n    postRN({ type: 'OPEN_AI_CHAT' });\n  };\n  var cam = createTpsCamera({ yaw: 0.08, pitch: -0.32, dist: 4.85, targetHeight: 0.72 });\n  var cafeBounds = { minX: -7.0, maxX: 7.0, minZ: 0.0, maxZ: 16.2, maxY: 6.9 };\n  var exitSent = false;\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickCafeTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        if (target.kind === 'chair' && target.chair) {\n          planCafeRealtimePath(st, target.x, target.y, target.z, target.chair.id, null);\n          st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_MEDIUM' });\n        } else if (target.kind === 'bar') {\n          planCafeRealtimePath(st, target.x, 0, target.z, -1, 'order_bar');\n          st.ripples.push({ x: target.x, y: 0, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_LIGHT' });\n        } else if (target.kind === 'exit') {\n          planCafeRealtimePath(st, target.x, 0, target.z, -1, 'exit_cafe');\n          st.ripples.push({ x: target.x, y: 0, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_LIGHT' });\n        } else {\n          planCafeRealtimePath(st, target.x, target.y, target.z, -1, null);\n          st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n          postRN({ type: 'HAPTIC_LIGHT' });\n        }\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepCafeTps(st, dt);\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        postRN({ type: 'EXIT_CAFE' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderCafeWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, 0, st.pig.z, W, H, cafeBounds);\n        renderCafeTpsScene(ctx, cam, st, W, H);\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,l.jsx)(n.WebglTpsBannerShell,{title:"Qu\xe1n C\xe0 Ph\xea S\xe0i G\xf2n 2 T\u1ea7ng WebGL 3D",backgroundHex:"#2D3522",wallArtScript:f,sceneScript:h,initScript:x,onPayload:e=>{e&&('EXIT_CAFE'===e.type&&p?(t.impactAsync(t.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>p(),120)):'OPEN_AI_CHAT'===e.type&&u&&(t.impactAsync(t.ImpactFeedbackStyle.Medium).catch(()=>{}),u()))}})}},858,[39,775,837,859,860,861,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"CafeTpsBannerWebView",{enumerable:!0,get:function(){return l}});var e=r(_d[0]),n=(function(e){if(e&&e.__esModule)return e;var n={};return e&&Object.keys(e).forEach(function(t){if('default'!==t){var c=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(n,t,c.get?c:{enumerable:!0,get:function(){return e[t]}})}}),n.default=e,n})(r(_d[1])),t=r(_d[2]),c=r(_d[3]),s=r(_d[4]),o=r(_d[5]),u=r(_d[6]);const l=({onExitCafe:l,onOpenChat:p})=>{const d=(0,e.useRef)(null);(0,e.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const f=(0,e.useMemo)(()=>(c.buildCafeWebgl3dEngineScript,(0,s.buildCafeVnWallArtScript)()),[]),h=(0,e.useMemo)(()=>(0,o.buildCafeTps3dSceneScript)(),[]),v=(0,e.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createCafeWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildCafeProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createCafeTpsState();\n  st.onRequestOpenChat = function() {\n    postRN({ type: 'HAPTIC_MEDIUM' });\n    postRN({ type: 'OPEN_AI_CHAT' });\n  };\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });\n  var cafeBounds = { minX: -7.0, maxX: 7.0, minZ: 0.0, maxZ: 16.2, maxY: 6.9 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickCafeTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        planCafeRealtimePath(st, target.x, target.y || 0, target.z, -1, null);\n        st.ripples.push({ x: target.x, y: target.y || 0, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepCafeTps(st, dt);\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderCafeWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, 0, st.pig.z, W, H, cafeBounds);\n        renderCafeTpsScene(ctx, cam, st, W, H);\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,u.jsx)(t.WebglTpsBannerShell,{title:"Qu\xe1n C\xe0 Ph\xea S\xe0i G\xf2n 2 T\u1ea7ng WebGL 3D",backgroundHex:"#2D3522",wallArtScript:f,sceneScript:h,initScript:v,onPayload:e=>{e&&('EXIT_CAFE'===e.type&&l?(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>l(),120)):'OPEN_AI_CHAT'===e.type&&p&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),p()))}})}},858,[39,775,837,859,860,861,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildCafeWebgl3dEngineScript=function(){return(0,n.buildPixelWebgl3dEngineScript)()};var n=r(d[0])},859,[839]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildCafeVnWallArtScript=function(){return String.raw`
 /* ==================== 1. BỘ SINH TEXTURE THỦ TỤC QUÁN CÀ PHÊ SÀI GÒN CHO WEBGL 3D ==================== */
@@ -12042,77 +12067,63 @@ function pickCafeTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Chạm Heo AI trên Tầng 2 -> đi tới ngồi & mở Chat
-  var aiHit = raySphereDist(ox, oy, oz, dx, dy, dz, st.aiCoachPig.x, st.aiCoachPig.y + 0.45, st.aiCoachPig.z, 0.72);
-  if (aiHit > 0) {
-    var aiChair = st.chairs[st.chairs.length - 1];
-    return { kind: 'chair', chair: aiChair, x: aiChair.x, y: aiChair.floorY, z: aiChair.z };
-  }
-
-  // 2. Chạm vào BẤT KỲ Ghế nào -> đi bộ real-time tới & ngồi
-  var bestChair = null, bestChairT = 999;
-  for (var i = 0; i < st.chairs.length; i++) {
-    var ch = st.chairs[i];
-    var ht = raySphereDist(ox, oy, oz, dx, dy, dz, ch.x, ch.floorY + 0.35, ch.z, 0.62);
-    if (ht > 0 && ht < bestChairT) {
-      bestChairT = ht; bestChair = ch;
-    }
-  }
-  if (bestChair) {
-    return { kind: 'chair', chair: bestChair, x: bestChair.x, y: bestChair.floorY, z: bestChair.z };
-  }
-
-  // 3. Chạm Quầy Bartender Tầng 1
-  if (dx > 0.02) {
-    var tb = (3.25 - ox) / dx;
-    if (tb > 0.3 && tb < 20) {
-      var by = oy + dy * tb, bz = oz + dz * tb;
-      if (by >= 0 && by <= 1.35 && bz >= 4.2 && bz <= 9.6) {
-        return { kind: 'bar', x: 2.65, y: 0, z: Math.max(4.4, Math.min(9.3, bz)) };
-      }
-    }
-  }
-
-  // 4. Chạm Cửa Chính Tầng 1 -> bước ra Đại lộ Sài Gòn
-  if (dz < -0.02) {
-    var td = (0.25 - oz) / dz;
-    if (td > 0.3 && td < 20) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 2.75 && Math.abs(ddx) <= 1.25) {
-        return { kind: 'exit', x: 0, y: 0, z: 0.72 };
-      }
-    }
-  }
-
-  // 4b. Chạm trực tiếp vào Cầu Thang Gỗ 14 Bậc (rayRampQuad)
+  // 1. Cầu Thang Gỗ 14 Bậc (rayRampQuad)
+  var stairHit = null;
   if (typeof rayRampQuad === 'function') {
-    var stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
+    stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -5.4, maxX: -3.0, zStart: 9.6, zEnd: 14.4, yStart: 0, yEnd: 3.4
     });
-    if (stairHit) {
-      return { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
+  }
+
+  // 2. Sàn Tầng 2 hoặc Sàn Tầng 1 (0 Ban công)
+  var floorHit = null, floorT = 999;
+  if (dy < -0.025) {
+    if (oy >= 2.2) {
+      var t2 = (3.4 - oy) / dy;
+      if (t2 > 0.2 && t2 < 26) {
+        var x2 = ox + dx * t2, z2 = oz + dz * t2;
+        var inStairHole = (x2 >= -5.4 && x2 <= -3.0 && z2 >= 9.5 && z2 <= 14.35);
+        if (x2 >= -6.8 && x2 <= 6.8 && z2 >= 0.4 && z2 <= 16.0 && !inStairHole) {
+          floorT = t2;
+          floorHit = { kind: 'floor', x: x2, y: 3.4, z: z2 };
+        }
+      }
+    }
+    if (!floorHit) {
+      var t1 = (0 - oy) / dy;
+      if (t1 > 0.2 && t1 < 30) {
+        var x1 = ox + dx * t1, z1 = oz + dz * t1;
+        if (x1 >= -6.8 && x1 <= 6.8 && z1 >= 0.4 && z1 <= 16.0) {
+          floorT = t1;
+          floorHit = { kind: 'floor', x: x1, y: 0, z: z1 };
+        }
+      }
     }
   }
 
-  // 5. Chạm vào Sàn Tầng 2 hoặc Sàn Tầng 1 (0 Ban công)
-  if (dy < -0.025) {
-    var t2 = (3.4 - oy) / dy;
-    if (t2 > 0.2 && t2 < 26) {
-      var x2 = ox + dx * t2, z2 = oz + dz * t2;
-      var inStairHole = (x2 >= -5.4 && x2 <= -3.0 && z2 >= 9.5 && z2 <= 14.35);
-      if (x2 >= -6.8 && x2 <= 6.8 && z2 >= 0.4 && z2 <= 16.0 && !inStairHole) {
-        return { kind: 'floor', x: x2, y: 3.4, z: z2 };
-      }
-    }
-    var t1 = (0 - oy) / dy;
-    if (t1 > 0.2 && t1 < 30) {
-      var x1 = ox + dx * t1, z1 = oz + dz * t1;
-      if (x1 >= -6.8 && x1 <= 6.8 && z1 >= 0.4 && z1 <= 16.0) {
-        return { kind: 'floor', x: x1, y: 0, z: z1 };
-      }
-    }
+  // 3. Chạm Bất Kỳ Bức Tường Quán -> đi tới chân tường đó (Wall-Tap QĐ 268)
+  var wallFloorY = oy >= 2.2 ? 3.4 : 0.0;
+  var wMinY = oy >= 2.2 ? 3.4 : 0.0;
+  var wMaxY = oy >= 2.2 ? 6.8 : 3.35;
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, [
+        { axis: 'x', pos: -7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: 0.5, maxClamp: 15.6 },
+        { axis: 'x', pos: 7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: 0.5, maxClamp: 15.6 },
+        { axis: 'z', pos: 0.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: -6.5, maxClamp: 6.5 },
+        { axis: 'z', pos: 16.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: -6.5, maxClamp: 6.5 },
+        { axis: 'x', pos: -3.0, minSpan: 9.6, maxSpan: 14.4, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: 9.6, maxClamp: 14.4 }
+      ], wallFloorY, 0.55, 30)
+    : null;
+
+  var best = floorHit, bestT = floorT;
+  if (stairHit && stairHit.t < bestT) {
+    bestT = stairHit.t;
+    best = { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
   }
-  return null;
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 /* ==================== 4. ĐỒ HỌA NỘI THẤT CHI TIẾT: CÂY NOEL 3D, XE MÁY CỔ, TỦ SÁCH, ĐỒNG HỒ, SOFA & SÔNG BẠCH ĐẰNG ==================== */
@@ -12712,7 +12723,7 @@ function renderCafeTpsScene(ctx, cam, st, W, H) {
 }
 `}},861,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"AdidasStoreView",{enumerable:!0,get:function(){return l}}),r(_d[0]),r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),n=e(r(_d[4])),d=r(_d[5]),c=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[6])),s=r(_d[7]),u=r(_d[8]);const l=({onBack:e})=>(0,u.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,u.jsx)(s.AdidasStoreBannerWebView,{onExitAdidas:e}),(0,u.jsx)(o.default,{style:f.backButton,onPress:()=>{c.impactAsync(c.ImpactFeedbackStyle.Light).catch(()=>{}),e()},activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},children:(0,u.jsx)(d.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.8})})]}),f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#181B22'},backButton:{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:14,backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20}})},862,[39,29,80,270,154,777,775,863,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"AdidasStoreBannerWebView",{enumerable:!0,get:function(){return c}});var t=r(_d[0]),n=(function(t){if(t&&t.__esModule)return t;var n={};return t&&Object.keys(t).forEach(function(e){if('default'!==e){var s=Object.getOwnPropertyDescriptor(t,e);Object.defineProperty(n,e,s.get?s:{enumerable:!0,get:function(){return t[e]}})}}),n.default=t,n})(r(_d[1])),e=r(_d[2]),s=r(_d[3]),o=r(_d[4]),l=r(_d[5]);const c=({onExitAdidas:c})=>{const d=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const p=(0,t.useMemo)(()=>(0,s.buildAdidasWallArtScript)(),[]),u=(0,t.useMemo)(()=>(0,o.buildAdidasTps3dSceneScript)(),[]),h=(0,t.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var ctxPillBtn = document.getElementById('ctxPillBtn');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildAdidasProceduralTextures === 'function') {\n    buildAdidasProceduralTextures(wgl);\n  }\n\n  // HUD g\u1ecdn n\u1ed5i g\xf3c tr\xean ph\u1ea3i ch\u1ec9 hi\u1ec7n khi v\xe0o S\xe2n S\xfat B\xf3ng ho\u1eb7c v\u1eeba th\u1eed \u0111\u1ed3\n  var hudEl = document.createElement('div');\n  hudEl.style.cssText = 'position:fixed;top:52px;right:14px;z-index:16;pointer-events:none;background:#FFFBF1;color:#2B2118;border:3px solid #2B2118;border-radius:14px;padding:6px 12px;font:900 13px/1.2 -apple-system,sans-serif;box-shadow:0 3px 0 #2B2118;';\n  hudEl.hidden = true;\n  document.body.appendChild(hudEl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createAdidasTpsState();\n  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.30, dist: 4.85, targetHeight: 0.72 });\n  var adidasBounds = { minX: -10.0, maxX: 14.0, minZ: 0.0, maxZ: 24.0, maxY: 7.80 };\n  var currentAction = null;\n  var exitSent = false;\n\n  function toggleOutfit(ofKey, toast) {\n    st.pig.outfit = (st.pig.outfit === ofKey) ? 'none' : ofKey;\n    st.pig.wearingJacket = (st.pig.outfit === 'adidas_jacket');\n    st.actionFlashText = st.pig.outfit === ofKey ? toast : '\ud83d\udc55 \u0110\xc3 C\u1edeI TRANG PH\u1ee4C';\n    st.actionFlashUntil = st.t + 2.6;\n  }\n\n  function runContextAction(act) {\n    if (!act) return;\n    postRN({ type: 'HAPTIC_MEDIUM' });\n    if (act.id === 'kick_shoot') {\n      if (st.kickGame && st.kickGame.active) {\n        if (typeof triggerAdidasGoalKick === 'function') triggerAdidasGoalKick(st, null);\n      } else {\n        planAdidasRealtimePath(st, 10.0, 0, 17.8, 'kick_spot');\n        st.ripples.push({ x: 10.0, y: 0, z: 17.8, t: 0 });\n      }\n    } else if (act.id === 'try_jacket') {\n      toggleOutfit('adidas_jacket', '\ud83e\udde5 M\u1eb6C \xc1O KHO\xc1C 3 S\u1eccC');\n      planAdidasRealtimePath(st, 11.8, 0, 9.8, null);\n      st.ripples.push({ x: 11.8, y: 0, z: 9.8, t: 0 });\n    } else if (act.id === 'try_polo') {\n      toggleOutfit('adidas_polo', '\ud83d\udc54 M\u1eb6C \xc1O POLO C\u1ed4 B\u1eba 3 S\u1eccC');\n      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });\n    } else if (act.id === 'try_jogger') {\n      toggleOutfit('adidas_jogger', '\ud83d\udc56 M\u1eb6C QU\u1ea6N JOGGER + SAMBA');\n      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });\n    } else if (act.id === 'try_kit') {\n      toggleOutfit('adidas_kit', '\u26bd M\u1eb6C \xc1O \u0110\u1ea4U #10');\n      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });\n    } else if (act.id === 'maker_custom') {\n      st.pig.customBadge = 'VIP-10';\n      st.pig.outfit = 'adidas_kit';\n      st.actionFlashText = '\ud83c\udfa8 MAKER LAB \xb7 \xc9P NHI\u1ec6T S\u1ed0 10!';\n      st.actionFlashUntil = st.t + 2.8;\n      st.ripples.push({ x: 1.0, y: 0, z: 19.7, t: 0 });\n    } else if (act.id === 'sale_deal') {\n      st.pig.boughtSamba = true;\n      st.pig.outfit = (st.pig.y || 0) >= 1.9 ? 'adidas_polo' : 'adidas_jacket';\n      st.actionFlashText = '\ud83c\udff7\ufe0f S\u0102N DEAL SALE -50% \xb7 NH\u1eacN T\xdaI 3 S\u1eccC!';\n      st.actionFlashUntil = st.t + 3.2;\n      st.ripples.push({ x: st.pig.x, y: st.pig.y || 0, z: st.pig.z, t: 0 });\n    } else if (act.id === 'buy_bag') {\n      st.pig.boughtSamba = true;\n      st.actionFlashText = '\ud83d\udecd\ufe0f CHECKOUT POS \xb7 NH\u1eacN T\xdaI 3 S\u1eccC!';\n      st.actionFlashUntil = st.t + 3.0;\n      st.ripples.push({ x: st.pig.x, y: st.pig.y || 0, z: st.pig.z, t: 0 });\n    } else if (act.id === 'inspect_shoes') {\n      st.actionFlashText = '\ud83d\udc5f SAMBA OG \xb7 ADILETTE \xb7 ULTRABOOST';\n      st.actionFlashUntil = st.t + 2.6;\n      st.ripples.push({ x: st.pig.x, y: 0, z: st.pig.z, t: 0 });\n    } else if (act.id === 'exit_adidas') {\n      if (!st.exiting) st.exiting = true;\n    }\n  }\n\n  if (ctxPillBtn) {\n    ctxPillBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      runContextAction(currentAction);\n    });\n  }\n\n  function syncContextPill() {\n    if (!ctxPillBtn) return;\n    currentAction = getAdidasContextAction(st);\n    if (currentAction && !st.exiting) {\n      if (ctxPillBtn.textContent !== currentAction.label) {\n        ctxPillBtn.textContent = currentAction.label;\n      }\n      ctxPillBtn.hidden = false;\n    } else {\n      ctxPillBtn.hidden = true;\n    }\n    var showKickHud = st.kickGame && st.kickGame.active;\n    var showFlash = st.actionFlashUntil > st.t && st.actionFlashText;\n    if (showKickHud) {\n      var arrowPct = Math.round(((st.kickGame.aimAngle + 0.46) / 0.92) * 100);\n      var txt = '\u26bd B\xc0N TH\u1eaeNG: ' + st.kickGame.goals + ' \xb7 CHU\u1ed6I: ' + st.kickGame.streak + ' | H\u01af\u1edaNG: ' + arrowPct + '%';\n      if (hudEl.textContent !== txt) hudEl.textContent = txt;\n      hudEl.hidden = false;\n    } else if (showFlash) {\n      if (hudEl.textContent !== st.actionFlashText) hudEl.textContent = st.actionFlashText;\n      hudEl.hidden = false;\n    } else {\n      hudEl.hidden = true;\n    }\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickAdidasTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: (st.pig.y || 0) >= 1.9 ? 3.4 : 0, z: hit.z };\n      }\n      if (!target) return;\n      if (target.kind === 'goal_shoot') {\n        if (typeof triggerAdidasGoalKick === 'function') {\n          triggerAdidasGoalKick(st, target.aimOffset);\n          postRN({ type: 'HAPTIC_MEDIUM' });\n        }\n        return;\n      }\n      planAdidasRealtimePath(st, target.x, target.y || 0, target.z, target.action || null);\n      st.ripples.push({ x: target.x, y: target.y || 0, z: target.z, t: 0 });\n      postRN({ type: target.action ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepAdidasTps(st, dt);\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        postRN({ type: 'EXIT_ADIDAS' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderAdidasWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, adidasBounds);\n        renderAdidasTpsScene(ctx, cam, st, W, H);\n      }\n      syncContextPill();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,l.jsx)(e.WebglTpsBannerShell,{title:"Adidas Mall Flagship WebGL 3D",backgroundHex:"#2B180E",wallArtScript:p,sceneScript:u,initScript:h,onPayload:t=>{t&&'EXIT_ADIDAS'===t.type&&c&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>c(),120))}})}},863,[39,775,837,864,865,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"AdidasStoreBannerWebView",{enumerable:!0,get:function(){return o}});var e=r(_d[0]),n=(function(e){if(e&&e.__esModule)return e;var n={};return e&&Object.keys(e).forEach(function(t){if('default'!==t){var s=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(n,t,s.get?s:{enumerable:!0,get:function(){return e[t]}})}}),n.default=e,n})(r(_d[1])),t=r(_d[2]),s=r(_d[3]),d=r(_d[4]),c=r(_d[5]);const o=({onExitAdidas:o})=>{const l=(0,e.useRef)(null);(0,e.useEffect)(()=>()=>{l.current&&clearTimeout(l.current)},[]);const u=(0,e.useMemo)(()=>(0,s.buildAdidasWallArtScript)(),[]),p=(0,e.useMemo)(()=>(0,d.buildAdidasTps3dSceneScript)(),[]),f=(0,e.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = typeof createPixelWebglRenderer === 'function' ? createPixelWebglRenderer(cv) : null;\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl && typeof buildAdidasProceduralTextures === 'function') {\n    buildAdidasProceduralTextures(wgl);\n  }\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createAdidasTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });\n  var adidasBounds = { minX: -10.0, maxX: 14.0, minZ: 0.0, maxZ: 24.0, maxY: 7.80 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickAdidasTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: (st.pig.y || 0) >= 1.9 ? 3.4 : 0, z: hit.z };\n      }\n      if (!target) return;\n      planAdidasRealtimePath(st, target.x, target.y || 0, target.z, null);\n      st.ripples.push({ x: target.x, y: target.y || 0, z: target.z, t: 0 });\n      postRN({ type: 'HAPTIC_LIGHT' });\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepAdidasTps(st, dt);\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderAdidasWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, adidasBounds);\n        renderAdidasTpsScene(ctx, cam, st, W, H);\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,c.jsx)(t.WebglTpsBannerShell,{title:"Adidas Mall Flagship WebGL 3D",backgroundHex:"#2B180E",wallArtScript:u,sceneScript:p,initScript:f,onPayload:e=>{e&&'EXIT_ADIDAS'===e.type&&o&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),l.current&&clearTimeout(l.current),l.current=setTimeout(()=>o(),120))}})}},863,[39,775,837,864,865,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildAdidasWallArtScript=function(){return String.raw`
 /* ==================== 1. BỘ SINH TEXTURE THỦ TỤC ADIDAS MALL FLAGSHIP (WEBGL 3D) ==================== */
 function makeAdidasSeedRng(seed) {
@@ -14464,37 +14475,14 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 1. Sút bóng trực tiếp vào Gôn 3D khi ở kick_zone
-  if (st.kickGame && st.kickGame.active && !st.kickGame.ball.shooting && dz > 0.05) {
-    var tGoal = (22.3 - oz) / dz;
-    if (tGoal > 0.4 && tGoal <= maxVisibleT + 0.2) {
-      var gx = ox + dx * tGoal, gy = oy + dy * tGoal;
-      if (gx >= 7.8 && gx <= 12.2 && gy >= 0.0 && gy <= 2.35) {
-        return { kind: 'goal_shoot', aimOffset: (gx - 10.0) * 0.22 };
-      }
-    }
-  }
-
-  // 2. Cầu thang 14 bậc (rayRampQuad)
+  // 1. Cầu thang 14 bậc (rayRampQuad)
+  var stairHit = null;
   if (typeof rayRampQuad === 'function') {
-    var stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, ADIDAS_NAV_GRAPH.ramps[0]);
-    if (stairHit && stairHit.t <= maxVisibleT + 0.2) {
-      return { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
-    }
+    stairHit = rayRampQuad(ox, oy, oz, dx, dy, dz, ADIDAS_NAV_GRAPH.ramps[0]);
+    if (stairHit && stairHit.t > maxVisibleT + 0.2) stairHit = null;
   }
 
-  // 3. Cửa mặt tiền Z = 0 -> bước ra Đại lộ Sài Gòn
-  if (dz < -0.02 && oy < 3.4) {
-    var td = (0.20 - oz) / dz;
-    if (td > 0.3 && td <= maxVisibleT + 0.2) {
-      var ddx = ox + dx * td, ddy = oy + dy * td;
-      if (ddy >= 0 && ddy <= 3.0 && Math.abs(ddx) <= 1.65) {
-        return { kind: 'exit', action: 'exit_adidas', x: 0, y: 0, z: 0.90 };
-      }
-    }
-  }
-
-  // 4. Sàn Lầu 2 (Y = 3.4, trừ lỗ thang) & Sàn Tầng 1 (Y = 0)
+  // 2. Sàn Lầu 2 (Y = 3.4, trừ lỗ thang) & Sàn Tầng 1 (Y = 0)
   var tFloor = 9999, floorHit = null;
   if (dy < -0.025) {
     var tf2 = (3.4 - oy) / dy;
@@ -14518,39 +14506,49 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 5. Hotspots Tầng 1 & Tầng 2 (theo tia gần nhất & không xuyên tường/trần)
-  var hotspots = [
-    // Tầng 1
-    { cx: -9.1, cy: 1.3, cz: 4.2,  rad: 1.5, target: { kind: 'hotspot', action: 'inspect_shoes', x: -7.6, y: 0, z: 4.2 } },
-    { cx:  0.0, cy: 0.8, cz: 6.3,  rad: 1.4, target: { kind: 'hotspot', action: 'inspect_shoes', x: 0.0,  y: 0, z: st.pig.z >= 6.3 ? 8.1 : 4.5 } },
-    { cx: -4.7, cy: 0.6, cz: 2.3,  rad: 1.2, target: { kind: 'hotspot', action: 'inspect_shoes', x: -4.7, y: 0, z: 3.6 } },
-    { cx:  3.1, cy: 1.1, cz: 6.45, rad: 1.3, target: { kind: 'hotspot', action: 'try_polo',      x: 1.6,  y: 0, z: 6.45 } },
-    { cx:  3.1, cy: 1.1, cz: 2.8,  rad: 1.3, target: { kind: 'hotspot', action: 'sale_deal',     x: 1.6,  y: 0, z: 2.8 } },
-    { cx: -4.7, cy: 1.0, cz: 11.3, rad: 1.3, target: { kind: 'hotspot', action: 'try_jogger',    x: -3.0, y: 0, z: 11.3 } },
-    { cx: -9.1, cy: 1.2, cz: 18.0, rad: 1.4, target: { kind: 'hotspot', action: 'try_kit',       x: -7.6, y: 0, z: 18.0 } },
-    { cx:  3.0, cy: 1.0, cz: 19.7, rad: 1.4, target: { kind: 'hotspot', action: 'maker_custom',  x: 1.0,  y: 0, z: 19.7 } },
-    { cx: 13.4, cy: 1.4, cz: 9.8,  rad: 1.6, target: { kind: 'hotspot', action: 'try_jacket',    x: 11.8, y: 0, z: 9.8 } },
-    { cx: 10.0, cy: 1.1, cz: 7.2,  rad: 1.3, target: { kind: 'hotspot', action: 'try_jacket',    x: 10.0, y: 0, z: 8.6 } },
-    { cx: 11.0, cy: 1.1, cz: 3.4,  rad: 1.6, target: { kind: 'hotspot', action: 'buy_bag',       x: 9.4,  y: 0, z: 3.4 } },
-    { cx: 10.0, cy: 1.1, cz: 22.4, rad: 2.1, target: { kind: 'hotspot', action: 'kick_spot',     x: 10.0, y: 0, z: 17.8 } },
-    // Tầng 2 (Y = 3.4)
-    { cx: -3.2, cy: 4.4, cz: 3.5,  rad: 1.3, target: { kind: 'hotspot', action: 'try_polo',      x: -1.6, y: 3.4, z: 3.5 } },
-    { cx: -5.3, cy: 4.5, cz: 6.5,  rad: 1.3, target: { kind: 'hotspot', action: 'try_jogger',    x: -3.6, y: 3.4, z: 6.5 } },
-    { cx: -0.1, cy: 4.5, cz: 10.2, rad: 1.5, target: { kind: 'hotspot', action: 'sale_deal',     x: 2.0,  y: 3.4, z: 10.2 } },
-    { cx:  4.5, cy: 4.5, cz: 6.9,  rad: 1.5, target: { kind: 'hotspot', action: 'buy_bag',       x: 2.5,  y: 3.4, z: 6.9 } }
-  ];
-
-  var bestHotT = maxVisibleT, bestHot = null;
-  for (var hi = 0; hi < hotspots.length; hi++) {
-    var hs = hotspots[hi];
-    var th = adidasRaySphereDist(ox, oy, oz, dx, dy, dz, hs.cx, hs.cy, hs.cz, hs.rad);
-    if (th > 0 && th < bestHotT && th <= tFloor + 0.55) {
-      bestHotT = th;
-      bestHot = hs.target;
+  // 3. Chạm Bất Kỳ Bức Tường Store / Vách Ngăn (Wall-Tap QĐ 268 — giữ tôn trọng maxVisibleT)
+  var wallSpecs = [];
+  if (oy >= 2.2) {
+    wallSpecs.push(
+      { axis: 'x', pos: -10.0, minSpan: 0.0, maxSpan: 14.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: 1, minClamp: 0.4, maxClamp: 13.6 },
+      { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 14.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: -1, minClamp: 0.4, maxClamp: 13.6 },
+      { axis: 'z', pos: 0.0, minSpan: -10.0, maxSpan: 6.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: 1, minClamp: -9.5, maxClamp: 5.5 },
+      { axis: 'z', pos: 14.0, minSpan: -10.0, maxSpan: 6.0, minY: 3.4, maxY: 6.8, floorY: 3.4, inwardSign: -1, minClamp: -9.5, maxClamp: 5.5 }
+    );
+  } else {
+    wallSpecs.push(
+      { axis: 'x', pos: -10.0, minSpan: 0.0, maxSpan: 24.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: 1, minClamp: 0.4, maxClamp: 23.5 },
+      { axis: 'x', pos: 14.0, minSpan: 0.0, maxSpan: 24.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: -1, minClamp: 0.4, maxClamp: 23.5 },
+      { axis: 'z', pos: 0.0, minSpan: -10.0, maxSpan: 14.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: 1, minClamp: -9.5, maxClamp: 13.5 },
+      { axis: 'z', pos: 24.0, minSpan: -10.0, maxSpan: 14.0, minY: 0.0, maxY: 3.35, floorY: 0.0, inwardSign: -1, minClamp: -9.5, maxClamp: 13.5 }
+    );
+    var dws = ADIDAS_NAV_GRAPH.dividerWalls || [];
+    for (var di = 0; di < dws.length; di++) {
+      var dw = dws[di];
+      wallSpecs.push({
+        axis: dw.axis,
+        pos: dw.pos,
+        minSpan: dw.minSpan,
+        maxSpan: dw.maxSpan,
+        minY: dw.minY || 0.0,
+        maxY: Math.min(3.35, dw.maxY || 3.35),
+        floorY: 0.0
+      });
     }
   }
-  if (bestHot) return bestHot;
-  return floorHit;
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, oy >= 2.2 ? 3.4 : 0.0, 0.55, maxVisibleT + 0.15)
+    : null;
+
+  var best = floorHit, bestT = tFloor;
+  if (stairHit && stairHit.t < bestT) {
+    bestT = stairHit.t;
+    best = { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 function getAdidasContextAction(st) {
@@ -15270,7 +15268,7 @@ function renderAdidasTpsScene(ctx, cam, st, W, H) {
 }
 `}},865,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumView",{enumerable:!0,get:function(){return s}}),r(_d[0]),r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),n=e(r(_d[4])),c=r(_d[5]),u=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[6])),d=r(_d[7]),l=r(_d[8]);const s=({onBack:e})=>(0,l.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,l.jsx)(d.StadiumBannerWebView,{onExitStadium:e}),(0,l.jsx)(o.default,{style:f.backButton,onPress:()=>{u.impactAsync(u.ImpactFeedbackStyle.Light).catch(()=>{}),e()},activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},children:(0,l.jsx)(c.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.8})})]}),f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#1E293B'},backButton:{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:14,backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20}})},866,[39,29,80,270,154,777,775,867,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumBannerWebView",{enumerable:!0,get:function(){return d}});var t=r(_d[0]),n=(function(t){if(t&&t.__esModule)return t;var n={};return t&&Object.keys(t).forEach(function(e){if('default'!==e){var s=Object.getOwnPropertyDescriptor(t,e);Object.defineProperty(n,e,s.get?s:{enumerable:!0,get:function(){return t[e]}})}}),n.default=t,n})(r(_d[1])),e=r(_d[2]),s=r(_d[3]),c=r(_d[4]),o=r(_d[5]);const d=({onExitStadium:d})=>{const l=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{l.current&&clearTimeout(l.current)},[]);const u=(0,t.useMemo)(()=>(0,s.buildStadiumWallArtScript)(),[]),p=(0,t.useMemo)(()=>(0,c.buildStadiumTps3dSceneScript)(),[]),x=(0,t.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var ctxBtn = document.getElementById('ctxPillBtn');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildStadiumProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createStadiumTpsState();\n  var cam = createTpsCamera({ yaw: 0.04, pitch: -0.22, dist: 4.85, targetHeight: 0.72 });\n  var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };\n  var exitSent = false;\n  var currentCtxAction = null;\n  var wasSeated = false;\n\n  function updateContextPill() {\n    if (!ctxBtn) return;\n    var p = st.pig;\n    var z = st.zone || 'fan_concourse';\n    var nextAct = null;\n\n    if (p.seated) {\n      nextAct = { id: 'cheer_wave', label: '\ud83d\udce3 H\xf4 Vang \"Vi\u1ec7t Nam V\xf4 \u0110\u1ecbch!\" (S\xf3ng Ng\u01b0\u1eddi)' };\n    } else if (z === 'fan_concourse' && p.z <= 1.8 && Math.abs(p.x) <= 2.6) {\n      nextAct = { id: 'exit_stadium', label: '\ud83d\udeaa Ra kh\u1ecfi SV\u0110 Tr\u1ed1ng \u0110\u1ed3ng' };\n    } else if (z === 'fan_concourse' && p.x >= 1.2 && p.z >= 5.2 && p.z <= 10.2) {\n      nextAct = {\n        id: 'wear_kit',\n        label: p.wearingVietnamKit ? '\ud83d\udc55 C\u1ea5t \xc1o \u0110\u1ea5u \u0110T Vi\u1ec7t Nam' : '\ud83e\udde3 M\u1eb7c \xc1o & Kh\u0103n C\u1ed5 V\u0169 Vi\u1ec7t Nam'\n      };\n    } else if (z === 'home_locker') {\n      nextAct = {\n        id: 'wear_kit',\n        label: p.wearingVietnamKit ? '\ud83d\udc55 C\u1ea5t \xc1o \u0110\u1ea5u \u0110T Vi\u1ec7t Nam' : '\u26bd M\u1eb7c \xc1o \u0110\u1ea5u \u0110T Vi\u1ec7t Nam #10'\n      };\n    } else if (z === 'away_locker') {\n      nextAct = { id: 'inspect_away_tactics', label: '\ud83d\udccb Xem Sa B\xe0n Chi\u1ebfn Thu\u1eadt \u0110\u1ed9i Kh\xe1ch' };\n    } else if (z === 'fan_concourse' || z === 'player_tunnel' || z === 'pitchside') {\n      nextAct = { id: 'go_stands_seat', label: '\ud83e\ude9c L\xean Kh\xe1n \u0110\xe0i Ng\u1ed3i Xem Tr\u1eadn 11v11' };\n    } else if (z === 'stands_south') {\n      nextAct = { id: 'sit_nearest_seat', label: '\ud83e\ude91 Ng\u1ed3i Gh\u1ebf VIP Kh\xe1n \u0110\xe0i Xem 11v11' };\n    } else if (z === 'trophy_vip') {\n      nextAct = { id: 'lift_trophy', label: '\ud83c\udfc6 N\xe2ng C\xfap V\xe0ng V\xf4 \u0110\u1ecbch Vi\u1ec7t Nam!' };\n    }\n\n    currentCtxAction = nextAct;\n    if (nextAct) {\n      if (ctxBtn.textContent !== nextAct.label) ctxBtn.textContent = nextAct.label;\n      ctxBtn.hidden = false;\n    } else {\n      ctxBtn.hidden = true;\n    }\n  }\n\n  function findNearestSeat(px) {\n    if (!st.stools || !st.stools.length) return { id: 2, x: -0.36, z: 37.2 };\n    var best = st.stools[0], bestD = 999;\n    for (var i = 0; i < st.stools.length; i++) {\n      var d = Math.abs(st.stools[i].x - px);\n      if (d < bestD) { bestD = d; best = st.stools[i]; }\n    }\n    return best;\n  }\n\n  function triggerContextAction(act) {\n    if (!act) return;\n    postRN({ type: 'HAPTIC_MEDIUM' });\n    if (act.id === 'wear_kit' || act.id === 'inspect_away_tactics' || act.id === 'cheer_wave' || act.id === 'lift_trophy' || act.id === 'exit_stadium') {\n      executeStadiumAction(st, act.id);\n    } else if (act.id === 'go_stands_seat' || act.id === 'sit_nearest_seat') {\n      var seat = findNearestSeat(st.pig.x || 0);\n      planStadiumRealtimePath(st, seat.x, 3.4, seat.z, { targetKind: 'seat', seatChairId: seat.id });\n    }\n  }\n\n  if (ctxBtn) {\n    ctxBtn.addEventListener('click', function(e) {\n      e.stopPropagation();\n      triggerContextAction(currentCtxAction);\n    });\n  }\n\n  bindTpsCanvasGestures(cv, cam, {\n    minPitch: -0.74,\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickStadiumTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        planStadiumRealtimePath(st, target.x, target.y, target.z, {\n          targetKind: target.kind,\n          seatChairId: target.seatChairId,\n          pendingAction: target.pendingAction || null\n        });\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: (target.pendingAction || target.kind === 'seat') ? 'HAPTIC_MEDIUM' : 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepStadiumTps(st, dt);\n      if (st.pig.seated && !wasSeated) {\n        wasSeated = true;\n        cam.yaw = 0.0; cam.pitch = -0.22; cam.dist = 4.35;\n      } else if (!st.pig.seated) {\n        wasSeated = false;\n      }\n      if (st.exiting && !exitSent && st.exitFade >= 0.85) {\n        exitSent = true;\n        postRN({ type: 'EXIT_STADIUM' });\n      }\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.activeFovy = fovy;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderStadiumWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);\n        renderStadiumTpsScene(ctx, cam, st, W, H);\n      }\n      updateContextPill();\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,o.jsx)(e.WebglTpsBannerShell,{title:"S\xe2n V\u1eadn \u0110\u1ed9ng Tr\u1ed1ng \u0110\u1ed3ng FIFA WebGL 3D",backgroundHex:"#2B120C",wallArtScript:u,sceneScript:p,initScript:x,onPayload:t=>{t&&'EXIT_STADIUM'===t.type&&d&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),l.current&&clearTimeout(l.current),l.current=setTimeout(()=>d(),120))}})}},867,[39,775,837,868,869,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumBannerWebView",{enumerable:!0,get:function(){return u}});var t=r(_d[0]),n=(function(t){if(t&&t.__esModule)return t;var n={};return t&&Object.keys(t).forEach(function(e){if('default'!==e){var c=Object.getOwnPropertyDescriptor(t,e);Object.defineProperty(n,e,c.get?c:{enumerable:!0,get:function(){return t[e]}})}}),n.default=t,n})(r(_d[1])),e=r(_d[2]),c=r(_d[3]),s=r(_d[4]),o=r(_d[5]);const u=({onExitStadium:u})=>{const d=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const l=(0,t.useMemo)(()=>(0,c.buildStadiumWallArtScript)(),[]),p=(0,t.useMemo)(()=>(0,s.buildStadiumTps3dSceneScript)(),[]),v=(0,t.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildStadiumProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createStadiumTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.22, dist: 2.0, targetHeight: 0.62, maxYawOffset: Math.PI * 0.25 });\n  var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickStadiumTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        planStadiumRealtimePath(st, target.x, target.y, target.z, {\n          targetKind: target.kind\n        });\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      stepStadiumTps(st, dt);\n      if (wgl) {\n        cam.vw = W; cam.vh = H;\n        var asp = W / Math.max(1, H);\n        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n        cam.activeFovy = fovy;\n        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n        renderStadiumWebglScene(wgl, cam, st, W, H);\n      } else {\n        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);\n        renderStadiumTpsScene(ctx, cam, st, W, H);\n      }\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,o.jsx)(e.WebglTpsBannerShell,{title:"S\xe2n V\u1eadn \u0110\u1ed9ng Tr\u1ed1ng \u0110\u1ed3ng FIFA WebGL 3D",backgroundHex:"#2B120C",wallArtScript:l,sceneScript:p,initScript:v,onPayload:t=>{t&&'EXIT_STADIUM'===t.type&&u&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>u(),120))}})}},867,[39,775,837,868,869,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildStadiumWallArtScript=function(){return String.raw`
 /* ==================== 1. BỘ SINH TEXTURE THỦ TỤC WEBGL 3D CHO SVĐ TRỐNG ĐỒNG FIFA ==================== */
 function makeStadiumSeedRng(seed) {
@@ -16654,51 +16652,31 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Chạm Ghế VIP Hàng 1 Khán Đài Nam (Z = 37.2, Y = 3.4) -> Tới ngồi xem trận 11v11
-  if (st.stools) {
-    for (var si = 0; si < st.stools.length; si++) {
-      var sl = st.stools[si];
-      if (raySphereStadium(ox, oy, oz, dx, dy, dz, sl.x, sl.y + 0.52, sl.z, 0.85) > 0) {
-        return { kind: 'seat', seatChairId: sl.id, x: sl.x, y: 3.4, z: sl.z };
-      }
-    }
-  }
-
-  // 2. Chạm Bục Cúp Vàng trên Sảnh VIP -> Tới nâng Cúp
-  if (raySphereStadium(ox, oy, oz, dx, dy, dz, 11.2, 4.45, 18.6, 1.35) > 0) {
-    return { kind: 'vip', x: 11.2, y: 3.4, z: 16.5, pendingAction: 'lift_trophy' };
-  }
-
-  // 3. Chạm Tủ Áo Phòng Thay Đồ ĐT Việt Nam (-X) -> Mặc/cất áo ĐT Việt Nam
-  if (dx < -0.02) {
-    var tLk = (-13.0 - ox) / dx;
-    if (tLk > 0.3 && tLk < 18) {
-      var ly = oy + dy * tLk, lz = oz + dz * tLk;
-      if (ly >= 0 && ly <= 3.0 && lz >= 24.4 && lz <= 35.0) {
-        return { kind: 'locker', x: -11.5, y: 0.0, z: Math.max(25.2, Math.min(33.5, lz)), pendingAction: 'wear_kit' };
-      }
-    }
-  }
-
-  // 4. Raycast trực tiếp lên 2 Cầu Thang Vomitory & Dốc Đường Hầm (rayRampQuad)
+  // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory & Dốc Đường Hầm (rayRampQuad)
+  var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
     var leftStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -6.2, maxX: -3.8, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
-    if (leftStHit) return { kind: 'left_stair', x: leftStHit.x, y: leftStHit.y, z: leftStHit.z };
+    if (leftStHit) bestRamp = { kind: 'left_stair', t: leftStHit.t, x: leftStHit.x, y: leftStHit.y, z: leftStHit.z };
 
     var rightStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: 3.8, maxX: 6.2, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
-    if (rightStHit) return { kind: 'right_stair', x: rightStHit.x, y: rightStHit.y, z: rightStHit.z };
+    if (rightStHit && (!bestRamp || rightStHit.t < bestRamp.t)) {
+      bestRamp = { kind: 'right_stair', t: rightStHit.t, x: rightStHit.x, y: rightStHit.y, z: rightStHit.z };
+    }
 
     var tunnelHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -2.4, maxX: 2.4, zStart: 37.0, zEnd: 44.0, yStart: 0.0, yEnd: 0.8
     });
-    if (tunnelHit) return { kind: 'tunnel_ramp', x: tunnelHit.x, y: tunnelHit.y, z: tunnelHit.z };
+    if (tunnelHit && (!bestRamp || tunnelHit.t < bestRamp.t)) {
+      bestRamp = { kind: 'tunnel_ramp', t: tunnelHit.t, x: tunnelHit.x, y: tunnelHit.y, z: tunnelHit.z };
+    }
   }
 
-  // 5. Chạm các cao độ sàn hợp lệ — Ưu tiên đúng tầng hiện tại của chú Heo (chống bắn nhầm sàn tầng trên khi đang trong hầm!)
+  // 2. Chạm các cao độ sàn hợp lệ — Ưu tiên đúng tầng hiện tại của chú Heo
+  var floorHit = null, floorT = 999;
   if (dy < -0.02) {
     function tryFloor0() {
       var tFloor0 = (0.0 - oy) / dy;
@@ -16710,7 +16688,7 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
         var inHomeL = (fx0 >= -14.5 && fx0 < -2.4 && fz0 >= 24.0 && fz0 <= 35.5);
         var inAwayL = (fx0 > 2.4 && fx0 <= 14.5 && fz0 >= 24.0 && fz0 <= 35.5);
         if (inConc || inVomF || inPTun || inHomeL || inAwayL) {
-          return { kind: 'floor', x: fx0, y: 0.0, z: fz0 };
+          return { t: tFloor0, hit: { kind: 'floor', x: fx0, y: 0.0, z: fz0 } };
         }
       }
       return null;
@@ -16720,10 +16698,10 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
       if (tPitchside > 0.2 && tPitchside < 58) {
         var px2 = ox + dx * tPitchside, pz2 = oz + dz * tPitchside;
         if (px2 >= -20.0 && px2 <= 20.0 && pz2 >= 44.0 && pz2 <= 49.5) {
-          return { kind: 'floor', x: px2, y: 0.8, z: pz2 };
+          return { t: tPitchside, hit: { kind: 'floor', x: px2, y: 0.8, z: pz2 } };
         }
         if ((st.pig.y || 0) < 2.2 && px2 >= -22.0 && px2 <= 22.0 && pz2 > 49.5 && pz2 <= 82.0) {
-          return { kind: 'floor', x: Math.max(-18.5, Math.min(18.5, px2)), y: 0.8, z: 48.9 };
+          return { t: tPitchside, hit: { kind: 'floor', x: Math.max(-18.5, Math.min(18.5, px2)), y: 0.8, z: 48.9 } };
         }
       }
       return null;
@@ -16735,17 +16713,50 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
         var inSouthStand = (sx2 >= -22.0 && sx2 <= 22.0 && sz2 >= 25.6 && sz2 <= 39.0);
         var inVipHall    = (sx2 >= 7.0 && sx2 <= 16.5 && sz2 >= 13.5 && sz2 < 25.6);
         if (inSouthStand || inVipHall) {
-          return { kind: 'floor', x: sx2, y: 3.4, z: sz2 };
+          return { t: tStand, hit: { kind: 'floor', x: sx2, y: 3.4, z: sz2 } };
         }
       }
       return null;
     }
-    if ((st.pig.y || 0) < 1.8) {
-      return tryFloor0() || tryPitchside() || tryStands();
+    var picked = ((st.pig.y || 0) < 1.8)
+      ? (tryFloor0() || tryPitchside() || tryStands())
+      : (tryStands() || tryPitchside() || tryFloor0());
+    if (picked) {
+      floorT = picked.t;
+      floorHit = picked.hit;
     }
-    return tryStands() || tryPitchside() || tryFloor0();
   }
-  return null;
+
+  // 3. Chạm Bất Kỳ Bức Tường Hầm / Phòng Thay Đồ / Khán Đài (Wall-Tap QĐ 268)
+  var stadiumWalls = ((st.pig.y || 0) >= 1.8)
+    ? [
+        { axis: 'x', pos: -22.0, minSpan: 25.6, maxSpan: 39.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1, minClamp: 26.2, maxClamp: 38.4 },
+        { axis: 'x', pos: 22.0, minSpan: 25.6, maxSpan: 39.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: -1, minClamp: 26.2, maxClamp: 38.4 },
+        { axis: 'z', pos: 25.6, minSpan: -22.0, maxSpan: 22.0, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1, minClamp: -21.2, maxClamp: 21.2 },
+        { axis: 'z', pos: 13.5, minSpan: 7.0, maxSpan: 16.5, minY: 3.4, maxY: 8.5, floorY: 3.4, inwardSign: 1, minClamp: 7.5, maxClamp: 16.0 }
+      ]
+    : [
+        { axis: 'x', pos: -3.4, minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 0.6, maxClamp: 19.8 },
+        { axis: 'x', pos: 3.4, minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 0.6, maxClamp: 19.8 },
+        { axis: 'z', pos: 0.0, minSpan: -3.4, maxSpan: 3.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: -2.8, maxClamp: 2.8 },
+        { axis: 'x', pos: -14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 24.6, maxClamp: 34.8 },
+        { axis: 'x', pos: 14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 24.6, maxClamp: 34.8 },
+        { axis: 'x', pos: -20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 6.5, floorY: 0.8, inwardSign: 1, minClamp: 44.4, maxClamp: 49.0 },
+        { axis: 'x', pos: 20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 6.5, floorY: 0.8, inwardSign: -1, minClamp: 44.4, maxClamp: 49.0 }
+      ];
+  var wallHit = (typeof pickWallWalkTarget3D === 'function')
+    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, stadiumWalls, (st.pig.y || 0) >= 1.8 ? 3.4 : 0.0, 0.55, 48)
+    : null;
+
+  var best = floorHit, bestT = floorT;
+  if (bestRamp && bestRamp.t < bestT) {
+    bestT = bestRamp.t;
+    best = { kind: bestRamp.kind, x: bestRamp.x, y: bestRamp.y, z: bestRamp.z };
+  }
+  if (wallHit && wallHit.t < bestT) {
+    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  return best;
 }
 
 /* ==================== 4. CUSTOM SCULPTED WEBGL VBO MESHES (GHẾ BUCKET CONG THẬT & KHÁN ĐÀI BẬC GIẬT CẤP — QĐ 266) ==================== */
