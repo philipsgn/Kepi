@@ -78,12 +78,21 @@ var ADIDAS_NAV_GRAPH = {
     {
       from: 'hall',
       to: 'fitting_pos',
+      portals: [
+        [{ x: 5.05, y: 0, z: 3.3 }, { x: 6.95, y: 0, z: 3.3 }],
+        [{ x: 5.05, y: 0, z: 9.7 }, { x: 6.95, y: 0, z: 9.7 }]
+      ],
       waypointsForward: [{ x: 5.05, y: 0, z: 9.7 }, { x: 6.95, y: 0, z: 9.7 }],
       waypointsBackward: [{ x: 6.95, y: 0, z: 9.7 }, { x: 5.05, y: 0, z: 9.7 }]
     },
     {
       from: 'hall',
       to: 'apparel_sports',
+      portals: [
+        [{ x: -4.2, y: 0, z: 13.8 }],
+        [{ x: -1.8, y: 0, z: 13.8 }],
+        [{ x:  2.2, y: 0, z: 13.8 }]
+      ],
       waypointsForward: [{ x: -1.8, y: 0, z: 13.8 }],
       waypointsBackward: [{ x: -1.8, y: 0, z: 13.8 }]
     },
@@ -413,7 +422,7 @@ function routeAroundAdidasObstacles(startPt, endPt, floorY) {
   var pad = 0.28;
   var maxX = fy >= 1.9 ? 5.55 : 13.55;
   var maxZ = fy >= 1.9 ? 13.65 : 23.45;
-  for (var iter = 0; iter < 4; iter++) {
+  for (var iter = 0; iter < 8; iter++) {
     var hitBox = null;
     for (var i = 0; i < obs.length; i++) {
       if (adidasSegIntersectsBox(cur.x, cur.z, endPt.x, endPt.z, obs[i], pad)) {
@@ -433,6 +442,11 @@ function routeAroundAdidasObstacles(startPt, endPt, floorY) {
       var cp = cands[ci];
       if (cp.x < -9.55 || cp.x > maxX || cp.z < 0.50 || cp.z > maxZ) continue;
       if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.25) continue;
+      var seenCp = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.45;
+      for (var oi = 0; oi < out.length && !seenCp; oi++) {
+        if (Math.hypot(cp.x - out[oi].x, cp.z - out[oi].z) < 0.45) seenCp = true;
+      }
+      if (seenCp) continue;
       if (fy < 1.9) {
         if ((cur.x < 6.0 && cp.x > 6.0) || (cur.x > 6.0 && cp.x < 6.0)) continue;
         if (cur.x >= 6.0 && ((cur.z < 14.0 && cp.z > 14.0) || (cur.z > 14.0 && cp.z < 14.0))) continue;

@@ -87,6 +87,34 @@ function drawFarSkyline(c, pal, W) {
     }
   }
 
+  // ---- SKYLINE BỜ ĐÔNG THỦ THIÊM HIỆN ĐẠI (x: 1272..1358) ----
+  var ttTowers = [
+    { x: 1274, top: 20, w: 14, glass: true },
+    { x: 1292, top: 12, w: 16, glass: true, spire: true },
+    { x: 1312, top: 24, w: 15, glass: false },
+    { x: 1332, top: 16, w: 18, glass: true, spire: true }
+  ];
+  var ttBody = pal.mode === 'night' ? '#1E2E52' : (pal.mode === 'sunset' ? '#5A4A78' : '#658FB8');
+  var ttHi = pal.mode === 'night' ? '#36528A' : (pal.mode === 'sunset' ? '#8570A8' : '#94BEE6');
+  for (var tti = 0; tti < ttTowers.length; tti++) {
+    var tw = ttTowers[tti];
+    R(c, tw.x, tw.top, tw.w, 66 - tw.top, ttBody);
+    R(c, tw.x, tw.top, 3, 66 - tw.top, ttHi);
+    R(c, tw.x, tw.top, tw.w, 1, ttHi);
+    if (tw.spire) {
+      R(c, tw.x + Math.floor(tw.w / 2), tw.top - 5, 1, 5, ttHi);
+      R(c, tw.x + Math.floor(tw.w / 2), tw.top - 6, 1, 1, '#E0452B');
+    }
+    if (tw.glass) {
+      c.save();
+      c.globalAlpha = winA * 0.72;
+      for (var twy = tw.top + 3; twy < 60; twy += 3) {
+        R(c, tw.x + 4, twy, tw.w - 6, 1, winC);
+      }
+      c.restore();
+    }
+  }
+
   // ---- BITEXCO FINANCIAL TOWER (Nền xa x = 242..266, vươn cao lên trời) ----
   var bx = 246;
   var bitBody = pal.mode === 'night' ? '#24345C' : (pal.mode === 'sunset' ? '#584B78' : '#5E88B4');
@@ -752,22 +780,26 @@ function drawAvenueAndSidewalk(c, pal) {
 function drawBachDangRiverStatic(c, pal) {
   var isDark = pal.mode !== 'day';
 
-  // Mặt nước Sông Sài Gòn kéo lọt xuống hẳn gầm đường dẫn vát (x: 760..1268, y: 56..164)
-  R(c, 760, 56, 508, 26, pal.waterTop);
-  R(c, 760, 82, 508, 40, pal.waterMid);
-  R(c, 760, 122, 508, 42, pal.waterBot);
+  // Mặt nước Sông Sài Gòn chính bắt đầu đúng từ Bờ Kè Tây Bến Bạch Đằng (x: 890..1268, y: 56..164 — 0% che bên phải Chùa & vỉa hè!)
+  R(c, 890, 56, 378, 26, pal.waterTop);
+  R(c, 890, 82, 378, 40, pal.waterMid);
+  R(c, 890, 122, 378, 42, pal.waterBot);
   // Bờ xa đối diện phía chân trời (x: 888..1268, y: 52..57)
   R(c, 888, 52, 380, 5, pal.mode === 'night' ? '#1B2E2A' : '#3C6E47');
   for (var tx = 896; tx < 1264; tx += 14) {
     E(c, tx, 51, 6, 3, pal.mode === 'night' ? '#243D36' : '#4D8A55');
   }
 
-  // ---- ĐOẠN CHUYỂN TIẾP THUÔN GÓC CHỮ V BẾN BẠCH ĐẰNG ↔ CẦU BA SON (x: 760..898) ----
+  // ---- ĐOẠN CHUYỂN TIẾP THUÔN GÓC CHỮ V BẾN BẠCH ĐẰNG ↔ CẦU BA SON (x: 760..896) ----
   // Thuôn mượt mép dưới mặt nhựa từ y=162 (x=760) lên y=138 (x=896) để nối liền vào Cầu Ba Son không vết cắt!
   for (var px = 760; px <= 896; px++) {
     var k = (px - 760) / 136;
     var ks = k * k * (3 - 2 * k);
     var roadBot = Math.round(162 - 24 * ks);
+    // Mặt nước gợn sát chân bờ kè đường dẫn Cầu Ba Son (chỉ từ y >= roadBot + 6 trở xuống tới 164!)
+    if (px < 890 && roadBot + 6 < 164) {
+      R(c, px, roadBot + 6, 1, 164 - (roadBot + 6), pal.waterBot);
+    }
     // Mặt đường dẫn thuôn mượt
     R(c, px, 96, 1, roadBot - 96, '#3B3C42');
     R(c, px, 96, 1, 2, px > 852 ? '#E8EFF5' : '#25262B');
@@ -787,15 +819,36 @@ function drawBachDangRiverStatic(c, pal) {
     }
   }
 
-  // ---- BỜ TÂY: QUẢNG TRƯỜNG BẾN BẠCH ĐẰNG & DỐC KÍNH LỐI LÊN CẦU ĐI BỘ (x: 846..896) ----
-  // Nền đá lát quảng trường hòa vào vỉa hè phố (x: 846..894, y: 68..96)
-  R(c, 846, 68, 48, 28, '#DFCFB2');
-  R(c, 846, 68, 48, 1, '#2B2118');
-  for (var kx2 = 848; kx2 < 892; kx2 += 12) {
+  // ---- BỜ TÂY: CÔNG VIÊN VEN SÔNG CHÙA ↔ QUẢNG TRƯỜNG BẾN BẠCH ĐẰNG ↔ BỜ KÈ SÀI GÒN (x: 846..896) ----
+  // Nền đá lát quảng trường hòa liền vỉa hè phố (x: 846..892, y: 68..96)
+  R(c, 846, 68, 46, 28, '#DFCFB2');
+  R(c, 846, 68, 46, 1, '#2B2118');
+  for (var kx2 = 848; kx2 < 890; kx2 += 12) {
     R(c, kx2, 94, 6, 2, '#F5F5F5');
     R(c, kx2 + 6, 94, 6, 2, '#2B2118');
   }
-  // Trạm chờ Saigon Waterbus mái cong đặt lùi gọn phía hậu quảng trường (x: 850..874, y: 48..66)
+  // Trụ đá ranh giới khuôn viên Chùa Một Cột & Công viên ven sông + thảm cỏ xanh (x: 853..868)
+  R(c, 853, 59, 3, 9, '#CBD5E1'); R(c, 852, 57, 5, 2, '#64748B'); R(c, 854, 55, 1, 2, '#F4B93B');
+  R(c, 856, 65, 34, 3, '#3C8547');
+  // Ghế đá công viên nhìn ra Sông Sài Gòn (x: 857..865, y: 63..68)
+  R(c, 857, 64, 8, 2, '#8B5A2B'); R(c, 858, 66, 2, 2, '#64748B'); R(c, 862, 66, 2, 2, '#64748B');
+  // Cây xanh công viên ven sông (x: 876, y: 47..67)
+  R(c, 876, 56, 2, 11, '#5C3A21');
+  E(c, 877, 52, 6, 5, '#2E7D32'); E(c, 875, 49, 4, 3, '#4CAF50');
+  // Tường bờ kè đá Bờ Tây Sông Sài Gòn (x: 890..895, y: 66..96) + Lan can an toàn + Trụ neo Waterbus
+  R(c, 890, 66, 4, 30, '#94A3B8');
+  R(c, 890, 66, 2, 30, '#CBD5E1');
+  R(c, 894, 66, 1, 30, '#2B2118');
+  R(c, 890, 93, 4, 3, '#3E6B48'); // Rêu xanh chân kè sát mặt sông
+  // Lan can thép an toàn dọc mép bờ sông (y: 63..68)
+  R(c, 888, 63, 4, 1, '#E2E8F0');
+  for (var rlY = 63; rlY < 94; rlY += 7) {
+    R(c, 891, rlY, 1, 3, '#475569');
+  }
+  // 2 Trụ neo tàu Waterbus đen-vàng trên mép bờ kè Bến Bạch Đằng
+  R(c, 890, 65, 3, 3, '#2B2118'); R(c, 891, 65, 1, 1, '#FACC15');
+  R(c, 890, 90, 3, 3, '#2B2118'); R(c, 891, 90, 1, 1, '#FACC15');
+  // Trạm chờ Saigon Waterbus mái cong đặt lùi gọn phía hậu quảng trường (x: 852..874, y: 48..66)
   R(c, 852, 50, 22, 4, '#2563EB');
   R(c, 854, 48, 18, 2, '#F4B93B');
   R(c, 855, 54, 2, 12, '#4B5563'); R(c, 869, 54, 2, 12, '#4B5563');
@@ -821,38 +874,117 @@ function drawBachDangRiverStatic(c, pal) {
   R(c, 859, 82, 18, 1, '#FFFFFF');
   R(c, 879, 82, 4, 1, '#FDE047');
 
-  // ---- BỜ ĐÔNG: CÔNG VIÊN & QUẢNG TRƯỜNG THỦ THIÊM (x: 1265..1360) ----
-  R(c, 1265, 66, 4, 98, '#8E8475');
-  R(c, 1264, 66, 2, 98, '#2B2118');
+  // ---- BỜ ĐÔNG: CÔNG VIÊN & QUẢNG TRƯỜNG THỦ THIÊM (x: 1262..1360) ----
+  // Bờ kè đá bậc thang ven sông chỉ đỡ dưới chân cầu (KHÔNG cắt dọc ngang mặt đường 96..138)
+  R(c, 1263, 76, 6, 20, '#8E8475');
+  R(c, 1265, 76, 4, 20, '#A39989');
+  R(c, 1262, 76, 1, 20, '#2B2118');
+  R(c, 1263, 93, 6, 3, '#4E9A51');
+  R(c, 1263, 139, 6, 25, '#8E8475');
+  R(c, 1265, 139, 4, 25, '#A39989');
+  R(c, 1262, 139, 1, 25, '#2B2118');
+  R(c, 1263, 139, 6, 2, '#4E9A51');
+
+  // Nền cỏ & lối dạo bộ lát đá Thủ Thiêm (y: 66..96)
   R(c, 1269, 66, 91, 30, '#4E9A51');
+  R(c, 1269, 66, 91, 2, '#3F8446');
+  R(c, 1269, 93, 91, 3, '#3F8446');
   R(c, 1269, 70, 91, 14, '#DFCFB2');
+  for (var ptx = 1272; ptx < 1358; ptx += 8) {
+    R(c, ptx, 72, 4, 4, '#E8DBC2');
+    R(c, ptx + 4, 77, 4, 4, '#D2C0A0');
+  }
   R(c, 1269, 70, 91, 1, '#2B2118');
   R(c, 1269, 84, 91, 1, '#2B2118');
-  // Nhịp dốc đáp lan can kính từ Cầu Đi Bộ (x: 1266..1286) xuống lối dạo bộ Thủ Thiêm
-  for (var erx = 1266; erx <= 1286; erx++) {
-    var eru = (erx - 1266) / 20;
-    var eDeckY = Math.round(72 + eru * 3);
+
+  // Quảng trường đáp cong + 3 bậc tam cấp nối liền 100% Cầu Đi Bộ (x: 1266..1296) vào lối dạo bộ Thủ Thiêm
+  R(c, 1280, 71, 16, 12, '#DFCFB2');
+  R(c, 1280, 72, 10, 10, '#E8EFF5');
+  R(c, 1282, 73, 8, 8, '#CBD5E1');
+  for (var st = 0; st < 3; st++) {
+    R(c, 1284 + st * 3, 73 + st, 2, 9 - st * 2, '#94A3B8');
+    R(c, 1283 + st * 3, 73 + st, 1, 9 - st * 2, '#F1F5F9');
+  }
+  for (var erx = 1266; erx <= 1282; erx++) {
+    var eru = (erx - 1266) / 16;
+    var eDeckY = Math.round(72 + Math.pow(eru, 1.35) * 4);
     R(c, erx, eDeckY, 1, 5, '#E8EFF5');
+    R(c, erx, eDeckY + 5, 1, 1, '#2B2118');
     R(c, erx, eDeckY - 4, 1, 4, 'rgba(186,230,253,0.48)');
     R(c, erx, eDeckY - 5, 1, 1, isDark ? '#7DD3FC' : '#FFFFFF');
   }
-  // Hàng cây xanh công viên Thủ Thiêm
-  var ttTrees = [1286, 1314, 1346];
+  // Trụ chốt đầu lan can Cầu Đi Bộ tại quảng trường đáp
+  R(c, 1282, 70, 2, 7, '#64748B');
+  R(c, 1282, 69, 2, 1, isDark ? '#FFE08A' : '#FFFFFF');
+
+  // Thảm hoa nhiều màu dọc công viên Thủ Thiêm (y: 86..92)
+  var ttFlowerClusters = [1274, 1304, 1340];
+  for (var fi = 0; fi < ttFlowerClusters.length; fi++) {
+    var fx0 = ttFlowerClusters[fi];
+    R(c, fx0, 87, 14, 5, '#2E6B34');
+    R(c, fx0 + 2, 88, 2, 2, '#E0452B');
+    R(c, fx0 + 6, 89, 2, 2, '#F4C44E');
+    R(c, fx0 + 10, 88, 2, 2, '#E11D48');
+  }
+
+  // Hàng cây 2 tầng tán đa dáng công viên Thủ Thiêm
+  var ttTrees = [
+    { x: 1298, h: 12, r: 7 },
+    { x: 1320, h: 14, r: 8 },
+    { x: 1348, h: 11, r: 7 }
+  ];
   for (var ti = 0; ti < ttTrees.length; ti++) {
-    R(c, ttTrees[ti], 56, 3, 12, '#6E472B');
-    E(c, ttTrees[ti] + 1, 52, 8, 6, '#3B8242');
-    E(c, ttTrees[ti], 50, 5, 4, '#56A859');
+    var tr = ttTrees[ti];
+    R(c, tr.x, 68 - tr.h, 3, tr.h, '#6E472B');
+    E(c, tr.x + 1, 65 - tr.h, tr.r + 1, 6, '#2E6B34');
+    E(c, tr.x + 1, 63 - tr.h, tr.r, 5, '#3B8242');
+    E(c, tr.x, 61 - tr.h, Math.max(4, tr.r - 2), 3, '#56A859');
   }
-  // Đường nhựa 2 làn Thủ Thiêm nối phẳng tắp đầu Cầu Ba Son (y: 96..138)
-  R(c, 1268, 96, 92, 42, '#3B3C42');
-  R(c, 1268, 96, 92, 2, '#E2E8F0');
-  R(c, 1268, 136, 92, 2, '#E2E8F0');
-  for (var tdx = 1274; tdx < 1354; tdx += 20) {
-    R(c, tdx, 116, 12, 2, '#F4C44E');
+
+  // Ghế công viên Thủ Thiêm hướng sông (x: 1303 & 1341)
+  var ttBenches = [1303, 1341];
+  for (var bi = 0; bi < ttBenches.length; bi++) {
+    var bnx = ttBenches[bi];
+    R(c, bnx, 78, 10, 2, '#8A5A36');
+    R(c, bnx + 1, 80, 1, 3, '#2B2118');
+    R(c, bnx + 8, 80, 1, 3, '#2B2118');
+    R(c, bnx, 76, 10, 1, '#A67249');
   }
-  // Thảm cỏ ven sông phía dưới bờ Đông (y: 138..164)
-  R(c, 1269, 138, 91, 26, '#3F8446');
-  R(c, 1269, 140, 91, 3, '#58A35C');
+
+  // Đèn đường công viên Thủ Thiêm (tỏa ánh vàng ấm ban đêm)
+  var ttLamps = [1296, 1326, 1354];
+  for (var li = 0; li < ttLamps.length; li++) {
+    var lpx = ttLamps[li];
+    R(c, lpx, 55, 1, 15, '#475569');
+    R(c, lpx - 1, 54, 3, 2, isDark ? '#FFE08A' : '#CBD5E1');
+    if (isDark) {
+      c.save();
+      c.globalAlpha = 0.28;
+      E(c, lpx, 55, 5, 4, '#FFE08A');
+      c.restore();
+    }
+  }
+
+  // Đại lộ Thủ Thiêm 2 làn khớp phẳng 100% đầu Cầu Ba Son (y: 96..138, đồng bộ màu gờ & nhựa)
+  R(c, 1268, 96, 92, 42, '#3D3F47');
+  R(c, 1268, 96, 92, 3, '#E8EFF5');
+  R(c, 1268, 95, 92, 1, isDark ? '#FFE08A' : '#FFFFFF');
+  R(c, 1268, 136, 92, 3, '#CBD5E1');
+  R(c, 1268, 139, 92, 2, '#475569');
+  for (var tdx = 1278; tdx < 1354; tdx += 20) {
+    R(c, tdx, 116, 11, 2, '#F4C44E');
+  }
+  R(c, 1269, 99, 1, 37, 'rgba(43,33,24,0.32)'); // Khe co giãn mảnh 1px
+
+  // Thảm cỏ & cụm hoa ven sông phía dưới bờ Đông (y: 141..164)
+  R(c, 1269, 141, 91, 23, '#3F8446');
+  R(c, 1269, 141, 91, 3, '#58A35C');
+  R(c, 1284, 148, 16, 5, '#2E6B34');
+  R(c, 1286, 149, 2, 2, '#F4C44E');
+  R(c, 1292, 150, 2, 2, '#E0452B');
+  R(c, 1326, 147, 16, 5, '#2E6B34');
+  R(c, 1328, 148, 2, 2, '#E11D48');
+  R(c, 1335, 149, 2, 2, '#F4C44E');
 
   // Cụm 2 cột Biển Báo "CẤM HEO" bên phải Thủ Thiêm (x: 1328 & x: 1335 — xe cộ dưới đường đi qua bình thường!)
   drawPigBanSignUnit(c, 1328, 48, 70, true);
@@ -1244,9 +1376,9 @@ function drawRiverArtProductionFx(c, t, pal) {
   R(c, 810, 44, 548, 14, pal.mode === 'night' ? '#38BDF8' : (pal.mode === 'sunset' ? '#FDBA74' : '#E0F2FE'));
   c.restore();
 
-  // 2. Bóng đổ gầm Cầu Ba Son & 4 trụ Cầu Đi Bộ lên mặt sông (clip gọn trong lòng sông)
+  // 2. Bóng đổ gầm Cầu Ba Son & 4 trụ Cầu Đi Bộ lên mặt sông (clip gọn đúng lòng sông x >= 890, 0% tràn lên Chùa & vỉa hè)
   c.save();
-  c.beginPath(); c.rect(760, 56, 508, 108); c.clip();
+  c.beginPath(); c.rect(890, 56, 378, 108); c.clip();
   c.globalAlpha = isDark ? 0.28 : 0.20;
   R(c, 892, 138, 376, 8, '#0F172A');
   var pPiers = [948, 1028, 1130, 1210];

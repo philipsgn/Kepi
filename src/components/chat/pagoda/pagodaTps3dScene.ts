@@ -379,14 +379,15 @@ function insertPagodaObstacleDetours(startX, startZ, wps) {
   var margin = 0.56;
   for (var wi = 0; wi < wps.length; wi++) {
     var wp = wps[wi];
-    var hitBox = null;
-    for (var bi = 0; bi < PAGODA_OBSTACLES.length; bi++) {
-      if (segHitsPagodaBox(cx, cz, wp.x, wp.z, PAGODA_OBSTACLES[bi], 0.34)) {
-        hitBox = PAGODA_OBSTACLES[bi];
-        break;
+    for (var iter = 0; iter < 4; iter++) {
+      var hitBox = null;
+      for (var bi = 0; bi < PAGODA_OBSTACLES.length; bi++) {
+        if (segHitsPagodaBox(cx, cz, wp.x, wp.z, PAGODA_OBSTACLES[bi], 0.34)) {
+          hitBox = PAGODA_OBSTACLES[bi];
+          break;
+        }
       }
-    }
-    if (hitBox) {
+      if (!hitBox) break;
       var corners = [
         { x: hitBox.x1 - margin, z: hitBox.z1 - margin },
         { x: hitBox.x2 + margin, z: hitBox.z1 - margin },
@@ -398,12 +399,24 @@ function insertPagodaObstacleDetours(startX, startZ, wps) {
         var c = corners[ci];
         if (Math.abs(c.x - 6.2) < 0.3 && c.z < 14.8 && (c.z < 10.4 || c.z > 13.0)) continue;
         if (c.x < -10.1 || c.x > 16.45 || c.z < 0.7 || c.z > 43.8) continue;
-        var len = Math.hypot(c.x - cx, c.z - cz) + Math.hypot(wp.x - c.x, wp.z - c.z);
+        if (Math.hypot(c.x - cx, c.z - cz) < 0.22) continue;
+        var seenPg = Math.hypot(c.x - startX, c.z - startZ) < 0.45;
+        for (var oig = 0; oig < out.length && !seenPg; oig++) {
+          if (Math.hypot(c.x - out[oig].x, c.z - out[oig].z) < 0.45) seenPg = true;
+        }
+        if (seenPg) continue;
+        var blocked = false;
+        for (var j = 0; j < PAGODA_OBSTACLES.length; j++) {
+          if (segHitsPagodaBox(cx, cz, c.x, c.z, PAGODA_OBSTACLES[j], 0.18)) { blocked = true; break; }
+        }
+        if (blocked) continue;
+        var stillHits = segHitsPagodaBox(c.x, c.z, wp.x, wp.z, hitBox, 0.34) ? 40 : 0;
+        var len = stillHits + Math.hypot(c.x - cx, c.z - cz) + Math.hypot(wp.x - c.x, wp.z - c.z);
         if (len < bestLen) { bestLen = len; bestC = c; }
       }
-      if (bestC) {
-        out.push({ x: bestC.x, y: getPagodaSurfaceY(bestC.x, bestC.z, wp.y || 0), z: bestC.z });
-      }
+      if (!bestC) break;
+      out.push({ x: bestC.x, y: getPagodaSurfaceY(bestC.x, bestC.z, wp.y || 0), z: bestC.z });
+      cx = bestC.x; cz = bestC.z;
     }
     out.push(wp);
     cx = wp.x; cz = wp.z;

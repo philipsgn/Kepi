@@ -17,7 +17,7 @@ var MARKET_NAV_GRAPH = {
   zones: [
     { id: 'south_hall',  minX: -24.0, maxX: 24.0, minZ:  0.0, maxZ:  40.0, floorY: 0 },
     { id: 'food_court',  minX: -24.0, maxX: 24.0, minZ: 40.0, maxZ:  82.0, floorY: 0 },
-    { id: 'fruit_craft', minX: -24.0, maxX: 24.0, minZ: 15.0, maxZ: 108.0, floorY: 0 }
+    { id: 'fruit_craft', minX: -24.0, maxX: 24.0, minZ: 82.0, maxZ: 108.0, floorY: 0 }
   ],
   dividerWalls: [],
   camBoxes: [

@@ -335,21 +335,36 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
   if (p.waypoints && p.waypoints.length > 0) {
     var refined = [];
     var prevPt = { x: p.x, y: p.y || 0, z: p.z };
+    function segHitsCathBox(ax, az, bx, bz, x1, z1, x2, z2) {
+      var t0 = 0, t1 = 1, dx = bx - ax, dz = bz - az;
+      var ps = [-dx, dx, -dz, dz], qs = [ax - x1, x2 - ax, az - z1, z2 - az];
+      for (var ii = 0; ii < 4; ii++) {
+        if (Math.abs(ps[ii]) < 1e-6) { if (qs[ii] < 0) return false; }
+        else {
+          var r = qs[ii] / ps[ii];
+          if (ps[ii] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+          else { if (r < t0) return false; if (r < t1) t1 = r; }
+        }
+      }
+      return t0 < t1;
+    }
     for (var wi = 0; wi < p.waypoints.length; wi++) {
       var curPt = p.waypoints[wi];
       if ((prevPt.y || 0) < 0.25 && (curPt.y || 0) < 0.25) {
-        var crossesLeftPews = (Math.min(prevPt.x, curPt.x) < -1.2 && Math.max(prevPt.x, curPt.x) > -4.3 && Math.max(prevPt.z, curPt.z) > 2.9 && Math.min(prevPt.z, curPt.z) < 10.0);
-        var crossesRightPews = (Math.min(prevPt.x, curPt.x) < 4.3 && Math.max(prevPt.x, curPt.x) > 1.2 && Math.max(prevPt.z, curPt.z) > 2.9 && Math.min(prevPt.z, curPt.z) < 10.0);
-        if ((crossesLeftPews || crossesRightPews) && Math.abs(prevPt.x) < 1.45) {
-          var midZ = curPt.z > 9.9 ? 10.55 : (curPt.z < 3.0 ? 2.45 : curPt.z);
-          refined.push({ x: 0, y: 0, z: midZ });
-        } else if ((crossesLeftPews || crossesRightPews) && Math.abs(curPt.x) < 1.45) {
-          var exitZ = prevPt.z > 9.9 ? 10.55 : 2.45;
-          refined.push({ x: 0, y: 0, z: exitZ });
+        var hitsLPew = segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z, -4.45, 2.8, -1.15, 10.1);
+        var hitsRPew = segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z,  1.15, 2.8,  4.45, 10.1);
+        if (hitsLPew || hitsRPew) {
+          var midExitZ = (curPt.z > 9.9 || prevPt.z > 9.9) ? 10.55 : 2.45;
+          if (Math.abs(prevPt.x) < 1.35) {
+            refined.push({ x: 0, y: 0, z: curPt.z > 9.9 ? 10.55 : (curPt.z < 3.0 ? 2.45 : curPt.z) });
+          } else {
+            refined.push({ x: prevPt.x, y: 0, z: midExitZ });
+            refined.push({ x: 0, y: 0, z: midExitZ });
+          }
         }
       }
       if ((prevPt.y || 0) >= 0.3 && (prevPt.y || 0) <= 0.6 && (curPt.y || 0) >= 0.3 && (curPt.y || 0) <= 0.6) {
-        if (Math.min(prevPt.z, curPt.z) < 19.9 && Math.max(prevPt.z, curPt.z) > 21.4 && Math.abs(prevPt.x) < 1.9 && Math.abs(curPt.x) < 1.9) {
+        if (segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z, -2.15, 19.7, 2.15, 21.6)) {
           refined.push({ x: prevPt.x >= 0 ? 2.45 : -2.45, y: 0.45, z: 20.65 });
         }
       }

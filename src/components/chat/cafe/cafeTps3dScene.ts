@@ -267,6 +267,7 @@ function getCafeObstacles(floorY, f1Tables, f2Tables) {
     obs.push({ minX: 4.25, maxX: 6.10, minZ: 1.35, maxZ: 3.20 });   // Xe máy cổ 3D
     obs.push({ minX: -6.95, maxX: -6.05, minZ: 4.80, maxZ: 8.10 }); // Tủ kệ sách gỗ
     obs.push({ minX: 5.95, maxX: 6.95, minZ: 11.90, maxZ: 13.30 }); // Đồng hồ quả lắc
+    obs.push({ minX: -5.45, maxX: -2.95, minZ: 10.75, maxZ: 14.35 }); // Khối gầm cầu thang Tầng 1 (chống chui gầm thang)
     var t1 = f1Tables || createCafeF1Tables();
     for (var i = 0; i < t1.length; i++) {
       obs.push({ minX: t1[i].x - t1[i].rx, maxX: t1[i].x + t1[i].rx, minZ: t1[i].z - t1[i].rz, maxZ: t1[i].z + t1[i].rz });
@@ -286,9 +287,12 @@ function clampCafeWalkPos(st, x, z, floorY) {
   var nx = Math.max(-6.45, Math.min(6.45, x));
   var nz = Math.max(0.55, Math.min(15.65, z));
   var pad = 0.24;
+  var onStairsPig = st && st.pig && ((st.pig.y || 0) > 0.14 && (st.pig.y || 0) < 3.28 &&
+    st.pig.x >= -5.45 && st.pig.x <= -2.95 && st.pig.z >= 9.4 && st.pig.z <= 14.5);
   var obs = getCafeObstacles(fy, st.f1Tables, st.f2Tables);
   for (var i = 0; i < obs.length; i++) {
     var b = obs[i];
+    if (fy < 1.9 && b.minX <= -5.4 && b.minZ >= 10.7 && onStairsPig) continue;
     if (nx > b.minX - pad && nx < b.maxX + pad && nz > b.minZ - pad && nz < b.maxZ + pad) {
       var dl = Math.abs(nx - (b.minX - pad));
       var dr = Math.abs((b.maxX + pad) - nx);
@@ -326,7 +330,7 @@ function routeAroundCafeObstacles(st, startPt, endPt, floorY) {
   var obs = getCafeObstacles(floorY, st.f1Tables, st.f2Tables);
   var out = [];
   var cur = startPt;
-  for (var iter = 0; iter < 4; iter++) {
+  for (var iter = 0; iter < 8; iter++) {
     var hitBox = null, pad = 0.24;
     for (var i = 0; i < obs.length; i++) {
       if (segIntersectsBox(cur.x, cur.z, endPt.x, endPt.z, obs[i], pad)) {
@@ -345,8 +349,13 @@ function routeAroundCafeObstacles(st, startPt, endPt, floorY) {
     for (var ci = 0; ci < cands.length; ci++) {
       var cp = cands[ci];
       if (cp.x < -6.45 || cp.x > 6.45 || cp.z < 0.55 || cp.z > 15.65) continue;
-      // Không chọn lại đúng góc đang đứng (tránh kẹt vòng lặp waypoint trùng lặp)
+      // Không chọn lại đúng góc đang đứng hoặc góc đã đi qua (chống lặp vòng ping-pong)
       if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.25) continue;
+      var seenCf = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.45;
+      for (var oic = 0; oic < out.length && !seenCf; oic++) {
+        if (Math.hypot(cp.x - out[oic].x, cp.z - out[oic].z) < 0.45) seenCf = true;
+      }
+      if (seenCf) continue;
       var blockedFirst = false;
       for (var j = 0; j < obs.length; j++) {
         if (segIntersectsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.16)) {

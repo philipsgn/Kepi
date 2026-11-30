@@ -11435,4 +11435,269 @@ console.log('\n🧪 Running Test 206: Stand All-Seat Sitting + Multi-Sponsor LED
   console.log(`✅ Test 206 Passed: SVĐ Ngồi Mọi Ghế & LED Nhà Tài Trợ QĐ 273 (stools=${res206.totalStools} [S:${res206.byStand.south}, N:${res206.byStand.north}, W:${res206.byStand.west}, E:${res206.byStand.east}], minNpcDist=${res206.minNpcDist.toFixed(2)}m, ray=${res206.raySouthKind}, sitSouth=${res206.southSitOk}, sitEast=${res206.eastSitOk}, 6 sponsors rendered, 0 NaN) verified cleanly`);
 }
 
-console.log('\n🎉 ALL 206 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (206/206)!');
+// =========================================================================
+// TEST 207: CHUẨN HÓA ĐƯỜNG ĐI THẲNG THÔNG MINH & CHẶN XUYÊN KHÁN ĐÀI/ĐỒ VẬT CẢ 7 QUÁN (QĐ 274)
+// =========================================================================
+console.log('\n🧪 Running Test 207: No-Backtrack Smart Routing & Anti-Clipping Across All 7 Venues (QD 274)...');
+{
+  const decDoc207 = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const specDoc207 = fs.readFileSync('docs/TPS_3D_OPEN_WORLD_SPEC.md', 'utf8');
+  const tpsEng207 = fs.readFileSync('src/components/pixel/pixelTps3dEngine.ts', 'utf8');
+  const navEng207 = fs.readFileSync('src/components/pixel/pixelNavGraph3d.ts', 'utf8');
+  const stadium207 = fs.readFileSync('src/components/chat/stadium/stadiumTps3dScene.ts', 'utf8');
+  const pho207 = fs.readFileSync('src/components/chat/pho/phoTps3dScene.ts', 'utf8');
+  const adidas207 = fs.readFileSync('src/components/chat/adidas/adidasTps3dScene.ts', 'utf8');
+  const pagoda207 = fs.readFileSync('src/components/chat/pagoda/pagodaTps3dScene.ts', 'utf8');
+  const cafe207 = fs.readFileSync('src/components/chat/cafe/cafeTps3dScene.ts', 'utf8');
+
+  assert.ok(decDoc207.includes('Quyết định 274') && specDoc207.includes('QĐ 274'), 'Docs must sync QD 274');
+  assert.ok(navEng207.includes('segBlockedByDividerWalls') && navEng207.includes('pickEdgePortalWaypoints'), 'Shared nav engine must support wall checks & nearest portals');
+
+  const extractRaw207 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+
+  // 1) STADIUM: No invisible vomitory exit wall, no SW corner backward loop, legroom lane & solid stand/prop blocking
+  const stRes207 = new Function(extractRaw207(tpsEng207) + '\n' + extractRaw207(navEng207) + '\n' + extractRaw207(stadium207) + `
+    var st = createStadiumTpsState();
+    // 1A. Méo đỉnh thang Vomitory (-5, 3.4, 25.6) đi chéo thẳng ra (-1.5, 3.4, 27.6) không kẹt tường hông
+    st.pig.x = -5.0; st.pig.y = 3.4; st.pig.z = 25.6;
+    planStadiumRealtimePath(st, -1.5, 3.4, 27.6, { targetKind: 'floor' });
+    for (var i = 0; i < 120; i++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var vomExitFree = Math.abs(st.pig.x - (-1.5)) < 0.3 && Math.abs(st.pig.z - 27.6) < 0.3;
+
+    // 1B. Góc Tây-Nam (-28.0, 3.4, 27.4) sang (-20.0, 3.4, 27.4) phải đi thẳng, KHÔNG vòng ngược lên Z = 38.0
+    st.pig.x = -28.0; st.pig.y = 3.4; st.pig.z = 27.4;
+    planStadiumRealtimePath(st, -20.0, 3.4, 27.4, { targetKind: 'floor' });
+    var swMaxZ = 0;
+    for (var j = 0; j < st.pig.waypoints.length; j++) swMaxZ = Math.max(swMaxZ, st.pig.waypoints[j].z);
+    for (var k = 0; k < 140; k++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var swDirect = swMaxZ <= 28.5 && Math.abs(st.pig.x - (-20.0)) < 0.35;
+
+    // 1C. Lên ghế Hàng 3 Nam -> waypoint phải đi qua khe trước đầu gối ghế (z ≈ 33.36) chứ không càn qua tâm hàng CĐV (z = 32.8)
+    var r3Seat = null;
+    for (var s = 0; s < st.stools.length; s++) {
+      if (st.stools[s].stand === 'south' && Math.abs(st.stools[s].y - 4.44) < 0.1 && st.stools[s].x < -10) { r3Seat = st.stools[s]; break; }
+    }
+    st.pig.x = -12.0; st.pig.y = 3.4; st.pig.z = 27.4;
+    planStadiumRealtimePath(st, r3Seat.x, r3Seat.y, r3Seat.z, { targetKind: 'seat', seatChairId: r3Seat.id });
+    var usedLegLane = false;
+    for (var w = 0; w < st.pig.waypoints.length; w++) {
+      if (Math.abs(st.pig.waypoints[w].z - 33.36) < 0.15) usedLegLane = true;
+    }
+
+    // 1D. Chặn cứng chui xuyên: góc khán đài Tier 1, hàng ghế có người ngồi, Cryo, tủ đồ Tây, trụ Cổng Z=20.5
+    st.pig.seated = false; st.pig.pendingSeatId = -1; st.pig.y = 3.4;
+    var clCorner = clampStadiumWalkPos(st, -26.0, 35.5, 3.4);
+    var cornerBlocked = !(clCorner.x > -31.8 && clCorner.x < -21.6 && clCorner.z > 30.0 && clCorner.z < 41.2);
+    var clRow = clampStadiumWalkPos(st, -8.5, 32.8, 4.44);
+    var rowBlocked = Math.abs(clRow.z - 32.8) >= 0.34;
+    var clCryo = clampStadiumWalkPos(st, -11.8, 25.0, 0.0);
+    var cryoBlocked = !(clCryo.x > -12.85 && clCryo.x < -10.8 && clCryo.z > 24.2 && clCryo.z < 25.95);
+    var clLocker = clampStadiumWalkPos(st, -14.2, 29.0, 0.0);
+    var lockerBlocked = clLocker.x >= -12.96;
+    var clGate = clampStadiumWalkPos(st, 2.8, 20.5, 0.0);
+    var gateBlocked = Math.abs(clGate.x) <= 2.06;
+
+    return {
+      vomExitFree: vomExitFree, swDirect: swDirect, usedLegLane: usedLegLane,
+      cornerBlocked: cornerBlocked, rowBlocked: rowBlocked, cryoBlocked: cryoBlocked, lockerBlocked: lockerBlocked, gateBlocked: gateBlocked
+    };
+  `)();
+  assert.strictEqual(stRes207.vomExitFree, true, 'Vomitory exit landing must allow smooth diagonal movement onto concourse');
+  assert.strictEqual(stRes207.swDirect, true, 'SW corner to South walkway must travel directly without looping back to Z=38');
+  assert.strictEqual(stRes207.usedLegLane, true, 'Moving along stand rows must walk in front legroom lane instead of clipping NPC spectators');
+  assert.ok(stRes207.cornerBlocked && stRes207.rowBlocked && stRes207.cryoBlocked && stRes207.lockerBlocked && stRes207.gateBlocked,
+    'Stadium must block clipping through corner stands, chair rows, Cryo baths, locker cubbies & gate pillars: ' + JSON.stringify(stRes207));
+
+  // 2) ADIDAS: multi-portal selection & unobstructed open hall<->apparel_sports transition
+  const adRes207 = new Function(extractRaw207(tpsEng207) + '\n' + extractRaw207(navEng207) + '\n' + extractRaw207(adidas207) + `
+    var st = createAdidasTpsState();
+    st.pig.x = 4.5; st.pig.y = 0; st.pig.z = 3.0;
+    planAdidasRealtimePath(st, 7.5, 0, 3.0);
+    var maxZPort1 = 0;
+    for (var i = 0; i < st.pig.waypoints.length; i++) maxZPort1 = Math.max(maxZPort1, st.pig.waypoints[i].z);
+
+    st.pig.x = 4.5; st.pig.y = 0; st.pig.z = 12.0;
+    planAdidasRealtimePath(st, 4.5, 0, 16.0);
+    var minXOpen = 99;
+    for (var j = 0; j < st.pig.waypoints.length; j++) minXOpen = Math.min(minXOpen, st.pig.waypoints[j].x);
+
+    return { nearestPortalOk: maxZPort1 <= 4.5, openTransitionOk: minXOpen >= 1.5 };
+  `)();
+  assert.strictEqual(adRes207.nearestPortalOk, true, 'Adidas hall->fitting_pos at Z=3.0 must use doorway Z=3.3 instead of detouring to Z=9.7');
+  assert.strictEqual(adRes207.openTransitionOk, true, 'Adidas hall->apparel_sports at X=4.5 must not swing left to X=-1.8');
+
+  // 3) PAGODA: east_corridor overlap -> bell_tea without backwards X=5.1 swing
+  const pgRes207 = new Function(extractRaw207(tpsEng207) + '\n' + extractRaw207(navEng207) + '\n' + extractRaw207(pagoda207) + `
+    var st = createPagodaTpsState();
+    st.pig.x = 7.2; st.pig.y = 0.48; st.pig.z = 16.0;
+    planPagodaRealtimePath(st, 9.0, 0.36, 12.0);
+    var minX = 99;
+    for (var i = 0; i < st.pig.waypoints.length; i++) minX = Math.min(minX, st.pig.waypoints[i].x);
+    return { minX: minX };
+  `)();
+  assert.ok(pgRes207.minX >= 6.8, 'Pagoda east_corridor->bell_tea must go directly south without swinging west to X=5.1 (minX=' + pgRes207.minX + ')');
+
+  // 4) PHO: 6 wooden tables solid blocking & automatic corner routing
+  const phRes207 = new Function(extractRaw207(tpsEng207) + '\n' + extractRaw207(navEng207) + '\n' + extractRaw207(pho207) + `
+    var w = createPhoTpsWorld();
+    var clTbl = clampPigWorldPos(w, -3.4, 2.4);
+    var tblBlocked = !(clTbl.x > -4.45 && clTbl.x < -2.35 && clTbl.z > 1.56 && clTbl.z < 3.24);
+    w.pig.x = -3.4; w.pig.z = 1.2;
+    planPhoRealtimePath(w, -3.4, 4.0, null, null);
+    var routedAround = w.pig.waypoints.length >= 2 && Math.abs(w.pig.waypoints[0].x - (-3.4)) > 0.3;
+    return { tblBlocked: tblBlocked, routedAround: routedAround };
+  `)();
+  assert.ok(phRes207.tblBlocked && phRes207.routedAround, 'Pho must block & route cleanly around all 6 wooden tables: ' + JSON.stringify(phRes207));
+
+  // 5) CAFE: Floor 1 under-stair body blocked when strolling lobby at Y=0
+  const cfRes207 = new Function(extractRaw207(tpsEng207) + '\n' + extractRaw207(navEng207) + '\n' + extractRaw207(cafe207) + `
+    var st = createCafeTpsState();
+    st.pig.x = -2.5; st.pig.y = 0; st.pig.z = 12.5;
+    var clUnder = clampCafeWalkPos(st, -4.2, 12.5, 0);
+    return { underStairBlocked: clUnder.x <= -5.45 || clUnder.x >= -2.95 || clUnder.z <= 10.75 || clUnder.z >= 14.35 };
+  `)();
+  assert.strictEqual(cfRes207.underStairBlocked, true, 'Cafe Floor 1 must block walking under/inside solid stair body');
+
+  console.log('✅ Test 207 Passed: Smart No-Backtrack Routing & Anti-Clipping QĐ 274 (Stadium vomitory/SW/legroom/props + Adidas multi-portal + Pagoda direct corridor + Pho 6-table AABB + Cafe under-stair block) verified cleanly!');
+}
+
+// =========================================================================
+// TEST 208: BANNER KHÁM PHÁ — KHÔNG ĐÈ NƯỚC SÔNG LÊN CHÙA & VỈA HÈ, NÂNG CẤP BỜ KÈ BẾN BẠCH ĐẰNG (QĐ 275)
+// =========================================================================
+console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity & Zero Water Overlap (QD 275)...');
+{
+  const decDoc208 = fs.readFileSync('docs/DECISIONS.md', 'utf8');
+  const chatDoc208 = fs.readFileSync('docs/screens/heocon/10-CHAT.md', 'utf8');
+  const pan208 = fs.readFileSync('src/components/chat/hub/saigonPanoramaArt.ts', 'utf8');
+
+  assert.ok(decDoc208.includes('Quyết định 275') && chatDoc208.includes('QĐ 275'), 'Docs must sync QD 275');
+  assert.ok(!pan208.includes('R(c, 760, 56, 508'), 'River water must never paint over right half of Pagoda & sidewalk (x=760..889)');
+
+  const extractRaw208 = (src) => src.match(/return `([\s\S]*?)`;/)[1];
+  const grid = new Map();
+  let nans208 = 0;
+  const alphaStack208 = [];
+  const mockCtx208 = {
+    fillStyle: '#000000', strokeStyle: '#000000', lineWidth: 1, globalAlpha: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() { alphaStack208.push(this.globalAlpha); },
+    restore() { if (alphaStack208.length) this.globalAlpha = alphaStack208.pop(); },
+    beginPath() {}, closePath() {}, clip() {}, rect() {}, arc() {}, ellipse() {},
+    moveTo() {}, lineTo() {}, fill() {}, stroke() {}, clearRect() {},
+    fillRect(x, y, w, h) {
+      if (![x, y, w, h].every(Number.isFinite)) nans208++;
+      if (this.globalAlpha < 0.9) return;
+      const x0 = Math.max(750, Math.floor(x)), x1 = Math.min(1000, Math.floor(x + w) - 1);
+      const y0 = Math.max(0, Math.floor(y)), y1 = Math.min(163, Math.floor(y + h) - 1);
+      if (x1 < x0 || y1 < y0) return;
+      for (let py = y0; py <= y1; py++) {
+        for (let px = x0; px <= x1; px++) {
+          grid.set(px + ',' + py, this.fillStyle);
+        }
+      }
+    },
+    strokeRect() {}, fillText() {},
+  };
+
+  const res208 = new Function('ctx',
+    `function R(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}
+     function E(c,cx,cy,rx,ry,col){c.fillStyle=col;c.fillRect(Math.round(cx-rx),Math.round(cy-ry),Math.round(rx*2),Math.round(ry*2));}
+     function fbDrawLine(c,x1,y1,x2,y2,col){c.strokeStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+    ` + extractRaw208(pan208) + `
+    var pal = {
+      mode: 'day',
+      waterTop: '#2D6C8A', waterMid: '#245873', waterBot: '#1B445A',
+      waterGlint: '#93C5FD', wallWarm: '#F5E1B8', roofRed: '#B83224',
+      sky: ['#7EC8E3']
+    };
+    drawSaigonLandmarks(ctx, pal);
+    drawAvenueAndSidewalk(ctx, pal);
+    drawBachDangRiverStatic(ctx, pal);
+    drawRiverArtProductionFx(ctx, 1.0, pal);
+    return { pal: pal };
+  `)(mockCtx208);
+
+  const cPond = grid.get('828,62');
+  const cSidewalk1 = grid.get('795,80');
+  const cSidewalk2 = grid.get('842,80');
+  const cEmbankment = grid.get('891,80');
+  const cRiverMain = grid.get('960,80');
+  const cRiverApproach = grid.get('860,160');
+
+  assert.ok(cPond && cPond !== res208.pal.waterTop && cPond !== res208.pal.waterMid, 'One Pillar Pagoda lotus pond (828,62) must NOT be overwritten by river water (got ' + cPond + ')');
+  assert.strictEqual(cSidewalk1, '#DFCFB2', 'Sidewalk in front of Pagoda (795,80) must stay paved (#DFCFB2), got ' + cSidewalk1);
+  assert.strictEqual(cSidewalk2, '#DFCFB2', 'Sidewalk connecting Pagoda to Bach Dang (842,80) must stay paved (#DFCFB2), got ' + cSidewalk2);
+  assert.ok(cEmbankment === '#CBD5E1' || cEmbankment === '#94A3B8', 'Bach Dang stone embankment must sit cleanly at x=890..894 (got ' + cEmbankment + ')');
+  assert.strictEqual(cRiverMain, res208.pal.waterTop, 'Main river water must start cleanly east of embankment at x=960 (got ' + cRiverMain + ')');
+  assert.strictEqual(cRiverApproach, res208.pal.waterBot, 'Water under tapered Ba Son bridge approach (820,160) must render cleanly below roadBot (got ' + cRiverApproach + ')');
+  assert.strictEqual(nans208, 0, 'Saigon panorama riverfront render must emit 0 NaN values');
+
+  console.log(`✅ Test 208 Passed: Panorama Chùa ↔ Vỉa Hè ↔ Bờ Kè Bến Bạch Đằng QĐ 275 (pond=${cPond}, sidewalk=${cSidewalk1}/${cSidewalk2}, embankment=${cEmbankment}, river=${cRiverMain}, 0 NaN) verified cleanly!`);
+}
+
+// ---------------------------------------------------------------------------
+// Test 209: QĐ 276 — Seamless Right-End Bridge ↔ Thủ Thiêm Park & Road + East Bank Props
+// ---------------------------------------------------------------------------
+{
+  const panPath209 = path.join(__dirname, 'src', 'components', 'chat', 'hub', 'saigonPanoramaArt.ts');
+  const pan209 = fs.readFileSync(panPath209, 'utf8');
+  assert.ok(!pan209.includes("R(c, 1265, 66, 4, 98, '#8E8475')"), 'Old full-height vertical stone wall cutting across East bank road must be removed');
+  assert.ok(!pan209.includes("R(c, 1264, 66, 2, 98, '#2B2118')"), 'Old full-height vertical ink border cutting across East bank road must be removed');
+
+  const extractRaw209 = (src) => src.match(/return `([\s\S]*?)`;/)[1];
+
+  const eastGrid = new Map();
+  let nans209 = 0;
+  const alphaStack209 = [];
+  const mockCtx209 = {
+    fillStyle: '#000000', strokeStyle: '#000000', lineWidth: 1, globalAlpha: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
+    save() { alphaStack209.push(this.globalAlpha); },
+    restore() { if (alphaStack209.length) this.globalAlpha = alphaStack209.pop(); },
+    beginPath() {}, closePath() {}, clip() {}, rect() {}, arc() {}, ellipse() {},
+    moveTo() {}, lineTo() {}, fill() {}, stroke() {}, clearRect() {},
+    fillRect(x, y, w, h) {
+      if (![x, y, w, h].every(Number.isFinite)) nans209++;
+      if (this.globalAlpha < 0.9) return;
+      const x0 = Math.max(1250, Math.floor(x)), x1 = Math.min(1359, Math.floor(x + w) - 1);
+      const y0 = Math.max(0, Math.floor(y)), y1 = Math.min(163, Math.floor(y + h) - 1);
+      if (x1 < x0 || y1 < y0) return;
+      for (let py = y0; py <= y1; py++) {
+        for (let px = x0; px <= x1; px++) {
+          eastGrid.set(px + ',' + py, this.fillStyle);
+        }
+      }
+    },
+    strokeRect() {}, fillText() {},
+  };
+
+  new Function('ctx',
+    `function R(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}
+     function E(c,cx,cy,rx,ry,col){c.fillStyle=col;c.fillRect(Math.round(cx-rx),Math.round(cy-ry),Math.round(rx*2),Math.round(ry*2));}
+     function fbDrawLine(c,x1,y1,x2,y2,col){c.strokeStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+    ` + extractRaw209(pan209) + `
+    var pal = {
+      mode: 'day',
+      skylineFar: '#93B2CE', skylineMid: '#6E91B5',
+      waterTop: '#2D6C8A', waterMid: '#245873', waterBot: '#1B445A',
+      waterGlint: '#93C5FD', wallWarm: '#F5E1B8', roofRed: '#B83224',
+      sky: ['#7EC8E3']
+    };
+    drawFarSkyline(ctx, pal, 1360);
+    drawBachDangRiverStatic(ctx, pal);
+    `
+  )(mockCtx209);
+
+  assert.strictEqual(eastGrid.get('1266,110'), '#3D3F47', 'Ba Son Bridge asphalt before seam must be #3D3F47');
+  assert.strictEqual(eastGrid.get('1270,110'), '#3D3F47', 'Thu Thiem road asphalt after seam must match #3D3F47 (0 wall cut)');
+  assert.strictEqual(eastGrid.get('1266,97'), '#E8EFF5', 'Ba Son Bridge top curb must be #E8EFF5');
+  assert.strictEqual(eastGrid.get('1270,97'), '#E8EFF5', 'Thu Thiem road top curb must match #E8EFF5 seamlessly');
+  assert.strictEqual(eastGrid.get('1266,137'), '#CBD5E1', 'Ba Son Bridge bottom curb must be #CBD5E1');
+  assert.strictEqual(eastGrid.get('1270,137'), '#CBD5E1', 'Thu Thiem road bottom curb must match #CBD5E1 seamlessly');
+  assert.ok(['#94A3B8', '#F1F5F9', '#CBD5E1'].includes(eastGrid.get('1284,75')), 'Pedestrian bridge landing steps must connect at x=1284,y=75');
+  assert.ok(['#DFCFB2', '#E8DBC2', '#D2C0A0'].includes(eastGrid.get('1294,75')), 'Thu Thiem tiled promenade must connect cleanly at x=1294,y=75');
+  assert.strictEqual(eastGrid.get('1295,25'), '#658FB8', 'East-bank Thu Thiem skyline tower must render cleanly at x=1295,y=25');
+  assert.strictEqual(nans209, 0, 'East-bank Thu Thiem upgrade must emit 0 NaN values');
+
+  console.log('✅ Test 209 Passed: East-Bank Bridge ↔ Thu Thiem Park Flush Connection & Landscaping QĐ 276 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 209 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (209/209)!');

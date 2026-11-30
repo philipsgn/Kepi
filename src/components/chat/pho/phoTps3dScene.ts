@@ -134,16 +134,108 @@ function moveTowards2D(ent, tx, tz, speed, dt) {
   return false;
 }
 
+var PHO_TABLE_BOXES = [
+  { x1: -5.85, z1: 9.85, x2: 1.85, z2: 11.60 }, // Quầy kính & 2 nồi phở
+  { x1: -4.25, z1: 1.78, x2: -2.55, z2: 3.02 }, // Bàn 1 Trái
+  { x1:  2.55, z1: 1.78, x2:  4.25, z2: 3.02 }, // Bàn 1 Phải
+  { x1: -4.25, z1: 4.78, x2: -2.55, z2: 6.02 }, // Bàn 2 Trái
+  { x1:  2.55, z1: 4.78, x2:  4.25, z2: 6.02 }, // Bàn 2 Phải
+  { x1: -4.25, z1: 7.78, x2: -2.55, z2: 9.02 }, // Bàn 3 Trái
+  { x1:  2.55, z1: 7.78, x2:  4.25, z2: 9.02 }  // Bàn 3 Phải
+];
+
+function phoSegHitsBox(ax, az, bx, bz, b, pad) {
+  var x1 = b.x1 - pad, x2 = b.x2 + pad, z1 = b.z1 - pad, z2 = b.z2 + pad;
+  var t0 = 0, t1 = 1, dx = bx - ax, dz = bz - az;
+  var p = [-dx, dx, -dz, dz];
+  var q = [ax - x1, x2 - ax, az - z1, z2 - az];
+  for (var i = 0; i < 4; i++) {
+    if (Math.abs(p[i]) < 1e-6) {
+      if (q[i] < 0) return false;
+    } else {
+      var r = q[i] / p[i];
+      if (p[i] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+      else { if (r < t0) return false; if (r < t1) t1 = r; }
+    }
+  }
+  return t0 < t1;
+}
+
+function routeAroundPhoObstacles(startPt, endPt) {
+  var out = [];
+  var cur = { x: startPt.x, z: startPt.z };
+  var pad = 0.24;
+  for (var iter = 0; iter < 6; iter++) {
+    var hitBox = null;
+    for (var i = 0; i < PHO_TABLE_BOXES.length; i++) {
+      if (phoSegHitsBox(cur.x, cur.z, endPt.x, endPt.z, PHO_TABLE_BOXES[i], pad)) {
+        hitBox = PHO_TABLE_BOXES[i];
+        break;
+      }
+    }
+    if (!hitBox) break;
+    var cands = [
+      { x: hitBox.x1 - 0.38, z: hitBox.z1 - 0.38 },
+      { x: hitBox.x2 + 0.38, z: hitBox.z1 - 0.38 },
+      { x: hitBox.x1 - 0.38, z: hitBox.z2 + 0.38 },
+      { x: hitBox.x2 + 0.38, z: hitBox.z2 + 0.38 }
+    ];
+    var best = null, bestScore = 99999;
+    for (var ci = 0; ci < cands.length; ci++) {
+      var cp = cands[ci];
+      if (cp.x < -5.20 || cp.x > 5.20 || cp.z < 0.75 || cp.z > 14.05) continue;
+      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.22) continue;
+      var seenPh = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.40;
+      for (var oip = 0; oip < out.length && !seenPh; oip++) {
+        if (Math.hypot(cp.x - out[oip].x, cp.z - out[oip].z) < 0.40) seenPh = true;
+      }
+      if (seenPh) continue;
+      var blocked = false;
+      for (var j = 0; j < PHO_TABLE_BOXES.length; j++) {
+        if (phoSegHitsBox(cur.x, cur.z, cp.x, cp.z, PHO_TABLE_BOXES[j], 0.14)) { blocked = true; break; }
+      }
+      if (blocked) continue;
+      var stillHits = phoSegHitsBox(cp.x, cp.z, endPt.x, endPt.z, hitBox, pad) ? 40 : 0;
+      var sc = stillHits + Math.hypot(cp.x - cur.x, cp.z - cur.z) + Math.hypot(endPt.x - cp.x, endPt.z - cp.z);
+      if (sc < bestScore) { bestScore = sc; best = cp; }
+    }
+    if (!best) break;
+    out.push(best);
+    cur = best;
+  }
+  out.push(endPt);
+  return out;
+}
+
 function clampPigWorldPos(w, nx, nz) {
-  // Đệm va chạm an toàn 0.65m trong lòng quán (Interior-Only: Z ∈ [0.7, 14.1], X ∈ [-5.25, +5.25])
+  // Đệm va chạm an toàn trong lòng quán (Interior-Only: Z ∈ [0.7, 14.1], X ∈ [-5.25, +5.25]) + chặn xuyên 6 bàn gỗ lim & quầy kính!
   nx = Math.max(-5.25, Math.min(5.25, nx));
   nz = Math.max(0.7, Math.min(14.1, nz));
-  var oldZ = w.pig.z;
-  // Quầy kính & 2 nồi phở (X: -5.8 .. +1.65, Z: 9.85 .. 11.55): lối mở rộng bên phải X > +1.85 để vào Bếp!
+  var oldZ = w.pig ? w.pig.z : nz;
+  // Quầy kính & 2 nồi phở (X: -5.8 .. +1.85, Z: 9.85 .. 11.6): lối mở rộng bên phải X > +1.85 để vào Bếp!
   if (nx < 1.85 && nz > 9.85 && nz < 11.6) {
     if (oldZ <= 10.0) nz = 9.85;
     else if (oldZ >= 11.45) nz = 11.6;
     else nx = 1.85;
+  }
+  if (!w.pig || !w.pig.seated) {
+    var seatOk = w.pig && w.pig.pendingSeatRef && w.pig.pendingSeatRef.seat &&
+      Math.hypot(nx - w.pig.pendingSeatRef.seat.x, nz - w.pig.pendingSeatRef.seat.z) < 0.72;
+    if (!seatOk) {
+      var padT = 0.24;
+      for (var bi = 1; bi < PHO_TABLE_BOXES.length; bi++) {
+        var tb = PHO_TABLE_BOXES[bi];
+        if (nx > tb.x1 - padT && nx < tb.x2 + padT && nz > tb.z1 - padT && nz < tb.z2 + padT) {
+          var dl = Math.abs(nx - (tb.x1 - padT)), dr = Math.abs(tb.x2 + padT - nx);
+          var dt = Math.abs(nz - (tb.z1 - padT)), db = Math.abs(tb.z2 + padT - nz);
+          var m = Math.min(dl, dr, dt, db);
+          if (m === dl) nx = tb.x1 - padT;
+          else if (m === dr) nx = tb.x2 + padT;
+          else if (m === dt) nz = tb.z1 - padT;
+          else nz = tb.z2 + padT;
+        }
+      }
+    }
   }
   return { x: nx, z: nz };
 }
@@ -178,20 +270,33 @@ function planPhoRealtimePath(st, tx, tz, seatTarget, actionTag) {
     if (actionTag === 'watch_chef' || tz >= 10.75) tz = 11.95;
     else tz = 9.75;
   }
+  if (!seatTarget && typeof pushPointOutOfBoxes === 'function') {
+    var pushedP = pushPointOutOfBoxes(tx, tz, PHO_TABLE_BOXES, 0.28);
+    tx = Math.max(-5.25, Math.min(5.25, pushedP.x));
+    tz = Math.max(0.7, Math.min(14.1, pushedP.z));
+  }
 
-  var wps = [];
+  var rawWps = [];
   var crossingCounter = ((p.z < 9.95 && tz > 11.45) || (p.z > 11.45 && tz < 9.95)) && (p.x < 1.95 || tx < 1.95);
   if (crossingCounter) {
     var corrX = Math.max(2.35, Math.min(4.6, Math.max(p.x, tx)));
     if (p.z < 9.95) {
-      wps.push({ x: corrX, z: 9.45 });
-      wps.push({ x: corrX, z: 12.05 });
+      rawWps.push({ x: corrX, z: 9.45 });
+      rawWps.push({ x: corrX, z: 12.05 });
     } else {
-      wps.push({ x: corrX, z: 12.05 });
-      wps.push({ x: corrX, z: 9.45 });
+      rawWps.push({ x: corrX, z: 12.05 });
+      rawWps.push({ x: corrX, z: 9.45 });
     }
   }
-  wps.push({ x: tx, z: tz });
+  rawWps.push({ x: tx, z: tz });
+
+  var wps = [];
+  var curPt = { x: p.x, z: p.z };
+  for (var ri = 0; ri < rawWps.length; ri++) {
+    var segs = routeAroundPhoObstacles(curPt, rawWps[ri]);
+    for (var si = 0; si < segs.length; si++) wps.push(segs[si]);
+    curPt = rawWps[ri];
+  }
 
   p.waypoints = wps;
   p.tx = wps[0].x;

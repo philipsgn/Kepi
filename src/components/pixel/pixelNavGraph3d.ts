@@ -79,18 +79,133 @@ function getNavGraphSurfaceY(graph, x, z, curY) {
   return curY || 0;
 }
 
-function findNavZoneAt(graph, x, z, floorY) {
+function findNavZoneAt(graph, x, z, floorY, preferZoneId) {
   if (!graph || !graph.zones || !graph.zones.length) return null;
-  var best = null, bestD = 99999;
+  var best = null, bestD = 99999, bestInDepth = -99999;
   for (var i = 0; i < graph.zones.length; i++) {
     var zn = graph.zones[i];
     if (typeof floorY === 'number' && Math.abs(zn.floorY - floorY) > 1.35) continue;
     var dx = x < zn.minX ? zn.minX - x : (x > zn.maxX ? x - zn.maxX : 0);
     var dz = z < zn.minZ ? zn.minZ - z : (z > zn.maxZ ? z - zn.maxZ : 0);
     var d = Math.hypot(dx, dz);
-    if (d < bestD) { bestD = d; best = zn; }
+    if (d === 0) {
+      var inDepth = Math.min(x - zn.minX, zn.maxX - x, z - zn.minZ, zn.maxZ - z);
+      var isPref = preferZoneId && zn.id === preferZoneId;
+      var curPref = preferZoneId && best && best.id === preferZoneId;
+      if (bestD > 0 || (isPref && !curPref) || (isPref === curPref && inDepth > bestInDepth)) {
+        bestD = 0; best = zn; bestInDepth = inDepth;
+      }
+    } else if (d < bestD) {
+      bestD = d; best = zn;
+    }
   }
   return best;
+}
+
+function isPointCoveredByNavZones(graph, x, z, floorY) {
+  if (!graph || !graph.zones || !graph.zones.length) return true;
+  for (var i = 0; i < graph.zones.length; i++) {
+    var zn = graph.zones[i];
+    if (typeof floorY === 'number' && Math.abs(zn.floorY - floorY) > 0.45) continue;
+    if (x >= zn.minX - 0.12 && x <= zn.maxX + 0.12 && z >= zn.minZ - 0.12 && z <= zn.maxZ + 0.12) return true;
+  }
+  return false;
+}
+
+function segIntersectsNavHole(ax, az, bx, bz, hole, pad) {
+  if (!hole) return false;
+  var x1 = hole.minX - pad, x2 = hole.maxX + pad, z1 = hole.minZ - pad, z2 = hole.maxZ + pad;
+  var t0 = 0, t1 = 1, dx = bx - ax, dz = bz - az;
+  var p = [-dx, dx, -dz, dz];
+  var q = [ax - x1, x2 - ax, az - z1, z2 - az];
+  for (var i = 0; i < 4; i++) {
+    if (Math.abs(p[i]) < 1e-6) {
+      if (q[i] < 0) return false;
+    } else {
+      var r = q[i] / p[i];
+      if (p[i] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+      else { if (r < t0) return false; if (r < t1) t1 = r; }
+    }
+  }
+  return t0 <= t1;
+}
+
+function segBlockedByDividerWalls(graph, ax, az, bx, bz, floorY) {
+  var y = typeof floorY === 'number' ? floorY : 0;
+  var yCheck = y + 0.50;
+  if (graph && graph.slabs) {
+    for (var si = 0; si < graph.slabs.length; si++) {
+      var sb = graph.slabs[si];
+      if (sb.hole && y >= sb.yLow - 0.25 && y <= sb.yHigh + 0.25) {
+        if (segIntersectsNavHole(ax, az, bx, bz, sb.hole, 0.18)) return true;
+      }
+    }
+  }
+  var walls = graph && graph.dividerWalls;
+  if (!walls || !walls.length) return false;
+  for (var wi = 0; wi < walls.length; wi++) {
+    var w = walls[wi];
+    if (yCheck < (w.minY || 0) - 0.05 || y > (w.maxY || 99) - 0.15) continue;
+    var dAxis = w.axis === 'x' ? (bx - ax) : (bz - az);
+    if (Math.abs(dAxis) < 1e-5) continue;
+    var t = w.axis === 'x' ? (w.pos - ax) / dAxis : (w.pos - az) / dAxis;
+    if (t <= 0.002 || t >= 0.998) continue;
+    var crossCoord = w.axis === 'x' ? (az + (bz - az) * t) : (ax + (bx - ax) * t);
+    if (crossCoord < w.minSpan - 0.10 || crossCoord > w.maxSpan + 0.10) continue;
+    var throughOpen = false;
+    if (w.openings && w.openings.length) {
+      for (var oi = 0; oi < w.openings.length; oi++) {
+        var op = w.openings[oi];
+        if (crossCoord >= op.a1 + 0.20 && crossCoord <= op.a2 - 0.20 &&
+            y >= (op.y1 || 0) - 0.15 && yCheck <= (op.y2 || 99)) {
+          throughOpen = true;
+          break;
+        }
+      }
+    }
+    if (!throughOpen) return true;
+  }
+  return false;
+}
+
+function isDirectFloorPathClear(graph, ax, ay, az, bx, by, bz) {
+  if (Math.abs((ay || 0) - (by || 0)) > 0.22) return false;
+  if (segBlockedByDividerWalls(graph, ax, az, bx, bz, ay || 0)) return false;
+  var samples = [0.15, 0.30, 0.45, 0.55, 0.70, 0.85];
+  var boxes = graph && graph.navBoxes;
+  for (var i = 0; i < samples.length; i++) {
+    var u = samples[i];
+    var sx = ax + (bx - ax) * u, sz = az + (bz - az) * u;
+    if (!isPointCoveredByNavZones(graph, sx, sz, ay || 0)) return false;
+    if (boxes && boxes.length) {
+      for (var bi = 0; bi < boxes.length; bi++) {
+        var nb = boxes[bi];
+        if (typeof nb.minY === 'number' && ((ay || 0) < nb.minY - 0.2 || (ay || 0) > (nb.maxY || 99))) continue;
+        if (sx >= nb.x1 && sx <= nb.x2 && sz >= nb.z1 && sz <= nb.z2) return false;
+      }
+    }
+  }
+  return true;
+}
+
+function pickEdgePortalWaypoints(edge, isReverse, fromX, fromZ, toX, toZ) {
+  if (edge.portals && edge.portals.length > 0) {
+    var bestSeq = null, bestScore = 999999;
+    for (var pi = 0; pi < edge.portals.length; pi++) {
+      var rawP = edge.portals[pi];
+      var seq = isReverse ? rawP.slice().reverse() : rawP;
+      if (!seq || !seq.length) continue;
+      var sc = Math.hypot(seq[0].x - fromX, seq[0].z - fromZ) +
+               Math.hypot(toX - seq[seq.length - 1].x, toZ - seq[seq.length - 1].z);
+      for (var si = 0; si < seq.length - 1; si++) {
+        sc += Math.hypot(seq[si + 1].x - seq[si].x, seq[si + 1].z - seq[si].z);
+      }
+      if (sc < bestScore) { bestScore = sc; bestSeq = seq; }
+    }
+    if (bestSeq) return bestSeq;
+  }
+  if (!isReverse) return edge.waypointsForward || [];
+  return edge.waypointsBackward || (edge.waypointsForward ? edge.waypointsForward.slice().reverse() : []);
 }
 
 /* ==================== 3. ĐỒ THỊ BFS ĐI BỘ LIÊN HOÀN QUA CỔNG & CẦU THANG ==================== */
@@ -105,17 +220,19 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
   p.pendingSeatId = typeof eo.seatChairId === 'number' ? eo.seatChairId : -1;
   p.pendingAction = eo.pendingAction || null;
 
-  var destZone = findNavZoneAt(graph, tx, tz, targetFloorY);
+  var destZone = findNavZoneAt(graph, tx, tz, targetFloorY, null);
   if (destZone) {
     tx = Math.max(destZone.minX + 0.34, Math.min(destZone.maxX - 0.34, tx));
     tz = Math.max(destZone.minZ + 0.34, Math.min(destZone.maxZ - 0.34, tz));
     targetFloorY = destZone.floorY;
   }
 
-  var srcZone = findNavZoneAt(graph, p.x, p.z, p.y || 0);
+  var srcZone = findNavZoneAt(graph, p.x, p.z, p.y || 0, destZone ? destZone.id : null);
   var wps = [];
+  var directClear = (graph.allowOpenShortcut !== false) &&
+    isDirectFloorPathClear(graph, p.x, p.y || 0, p.z, tx, targetFloorY, tz);
 
-  if (srcZone && destZone && srcZone.id !== destZone.id && graph.edges) {
+  if (!directClear && srcZone && destZone && srcZone.id !== destZone.id && graph.edges) {
     // BFS ngắn nhất tìm chuỗi cổng/cầu thang vật lý nối liền giữa srcZone và destZone
     var queue = [[srcZone.id]];
     var visited = {};
@@ -135,25 +252,53 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
       }
     }
     if (foundChain && foundChain.length > 1) {
+      var curAnchorX = p.x, curAnchorZ = p.z;
       for (var k = 0; k < foundChain.length - 1; k++) {
         var aId = foundChain[k], bId = foundChain[k + 1];
+        var segToX = (k === foundChain.length - 2) ? tx : curAnchorX;
+        var segToZ = (k === foundChain.length - 2) ? tz : curAnchorZ;
+        if (k < foundChain.length - 2) {
+          var nextZn = findNavZoneAt(graph, tx, tz, targetFloorY, foundChain[k + 2]);
+          if (nextZn) { segToX = (nextZn.minX + nextZn.maxX) * 0.5; segToZ = (nextZn.minZ + nextZn.maxZ) * 0.5; }
+        }
         for (var e2 = 0; e2 < graph.edges.length; e2++) {
           var edge = graph.edges[e2];
-          if (edge.from === aId && edge.to === bId && edge.waypointsForward) {
-            for (var wf = 0; wf < edge.waypointsForward.length; wf++) wps.push(edge.waypointsForward[wf]);
-            break;
+          var matched = (edge.from === aId && edge.to === bId) || (edge.to === aId && edge.from === bId);
+          if (!matched) continue;
+          var isRev = !(edge.from === aId && edge.to === bId);
+          var chosen = pickEdgePortalWaypoints(edge, isRev, curAnchorX, curAnchorZ, segToX, segToZ);
+          for (var cw = 0; cw < chosen.length; cw++) {
+            wps.push(chosen[cw]);
+            curAnchorX = chosen[cw].x; curAnchorZ = chosen[cw].z;
           }
-          if (edge.to === aId && edge.from === bId) {
-            var rev = edge.waypointsBackward || (edge.waypointsForward ? edge.waypointsForward.slice().reverse() : []);
-            for (var wb = 0; wb < rev.length; wb++) wps.push(rev[wb]);
-            break;
-          }
+          break;
         }
       }
     }
   }
 
   wps.push({ x: tx, y: targetFloorY, z: tz });
+
+  // Cắt tỉa waypoint thừa / quay ngược thụt lùi trên cùng mặt sàn thông thoáng (giữ nguyên mốc dẫn tới cầu thang khi đổi tầng)
+  if (graph.allowOpenShortcut !== false && wps.length >= 2 && Math.abs((p.y || 0) - targetFloorY) < 0.25) {
+    var pruned = [];
+    var anchor = { x: p.x, y: p.y || 0, z: p.z };
+    var idx = 0;
+    while (idx < wps.length) {
+      var farIdx = idx;
+      for (var j = wps.length - 1; j > idx; j--) {
+        if (isDirectFloorPathClear(graph, anchor.x, anchor.y, anchor.z, wps[j].x, wps[j].y, wps[j].z)) {
+          farIdx = j;
+          break;
+        }
+      }
+      pruned.push(wps[farIdx]);
+      anchor = wps[farIdx];
+      idx = farIdx + 1;
+    }
+    wps = pruned;
+  }
+
   p.waypoints = wps;
   p.targetX = wps[0].x;
   p.targetZ = wps[0].z;
