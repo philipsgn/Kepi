@@ -38,12 +38,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { useTransactionStore } from '../../store/transactionStore';
 import {
+  AddressSuggestion,
+  geocodeAddressAsync,
   GeoCoords,
   getCachedLocationSync,
   getCurrentPositionSafeAsync,
   getQuickPinCoordsIfOptedIn,
   reverseGeocodePlaceAsync,
+  searchAddressSuggestionsAsync,
 } from '../../services/locationService';
+import { neoTokens } from '../../theme/tokens';
 import {
   PixelIconCameraMini,
   PixelIconClock,
@@ -72,6 +76,7 @@ export type SpendKind = 'food' | 'cafe' | 'market' | 'shop' | 'gym' | 'gas' | 'p
 export interface SpendItem {
   id: string;
   name: string;
+  description?: string;
   district?: string;
   kind: SpendKind;
   amount: number;
@@ -91,6 +96,7 @@ export interface SpendPlace {
   visits: number;
   total: number;
   lastTs: number;
+  lastDescription?: string;
   photoUrl?: string | null;
   photoUrls: string[];
   isManual?: boolean;
@@ -196,13 +202,27 @@ function agoText(ts: number): string {
   return `${Math.floor(hours / 24)} ngày trước`;
 }
 
+function clampCompactText(text: string, maxLen = 26): string {
+  const clean = (text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  return `${clean.slice(0, maxLen - 1).trim()}…`;
+}
+
 export function extractDistrictFromNameOrCoords(
   placeName: string,
   _lat?: number | null,
   _lng?: number | null
 ): string {
-  const lower = (placeName || '').toLowerCase();
+  const raw = (placeName || '').trim();
+  if (!raw) return '';
 
+  // Chuẩn hành chính 2026: ưu tiên trích xuất Phường / Xã / Thị trấn / Đặc khu
+  const wardMatch = raw.match(/\b(Phường|Xã|Thị trấn|Đặc khu)\s+[^,]+/i);
+  if (wardMatch) {
+    return wardMatch[0].trim();
+  }
+
+  const lower = raw.toLowerCase();
   const districtMatches: [RegExp, string][] = [
     [/quận\s*1\b/i, 'Quận 1'],
     [/quận\s*3\b/i, 'Quận 3'],
@@ -228,8 +248,8 @@ export function extractDistrictFromNameOrCoords(
     }
   }
 
-  if (placeName.includes(',')) {
-    const parts = placeName.split(',').map((s) => s.trim()).filter(Boolean);
+  if (raw.includes(',')) {
+    const parts = raw.split(',').map((s) => s.trim()).filter(Boolean);
     if (parts.length >= 2) {
       const candidate = parts[parts.length - 1];
       if (candidate.length <= 24 && !candidate.toLowerCase().includes('việt nam')) {
@@ -263,7 +283,8 @@ export function mapTransactionsToSpendPoints(transactions: any[]): SpendItem[] {
     else if (cat.includes('thuốc') || desc.includes('thuốc') || desc.includes('dược')) kind = 'pharm';
     else if (cat.includes('game') || desc.includes('phim') || desc.includes('vui') || desc.includes('giải trí')) kind = 'fun';
 
-    const placeName = String(t.location_name || t.description || t.category || `Địa điểm #${idx + 1}`).trim();
+    const rawDesc = typeof t.description === 'string' ? t.description.trim() : '';
+    const placeName = String(t.location_name || rawDesc || t.category || `Địa điểm #${idx + 1}`).trim();
     const lat = typeof t.lat === 'number' && Number.isFinite(t.lat) ? t.lat : null;
     const lng = typeof t.lng === 'number' && Number.isFinite(t.lng) ? t.lng : null;
 
@@ -275,6 +296,7 @@ export function mapTransactionsToSpendPoints(transactions: any[]): SpendItem[] {
     return {
       id: String(t.id || `tx-${idx}`),
       name: placeName,
+      description: rawDesc || undefined,
       district,
       kind,
       amount: Number(t.amount) || 0,
@@ -312,6 +334,9 @@ export function buildPlaces(items: SpendItem[]): SpendPlace[] {
       found.total += item.amount;
       if (item.ts > found.lastTs) {
         found.lastTs = item.ts;
+        if (item.description) found.lastDescription = item.description;
+      } else if (!found.lastDescription && item.description) {
+        found.lastDescription = item.description;
       }
       if (item.photoUrl && !found.photoUrls.includes(item.photoUrl)) {
         found.photoUrls.unshift(item.photoUrl);
@@ -336,6 +361,7 @@ export function buildPlaces(items: SpendItem[]): SpendPlace[] {
         visits: 1,
         total: item.amount,
         lastTs: item.ts,
+        lastDescription: item.description,
         photoUrl: item.photoUrl || null,
         photoUrls: item.photoUrl ? [item.photoUrl] : [],
         items: [item],
@@ -497,8 +523,38 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
   const [newPlaceAddress, setNewPlaceAddress] = useState('');
   const [newPlaceKind, setNewPlaceKind] = useState<SpendKind>('food');
   const [newPlaceNote, setNewPlaceNote] = useState('');
-  const [newPlaceUseGps, setNewPlaceUseGps] = useState(true);
+  const [addressSuggestions, setAddressSuggestions] = useState<AddressSuggestion[]>([]);
+  const [pickedSuggestion, setPickedSuggestion] = useState<AddressSuggestion | null>(null);
+  const [isSearchingAddr, setIsSearchingAddr] = useState(false);
   const [isSavingPlace, setIsSavingPlace] = useState(false);
+
+  useEffect(() => {
+    if (!showAddModal) return;
+    const q = newPlaceAddress.trim();
+    if (pickedSuggestion && q === pickedSuggestion.shortAddress) {
+      setAddressSuggestions([]);
+      return;
+    }
+    if (q.length < 3) {
+      setAddressSuggestions([]);
+      return;
+    }
+    let cancelled = false;
+    setIsSearchingAddr(true);
+    const timer = setTimeout(() => {
+      searchAddressSuggestionsAsync(q, 5)
+        .then((res) => {
+          if (!cancelled) setAddressSuggestions(res);
+        })
+        .finally(() => {
+          if (!cancelled) setIsSearchingAddr(false);
+        });
+    }, 380);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [showAddModal, newPlaceAddress, pickedSuggestion]);
 
   useEffect(() => {
     Promise.all([
@@ -558,7 +614,21 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       let lng: number | null = null;
       let addr = newPlaceAddress.trim();
 
-      if (newPlaceUseGps) {
+      if (pickedSuggestion && addr === pickedSuggestion.shortAddress) {
+        lat = pickedSuggestion.lat;
+        lng = pickedSuggestion.lng;
+        addr = pickedSuggestion.ward || pickedSuggestion.shortAddress;
+      } else if (addr.length >= 3) {
+        const geoMatch = await geocodeAddressAsync(addr).catch(() => null);
+        if (geoMatch) {
+          lat = geoMatch.lat;
+          lng = geoMatch.lng;
+          addr = geoMatch.ward || geoMatch.shortAddress;
+        }
+      }
+
+      // Fallback GPS thật nếu người dùng để trống địa chỉ hoặc chưa tìm thấy tọa độ từ chữ
+      if (lat === null || lng === null) {
         const coords = userPos || (await getCurrentPositionSafeAsync(5000, true));
         if (coords) {
           lat = coords.lat;
@@ -613,11 +683,13 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       setNewPlaceName('');
       setNewPlaceAddress('');
       setNewPlaceNote('');
+      setPickedSuggestion(null);
+      setAddressSuggestions([]);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } finally {
       setIsSavingPlace(false);
     }
-  }, [newPlaceName, newPlaceAddress, newPlaceKind, newPlaceNote, newPlaceUseGps, userPos, manualPlaces]);
+  }, [newPlaceName, newPlaceAddress, newPlaceKind, newPlaceNote, pickedSuggestion, userPos, manualPlaces]);
 
   const handleDeleteManualPlace = useCallback((placeId: string) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
@@ -835,6 +907,20 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           onRequestLocateUser={refreshUserPosition}
         />
 
+        {/* 2a. THANH SPOT VỊ TRÍ CỦA BẠN & KHOẢNG CÁCH (QĐ 286) */}
+        <TouchableOpacity
+          style={styles.spotStatusBar}
+          activeOpacity={0.85}
+          onPress={refreshUserPosition}
+        >
+          <LocateFixed size={14} color={userPos ? '#059669' : '#E0452B'} strokeWidth={2.4} />
+          <Text style={styles.spotStatusText} numberOfLines={1}>
+            {userPos
+              ? `Vị trí của bạn đã bật · Khoảng cách tính từ bạn tới quán`
+              : 'Chưa có GPS hiện tại · Chạm để cập nhật vị trí của bạn'}
+          </Text>
+        </TouchableOpacity>
+
         {/* 2b. Ô TÌM KIẾM NHANH QUÁN / ĐƯỜNG / MÓN TỦ */}
         <View style={styles.searchBarWrap}>
           <Search size={16} color="#85735E" strokeWidth={2.2} />
@@ -1021,10 +1107,12 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
 
                     <Text style={styles.cardLastText} numberOfLines={1}>
                       {placeNotes[place.id]
-                        ? `📝 ${placeNotes[place.id]}`
-                        : place.isManual
-                          ? 'Đã ghim thủ công'
-                          : `Gần nhất ${agoText(place.lastTs)}`}
+                        ? `📝 ${clampCompactText(placeNotes[place.id], 28)}`
+                        : place.lastDescription && place.lastDescription !== place.name
+                          ? `🍽️ ${clampCompactText(place.lastDescription, 24)} · ${agoText(place.lastTs)}`
+                          : place.isManual
+                            ? 'Đã ghim bản đồ'
+                            : `Gần nhất ${agoText(place.lastTs)}`}
                     </Text>
                   </View>
 
@@ -1062,17 +1150,17 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
         )}
       </ScrollView>
 
-      {/* NÚT NỔI '+ GHIM QUÁN MỚI' Ở BOTTOM */}
+      {/* NÚT NỔI '+' TRÒN GỌN Ở BOTTOM */}
       <TouchableOpacity
         style={styles.fabAddPlace}
         activeOpacity={0.86}
+        accessibilityLabel="Ghim quán mới"
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
           setShowAddModal(true);
         }}
       >
-        <Plus size={18} color="#2B2118" strokeWidth={2.8} />
-        <Text style={styles.fabAddPlaceText}>Ghim quán mới</Text>
+        <Plus size={24} color="#2B2118" strokeWidth={2.8} />
       </TouchableOpacity>
 
       {/* BOTTOM SHEET CHI TIẾT QUÁN (ẢNH + LỊCH SỬ CHI + GHI CHÚ MÓN TỦ) */}
@@ -1192,9 +1280,14 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                       .slice(0, 10)
                       .map((tx) => (
                         <View key={tx.id} style={styles.historyRow}>
-                          <Text style={styles.historyDate}>
-                            {new Date(tx.ts).toLocaleDateString('vi-VN')}
-                          </Text>
+                          <View style={{ flex: 1, minWidth: 0, paddingRight: 8 }}>
+                            <Text style={styles.historyDesc} numberOfLines={1}>
+                              {tx.description || detailPlace.name}
+                            </Text>
+                            <Text style={styles.historyDate}>
+                              {new Date(tx.ts).toLocaleDateString('vi-VN')}
+                            </Text>
+                          </View>
                           <Text style={styles.historyAmount}>{fmtK(tx.amount)}</Text>
                         </View>
                       ))}
@@ -1232,14 +1325,43 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                 placeholderTextColor="#85735E"
               />
 
-              <Text style={styles.sectionLabel}>Địa chỉ / Tên đường / Quận</Text>
+              <Text style={styles.sectionLabel}>Địa chỉ / Tên đường (tự ghim lên bản đồ)</Text>
               <TextInput
                 style={styles.modalInput}
                 value={newPlaceAddress}
-                onChangeText={setNewPlaceAddress}
-                placeholder="Ví dụ: Tên đường, phường/quận..."
+                onChangeText={(txt) => {
+                  setNewPlaceAddress(txt);
+                  if (pickedSuggestion && txt !== pickedSuggestion.shortAddress) {
+                    setPickedSuggestion(null);
+                  }
+                }}
+                placeholder="Gõ tên đường, phường để chọn gợi ý..."
                 placeholderTextColor="#85735E"
               />
+              {isSearchingAddr && (
+                <Text style={styles.addrHintText}>Đang tìm gợi ý địa chỉ...</Text>
+              )}
+              {addressSuggestions.length > 0 && (
+                <View style={styles.addrSuggestBox}>
+                  {addressSuggestions.map((sug) => (
+                    <TouchableOpacity
+                      key={sug.id}
+                      style={styles.addrSuggestRow}
+                      activeOpacity={0.8}
+                      onPress={() => {
+                        setPickedSuggestion(sug);
+                        setNewPlaceAddress(sug.shortAddress);
+                        setAddressSuggestions([]);
+                      }}
+                    >
+                      <MapPin size={14} color="#E0452B" strokeWidth={2.2} />
+                      <Text style={styles.addrSuggestText} numberOfLines={2}>
+                        {sug.shortAddress}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
 
               <Text style={styles.sectionLabel}>Phân loại</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
@@ -1268,19 +1390,6 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                 placeholder="Món ngon, giá tầm bao nhiêu, chỗ gửi xe..."
                 placeholderTextColor="#85735E"
               />
-
-              <TouchableOpacity
-                style={styles.gpsToggleRow}
-                onPress={() => setNewPlaceUseGps((v) => !v)}
-                activeOpacity={0.85}
-              >
-                <LocateFixed size={16} color="#2B2118" strokeWidth={2.2} />
-                <Text style={styles.gpsToggleText}>
-                  {newPlaceUseGps
-                    ? '✓ Gắn tọa độ GPS thật hiện tại lên bản đồ'
-                    : 'Chỉ lưu tên & địa chỉ (không gắn GPS)'}
-                </Text>
-              </TouchableOpacity>
 
               <TouchableOpacity
                 style={[styles.submitPlaceBtn, isSavingPlace && { opacity: 0.6 }]}
@@ -1686,12 +1795,11 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 16,
     bottom: 18,
-    flexDirection: 'row',
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 15,
-    paddingVertical: 11,
-    borderRadius: 999,
+    justifyContent: 'center',
     borderWidth: 3,
     borderColor: '#2B2118',
     backgroundColor: '#F4B93B',
@@ -1701,19 +1809,13 @@ const styles = StyleSheet.create({
     shadowRadius: 0,
     elevation: 5,
   },
-  fabAddPlaceText: {
-    fontFamily: 'Baloo2_800ExtraBold',
-    fontWeight: '800',
-    fontSize: 13.5,
-    color: '#2B2118',
-  },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(43, 33, 24, 0.55)',
+    backgroundColor: neoTokens.sheetBackdrop,
     justifyContent: 'flex-end',
   },
   sheetCard: {
-    backgroundColor: '#F6EEDC',
+    backgroundColor: neoTokens.sheetGlassBg,
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     borderWidth: 3,
@@ -1724,6 +1826,38 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
     maxHeight: '82%',
     gap: 12,
+    ...(Platform.OS === 'web'
+      ? ({ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' } as any)
+      : {}),
+  },
+  addrHintText: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '700',
+    fontSize: 11.5,
+    color: '#6E5D4F',
+  },
+  addrSuggestBox: {
+    borderRadius: 14,
+    borderWidth: 2.5,
+    borderColor: '#2B2118',
+    backgroundColor: 'rgba(255, 251, 241, 0.96)',
+    overflow: 'hidden',
+  },
+  addrSuggestRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8DEC8',
+  },
+  addrSuggestText: {
+    flex: 1,
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '700',
+    fontSize: 12.5,
+    color: '#2B2118',
   },
   sheetHeader: {
     flexDirection: 'row',
@@ -1836,8 +1970,32 @@ const styles = StyleSheet.create({
   historyDate: {
     fontFamily: 'Nunito_700Bold',
     fontWeight: '700',
-    fontSize: 12.5,
+    fontSize: 11.5,
     color: '#6E5D4F',
+  },
+  historyDesc: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 13,
+    color: '#2B2118',
+  },
+  spotStatusBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    backgroundColor: '#FFFBF1',
+  },
+  spotStatusText: {
+    flex: 1,
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '800',
+    fontSize: 11.5,
+    color: '#2B2118',
   },
   historyAmount: {
     fontFamily: 'Baloo2_800ExtraBold',
@@ -1875,24 +2033,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Baloo2_800ExtraBold',
     fontWeight: '800',
     fontSize: 11.5,
-    color: '#2B2118',
-  },
-  gpsToggleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    backgroundColor: '#FFF4CC',
-  },
-  gpsToggleText: {
-    flex: 1,
-    fontFamily: 'Nunito_700Bold',
-    fontWeight: '800',
-    fontSize: 12.5,
     color: '#2B2118',
   },
   submitPlaceBtn: {

@@ -353,8 +353,39 @@ export interface PlaceAddressResult {
 }
 
 /**
- * Reverse Geocoding miễn phí từ Geocoder tích hợp sẵn của iOS và Android (0$ chi phí, 0 API key).
- * Chỉ trả về địa chỉ thật từ OS Geocoder; tuyệt đối không tự bịa tên quận hoặc địa điểm mẫu.
+ * Trích xuất cấp Phường / Xã / Đặc khu (chuẩn địa giới hành chính 2026) từ chuỗi hoặc object địa chỉ.
+ */
+export function extractWardFromAddress(addr: Record<string, any> | null | undefined, fallbackText?: string): string {
+  if (addr && typeof addr === 'object') {
+    const candidates = [
+      addr.quarter,
+      addr.suburb,
+      addr.neighbourhood,
+      addr.village,
+      addr.town,
+      addr.city_district,
+      addr.county,
+    ]
+      .map((v) => (typeof v === 'string' ? v.trim() : ''))
+      .filter(Boolean);
+
+    const wardExplicit = candidates.find((c) => /^(phường|xã|thị trấn|đặc khu)\b/i.test(c));
+    if (wardExplicit) return wardExplicit;
+    if (candidates.length > 0) return candidates[0];
+  }
+
+  if (fallbackText) {
+    const m = fallbackText.match(/\b(Phường|Xã|Thị trấn|Đặc khu)\s+[^,]+/i);
+    if (m) return m[0].trim();
+  }
+  return '';
+}
+
+/**
+ * Reverse Geocoding miễn phí 0đ:
+ * 1. OS Geocoder trên iOS/Android (ưu tiên Phường/Xã).
+ * 2. Fallback OpenStreetMap Nominatim (`accept-language=vi`) cho Web PWA & khi OS thiếu Phường/Xã.
+ * Chỉ trả về địa chỉ thật; tuyệt đối không tự bịa tên phường/quận hoặc địa điểm mẫu.
  */
 export async function reverseGeocodePlaceAsync(
   lat: number,
@@ -362,6 +393,7 @@ export async function reverseGeocodePlaceAsync(
 ): Promise<PlaceAddressResult | null> {
   if (!isValidVietnamOrWorldCoord(lat, lng)) return null;
 
+  let osResult: PlaceAddressResult | null = null;
   const ExpoLocation = loadExpoLocation();
   if (ExpoLocation && typeof ExpoLocation.reverseGeocodeAsync === 'function') {
     try {
@@ -369,25 +401,129 @@ export async function reverseGeocodePlaceAsync(
       if (Array.isArray(results) && results.length > 0) {
         const item = results[0];
         const street = (item.street || item.name || '').trim();
-        const district = (item.district || item.subregion || '').trim();
+        const rawFormatted = typeof item.formattedAddress === 'string' ? item.formattedAddress : '';
+        const wardFromFormatted = extractWardFromAddress(null, rawFormatted);
+        const district = (wardFromFormatted || item.district || item.subregion || '').trim();
         const city = (item.city || item.region || '').trim();
 
         const shortParts = [street, district].filter(Boolean);
         const fullParts = [street, district, city].filter(Boolean);
 
-        if (fullParts.length === 0) return null;
-
-        return {
-          fullAddress: fullParts.join(', '),
-          shortPlaceName: shortParts.join(', ') || district || city,
-          district,
-          city,
-        };
+        if (fullParts.length > 0) {
+          osResult = {
+            fullAddress: fullParts.join(', '),
+            shortPlaceName: shortParts.join(', ') || district || city,
+            district,
+            city,
+          };
+          // Nếu OS đã trả về đúng cấp Phường/Xã thì dùng ngay
+          if (/^(phường|xã|thị trấn|đặc khu)\b/i.test(district)) {
+            return osResult;
+          }
+        }
       }
     } catch (_e) {
       // ignore geocode error
     }
   }
 
-  return null;
+  // Fallback OpenStreetMap Nominatim 0đ (chạy được cả Web PWA & Mobile, trả chuẩn Phường/Xã tiếng Việt)
+  if (typeof fetch === 'function') {
+    try {
+      const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(
+        String(lat)
+      )}&lon=${encodeURIComponent(String(lng))}&zoom=18&addressdetails=1&accept-language=vi`;
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (res.ok) {
+        const data: any = await res.json();
+        const addr = data?.address || {};
+        const houseNo = typeof addr.house_number === 'string' ? addr.house_number.trim() : '';
+        const road = typeof addr.road === 'string' ? addr.road.trim() : '';
+        const poiName = typeof data?.name === 'string' ? data.name.trim() : '';
+        const street = [houseNo, road].filter(Boolean).join(' ') || poiName || (osResult?.shortPlaceName ?? '');
+        const ward = extractWardFromAddress(addr, data?.display_name) || osResult?.district || '';
+        const city = (addr.city || addr.state || addr.province || osResult?.city || '').trim();
+
+        const shortParts = [street, ward].filter(Boolean);
+        const fullParts = [street, ward, city].filter(Boolean);
+        if (fullParts.length > 0) {
+          return {
+            fullAddress: fullParts.join(', '),
+            shortPlaceName: shortParts.join(', ') || ward || city,
+            district: ward,
+            city,
+          };
+        }
+      }
+    } catch (_e) {
+      // ignore network error
+    }
+  }
+
+  return osResult;
+}
+
+export interface AddressSuggestion {
+  id: string;
+  displayName: string;
+  shortAddress: string;
+  ward: string;
+  lat: number;
+  lng: number;
+}
+
+/**
+ * Tìm kiếm gợi ý địa chỉ thật 0đ tại Việt Nam qua OpenStreetMap Nominatim (accept-language=vi).
+ */
+export async function searchAddressSuggestionsAsync(
+  query: string,
+  limit = 5
+): Promise<AddressSuggestion[]> {
+  const clean = (query || '').trim();
+  if (clean.length < 3 || typeof fetch !== 'function') return [];
+
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(
+      clean
+    )}&countrycodes=vn&addressdetails=1&limit=${limit}&accept-language=vi`;
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!res.ok) return [];
+    const list: any[] = await res.json();
+    if (!Array.isArray(list)) return [];
+
+    const out: AddressSuggestion[] = [];
+    for (const item of list) {
+      const lat = parseFloat(item?.lat);
+      const lng = parseFloat(item?.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+      const addr = item?.address || {};
+      const houseNo = typeof addr.house_number === 'string' ? addr.house_number.trim() : '';
+      const road = typeof addr.road === 'string' ? addr.road.trim() : '';
+      const poi = typeof item?.name === 'string' ? item.name.trim() : '';
+      const street = [houseNo, road].filter(Boolean).join(' ') || poi;
+      const ward = extractWardFromAddress(addr, item?.display_name);
+      const city = (addr.city || addr.state || addr.province || '').trim();
+      const shortAddress = [street, ward, city].filter(Boolean).join(', ') || String(item?.display_name || clean);
+
+      out.push({
+        id: String(item?.place_id || `${lat},${lng}`),
+        displayName: String(item?.display_name || shortAddress),
+        shortAddress,
+        ward: ward || city,
+        lat,
+        lng,
+      });
+    }
+    return out;
+  } catch (_e) {
+    return [];
+  }
+}
+
+/**
+ * Forward Geocoding 0đ: chuyển địa chỉ/tên đường người dùng nhập thành tọa độ (lat, lng) để ghim lên bản đồ.
+ */
+export async function geocodeAddressAsync(address: string): Promise<AddressSuggestion | null> {
+  const results = await searchAddressSuggestionsAsync(address, 1);
+  return results.length > 0 ? results[0] : null;
 }

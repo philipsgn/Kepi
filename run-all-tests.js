@@ -12062,4 +12062,34 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 217 Passed: Quán Quen Map-First Header, Search, Detail Sheet & Manual Pin QĐ 285 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 217 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (217/217)!');
+// ---------------------------------------------------------------------------
+// Test 218: QĐ 286 — Ward/Commune 2026 Geocoding (Nominatim + OS) & Dish Description + User Spot Bar
+// ---------------------------------------------------------------------------
+{
+  const locSrc = fs.readFileSync(path.join(__dirname, 'src', 'services', 'locationService.ts'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(locSrc.includes('extractWardFromAddress') && locSrc.includes('nominatim.openstreetmap.org/reverse') && locSrc.includes('accept-language=vi'), 'locationService must support 2026 Ward extraction & Nominatim fallback');
+  assert.ok(mapViewSrc.includes('Phường|Xã|Thị trấn|Đặc khu'), 'extractDistrictFromNameOrCoords must prioritize 2026 Ward/Commune names');
+  assert.ok(mapViewSrc.includes('lastDescription') && mapViewSrc.includes('tx.description') && mapViewSrc.includes('spotStatusBar'), 'PiggySpendMapView must preserve dish description & render User Spot Bar');
+
+  console.log('✅ Test 218 Passed: Ward/Commune 2026 Geocoding (Nominatim + OS) & Dish Description + User Spot Bar QĐ 286 verified cleanly!');
+}
+
+// ---------------------------------------------------------------------------
+// Test 219: QĐ 287 — Frosted Glass Sheet Standard, Icon-Only + FAB, Address Suggestions & Auto-Geocode Pin
+// ---------------------------------------------------------------------------
+{
+  const styleDocSrc = fs.readFileSync(path.join(__dirname, 'docs', 'STYLE_HEOCON.md'), 'utf8');
+  const tokensSrc = fs.readFileSync(path.join(__dirname, 'src', 'theme', 'tokens.ts'), 'utf8');
+  const locSrc = fs.readFileSync(path.join(__dirname, 'src', 'services', 'locationService.ts'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(styleDocSrc.includes('Nền Kính Bán Trong Suốt') && tokensSrc.includes('sheetGlassBg'), 'STYLE_HEOCON.md & tokens.ts must define frosted glass sheet standard');
+  assert.ok(locSrc.includes('searchAddressSuggestionsAsync') && locSrc.includes('geocodeAddressAsync'), 'locationService must provide address suggestions & forward geocoding');
+  assert.ok(mapViewSrc.includes('neoTokens.sheetGlassBg') && mapViewSrc.includes('clampCompactText') && mapViewSrc.includes('addrSuggestBox') && !mapViewSrc.includes('gpsToggleRow'), 'PiggySpendMapView must use frosted glass sheet, address suggestions without GPS toggle, and compact card text');
+
+  console.log('✅ Test 219 Passed: Frosted Glass Sheet Standard, Icon-Only + FAB, Address Suggestions & Auto-Geocode Pin QĐ 287 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 219 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (219/219)!');

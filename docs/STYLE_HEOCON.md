@@ -50,6 +50,9 @@ CSS `box-shadow: 0 4px 0 ink` KHÔNG map trực tiếp sang RN. Chuẩn thi côn
 - **Android:** `elevation` không tạo bóng offset cứng → dùng **lớp bóng giả (Fake Shadow Layer)**: một `View` nền `#2B2118`, cùng `borderRadius`, cùng kích thước, đặt `position: 'absolute'`, `top: +3~4px` so với bề mặt chính, render TRƯỚC bề mặt chính trong cùng container. Đây là cách duy nhất giữ bóng cứng 0-blur nhất quán 2 nền tảng.
 - Đóng gói thành component duy nhất `src/components/neo/NeoShadow.tsx` (hoặc prop `hardShadow` trong `NeoCard`) — cấm mỗi nơi tự viết một kiểu.
 
+### 2.2. Quy tắc "Nền Kính Bán Trong Suốt" cho Modal & Bottom Sheet nổi (Quyết định 287)
+- Các khung **Modal / Bottom Sheet** mọc lên trên màn hình **cấm dùng nền kem đặc cứng nhắc `#F6EEDC`**. Bắt buộc dùng nền **Kính Trắng/Kem Bán Trong Suốt (Frosted Translucent Glass)** qua token `neoTokens.sheetGlassBg` (`rgba(255, 251, 241, 0.88)`) hoặc `neoTokens.sheetGlassPinkBg` (`rgba(255, 245, 247, 0.88)`), kết hợp `backdropFilter: 'blur(12px)'` trên Web để thấy nhẹ lớp nền phía sau, giữ viền mực 3px `#2B2118` mềm mại mà thanh thoát.
+
 ---
 
 ## 3. BẢNG MÀU — THEME 3 "HEO CON" (`heocon`) — LÀM MẶC ĐỊNH HỆ THỐNG

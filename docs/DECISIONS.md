@@ -1996,3 +1996,18 @@
         2. **Tìm Kiếm & Bottom Sheet Chi Tiết (`PlaceDetailSheet`):** Thêm ô tìm kiếm nhanh theo tên quán / địa chỉ / ghi chú món tủ; chạm thẻ quán (hoặc nút xem chi tiết từ bản đồ) mở Bottom Sheet hiển thị thư viện ảnh tại quán, lịch sử các lần chi tiêu, ô sửa **Ghi chú món tủ** (`@pigfly_place_notes_v1`), nút ⭐ Quán tủ và nút Chỉ đường.
         3. **Nút `+ Ghim quán mới` (`@pigfly_manual_places_v1`):** Cho phép ghim quán tủ thủ công (tên quán, địa chỉ, danh mục, ghi chú món tủ, tùy chọn gắn GPS thật hiện tại — tuân thủ Zero-Hardcode Location Luật 5) để hiển thị ngay trên Bản đồ và Danh sách.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 286 (2026-12-01): Chuẩn Hóa Định Vị Phường/Xã 2026 (Nominatim 0đ + OS Geocoder) & Hiển Thị Mô Tả Món Tại Quán Quen (`locationService` + `PiggySpendMapView`):**
+    - *Bối cảnh:* `reverseGeocodePlaceAsync` trước đây chỉ chạy trên Mobile OS Geocoder (trả `null` trên Web PWA) và ưu tiên cấp Quận/Huyện cũ; `SpendItem` chưa giữ riêng `description` món đã ghi.
+    - *Giải pháp kỹ thuật:*
+        1. **Reverse Geocoding Phường/Xã 2026 (`locationService.ts`):** Bổ sung `extractWardFromAddress` & fallback **OpenStreetMap Nominatim (`accept-language=vi`)** cho cả Web PWA và Mobile, ưu tiên trích xuất cấp **Phường / Xã / Đặc khu** (địa giới 2026).
+        2. **Mô Tả Món & Spot Vị Trí (`PiggySpendMapView.tsx`):** Nhận diện ưu tiên `Phường / Xã / Đặc khu` trong `extractDistrictFromNameOrCoords`; giữ `description` trên `SpendItem` & `lastDescription` trên `SpendPlace` để hiện ngay trên thẻ card và từng dòng lịch sử chi tiêu trong Bottom Sheet; bổ sung thanh **Spot vị trí của bạn** (`userPos` + làm mới GPS) ngay dưới bản đồ.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/services/locationService.ts`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 287 (2026-12-01): Chuẩn Nền Kính Bán Trong Suốt Cho Modal/Sheet (`STYLE_HEOCON.md` + `tokens.ts`), Nút `+` Icon-Only, Gợi Ý Địa Chỉ Tự Động Ghim Bản Đồ & Rút Gọn Thẻ Quán Quen:**
+    - *Bối cảnh:* Nút nổi `+ Ghim quán mới` hơi dài; nền Bottom Sheet `#F6EEDC` đặc cứng nhắc; Modal ghim quán còn hỏi toggle GPS thừa và thiếu gợi ý địa chỉ thật + auto-geocode để chắc chắn ghim lên bản đồ; mô tả món trên thẻ cần rút gọn.
+    - *Giải pháp kỹ thuật:*
+        1. **Quy Chuẩn Modal/Sheet Kính Bán Trong Suốt (`docs/STYLE_HEOCON.md` §2.2 & `src/theme/tokens.ts`):** Bổ sung `neoTokens.sheetGlassBg` (`rgba(255, 251, 241, 0.88)`), `neoTokens.sheetGlassPinkBg` (`rgba(255, 245, 247, 0.88)`), `neoTokens.sheetBackdrop` (`rgba(43, 33, 24, 0.42)`), kết hợp `backdropFilter: 'blur(12px)'` trên Web.
+        2. **Gợi Ý Địa Chỉ & Tự Động Ghim Bản Đồ (`locationService.ts`):** Bổ sung `searchAddressSuggestionsAsync` & `geocodeAddressAsync` dùng Nominatim 0đ (`countrycodes=vn&accept-language=vi`); gõ vào `"Địa chỉ / Tên đường"` hiện gợi ý thật, lưu là tự động lấy `(lat, lng)` + Phường/Xã ghim thẳng lên bản đồ (không hỏi toggle GPS).
+        3. **Nút `+` Tròn Gọn & Thẻ Rút Gọn (`PiggySpendMapView.tsx`):** Đổi FAB thành nút tròn `52×52px` chỉ có `<Plus />`; rút gọn hiển thị mô tả món/đồ vật trên `placeCard`.
+    - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `src/services/locationService.ts`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
