@@ -12026,4 +12026,25 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 215 Passed: Android APK WebGL Performance (Zero-GC Matrix, Behind-Camera Culling, No-MSAA & Mobile DPR Cap 1.35) QĐ 283 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 215 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (215/215)!');
+// ---------------------------------------------------------------------------
+// Test 216: QĐ 284 — Real 0đ OpenStreetMap/CARTO Map (Web + Expo Go + .apk) & Favorite Quán Tủ ⭐
+// ---------------------------------------------------------------------------
+{
+  const osmCardSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PlaceOsmMapCard.tsx'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  // 1) Cross-platform real map (iframe srcDoc on Web + SafeWebView without empty baseUrl on APK/Expo Go)
+  assert.ok(osmCardSrc.includes("Platform.OS === 'web'") && osmCardSrc.includes('<iframe') && osmCardSrc.includes('srcDoc={mapHtml}'), 'PlaceOsmMapCard must render iframe srcDoc on Web');
+  assert.ok(osmCardSrc.includes('<SafeWebView') && osmCardSrc.includes('source={{ html: mapHtml }}') && !osmCardSrc.includes("baseUrl: ''"), 'PlaceOsmMapCard must render SafeWebView without empty baseUrl');
+  assert.ok(osmCardSrc.includes('cartocdn.com') && osmCardSrc.includes('tile.openstreetmap.org'), 'PlaceOsmMapCard must use free 0đ CARTO/OSM tiles with fallback');
+  assert.ok(osmCardSrc.includes('SELECT_PLACE') && osmCardSrc.includes('window.onerror'), 'PlaceOsmMapCard must bridge SELECT_PLACE & JS_ERROR');
+
+  // 2) PiggySpendMapView integrates PlaceOsmMapCard + Favorite Quán Tủ ⭐ + Zero-Hardcode Location
+  assert.ok(mapViewSrc.includes('<PlaceOsmMapCard') && mapViewSrc.includes('selectedPlaceId'), 'PiggySpendMapView must render PlaceOsmMapCard and sync selectedPlaceId');
+  assert.ok(mapViewSrc.includes('@pigfly_favorite_places_v1') && mapViewSrc.includes('toggleFavoritePlace') && mapViewSrc.includes("'Quán tủ'"), 'PiggySpendMapView must support persistent Favorite Quán Tủ ⭐');
+  assert.ok(!mapViewSrc.includes('knownDistrictCenters') && !mapViewSrc.includes('DEFAULT_VN_COORDS'), 'PiggySpendMapView must maintain Zero-Hardcode Location');
+
+  console.log('✅ Test 216 Passed: Real 0đ OpenStreetMap/CARTO Map (Web + Expo Go + .apk) & Favorite Quán Tủ ⭐ QĐ 284 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 216 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (216/216)!');

@@ -28,6 +28,7 @@ import {
   Utensils,
 } from 'lucide-react-native';
 import Svg, { Rect } from 'react-native-svg';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { useTransactionStore } from '../../store/transactionStore';
 import {
@@ -45,6 +46,9 @@ import {
   PixelIconStar,
 } from '../pixel/PixelIcons';
 import { BenThanhStreetBannerWebView } from './BenThanhStreetBannerWebView';
+import { MapPlacePin, PlaceOsmMapCard } from './PlaceOsmMapCard';
+
+const STORAGE_KEY_FAVORITE_PLACES = '@pigfly_favorite_places_v1';
 
 // ============================================================================
 // QUÁN QUEN (PLACE CHECK-IN) — 100% NATIVE + BANNER CHỢ BẾN THÀNH CUỘN NGANG
@@ -84,7 +88,7 @@ export interface SpendPlace {
   photoUrls: string[];
 }
 
-export type FilterMode = 'recent14' | 'frequent' | 'trail' | 'top';
+export type FilterMode = 'recent14' | 'frequent' | 'favorite' | 'trail' | 'top';
 
 // ============================================================================
 // BỘ ICON PIXEL ART 5×5 CHI TIẾT PORT 1:1 TỪ PROTOTYPE Ví Heo Con 24_11.html
@@ -467,6 +471,36 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
   const { transactions, updateTransaction } = useTransactionStore();
   const [activeMode, setActiveMode] = useState<FilterMode>('recent14');
   const [userPos, setUserPos] = useState<GeoCoords | null>(getCachedLocationSync());
+  const [favoritePlaceIds, setFavoritePlaceIds] = useState<string[]>([]);
+  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+
+  useEffect(() => {
+    AsyncStorage.getItem(STORAGE_KEY_FAVORITE_PLACES)
+      .then((raw) => {
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setFavoritePlaceIds(parsed.map(String));
+      })
+      .catch(() => {});
+  }, []);
+
+  const toggleFavoritePlace = useCallback((placeId: string) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    setFavoritePlaceIds((prev) => {
+      const exists = prev.includes(placeId);
+      const next = exists ? prev.filter((id) => id !== placeId) : [...prev, placeId];
+      AsyncStorage.setItem(STORAGE_KEY_FAVORITE_PLACES, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
+  }, []);
+
+  const refreshUserPosition = useCallback(() => {
+    getCurrentPositionSafeAsync(5000, true)
+      .then((coords) => {
+        if (coords) setUserPos(coords);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -532,6 +566,10 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       list = sub.sort((a, b) => b.lastTs - a.lastTs);
     } else if (activeMode === 'frequent') {
       list = list.sort((a, b) => b.visits - a.visits || b.total - a.total);
+    } else if (activeMode === 'favorite') {
+      list = list
+        .filter((p) => favoritePlaceIds.includes(p.id))
+        .sort((a, b) => b.visits - a.visits || b.total - a.total);
     } else if (activeMode === 'trail') {
       list = list.sort((a, b) => {
         const da =
@@ -549,7 +587,23 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
     }
 
     return list;
-  }, [allPlaces, activeMode, userPos]);
+  }, [allPlaces, activeMode, userPos, favoritePlaceIds]);
+
+  const mapPins: MapPlacePin[] = useMemo(() => {
+    return allPlaces
+      .filter((p): p is SpendPlace & { lat: number; lng: number } => p.lat !== null && p.lng !== null)
+      .map((p) => ({
+        id: p.id,
+        name: p.name,
+        district: p.district,
+        color: PIXEL_KINDS[p.kind]?.color || '#E0452B',
+        lat: p.lat,
+        lng: p.lng,
+        visits: p.visits,
+        totalText: fmtK(p.total),
+        isFavorite: favoritePlaceIds.includes(p.id),
+      }));
+  }, [allPlaces, favoritePlaceIds]);
 
   const stats = useMemo(() => {
     const totalVisits = allPlaces.reduce((acc, p) => acc + p.visits, 0);
@@ -608,6 +662,15 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       >
         {/* 2. BANNER ĐỘNG CHỢ BẾN THÀNH MỞ RỘNG CUỘN NGANG (WORLD 584px) */}
         <BenThanhStreetBannerWebView active={true} onEnterMarket={onEnterMarket} />
+
+        {/* 2b. BẢN ĐỒ THẬT 0Đ ĐA NỀN TẢNG (OPENSTREETMAP / CARTO VOYAGER — QĐ 284) */}
+        <PlaceOsmMapCard
+          places={mapPins}
+          userPos={userPos}
+          selectedPlaceId={selectedPlaceId}
+          onSelectPlace={(pid) => setSelectedPlaceId(pid)}
+          onRequestLocateUser={refreshUserPosition}
+        />
 
         {/* 3. THẺ TÓM TẮT GỘP 1 KHUNG SIÊU GỌN (.pshero Compact) + CON DẤU QUẬN THẬT */}
         <View style={styles.heroPassportCard}>
@@ -675,11 +738,16 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           </TouchableOpacity>
         )}
 
-        {/* 5. THANH LỌC 4 NÚT VECTOR MỎNG ĐƠN SẮC (.pschips — QĐ 188) */}
-        <View style={styles.filterPillsRow}>
+        {/* 5. THANH LỌC 5 NÚT VECTOR MỎNG ĐƠN SẮC (.pschips — QĐ 188 & 284) */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.filterPillsRow}
+        >
           {[
             { id: 'recent14', label: 'Gần đây', icon: (active: boolean) => <Clock size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
-            { id: 'frequent', label: 'Quen', icon: (active: boolean) => <Star size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
+            { id: 'favorite', label: 'Quán tủ', icon: (active: boolean) => <Star size={14} color={active ? '#F4B93B' : '#D9822B'} fill={active ? '#F4B93B' : 'none'} strokeWidth={2.2} /> },
+            { id: 'frequent', label: 'Quen', icon: (active: boolean) => <Store size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
             { id: 'trail', label: 'Gần bạn', icon: (active: boolean) => <LocateFixed size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
             { id: 'top', label: 'Chi nhiều', icon: (active: boolean) => <Coins size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
           ].map((tab) => {
@@ -701,19 +769,23 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
               </TouchableOpacity>
             );
           })}
-        </View>
+        </ScrollView>
 
         {/* 6. DANH SÁCH THẺ QUÁN QUEN (.pscard) */}
         {filteredPlaces.length === 0 ? (
           <View style={styles.emptyCard}>
             <View style={styles.emptyIconWrap}>{drawPinCanvas('#2B2118', 3)}</View>
             <Text style={styles.emptyTitle}>
-              {activeMode === 'recent14'
-                ? 'Chưa có quán nào trong 14 ngày gần đây'
-                : 'Chưa có địa điểm chi tiêu nào'}
+              {activeMode === 'favorite'
+                ? 'Chưa có Quán tủ nào được ghim ⭐'
+                : activeMode === 'recent14'
+                  ? 'Chưa có quán nào trong 14 ngày gần đây'
+                  : 'Chưa có địa điểm chi tiêu nào'}
             </Text>
             <Text style={styles.emptyDesc}>
-              Chụp ảnh ở Tab Chụp để lưu lại địa điểm và quán quen tại đây nhé.
+              {activeMode === 'favorite'
+                ? 'Bấm biểu tượng ngôi sao ★ trên thẻ quán để lưu vào danh sách Quán tủ nhé.'
+                : 'Chụp ảnh ở Tab Chụp để lưu lại địa điểm và quán quen tại đây nhé.'}
             </Text>
           </View>
         ) : (
@@ -723,9 +795,19 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                 userPos && place.lat !== null && place.lng !== null
                   ? haversineM(userPos.lat, userPos.lng, place.lat, place.lng)
                   : null;
+              const isFav = favoritePlaceIds.includes(place.id);
+              const isSelected = selectedPlaceId === place.id;
 
               return (
-                <View key={place.id} style={styles.placeCard}>
+                <TouchableOpacity
+                  key={place.id}
+                  activeOpacity={0.92}
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                    setSelectedPlaceId(place.id);
+                  }}
+                  style={[styles.placeCard, isSelected && styles.placeCardSelected]}
+                >
                   <View style={styles.cardThumbWrap}>
                     <PixelKindThumb
                       kind={place.kind}
@@ -736,6 +818,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
 
                   <View style={styles.cardInfoCol}>
                     <Text style={styles.cardPlaceName} numberOfLines={1}>
+                      {isFav ? '★ ' : ''}
                       {place.name}
                     </Text>
                     {Boolean(place.district) && (
@@ -763,18 +846,34 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                     </Text>
                   </View>
 
-                  <TouchableOpacity
-                    style={styles.directionBtn}
-                    activeOpacity={0.8}
-                    onPress={() =>
-                      openExternalMapDirections(place.lat, place.lng, place.name, place.district)
-                    }
-                    accessibilityLabel={`Chỉ đường tới ${place.name}`}
-                  >
-                    <MapPin size={14} color="#FFFBF1" strokeWidth={2.0} />
-                    <Text style={styles.directionBtnText}>Chỉ đường</Text>
-                  </TouchableOpacity>
-                </View>
+                  <View style={styles.cardActionsCol}>
+                    <TouchableOpacity
+                      style={[styles.favStarBtn, isFav && styles.favStarBtnActive]}
+                      activeOpacity={0.8}
+                      onPress={() => toggleFavoritePlace(place.id)}
+                      accessibilityLabel={isFav ? `Bỏ Quán tủ ${place.name}` : `Lưu Quán tủ ${place.name}`}
+                    >
+                      <Star
+                        size={15}
+                        color={isFav ? '#2B2118' : '#85735E'}
+                        fill={isFav ? '#F4B93B' : 'none'}
+                        strokeWidth={2.2}
+                      />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={styles.directionBtn}
+                      activeOpacity={0.8}
+                      onPress={() =>
+                        openExternalMapDirections(place.lat, place.lng, place.name, place.district)
+                      }
+                      accessibilityLabel={`Chỉ đường tới ${place.name}`}
+                    >
+                      <MapPin size={14} color="#FFFBF1" strokeWidth={2.0} />
+                      <Text style={styles.directionBtnText}>Chỉ đường</Text>
+                    </TouchableOpacity>
+                  </View>
+                </TouchableOpacity>
               );
             })}
           </View>
@@ -948,15 +1047,15 @@ const styles = StyleSheet.create({
   filterPillsRow: {
     flexDirection: 'row',
     gap: 6,
+    paddingRight: 6,
   },
   pillBtn: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
     paddingVertical: 7,
-    paddingHorizontal: 6,
+    paddingHorizontal: 11,
     borderRadius: 999,
     borderWidth: 2.5,
     borderColor: '#2B2118',
@@ -996,6 +1095,27 @@ const styles = StyleSheet.create({
     shadowRadius: 0,
     elevation: 3,
     gap: 12,
+  },
+  placeCardSelected: {
+    borderColor: '#E0452B',
+    backgroundColor: '#FFF4CC',
+  },
+  cardActionsCol: {
+    alignItems: 'flex-end',
+    gap: 6,
+  },
+  favStarBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    backgroundColor: '#F6EEDC',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  favStarBtnActive: {
+    backgroundColor: '#FFF4CC',
   },
   cardThumbWrap: {
     width: 52,
