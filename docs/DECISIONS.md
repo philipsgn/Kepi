@@ -1982,9 +1982,9 @@
         3. **Mobile DPR Cap & No-MSAA:** Chuyển WebGL context sang `{ antialias: false, alpha: false, powerPreference: 'high-performance' }` (giữ nguyên độ sắc nét pixel `gl.NEAREST`) và giới hạn `dpr <= 1.35` trên màn hình di động (`dw <= 500`, `1.6` trên desktop) ở toàn bộ 7 `*BannerWebView.tsx`.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/pixel/pixelWebgl3dEngine.ts`, 7/7 `*BannerWebView.tsx`, `run-all-tests.js`.
 
-- **Quyết định 284 (2026-12-01): Bản Đồ Thật 0đ Đa Nền Tảng (`PlaceOsmMapCard`: Leaflet + OpenStreetMap/CARTO Voyager) & Ghim Quán Tủ ⭐ Trong Quán Quen (`PiggySpendMapView`):**
+- **Quyết định 284 (2026-12-01): Bản Đồ Thật 0đ Đa Nền Tảng (`PlaceOsmMapCard`: Leaflet + OpenStreetMap / Esri World Street Map) & Ghim Quán Tủ ⭐ Trong Quán Quen (`PiggySpendMapView`):**
     - *Bối cảnh:* `PiggySpendMapView.tsx` trước đây chưa render bản đồ thật (chỉ có danh sách thẻ & mảng string tương thích `MapLibreGL.Map`), nên dù build `.apk` vẫn không hiện bản đồ.
     - *Giải pháp kỹ thuật:*
-        1. **Bản Đồ Thật Đa Nền Tảng (`PlaceOsmMapCard.tsx`):** Dùng Leaflet + tile miễn phí CARTO Voyager / OpenStreetMap 0đ qua `<SafeWebView source={{ html }}>` (Android `.apk`, Expo Go, iOS — tuân thủ Luật 4 không `baseUrl: ''`) và `<iframe srcDoc>` (Web PWA).
+        1. **Bản Đồ Thật Đa Nền Tảng (`PlaceOsmMapCard.tsx`):** Dùng Leaflet + tile miễn phí OpenStreetMap / Esri World Street Map 0đ (loại bỏ hoàn toàn CARTO do trả tile `"API KEY REQUIRED"`) qua `<SafeWebView source={{ html }}>` (Android `.apk`, Expo Go, iOS — tuân thủ Luật 4 không `baseUrl: ''`) và `<iframe srcDoc>` (Web PWA).
         2. **Ghim Pin & Quán Tủ ⭐ (`@pigfly_favorite_places_v1`):** Tự động ghim mọi quán có `lat/lng` thật lên bản đồ theo màu danh mục + huy hiệu ⭐ cho Quán Tủ; chạm Pin hoặc chạm thẻ để focus bản đồ, xem địa chỉ/ảnh/tổng chi và mở Chỉ đường 1 chạm; bổ sung chip lọc **`Quán tủ`**. Tuyệt đối giữ **Zero-Hardcode Location** (Luật 5).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.

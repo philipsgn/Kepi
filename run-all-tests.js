@@ -12036,7 +12036,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   // 1) Cross-platform real map (iframe srcDoc on Web + SafeWebView without empty baseUrl on APK/Expo Go)
   assert.ok(osmCardSrc.includes("Platform.OS === 'web'") && osmCardSrc.includes('<iframe') && osmCardSrc.includes('srcDoc={mapHtml}'), 'PlaceOsmMapCard must render iframe srcDoc on Web');
   assert.ok(osmCardSrc.includes('<SafeWebView') && osmCardSrc.includes('source={{ html: mapHtml }}') && !osmCardSrc.includes("baseUrl: ''"), 'PlaceOsmMapCard must render SafeWebView without empty baseUrl');
-  assert.ok(osmCardSrc.includes('cartocdn.com') && osmCardSrc.includes('tile.openstreetmap.org'), 'PlaceOsmMapCard must use free 0đ CARTO/OSM tiles with fallback');
+  assert.ok(!osmCardSrc.includes('cartocdn.com') && osmCardSrc.includes('tile.openstreetmap.org') && osmCardSrc.includes('server.arcgisonline.com'), 'PlaceOsmMapCard must NOT use CARTO (API KEY REQUIRED) and must use OSM + Esri fallback');
   assert.ok(osmCardSrc.includes('SELECT_PLACE') && osmCardSrc.includes('window.onerror'), 'PlaceOsmMapCard must bridge SELECT_PLACE & JS_ERROR');
 
   // 2) PiggySpendMapView integrates PlaceOsmMapCard + Favorite Quán Tủ ⭐ + Zero-Hardcode Location

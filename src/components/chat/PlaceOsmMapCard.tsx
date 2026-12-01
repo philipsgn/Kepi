@@ -34,7 +34,7 @@ export interface PlaceOsmMapCardProps {
 
 /**
  * Bản Đồ Thật 0đ Đa Nền Tảng (Quyết định 284)
- * - Dùng Leaflet + CARTO Voyager / OpenStreetMap 0đ (không cần API key).
+ * - Dùng Leaflet + OpenStreetMap / Esri World Street Map 0đ (không dùng CARTO, không cần API key).
  * - Chạy 100% trên Web PWA (<iframe srcDoc>), Expo Go và Android .apk (<SafeWebView source={{ html }}>).
  * - Tuân thủ Luật 4 Fabric iOS: không truyền baseUrl chuỗi rỗng, flex: 1 tự nhiên, cầu nối window.onerror.
  * - Tuân thủ Luật 5 Zero-Hardcode Location: không tự chế tọa độ quán mẫu.
@@ -136,36 +136,24 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
   var map = L.map('map', { zoomControl: false, attributionControl: true });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-  var cartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  var osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    subdomains: 'abcd',
-    attribution: '© OpenStreetMap · CARTO'
+    attribution: '© OpenStreetMap'
   });
   var esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
     attribution: '© Esri · OpenStreetMap'
   });
-  var osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '© OpenStreetMap'
-  });
 
   var tileTier = 0;
-  cartoLayer.on('tileerror', function() {
+  osmLayer.on('tileerror', function() {
     if (tileTier === 0) {
       tileTier = 1;
-      try { map.removeLayer(cartoLayer); } catch (_e) {}
+      try { map.removeLayer(osmLayer); } catch (_e) {}
       esriLayer.addTo(map);
     }
   });
-  esriLayer.on('tileerror', function() {
-    if (tileTier === 1) {
-      tileTier = 2;
-      try { map.removeLayer(esriLayer); } catch (_e) {}
-      osmLayer.addTo(map);
-    }
-  });
-  cartoLayer.addTo(map);
+  osmLayer.addTo(map);
 
   var markersLayer = L.layerGroup().addTo(map);
   var markerById = {};
