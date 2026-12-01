@@ -1997,6 +1997,14 @@
         3. **Nút `+ Ghim quán mới` (`@pigfly_manual_places_v1`):** Cho phép ghim quán tủ thủ công (tên quán, địa chỉ, danh mục, ghi chú món tủ, tùy chọn gắn GPS thật hiện tại — tuân thủ Zero-Hardcode Location Luật 5) để hiển thị ngay trên Bản đồ và Danh sách.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
 
+- **Quyết định 289 (2026-12-01): Tái Thiết Kế Tab Quán Quen Minimalist Modern — Header Icon 🔍, Bỏ Thẻ Thừa & Gắn `+ Vị trí` Trực Tiếp Trên Ảnh Chi Tiêu:**
+    - *Bối cảnh:* Tab `Quán quen` trước đây có quá nhiều card viền dày lồng nhau (`spotStatusBar`, `heroPassportCard`, `psstamps`, `retroTagBanner`, `badgePill`), và ảnh chụp chưa gắn GPS bị tách riêng khỏi danh sách.
+    - *Giải pháp kỹ thuật:*
+        1. **Header Tối Giản & Tìm Kiếm Icon-Only `🔍`:** Đưa nút `🔍` lên góc phải `topHeader`; bình thường ẩn thanh tìm kiếm, chạm `🔍` mới bung ô tìm kiếm theo tên quán, mô tả món, phường/địa chỉ và lọc kết quả ngay bên dưới.
+        2. **Bỏ Hoàn Toàn Card Thừa & Viền Dày:** Gỡ `spotStatusBar`, `heroPassportCard`, `psstamps`, `retroTagBanner` khỏi màn chính; chuẩn hóa bản đồ (`PlaceOsmMapCard.tsx`), bộ lọc (`pillBtn`) và thẻ quán (`placeCard`) sang phong cách **Minimalist Modern** (viền mảnh `1px–1.5px`, 0 bóng cứng, 0 badge lồng nhau).
+        3. **Luồng Ảnh Chi Tiêu Bên Dưới Bản Đồ:** `mapTransactionsToSpendPoints` & `buildPlaces` giữ cả các giao dịch có ảnh chụp (`photo_url || thumbnail_url`) dù chưa có tọa độ; thẻ đã gắn vị trí hiện địa chỉ ngắn gọn + nút `Chỉ đường`, thẻ chưa gắn vị trí hiện nút gọn **`+ Vị trí`** để lấy GPS thật + Phường 2026 ghim thẳng lên bản đồ.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
 - **Quyết định 286 (2026-12-01): Chuẩn Hóa Định Vị Phường/Xã 2026 (Nominatim 0đ + OS Geocoder) & Hiển Thị Mô Tả Món Tại Quán Quen (`locationService` + `PiggySpendMapView`):**
     - *Bối cảnh:* `reverseGeocodePlaceAsync` trước đây chỉ chạy trên Mobile OS Geocoder (trả `null` trên Web PWA) và ưu tiên cấp Quận/Huyện cũ; `SpendItem` chưa giữ riêng `description` món đã ghi.
     - *Giải pháp kỹ thuật:*
@@ -2016,3 +2024,11 @@
     - *Bối cảnh:* Việc tạo chi tiêu và ghim vị trí quán thuộc về **Tab Camera / Ghi nhanh**; Tab **Quán quen** tập trung vào **Bản đồ + Tổng quan/Thống kê chi tiêu theo quán + Tìm kiếm + Chi tiết ảnh/món ăn/ghi chú món tủ & Quán tủ ⭐**.
     - *Giải pháp kỹ thuật:* Gỡ bỏ `fabAddPlace`, `showAddModal`, Modal `"Ghim quán tủ mới"`, `manualPlaces` (`@pigfly_manual_places_v1`) và `addressSuggestions` khỏi `PiggySpendMapView.tsx`; giữ `allPlaces = buildPlaces(mappedExpenses)` 100% tự động từ `useTransactionStore` (Tab Camera / Ghi nhanh), giữ nguyên nền kính bán trong suốt `neoTokens.sheetGlassBg` cho Bottom Sheet chi tiết.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 289 (2026-12-01): Tái Thiết Kế Tab Quán Quen Minimalist Modern — Header Icon 🔍, Bỏ Thẻ Thừa & Gắn `+ Vị trí` Trực Tiếp Trên Ảnh Chi Tiêu:**
+    - *Bối cảnh:* Tab `Quán quen` trước đây có quá nhiều card viền dày lồng nhau (`spotStatusBar`, `heroPassportCard`, `psstamps`, `retroTagBanner`, `badgePill`), và ảnh chụp chưa gắn GPS bị tách riêng khỏi danh sách.
+    - *Giải pháp kỹ thuật:*
+        1. **Header Tối Giản & Tìm Kiếm Icon-Only `🔍`:** Đưa nút `🔍` lên góc phải `topHeader`; bình thường ẩn thanh tìm kiếm, chạm `🔍` mới bung ô tìm kiếm theo tên quán, mô tả món, phường/địa chỉ và lọc kết quả ngay bên dưới.
+        2. **Bỏ Hoàn Toàn Card Thừa & Viền Dày:** Gỡ `spotStatusBar`, `heroPassportCard`, `psstamps`, `retroTagBanner` khỏi màn chính; chuẩn hóa bản đồ (`PlaceOsmMapCard.tsx`), bộ lọc (`pillBtn`) và thẻ quán (`placeCard`) sang phong cách **Minimalist Modern** (viền mảnh `1px–1.5px`, 0 bóng cứng, 0 badge lồng nhau).
+        3. **Luồng Ảnh Chi Tiêu Bên Dưới Bản Đồ:** `mapTransactionsToSpendPoints` & `buildPlaces` giữ cả các giao dịch có ảnh chụp (`photo_url || thumbnail_url`) dù chưa có tọa độ; thẻ đã gắn vị trí hiện địa chỉ ngắn gọn + nút `Chỉ đường`, thẻ chưa gắn vị trí hiện nút gọn **`+ Vị trí`** để lấy GPS thật + Phường 2026 ghim thẳng lên bản đồ.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.

@@ -5521,11 +5521,11 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   // 1. PiggySpendMapView.tsx: 100% Native Place Check-in (Quán Quen)
   assert.ok(
     (mapCode.includes('Quán Quen') || mapCode.includes('Hộ Chiếu Quán Quen')) &&
-      mapCode.includes('heroPassportCard') &&
+      mapCode.includes('PlaceOsmMapCard') &&
       mapCode.includes('openExternalMapDirections') &&
       mapCode.includes('buildPlaces') &&
       mapCode.includes('mapTransactionsToSpendPoints'),
-    'PiggySpendMapView.tsx must implement Native Quán Quen UI with Hero Card and direction handoff'
+    'PiggySpendMapView.tsx must implement Native Quán Quen UI with Map Card and direction handoff'
   );
 
   // 2. locationService.ts: Reverse Geocoding qua native OS Geocoder (0$ phí, 0 key)
@@ -5575,22 +5575,19 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   const techCode = fs.readFileSync('docs/TECH_ARCHITECTURE.md', 'utf8');
   const camDocCode = fs.readFileSync('docs/screens/CAMERA.md', 'utf8');
 
-  // 1. PiggySpendMapView.tsx: Thẻ tổng quan 1:1 prototype (4 ô + con dấu quận, không chữ thừa)
+  // 1. PiggySpendMapView.tsx: Tối giản Minimalist Modern (QĐ 289 — không chữ PK-8824 thừa)
   assert.ok(
     mapCode.includes('Quán Quen') &&
-      mapCode.includes('psgrid') &&
-      mapCode.includes('psstamps') &&
+      mapCode.includes('placeCard') &&
       !mapCode.includes('PK-8824'),
-    'PiggySpendMapView.tsx must use clean prototype Quán Quen layout without bloated PK-8824 text'
+    'PiggySpendMapView.tsx must use clean Quán Quen layout without bloated PK-8824 text'
   );
 
-  // 2. Con dấu thị thực các quận đã đặt chân (.psstamps & .psstamp rotated -2deg / 2deg)
+  // 2. Hỗ trợ danh sách quán & ảnh đã ghé
   assert.ok(
-    mapCode.includes('psstamps') &&
-      mapCode.includes('psstamp') &&
-      mapCode.includes('districtStamps') &&
-      (mapCode.includes('-2deg') || mapCode.includes('-2.5deg')),
-    'PiggySpendMapView.tsx must render rotated district stamps (.psstamps) for visited districts'
+    mapCode.includes('filteredPlaces') &&
+      mapCode.includes('handlePinSinglePlace'),
+    'PiggySpendMapView.tsx must render filtered places & single-photo pinning'
   );
 
   // 3. Bộ 8 glyphs Pixel Art 5×5 chi tiết port 1:1 từ prototype Ví Heo Con 24_11.html
@@ -5773,13 +5770,12 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
     'PiggySpendMapView.tsx must move auto-pin toggle card completely to SettingsView'
   );
 
-  // 3. Tối giản spacing: Gộp 1 khung tóm tắt siêu gọn (.psCompactRow) & đổi filter sang 'Gần đây'
+  // 3. Tối giản spacing: Minimalist Modern (QĐ 289) & filter 'Gần đây'
   assert.ok(
-    mapCode.includes('psCompactRow') &&
-      mapCode.includes('psCompactCol') &&
+    mapCode.includes('PlaceOsmMapCard') &&
       mapCode.includes('PixelIconClock') &&
       mapCode.includes('Gần đây'),
-    'PiggySpendMapView.tsx must merge summary boxes into 1 compact row and rename 14 days filter to "Gần đây" with PixelIconClock'
+    'PiggySpendMapView.tsx must use Minimalist Modern layout and "Gần đây" filter'
   );
   assert.ok(
     mapCode.includes('openExternalMapDirections') &&
@@ -12054,8 +12050,8 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
 
   assert.ok(!mapViewSrc.includes('<BenThanhStreetBannerWebView'), 'PiggySpendMapView must remove old BenThanhStreetBannerWebView & Phở bò/Bún bò pills');
-  assert.ok(mapViewSrc.indexOf('<PlaceOsmMapCard') < mapViewSrc.indexOf('heroPassportCard'), 'PlaceOsmMapCard must be positioned at the top above heroPassportCard');
-  assert.ok(mapViewSrc.includes('searchQuery') && mapViewSrc.includes('Tìm tên quán, tên đường, món tủ...'), 'PiggySpendMapView must include quick search bar');
+  assert.ok(mapViewSrc.indexOf('<PlaceOsmMapCard') < mapViewSrc.indexOf('placeList'), 'PlaceOsmMapCard must be positioned at the top above placeList');
+  assert.ok(mapViewSrc.includes('searchQuery') && mapViewSrc.includes('Tìm tên quán, mô tả món, phường...'), 'PiggySpendMapView must include quick search bar');
   assert.ok(mapViewSrc.includes('@pigfly_place_notes_v1') && mapViewSrc.includes('Ghi chú món tủ / gửi xe'), 'PiggySpendMapView must persist favorite dish notes in detail sheet');
   assert.ok(!mapViewSrc.includes('fabAddPlace') && !mapViewSrc.includes('showAddModal'), 'PiggySpendMapView must remove manual + FAB/modal and rely on Camera/Quick Log (QĐ 288)');
 
@@ -12063,7 +12059,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 }
 
 // ---------------------------------------------------------------------------
-// Test 218: QĐ 286 — Ward/Commune 2026 Geocoding (Nominatim + OS) & Dish Description + User Spot Bar
+// Test 218: QĐ 286 — Ward/Commune 2026 Geocoding (Nominatim + OS) & Dish Description
 // ---------------------------------------------------------------------------
 {
   const locSrc = fs.readFileSync(path.join(__dirname, 'src', 'services', 'locationService.ts'), 'utf8');
@@ -12071,9 +12067,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 
   assert.ok(locSrc.includes('extractWardFromAddress') && locSrc.includes('nominatim.openstreetmap.org/reverse') && locSrc.includes('accept-language=vi'), 'locationService must support 2026 Ward extraction & Nominatim fallback');
   assert.ok(mapViewSrc.includes('Phường|Xã|Thị trấn|Đặc khu'), 'extractDistrictFromNameOrCoords must prioritize 2026 Ward/Commune names');
-  assert.ok(mapViewSrc.includes('lastDescription') && mapViewSrc.includes('tx.description') && mapViewSrc.includes('spotStatusBar'), 'PiggySpendMapView must preserve dish description & render User Spot Bar');
+  assert.ok(mapViewSrc.includes('lastDescription') && mapViewSrc.includes('tx.description'), 'PiggySpendMapView must preserve dish description');
 
-  console.log('✅ Test 218 Passed: Ward/Commune 2026 Geocoding (Nominatim + OS) & Dish Description + User Spot Bar QĐ 286 verified cleanly!');
+  console.log('✅ Test 218 Passed: Ward/Commune 2026 Geocoding (Nominatim + OS) & Dish Description QĐ 286 verified cleanly!');
 }
 
 // ---------------------------------------------------------------------------
@@ -12092,4 +12088,19 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 219 Passed: Frosted Glass Sheet Standard, Auto-Only Camera Pinning & Compact Card Text QĐ 287+288 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 219 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (219/219)!');
+// ---------------------------------------------------------------------------
+// Test 220: QĐ 289 — Minimalist Modern Quán Quen (Icon Search, Zero Extra Cards & + Vị trí Photo Pin)
+// ---------------------------------------------------------------------------
+{
+  const mapCardSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PlaceOsmMapCard.tsx'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(mapCardSrc.includes('borderWidth: 1.5'), 'PlaceOsmMapCard must use Minimalist Modern 1.5px border');
+  assert.ok(mapViewSrc.includes('isSearchOpen') && mapViewSrc.includes('accessibilityLabel="Tìm kiếm quán"'), 'PiggySpendMapView header must collapse search into icon-only button');
+  assert.ok(!mapViewSrc.includes('spotStatusBar') && !mapViewSrc.includes('heroPassportCard') && !mapViewSrc.includes('retroTagBanner'), 'PiggySpendMapView must remove bloated extra cards');
+  assert.ok(mapViewSrc.includes('+ Vị trí') && mapViewSrc.includes('handlePinSinglePlace') && mapViewSrc.includes('Boolean(t.thumbnail_url || t.photo_url)'), 'PiggySpendMapView must include unlocated photo expenses below with + Vị trí button');
+
+  console.log('✅ Test 220 Passed: Minimalist Modern Quán Quen (Icon Search, Zero Extra Cards & + Vị trí Photo Pin) QĐ 289 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 220 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (220/220)!');
