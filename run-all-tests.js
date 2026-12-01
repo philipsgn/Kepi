@@ -12057,9 +12057,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(mapViewSrc.indexOf('<PlaceOsmMapCard') < mapViewSrc.indexOf('heroPassportCard'), 'PlaceOsmMapCard must be positioned at the top above heroPassportCard');
   assert.ok(mapViewSrc.includes('searchQuery') && mapViewSrc.includes('Tìm tên quán, tên đường, món tủ...'), 'PiggySpendMapView must include quick search bar');
   assert.ok(mapViewSrc.includes('@pigfly_place_notes_v1') && mapViewSrc.includes('Ghi chú món tủ / gửi xe'), 'PiggySpendMapView must persist favorite dish notes in detail sheet');
-  assert.ok(mapViewSrc.includes('@pigfly_manual_places_v1') && mapViewSrc.includes('Ghim quán mới'), 'PiggySpendMapView must support manual place pinning FAB & modal');
+  assert.ok(!mapViewSrc.includes('fabAddPlace') && !mapViewSrc.includes('showAddModal'), 'PiggySpendMapView must remove manual + FAB/modal and rely on Camera/Quick Log (QĐ 288)');
 
-  console.log('✅ Test 217 Passed: Quán Quen Map-First Header, Search, Detail Sheet & Manual Pin QĐ 285 verified cleanly!');
+  console.log('✅ Test 217 Passed: Quán Quen Map-First Header, Search, Detail Sheet & Auto-Only Camera Pinning QĐ 285/288 verified cleanly!');
 }
 
 // ---------------------------------------------------------------------------
@@ -12077,7 +12077,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 }
 
 // ---------------------------------------------------------------------------
-// Test 219: QĐ 287 — Frosted Glass Sheet Standard, Icon-Only + FAB, Address Suggestions & Auto-Geocode Pin
+// Test 219: QĐ 287+288 — Frosted Glass Sheet Standard, Auto-Only Camera Pinning & Compact Card Text
 // ---------------------------------------------------------------------------
 {
   const styleDocSrc = fs.readFileSync(path.join(__dirname, 'docs', 'STYLE_HEOCON.md'), 'utf8');
@@ -12087,9 +12087,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 
   assert.ok(styleDocSrc.includes('Nền Kính Bán Trong Suốt') && tokensSrc.includes('sheetGlassBg'), 'STYLE_HEOCON.md & tokens.ts must define frosted glass sheet standard');
   assert.ok(locSrc.includes('searchAddressSuggestionsAsync') && locSrc.includes('geocodeAddressAsync'), 'locationService must provide address suggestions & forward geocoding');
-  assert.ok(mapViewSrc.includes('neoTokens.sheetGlassBg') && mapViewSrc.includes('clampCompactText') && mapViewSrc.includes('addrSuggestBox') && !mapViewSrc.includes('gpsToggleRow'), 'PiggySpendMapView must use frosted glass sheet, address suggestions without GPS toggle, and compact card text');
+  assert.ok(mapViewSrc.includes('neoTokens.sheetGlassBg') && mapViewSrc.includes('clampCompactText') && !mapViewSrc.includes('gpsToggleRow') && !mapViewSrc.includes('fabAddPlace'), 'PiggySpendMapView must use frosted glass sheet, compact card text & auto-only Camera pinning');
 
-  console.log('✅ Test 219 Passed: Frosted Glass Sheet Standard, Icon-Only + FAB, Address Suggestions & Auto-Geocode Pin QĐ 287 verified cleanly!');
+  console.log('✅ Test 219 Passed: Frosted Glass Sheet Standard, Auto-Only Camera Pinning & Compact Card Text QĐ 287+288 verified cleanly!');
 }
 
 console.log('\n🎉 ALL 219 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (219/219)!');

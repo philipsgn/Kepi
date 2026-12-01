@@ -2011,3 +2011,8 @@
         2. **Gợi Ý Địa Chỉ & Tự Động Ghim Bản Đồ (`locationService.ts`):** Bổ sung `searchAddressSuggestionsAsync` & `geocodeAddressAsync` dùng Nominatim 0đ (`countrycodes=vn&accept-language=vi`); gõ vào `"Địa chỉ / Tên đường"` hiện gợi ý thật, lưu là tự động lấy `(lat, lng)` + Phường/Xã ghim thẳng lên bản đồ (không hỏi toggle GPS).
         3. **Nút `+` Tròn Gọn & Thẻ Rút Gọn (`PiggySpendMapView.tsx`):** Đổi FAB thành nút tròn `52×52px` chỉ có `<Plus />`; rút gọn hiển thị mô tả món/đồ vật trên `placeCard`.
     - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `src/services/locationService.ts`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 288 (2026-12-01): Bỏ Nút `+` & Modal Ghim Quán Thủ Công Ở Tab Quán Quen — Thuần Tự Động Từ Tab Camera / Ghi Nhanh:**
+    - *Bối cảnh:* Việc tạo chi tiêu và ghim vị trí quán thuộc về **Tab Camera / Ghi nhanh**; Tab **Quán quen** tập trung vào **Bản đồ + Tổng quan/Thống kê chi tiêu theo quán + Tìm kiếm + Chi tiết ảnh/món ăn/ghi chú món tủ & Quán tủ ⭐**.
+    - *Giải pháp kỹ thuật:* Gỡ bỏ `fabAddPlace`, `showAddModal`, Modal `"Ghim quán tủ mới"`, `manualPlaces` (`@pigfly_manual_places_v1`) và `addressSuggestions` khỏi `PiggySpendMapView.tsx`; giữ `allPlaces = buildPlaces(mappedExpenses)` 100% tự động từ `useTransactionStore` (Tab Camera / Ghi nhanh), giữ nguyên nền kính bán trong suốt `neoTokens.sheetGlassBg` cho Bottom Sheet chi tiết.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
