@@ -510,6 +510,11 @@ function routeAroundMarketObstacles(startPt, endPt) {
       var cp = cands[ci];
       if (cp.x < -23.2 || cp.x > 23.2 || cp.z < 0.8 || cp.z > 107.2) continue;
       if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.18) continue;
+      var seenMk = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.40;
+      for (var oim = 0; oim < out.length && !seenMk; oim++) {
+        if (Math.hypot(cp.x - out[oim].x, cp.z - out[oim].z) < 0.40) seenMk = true;
+      }
+      if (seenMk) continue;
       var blocked = false;
       for (var j = 0; j < obs.length; j++) {
         if (marketSegHitsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.14)) { blocked = true; break; }

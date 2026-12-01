@@ -41,7 +41,6 @@ import { PhoRestaurantView } from '../chat/PhoRestaurantView';
 import { CafeTpsView } from '../chat/CafeTpsView';
 import { AdidasStoreView } from '../chat/AdidasStoreView';
 import { StadiumView } from '../chat/StadiumView';
-import { CafeChatBannerWebView } from '../chat/CafeChatBannerWebView';
 
 const __REGRESSION_META = {
   aliases: [
@@ -507,7 +506,13 @@ export const ChatView: React.FC<ChatViewProps> = ({
   if (activeSubView === 'pho') {
     return (
       <View style={[styles.container, { backgroundColor: '#2B2118' }]}>
-        <PhoRestaurantView onBack={() => setActiveSubView('hub')} />
+        <PhoRestaurantView
+          onBack={() => setActiveSubView('hub')}
+          onGoToMarket={() => {
+            setMarketReturnSubView('hub');
+            setActiveSubView('market');
+          }}
+        />
       </View>
     );
   }
@@ -557,6 +562,18 @@ export const ChatView: React.FC<ChatViewProps> = ({
         </TouchableOpacity>
 
         <Text style={[styles.chatTitleText, { color: tokens.text }]}>Trò chuyện</Text>
+        <TouchableOpacity
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            setActiveSubView('cafe_tps');
+          }}
+          style={{ marginLeft: 'auto', paddingHorizontal: 10, paddingVertical: 5 }}
+          activeOpacity={0.78}
+        >
+          <Text style={{ fontFamily: 'Nunito', fontWeight: '800', fontSize: 12, color: '#5A4A3A' }}>
+            Vào Quán Cà Phê 3D →
+          </Text>
+        </TouchableOpacity>
       </View>
 
       <KeyboardAvoidingView
@@ -564,18 +581,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={0}
       >
-        {/* 2. BANNER QUÁN CÀ PHÊ SÀI GÒN 144×96 + BONG BÓNG THOẠI THỰC (.chban & .bnb) */}
-        <View style={styles.cafeBannerWrap}>
-          <CafeChatBannerWebView
-            latestUserText={latestUserText}
-            latestAiText={latestAiText}
-            isThinking={isThinking}
-            active={activeSubView === 'chat'}
-            onExitToHub={() => setActiveSubView('hub')}
-          />
-        </View>
-
-        {/* 3. HÀNG CHIP GỢI Ý NHANH (5 GỢI Ý CHUẨN PROTOTYPE) */}
+        {/* 2. HÀNG CHIP GỢI Ý NHANH (BỎ BANNER CÀ PHÊ 2D CŨ, GIỮ UI TỐI GIẢN — QĐ 279) */}
         <View style={styles.chipsContainer}>
           <ScrollView
             horizontal

@@ -8,19 +8,17 @@ interface NotreDameCathedralBannerWebViewProps {
   active?: boolean;
   onExitCathedral?: () => void;
   onExitToHub?: () => void;
+  onProximityChange?: (nearSanctuary: boolean) => void;
 }
 
 /**
- * Nhà Thờ Đức Bà Sài Gòn WebGL 3D Hợp Nhất Không Cắt Cảnh (Quyết định 250)
- * - Sử dụng khung WebglTpsBannerShell (0-CDN, SafeWebView + iframe srcDoc, không cắt cảnh chuyển phòng).
- * - Đại Thánh Đường 1 thế giới liên hoàn: Thánh Đường Chính (Y=0) ↔ 3 Bậc Cẩm Thạch ↔ Cung Thánh (Y=0.45)
- *   ↔ Cầu thang chữ L 14 bậc (33.7°) ↔ Gác Đàn Ống & Tháp Chuông (Y=4.0), trần vòm Gothic 7.8m.
- * - 10 giáo dân parishioner & chú Heo 24×20 gl.NEAREST, Portal-Aware Spring-Arm & 1 Context Action Pill.
+ * Nhà Thờ Đức Bà Sài Gòn WebGL 3D Hợp Nhất Không Cắt Cảnh (Quyết định 250 & 279)
  */
 export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerWebViewProps> = ({
   active = true,
   onExitCathedral,
   onExitToHub,
+  onProximityChange,
 }) => {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -77,11 +75,17 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
   });
 
   var lastNow = performance.now();
+  var lastNearSanctuary = null;
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
       stepCathedralTps(st, dt);
+      var nearSanctuary = !!(st.pig && st.pig.z >= 14.2);
+      if (nearSanctuary !== lastNearSanctuary) {
+        lastNearSanctuary = nearSanctuary;
+        postRN({ type: 'CATHEDRAL_PROXIMITY', nearSanctuary: nearSanctuary });
+      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -103,7 +107,9 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'EXIT_CATHEDRAL') {
+    if (d.type === 'CATHEDRAL_PROXIMITY') {
+      onProximityChange?.(!!d.nearSanctuary);
+    } else if (d.type === 'EXIT_CATHEDRAL') {
       const exitHandler = onExitCathedral || onExitToHub;
       if (exitHandler) {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
@@ -118,6 +124,7 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
       title="Nhà Thờ Đức Bà Sài Gòn WebGL 3D"
       backgroundHex="#2C1D16"
       active={active}
+      venueAudioId="cathedral"
       wallArtScript={wallArtScript}
       sceneScript={sceneScript}
       initScript={initScript}

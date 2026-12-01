@@ -6,16 +6,24 @@ import { buildPhoVnWallArtScript } from './pho/phoVnWallArt';
 
 interface PhoRestaurantBannerWebViewProps {
   onExitPho?: () => void;
+  onPhoServed?: (tableId?: number) => void;
+  onOrderExpired?: () => void;
+  onOrderStarted?: (order: { tableId: number; timeLeft: number }) => void;
+  onProximityChange?: (near: { kind: string; tableId?: number; timeLeft?: number } | null) => void;
+  commandPayload?: Record<string, any> | null;
 }
 
 /**
- * Quán Phở Cổ Truyền 1990s — WebGL 3D & TPS 3D Pure Sightseeing (Quyết định 236, 250 & 268)
- * - Dùng khung dùng chung WebglTpsBannerShell (0-CDN, SafeWebView + iframe srcDoc, 0% card action).
- * - Camera khóa sát sau đít chú Heo (dist: 2.0, pitch: -0.22, targetHeight: 0.62, liếc ±45°).
- * - Hỗ trợ chạm sàn & chạm thẳng mọi bức tường để đi tới chân tường (Wall-Tap QĐ 268).
+ * Quán Phở Cổ Truyền 1990s — WebGL 3D & TPS 3D (Quyết định 236, 250, 268, 278 & 279)
+ * - Proximity-only UI + Nhiệm vụ Bưng Phở theo số Bàn 1..6 & KPI thời gian 25s + Âm thanh Quán Phở.
  */
 export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProps> = ({
   onExitPho,
+  onPhoServed,
+  onOrderExpired,
+  onOrderStarted,
+  onProximityChange,
+  commandPayload,
 }) => {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -53,6 +61,20 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
   var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var phoBounds = { minX: -6.0, maxX: 6.0, minZ: 0.0, maxZ: 14.8, maxY: 3.85 };
   var keys = {};
+
+  window.__handleVenueCmd = function(cmd) {
+    if (!cmd) return;
+    if (cmd.type === 'ACCEPT_PHO_ORDER' && typeof acceptPhoOrder === 'function') {
+      var ord = acceptPhoOrder(world, cmd.tableId);
+      if (ord) postRN({ type: 'PHO_ORDER_STARTED', tableId: ord.tableId, timeLeft: Math.ceil(ord.timeLeft) });
+      postRN({ type: 'HAPTIC_LIGHT' });
+    } else if (cmd.type === 'DELIVER_PHO_ORDER' && typeof deliverPhoOrder === 'function') {
+      deliverPhoOrder(world);
+      postRN({ type: 'HAPTIC_MEDIUM' });
+    }
+  };
+  var lastProxSig = '';
+  var lastTickSent = 0;
 
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
@@ -96,6 +118,21 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
 
       stepPhoTpsWorld(world, dt);
 
+      if (typeof getPhoProximity === 'function') {
+        var prx = getPhoProximity(world);
+        var activeLeft = world.activeOrder ? Math.ceil(world.activeOrder.timeLeft) : -1;
+        var sig = (prx ? prx.kind + ':' + (prx.tableId || '') : 'none') + ':' + activeLeft;
+        if (sig !== lastProxSig || (now - lastTickSent > 500 && world.activeOrder)) {
+          lastProxSig = sig;
+          lastTickSent = now;
+          postRN({
+            type: 'PHO_PROXIMITY',
+            near: prx,
+            activeOrder: world.activeOrder ? { tableId: world.activeOrder.tableId, timeLeft: activeLeft } : null
+          });
+        }
+      }
+
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -120,7 +157,17 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'EXIT_PHO' && onExitPho) {
+    if (d.type === 'PHO_PROXIMITY') {
+      onProximityChange?.(d.near || null);
+      if (d.activeOrder) onOrderStarted?.(d.activeOrder);
+    } else if (d.type === 'PHO_ORDER_STARTED') {
+      onOrderStarted?.({ tableId: d.tableId, timeLeft: d.timeLeft });
+    } else if (d.type === 'PHO_ORDER_EXPIRED') {
+      onOrderExpired?.();
+    } else if (d.type === 'PHO_SERVED' && onPhoServed) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      onPhoServed(d.tableId);
+    } else if (d.type === 'EXIT_PHO' && onExitPho) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
       exitTimerRef.current = setTimeout(() => onExitPho(), 120);
@@ -131,9 +178,11 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
     <WebglTpsBannerShell
       title="Quán Phở Cổ Truyền WebGL 3D"
       backgroundHex="#2B2118"
+      venueAudioId="pho"
       wallArtScript={wallArtScript}
       sceneScript={sceneScript}
       initScript={initScript}
+      commandPayload={commandPayload}
       onPayload={handlePayload}
     />
   );

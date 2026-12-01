@@ -149,14 +149,14 @@ function getAdidasObstacles(floorY) {
       { id: 'f2_man_r',        x1:  1.80, z1: 1.15,  x2:  2.70, z2: 2.05  },
       // Sào đôi Polo, Đảo gấp áo, Tủ kính Retro Sneaker & Giá tròn 360° #1
       { id: 'f2_aframe_polo',  x1: -4.40, z1: 2.50,  x2: -2.20, z2: 4.10  },
-      { id: 'f2_fold_center',  x1: -6.40, z1: 5.00,  x2: -4.60, z2: 6.60  },
-      { id: 'f2_shoe_tower',   x1: -4.20, z1: 5.40,  x2: -2.50, z2: 6.80  },
+      { id: 'f2_fold_center',  x1: -6.50, z1: 5.00,  x2: -4.95, z2: 6.60  },
+      { id: 'f2_shoe_tower',   x1: -4.05, z1: 5.40,  x2: -2.50, z2: 6.80  },
       { id: 'f2_round_1',      x1: -0.80, z1: 3.00,  x2:  1.00, z2: 4.80  },
       // Standee Model #19, Pegboard Tầng 2, Sào Jogger & Giá tròn 360° #2
-      { id: 'f2_standee_19',   x1:  1.20, z1: 5.60,  x2:  2.10, z2: 6.50  },
-      { id: 'f2_pegboard_u',   x1: -1.50, z1: 6.40,  x2:  0.40, z2: 7.70  },
-      { id: 'f2_jogger_rack',  x1: -6.40, z1: 8.20,  x2: -4.80, z2: 10.60 },
-      { id: 'f2_round_2',      x1: -4.10, z1: 10.80, x2: -2.30, z2: 12.50 },
+      { id: 'f2_standee_19',   x1:  1.25, z1: 5.60,  x2:  2.10, z2: 6.50  },
+      { id: 'f2_pegboard_u',   x1: -1.60, z1: 6.40,  x2:  0.25, z2: 7.70  },
+      { id: 'f2_jogger_rack',  x1: -6.50, z1: 8.20,  x2: -4.90, z2: 10.60 },
+      { id: 'f2_round_2',      x1: -4.00, z1: 10.80, x2: -2.30, z2: 12.50 },
       // Khu SALE OUTLET -50% đôi + Standee Freestyle + POS Lầu 2 + Tủ kính Samba
       { id: 'f2_sale_island',  x1: -1.60, z1: 9.20,  x2:  1.10, z2: 11.20 },
       { id: 'f2_standee_free', x1: -0.40, z1: 11.80, x2:  1.20, z2: 12.80 },
@@ -179,16 +179,16 @@ function getAdidasObstacles(floorY) {
     { id: 'f1_standee_10',   x1: -2.95, z1: 2.70,  x2: -2.05, z2: 3.55  },
     { id: 'pred_island',     x1: -1.40, z1: 5.20,  x2:  1.40, z2: 7.40  },
     { id: 'man_track',       x1: -2.75, z1: 9.10,  x2: -1.85, z2: 10.00 },
-    { id: 'f1_fold_table_c', x1: -1.50, z1: 11.10, x2:  1.30, z2: 12.60 },
-    { id: 'man_polo',        x1:  1.85, z1: 9.10,  x2:  2.75, z2: 10.00 },
+    { id: 'f1_fold_table_c', x1: -1.50, z1: 11.10, x2:  1.15, z2: 12.60 },
+    { id: 'man_polo',        x1:  1.50, z1: 9.10,  x2:  2.30, z2: 10.00 },
     // DẢI PHẢI SẢNH CHÍNH (SALE + Tháp hộp giày + Sào Polo + Standee #7 + Pegboard + Khoác)
-    { id: 'sale_f1',         x1:  2.20, z1: 1.80,  x2:  4.00, z2: 3.20  },
-    { id: 'f1_shoebox_twr',  x1:  4.50, z1: 1.80,  x2:  5.90, z2: 3.30  },
-    { id: 'polo_island',     x1:  2.30, z1: 5.20,  x2:  4.10, z2: 7.20  },
-    { id: 'polo_wall',       x1:  4.90, z1: 5.30,  x2:  5.95, z2: 7.50  },
-    { id: 'f1_standee_7',    x1:  3.00, z1: 8.20,  x2:  3.90, z2: 9.05  },
-    { id: 'f1_pegboard_c',   x1:  2.50, z1: 10.80, x2:  4.20, z2: 12.10 },
-    { id: 'jacket_rack',     x1:  4.75, z1: 11.70, x2:  5.95, z2: 13.70 },
+    { id: 'sale_f1',         x1:  2.20, z1: 1.80,  x2:  3.85, z2: 3.20  },
+    { id: 'f1_shoebox_twr',  x1:  4.50, z1: 1.25,  x2:  5.75, z2: 2.30  },
+    { id: 'polo_island',     x1:  2.10, z1: 5.20,  x2:  3.70, z2: 7.20  },
+    { id: 'polo_wall',       x1:  4.95, z1: 5.30,  x2:  5.95, z2: 7.50  },
+    { id: 'f1_standee_7',    x1:  3.15, z1: 8.20,  x2:  3.95, z2: 9.05  },
+    { id: 'f1_pegboard_c',   x1:  2.50, z1: 10.80, x2:  4.10, z2: 12.10 },
+    { id: 'jacket_rack',     x1:  4.85, z1: 11.70, x2:  5.95, z2: 13.70 },
     // KHU THỂ THAO & MAKER LAB (Z = 14..24) — chật kín tủ âm tường, sào áo CLB, tủ giày đinh, rổ bóng & pegboard
     { id: 'football_wall',   x1: -9.95, z1: 15.00, x2: -8.65, z2: 21.80 },
     { id: 'gym_island',      x1: -6.80, z1: 15.60, x2: -4.40, z2: 17.60 },
@@ -196,9 +196,9 @@ function getAdidasObstacles(floorY) {
     { id: 'f1_shoe_tower_s', x1: -3.20, z1: 16.00, x2: -1.40, z2: 17.40 },
     { id: 'f1_standee_vn',   x1: -2.90, z1: 19.20, x2: -1.90, z2: 20.10 },
     { id: 'f1_ball_bin',     x1: -0.80, z1: 15.80, x2:  1.00, z2: 17.40 },
-    { id: 'maker_lab',       x1:  1.80, z1: 18.60, x2:  4.20, z2: 20.80 },
-    { id: 'man_kit',         x1:  3.15, z1: 14.80, x2:  4.05, z2: 15.70 },
-    { id: 'f1_pegboard_s',   x1:  4.85, z1: 14.60, x2:  5.95, z2: 17.00 },
+    { id: 'maker_lab',       x1:  1.80, z1: 18.60, x2:  4.10, z2: 20.80 },
+    { id: 'man_kit',         x1:  3.00, z1: 14.80, x2:  3.90, z2: 15.70 },
+    { id: 'f1_pegboard_s',   x1:  4.95, z1: 14.30, x2:  5.95, z2: 16.25 },
     { id: 'acc_wall',        x1: -6.60, z1: 22.65, x2:  3.60, z2: 23.95 },
     // PHÒNG THAY ĐỒ & POS TẦNG 1 (Cánh Đông Z = 0..14)
     { id: 'pos_acc',         x1:  7.40, z1: 0.90,  x2:  9.00, z2: 2.00  },
@@ -398,7 +398,7 @@ function clampAdidasWalkPos(st, x, z, floorY) {
   }
 
   var boxes = getAdidasObstacles(fy);
-  var pad = 0.34;
+  var pad = 0.22;
   for (var i = 0; i < boxes.length; i++) {
     var b = boxes[i];
     if (nx > b.x1 - pad && nx < b.x2 + pad && nz > b.z1 - pad && nz < b.z2 + pad) {
@@ -419,9 +419,10 @@ function routeAroundAdidasObstacles(startPt, endPt, floorY) {
   var obs = getAdidasObstacles(fy);
   var out = [];
   var cur = { x: startPt.x, z: startPt.z, y: fy };
-  var pad = 0.28;
+  var pad = 0.22;
   var maxX = fy >= 1.9 ? 5.55 : 13.55;
   var maxZ = fy >= 1.9 ? 13.65 : 23.45;
+  var needGrid = false;
   for (var iter = 0; iter < 8; iter++) {
     var hitBox = null;
     for (var i = 0; i < obs.length; i++) {
@@ -432,19 +433,19 @@ function routeAroundAdidasObstacles(startPt, endPt, floorY) {
     }
     if (!hitBox) break;
     var cands = [
-      { x: hitBox.x1 - 0.44, z: hitBox.z1 - 0.44, y: fy },
-      { x: hitBox.x2 + 0.44, z: hitBox.z1 - 0.44, y: fy },
-      { x: hitBox.x1 - 0.44, z: hitBox.z2 + 0.44, y: fy },
-      { x: hitBox.x2 + 0.44, z: hitBox.z2 + 0.44, y: fy }
+      { x: hitBox.x1 - 0.30, z: hitBox.z1 - 0.30, y: fy },
+      { x: hitBox.x2 + 0.30, z: hitBox.z1 - 0.30, y: fy },
+      { x: hitBox.x1 - 0.30, z: hitBox.z2 + 0.30, y: fy },
+      { x: hitBox.x2 + 0.30, z: hitBox.z2 + 0.30, y: fy }
     ];
     var best = null, bestScore = 99999;
     for (var ci = 0; ci < cands.length; ci++) {
       var cp = cands[ci];
       if (cp.x < -9.55 || cp.x > maxX || cp.z < 0.50 || cp.z > maxZ) continue;
-      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.25) continue;
-      var seenCp = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.45;
+      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.20) continue;
+      var seenCp = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.40;
       for (var oi = 0; oi < out.length && !seenCp; oi++) {
-        if (Math.hypot(cp.x - out[oi].x, cp.z - out[oi].z) < 0.45) seenCp = true;
+        if (Math.hypot(cp.x - out[oi].x, cp.z - out[oi].z) < 0.40) seenCp = true;
       }
       if (seenCp) continue;
       if (fy < 1.9) {
@@ -453,7 +454,7 @@ function routeAroundAdidasObstacles(startPt, endPt, floorY) {
       }
       var blockedFirst = false;
       for (var j = 0; j < obs.length; j++) {
-        if (adidasSegIntersectsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.18)) {
+        if (adidasSegIntersectsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.16)) {
           blockedFirst = true;
           break;
         }
@@ -463,9 +464,24 @@ function routeAroundAdidasObstacles(startPt, endPt, floorY) {
       var score = stillHits + Math.hypot(cp.x - cur.x, cp.z - cur.z) + Math.hypot(endPt.x - cp.x, endPt.z - cp.z);
       if (score < bestScore) { bestScore = score; best = cp; }
     }
-    if (!best) break;
+    if (!best) { needGrid = true; break; }
     out.push(best);
     cur = best;
+  }
+  for (var fi = 0; fi < obs.length && !needGrid; fi++) {
+    if (adidasSegIntersectsBox(cur.x, cur.z, endPt.x, endPt.z, obs[fi], pad)) needGrid = true;
+  }
+  if (needGrid && typeof findGridFloorPath === 'function') {
+    var gridObs = obs.slice();
+    if (fy < 1.9) {
+      gridObs.push({ x1: 5.85, z1: 0.0,  x2: 6.15, z2: 1.95 });
+      gridObs.push({ x1: 5.85, z1: 4.65, x2: 6.15, z2: 8.15 });
+      gridObs.push({ x1: 5.85, z1: 11.25,x2: 6.15, z2: 16.65 });
+      gridObs.push({ x1: 5.85, z1: 20.35,x2: 6.15, z2: 24.0 });
+      gridObs.push({ x1: 6.0,  z1: 13.85,x2: 8.35, z2: 14.15 });
+      gridObs.push({ x1: 11.65,z1: 13.85,x2: 14.0, z2: 14.15 });
+    }
+    return findGridFloorPath({ minX: -9.55, maxX: maxX, minZ: 0.50, maxZ: maxZ }, gridObs, startPt, endPt, fy, 0.22, 0.40);
   }
   out.push({ x: endPt.x, z: endPt.z, y: fy });
   return out;
@@ -787,6 +803,7 @@ function stepAdidasTps(st, dt) {
         } else if (inFrame) {
           kb.shooting = false; kg.goals += 1; kg.streak += 1; kg.netRipple = 1.0;
           kb.resultText = '⚽ VÀOOO! (' + kg.goals + ' BÀN)';
+          if (typeof postRN === 'function') postRN({ type: 'ADIDAS_PENALTY_GOAL', goals: kg.goals });
           st.actionFlashText = '⚽ VÀOOO! CHUỖI ' + kg.streak + ' BÀN THẮNG!'; st.actionFlashUntil = st.t + 3.0;
           for (var sp = 0; sp < 14; sp++) {
             kg.sparks.push({ x: kb.x, y: Math.max(0.5, kb.y), z: 22.4, vx: Math.sin(sp * 1.9) * 2.4, vy: 1.8 + (sp % 4) * 0.65, vz: -0.9 + Math.cos(sp * 1.3) * 0.9, t: 0 });

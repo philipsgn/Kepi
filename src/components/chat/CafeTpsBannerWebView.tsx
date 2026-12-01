@@ -8,6 +8,7 @@ import { buildCafeTps3dSceneScript } from './cafe/cafeTps3dScene';
 interface CafeTpsBannerWebViewProps {
   onExitCafe?: () => void;
   onOpenChat?: () => void;
+  onProximityChange?: (nearAi: boolean) => void;
 }
 
 /**
@@ -19,6 +20,7 @@ interface CafeTpsBannerWebViewProps {
 export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
   onExitCafe,
   onOpenChat,
+  onProximityChange,
 }) => {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -82,11 +84,17 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
   });
 
   var lastNow = performance.now();
+  var lastNearAi = null;
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
       stepCafeTps(st, dt);
+      var nearAi = !!(st.pig && ((st.pig.y >= 1.9 && st.pig.x >= 2.2 && st.pig.z >= 9.0) || (st.pig.y < 1.0 && st.pig.z >= 10.5)));
+      if (nearAi !== lastNearAi) {
+        lastNearAi = nearAi;
+        postRN({ type: 'CAFE_PROXIMITY', nearAi: nearAi });
+      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -108,7 +116,9 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'EXIT_CAFE' && onExitCafe) {
+    if (d.type === 'CAFE_PROXIMITY') {
+      onProximityChange?.(!!d.nearAi);
+    } else if (d.type === 'EXIT_CAFE' && onExitCafe) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
       exitTimerRef.current = setTimeout(() => onExitCafe(), 120);
@@ -122,6 +132,7 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
     <WebglTpsBannerShell
       title="Quán Cà Phê Sài Gòn 2 Tầng WebGL 3D"
       backgroundHex="#2D3522"
+      venueAudioId="cafe"
       wallArtScript={wallArtScript}
       sceneScript={sceneScript}
       initScript={initScript}

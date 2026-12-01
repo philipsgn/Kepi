@@ -6,17 +6,20 @@ import { buildStadiumTps3dSceneScript } from './stadium/stadiumTps3dScene';
 
 interface StadiumBannerWebViewProps {
   onExitStadium?: () => void;
+  onRaceFinish?: (rank: number) => void;
+  onProximityChange?: (nearTrack: boolean) => void;
+  commandPayload?: Record<string, any> | null;
 }
 
 /**
- * Sân Vận Động Trống Đồng FIFA WebGL 3D Hợp Nhất 3 Cao Độ (Quyết định 250)
- * - Dùng khung dùng chung WebglTpsBannerShell (0-CDN, SafeWebView + <iframe srcDoc>, 0% cắt cảnh).
- * - Hợp nhất không gian liên hoàn: `locker_tunnel` (Y = 0) ↔ Dốc Đường Hầm FIFA (Y: 0 → 0.8) ↔ `pitch_arena` (Y = 0.8)
- *   VÀ Cầu Thang Bộ VIP 12 Bậc (32.2°, Y: 0 → 3.4) ↔ `trophy_vip` & Hành Lang Kính Skybox đúc hẫng (Y = 3.4).
- * - Giao diện sạch chuẩn TPS 3D: không thanh chuyển phòng, không cắt cảnh fade, chỉ giữ tối đa 1 Context Action Pill.
+ * Sân Vận Động Trống Đồng FIFA WebGL 3D Hợp Nhất 3 Cao Độ (Quyết định 250, 278 & 279)
+ * - Proximity-only Đua Chạy Bộ 6 Làn trên Đường Pitch + Âm thanh Sân Vận Động.
  */
 export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
   onExitStadium,
+  onRaceFinish,
+  onProximityChange,
+  commandPayload,
 }) => {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -54,6 +57,18 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
   var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };
 
+  window.__handleVenueCmd = function(cmd) {
+    if (!cmd) return;
+    if (cmd.type === 'START_PIG_RACE' && typeof startStadiumPigRace === 'function') {
+      startStadiumPigRace(st);
+      cam.yaw = -Math.PI * 0.5;
+      postRN({ type: 'HAPTIC_MEDIUM' });
+    } else if (cmd.type === 'SPRINT_PIG_RACE' && typeof sprintStadiumPigRace === 'function') {
+      sprintStadiumPigRace(st);
+      postRN({ type: 'HAPTIC_LIGHT' });
+    }
+  };
+
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
     onTap: function(sx, sy) {
@@ -74,11 +89,17 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
   });
 
   var lastNow = performance.now();
+  var lastNearTrack = null;
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
       stepStadiumTps(st, dt);
+      var nearTrack = !!(st.pig && (st.pig.y || 0) < 1.5 && st.pig.z >= 42.5);
+      if (nearTrack !== lastNearTrack) {
+        lastNearTrack = nearTrack;
+        postRN({ type: 'STADIUM_PROXIMITY', nearTrack: nearTrack });
+      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -101,7 +122,12 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'EXIT_STADIUM' && onExitStadium) {
+    if (d.type === 'STADIUM_PROXIMITY') {
+      onProximityChange?.(!!d.nearTrack);
+    } else if (d.type === 'STADIUM_RACE_FINISH' && onRaceFinish) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      onRaceFinish(Number(d.rank) || 1);
+    } else if (d.type === 'EXIT_STADIUM' && onExitStadium) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
       exitTimerRef.current = setTimeout(() => onExitStadium(), 120);
@@ -112,9 +138,11 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
     <WebglTpsBannerShell
       title="Sân Vận Động Trống Đồng FIFA WebGL 3D"
       backgroundHex="#2B120C"
+      venueAudioId="stadium"
       wallArtScript={wallArtScript}
       sceneScript={sceneScript}
       initScript={initScript}
+      commandPayload={commandPayload}
       onPayload={handlePayload}
     />
   );

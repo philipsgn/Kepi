@@ -22,7 +22,7 @@ import {
   Wheat,
   Wind,
 } from 'lucide-react-native';
-import { useGamificationStore } from '../../store/gamificationStore';
+import { useGamificationStore, DailyQuestId, getTodayDateKey } from '../../store/gamificationStore';
 import { useAuthStore } from '../../store/authStore';
 import { useTransactionStore } from '../../store/transactionStore';
 import { useTheme } from '../../theme/ThemeContext';
@@ -103,12 +103,90 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
     crossRoadStars,
     crossRoadFoodEarned,
     feedPig,
+    freshMeatStock,
+    dailyQuests,
+    claimDailyQuest,
   } = useGamificationStore();
   const { profile } = useAuthStore();
   const { transactions } = useTransactionStore();
   const { tokens, mode } = useTheme();
   const isPink = mode === 'pink';
   const [feedToast, setFeedToast] = useState<string | null>(null);
+  const [questToast, setQuestToast] = useState<string | null>(null);
+
+  const todayKey = getTodayDateKey();
+  const hasExpenseToday = transactions.some((t) => {
+    if (t.type !== 'EXPENSE' || t.status === 'CANCELLED') return false;
+    const d = new Date(t.created_at || 0);
+    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return k === todayKey;
+  });
+
+  const QUEST_ITEMS: {
+    id: DailyQuestId;
+    title: string;
+    sub: string;
+    done: boolean;
+    targetView?: SubViewType;
+    rewardText: string;
+  }[] = [
+    {
+      id: 'log_expense',
+      title: 'Nhập chi tiêu hôm nay',
+      sub: hasExpenseToday ? 'Đã ghi chi tiêu 1/1' : 'Chụp / ghi 1 khoản chi',
+      done: hasExpenseToday,
+      rewardText: '+4 cám · +1 vé',
+    },
+    {
+      id: 'serve_pho',
+      title: 'Phụ quán bưng phở',
+      sub: `${Math.min(2, dailyQuests.phoServedCount)}/2 tô · Thịt tươi: ${freshMeatStock}/10`,
+      done: dailyQuests.phoServedCount >= 2,
+      targetView: 'pho',
+      rewardText: '+3 cám · +1 vé',
+    },
+    {
+      id: 'buy_meat',
+      title: 'Đi chợ mua thịt cho quán phở',
+      sub: `${Math.min(1, dailyQuests.meatBoughtCount)}/1 lượt · Chợ Bến Thành`,
+      done: dailyQuests.meatBoughtCount >= 1,
+      targetView: 'market',
+      rewardText: '+2 cám',
+    },
+    {
+      id: 'adidas_penalty',
+      title: 'Sút Penalty Adidas',
+      sub: `${Math.min(1, dailyQuests.adidasGoalsCount)}/1 bàn thắng`,
+      done: dailyQuests.adidasGoalsCount >= 1,
+      targetView: 'adidas',
+      rewardText: '+3 cám · +1 vé',
+    },
+    {
+      id: 'stadium_race',
+      title: 'Đua chạy bộ đường Pitch SVĐ',
+      sub: `${Math.min(1, dailyQuests.stadiumRacesCount)}/1 chặng đua`,
+      done: dailyQuests.stadiumRacesCount >= 1,
+      targetView: 'stadium',
+      rewardText: '+4 cám · +1 vé',
+    },
+    {
+      id: 'prayer_wish',
+      title: 'Gửi lời cầu bình an',
+      sub: dailyQuests.prayerDone ? 'Đã gửi nguyện ước 1/1' : 'Chùa hoặc Nhà Thờ Đức Bà',
+      done: dailyQuests.prayerDone,
+      targetView: 'pagoda',
+      rewardText: '+2 cám',
+    },
+  ];
+
+  const handleClaimQuest = (questId: DailyQuestId) => {
+    const res = claimDailyQuest(questId, hasExpenseToday);
+    if (res.ok) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      setQuestToast(`Nhận thưởng +${res.rewardFood} cám${res.rewardTickets ? ` & +${res.rewardTickets} vé` : ''}!`);
+      setTimeout(() => setQuestToast(null), 2600);
+    }
+  };
 
   const todayPinsCount = transactions.filter(
     (t) => t.type === 'EXPENSE' && t.status !== 'CANCELLED' && (Boolean(t.location_name) || (typeof t.lat === 'number' && typeof t.lng === 'number'))
@@ -290,6 +368,54 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
               </View>
             </TouchableOpacity>
           ))}
+        </View>
+      </View>
+
+      {/* NHÓM 3: NHIỆM VỤ HẰNG NGÀY (7 CÔNG TRÌNH ↔ CHI TIÊU THỰC TẾ — QĐ 278) */}
+      <View style={[styles.sectionBox, { backgroundColor: tokens.surface, borderColor: tokens.border, shadowColor: tokens.shadowColor }]}>
+        <Text style={[styles.sectionBoxLabel, { color: tokens.text }]}>Nhiệm vụ hôm nay</Text>
+        {questToast ? (
+          <View style={styles.questToastBox}>
+            <Text style={styles.questToastText}>{questToast}</Text>
+          </View>
+        ) : null}
+        <View style={styles.questList}>
+          {QUEST_ITEMS.map((q) => {
+            const isClaimed = dailyQuests.claimedIds.includes(q.id);
+            return (
+              <View key={q.id} style={[styles.questRow, { borderColor: tokens.border }]}>
+                <View style={styles.questInfo}>
+                  <Text style={styles.questTitle} numberOfLines={1}>{q.title}</Text>
+                  <Text style={styles.questSub} numberOfLines={1}>{q.sub} · {q.rewardText}</Text>
+                </View>
+                {isClaimed ? (
+                  <View style={styles.questDonePill}>
+                    <Text style={styles.questDoneText}>Đã nhận</Text>
+                  </View>
+                ) : q.done ? (
+                  <TouchableOpacity
+                    style={styles.questClaimBtn}
+                    onPress={() => handleClaimQuest(q.id)}
+                    activeOpacity={0.85}
+                  >
+                    <Text style={styles.questClaimText}>Nhận</Text>
+                  </TouchableOpacity>
+                ) : q.targetView ? (
+                  <TouchableOpacity
+                    style={styles.questGoBtn}
+                    onPress={() => handlePressCard(q.targetView!)}
+                    activeOpacity={0.85}
+                  >
+                    <Text style={styles.questGoText}>Đi ngay</Text>
+                  </TouchableOpacity>
+                ) : (
+                  <View style={styles.questPendingPill}>
+                    <Text style={styles.questPendingText}>Chờ ghi</Text>
+                  </View>
+                )}
+              </View>
+            );
+          })}
         </View>
       </View>
 
@@ -687,5 +813,104 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     fontSize: 10,
     color: '#2B8246',
+  },
+  questToastBox: {
+    backgroundColor: '#DCFCE7',
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginBottom: 8,
+  },
+  questToastText: {
+    fontFamily: 'Nunito',
+    fontWeight: '800',
+    fontSize: 12,
+    color: '#166534',
+  },
+  questList: {
+    gap: 7,
+  },
+  questRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#FFFDF7',
+    borderWidth: 2,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    gap: 8,
+  },
+  questInfo: {
+    flex: 1,
+  },
+  questTitle: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontSize: 13,
+    color: '#2B2118',
+  },
+  questSub: {
+    fontFamily: 'Nunito',
+    fontWeight: '700',
+    fontSize: 11,
+    color: '#5A4A3A',
+  },
+  questClaimBtn: {
+    backgroundColor: '#FDE047',
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+  },
+  questClaimText: {
+    fontFamily: 'Nunito',
+    fontWeight: '900',
+    fontSize: 11,
+    color: '#2B2118',
+  },
+  questGoBtn: {
+    backgroundColor: '#DBEAFE',
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  questGoText: {
+    fontFamily: 'Nunito',
+    fontWeight: '800',
+    fontSize: 11,
+    color: '#1E3A8A',
+  },
+  questDonePill: {
+    backgroundColor: '#DCFCE7',
+    borderWidth: 1.5,
+    borderColor: '#166534',
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  questDoneText: {
+    fontFamily: 'Nunito',
+    fontWeight: '800',
+    fontSize: 10,
+    color: '#166534',
+  },
+  questPendingPill: {
+    backgroundColor: '#F3EDE0',
+    borderWidth: 1.5,
+    borderColor: '#8E8475',
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  questPendingText: {
+    fontFamily: 'Nunito',
+    fontWeight: '700',
+    fontSize: 10,
+    color: '#5A4A3A',
   },
 });

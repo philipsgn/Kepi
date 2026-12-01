@@ -286,8 +286,8 @@ function clampCafeWalkPos(st, x, z, floorY) {
   var fy = typeof floorY === 'number' ? floorY : (st.pig.y >= 1.9 ? 3.4 : 0);
   var nx = Math.max(-6.45, Math.min(6.45, x));
   var nz = Math.max(0.55, Math.min(15.65, z));
-  var pad = 0.24;
-  var onStairsPig = st && st.pig && ((st.pig.y || 0) > 0.14 && (st.pig.y || 0) < 3.28 &&
+  var pad = 0.20;
+  var onStairsPig = st && st.pig && ((st.pig.y || 0) > 0.05 && (st.pig.y || 0) < 3.28 &&
     st.pig.x >= -5.45 && st.pig.x <= -2.95 && st.pig.z >= 9.4 && st.pig.z <= 14.5);
   var obs = getCafeObstacles(fy, st.f1Tables, st.f2Tables);
   for (var i = 0; i < obs.length; i++) {
@@ -330,8 +330,10 @@ function routeAroundCafeObstacles(st, startPt, endPt, floorY) {
   var obs = getCafeObstacles(floorY, st.f1Tables, st.f2Tables);
   var out = [];
   var cur = startPt;
+  var pad = 0.20;
+  var needGrid = false;
   for (var iter = 0; iter < 8; iter++) {
-    var hitBox = null, pad = 0.24;
+    var hitBox = null;
     for (var i = 0; i < obs.length; i++) {
       if (segIntersectsBox(cur.x, cur.z, endPt.x, endPt.z, obs[i], pad)) {
         hitBox = obs[i];
@@ -340,38 +342,42 @@ function routeAroundCafeObstacles(st, startPt, endPt, floorY) {
     }
     if (!hitBox) break;
     var cands = [
-      { x: hitBox.minX - 0.38, z: hitBox.minZ - 0.38, y: floorY },
-      { x: hitBox.maxX + 0.38, z: hitBox.minZ - 0.38, y: floorY },
-      { x: hitBox.minX - 0.38, z: hitBox.maxZ + 0.38, y: floorY },
-      { x: hitBox.maxX + 0.38, z: hitBox.maxZ + 0.38, y: floorY }
+      { x: hitBox.minX - 0.28, z: hitBox.minZ - 0.28, y: floorY },
+      { x: hitBox.maxX + 0.28, z: hitBox.minZ - 0.28, y: floorY },
+      { x: hitBox.minX - 0.28, z: hitBox.maxZ + 0.28, y: floorY },
+      { x: hitBox.maxX + 0.28, z: hitBox.maxZ + 0.28, y: floorY }
     ];
     var best = null, bestScore = 99999;
     for (var ci = 0; ci < cands.length; ci++) {
       var cp = cands[ci];
       if (cp.x < -6.45 || cp.x > 6.45 || cp.z < 0.55 || cp.z > 15.65) continue;
-      // Không chọn lại đúng góc đang đứng hoặc góc đã đi qua (chống lặp vòng ping-pong)
-      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.25) continue;
-      var seenCf = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.45;
+      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.20) continue;
+      var seenCf = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.40;
       for (var oic = 0; oic < out.length && !seenCf; oic++) {
-        if (Math.hypot(cp.x - out[oic].x, cp.z - out[oic].z) < 0.45) seenCf = true;
+        if (Math.hypot(cp.x - out[oic].x, cp.z - out[oic].z) < 0.40) seenCf = true;
       }
       if (seenCf) continue;
       var blockedFirst = false;
       for (var j = 0; j < obs.length; j++) {
-        if (segIntersectsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.16)) {
+        if (segIntersectsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.14)) {
           blockedFirst = true;
           break;
         }
       }
       if (blockedFirst) continue;
-      // Ưu tiên góc vượt thoát hoàn toàn khỏi hitBox (không cắt xuyên lại qua lỗ cầu thang/bàn)
       var stillHits = segIntersectsBox(cp.x, cp.z, endPt.x, endPt.z, hitBox, pad) ? 40 : 0;
       var len = stillHits + Math.hypot(cp.x - cur.x, cp.z - cur.z) + Math.hypot(endPt.x - cp.x, endPt.z - cp.z);
       if (len < bestScore) { bestScore = len; best = cp; }
     }
-    if (!best) break;
+    if (!best) { needGrid = true; break; }
     out.push(best);
     cur = best;
+  }
+  for (var fi = 0; fi < obs.length && !needGrid; fi++) {
+    if (segIntersectsBox(cur.x, cur.z, endPt.x, endPt.z, obs[fi], pad)) needGrid = true;
+  }
+  if (needGrid && typeof findGridFloorPath === 'function') {
+    return findGridFloorPath({ minX: -6.45, maxX: 6.45, minZ: 0.55, maxZ: 15.65 }, obs, startPt, endPt, floorY, pad, 0.38);
   }
   out.push(endPt);
   return out;

@@ -430,6 +430,10 @@ function planPagodaRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
   p.seated = false;
   p.chanting = false;
   p.eating = false;
+  if (!pendingAction) {
+    var clPg = clampPagodaWalkPos(st, tx, tz, targetFloorY || 0);
+    tx = clPg.x; tz = clPg.z;
+  }
 
   if (typeof planNavGraphRealtimePath === 'function') {
     planNavGraphRealtimePath(PAGODA_NAV_GRAPH, st, tx, targetFloorY, tz, {

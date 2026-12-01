@@ -1,18 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { ArrowLeft } from 'lucide-react-native';
 import { PagodaTempleBannerWebView } from './PagodaTempleBannerWebView';
+import { PrayerWishOverlay } from './PrayerWishOverlay';
 
 interface PagodaTempleViewProps {
   onBack: () => void;
 }
 
 /**
- * Màn Hình Toàn Màn Hình Ngôi Chùa Việt Nam Cổ Kính 2 Tầng (640×560 — Quyết định 220)
- * - Mở tràn màn hình 100%, chỉ có nút tròn [←] góc trên trái & Cổng Tam Quan đáy sân ra phố Khám phá.
+ * Màn Hình Toàn Màn Hình Ngôi Chùa Việt Nam Cổ Kính 2 Tầng (640×560 — Quyết định 220 & 279)
  */
 export const PagodaTempleView: React.FC<PagodaTempleViewProps> = ({ onBack }) => {
+  const [nearPrayer, setNearPrayer] = useState(false);
+
   const handleBack = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     onBack();
@@ -20,7 +22,8 @@ export const PagodaTempleView: React.FC<PagodaTempleViewProps> = ({ onBack }) =>
 
   return (
     <View style={styles.fullscreenContainer}>
-      <PagodaTempleBannerWebView active={true} onExitToHub={handleBack} />
+      <PagodaTempleBannerWebView active={true} onExitToHub={handleBack} onProximityChange={setNearPrayer} />
+      <PrayerWishOverlay venue="pagoda" nearPrayerSpot={nearPrayer} />
 
       <TouchableOpacity
         style={styles.floatingBackBtn}

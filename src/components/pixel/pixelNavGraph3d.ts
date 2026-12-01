@@ -168,22 +168,40 @@ function segBlockedByDividerWalls(graph, ax, az, bx, bz, floorY) {
   return false;
 }
 
+function navSegIntersectsBox(ax, az, bx, bz, nb, pad) {
+  var minX = nb.x1 - pad, maxX = nb.x2 + pad;
+  var minZ = nb.z1 - pad, maxZ = nb.z2 + pad;
+  var t0 = 0, t1 = 1, dx = bx - ax, dz = bz - az;
+  var p = [-dx, dx, -dz, dz];
+  var q = [ax - minX, maxX - ax, az - minZ, maxZ - az];
+  for (var i = 0; i < 4; i++) {
+    if (Math.abs(p[i]) < 1e-6) {
+      if (q[i] < 0) return false;
+    } else {
+      var r = q[i] / p[i];
+      if (p[i] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+      else { if (r < t0) return false; if (r < t1) t1 = r; }
+    }
+  }
+  return t0 < t1;
+}
+
 function isDirectFloorPathClear(graph, ax, ay, az, bx, by, bz) {
   if (Math.abs((ay || 0) - (by || 0)) > 0.22) return false;
   if (segBlockedByDividerWalls(graph, ax, az, bx, bz, ay || 0)) return false;
   var samples = [0.15, 0.30, 0.45, 0.55, 0.70, 0.85];
   var boxes = graph && graph.navBoxes;
+  if (boxes && boxes.length) {
+    for (var bsi = 0; bsi < boxes.length; bsi++) {
+      var bnb = boxes[bsi];
+      if (typeof bnb.minY === 'number' && ((ay || 0) < bnb.minY - 0.2 || (ay || 0) > (bnb.maxY || 99))) continue;
+      if (navSegIntersectsBox(ax, az, bx, bz, bnb, 0.22)) return false;
+    }
+  }
   for (var i = 0; i < samples.length; i++) {
     var u = samples[i];
     var sx = ax + (bx - ax) * u, sz = az + (bz - az) * u;
     if (!isPointCoveredByNavZones(graph, sx, sz, ay || 0)) return false;
-    if (boxes && boxes.length) {
-      for (var bi = 0; bi < boxes.length; bi++) {
-        var nb = boxes[bi];
-        if (typeof nb.minY === 'number' && ((ay || 0) < nb.minY - 0.2 || (ay || 0) > (nb.maxY || 99))) continue;
-        if (sx >= nb.x1 && sx <= nb.x2 && sz >= nb.z1 && sz <= nb.z2) return false;
-      }
-    }
   }
   return true;
 }
@@ -225,6 +243,23 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
     tx = Math.max(destZone.minX + 0.34, Math.min(destZone.maxX - 0.34, tx));
     tz = Math.max(destZone.minZ + 0.34, Math.min(destZone.maxZ - 0.34, tz));
     targetFloorY = destZone.floorY;
+  }
+  if (p.pendingSeatId < 0 && graph && graph.navBoxes && graph.navBoxes.length) {
+    var floorBoxes = [];
+    for (var nbi = 0; nbi < graph.navBoxes.length; nbi++) {
+      var nb = graph.navBoxes[nbi];
+      if (typeof nb.minY === 'number' && (targetFloorY < nb.minY - 0.2 || targetFloorY > (nb.maxY || 99))) continue;
+      floorBoxes.push(nb);
+    }
+    if (floorBoxes.length) {
+      var snappedPt = pushPointOutOfBoxes(tx, tz, floorBoxes, 0.36);
+      tx = snappedPt.x;
+      tz = snappedPt.z;
+      if (destZone) {
+        tx = Math.max(destZone.minX + 0.34, Math.min(destZone.maxX - 0.34, tx));
+        tz = Math.max(destZone.minZ + 0.34, Math.min(destZone.maxZ - 0.34, tz));
+      }
+    }
   }
 
   var srcZone = findNavZoneAt(graph, p.x, p.z, p.y || 0, destZone ? destZone.id : null);
@@ -343,8 +378,8 @@ function slidePigStep(p, wx, wz, speed, dt, clampFn) {
     var dZ = Math.hypot(wx - tryZ.x, wz - tryZ.z);
     var mX = Math.hypot(tryX.x - p.x, tryX.z - p.z);
     var mZ = Math.hypot(tryZ.x - p.x, tryZ.z - p.z);
-    if (mX > bestMoved * 1.15 && dX < dist) { best = tryX; bestMoved = mX; }
-    if (mZ > bestMoved * 1.15 && dZ < dist && dZ <= dX) { best = tryZ; bestMoved = mZ; }
+    if (mX > bestMoved * 1.15 && dX < dist - 0.01) { best = tryX; bestMoved = mX; }
+    if (mZ > bestMoved * 1.15 && dZ < dist - 0.01 && dZ <= dX) { best = tryZ; bestMoved = mZ; }
   }
 
   var stepYaw = (bestMoved > 0.004) ? Math.atan2(best.x - p.x, best.z - p.z) : Math.atan2(dx, dz);
@@ -410,6 +445,129 @@ function pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, defaultFloorY, 
     };
   }
   return bestHit;
+}
+
+/* ==================== 6. TÌM ĐƯỜNG A* LƯỚI 0.40M + STRING-PULLING (QĐ 280) ==================== */
+function findGridFloorPath(bounds, obstacles, startPt, endPt, floorY, padArg, stepArg) {
+  var fy = typeof floorY === 'number' ? floorY : 0;
+  var pad = typeof padArg === 'number' ? padArg : 0.22;
+  var step = typeof stepArg === 'number' ? stepArg : 0.40;
+  var normObs = [];
+  if (obstacles && obstacles.length) {
+    for (var oi = 0; oi < obstacles.length; oi++) {
+      var o = obstacles[oi];
+      normObs.push({
+        x1: typeof o.x1 === 'number' ? o.x1 : o.minX,
+        z1: typeof o.z1 === 'number' ? o.z1 : o.minZ,
+        x2: typeof o.x2 === 'number' ? o.x2 : o.maxX,
+        z2: typeof o.z2 === 'number' ? o.z2 : o.maxZ
+      });
+    }
+  }
+  function isClearLine(ax, az, bx, bz) {
+    for (var bi = 0; bi < normObs.length; bi++) {
+      if (navSegIntersectsBox(ax, az, bx, bz, normObs[bi], pad)) return false;
+    }
+    return true;
+  }
+  if (isClearLine(startPt.x, startPt.z, endPt.x, endPt.z)) {
+    return [{ x: endPt.x, z: endPt.z, y: fy }];
+  }
+
+  var cols = Math.max(2, Math.floor((bounds.maxX - bounds.minX) / step) + 1);
+  var rows = Math.max(2, Math.floor((bounds.maxZ - bounds.minZ) / step) + 1);
+  function cellWalkable(c, r) {
+    if (c < 0 || c >= cols || r < 0 || r >= rows) return false;
+    var wx = bounds.minX + c * step, wz = bounds.minZ + r * step;
+    for (var bi = 0; bi < normObs.length; bi++) {
+      var b = normObs[bi];
+      if (wx >= b.x1 - pad && wx <= b.x2 + pad && wz >= b.z1 - pad && wz <= b.z2 + pad) return false;
+    }
+    return true;
+  }
+  function nearestCell(px, pz) {
+    var bc = Math.max(0, Math.min(cols - 1, Math.round((px - bounds.minX) / step)));
+    var br = Math.max(0, Math.min(rows - 1, Math.round((pz - bounds.minZ) / step)));
+    if (cellWalkable(bc, br)) return { c: bc, r: br };
+    for (var rad = 1; rad <= 5; rad++) {
+      var best = null, bestD = 999999;
+      for (var dr = -rad; dr <= rad; dr++) {
+        for (var dc = -rad; dc <= rad; dc++) {
+          var nc = bc + dc, nr = br + dr;
+          if (!cellWalkable(nc, nr)) continue;
+          var d = Math.hypot((bounds.minX + nc * step) - px, (bounds.minZ + nr * step) - pz);
+          if (d < bestD) { bestD = d; best = { c: nc, r: nr }; }
+        }
+      }
+      if (best) return best;
+    }
+    return { c: bc, r: br };
+  }
+
+  var sc = nearestCell(startPt.x, startPt.z);
+  var ec = nearestCell(endPt.x, endPt.z);
+  var startK = sc.r * cols + sc.c, goalK = ec.r * cols + ec.c;
+  var gScore = {}, fScore = {}, cameFrom = {}, closed = {};
+  gScore[startK] = 0;
+  fScore[startK] = Math.hypot(ec.c - sc.c, ec.r - sc.r);
+  var open = [startK];
+  var dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]];
+  var found = false, exp = 0;
+
+  while (open.length > 0 && exp < 2500) {
+    exp++;
+    var bestIdx = 0;
+    for (var i = 1; i < open.length; i++) {
+      if ((fScore[open[i]] || 999999) < (fScore[open[bestIdx]] || 999999)) bestIdx = i;
+    }
+    var curK = open.splice(bestIdx, 1)[0];
+    if (curK === goalK) { found = true; break; }
+    closed[curK] = true;
+    var cr = Math.floor(curK / cols), cc = curK % cols;
+    for (var di = 0; di < dirs.length; di++) {
+      var nc2 = cc + dirs[di][0], nr2 = cr + dirs[di][1];
+      var nk = nr2 * cols + nc2;
+      if (closed[nk] || !cellWalkable(nc2, nr2)) continue;
+      if (dirs[di][0] !== 0 && dirs[di][1] !== 0) {
+        if (!cellWalkable(cc + dirs[di][0], cr) || !cellWalkable(cc, cr + dirs[di][1])) continue;
+      }
+      var tg = gScore[curK] + dirs[di][2];
+      if (typeof gScore[nk] !== 'number' || tg < gScore[nk]) {
+        cameFrom[nk] = curK;
+        gScore[nk] = tg;
+        fScore[nk] = tg + Math.hypot(ec.c - nc2, ec.r - nr2);
+        if (open.indexOf(nk) < 0) open.push(nk);
+      }
+    }
+  }
+
+  if (!found) return [{ x: endPt.x, z: endPt.z, y: fy }];
+
+  var raw = [];
+  var tk = goalK;
+  while (typeof tk === 'number' && tk !== startK) {
+    var tr = Math.floor(tk / cols), tc = tk % cols;
+    raw.push({ x: Math.round((bounds.minX + tc * step) * 100) / 100, z: Math.round((bounds.minZ + tr * step) * 100) / 100, y: fy });
+    tk = cameFrom[tk];
+  }
+  raw.reverse();
+  if (raw.length > 0) raw[raw.length - 1] = { x: endPt.x, z: endPt.z, y: fy };
+  else raw.push({ x: endPt.x, z: endPt.z, y: fy });
+
+  // String-pulling: rút gọn đường đi thành các đoạn thẳng mượt né sát góc vật cản
+  var smooth = [];
+  var anchor = { x: startPt.x, z: startPt.z };
+  var idx = 0;
+  while (idx < raw.length) {
+    var far = idx;
+    for (var j = raw.length - 1; j > idx; j--) {
+      if (isClearLine(anchor.x, anchor.z, raw[j].x, raw[j].z)) { far = j; break; }
+    }
+    smooth.push(raw[far]);
+    anchor = raw[far];
+    idx = far + 1;
+  }
+  return smooth;
 }
 `;
 }

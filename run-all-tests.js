@@ -2439,7 +2439,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
 
   // 4. Kiểm tra ChatView tích hợp Heo AI local-first (bỏ Squad khỏi ChatView từ QĐ 185)
   const chatViewCode = fs.readFileSync(path.join(__dirname, 'src/components/views/ChatView.tsx'), 'utf8');
-  assert.ok(chatViewCode.includes('CafeChatBannerWebView') || chatViewCode.includes('SquadLocketView'), 'ChatView must run local-first Coach or Squad view');
+  assert.ok(chatViewCode.includes('CafeTpsView') || chatViewCode.includes('CafeChatBannerWebView') || chatViewCode.includes('SquadLocketView'), 'ChatView must run local-first Coach or Squad view');
 
   console.log('✅ Test 50 Passed: Squad Room & Locket Feed Privacy Engine verified cleanly');
 }
@@ -3874,7 +3874,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(chatViewCode.includes("const isHeocon = true;") || chatViewCode.includes("const isHeocon = mode === 'heocon' || !mode;"), 'ChatView must support Neo-Brutalist isHeocon mode');
   assert.ok(chatViewCode.includes("screenBg = isHeocon ? '#F6EEDC' :") || chatViewCode.includes("screenBg = tokens.bg"), 'ChatView must support theme background');
   assert.ok(chatViewCode.includes('‹ Quay lại Hub') || chatViewCode.includes('‹ Giải trí') || chatViewCode.includes('hubBackButton'), 'ChatView must feature Neo-Brutalist back button in Coach chat');
-  assert.ok(chatViewCode.includes('CafeChatBannerWebView') || chatViewCode.includes('SquadLocketView'), 'ChatView must run local-first Coach or Squad subview');
+  assert.ok(chatViewCode.includes('CafeTpsView') || chatViewCode.includes('CafeChatBannerWebView') || chatViewCode.includes('SquadLocketView'), 'ChatView must run local-first Coach or Squad subview');
 
   // 3. Independent Neo-Brutalist Chat Components
   assert.ok(coachBubbleCode.includes('const isHeocon = true;'), 'CoachMessageBubble must always use Neo-Brutalist styling');
@@ -3941,7 +3941,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(hubCode.includes('Bản Đồ Chi Tiêu') || hubCode.includes('Hộ Chiếu Quán Quen') || hubCode.includes('Quán Quen'), 'Hub must feature Quán Quen check-in card');
 
   // 2. Chat Local-first Heo AI + Cafe Banner (PLAN 17)
-  assert.ok(chatViewCode.includes('CafeChatBannerWebView') && chatViewCode.includes('Heo-Coach'), 'ChatView must provide Heo-Coach local-first chat with CafeChatBannerWebView');
+  assert.ok((chatViewCode.includes('CafeTpsView') || chatViewCode.includes('CafeChatBannerWebView')) && chatViewCode.includes('Heo-Coach'), 'ChatView must provide Heo-Coach local-first chat with Cafe');
 
   // 3. Flappy Pig 176x224 Portrait Aspect Ratio & Sharp Pixel Rendering (Hình 1 Alignment)
   assert.ok(flyCode.includes('aspect-ratio: 176 / 224') || flyCode.includes('FH=310') || flyCode.includes('FH=312'), 'PigFlightGameView must enforce portrait aspect ratio');
@@ -4856,7 +4856,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(squadLocketCode.includes('Baloo2_800ExtraBold') && squadLocketCode.includes('Nunito'), 'SquadLocketView must use Baloo 2 and Nunito fonts');
   assert.ok(squadLocketCode.includes('feedPhotoWrap') && squadLocketCode.includes('feedPhoto') && squadLocketCode.includes('aspectRatio: 1'), 'SquadLocketView must support square 1:1 Locket photo feed');
   assert.ok(squadLocketCode.includes('feedAmountBadge') && squadLocketCode.includes('#FFE58A'), 'SquadLocketView must use ink pill badge with gold price');
-  assert.ok(chatViewCode.includes('CafeChatBannerWebView') || chatViewCode.includes("activeTab === 'FRIENDS'"), 'ChatView must run local-first Heo AI Cafe banner or Friends tab');
+  assert.ok(chatViewCode.includes('CafeTpsView') || chatViewCode.includes('CafeChatBannerWebView') || chatViewCode.includes("activeTab === 'FRIENDS'"), 'ChatView must run local-first Heo AI Cafe or Friends tab');
 
   // 4. Luồng dữ liệu 2 chiều giữa 5 Tab:
   // - Ghi chi tiêu (Tab 2, Tab 0, Tab 3) tặng vé chơi game
@@ -5685,7 +5685,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
     (cafeBannerCode.includes('width="144" height="96"') || cafeBannerCode.includes('width="180" height="120"')) &&
       cafeBannerCode.includes('bubbleMe') &&
       cafeBannerCode.includes('bubbleAi') &&
-      chatViewCode.includes('CafeChatBannerWebView') &&
+      (chatViewCode.includes('CafeTpsView') || chatViewCode.includes('CafeChatBannerWebView')) &&
       chatViewCode.includes('FlatList') &&
       !chatViewCode.includes('SquadLocketView'),
     'ChatView must integrate CafeChatBannerWebView with floating bubbles and scrollable FlatList, with zero Squad'
@@ -6605,7 +6605,8 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
     funCode.includes('onEnterCafe') &&
       (hubCode.includes("onEnterCafe={() => handlePressCard('chat')}") ||
         hubCode.includes("onEnterCafe={() => handlePressCard('cafe_tps')}")) &&
-      chatViewCode.includes("onExitToHub={() => setActiveSubView('hub')}") &&
+      (chatViewCode.includes("onBack={() => setActiveSubView('hub')}") ||
+        chatViewCode.includes("onExitToHub={() => setActiveSubView('hub')}")) &&
       openRoomCode.includes('userTriggered') &&
       decisionsCode.includes('203') &&
       chatDocCode.includes('55,296 px²'),
@@ -11700,4 +11701,284 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 209 Passed: East-Bank Bridge ↔ Thu Thiem Park Flush Connection & Landscaping QĐ 276 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 209 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (209/209)!');
+// ---------------------------------------------------------------------------
+// Test 210: QĐ 277 — 7/7 Venues Flat-Plane Movement, Obstacle Snap & Stadium Stand Anti-Loop/Anti-Clip
+// ---------------------------------------------------------------------------
+{
+  const navSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8');
+  const stadSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+  const cathSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cathedral', 'cathedralTps3dScene.ts'), 'utf8');
+  const mktSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'market', 'marketTps3dScene.ts'), 'utf8');
+  const pagSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pagoda', 'pagodaTps3dScene.ts'), 'utf8');
+  const phoSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pho', 'phoTps3dScene.ts'), 'utf8');
+  const cafeSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cafe', 'cafeTps3dScene.ts'), 'utf8');
+  const adiSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'adidas', 'adidasTps3dScene.ts'), 'utf8');
+
+  const extractRaw210 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+
+  // 1) Shared pixelNavGraph3d: navSegIntersectsBox + floor-tap snap out of navBoxes
+  const navCode = extractRaw210(navSrc);
+  const navApi = new Function(navCode + `
+    return { isDirectFloorPathClear: isDirectFloorPathClear, planNavGraphRealtimePath: planNavGraphRealtimePath, navSegIntersectsBox: navSegIntersectsBox };
+  `)();
+  const testGraph = {
+    zones: [{ id: 'z1', minX: -5, maxX: 5, minZ: 0, maxZ: 10, floorY: 0 }],
+    navBoxes: [{ x1: 1.85, z1: 1.15, x2: 2.35, z2: 1.65, minY: -0.2, maxY: 2.0 }],
+    edges: []
+  };
+  assert.strictEqual(navApi.isDirectFloorPathClear(testGraph, 0, 0, 1.4, 4.2, 0, 1.4), false, 'navSegIntersectsBox must catch small obstacle between sample points');
+  const snapSt = { pig: { x: 0, y: 0, z: 1.4, seated: false, seatChairId: -1, pendingSeatId: -1, waypoints: [] } };
+  navApi.planNavGraphRealtimePath(testGraph, snapSt, 2.1, 0, 1.4, {});
+  const snappedEnd = snapSt.pig.waypoints[snapSt.pig.waypoints.length - 1];
+  assert.ok(snappedEnd.x < 1.85 || snappedEnd.x > 2.35 || snappedEnd.z < 1.15 || snappedEnd.z > 1.65, 'planNavGraphRealtimePath must snap floor tap out of navBoxes');
+
+  // 2) Stadium: same-stand same-aisle row change (no corridor round-trip) + concrete riser clamp + floor snap
+  const stadCode = extractRaw210(stadSrc);
+  const stadApi = new Function(navCode + '\n' + stadCode + `
+    return {
+      planStadiumRealtimePath: planStadiumRealtimePath,
+      clampStadiumWalkPos: clampStadiumWalkPos,
+      getStadiumSurfaceY: getStadiumSurfaceY,
+      STADIUM_NAV_GRAPH: STADIUM_NAV_GRAPH
+    };
+  `)();
+  const stStad = { pig: { x: 10, y: 3.92, z: 35.0, seated: false, seatChairId: -1, pendingSeatId: -1, waypoints: [] }, stools: [] };
+  stadApi.planStadiumRealtimePath(stStad, 10, 4.96, 30.6, { seatChairId: 0 });
+  const hasCorridorDetour = stStad.pig.waypoints.some((w) => w.z < 29.0);
+  assert.strictEqual(hasCorridorDetour, false, 'Same-stand same-aisle row change must go straight up/down yellow aisle stair without descending to z=27.4 corridor');
+  assert.ok(stStad.pig.waypoints.some((w) => Math.abs(w.x - 5.0) < 0.1), 'Same-stand row change must use yellow aisle x=5');
+
+  const riserClamp = stadApi.clampStadiumWalkPos({ pig: { seated: false, pendingSeatId: -1 } }, 10, 36.2, 3.92);
+  assert.ok(Math.abs(riserClamp.z - 35.56) <= 0.15 || Math.abs(riserClamp.z - 37.76) <= 0.15, 'Walking across concrete riser between South rows must clamp into nearest legroom lane, got z=' + riserClamp.z);
+
+  const stFloor = { pig: { x: 0, y: 3.4, z: 27.4, seated: false, seatChairId: -1, pendingSeatId: -1, waypoints: [] }, stools: [] };
+  stadApi.planStadiumRealtimePath(stFloor, 10, 3.92, 35.0, {});
+  const floorEnd = stFloor.pig.waypoints[stFloor.pig.waypoints.length - 1];
+  assert.ok(Math.abs(floorEnd.z - 35.56) < 0.05, 'Floor tap on South stand seat row must snap cleanly to legroom 35.56, got ' + floorEnd.z);
+
+  // 3) Cathedral: small obstacle detour (Holy Water font at 2.1, 1.4) + navBoxes present
+  const cathCode = extractRaw210(cathSrc);
+  const cathApi = new Function(navCode + '\n' + cathCode + `
+    return { planCathedralRealtimePath: planCathedralRealtimePath, CATHEDRAL_NAV_GRAPH: CATHEDRAL_NAV_GRAPH };
+  `)();
+  assert.ok(Array.isArray(cathApi.CATHEDRAL_NAV_GRAPH.navBoxes) && cathApi.CATHEDRAL_NAV_GRAPH.navBoxes.length >= 7, 'Cathedral must define navBoxes');
+  const stCath = { pig: { x: 0.5, y: 0, z: 1.4, seated: false, seatChairId: -1, pendingSeatId: -1, waypoints: [] } };
+  cathApi.planCathedralRealtimePath(stCath, 3.5, 0, 1.4, null, {});
+  assert.ok(stCath.pig.waypoints.length >= 2, 'Cathedral path across Holy Water font (2.1, 1.4) must insert detour waypoint');
+
+  // 4) Market anti-ping-pong + Pagoda/Pho/Cafe/Adidas floor snap sanity
+  assert.ok(mktSrc.includes('seenMk'), 'Market routeAroundMarketObstacles must include anti-ping-pong seenMk guard');
+  assert.ok(pagSrc.includes('clampPagodaWalkPos(st, tx, tz, targetFloorY || 0)'), 'Pagoda planPagodaRealtimePath must snap floor targets');
+  assert.ok(phoSrc.includes('pushPointOutOfBoxes(tx, tz, PHO_TABLE_BOXES'), 'Pho planPhoRealtimePath must snap floor targets');
+  assert.ok(cafeSrc.includes('clampCafeWalkPos(st, tx, tz, targetFloorY)'), 'Cafe planCafeRealtimePath must snap floor targets');
+  assert.ok(adiSrc.includes('getAdidasObstacles(fyTarget)'), 'Adidas planAdidasRealtimePath must snap floor targets');
+
+  console.log('✅ Test 210 Passed: 7/7 Venues Flat-Plane Movement, Obstacle Snap & Stadium Stand Anti-Loop/Anti-Clip QĐ 277 verified cleanly!');
+}
+
+// ---------------------------------------------------------------------------
+// Test 211: QĐ 278 — 7/7 Venues Daily Quest Ecosystem, Pho<->Market Meat Supply, Prayers UI & 6-Lane Pig Race
+// ---------------------------------------------------------------------------
+{
+  const gStoreSrc = fs.readFileSync(path.join(__dirname, 'src', 'store', 'gamificationStore.ts'), 'utf8');
+  const hubSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PixelHubDashboard.tsx'), 'utf8');
+  const phoViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PhoRestaurantView.tsx'), 'utf8');
+  const mktViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'BenThanhMarketView.tsx'), 'utf8');
+  const adiViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'AdidasStoreView.tsx'), 'utf8');
+  const cafeViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'CafeTpsView.tsx'), 'utf8');
+  const pagViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PagodaTempleView.tsx'), 'utf8');
+  const cathViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'NotreDameCathedralView.tsx'), 'utf8');
+  const prayerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PrayerWishOverlay.tsx'), 'utf8');
+  const stadViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'StadiumView.tsx'), 'utf8');
+  const navSrc211 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8');
+  const stadSrc211 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+
+  assert.ok(gStoreSrc.includes('freshMeatStock') && gStoreSrc.includes('consumeFreshMeat') && gStoreSrc.includes('restockFreshMeat'), 'gamificationStore must manage Pho<->Market freshMeatStock');
+  assert.ok(gStoreSrc.includes('addPrayer') && gStoreSrc.includes('claimDailyQuest'), 'gamificationStore must manage prayers & dailyQuests');
+  assert.ok(hubSrc.includes('Nhiệm vụ hôm nay') && hubSrc.includes('hasExpenseToday') && hubSrc.includes('claimDailyQuest'), 'PixelHubDashboard must render Daily Quests alongside expense logging');
+  assert.ok(phoViewSrc.includes('ACCEPT_PHO_ORDER') && phoViewSrc.includes('DELIVER_PHO_ORDER') && phoViewSrc.includes('onGoToMarket'), 'PhoRestaurantView must support serving pho & jumping to Market when out of meat');
+  assert.ok(mktViewSrc.includes('restockFreshMeat') && mktViewSrc.includes('Mua thịt cho Phở'), 'BenThanhMarketView must support buying fresh meat for Pho');
+  assert.ok(adiViewSrc.includes('PENALTY_KICK') && adiViewSrc.includes('adidasGoalsCount'), 'AdidasStoreView must support Penalty Kick daily quest');
+  assert.ok(cafeViewSrc.includes('Gặp Heo AI') && cafeViewSrc.includes('onOpenChat'), 'CafeTpsView must expose quick AI Best Friend chat button');
+  assert.ok(pagViewSrc.includes('PrayerWishOverlay') && cathViewSrc.includes('PrayerWishOverlay') && prayerSrc.includes('addPrayer'), 'Pagoda & Cathedral must render PrayerWishOverlay UI');
+  assert.ok(stadViewSrc.includes('START_PIG_RACE') && stadViewSrc.includes('SPRINT_PIG_RACE'), 'StadiumView must support 6-lane Pig Race controls');
+
+  const extractRaw211 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const raceApi = new Function(extractRaw211(navSrc211) + '\n' + extractRaw211(stadSrc211) + `
+    var st = createStadiumTpsState();
+    startStadiumPigRace(st);
+    var initRunners = st.pigRace.runners.length;
+    for (var i = 0; i < 30; i++) {
+      sprintStadiumPigRace(st);
+      stepStadiumTps(st, 0.05);
+      if (st.pigRace.finished) break;
+    }
+    return {
+      initRunners: initRunners,
+      finished: st.pigRace.finished,
+      rank: st.pigRace.rank,
+      pigX: st.pig.x
+    };
+  `)();
+
+  assert.strictEqual(raceApi.initRunners, 5, 'Stadium 6-lane Pig Race must spawn 5 rival pigs alongside user Pig');
+  assert.strictEqual(raceApi.finished, true, 'User Pig sprinting on Stadium pitch track must finish race cleanly');
+  assert.ok(raceApi.rank >= 1 && raceApi.rank <= 6, 'Race finish rank must be between 1 and 6, got ' + raceApi.rank);
+
+  console.log('✅ Test 211 Passed: 7/7 Venues Daily Quest Ecosystem, Pho<->Market Meat Supply, Prayers UI & 6-Lane Pig Race QĐ 278 verified cleanly!');
+}
+
+// ---------------------------------------------------------------------------
+// Test 212: QĐ 279 — Proximity-Only UI, Pho Tables 1..6 + 25s KPI, No Old 2D Cafe in ChatView & 7-Venue GitHub Audio
+// ---------------------------------------------------------------------------
+{
+  const audioSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelVenueAudioEngine.ts'), 'utf8');
+  const shellSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'WebglTpsBannerShell.tsx'), 'utf8');
+  const chatSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'ChatView.tsx'), 'utf8');
+  const phoSceneSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pho', 'phoTps3dScene.ts'), 'utf8');
+  const phoBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PhoRestaurantBannerWebView.tsx'), 'utf8');
+  const cafeBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'CafeTpsBannerWebView.tsx'), 'utf8');
+  const adiBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'AdidasStoreBannerWebView.tsx'), 'utf8');
+  const stadBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'StadiumBannerWebView.tsx'), 'utf8');
+  const mktBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'BenThanhMarketBannerWebView.tsx'), 'utf8');
+  const pagBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PagodaTempleBannerWebView.tsx'), 'utf8');
+  const cathBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'NotreDameCathedralBannerWebView.tsx'), 'utf8');
+
+  // 1) Shared 7-venue audio engine + GitHub Pages / iOS Safari autoplay unlock
+  for (const vid of ['pho', 'cafe', 'market', 'adidas', 'pagoda', 'cathedral', 'stadium']) {
+    assert.ok(audioSrc.includes(`'${vid}'`), 'Audio engine must support venue profile: ' + vid);
+  }
+  assert.ok(audioSrc.includes('primeWebkitAudio') && audioSrc.includes("touchstart") && audioSrc.includes("pointerdown"), 'Audio engine must prime WebKit & unlock on touchstart/pointerdown');
+  assert.ok(shellSrc.includes('allow="autoplay"') && shellSrc.includes('mediaPlaybackRequiresUserAction={false}'), 'WebglTpsBannerShell must enable autoplay on iframe & SafeWebView');
+
+  // 2) Old 2D Cafe banner removed from ChatView
+  assert.ok(!chatSrc.includes('<CafeChatBannerWebView'), 'ChatView must NOT render old 2D CafeChatBannerWebView');
+
+  // 3) All 7 banners wire venueAudioId & PROXIMITY events
+  assert.ok(phoBannerSrc.includes('venueAudioId="pho"') && phoBannerSrc.includes('PHO_PROXIMITY'), 'Pho must wire audio & proximity');
+  assert.ok(cafeBannerSrc.includes('venueAudioId="cafe"') && cafeBannerSrc.includes('CAFE_PROXIMITY'), 'Cafe must wire audio & proximity');
+  assert.ok(adiBannerSrc.includes('venueAudioId="adidas"') && adiBannerSrc.includes('ADIDAS_PROXIMITY'), 'Adidas must wire audio & proximity');
+  assert.ok(stadBannerSrc.includes('venueAudioId="stadium"') && stadBannerSrc.includes('STADIUM_PROXIMITY'), 'Stadium must wire audio & proximity');
+  assert.ok(mktBannerSrc.includes('venueAudioId="market"') && mktBannerSrc.includes('MARKET_PROXIMITY'), 'Market must wire audio & proximity');
+  assert.ok(pagBannerSrc.includes('venueAudioId="pagoda"') && pagBannerSrc.includes('PAGODA_PROXIMITY'), 'Pagoda must wire audio & proximity');
+  assert.ok(cathBannerSrc.includes('venueAudioId="cathedral"') && cathBannerSrc.includes('CATHEDRAL_PROXIMITY'), 'Cathedral must wire audio & proximity');
+
+  // 4) Pho Tables 1..6 + 25s KPI + Proximity simulation
+  const extractRaw212 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const phoApi = new Function(extractRaw212(phoSceneSrc) + `
+    var w = createPhoTpsWorld();
+    w.pig.x = 0.0; w.pig.z = 3.0;
+    var farProx = getPhoProximity(w);
+    w.pig.x = 0.0; w.pig.z = 9.0;
+    var kitProx = getPhoProximity(w);
+    var ord = acceptPhoOrder(w, 4);
+    var wrongDeliver = deliverPhoOrder(w);
+    w.pig.x = 3.0; w.pig.z = 5.4;
+    var tblProx = getPhoProximity(w);
+    var okDeliver = deliverPhoOrder(w);
+    var ord2 = acceptPhoOrder(w, 2);
+    stepPhoTpsWorld(w, 26.0);
+    return {
+      tablesCount: PHO_DINING_TABLES.length,
+      farProx: farProx,
+      kitKind: kitProx && kitProx.kind,
+      ordTable: ord && ord.tableId,
+      ordTime: ord && ord.maxTime,
+      wrongDeliver: wrongDeliver,
+      tblKind: tblProx && tblProx.kind,
+      tblId: tblProx && tblProx.tableId,
+      okDeliver: okDeliver,
+      kpiCompleted: w.kpiCompleted,
+      expiredOrder: w.activeOrder
+    };
+  `)();
+
+  assert.strictEqual(phoApi.tablesCount, 6, 'Pho must have 6 numbered tables');
+  assert.strictEqual(phoApi.farProx, null, 'Pho proximity must be null when away from kitchen');
+  assert.strictEqual(phoApi.kitKind, 'kitchen', 'Pho proximity must detect kitchen when Pig is near counter');
+  assert.strictEqual(phoApi.ordTable, 4, 'Accepted order must target Table 4');
+  assert.strictEqual(phoApi.ordTime, 25, 'Pho KPI timer must be 25s');
+  assert.strictEqual(phoApi.wrongDeliver, false, 'Cannot deliver Pho before reaching target table');
+  assert.strictEqual(phoApi.tblKind, 'deliver_table', 'Pho proximity must detect deliver_table near Table 4');
+  assert.strictEqual(phoApi.okDeliver, true, 'Delivering at Table 4 within 25s must succeed');
+  assert.strictEqual(phoApi.kpiCompleted, 1, 'KPI completed count must increment to 1');
+  assert.strictEqual(phoApi.expiredOrder, null, 'Order exceeding 25s KPI must expire cleanly');
+
+  console.log('✅ Test 212 Passed: Proximity-Only UI, Pho Tables 1..6 + 25s KPI, No Old 2D Cafe & 7-Venue GitHub Audio QĐ 279 verified cleanly!');
+}
+
+// ---------------------------------------------------------------------------
+// Test 213: QĐ 280 — 0.40m Grid A* + String-Pulling & Unblocked Adidas / Cafe / Stadium Walkability
+// ---------------------------------------------------------------------------
+{
+  const navSrc213 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8');
+  const tpsSrc213 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8');
+  const adiSrc213 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'adidas', 'adidasTps3dScene.ts'), 'utf8');
+  const cafeSrc213 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cafe', 'cafeTps3dScene.ts'), 'utf8');
+  const stadSrc213 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+
+  const extractRaw213 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  const navCode213 = extractRaw213(navSrc213);
+  const tpsCode213 = extractRaw213(tpsSrc213);
+
+  // 1) Grid A* navigates around U-shaped wall trap
+  const gridApi = new Function(navCode213 + `
+    var uObs = [
+      { x1: -1.5, z1: 2.0, x2: 1.5, z2: 2.6 },
+      { x1: -1.5, z1: 0.4, x2: -0.9, z2: 2.6 },
+      { x1:  0.9, z1: 0.4, x2:  1.5, z2: 2.6 }
+    ];
+    return findGridFloorPath({ minX: -4, maxX: 4, minZ: -1, maxZ: 5 }, uObs, { x: 0, z: 1.0 }, { x: 0, z: 3.6 }, 0, 0.22, 0.40);
+  `)();
+  assert.ok(Array.isArray(gridApi) && gridApi.length >= 2, 'findGridFloorPath must route around U-shaped obstacle');
+
+  // 2) Adidas: step-by-step walk through Archway 1, between man_polo/f1_standee_7, and F2 fold<->shoe_tower
+  const adiRes = new Function(tpsCode213 + '\n' + navCode213 + '\n' + extractRaw213(adiSrc213) + `
+    function walkTest(sx, sy, sz, tx, ty, tz) {
+      var st = createAdidasTpsState();
+      st.pig.x = sx; st.pig.y = sy; st.pig.z = sz;
+      planAdidasRealtimePath(st, tx, ty, tz, null);
+      for (var i = 0; i < 400; i++) { stepAdidasTps(st, 0.05); if (!st.pig.walking) break; }
+      return Math.hypot(st.pig.x - tx, st.pig.z - tz);
+    }
+    return {
+      dArch1: walkTest(3.0, 0, 3.0, 8.0, 0, 3.0),
+      dCenter: walkTest(2.7, 0, 7.5, 2.7, 0, 10.5),
+      dF2Gap: walkTest(-5.5, 3.4, 5.8, -1.8, 3.4, 5.8)
+    };
+  `)();
+  assert.ok(adiRes.dArch1 < 0.45, 'Adidas Archway 1 must be 100% passable (dist=' + adiRes.dArch1.toFixed(2) + ')');
+  assert.ok(adiRes.dCenter < 0.45, 'Adidas center aisle man_polo<->standee_7 must be passable (dist=' + adiRes.dCenter.toFixed(2) + ')');
+  assert.ok(adiRes.dF2Gap < 0.45, 'Adidas Floor 2 fold<->shoe_tower gap must be passable (dist=' + adiRes.dF2Gap.toFixed(2) + ')');
+
+  // 3) Cafe: step-by-step walk across Floor 2 tables
+  const cafeRes = new Function(tpsCode213 + '\n' + navCode213 + '\n' + extractRaw213(cafeSrc213) + `
+    var st = createCafeTpsState();
+    st.pig.x = -5.5; st.pig.y = 3.4; st.pig.z = 4.0;
+    planCafeRealtimePath(st, 5.5, 3.4, 8.0, -1, null);
+    for (var i = 0; i < 500; i++) { stepCafeTps(st, 0.05); if (!st.pig.walking) break; }
+    return { dF2: Math.hypot(st.pig.x - 5.5, st.pig.z - 8.0) };
+  `)();
+  assert.ok(cafeRes.dF2 < 0.45, 'Cafe Floor 2 must route smoothly across tables (dist=' + cafeRes.dF2.toFixed(2) + ')');
+
+  // 4) Stadium: step-by-step walk around dugout & VIP trophy pedestal
+  const stadRes = new Function(tpsCode213 + '\n' + navCode213 + '\n' + extractRaw213(stadSrc213) + `
+    var st = createStadiumTpsState();
+    st.pig.x = -14.0; st.pig.y = 0.8; st.pig.z = 47.0;
+    planStadiumRealtimePath(st, 0.0, 0.8, 47.0, {});
+    for (var i = 0; i < 450; i++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var dPitch = Math.hypot(st.pig.x - 0.0, st.pig.z - 47.0);
+
+    st.pig.x = 11.2; st.pig.y = 3.4; st.pig.z = 22.0;
+    planStadiumRealtimePath(st, 11.2, 3.4, 15.5, {});
+    for (var j = 0; j < 450; j++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var dVip = Math.hypot(st.pig.x - 11.2, st.pig.z - 15.5);
+    return { dPitch: dPitch, dVip: dVip };
+  `)();
+  assert.ok(stadRes.dPitch < 0.45, 'Stadium must route smoothly around pitchside dugout (dist=' + stadRes.dPitch.toFixed(2) + ')');
+  assert.ok(stadRes.dVip < 0.45, 'Stadium must route smoothly around VIP trophy pedestal (dist=' + stadRes.dVip.toFixed(2) + ')');
+
+  console.log('✅ Test 213 Passed: Grid A* + Unblocked Adidas / Cafe / Stadium Walkability QĐ 280 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 213 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (213/213)!');

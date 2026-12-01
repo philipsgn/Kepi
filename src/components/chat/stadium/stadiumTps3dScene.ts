@@ -131,6 +131,24 @@ var STADIUM_NAV_GRAPH = {
     { x1:  21.6, z1: 30.0, x2:  31.8, z2: 41.2, minY: 2.2, maxY: 6.0 },
     { x1: -31.8, z1: 86.8, x2: -21.6, z2: 94.8, minY: 2.2, maxY: 6.0 },
     { x1:  21.6, z1: 86.8, x2:  31.8, z2: 94.8, minY: 2.2, maxY: 6.0 },
+    // Khối dãy ghế & bậc bê tông 4 Khán Đài (chừa cầu thang lối đi vàng) chặn cắt chéo qua khán đài
+    { x1: -21.2, z1: 29.8, x2: -17.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
+    { x1: -15.0, z1: 29.8, x2:  -6.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
+    { x1:  -4.0, z1: 29.8, x2:   4.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
+    { x1:   6.0, z1: 29.8, x2:  15.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
+    { x1:  17.0, z1: 29.8, x2:  21.2, z2: 37.8, minY: 3.3, maxY: 6.0 },
+    { x1: -23.5, z1: 88.8, x2: -17.0, z2: 94.6, minY: 3.3, maxY: 6.0 },
+    { x1: -15.0, z1: 88.8, x2:  -1.0, z2: 94.6, minY: 3.3, maxY: 6.0 },
+    { x1:   1.0, z1: 88.8, x2:  15.0, z2: 94.6, minY: 3.3, maxY: 6.0 },
+    { x1:  17.0, z1: 88.8, x2:  23.5, z2: 94.6, minY: 3.3, maxY: 6.0 },
+    { x1: -31.8, z1: 41.4, x2: -25.8, z2: 50.9, minY: 3.3, maxY: 6.0 },
+    { x1: -31.8, z1: 53.1, x2: -25.8, z2: 65.9, minY: 3.3, maxY: 6.0 },
+    { x1: -31.8, z1: 68.1, x2: -25.8, z2: 80.9, minY: 3.3, maxY: 6.0 },
+    { x1: -31.8, z1: 83.1, x2: -25.8, z2: 86.8, minY: 3.3, maxY: 6.0 },
+    { x1:  25.8, z1: 41.4, x2:  31.8, z2: 50.9, minY: 3.3, maxY: 6.0 },
+    { x1:  25.8, z1: 53.1, x2:  31.8, z2: 65.9, minY: 3.3, maxY: 6.0 },
+    { x1:  25.8, z1: 68.1, x2:  31.8, z2: 80.9, minY: 3.3, maxY: 6.0 },
+    { x1:  25.8, z1: 83.1, x2:  31.8, z2: 86.8, minY: 3.3, maxY: 6.0 },
     // Quầy Bar & Fan Shop hầm CĐV + 2 Cabin Piste
     { x1: -3.40, z1: 5.2, x2: -1.95, z2: 10.2, minY: -0.2, maxY: 2.0 },
     { x1:  1.95, z1: 5.2, x2:  3.40, z2: 10.2, minY: -0.2, maxY: 2.0 },
@@ -510,6 +528,14 @@ function createStadiumTpsState() {
       outfit: 'none', liftedTrophy: false,
       cheering: false, _stuckTimer: 0
     },
+    pigRace: {
+      active: false,
+      finished: false,
+      startX: -14.5,
+      finishX: 14.5,
+      rank: 1,
+      runners: []
+    },
     stools: stools,
     npcs: npcs,
     ball: { x: 0.0, y: 0.94, z: 67.0, shooting: false, shootT: 0 },
@@ -615,35 +641,47 @@ function clampStadiumWalkPos(st, x, z, yArg) {
       var exNE = ((nx - 25.2) + (nz - 88.0) - cornerMaxSum) * 0.5;
       nx -= exNE; nz -= exNE;
     }
-    // Chặn đi xuyên ngang qua thân ghế/CĐV ngoài cầu thang lối đi vàng (chừa khe trống trước đầu gối & 0.85m quanh ghế đích)
+    // Chặn tuyệt đối đi xuyên hàng ghế, CĐV & vách bậc bê tông ngoài cầu thang lối đi vàng (khóa theo khe đầu gối)
     if (st && st.pig && !st.pig.seated) {
       var pendS = (st.pig.pendingSeatId >= 0 && st.stools) ? st.stools[st.pig.pendingSeatId] : null;
-      var nearTargetSeat = pendS && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.85;
+      var nearTargetSeat = pendS && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.78;
       if (!nearTargetSeat) {
-        if (nz >= 29.8 && nz <= 37.65 && nx >= -21.2 && nx <= 21.2 &&
-            Math.abs(Math.abs(nx) - 5.0) > 0.85 && Math.abs(Math.abs(nx) - 16.0) > 0.85) {
-          var sRowZs = [37.2, 35.0, 32.8, 30.6];
-          for (var sri = 0; sri < sRowZs.length; sri++) {
-            if (Math.abs(nz - sRowZs[sri]) < 0.34) { nz = sRowZs[sri] + 0.56; break; }
+        if (nz >= 29.5 && nz <= 37.9 && nx >= -21.2 && nx <= 21.2 &&
+            Math.abs(Math.abs(nx) - 5.0) > 0.88 && Math.abs(Math.abs(nx) - 16.0) > 0.88) {
+          var sLegZs = [37.76, 35.56, 33.36, 31.16];
+          var bestSLeg = sLegZs[0], bestSD = Math.abs(nz - sLegZs[0]);
+          for (var sri = 1; sri < sLegZs.length; sri++) {
+            var sd = Math.abs(nz - sLegZs[sri]);
+            if (sd < bestSD) { bestSD = sd; bestSLeg = sLegZs[sri]; }
           }
-        } else if (nz >= 88.75 && nz <= 94.4 && nx >= -23.8 && nx <= 23.8 &&
-            Math.abs(nx + 16.0) > 0.85 && Math.abs(nx) > 0.85 && Math.abs(nx - 16.0) > 0.85) {
-          var nRowZs = [89.2, 90.8, 92.4, 94.0];
-          for (var nri = 0; nri < nRowZs.length; nri++) {
-            if (Math.abs(nz - nRowZs[nri]) < 0.34) { nz = nRowZs[nri] - 0.52; break; }
+          nz = Math.max(bestSLeg - 0.14, Math.min(bestSLeg + 0.14, nz));
+        } else if (nz >= 88.6 && nz <= 94.6 && nx >= -23.8 && nx <= 23.8 &&
+            Math.abs(nx + 16.0) > 0.88 && Math.abs(nx) > 0.88 && Math.abs(nx - 16.0) > 0.88) {
+          var nLegZs = [88.68, 90.28, 91.88, 93.48];
+          var bestNLeg = nLegZs[0], bestND = Math.abs(nz - nLegZs[0]);
+          for (var nri = 1; nri < nLegZs.length; nri++) {
+            var nd = Math.abs(nz - nLegZs[nri]);
+            if (nd < bestND) { bestND = nd; bestNLeg = nLegZs[nri]; }
           }
-        } else if (nx <= -25.9 && nx >= -31.65 && nz >= 41.2 && nz <= 86.8 &&
+          nz = Math.max(bestNLeg - 0.14, Math.min(bestNLeg + 0.14, nz));
+        } else if (nx <= -25.8 && nx >= -31.8 && nz >= 41.2 && nz <= 86.8 &&
             Math.abs(nz - 52.0) > 0.90 && Math.abs(nz - 67.0) > 0.90 && Math.abs(nz - 82.0) > 0.90) {
-          var wRowXs = [-26.4, -28.0, -29.6, -31.2];
-          for (var wri = 0; wri < wRowXs.length; wri++) {
-            if (Math.abs(nx - wRowXs[wri]) < 0.34) { nx = wRowXs[wri] + 0.52; break; }
+          var wLegXs = [-25.88, -27.48, -29.08, -30.68];
+          var bestWLeg = wLegXs[0], bestWD = Math.abs(nx - wLegXs[0]);
+          for (var wri = 1; wri < wLegXs.length; wri++) {
+            var wd = Math.abs(nx - wLegXs[wri]);
+            if (wd < bestWD) { bestWD = wd; bestWLeg = wLegXs[wri]; }
           }
-        } else if (nx >= 25.9 && nx <= 31.65 && nz >= 41.2 && nz <= 86.8 &&
+          nx = Math.max(bestWLeg - 0.14, Math.min(bestWLeg + 0.14, nx));
+        } else if (nx >= 25.8 && nx <= 31.8 && nz >= 41.2 && nz <= 86.8 &&
             Math.abs(nz - 52.0) > 0.90 && Math.abs(nz - 67.0) > 0.90 && Math.abs(nz - 82.0) > 0.90) {
-          var eRowXs = [26.4, 28.0, 29.6, 31.2];
-          for (var eri = 0; eri < eRowXs.length; eri++) {
-            if (Math.abs(nx - eRowXs[eri]) < 0.34) { nx = eRowXs[eri] - 0.52; break; }
+          var eLegXs = [25.88, 27.48, 29.08, 30.68];
+          var bestELeg = eLegXs[0], bestED = Math.abs(nx - eLegXs[0]);
+          for (var eri = 1; eri < eLegXs.length; eri++) {
+            var ed2 = Math.abs(nx - eLegXs[eri]);
+            if (ed2 < bestED) { bestED = ed2; bestELeg = eLegXs[eri]; }
           }
+          nx = Math.max(bestELeg - 0.14, Math.min(bestELeg + 0.14, nx));
         }
       }
     }
@@ -766,6 +804,37 @@ function getStandRowLegLane(standId, val) {
   return Math.round((val - 0.52) * 100) / 100;
 }
 
+function snapStandFloorTarget(tx, tz) {
+  var band = getStandTierBandAt(tx, tz);
+  if (!band) return { x: tx, z: tz };
+  var bestV, bestD, i, d, arr;
+  if (band === 'south' && Math.abs(Math.abs(tx) - 5.0) > 0.88 && Math.abs(Math.abs(tx) - 16.0) > 0.88) {
+    arr = [37.76, 35.56, 33.36, 31.16];
+    bestV = arr[0]; bestD = Math.abs(tz - arr[0]);
+    for (i = 1; i < arr.length; i++) { d = Math.abs(tz - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
+    return { x: tx, z: bestV };
+  }
+  if (band === 'north' && Math.abs(tx + 16.0) > 0.88 && Math.abs(tx) > 0.88 && Math.abs(tx - 16.0) > 0.88) {
+    arr = [88.68, 90.28, 91.88, 93.48];
+    bestV = arr[0]; bestD = Math.abs(tz - arr[0]);
+    for (i = 1; i < arr.length; i++) { d = Math.abs(tz - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
+    return { x: tx, z: bestV };
+  }
+  if (band === 'west' && Math.abs(tz - 52.0) > 0.90 && Math.abs(tz - 67.0) > 0.90 && Math.abs(tz - 82.0) > 0.90) {
+    arr = [-25.88, -27.48, -29.08, -30.68];
+    bestV = arr[0]; bestD = Math.abs(tx - arr[0]);
+    for (i = 1; i < arr.length; i++) { d = Math.abs(tx - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
+    return { x: bestV, z: tz };
+  }
+  if (band === 'east' && Math.abs(tz - 52.0) > 0.90 && Math.abs(tz - 67.0) > 0.90 && Math.abs(tz - 82.0) > 0.90) {
+    arr = [25.88, 27.48, 29.08, 30.68];
+    bestV = arr[0]; bestD = Math.abs(tx - arr[0]);
+    for (i = 1; i < arr.length; i++) { d = Math.abs(tx - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
+    return { x: bestV, z: tz };
+  }
+  return { x: tx, z: tz };
+}
+
 function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
   var fromBand = getStandTierBandAt(fromX, fromZ);
   var toBand = getStandTierBandAt(toX, toZ);
@@ -787,6 +856,39 @@ function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
     }
     wps.push({ x: toX, y: targetY, z: toZ });
     return;
+  }
+
+  // Khác hàng ghế trên CÙNG 1 khán đài & dùng chung 1 cầu thang lối đi vàng -> bước thẳng dọc cầu thang đó tới hàng đích (0% xuống hành lang rồi leo lại!)
+  if (fromBand && fromBand === toBand) {
+    var exSameA = getStandNearestAisle(fromBand, (fromBand === 'south' || fromBand === 'north') ? fromX : fromZ);
+    var inSameA = getStandNearestAisle(toBand, (toBand === 'south' || toBand === 'north') ? toX : toZ);
+    if (exSameA === inSameA) {
+      if (fromBand === 'south' || fromBand === 'north') {
+        var fLegZ = getStandRowLegLane(fromBand, fromZ);
+        var tLegZ = getStandRowLegLane(toBand, toZ);
+        if (Math.abs(fromX - exSameA) > 0.4) {
+          wps.push({ x: fromX,   y: fromY,   z: fLegZ });
+          wps.push({ x: exSameA, y: fromY,   z: fLegZ });
+        }
+        wps.push({ x: exSameA, y: targetY, z: tLegZ });
+        if (Math.abs(toX - exSameA) > 0.4) {
+          wps.push({ x: toX, y: targetY, z: tLegZ });
+        }
+      } else {
+        var fLegX = getStandRowLegLane(fromBand, fromX);
+        var tLegX = getStandRowLegLane(toBand, toX);
+        if (Math.abs(fromZ - exSameA) > 0.4) {
+          wps.push({ x: fLegX, y: fromY,   z: fromZ });
+          wps.push({ x: fLegX, y: fromY,   z: exSameA });
+        }
+        wps.push({ x: tLegX, y: targetY, z: exSameA });
+        if (Math.abs(toZ - exSameA) > 0.4) {
+          wps.push({ x: tLegX, y: targetY, z: toZ });
+        }
+      }
+      wps.push({ x: toX, y: targetY, z: toZ });
+      return;
+    }
   }
 
   // Nếu đang ngồi/đứng trên dãy ghế -> tiến ra khe đầu gối trước hàng ghế -> ra cầu thang lối đi vàng -> xuống hành lang vòng
@@ -858,6 +960,45 @@ function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
   wps.push({ x: toX, y: targetY, z: toZ });
 }
 
+function routeAroundStadiumObstacles(fromPt, toPt, floorY) {
+  if (typeof findGridFloorPath !== 'function') return [toPt];
+  var fy = typeof floorY === 'number' ? floorY : (toPt.y || 0);
+  // 1) Đường Piste (tránh 2 Cabin kỹ thuật kính)
+  if (fy >= 0.6 && fy <= 1.2 && fromPt.z >= 44.0 && toPt.z >= 44.0) {
+    return findGridFloorPath(
+      { minX: -19.2, maxX: 19.2, minZ: 44.1, maxZ: 49.0 },
+      [{ x1: -11.8, z1: 46.0, x2: -3.4, z2: 48.2 }, { x1: 3.4, z1: 46.0, x2: 11.8, z2: 48.2 }],
+      fromPt, toPt, 0.8, 0.34, 0.40
+    );
+  }
+  // 2) Sảnh Cúp Vàng VIP (tránh bệ Cúp & Bàn họp báo)
+  if (fy >= 2.2 && fromPt.x >= 7.0 && fromPt.z < 25.6 && toPt.x >= 7.0 && toPt.z < 25.6) {
+    return findGridFloorPath(
+      { minX: 7.45, maxX: 15.95, minZ: 14.1, maxZ: 25.5 },
+      [{ x1: 9.55, z1: 17.25, x2: 12.85, z2: 19.95 }],
+      fromPt, toPt, 3.4, 0.16, 0.38
+    );
+  }
+  // 3) Phòng Thay Đồ Đội Nhà & Đội Khách (tránh bàn sa bàn & bồn Cryo)
+  if (fy < 0.5 && fromPt.z >= 24.0 && fromPt.z <= 35.5 && toPt.z >= 24.0 && toPt.z <= 35.5) {
+    if (fromPt.x < -2.0 && toPt.x < -2.0) {
+      return findGridFloorPath(
+        { minX: -12.9, maxX: -2.1, minZ: 24.45, maxZ: 33.9 },
+        [{ x1: -9.6, z1: 28.9, x2: -7.2, z2: 30.7 }, { x1: -12.85, z1: 24.2, x2: -10.8, z2: 25.95 }],
+        fromPt, toPt, 0.0, 0.16, 0.38
+      );
+    }
+    if (fromPt.x > 2.0 && toPt.x > 2.0) {
+      return findGridFloorPath(
+        { minX: 2.1, maxX: 12.9, minZ: 24.45, maxZ: 33.9 },
+        [{ x1: 7.2, z1: 28.9, x2: 9.6, z2: 30.7 }, { x1: 10.8, z1: 24.2, x2: 12.85, z2: 25.95 }],
+        fromPt, toPt, 0.0, 0.16, 0.38
+      );
+    }
+  }
+  return [toPt];
+}
+
 function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
   var p = st.pig;
   var eo = extraOpts || {};
@@ -866,6 +1007,10 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
   p.seated = false; p.seatChairId = -1; p.seatFwd = 0; p.seatLift = 0; p.eating = false; p.cheering = false;
   p.pendingSeatId = typeof eo.seatChairId === 'number' ? eo.seatChairId : -1;
   p.pendingAction = eo.pendingAction || null;
+  if (targetFloorY >= 2.2 && p.pendingSeatId < 0) {
+    var snpSt = snapStandFloorTarget(tx, tz);
+    tx = snpSt.x; tz = snpSt.z;
+  }
 
   var curY = p.y || 0;
   var onAnyStair = (Math.abs(Math.abs(p.x) - 5.0) <= 1.35 && p.z >= 17.8 && p.z <= 24.2 && curY > 0.12 && curY < 3.28);
@@ -981,8 +1126,8 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
       p.x = savedPx; p.y = savedPy; p.z = savedPz;
       p.waypoints = preWps.concat(p.waypoints || []);
     }
-    // Chuẩn hóa chặng trên khán đài: bắt buộc đi qua cầu thang lối đi vàng nếu cần lên/xuống bậc ghế
-    if (targetFloorY >= 2.2 && p.waypoints && p.waypoints.length >= 1) {
+    // Chuẩn hóa chặng trên khán đài: chỉ gọi appendStandAisleRoute khi đích thực sự nằm trên dãy ghế khán đài (dstBand)
+    if (targetFloorY >= 2.2 && dstBand && p.waypoints && p.waypoints.length >= 1) {
       var clampedEnd = clampStadiumWalkPos(st, tx, tz, targetFloorY);
       var rawWps = p.waypoints.slice(0, p.waypoints.length - 1);
       var entryPt = rawWps.length > 0 ? rawWps[rawWps.length - 1] : { x: p.x, z: p.z };
@@ -993,6 +1138,11 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
       lastWp.y = targetFloorY;
       var cl2 = clampStadiumWalkPos(st, lastWp.x, lastWp.z, lastWp.y);
       lastWp.x = cl2.x; lastWp.z = cl2.z;
+      var prevSt = p.waypoints.length >= 2 ? p.waypoints[p.waypoints.length - 2] : { x: p.x, y: p.y || 0, z: p.z };
+      var segSt = routeAroundStadiumObstacles(prevSt, lastWp, lastWp.y);
+      if (segSt && segSt.length > 1) {
+        p.waypoints = p.waypoints.slice(0, p.waypoints.length - 1).concat(segSt);
+      }
     }
     if (p.waypoints && p.waypoints.length > 0) {
       p.targetX = p.waypoints[0].x;
@@ -1041,10 +1191,72 @@ function executeStadiumAction(st, actionId) {
   }
 }
 
+function startStadiumPigRace(st) {
+  if (!st || !st.pigRace) return;
+  var pr = st.pigRace;
+  var p = st.pig;
+  p.seated = false; p.seatChairId = -1; p.seatFwd = 0; p.seatLift = 0;
+  p.walking = false; p.waypoints = []; p.pendingSeatId = -1; p.pendingAction = null;
+  p.x = pr.startX; p.y = 0.8; p.z = 44.6; p.yaw = Math.PI * 0.5;
+  p.targetX = pr.finishX; p.targetZ = 44.6;
+  pr.active = true;
+  pr.finished = false;
+  pr.rank = 1;
+  var laneZs = [45.3, 46.0, 46.7, 47.4, 48.1];
+  var baseSpds = [3.1, 3.45, 3.7, 3.95, 4.2];
+  var outfits = ['vn_kit', 'none', 'vn_kit', 'none', 'vn_kit'];
+  pr.runners = [];
+  for (var ri = 0; ri < laneZs.length; ri++) {
+    pr.runners.push({
+      x: pr.startX, y: 0.8, z: laneZs[ri], yaw: Math.PI * 0.5,
+      walking: true, seated: false, eating: false, cheering: false,
+      outfit: outfits[ri], wearingKit: outfits[ri] === 'vn_kit',
+      baseSpeed: baseSpds[ri], phase: ri * 1.1
+    });
+  }
+  st.zone = 'pitchside';
+  st.toast = '🏃 XUẤT PHÁT ĐUA ĐƯỜNG PITCH 6 LÀN! Bấm "CHẠY NHANH!" để bứt tốc!';
+  st.toastUntil = st.t + 4.0;
+}
+
+function sprintStadiumPigRace(st) {
+  if (!st || !st.pigRace || !st.pigRace.active || st.pigRace.finished) return;
+  st.pig.x = Math.min(st.pigRace.finishX, st.pig.x + 1.55);
+  st.pig.walking = true;
+  st.ripples.push({ x: st.pig.x, y: 0.8, z: st.pig.z, t: 0 });
+}
+
 function stepStadiumTps(st, dt) {
   st.t += dt;
   st._lastDt = dt;
   var p = st.pig;
+
+  // 0. Chế độ Đua Chạy Bộ 6 Làn trên Đường Pitch (QĐ 278)
+  if (st.pigRace && st.pigRace.active && !st.pigRace.finished) {
+    var pr = st.pigRace;
+    p.x = Math.min(pr.finishX, p.x + 1.65 * dt);
+    p.y = 0.8; p.yaw = Math.PI * 0.5; p.walking = true;
+    var rankNow = 1;
+    for (var ri = 0; ri < pr.runners.length; ri++) {
+      var rp = pr.runners[ri];
+      var spd = rp.baseSpeed + Math.sin(st.t * 3.1 + rp.phase) * 0.45;
+      rp.x = Math.min(pr.finishX + 0.5, rp.x + spd * dt);
+      rp.walking = rp.x < pr.finishX;
+      if (rp.x > p.x) rankNow++;
+    }
+    pr.rank = rankNow;
+    if (p.x >= pr.finishX) {
+      pr.finished = true;
+      pr.active = false;
+      p.walking = false;
+      p.cheering = true;
+      st.waveUntil = st.t + 5.0;
+      st.confettiUntil = st.t + 4.8;
+      st.toast = '🏁 VỀ ĐÍCH HẠNG #' + pr.rank + '/6 TRÊN ĐƯỜNG PITCH SVĐ!';
+      st.toastUntil = st.t + 4.5;
+      if (typeof postRN === 'function') postRN({ type: 'STADIUM_RACE_FINISH', rank: pr.rank });
+    }
+  }
 
   function finishPendingSeat() {
     if (p.pendingSeatId >= 0 && st.stools && st.stools[p.pendingSeatId]) {
@@ -1062,7 +1274,7 @@ function stepStadiumTps(st, dt) {
   }
 
   // 1. Chuyển động chú Heo dọc Đường Hầm 44m, Phòng Thay Đồ, Cầu Thang Vomitory & 4 Khán Đài 360°
-  if (!p.seated && p.walking) {
+  if (!p.seated && p.walking && !(st.pigRace && st.pigRace.active && !st.pigRace.finished)) {
     var curWp = (p.waypoints && p.waypoints.length > 0) ? p.waypoints[0] : { x: p.targetX, z: p.targetZ };
     var dx = curWp.x - p.x, dz = curWp.z - p.z;
     var dist = Math.hypot(dx, dz);
@@ -2107,6 +2319,11 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     }
   }
   if (typeof drawPigBillboardWebgl === 'function') {
+    if (st.pigRace && (st.pigRace.active || st.pigRace.finished) && st.pigRace.runners) {
+      for (var rpi = 0; rpi < st.pigRace.runners.length; rpi++) {
+        drawPigBillboardWebgl(wgl, cam, st.pigRace.runners[rpi], st.t, false);
+      }
+    }
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
 

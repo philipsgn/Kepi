@@ -1,19 +1,24 @@
-import React, { useEffect, useMemo, useRef } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import * as Haptics from 'expo-haptics';
+import { Volume2, VolumeX } from 'lucide-react-native';
 import { buildTps3dEngineScript } from '../pixel/pixelTps3dEngine';
 import { buildPixelWebgl3dEngineScript } from '../pixel/pixelWebgl3dEngine';
 import { buildPixelTpsBillboardsScript } from '../pixel/pixelTpsBillboards';
 import { buildPixelNavGraph3dScript } from '../pixel/pixelNavGraph3d';
 import { buildSaigonStreetBackdrop3dScript } from '../pixel/saigonStreetBackdrop3d';
+import { buildPixelVenueAudioEngineScript } from '../pixel/pixelVenueAudioEngine';
 
 const SafeWebView = WebView as unknown as React.ComponentType<any>;
+
+export type VenueAudioId = 'pho' | 'cafe' | 'market' | 'adidas' | 'pagoda' | 'cathedral' | 'stadium';
 
 export interface WebglTpsBannerShellProps {
   title: string;
   backgroundHex?: string;
   active?: boolean;
+  venueAudioId?: VenueAudioId;
   wallArtScript: string;
   sceneScript: string;
   initScript: string;
@@ -31,6 +36,7 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
   title,
   backgroundHex = '#2B2118',
   active = true,
+  venueAudioId,
   wallArtScript,
   sceneScript,
   initScript,
@@ -41,6 +47,7 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
   const iframeRef = useRef<any>(null);
   const onPayloadRef = useRef(onPayload);
   onPayloadRef.current = onPayload;
+  const [audioMuted, setAudioMuted] = useState(false);
 
   const dispatchCommand = (cmd: Record<string, any>) => {
     const serialized = JSON.stringify(cmd);
@@ -101,6 +108,7 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
   const billboardsScript = useMemo(() => buildPixelTpsBillboardsScript(), []);
   const navGraphScript = useMemo(() => buildPixelNavGraph3dScript(), []);
   const streetBackdropScript = useMemo(() => buildSaigonStreetBackdrop3dScript(), []);
+  const venueAudioScript = useMemo(() => buildPixelVenueAudioEngineScript(), []);
 
   const htmlContent = useMemo(
     () => `<!doctype html>
@@ -137,9 +145,11 @@ function postRN(obj) {
   } catch(e) {}
 }
 window.__isActive = ${active ? 'true' : 'false'};
+window.__venueAudio = null;
 window.__onHostCmd = function(cmd) {
   if (!cmd) return;
   if (cmd.type === 'SET_ACTIVE') window.__isActive = !!cmd.active;
+  if (cmd.type === 'SET_AUDIO_MUTED' && window.__venueAudio) window.__venueAudio.setMuted(!!cmd.muted);
   if (typeof window.__handleVenueCmd === 'function') window.__handleVenueCmd(cmd);
 };
 if (typeof window !== 'undefined') {
@@ -155,16 +165,37 @@ ${webglEngineScript}
 ${billboardsScript}
 ${navGraphScript}
 ${streetBackdropScript}
+${venueAudioScript}
+${venueAudioId ? `window.__venueAudio = createVenueAudioEngine('${venueAudioId}');` : ''}
 ${wallArtScript}
 ${sceneScript}
 ${initScript}
 </script>
 </body>
 </html>`,
-    [title, backgroundHex, active, tpsEngineScript, webglEngineScript, billboardsScript, navGraphScript, streetBackdropScript, wallArtScript, sceneScript, initScript]
+    [title, backgroundHex, active, venueAudioId, tpsEngineScript, webglEngineScript, billboardsScript, navGraphScript, streetBackdropScript, venueAudioScript, wallArtScript, sceneScript, initScript]
   );
 
   const memoizedSource = useMemo(() => ({ html: htmlContent }), [htmlContent]);
+
+  const toggleMute = () => {
+    const next = !audioMuted;
+    setAudioMuted(next);
+    dispatchCommand({ type: 'SET_AUDIO_MUTED', muted: next });
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  };
+
+  const audioButton = venueAudioId ? (
+    <TouchableOpacity
+      style={styles.audioPill}
+      onPress={toggleMute}
+      activeOpacity={0.85}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      accessibilityLabel={audioMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}
+    >
+      {audioMuted ? <VolumeX size={18} color="#2B2118" strokeWidth={2.4} /> : <Volume2 size={18} color="#2B2118" strokeWidth={2.4} />}
+    </TouchableOpacity>
+  ) : null;
 
   if (Platform.OS === 'web') {
     return (
@@ -173,8 +204,10 @@ ${initScript}
           ref={iframeRef}
           title={title}
           srcDoc={htmlContent}
+          allow="autoplay"
           style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
         />
+        {audioButton}
       </View>
     );
   }
@@ -187,6 +220,7 @@ ${initScript}
         originWhitelist={['*']}
         javaScriptEnabled
         domStorageEnabled
+        mediaPlaybackRequiresUserAction={false}
         scrollEnabled={false}
         bounces={false}
         showsHorizontalScrollIndicator={false}
@@ -195,6 +229,7 @@ ${initScript}
         style={[styles.webView, { backgroundColor: backgroundHex }]}
         onMessage={handleMessage}
       />
+      {audioButton}
     </View>
   );
 };
@@ -207,5 +242,19 @@ const styles = StyleSheet.create({
   webView: {
     flex: 1,
     width: '100%',
+  },
+  audioPill: {
+    position: 'absolute',
+    top: Platform.OS === 'ios' ? 52 : 16,
+    right: 16,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255, 251, 241, 0.86)',
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 19,
   },
 });

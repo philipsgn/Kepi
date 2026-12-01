@@ -6,17 +6,20 @@ import { buildAdidasTps3dSceneScript } from './adidas/adidasTps3dScene';
 
 interface AdidasStoreBannerWebViewProps {
   onExitAdidas?: () => void;
+  onPenaltyGoal?: (goals: number) => void;
+  onProximityChange?: (nearTurf: boolean) => void;
+  commandPayload?: Record<string, any> | null;
 }
 
 /**
- * Adidas Mall Flagship 1 Tầng Siêu Rộng WebGL 3D (24m × 24m, 16 Gian Hàng & Sút Bóng 3D — Quyết định 255)
- * - Sử dụng khung WebglTpsBannerShell (0-CDN, SafeWebView + iframe srcDoc, 0% card viền/switcher).
- * - Hợp nhất 1 mặt sàn duy nhất Y = 0 gồm 4 phân khu liên hoàn: hall, apparel_sports, fitting_pos, kick_zone.
- * - Hỗ trợ 4 bộ trang phục Heo 24×20 (Áo Khoác 3 Sọc, Polo Cổ Bẻ, Quần Jogger + Samba, Áo Đấu #10) + Túi POS,
- *   12 NPC mua sắm & Thủ môn pixel, cùng Mini-game Sút Bóng vào Gôn trực tiếp 3D.
+ * Adidas Mall Flagship WebGL 3D (Quyết định 255, 278 & 279)
+ * - Proximity-only Sút Penalty tại Turf kick_zone + Âm thanh Adidas.
  */
 export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> = ({
   onExitAdidas,
+  onPenaltyGoal,
+  onProximityChange,
+  commandPayload,
 }) => {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -56,6 +59,16 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
   var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });
   var adidasBounds = { minX: -10.0, maxX: 14.0, minZ: 0.0, maxZ: 24.0, maxY: 7.80 };
 
+  window.__handleVenueCmd = function(cmd) {
+    if (!cmd || cmd.type !== 'PENALTY_KICK') return;
+    if (Math.hypot((st.pig.x || 0) - 10.0, (st.pig.z || 0) - 18.2) > 2.0 || (st.pig.y || 0) > 1.0) {
+      planAdidasRealtimePath(st, 10.0, 0, 18.2, null);
+    } else if (typeof triggerAdidasGoalKick === 'function') {
+      triggerAdidasGoalKick(st, (Math.random() - 0.5) * 0.44);
+    }
+    postRN({ type: 'HAPTIC_MEDIUM' });
+  };
+
   bindTpsCanvasGestures(cv, cam, {
     getSize: function() { return { w: W, h: H }; },
     onTap: function(sx, sy) {
@@ -72,11 +85,17 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
   });
 
   var lastNow = performance.now();
+  var lastNearTurf = null;
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
       stepAdidasTps(st, dt);
+      var nearTurf = !!(st.pig && (st.pig.y || 0) < 1.0 && st.pig.x >= 5.5 && st.pig.z >= 13.5);
+      if (nearTurf !== lastNearTurf) {
+        lastNearTurf = nearTurf;
+        postRN({ type: 'ADIDAS_PROXIMITY', nearTurf: nearTurf });
+      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -98,7 +117,12 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'EXIT_ADIDAS' && onExitAdidas) {
+    if (d.type === 'ADIDAS_PROXIMITY') {
+      onProximityChange?.(!!d.nearTurf);
+    } else if (d.type === 'ADIDAS_PENALTY_GOAL' && onPenaltyGoal) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      onPenaltyGoal(Number(d.goals) || 1);
+    } else if (d.type === 'EXIT_ADIDAS' && onExitAdidas) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
       exitTimerRef.current = setTimeout(() => onExitAdidas(), 120);
@@ -109,9 +133,11 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
     <WebglTpsBannerShell
       title="Adidas Mall Flagship WebGL 3D"
       backgroundHex="#2B180E"
+      venueAudioId="adidas"
       wallArtScript={wallArtScript}
       sceneScript={sceneScript}
       initScript={initScript}
+      commandPayload={commandPayload}
       onPayload={handlePayload}
     />
   );

@@ -12,6 +12,7 @@ interface BenThanhMarketBannerWebViewProps {
   selectedZone?: number;
   onExitToMap?: () => void;
   onSelectZoneFromCanvas?: (zoneIdx: number) => void;
+  onProximityChange?: (nearFood: boolean) => void;
 }
 
 /**
@@ -31,6 +32,7 @@ export const BenThanhMarketBannerWebView: React.FC<BenThanhMarketBannerWebViewPr
   selectedZone,
   onExitToMap,
   onSelectZoneFromCanvas,
+  onProximityChange,
 }) => {
   void shoppingTotalText;
   void foodTotalText;
@@ -117,11 +119,17 @@ export const BenThanhMarketBannerWebView: React.FC<BenThanhMarketBannerWebViewPr
   });
 
   var lastNow = performance.now();
+  var lastNearFood = null;
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
       stepMarketTps(st, dt);
+      var nearFood = !!(st.pig && st.pig.z >= 52 && st.pig.z <= 86);
+      if (nearFood !== lastNearFood) {
+        lastNearFood = nearFood;
+        postRN({ type: 'MARKET_PROXIMITY', nearFood: nearFood });
+      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -143,7 +151,9 @@ export const BenThanhMarketBannerWebView: React.FC<BenThanhMarketBannerWebViewPr
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'SELECT_ZONE' && onSelectZoneFromCanvas) {
+    if (d.type === 'MARKET_PROXIMITY') {
+      onProximityChange?.(!!d.nearFood);
+    } else if (d.type === 'SELECT_ZONE' && onSelectZoneFromCanvas) {
       const zIdx = d.zone === 'food_court' ? 2 : d.zone === 'fruit_craft' ? 3 : 1;
       lastCanvasZoneRef.current = zIdx;
       onSelectZoneFromCanvas(zIdx);
@@ -158,6 +168,7 @@ export const BenThanhMarketBannerWebView: React.FC<BenThanhMarketBannerWebViewPr
     <WebglTpsBannerShell
       title="Chợ Bến Thành Sài Gòn WebGL 3D"
       backgroundHex="#2B180E"
+      venueAudioId="market"
       active={active}
       wallArtScript={wallArtScript}
       sceneScript={sceneScript}

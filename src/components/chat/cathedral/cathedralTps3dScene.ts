@@ -75,6 +75,17 @@ var CATHEDRAL_NAV_GRAPH = {
       hole: { minX: -7.55, maxX: -6.0, minZ: 7.9, maxZ: 12.9 }
     }
   ],
+  navBoxes: [
+    { x1: -4.15, z1:  3.1,  x2: -1.45, z2:  9.8,  minY: -0.2, maxY: 2.0 },
+    { x1:  1.45, z1:  3.1,  x2:  4.15, z2:  9.8,  minY: -0.2, maxY: 2.0 },
+    { x1:  1.80, z1:  1.1,  x2:  2.40, z2:  1.7,  minY: -0.2, maxY: 2.0 },
+    { x1: -1.85, z1: 20.0,  x2:  1.85, z2: 21.3,  minY:  0.2, maxY: 2.5 },
+    { x1: -1.05, z1: 22.5,  x2:  1.05, z2: 23.75, minY:  0.2, maxY: 2.5 },
+    { x1: -3.65, z1: 18.4,  x2: -2.75, z2: 19.4,  minY:  0.2, maxY: 2.5 },
+    { x1:  2.75, z1: 18.4,  x2:  3.65, z2: 19.4,  minY:  0.2, maxY: 2.5 },
+    { x1: -14.0, z1: 13.2,  x2: -8.6,  z2: 14.3,  minY:  3.7, maxY: 6.5 },
+    { x1: -12.65,z1:  5.4,  x2: -10.55,z2:  6.8,  minY:  3.7, maxY: 6.5 }
+  ],
   camBoxes: [
     // Bàn thờ đá hoa cương, Tượng Đức Mẹ & Đàn Ống Pipe Organ
     { x1: -1.85, y1: 0.45, z1: 20.0, x2: 1.85, y2: 1.85, z2: 21.3 },
@@ -306,6 +317,10 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
   var p = st.pig;
   var eo = extraOpts || {};
   var isRampTap = !!eo.isRampTap;
+  if (!isRampTap) {
+    var clC = clampCathedralWalkPos(st, tx, tz, targetFloorY);
+    tx = clC.x; tz = clC.z;
+  }
 
   if (typeof planNavGraphRealtimePath === 'function') {
     if (isRampTap) {
@@ -366,6 +381,33 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
       if ((prevPt.y || 0) >= 0.3 && (prevPt.y || 0) <= 0.6 && (curPt.y || 0) >= 0.3 && (curPt.y || 0) <= 0.6) {
         if (segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z, -2.15, 19.7, 2.15, 21.6)) {
           refined.push({ x: prevPt.x >= 0 ? 2.45 : -2.45, y: 0.45, z: 20.65 });
+        }
+      }
+      // Né vật cản nhỏ cùng mặt phẳng (Chậu nước phép, Giá nến, Tượng Đức Mẹ, Chuông đồng)
+      if (Math.abs((prevPt.y || 0) - (curPt.y || 0)) < 0.22 && CATHEDRAL_NAV_GRAPH.navBoxes) {
+        var rFrom = refined.length ? refined[refined.length - 1] : prevPt;
+        var smallObs = CATHEDRAL_NAV_GRAPH.navBoxes;
+        for (var cbi = 0; cbi < smallObs.length; cbi++) {
+          var cb = smallObs[cbi];
+          if ((rFrom.y || 0) < cb.minY || (rFrom.y || 0) > cb.maxY) continue;
+          if (segHitsCathBox(rFrom.x, rFrom.z, curPt.x, curPt.z, cb.x1 - 0.30, cb.z1 - 0.30, cb.x2 + 0.30, cb.z2 + 0.30)) {
+            var candsC = [
+              { x: cb.x1 - 0.44, z: cb.z1 - 0.44 },
+              { x: cb.x2 + 0.44, z: cb.z1 - 0.44 },
+              { x: cb.x1 - 0.44, z: cb.z2 + 0.44 },
+              { x: cb.x2 + 0.44, z: cb.z2 + 0.44 }
+            ];
+            var bestC = null, bestSc = 99999;
+            for (var cci = 0; cci < candsC.length; cci++) {
+              var cc = candsC[cci];
+              var clc = clampCathedralWalkPos(st, cc.x, cc.z, rFrom.y || 0);
+              if (Math.hypot(clc.x - cc.x, clc.z - cc.z) > 0.08) continue;
+              if (segHitsCathBox(rFrom.x, rFrom.z, cc.x, cc.z, cb.x1 - 0.24, cb.z1 - 0.24, cb.x2 + 0.24, cb.z2 + 0.24)) continue;
+              var scC = Math.hypot(cc.x - rFrom.x, cc.z - rFrom.z) + Math.hypot(curPt.x - cc.x, curPt.z - cc.z);
+              if (scC < bestSc) { bestSc = scC; bestC = cc; }
+            }
+            if (bestC) refined.push({ x: bestC.x, y: rFrom.y || 0, z: bestC.z });
+          }
         }
       }
       refined.push(curPt);

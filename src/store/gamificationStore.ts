@@ -26,6 +26,74 @@ export const SKINS_CATALOG: SkinItem[] = [
   { id: 'skin_wizard', name: 'Áo Choàng Pháp Sư', costFep: 2500, icon: '🧙‍♂️', description: 'Biến hóa số dư bền vững' },
 ];
 
+export interface PrayerWish {
+  id: string;
+  venue: 'pagoda' | 'cathedral';
+  text: string;
+  createdAt: string;
+}
+
+export type DailyQuestId =
+  | 'log_expense'
+  | 'serve_pho'
+  | 'buy_meat'
+  | 'adidas_penalty'
+  | 'stadium_race'
+  | 'prayer_wish';
+
+export interface DailyQuestsState {
+  dateKey: string;
+  phoServedCount: number;
+  meatBoughtCount: number;
+  adidasGoalsCount: number;
+  stadiumRacesCount: number;
+  prayerDone: boolean;
+  claimedIds: DailyQuestId[];
+}
+
+export function getTodayDateKey(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function createDefaultDailyQuests(dateKey = getTodayDateKey()): DailyQuestsState {
+  return {
+    dateKey,
+    phoServedCount: 0,
+    meatBoughtCount: 0,
+    adidasGoalsCount: 0,
+    stadiumRacesCount: 0,
+    prayerDone: false,
+    claimedIds: [],
+  };
+}
+
+function normalizeDailyQuests(raw: any): DailyQuestsState {
+  const today = getTodayDateKey();
+  if (!raw || raw.dateKey !== today) return createDefaultDailyQuests(today);
+  return {
+    dateKey: today,
+    phoServedCount: Number(raw.phoServedCount) || 0,
+    meatBoughtCount: Number(raw.meatBoughtCount) || 0,
+    adidasGoalsCount: Number(raw.adidasGoalsCount) || 0,
+    stadiumRacesCount: Number(raw.stadiumRacesCount) || 0,
+    prayerDone: !!raw.prayerDone,
+    claimedIds: Array.isArray(raw.claimedIds) ? raw.claimedIds : [],
+  };
+}
+
+const DAILY_QUEST_REWARDS: Record<DailyQuestId, { food: number; tickets: number }> = {
+  log_expense: { food: 4, tickets: 1 },
+  serve_pho: { food: 3, tickets: 1 },
+  buy_meat: { food: 2, tickets: 0 },
+  adidas_penalty: { food: 3, tickets: 1 },
+  stadium_race: { food: 4, tickets: 1 },
+  prayer_wish: { food: 2, tickets: 0 },
+};
+
 interface GamificationState {
   fepPoints: number;
   streakDays: number;
@@ -50,10 +118,24 @@ interface GamificationState {
   crossRoadMaxLevel: number;
   crossRoadFoodEarned: number;
   crossRoadLevelStars: number[];
+  freshMeatStock: number;
+  prayers: PrayerWish[];
+  dailyQuests: DailyQuestsState;
   isLoading: boolean;
 
   // Actions
   loadGamificationState: () => Promise<void>;
+  consumeFreshMeat: () => boolean;
+  restockFreshMeat: (amount?: number) => number;
+  addPrayer: (venue: 'pagoda' | 'cathedral', text: string) => PrayerWish | null;
+  recordQuestProgress: (
+    key: 'phoServedCount' | 'meatBoughtCount' | 'adidasGoalsCount' | 'stadiumRacesCount' | 'prayerDone',
+    delta?: number
+  ) => void;
+  claimDailyQuest: (
+    questId: DailyQuestId,
+    hasExpenseToday?: boolean
+  ) => { ok: boolean; rewardFood: number; rewardTickets: number };
   addFep: (amount: number) => Promise<void>;
   setStreakDays: (days: number) => void;
   addGameTickets: (count: number) => void;
@@ -111,6 +193,9 @@ function serializeGamificationState(state: GamificationState) {
     crossRoadMaxLevel: state.crossRoadMaxLevel,
     crossRoadFoodEarned: state.crossRoadFoodEarned,
     crossRoadLevelStars: state.crossRoadLevelStars,
+    freshMeatStock: state.freshMeatStock,
+    prayers: state.prayers,
+    dailyQuests: state.dailyQuests,
   });
 }
 
@@ -138,6 +223,16 @@ export const useGamificationStore = create<GamificationState>((set, get) => ({
   crossRoadMaxLevel: 1,
   crossRoadFoodEarned: 0,
   crossRoadLevelStars: [0, 0, 0, 0],
+  freshMeatStock: 5,
+  prayers: [
+    {
+      id: 'wish_default_1',
+      venue: 'pagoda',
+      text: 'Gia đình bình an, giữ vững kỷ luật ví mỗi ngày',
+      createdAt: 'Hôm nay',
+    },
+  ],
+  dailyQuests: createDefaultDailyQuests(),
   isLoading: false,
 
   loadGamificationState: async () => {
@@ -171,6 +266,9 @@ export const useGamificationStore = create<GamificationState>((set, get) => ({
           crossRoadLevelStars: Array.isArray(parsed.crossRoadLevelStars) && parsed.crossRoadLevelStars.length === 4
             ? parsed.crossRoadLevelStars
             : [0, 0, 0, 0],
+          freshMeatStock: typeof parsed.freshMeatStock === 'number' ? Math.max(0, Math.min(10, parsed.freshMeatStock)) : 5,
+          prayers: Array.isArray(parsed.prayers) && parsed.prayers.length > 0 ? parsed.prayers.slice(0, 20) : get().prayers,
+          dailyQuests: normalizeDailyQuests(parsed.dailyQuests),
         });
       }
     } catch (e) {
@@ -383,5 +481,76 @@ export const useGamificationStore = create<GamificationState>((set, get) => ({
   resetDailyDiceRolls: () => {
     set({ diceRollsLeft: 2 });
     AsyncStorage.setItem(STORAGE_KEY_GAMIFICATION, JSON.stringify(get())).catch(() => {});
+  },
+
+  consumeFreshMeat: () => {
+    const cur = get().freshMeatStock;
+    if (cur <= 0) return false;
+    set({ freshMeatStock: cur - 1 });
+    AsyncStorage.setItem(STORAGE_KEY_GAMIFICATION, serializeGamificationState(get())).catch(() => {});
+    return true;
+  },
+
+  restockFreshMeat: (amount = 5) => {
+    const next = Math.min(10, Math.max(0, get().freshMeatStock + amount));
+    const dq = normalizeDailyQuests(get().dailyQuests);
+    set({
+      freshMeatStock: next,
+      dailyQuests: { ...dq, meatBoughtCount: dq.meatBoughtCount + 1 },
+    });
+    AsyncStorage.setItem(STORAGE_KEY_GAMIFICATION, serializeGamificationState(get())).catch(() => {});
+    return next;
+  },
+
+  addPrayer: (venue, rawText) => {
+    const text = (rawText || '').trim().slice(0, 90);
+    if (!text) return null;
+    const wish: PrayerWish = {
+      id: `wish_${Date.now()}`,
+      venue,
+      text,
+      createdAt: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+    };
+    const dq = normalizeDailyQuests(get().dailyQuests);
+    set({
+      prayers: [wish, ...get().prayers].slice(0, 20),
+      dailyQuests: { ...dq, prayerDone: true },
+    });
+    AsyncStorage.setItem(STORAGE_KEY_GAMIFICATION, serializeGamificationState(get())).catch(() => {});
+    return wish;
+  },
+
+  recordQuestProgress: (key, delta = 1) => {
+    const dq = normalizeDailyQuests(get().dailyQuests);
+    const updated: DailyQuestsState = { ...dq };
+    if (key === 'prayerDone') {
+      updated.prayerDone = true;
+    } else {
+      updated[key] = (updated[key] || 0) + delta;
+    }
+    set({ dailyQuests: updated });
+    AsyncStorage.setItem(STORAGE_KEY_GAMIFICATION, serializeGamificationState(get())).catch(() => {});
+  },
+
+  claimDailyQuest: (questId, hasExpenseToday = false) => {
+    const dq = normalizeDailyQuests(get().dailyQuests);
+    if (dq.claimedIds.includes(questId)) return { ok: false, rewardFood: 0, rewardTickets: 0 };
+    const eligible =
+      (questId === 'log_expense' && hasExpenseToday) ||
+      (questId === 'serve_pho' && dq.phoServedCount >= 2) ||
+      (questId === 'buy_meat' && dq.meatBoughtCount >= 1) ||
+      (questId === 'adidas_penalty' && dq.adidasGoalsCount >= 1) ||
+      (questId === 'stadium_race' && dq.stadiumRacesCount >= 1) ||
+      (questId === 'prayer_wish' && dq.prayerDone);
+    if (!eligible) return { ok: false, rewardFood: 0, rewardTickets: 0 };
+
+    const reward = DAILY_QUEST_REWARDS[questId];
+    set({
+      pigFood: get().pigFood + reward.food,
+      gameTickets: get().gameTickets + reward.tickets,
+      dailyQuests: { ...dq, claimedIds: [...dq.claimedIds, questId] },
+    });
+    AsyncStorage.setItem(STORAGE_KEY_GAMIFICATION, serializeGamificationState(get())).catch(() => {});
+    return { ok: true, rewardFood: reward.food, rewardTickets: reward.tickets };
   },
 }));
