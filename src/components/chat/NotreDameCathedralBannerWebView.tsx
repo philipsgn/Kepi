@@ -8,7 +8,6 @@ interface NotreDameCathedralBannerWebViewProps {
   active?: boolean;
   onExitCathedral?: () => void;
   onExitToHub?: () => void;
-  onProximityChange?: (nearSanctuary: boolean) => void;
 }
 
 /**
@@ -18,7 +17,6 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
   active = true,
   onExitCathedral,
   onExitToHub,
-  onProximityChange,
 }) => {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -75,17 +73,11 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
   });
 
   var lastNow = performance.now();
-  var lastNearSanctuary = null;
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
       stepCathedralTps(st, dt);
-      var nearSanctuary = !!(st.pig && st.pig.z >= 14.2);
-      if (nearSanctuary !== lastNearSanctuary) {
-        lastNearSanctuary = nearSanctuary;
-        postRN({ type: 'CATHEDRAL_PROXIMITY', nearSanctuary: nearSanctuary });
-      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -107,9 +99,7 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'CATHEDRAL_PROXIMITY') {
-      onProximityChange?.(!!d.nearSanctuary);
-    } else if (d.type === 'EXIT_CATHEDRAL') {
+    if (d.type === 'EXIT_CATHEDRAL') {
       const exitHandler = onExitCathedral || onExitToHub;
       if (exitHandler) {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});

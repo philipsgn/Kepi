@@ -100,3 +100,25 @@
   - [ ] Kiểm toán 0 rò rỉ STK theo tiêu chuẩn Apple App Store Guideline 5.1.1 (Privacy).
   - [ ] Đóng gói EAS Build Production và phát hành bản Beta trên TestFlight & Google Play Internal Testing.
   - [ ] Ra mắt chính thức trên App Store & CH Play.
+
+---
+
+### 📌 GIAI ĐOẠN CUỐI (FINAL PHASE — QĐ 281): HỆ SINH THÁI NHIỆM VỤ HẰNG NGÀY & ĐỜI SỐNG 7 CÔNG TRÌNH 3D
+*Trọng tâm: Sau khi hoàn thiện 100% logic Quản lý Chi tiêu cốt lõi, quay lại kích hoạt lớp nhiệm vụ & minigame đời sống trên nền 7 công trình 3D Pure Sightseeing:*
+
+- [ ] **Quán Phở (2 Đầu Bếp + Chỉ 1 Chú Heo Phục Vụ):**
+  - [ ] Bỏ biển số bàn chữ nhật trên cao; giữ 2 đầu bếp ở quầy & xóa toàn bộ NPC phục vụ thừa — chỉ có chú Heo làm phục vụ.
+  - [ ] Chú Heo đi tới đầu quầy bếp lấy tô Phở (hiển thị **chú Heo cầm tô Phở rõ ràng, đẹp mắt** trên billboard 3D), bưng tới đúng vị trí thực khách có **mũi tên chỉa xuống trên đầu**, đạt KPI trong thời gian quy định (`25s`), tiêu thụ `1` phần **Thịt tươi** (`freshMeatStock`).
+  - [ ] Chỉ dẫn xuất hiện theo **Proximity-Only** khi chú Heo đi sát tới quầy bếp hoặc thực khách.
+- [ ] **Chợ Bến Thành (Tiếp Tế Thịt Tươi Cho Quán Phở):**
+  - [ ] Khi Quán Phở hết thịt tươi (`0/10`), sang sạp thịt Chợ Bến Thành mua `+5` thịt tươi mang về.
+- [ ] **Adidas (Chương Trình Sút Penalty):**
+  - [ ] Bước vào khu Turf `kick_zone` thực hiện sút Penalty trước thủ môn #1 tính tiến độ nhiệm vụ.
+- [ ] **Quán Cà Phê (Gặp Bạn Thân Heo AI):**
+  - [ ] Ngồi góc Heo AI trò chuyện tâm sự & nhận gợi ý chi tiêu.
+- [ ] **Chùa & Nhà Thờ Đức Bà (Lời Cầu Nguyện Bình An / Sức Khỏe):**
+  - [ ] Ghi lời cầu nguyện bình an/sức khỏe khi lại gần Lư hương/Bàn thờ và hiển thị nhẹ nhàng trên UI.
+- [ ] **Sân Vận Động (Đường Pitch 6 Làn — Đua Chạy Bộ Giữa Các Chú Heo):**
+  - [ ] Đua chạy bộ 6 làn trên đường Pitch đỏ cùng 5 đối thủ 3D, tap tăng tốc & xếp hạng về đích.
+- [ ] **Bảng Nhiệm Vụ Hằng Ngày (`PixelHubDashboard`):**
+  - [ ] Kết hợp `Nhập chi tiêu hôm nay` + các nhiệm vụ 7 công trình để thưởng **Cám & Vé** nuôi Heo.

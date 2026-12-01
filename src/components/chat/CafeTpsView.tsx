@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft, MessageSquare } from 'lucide-react-native';
+import React from 'react';
+import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ArrowLeft } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { CafeTpsBannerWebView } from './CafeTpsBannerWebView';
 
@@ -10,12 +10,9 @@ interface CafeTpsViewProps {
 }
 
 /**
- * Màn hình Toàn Màn Hình Quán Cà Phê Việt Nam TPS 3D (Quyết định 242 & 279)
- * - Tối giản 0-card ghim: chỉ hiện nút Gặp Heo AI khi chú Heo đi tới gần góc Heo AI.
+ * Màn hình Toàn Màn Hình Quán Cà Phê Việt Nam TPS 3D (Quyết định 242 & 281 Pure Sightseeing)
  */
 export const CafeTpsView: React.FC<CafeTpsViewProps> = ({ onBack, onOpenChat }) => {
-  const [nearAi, setNearAi] = useState(false);
-
   const handleBack = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     onBack();
@@ -23,24 +20,7 @@ export const CafeTpsView: React.FC<CafeTpsViewProps> = ({ onBack, onOpenChat }) 
 
   return (
     <View style={styles.fullscreenContainer}>
-      <CafeTpsBannerWebView
-        onExitCafe={onBack}
-        onOpenChat={onOpenChat}
-        onProximityChange={setNearAi}
-      />
-      {onOpenChat && nearAi ? (
-        <TouchableOpacity
-          style={styles.chatPill}
-          onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-            onOpenChat();
-          }}
-          activeOpacity={0.85}
-        >
-          <MessageSquare size={15} color="#2B2118" strokeWidth={2.5} />
-          <Text style={styles.chatPillText}>Trò chuyện cùng Heo AI</Text>
-        </TouchableOpacity>
-      ) : null}
+      <CafeTpsBannerWebView onExitCafe={onBack} onOpenChat={onOpenChat} />
       <TouchableOpacity
         style={styles.backButton}
         onPress={handleBack}

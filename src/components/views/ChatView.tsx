@@ -506,13 +506,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   if (activeSubView === 'pho') {
     return (
       <View style={[styles.container, { backgroundColor: '#2B2118' }]}>
-        <PhoRestaurantView
-          onBack={() => setActiveSubView('hub')}
-          onGoToMarket={() => {
-            setMarketReturnSubView('hub');
-            setActiveSubView('market');
-          }}
-        />
+        <PhoRestaurantView onBack={() => setActiveSubView('hub')} />
       </View>
     );
   }

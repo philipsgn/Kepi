@@ -528,14 +528,6 @@ function createStadiumTpsState() {
       outfit: 'none', liftedTrophy: false,
       cheering: false, _stuckTimer: 0
     },
-    pigRace: {
-      active: false,
-      finished: false,
-      startX: -14.5,
-      finishX: 14.5,
-      rank: 1,
-      runners: []
-    },
     stools: stools,
     npcs: npcs,
     ball: { x: 0.0, y: 0.94, z: 67.0, shooting: false, shootT: 0 },
@@ -1191,72 +1183,10 @@ function executeStadiumAction(st, actionId) {
   }
 }
 
-function startStadiumPigRace(st) {
-  if (!st || !st.pigRace) return;
-  var pr = st.pigRace;
-  var p = st.pig;
-  p.seated = false; p.seatChairId = -1; p.seatFwd = 0; p.seatLift = 0;
-  p.walking = false; p.waypoints = []; p.pendingSeatId = -1; p.pendingAction = null;
-  p.x = pr.startX; p.y = 0.8; p.z = 44.6; p.yaw = Math.PI * 0.5;
-  p.targetX = pr.finishX; p.targetZ = 44.6;
-  pr.active = true;
-  pr.finished = false;
-  pr.rank = 1;
-  var laneZs = [45.3, 46.0, 46.7, 47.4, 48.1];
-  var baseSpds = [3.1, 3.45, 3.7, 3.95, 4.2];
-  var outfits = ['vn_kit', 'none', 'vn_kit', 'none', 'vn_kit'];
-  pr.runners = [];
-  for (var ri = 0; ri < laneZs.length; ri++) {
-    pr.runners.push({
-      x: pr.startX, y: 0.8, z: laneZs[ri], yaw: Math.PI * 0.5,
-      walking: true, seated: false, eating: false, cheering: false,
-      outfit: outfits[ri], wearingKit: outfits[ri] === 'vn_kit',
-      baseSpeed: baseSpds[ri], phase: ri * 1.1
-    });
-  }
-  st.zone = 'pitchside';
-  st.toast = '🏃 XUẤT PHÁT ĐUA ĐƯỜNG PITCH 6 LÀN! Bấm "CHẠY NHANH!" để bứt tốc!';
-  st.toastUntil = st.t + 4.0;
-}
-
-function sprintStadiumPigRace(st) {
-  if (!st || !st.pigRace || !st.pigRace.active || st.pigRace.finished) return;
-  st.pig.x = Math.min(st.pigRace.finishX, st.pig.x + 1.55);
-  st.pig.walking = true;
-  st.ripples.push({ x: st.pig.x, y: 0.8, z: st.pig.z, t: 0 });
-}
-
 function stepStadiumTps(st, dt) {
   st.t += dt;
   st._lastDt = dt;
   var p = st.pig;
-
-  // 0. Chế độ Đua Chạy Bộ 6 Làn trên Đường Pitch (QĐ 278)
-  if (st.pigRace && st.pigRace.active && !st.pigRace.finished) {
-    var pr = st.pigRace;
-    p.x = Math.min(pr.finishX, p.x + 1.65 * dt);
-    p.y = 0.8; p.yaw = Math.PI * 0.5; p.walking = true;
-    var rankNow = 1;
-    for (var ri = 0; ri < pr.runners.length; ri++) {
-      var rp = pr.runners[ri];
-      var spd = rp.baseSpeed + Math.sin(st.t * 3.1 + rp.phase) * 0.45;
-      rp.x = Math.min(pr.finishX + 0.5, rp.x + spd * dt);
-      rp.walking = rp.x < pr.finishX;
-      if (rp.x > p.x) rankNow++;
-    }
-    pr.rank = rankNow;
-    if (p.x >= pr.finishX) {
-      pr.finished = true;
-      pr.active = false;
-      p.walking = false;
-      p.cheering = true;
-      st.waveUntil = st.t + 5.0;
-      st.confettiUntil = st.t + 4.8;
-      st.toast = '🏁 VỀ ĐÍCH HẠNG #' + pr.rank + '/6 TRÊN ĐƯỜNG PITCH SVĐ!';
-      st.toastUntil = st.t + 4.5;
-      if (typeof postRN === 'function') postRN({ type: 'STADIUM_RACE_FINISH', rank: pr.rank });
-    }
-  }
 
   function finishPendingSeat() {
     if (p.pendingSeatId >= 0 && st.stools && st.stools[p.pendingSeatId]) {
@@ -1274,7 +1204,7 @@ function stepStadiumTps(st, dt) {
   }
 
   // 1. Chuyển động chú Heo dọc Đường Hầm 44m, Phòng Thay Đồ, Cầu Thang Vomitory & 4 Khán Đài 360°
-  if (!p.seated && p.walking && !(st.pigRace && st.pigRace.active && !st.pigRace.finished)) {
+  if (!p.seated && p.walking) {
     var curWp = (p.waypoints && p.waypoints.length > 0) ? p.waypoints[0] : { x: p.targetX, z: p.targetZ };
     var dx = curWp.x - p.x, dz = curWp.z - p.z;
     var dist = Math.hypot(dx, dz);
@@ -2319,11 +2249,6 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     }
   }
   if (typeof drawPigBillboardWebgl === 'function') {
-    if (st.pigRace && (st.pigRace.active || st.pigRace.finished) && st.pigRace.runners) {
-      for (var rpi = 0; rpi < st.pigRace.runners.length; rpi++) {
-        drawPigBillboardWebgl(wgl, cam, st.pigRace.runners[rpi], st.t, false);
-      }
-    }
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
 

@@ -140,64 +140,10 @@ var PHO_TABLE_BOXES = [
   { x1:  2.55, z1: 1.78, x2:  4.25, z2: 3.02 }, // Bàn 1 Phải
   { x1: -4.25, z1: 4.78, x2: -2.55, z2: 6.02 }, // Bàn 2 Trái
   { x1:  2.55, z1: 4.78, x2:  4.25, z2: 6.02 }, // Bàn 2 Phải
-  { x1: -4.25, z1: 7.78, x2: -2.55, z2: 9.02 }, // Bàn 5 (Trái 3)
-  { x1:  2.55, z1: 7.78, x2:  4.25, z2: 9.02 }  // Bàn 6 (Phải 3)
+  // Bàn 5 & 6
+  { x1: -4.25, z1: 7.78, x2: -2.55, z2: 9.02 },
+  { x1:  2.55, z1: 7.78, x2:  4.25, z2: 9.02 }
 ];
-
-var PHO_DINING_TABLES = [
-  { id: 1, x: -3.4, z: 2.4 },
-  { id: 2, x:  3.4, z: 2.4 },
-  { id: 3, x: -3.4, z: 5.4 },
-  { id: 4, x:  3.4, z: 5.4 },
-  { id: 5, x: -3.4, z: 8.4 },
-  { id: 6, x:  3.4, z: 8.4 }
-];
-
-function getPhoProximity(w) {
-  if (!w || !w.pig) return null;
-  var p = w.pig;
-  if (w.activeOrder && w.activeOrder.carrying) {
-    if (Math.hypot(p.x - w.activeOrder.x, p.z - w.activeOrder.z) < 2.05) {
-      return { kind: 'deliver_table', tableId: w.activeOrder.tableId, timeLeft: Math.ceil(w.activeOrder.timeLeft) };
-    }
-    return null;
-  }
-  if (!w.activeOrder && p.x <= 2.35 && p.z >= 7.8 && p.z <= 12.2) {
-    return { kind: 'kitchen' };
-  }
-  return null;
-}
-
-function acceptPhoOrder(w, preferredTableId) {
-  if (!w || w.activeOrder) return null;
-  var tid = (typeof preferredTableId === 'number' && preferredTableId >= 1 && preferredTableId <= 6)
-    ? preferredTableId
-    : (1 + Math.floor(Math.random() * 6));
-  var tbl = PHO_DINING_TABLES[tid - 1];
-  w.activeOrder = {
-    tableId: tbl.id,
-    x: tbl.x,
-    z: tbl.z,
-    timeLeft: 25.0,
-    maxTime: 25.0,
-    carrying: true
-  };
-  if (w.pig) w.pig.carryingBowl = true;
-  if (typeof window !== 'undefined' && window.__venueAudio) window.__venueAudio.playSfx('pickup');
-  return w.activeOrder;
-}
-
-function deliverPhoOrder(w) {
-  if (!w || !w.activeOrder || !w.activeOrder.carrying || w.activeOrder.timeLeft <= 0) return false;
-  if (Math.hypot(w.pig.x - w.activeOrder.x, w.pig.z - w.activeOrder.z) > 2.15) return false;
-  var doneTable = w.activeOrder.tableId;
-  w.activeOrder = null;
-  if (w.pig) w.pig.carryingBowl = false;
-  w.kpiCompleted = (w.kpiCompleted || 0) + 1;
-  if (typeof window !== 'undefined' && window.__venueAudio) window.__venueAudio.playSfx('deliver');
-  if (typeof postRN === 'function') postRN({ type: 'PHO_SERVED', tableId: doneTable, kpiCompleted: w.kpiCompleted });
-  return true;
-}
 
 function phoSegHitsBox(ax, az, bx, bz, b, pad) {
   var x1 = b.x1 - pad, x2 = b.x2 + pad, z1 = b.z1 - pad, z2 = b.z2 + pad;
@@ -362,14 +308,6 @@ function planPhoRealtimePath(st, tx, tz, seatTarget, actionTag) {
 }
 
 function stepPhoTpsWorld(w, dt) {
-  if (w.activeOrder && w.activeOrder.carrying) {
-    w.activeOrder.timeLeft = Math.max(0, w.activeOrder.timeLeft - dt);
-    if (w.activeOrder.timeLeft <= 0) {
-      w.activeOrder = null;
-      if (w.pig) w.pig.carryingBowl = false;
-      if (typeof postRN === 'function') postRN({ type: 'PHO_ORDER_EXPIRED' });
-    }
-  }
   w.t += dt;
   w._lastDt = dt;
   if (typeof stepSaigonBackdropTraffic === 'function' && w.traffic) {
@@ -943,32 +881,6 @@ function renderPhoWebglScene(wgl, cam, st, W, H) {
   }
   if (typeof drawPigBillboardWebgl === 'function') {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
-  }
-
-  // Biển số Bàn 1..6 rõ ràng trên từng bàn (tô sáng vàng khi là bàn đang giao KPI!)
-  for (var tbi = 0; tbi < PHO_DINING_TABLES.length; tbi++) {
-    var tbl = PHO_DINING_TABLES[tbi];
-    var isTargetTbl = st.activeOrder && st.activeOrder.tableId === tbl.id;
-    var texKey = 'phoTblNum_' + tbl.id + (isTargetTbl ? '_on' : '_off');
-    if (wgl.textures && !wgl.textures[texKey] && typeof document !== 'undefined') {
-      var nc = document.createElement('canvas');
-      nc.width = 96; nc.height = 40;
-      var nctx = nc.getContext('2d');
-      nctx.fillStyle = isTargetTbl ? '#FDE047' : '#FFFBF1';
-      nctx.fillRect(2, 2, 92, 36);
-      nctx.strokeStyle = '#2B2118';
-      nctx.lineWidth = 4;
-      nctx.strokeRect(2, 2, 92, 36);
-      nctx.fillStyle = '#2B2118';
-      nctx.font = 'bold 20px sans-serif';
-      nctx.textAlign = 'center';
-      nctx.textBaseline = 'middle';
-      nctx.fillText('BÀN ' + tbl.id, 48, 21);
-      wgl.regTex(texKey, nc, { nearest: true });
-    }
-    var useTblTex = (wgl.textures && wgl.textures[texKey]) ? texKey : 'white';
-    var bobY = isTargetTbl ? (1.58 + Math.sin(st.t * 5.0) * 0.08) : 1.38;
-    dm('quad', useTblTex, tbl.x, bobY, tbl.z, 0, cam.yaw || 0, 0, 0.72, 0.30, 1, { emissive: 1.0 });
   }
 
   // I. Hiệu ứng ánh sáng cộng hưởng: Dải nắng ngược sáng cửa, Khói bốc 3D từ 2 nồi Phở & Vòng sóng chạm sàn

@@ -8,7 +8,6 @@ interface PagodaTempleBannerWebViewProps {
   active?: boolean;
   onExitToHub?: () => void;
   onExitPagoda?: () => void;
-  onProximityChange?: (nearPrayer: boolean) => void;
 }
 
 /**
@@ -21,7 +20,6 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
   active = true,
   onExitToHub,
   onExitPagoda,
-  onProximityChange,
 }) => {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -228,18 +226,12 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
   });
 
   var lastNow = performance.now();
-  var lastNearPrayer = null;
   function loop(now) {
     var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
       stepPagodaTps(st, dt);
       pagodaAudio.tick(st);
-      var nearPrayer = !!(st.pig && (st.pig.z >= 11.5 || st.pig.x >= 7.2));
-      if (nearPrayer !== lastNearPrayer) {
-        lastNearPrayer = nearPrayer;
-        postRN({ type: 'PAGODA_PROXIMITY', nearPrayer: nearPrayer });
-      }
       if (wgl) {
         cam.vw = W; cam.vh = H;
         var asp = W / Math.max(1, H);
@@ -263,9 +255,7 @@ export const PagodaTempleBannerWebView: React.FC<PagodaTempleBannerWebViewProps>
 
   const handlePayload = (d: any) => {
     if (!d) return;
-    if (d.type === 'PAGODA_PROXIMITY') {
-      onProximityChange?.(!!d.nearPrayer);
-    } else if (d.type === 'EXIT_PAGODA') {
+    if (d.type === 'EXIT_PAGODA') {
       const exitFn = onExitPagoda || onExitToHub;
       if (exitFn) {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});

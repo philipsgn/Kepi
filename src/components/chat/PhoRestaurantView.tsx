@@ -1,73 +1,25 @@
-import React, { useState } from 'react';
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft, ShoppingBag, UtensilsCrossed } from 'lucide-react-native';
+import React from 'react';
+import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ArrowLeft } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
-import { useGamificationStore } from '../../store/gamificationStore';
 import { PhoRestaurantBannerWebView } from './PhoRestaurantBannerWebView';
 
 interface PhoRestaurantViewProps {
   onBack: () => void;
-  onGoToMarket?: () => void;
 }
 
 /**
- * Màn hình Toàn Màn Hình Quán Phở Cổ Truyền Việt Nam (QĐ 225, 278 & 279)
- * - Giao diện tối giản 0-card ghim cố định: chỉ hiện nút chỉ dẫn khi chú Heo đi sát quầy bếp hoặc đúng Bàn #N.
+ * Màn hình Toàn Màn Hình Quán Phở Cổ Truyền Việt Nam (Quyết định 225 & 281 Pure Sightseeing)
  */
-export const PhoRestaurantView: React.FC<PhoRestaurantViewProps> = ({ onBack, onGoToMarket }) => {
-  const { freshMeatStock, consumeFreshMeat, recordQuestProgress } = useGamificationStore();
-  const [cmdPayload, setCmdPayload] = useState<Record<string, any> | null>(null);
-  const [nearState, setNearState] = useState<{ kind: string; tableId?: number; timeLeft?: number } | null>(null);
-  const [activeOrder, setActiveOrder] = useState<{ tableId: number; timeLeft: number } | null>(null);
-  const [phoToast, setPhoToast] = useState<string | null>(null);
-
+export const PhoRestaurantView: React.FC<PhoRestaurantViewProps> = ({ onBack }) => {
   const handleBack = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     onBack();
   };
 
-  const handleAcceptOrder = () => {
-    if (freshMeatStock <= 0) {
-      if (onGoToMarket) onGoToMarket();
-      return;
-    }
-    setCmdPayload({ type: 'ACCEPT_PHO_ORDER', ts: Date.now() });
-  };
-
-  const handleDeliverOrder = () => {
-    setCmdPayload({ type: 'DELIVER_PHO_ORDER', ts: Date.now() });
-  };
-
-  const handlePhoServed = (tableId?: number) => {
-    const ok = consumeFreshMeat();
-    setActiveOrder(null);
-    setNearState(null);
-    if (ok) {
-      recordQuestProgress('phoServedCount', 1);
-      setPhoToast(`Đạt KPI! Đã bưng Phở lên Bàn #${tableId || 1} (-1 thịt tươi)`);
-    } else {
-      setPhoToast('Hết thịt tươi! Sang Chợ Bến Thành mua thêm nhé.');
-    }
-    setTimeout(() => setPhoToast(null), 2800);
-  };
-
-  const handleOrderExpired = () => {
-    setActiveOrder(null);
-    setNearState(null);
-    setPhoToast('Hết giờ giao đơn! Quay lại quầy bếp nhận đơn mới nhé.');
-    setTimeout(() => setPhoToast(null), 2800);
-  };
-
   return (
     <View style={styles.fullscreenContainer}>
-      <PhoRestaurantBannerWebView
-        onExitPho={onBack}
-        onPhoServed={handlePhoServed}
-        onOrderStarted={(ord) => setActiveOrder(ord)}
-        onOrderExpired={handleOrderExpired}
-        onProximityChange={(prx) => setNearState(prx)}
-        commandPayload={cmdPayload}
-      />
+      <PhoRestaurantBannerWebView onExitPho={onBack} />
       <TouchableOpacity
         style={styles.backButton}
         onPress={handleBack}
@@ -76,46 +28,6 @@ export const PhoRestaurantView: React.FC<PhoRestaurantViewProps> = ({ onBack, on
       >
         <ArrowLeft size={20} color="#2B2118" strokeWidth={2.8} />
       </TouchableOpacity>
-
-      {activeOrder ? (
-        <View style={styles.orderHudLine} pointerEvents="none">
-          <Text style={styles.orderHudText}>
-            Đơn Bàn #{activeOrder.tableId} · {activeOrder.timeLeft}s
-          </Text>
-        </View>
-      ) : null}
-
-      {phoToast ? (
-        <View style={styles.toastLine} pointerEvents="none">
-          <Text style={styles.toastText}>{phoToast}</Text>
-        </View>
-      ) : null}
-
-      {nearState?.kind === 'kitchen' ? (
-        <TouchableOpacity
-          style={[styles.servePill, freshMeatStock <= 0 && styles.emptyMeatPill]}
-          onPress={handleAcceptOrder}
-          activeOpacity={0.85}
-        >
-          {freshMeatStock > 0 ? (
-            <UtensilsCrossed size={15} color="#2B2118" strokeWidth={2.5} />
-          ) : (
-            <ShoppingBag size={15} color="#FFFFFF" strokeWidth={2.5} />
-          )}
-          <Text style={[styles.serveText, freshMeatStock <= 0 && styles.emptyMeatText]}>
-            {freshMeatStock > 0
-              ? `Nhận đơn Bưng Phở (Thịt: ${freshMeatStock}/10 · 25s)`
-              : 'Hết thịt tươi · Đi Chợ Bến Thành'}
-          </Text>
-        </TouchableOpacity>
-      ) : nearState?.kind === 'deliver_table' ? (
-        <TouchableOpacity style={styles.servePill} onPress={handleDeliverOrder} activeOpacity={0.85}>
-          <UtensilsCrossed size={15} color="#2B2118" strokeWidth={2.5} />
-          <Text style={styles.serveText}>
-            Đặt Phở xuống Bàn #{nearState.tableId} ({nearState.timeLeft}s)
-          </Text>
-        </TouchableOpacity>
-      ) : null}
     </View>
   );
 };

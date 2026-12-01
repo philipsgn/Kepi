@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft, Trophy } from 'lucide-react-native';
+import React from 'react';
+import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ArrowLeft } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
-import { useGamificationStore } from '../../store/gamificationStore';
 import { AdidasStoreBannerWebView } from './AdidasStoreBannerWebView';
 
 interface AdidasStoreViewProps {
@@ -10,38 +9,17 @@ interface AdidasStoreViewProps {
 }
 
 /**
- * Màn hình Toàn Màn Hình Cửa Hàng Adidas Flagship 2 Tầng (640 × 560 — Quyết định 227 & 278)
- * - Nút [←] quay về Tab Khám phá + Chương trình Sút Penalty.
+ * Màn hình Toàn Màn Hình Cửa Hàng Adidas Flagship 2 Tầng (Quyết định 227 & 281 Pure Sightseeing)
  */
 export const AdidasStoreView: React.FC<AdidasStoreViewProps> = ({ onBack }) => {
-  const { dailyQuests, recordQuestProgress } = useGamificationStore();
-  const [cmdPayload, setCmdPayload] = useState<Record<string, any> | null>(null);
-  const [nearTurf, setNearTurf] = useState(false);
-  const [goalToast, setGoalToast] = useState<string | null>(null);
-
   const handleBack = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     onBack();
   };
 
-  const handlePenaltyKick = () => {
-    setCmdPayload({ type: 'PENALTY_KICK', ts: Date.now() });
-  };
-
-  const handlePenaltyGoal = () => {
-    recordQuestProgress('adidasGoalsCount', 1);
-    setGoalToast('VÀO! Ghi bàn Penalty Adidas (+1 tiến độ nhiệm vụ)!');
-    setTimeout(() => setGoalToast(null), 2600);
-  };
-
   return (
     <View style={styles.fullscreenContainer}>
-      <AdidasStoreBannerWebView
-        onExitAdidas={onBack}
-        onPenaltyGoal={handlePenaltyGoal}
-        onProximityChange={setNearTurf}
-        commandPayload={cmdPayload}
-      />
+      <AdidasStoreBannerWebView onExitAdidas={onBack} />
       <TouchableOpacity
         style={styles.backButton}
         onPress={handleBack}
@@ -50,19 +28,6 @@ export const AdidasStoreView: React.FC<AdidasStoreViewProps> = ({ onBack }) => {
       >
         <ArrowLeft size={20} color="#2B2118" strokeWidth={2.8} />
       </TouchableOpacity>
-
-      {nearTurf ? (
-        <TouchableOpacity style={styles.penaltyPill} onPress={handlePenaltyKick} activeOpacity={0.85}>
-          <Trophy size={15} color="#2B2118" strokeWidth={2.5} />
-          <Text style={styles.penaltyText}>Sút Penalty ({dailyQuests.adidasGoalsCount})</Text>
-        </TouchableOpacity>
-      ) : null}
-
-      {goalToast ? (
-        <View style={styles.goalToastPill}>
-          <Text style={styles.goalToastText}>{goalToast}</Text>
-        </View>
-      ) : null}
     </View>
   );
 };

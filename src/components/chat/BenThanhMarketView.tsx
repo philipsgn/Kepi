@@ -1,10 +1,9 @@
-import React, { useMemo, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useMemo } from 'react';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ArrowLeft, ShoppingBag } from 'lucide-react-native';
+import { ArrowLeft } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { useTransactionStore } from '../../store/transactionStore';
-import { useGamificationStore } from '../../store/gamificationStore';
 import { formatVND } from '../../utils/currency';
 import { BenThanhMarketBannerWebView } from './BenThanhMarketBannerWebView';
 
@@ -21,16 +20,6 @@ export interface BenThanhMarketViewProps {
 export const BenThanhMarketView: React.FC<BenThanhMarketViewProps> = ({ onBack }) => {
   const insets = useSafeAreaInsets();
   const { transactions } = useTransactionStore();
-  const { freshMeatStock, restockFreshMeat } = useGamificationStore();
-  const [nearFood, setNearFood] = useState(false);
-  const [meatToast, setMeatToast] = useState<string | null>(null);
-
-  const handleBuyMeat = () => {
-    const next = restockFreshMeat(5);
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    setMeatToast(`Đã mua +5 thịt tươi cho Quán Phở (${next}/10)!`);
-    setTimeout(() => setMeatToast(null), 2600);
-  };
 
   const marketStats = useMemo(() => {
     const confirmed = transactions.filter((t) => (t.status === 'CONFIRMED' || !t.status) && t.type !== 'INCOME');
@@ -65,7 +54,6 @@ export const BenThanhMarketView: React.FC<BenThanhMarketViewProps> = ({ onBack }
         foodTotalText={marketStats.foodTotalText}
         visitsCount={marketStats.visitsCount}
         onExitToMap={onBack}
-        onProximityChange={setNearFood}
       />
 
       <TouchableOpacity
@@ -80,23 +68,6 @@ export const BenThanhMarketView: React.FC<BenThanhMarketViewProps> = ({ onBack }
       >
         <ArrowLeft size={18} color="#2B2118" strokeWidth={2.8} />
       </TouchableOpacity>
-
-      {nearFood ? (
-        <TouchableOpacity
-          style={styles.meatPill}
-          onPress={handleBuyMeat}
-          activeOpacity={0.85}
-        >
-          <ShoppingBag size={15} color="#2B2118" strokeWidth={2.5} />
-          <Text style={styles.meatPillText}>Mua thịt cho Phở (+5 · Kho: {freshMeatStock}/10)</Text>
-        </TouchableOpacity>
-      ) : null}
-
-      {meatToast ? (
-        <View style={styles.meatToastPill}>
-          <Text style={styles.meatToastText}>{meatToast}</Text>
-        </View>
-      ) : null}
     </View>
   );
 };

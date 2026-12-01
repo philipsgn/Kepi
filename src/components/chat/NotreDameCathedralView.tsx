@@ -1,20 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { ArrowLeft } from 'lucide-react-native';
 import { NotreDameCathedralBannerWebView } from './NotreDameCathedralBannerWebView';
-import { PrayerWishOverlay } from './PrayerWishOverlay';
 
 interface NotreDameCathedralViewProps {
   onBack: () => void;
 }
 
 /**
- * Màn Hình Toàn Màn Hình Nội Thất Nhà Thờ Đức Bà Sài Gòn (640×520 — Quyết định 219 & 279)
+ * Màn Hình Toàn Màn Hình Nội Thất Nhà Thờ Đức Bà Sài Gòn (Quyết định 219 & 281 Pure Sightseeing)
  */
 export const NotreDameCathedralView: React.FC<NotreDameCathedralViewProps> = ({ onBack }) => {
-  const [nearSanctuary, setNearSanctuary] = useState(false);
-
   const handleBack = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     onBack();
@@ -22,8 +19,7 @@ export const NotreDameCathedralView: React.FC<NotreDameCathedralViewProps> = ({ 
 
   return (
     <View style={styles.fullscreenContainer}>
-      <NotreDameCathedralBannerWebView active={true} onExitToHub={handleBack} onProximityChange={setNearSanctuary} />
-      <PrayerWishOverlay venue="cathedral" nearPrayerSpot={nearSanctuary} />
+      <NotreDameCathedralBannerWebView active={true} onExitToHub={handleBack} />
 
       <TouchableOpacity
         style={styles.floatingBackBtn}

@@ -11777,9 +11777,10 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 }
 
 // ---------------------------------------------------------------------------
-// Test 211: QĐ 278 — 7/7 Venues Daily Quest Ecosystem, Pho<->Market Meat Supply, Prayers UI & 6-Lane Pig Race
+// Test 211: QĐ 281 — 7/7 Venues Pure Sightseeing Mode & Final Phase Quest Backlog in docs/ROADMAP.md
 // ---------------------------------------------------------------------------
 {
+  const roadmapSrc = fs.readFileSync(path.join(__dirname, 'docs', 'ROADMAP.md'), 'utf8');
   const gStoreSrc = fs.readFileSync(path.join(__dirname, 'src', 'store', 'gamificationStore.ts'), 'utf8');
   const hubSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PixelHubDashboard.tsx'), 'utf8');
   const phoViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PhoRestaurantView.tsx'), 'utf8');
@@ -11788,54 +11789,40 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   const cafeViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'CafeTpsView.tsx'), 'utf8');
   const pagViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PagodaTempleView.tsx'), 'utf8');
   const cathViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'NotreDameCathedralView.tsx'), 'utf8');
-  const prayerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PrayerWishOverlay.tsx'), 'utf8');
   const stadViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'StadiumView.tsx'), 'utf8');
-  const navSrc211 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8');
-  const stadSrc211 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+  const phoSceneSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pho', 'phoTps3dScene.ts'), 'utf8');
+  const stadSceneSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
 
-  assert.ok(gStoreSrc.includes('freshMeatStock') && gStoreSrc.includes('consumeFreshMeat') && gStoreSrc.includes('restockFreshMeat'), 'gamificationStore must manage Pho<->Market freshMeatStock');
-  assert.ok(gStoreSrc.includes('addPrayer') && gStoreSrc.includes('claimDailyQuest'), 'gamificationStore must manage prayers & dailyQuests');
-  assert.ok(hubSrc.includes('Nhiệm vụ hôm nay') && hubSrc.includes('hasExpenseToday') && hubSrc.includes('claimDailyQuest'), 'PixelHubDashboard must render Daily Quests alongside expense logging');
-  assert.ok(phoViewSrc.includes('ACCEPT_PHO_ORDER') && phoViewSrc.includes('DELIVER_PHO_ORDER') && phoViewSrc.includes('onGoToMarket'), 'PhoRestaurantView must support serving pho & jumping to Market when out of meat');
-  assert.ok(mktViewSrc.includes('restockFreshMeat') && mktViewSrc.includes('Mua thịt cho Phở'), 'BenThanhMarketView must support buying fresh meat for Pho');
-  assert.ok(adiViewSrc.includes('PENALTY_KICK') && adiViewSrc.includes('adidasGoalsCount'), 'AdidasStoreView must support Penalty Kick daily quest');
-  assert.ok(cafeViewSrc.includes('Gặp Heo AI') && cafeViewSrc.includes('onOpenChat'), 'CafeTpsView must expose quick AI Best Friend chat button');
-  assert.ok(pagViewSrc.includes('PrayerWishOverlay') && cathViewSrc.includes('PrayerWishOverlay') && prayerSrc.includes('addPrayer'), 'Pagoda & Cathedral must render PrayerWishOverlay UI');
-  assert.ok(stadViewSrc.includes('START_PIG_RACE') && stadViewSrc.includes('SPRINT_PIG_RACE'), 'StadiumView must support 6-lane Pig Race controls');
+  // 1) Final Phase Quest Backlog archived in docs/ROADMAP.md
+  assert.ok(roadmapSrc.includes('GIAI ĐOẠN CUỐI') && roadmapSrc.includes('QĐ 281'), 'docs/ROADMAP.md must archive Final Phase Quest Backlog (QĐ 281)');
+  assert.ok(roadmapSrc.includes('Quán Phở') && roadmapSrc.includes('2 đầu bếp') && roadmapSrc.includes('mũi tên'), 'docs/ROADMAP.md must document Pho 2-chef & downward-arrow sole-waiter spec');
 
-  const extractRaw211 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
-  const raceApi = new Function(extractRaw211(navSrc211) + '\n' + extractRaw211(stadSrc211) + `
-    var st = createStadiumTpsState();
-    startStadiumPigRace(st);
-    var initRunners = st.pigRace.runners.length;
-    for (var i = 0; i < 30; i++) {
-      sprintStadiumPigRace(st);
-      stepStadiumTps(st, 0.05);
-      if (st.pigRace.finished) break;
-    }
-    return {
-      initRunners: initRunners,
-      finished: st.pigRace.finished,
-      rank: st.pigRace.rank,
-      pigX: st.pig.x
-    };
-  `)();
+  // 2) Store, Hub & 7/7 Venues cleaned to Pure Sightseeing
+  assert.ok(!gStoreSrc.includes('freshMeatStock') && !gStoreSrc.includes('dailyQuests') && !gStoreSrc.includes('addPrayer'), 'gamificationStore must not contain quest/prayer state');
+  assert.ok(!hubSrc.includes('Nhiệm vụ hôm nay') && !hubSrc.includes('claimDailyQuest'), 'PixelHubDashboard must not render Daily Quests');
+  assert.ok(!fs.existsSync(path.join(__dirname, 'src', 'components', 'chat', 'PrayerWishOverlay.tsx')), 'PrayerWishOverlay.tsx must be deleted');
 
-  assert.strictEqual(raceApi.initRunners, 5, 'Stadium 6-lane Pig Race must spawn 5 rival pigs alongside user Pig');
-  assert.strictEqual(raceApi.finished, true, 'User Pig sprinting on Stadium pitch track must finish race cleanly');
-  assert.ok(raceApi.rank >= 1 && raceApi.rank <= 6, 'Race finish rank must be between 1 and 6, got ' + raceApi.rank);
+  assert.ok(!phoViewSrc.includes('ACCEPT_PHO_ORDER') && !phoViewSrc.includes('Bưng Phở'), 'PhoRestaurantView must be Pure Sightseeing');
+  assert.ok(!mktViewSrc.includes('Mua thịt cho Phở') && !mktViewSrc.includes('restockFreshMeat'), 'BenThanhMarketView must be Pure Sightseeing');
+  assert.ok(!adiViewSrc.includes('PENALTY_KICK') && !adiViewSrc.includes('Sút Penalty'), 'AdidasStoreView must be Pure Sightseeing');
+  assert.ok(!cafeViewSrc.includes('onProximityChange') && !cafeViewSrc.includes('Trò chuyện cùng Heo AI'), 'CafeTpsView must be Pure Sightseeing');
+  assert.ok(!pagViewSrc.includes('PrayerWishOverlay') && !cathViewSrc.includes('PrayerWishOverlay'), 'Pagoda & Cathedral must be Pure Sightseeing');
+  assert.ok(!stadViewSrc.includes('START_PIG_RACE') && !stadViewSrc.includes('Đua Đường Pitch'), 'StadiumView must be Pure Sightseeing');
 
-  console.log('✅ Test 211 Passed: 7/7 Venues Daily Quest Ecosystem, Pho<->Market Meat Supply, Prayers UI & 6-Lane Pig Race QĐ 278 verified cleanly!');
+  // 3) Pho & Stadium 3D scenes stripped of table quads & pig race
+  assert.ok(!phoSceneSrc.includes('PHO_DINING_TABLES') && !phoSceneSrc.includes('acceptPhoOrder'), 'phoTps3dScene must remove table quads & order logic');
+  assert.ok(!stadSceneSrc.includes('startStadiumPigRace') && !stadSceneSrc.includes('sprintStadiumPigRace'), 'stadiumTps3dScene must remove pig race logic');
+
+  console.log('✅ Test 211 Passed: 7/7 Venues Pure Sightseeing Mode & Final Phase Quest Backlog QĐ 281 verified cleanly!');
 }
 
 // ---------------------------------------------------------------------------
-// Test 212: QĐ 279 — Proximity-Only UI, Pho Tables 1..6 + 25s KPI, No Old 2D Cafe in ChatView & 7-Venue GitHub Audio
+// Test 212: QĐ 279+281 — 7-Venue GitHub Audio Engine, Autoplay Unlock & Clean ChatView (No Old 2D Cafe)
 // ---------------------------------------------------------------------------
 {
   const audioSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelVenueAudioEngine.ts'), 'utf8');
   const shellSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'WebglTpsBannerShell.tsx'), 'utf8');
   const chatSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'ChatView.tsx'), 'utf8');
-  const phoSceneSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pho', 'phoTps3dScene.ts'), 'utf8');
   const phoBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PhoRestaurantBannerWebView.tsx'), 'utf8');
   const cafeBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'CafeTpsBannerWebView.tsx'), 'utf8');
   const adiBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'AdidasStoreBannerWebView.tsx'), 'utf8');
@@ -11854,57 +11841,16 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   // 2) Old 2D Cafe banner removed from ChatView
   assert.ok(!chatSrc.includes('<CafeChatBannerWebView'), 'ChatView must NOT render old 2D CafeChatBannerWebView');
 
-  // 3) All 7 banners wire venueAudioId & PROXIMITY events
-  assert.ok(phoBannerSrc.includes('venueAudioId="pho"') && phoBannerSrc.includes('PHO_PROXIMITY'), 'Pho must wire audio & proximity');
-  assert.ok(cafeBannerSrc.includes('venueAudioId="cafe"') && cafeBannerSrc.includes('CAFE_PROXIMITY'), 'Cafe must wire audio & proximity');
-  assert.ok(adiBannerSrc.includes('venueAudioId="adidas"') && adiBannerSrc.includes('ADIDAS_PROXIMITY'), 'Adidas must wire audio & proximity');
-  assert.ok(stadBannerSrc.includes('venueAudioId="stadium"') && stadBannerSrc.includes('STADIUM_PROXIMITY'), 'Stadium must wire audio & proximity');
-  assert.ok(mktBannerSrc.includes('venueAudioId="market"') && mktBannerSrc.includes('MARKET_PROXIMITY'), 'Market must wire audio & proximity');
-  assert.ok(pagBannerSrc.includes('venueAudioId="pagoda"') && pagBannerSrc.includes('PAGODA_PROXIMITY'), 'Pagoda must wire audio & proximity');
-  assert.ok(cathBannerSrc.includes('venueAudioId="cathedral"') && cathBannerSrc.includes('CATHEDRAL_PROXIMITY'), 'Cathedral must wire audio & proximity');
+  // 3) All 7 banners wire venueAudioId cleanly
+  assert.ok(phoBannerSrc.includes('venueAudioId="pho"'), 'Pho must wire audio');
+  assert.ok(cafeBannerSrc.includes('venueAudioId="cafe"'), 'Cafe must wire audio');
+  assert.ok(adiBannerSrc.includes('venueAudioId="adidas"'), 'Adidas must wire audio');
+  assert.ok(stadBannerSrc.includes('venueAudioId="stadium"'), 'Stadium must wire audio');
+  assert.ok(mktBannerSrc.includes('venueAudioId="market"'), 'Market must wire audio');
+  assert.ok(pagBannerSrc.includes('venueAudioId="pagoda"'), 'Pagoda must wire audio');
+  assert.ok(cathBannerSrc.includes('venueAudioId="cathedral"'), 'Cathedral must wire audio');
 
-  // 4) Pho Tables 1..6 + 25s KPI + Proximity simulation
-  const extractRaw212 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
-  const phoApi = new Function(extractRaw212(phoSceneSrc) + `
-    var w = createPhoTpsWorld();
-    w.pig.x = 0.0; w.pig.z = 3.0;
-    var farProx = getPhoProximity(w);
-    w.pig.x = 0.0; w.pig.z = 9.0;
-    var kitProx = getPhoProximity(w);
-    var ord = acceptPhoOrder(w, 4);
-    var wrongDeliver = deliverPhoOrder(w);
-    w.pig.x = 3.0; w.pig.z = 5.4;
-    var tblProx = getPhoProximity(w);
-    var okDeliver = deliverPhoOrder(w);
-    var ord2 = acceptPhoOrder(w, 2);
-    stepPhoTpsWorld(w, 26.0);
-    return {
-      tablesCount: PHO_DINING_TABLES.length,
-      farProx: farProx,
-      kitKind: kitProx && kitProx.kind,
-      ordTable: ord && ord.tableId,
-      ordTime: ord && ord.maxTime,
-      wrongDeliver: wrongDeliver,
-      tblKind: tblProx && tblProx.kind,
-      tblId: tblProx && tblProx.tableId,
-      okDeliver: okDeliver,
-      kpiCompleted: w.kpiCompleted,
-      expiredOrder: w.activeOrder
-    };
-  `)();
-
-  assert.strictEqual(phoApi.tablesCount, 6, 'Pho must have 6 numbered tables');
-  assert.strictEqual(phoApi.farProx, null, 'Pho proximity must be null when away from kitchen');
-  assert.strictEqual(phoApi.kitKind, 'kitchen', 'Pho proximity must detect kitchen when Pig is near counter');
-  assert.strictEqual(phoApi.ordTable, 4, 'Accepted order must target Table 4');
-  assert.strictEqual(phoApi.ordTime, 25, 'Pho KPI timer must be 25s');
-  assert.strictEqual(phoApi.wrongDeliver, false, 'Cannot deliver Pho before reaching target table');
-  assert.strictEqual(phoApi.tblKind, 'deliver_table', 'Pho proximity must detect deliver_table near Table 4');
-  assert.strictEqual(phoApi.okDeliver, true, 'Delivering at Table 4 within 25s must succeed');
-  assert.strictEqual(phoApi.kpiCompleted, 1, 'KPI completed count must increment to 1');
-  assert.strictEqual(phoApi.expiredOrder, null, 'Order exceeding 25s KPI must expire cleanly');
-
-  console.log('✅ Test 212 Passed: Proximity-Only UI, Pho Tables 1..6 + 25s KPI, No Old 2D Cafe & 7-Venue GitHub Audio QĐ 279 verified cleanly!');
+  console.log('✅ Test 212 Passed: 7-Venue GitHub Audio Engine, Autoplay Unlock & Clean ChatView QĐ 279+281 verified cleanly!');
 }
 
 // ---------------------------------------------------------------------------

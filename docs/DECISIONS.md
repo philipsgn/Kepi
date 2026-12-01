@@ -1954,3 +1954,10 @@
         2. **Mở Thông 100% Lối Đi Adidas (`pad = 0.22m`):** Thu gọn & tách khe `f1_shoebox_twr`, `man_polo`, `f1_standee_7`, `polo_island`, `polo_wall`, `f1_pegboard_s`, `f2_fold_center`, `f2_shoe_tower`, `f2_pegboard_u` đảm bảo mọi hành lang/cửa vòm rộng thông thủy `>= 0.85m` + gọi `findGridFloorPath` khi rẽ góc gặp cụm kệ dày.
         3. **Nâng Cấp Cafe & Sân Vận Động:** Giảm `pad = 0.20m` + `findGridFloorPath` cho `routeAroundCafeObstacles` & `routeAroundStadiumObstacles` (né `dugouts`, bệ Cúp VIP, bàn sa bàn & Cryo).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `docs/TPS_3D_OPEN_WORLD_SPEC.md`, `src/components/pixel/pixelNavGraph3d.ts`, `src/components/chat/{adidas,cafe,stadium}/*Tps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 281 (2026-12-01): Đưa 7 Công Trình Về Pure Sightseeing 100%, Gỡ UI/Logic Nhiệm Vụ & Lưu Kế Hoạch Giai Đoạn Cuối Vào `docs/ROADMAP.md`:**
+    - *Bối cảnh & Quyết định Sản phẩm:* Tạm gác toàn bộ hệ thống nhiệm vụ minigame/supply-chain trên 7 công trình sang **Giai đoạn Cuối của App** (lưu chi tiết tại `docs/ROADMAP.md`) để tập trung 100% nguồn lực vào logic Quản lý Chi tiêu cốt lõi.
+    - *Giải pháp kỹ thuật:*
+        1. **Pure Sightseeing 7/7 (`0` UI nhiệm vụ):** Gỡ thẻ `"Nhiệm vụ hôm nay"` khỏi `PixelHubDashboard.tsx`; gỡ `freshMeatStock`/`prayers`/`dailyQuests` khỏi `gamificationStore.ts`; gỡ `PrayerWishOverlay.tsx`, biển số `BÀN 1..6` + Bưng Phở KPI, `Mua thịt cho Phở`, `Sút Penalty`, `Gặp Heo AI`, `Đua Đường Pitch 6 Làn` & mọi `PROXIMITY` overlay ở 7 `*View.tsx`/`*BannerWebView.tsx` — màn hình 3D chỉ giữ `[←]` + nút Loa.
+        2. **Giữ Lại Hạ Tầng Chất Lượng Đã Hoàn Thiện:** Giữ nguyên Engine Âm Thanh 7 phong cách (`pixelVenueAudioEngine.ts` + `allow="autoplay"`), `ChatView.tsx` tối giản (bỏ banner Cà Phê 2D cũ), và toàn bộ sửa lỗi điều hướng A\* / khán đài SVĐ (QĐ 274–277, QĐ 280).
+    - *Tài Liệu Đồng Bộ:* `docs/ROADMAP.md`, `docs/DECISIONS.md`, `docs/screens/heocon/10-CHAT.md`, `src/store/gamificationStore.ts`, `src/components/chat/PixelHubDashboard.tsx`, 7/7 `*View.tsx` & `*BannerWebView.tsx`, `run-all-tests.js`.
