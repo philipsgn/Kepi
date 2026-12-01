@@ -214,13 +214,48 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     })();
   }, [goalName]);
 
-  // Tự động đồng bộ lại trạng thái Ẩn tiền khi quay lại từ màn Cài Đặt
+  // Tự động đồng bộ lại Ẩn tiền & dữ liệu Hồ sơ khi quay lại từ màn Cài Đặt (Restore / Reset)
   useFocusEffect(
     useCallback(() => {
-      AsyncStorage.getItem(STORAGE_KEY_MASK_MONEY).then((saved) => {
-        if (saved !== null) setIsMasked(saved === 'true');
-      });
-    }, [])
+      Promise.all([
+        AsyncStorage.getItem(STORAGE_KEY_MASK_MONEY),
+        AsyncStorage.getItem(STORAGE_KEY_GOALS_LIST),
+        AsyncStorage.getItem(STORAGE_KEY_GOAL_DEADLINE),
+        AsyncStorage.getItem(STORAGE_KEY_GOAL_REASON),
+        AsyncStorage.getItem(STORAGE_KEY_SAVINGS_RATIO),
+      ])
+        .then(([savedMask, savedGoalsStr, savedDeadline, savedReason, savedRatio]) => {
+          if (typeof profile?.privacy_mode === 'boolean') {
+            setIsMasked(profile.privacy_mode);
+          } else if (savedMask !== null) {
+            setIsMasked(savedMask === 'true');
+          } else {
+            setIsMasked(false);
+          }
+
+          if (savedGoalsStr) {
+            try {
+              const parsed = JSON.parse(savedGoalsStr);
+              setGoals(Array.isArray(parsed) ? parsed : []);
+            } catch {
+              setGoals([]);
+            }
+          } else {
+            setGoals([]);
+          }
+
+          setGoalDeadline(savedDeadline || '');
+          setGoalReason(savedReason || '');
+
+          if (savedRatio !== null) {
+            const r = parseFloat(savedRatio);
+            if (!isNaN(r) && r >= 0 && r <= 1) setSavingsRatio(r);
+          } else {
+            setSavingsRatio(0.2);
+          }
+        })
+        .catch(() => {});
+    }, [profile?.privacy_mode])
   );
 
   // Handler: Save Goal (Tạo mới hoặc chỉnh sửa mục tiêu trong danh sách)

@@ -60,6 +60,7 @@ interface BudgetState {
   dismissRolloverBanner: () => void;
   recalculateDynamicBudget: (totalSpentThisMonth?: number) => void;
   adjustWalletBalance: (newBalance: number, reason: string) => Promise<void>;
+  resetBudgetState: () => void;
 }
 
 export const useBudgetStore = create<BudgetState>((set, get) => ({
@@ -159,7 +160,7 @@ export const useBudgetStore = create<BudgetState>((set, get) => ({
           goal_target_amount: goalTargetAmount,
           base_daily_budget: baseDaily,
           updated_at: new Date().toISOString(),
-        });
+        }, { onConflict: 'user_id' });
 
         await supabase.from('profiles').update({ fav_unit: favUnit }).eq('id', userId);
       } catch {
@@ -518,6 +519,32 @@ export const useBudgetStore = create<BudgetState>((set, get) => ({
     } catch (e) {
       console.warn('Failed to save adjusted wallet balance:', e);
     }
+  },
+
+  resetBudgetState: () => {
+    const now = new Date();
+    const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const currentDayKey = getVietnamDateString(now);
+    set({
+      settings: null,
+      monthlyIncome: 0,
+      monthlyFixedCosts: 0,
+      goalName: '',
+      goalTargetAmount: 0,
+      favUnit: 'tra_sua',
+      baseDailyBudget: 0,
+      todayBudget: 0,
+      todaySpent: 0,
+      todayIncome: 0,
+      realBalance: 0,
+      savedMoney: 0,
+      lastActiveMonth: currentMonthKey,
+      lastActiveDate: currentDayKey,
+      monthRolloverBanner: null,
+      weeklyBudget: 0,
+      weeklySpent: 0,
+      isLoading: false,
+    });
   },
 }));
 

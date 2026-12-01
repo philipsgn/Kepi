@@ -1,6 +1,14 @@
 export type TransactionType = 'EXPENSE' | 'INCOME' | 'ADJUST';
 export type TransactionStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED';
-export type TransactionSource = 'PHOTO' | 'MANUAL' | 'SCREENSHOT' | 'QR' | 'VOICE' | 'OCR';
+export type TransactionSource =
+  | 'PHOTO'
+  | 'MANUAL'
+  | 'SCREENSHOT'
+  | 'QR'
+  | 'VOICE'
+  | 'OCR'
+  | 'BANK_NOTI'
+  | 'E_WALLET';
 export type PaymentMethod = 'CASH' | 'BANK' | 'E_WALLET';
 export type WaitBasketStatus = 'WAITING' | 'BOUGHT' | 'SKIPPED';
 export type FavoriteUnit = 'tra_sua' | 'ca_phe' | 'to_pho';

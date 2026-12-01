@@ -37,7 +37,7 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
   function resizeCanvas() {
     var dw = Math.max(320, window.innerWidth || 390);
     var dh = Math.max(480, window.innerHeight || 760);
-    var dpr = wgl ? Math.min(2, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);
+    var dpr = wgl ? Math.min(dw <= 500 ? 1.35 : 1.6, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);
     W = Math.round(dw * dpr);
     H = Math.round(dh * dpr);
     cv.width = W; cv.height = H;

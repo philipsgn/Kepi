@@ -12,6 +12,7 @@ interface WaitBasketState {
   resolveItem: (id: string, outcome: 'BOUGHT' | 'SKIPPED') => Promise<void>;
   loadItems: (userId: string) => Promise<void>;
   getPendingTotalAmount: () => number;
+  resetWaitBasket: () => void;
 }
 
 export const useWaitBasketStore = create<WaitBasketState>((set, get) => ({
@@ -53,11 +54,13 @@ export const useWaitBasketStore = create<WaitBasketState>((set, get) => ({
     flushSyncQueue().catch(() => {});
   },
 
-  loadItems: async (userId: string) => {
+  loadItems: async (_userId: string) => {
     try {
       const cached = await AsyncStorage.getItem('vi_locket_wait_basket');
       if (cached) {
         set({ items: JSON.parse(cached) });
+      } else {
+        set({ items: [] });
       }
     } catch {
       // Bỏ qua lỗi
@@ -68,5 +71,9 @@ export const useWaitBasketStore = create<WaitBasketState>((set, get) => ({
     return get()
       .items.filter((i) => i.status === 'WAITING')
       .reduce((sum, i) => sum + i.amount, 0);
+  },
+
+  resetWaitBasket: () => {
+    set({ items: [] });
   },
 }));

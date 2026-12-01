@@ -45,25 +45,30 @@ var M4 = {
       1
     ]);
   },
-  trs: function(px, py, pz, rx, ry, rz, sx, sy, sz) {
+  trsInto: function(out, px, py, pz, rx, ry, rz, sx, sy, sz) {
     var cx = Math.cos(rx), sxr = Math.sin(rx);
     var cy = Math.cos(ry), syr = Math.sin(ry);
     var cz = Math.cos(rz), szr = Math.sin(rz);
-    var m00 = (cy*cz + syr*sxr*szr) * sx;
-    var m01 = (cx*szr) * sx;
-    var m02 = (-syr*cz + cy*sxr*szr) * sx;
-    var m10 = (-cy*szr + syr*sxr*cz) * sy;
-    var m11 = (cx*cz) * sy;
-    var m12 = (syr*szr + cy*sxr*cz) * sy;
-    var m20 = (syr*cx) * sz;
-    var m21 = (-sxr) * sz;
-    var m22 = (cy*cx) * sz;
-    return new Float32Array([
-      m00, m01, m02, 0,
-      m10, m11, m12, 0,
-      m20, m21, m22, 0,
-      px,  py,  pz,  1
-    ]);
+    out[0] = (cy*cz + syr*sxr*szr) * sx;
+    out[1] = (cx*szr) * sx;
+    out[2] = (-syr*cz + cy*sxr*szr) * sx;
+    out[3] = 0;
+    out[4] = (-cy*szr + syr*sxr*cz) * sy;
+    out[5] = (cx*cz) * sy;
+    out[6] = (syr*szr + cy*sxr*cz) * sy;
+    out[7] = 0;
+    out[8] = (syr*cx) * sz;
+    out[9] = (-sxr) * sz;
+    out[10] = (cy*cx) * sz;
+    out[11] = 0;
+    out[12] = px;
+    out[13] = py;
+    out[14] = pz;
+    out[15] = 1;
+    return out;
+  },
+  trs: function(px, py, pz, rx, ry, rz, sx, sy, sz) {
+    return M4.trsInto(new Float32Array(16), px, py, pz, rx, ry, rz, sx, sy, sz);
   }
 };
 
@@ -71,8 +76,8 @@ var M4 = {
 function createPixelWebglRenderer(canvas) {
   var gl = null;
   try {
-    gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' }) ||
-         canvas.getContext('experimental-webgl', { antialias: true, alpha: false });
+    gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) ||
+         canvas.getContext('experimental-webgl', { antialias: false, alpha: false });
   } catch (e) { gl = null; }
   if (!gl) return null;
 
@@ -405,6 +410,8 @@ function createPixelWebglRenderer(canvas) {
     fogCol: [0.28, 0.26, 0.18],
     fogParams: [8.5, 26.0, 0.55]
   };
+  var _trsMat = new Float32Array(16);
+  var _cullCam = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 1, active: false };
 
   function beginFrame(W, H, cam, atmosphere) {
     var at = atmosphere || defaultAtmo;
@@ -416,6 +423,22 @@ function createPixelWebglRenderer(canvas) {
     gl.depthMask(true);
     gl.disable(gl.BLEND);
     gl.useProgram(prog);
+
+    if (cam && cam.pos && typeof cam.lookX === 'number') {
+      var cfx = cam.lookX - cam.pos.x;
+      var cfy = cam.lookY - cam.pos.y;
+      var cfz = cam.lookZ - cam.pos.z;
+      var cfl = Math.hypot(cfx, cfy, cfz);
+      if (cfl > 1e-4) {
+        _cullCam.x = cam.pos.x; _cullCam.y = cam.pos.y; _cullCam.z = cam.pos.z;
+        _cullCam.fx = cfx / cfl; _cullCam.fy = cfy / cfl; _cullCam.fz = cfz / cfl;
+        _cullCam.active = true;
+      } else {
+        _cullCam.active = false;
+      }
+    } else {
+      _cullCam.active = false;
+    }
 
     var aspect = W / Math.max(1, H);
     var fovy = aspect < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, aspect))) : 0.82;
@@ -456,6 +479,11 @@ function createPixelWebglRenderer(canvas) {
   }
 
   function drawMesh(meshName, texName, px, py, pz, rx, ry, rz, sx, sy, sz, opts) {
+    if (_cullCam.active) {
+      var rad = 0.9 * Math.max(Math.abs(sx), Math.abs(sy), Math.abs(sz));
+      var dot = (px - _cullCam.x) * _cullCam.fx + (py - _cullCam.y) * _cullCam.fy + (pz - _cullCam.z) * _cullCam.fz;
+      if (dot < -(rad + 0.65)) return;
+    }
     var m = meshes[meshName] || meshes.box;
     if (activeMesh !== m) {
       activeMesh = m;
@@ -472,7 +500,7 @@ function createPixelWebglRenderer(canvas) {
       gl.uniform1i(loc.uTex, 0);
     }
     var o = opts || {};
-    var model = M4.trs(px, py, pz, rx || 0, ry || 0, rz || 0, sx, sy, sz);
+    var model = M4.trsInto(_trsMat, px, py, pz, rx || 0, ry || 0, rz || 0, sx, sy, sz);
     gl.uniformMatrix4fv(loc.uModel, false, model);
     gl.uniform2f(loc.uUvScale, o.us || 1, o.vs || 1);
     gl.uniform2f(loc.uUvOffset, o.uo || 0, o.vo || 0);

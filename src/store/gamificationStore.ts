@@ -84,6 +84,7 @@ interface GamificationState {
   useDiceRoll: () => boolean;
   setMonopolyPosition: (pos: number) => Promise<void>;
   resetDailyDiceRolls: () => void;
+  resetGamificationState: () => void;
 }
 
 function serializeGamificationState(state: GamificationState) {
@@ -383,5 +384,34 @@ export const useGamificationStore = create<GamificationState>((set, get) => ({
   resetDailyDiceRolls: () => {
     set({ diceRollsLeft: 2 });
     AsyncStorage.setItem(STORAGE_KEY_GAMIFICATION, JSON.stringify(get())).catch(() => {});
+  },
+
+  resetGamificationState: () => {
+    set({
+      fepPoints: 100,
+      streakDays: 1,
+      cloudTier: 1,
+      tierName: 'Mây Non Lơ Lửng',
+      mascotMood: 'CHILL',
+      equippedSkinId: 'skin_default',
+      unlockedSkinIds: ['skin_default'],
+      unlockedAchievements: [],
+      diceRollsLeft: 2,
+      monopolyPosition: 0,
+      gameTickets: 3,
+      pigFood: 10,
+      pigHunger: 75,
+      fishHunger: 72,
+      flowerWater: 68,
+      savedBabies: 0,
+      flyBestScore: 0,
+      flyFoodEarned: 0,
+      shooterMaxWave: 1,
+      crossRoadStars: 0,
+      crossRoadMaxLevel: 1,
+      crossRoadFoodEarned: 0,
+      crossRoadLevelStars: [0, 0, 0, 0],
+      isLoading: false,
+    });
   },
 }));

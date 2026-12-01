@@ -10,6 +10,9 @@ import * as Sharing from 'expo-sharing';
 import { useTransactionStore } from '../store/transactionStore';
 import { useBudgetStore } from '../store/budgetStore';
 import { useAuthStore } from '../store/authStore';
+import { useCategoryStore } from '../store/categoryStore';
+import { useGamificationStore } from '../store/gamificationStore';
+import { useWaitBasketStore } from '../store/waitBasketStore';
 
 export interface BackupPayload {
   version: number;
@@ -18,6 +21,7 @@ export interface BackupPayload {
   user: {
     fullName: string;
     favUnit?: string;
+    privacyMode?: boolean;
   };
   budget: {
     monthlyIncome: number;
@@ -25,6 +29,9 @@ export interface BackupPayload {
     baseDailyBudget: number;
     goalName: string;
     goalTargetAmount: number;
+    savingsRatio?: number;
+    goalDeadline?: string;
+    goalReason?: string;
   };
   fixedCostItems: unknown[];
   goals: unknown[];
@@ -45,12 +52,26 @@ export async function exportAppDataAsync(): Promise<{ success: boolean; filePath
     const budgetStore = useBudgetStore.getState();
     const txStore = useTransactionStore.getState();
 
-    const [cachedGoals, cachedFixedCosts, cachedGamification, cachedCategories, cachedWaitBasket] = await Promise.all([
+    const [
+      cachedGoals,
+      cachedFixedCosts,
+      cachedGamification,
+      cachedCategories,
+      cachedWaitBasket,
+      cachedMaskMoney,
+      cachedSavingsRatio,
+      cachedGoalDeadline,
+      cachedGoalReason,
+    ] = await Promise.all([
       AsyncStorage.getItem('vi_locket_goals_list'),
       AsyncStorage.getItem('vi_locket_fixed_cost_items'),
       AsyncStorage.getItem('@pigfly_gamification_v4'),
       AsyncStorage.getItem('vi_locket_custom_categories'),
       AsyncStorage.getItem('vi_locket_wait_basket'),
+      AsyncStorage.getItem('vi_locket_mask_money'),
+      AsyncStorage.getItem('vi_locket_savings_ratio'),
+      AsyncStorage.getItem('vi_locket_goal_deadline'),
+      AsyncStorage.getItem('vi_locket_goal_reason'),
     ]);
 
     // Nhúng toàn bộ file ảnh cục bộ vào bản sao lưu
@@ -95,6 +116,7 @@ export async function exportAppDataAsync(): Promise<{ success: boolean; filePath
       user: {
         fullName: authStore.profile?.full_name || authStore.user?.full_name || 'Bạn',
         favUnit: budgetStore.favUnit,
+        privacyMode: authStore.profile?.privacy_mode ?? cachedMaskMoney === 'true',
       },
       budget: {
         monthlyIncome: budgetStore.monthlyIncome,
@@ -102,6 +124,9 @@ export async function exportAppDataAsync(): Promise<{ success: boolean; filePath
         baseDailyBudget: budgetStore.baseDailyBudget,
         goalName: budgetStore.goalName,
         goalTargetAmount: budgetStore.goalTargetAmount,
+        savingsRatio: cachedSavingsRatio !== null ? parseFloat(cachedSavingsRatio) : undefined,
+        goalDeadline: cachedGoalDeadline || undefined,
+        goalReason: cachedGoalReason || undefined,
       },
       fixedCostItems: cachedFixedCosts ? JSON.parse(cachedFixedCosts) : [],
       goals: cachedGoals ? JSON.parse(cachedGoals) : [],
@@ -228,15 +253,33 @@ export async function restoreAppDataAsync(jsonString: string): Promise<{ success
       await AsyncStorage.setItem('vi_locket_goals_list', JSON.stringify(parsed.goals));
     }
 
-    // 4b. Phục hồi Gamification, Categories, WaitBasket
+    // 4b. Phục hồi Gamification, Categories, WaitBasket & nạp lại vào RAM
     if (parsed.gamification) {
       await AsyncStorage.setItem('@pigfly_gamification_v4', JSON.stringify(parsed.gamification));
+      await useGamificationStore.getState().loadGamificationState();
     }
     if (Array.isArray(parsed.categories)) {
       await AsyncStorage.setItem('vi_locket_custom_categories', JSON.stringify(parsed.categories));
+      await useCategoryStore.getState().initializeCategories();
     }
     if (Array.isArray(parsed.waitBasket)) {
       await AsyncStorage.setItem('vi_locket_wait_basket', JSON.stringify(parsed.waitBasket));
+      await useWaitBasketStore.getState().loadItems(userId);
+    }
+
+    // 4c. Phục hồi Preferences Hồ sơ / Cài đặt (Ẩn tiền, Tỉ lệ tiết kiệm, Hạn/Lý do mục tiêu)
+    if (typeof parsed.user?.privacyMode === 'boolean') {
+      await AsyncStorage.setItem('vi_locket_mask_money', String(parsed.user.privacyMode));
+      await useAuthStore.getState().updateProfile({ privacy_mode: parsed.user.privacyMode });
+    }
+    if (typeof parsed.budget?.savingsRatio === 'number' && !isNaN(parsed.budget.savingsRatio)) {
+      await AsyncStorage.setItem('vi_locket_savings_ratio', String(parsed.budget.savingsRatio));
+    }
+    if (typeof parsed.budget?.goalDeadline === 'string') {
+      await AsyncStorage.setItem('vi_locket_goal_deadline', parsed.budget.goalDeadline);
+    }
+    if (typeof parsed.budget?.goalReason === 'string') {
+      await AsyncStorage.setItem('vi_locket_goal_reason', parsed.budget.goalReason);
     }
 
     // 5. Phục hồi Tên người dùng nếu có

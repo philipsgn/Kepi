@@ -39,7 +39,11 @@ import {
 } from 'lucide-react-native';
 import { Spacing } from '../../constants/layout';
 import { useAuthStore } from '../../store/authStore';
+import { useBudgetStore } from '../../store/budgetStore';
+import { useCategoryStore } from '../../store/categoryStore';
+import { useGamificationStore } from '../../store/gamificationStore';
 import { useTransactionStore } from '../../store/transactionStore';
+import { useWaitBasketStore } from '../../store/waitBasketStore';
 import { ThemeSettingsCard } from '../profile/ThemeSettingsCard';
 import { DataBackupCard } from '../profile/DataBackupCard';
 import { LockScreenSettingsCard } from '../profile/LockScreenSettingsCard';
@@ -89,7 +93,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
 
   const { contentBottomPadding } = useBottomInset();
 
-  const { user, updateProfile, signOut } = useAuthStore();
+  const { user, profile, updateProfile, signOut } = useAuthStore();
   const { loadTransactions } = useTransactionStore();
 
   const [isMasked, setIsMasked] = useState(false);
@@ -129,7 +133,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
     (async () => {
       try {
         const savedMask = await AsyncStorage.getItem(STORAGE_KEY_MASK_MONEY);
-        if (savedMask !== null) setIsMasked(savedMask === 'true');
+        if (typeof profile?.privacy_mode === 'boolean') {
+          setIsMasked(profile.privacy_mode);
+        } else if (savedMask !== null) {
+          setIsMasked(savedMask === 'true');
+        }
         await refreshLocationPermissions();
       } catch (err) {
         console.warn('Failed to load settings preferences:', err);
@@ -284,18 +292,26 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
             try {
               await AsyncStorage.multiRemove([
                 'vi_locket_transactions_data',
-                'vi_locket_budget_setup',
                 'vi_locket_budget_data',
                 'vi_locket_goals_list',
+                'vi_locket_goal_deadline',
+                'vi_locket_goal_reason',
                 'vi_locket_fixed_cost_items',
                 'vi_locket_savings_ratio',
+                'vi_locket_wallet_adjustments',
                 '@pigfly_gamification_v4',
                 'vi_locket_wait_basket',
                 '@vi_locket_home_preferences',
                 'vi_locket_custom_categories',
-                'vi_locket_cached_user',
                 STORAGE_KEY_MASK_MONEY,
               ]);
+
+              setIsMasked(false);
+              await updateProfile({ privacy_mode: false });
+              useBudgetStore.getState().resetBudgetState();
+              useGamificationStore.getState().resetGamificationState();
+              await useCategoryStore.getState().resetToDefaults();
+              useWaitBasketStore.getState().resetWaitBasket();
 
               if (user?.id) {
                 await loadTransactions(user.id);

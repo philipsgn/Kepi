@@ -11927,4 +11927,103 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 213 Passed: Grid A* + Unblocked Adidas / Cafe / Stadium Walkability QĐ 280 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 213 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (213/213)!');
+// ---------------------------------------------------------------------------
+// Test 214: QĐ 282 — Frontend/Backend Key-Value Parity & Profile <-> Settings Sync
+// ---------------------------------------------------------------------------
+{
+  const dbTypesSrc = fs.readFileSync(path.join(__dirname, 'src', 'types', 'database.ts'), 'utf8');
+  const mig007Src = fs.readFileSync(path.join(__dirname, 'supabase', 'migrations', '007_profile_privacy_and_sentiment_parity.sql'), 'utf8');
+  const budgetSrc = fs.readFileSync(path.join(__dirname, 'src', 'store', 'budgetStore.ts'), 'utf8');
+  const gStoreSrc = fs.readFileSync(path.join(__dirname, 'src', 'store', 'gamificationStore.ts'), 'utf8');
+  const waitSrc = fs.readFileSync(path.join(__dirname, 'src', 'store', 'waitBasketStore.ts'), 'utf8');
+  const backupSrc = fs.readFileSync(path.join(__dirname, 'src', 'services', 'dataBackupService.ts'), 'utf8');
+  const settingsSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'SettingsView.tsx'), 'utf8');
+  const profileSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'ProfileView.tsx'), 'utf8');
+
+  // 1) SQL Migration 007 & database.ts parity
+  assert.ok(dbTypesSrc.includes("'BANK_NOTI'") && dbTypesSrc.includes("'E_WALLET'"), 'TransactionSource must include BANK_NOTI & E_WALLET');
+  assert.ok(mig007Src.includes('privacy_mode BOOLEAN DEFAULT FALSE'), 'Migration 007 must add profiles.privacy_mode');
+  assert.ok(mig007Src.includes("'WORTH_IT', 'REGRET', 'NORMAL'") && mig007Src.includes('TYPE TEXT'), 'Migration 007 must align sentiment_rating to TEXT');
+
+  // 2) budgetStore upsert onConflict & store resets
+  assert.ok(budgetSrc.includes("{ onConflict: 'user_id' }"), 'budgetStore.setupBudget must pass onConflict: user_id');
+  assert.ok(budgetSrc.includes('resetBudgetState'), 'budgetStore must expose resetBudgetState');
+  assert.ok(gStoreSrc.includes('resetGamificationState'), 'gamificationStore must expose resetGamificationState');
+  assert.ok(waitSrc.includes('resetWaitBasket'), 'waitBasketStore must expose resetWaitBasket');
+
+  // 3) SettingsView.handleResetAllData preserves session & resets RAM stores
+  const resetBlock = settingsSrc.slice(settingsSrc.indexOf('handleResetAllData'), settingsSrc.indexOf('handleDeleteAccount'));
+  assert.ok(!resetBlock.includes("'vi_locket_cached_user'"), 'handleResetAllData must NOT remove vi_locket_cached_user');
+  assert.ok(resetBlock.includes("'vi_locket_goal_deadline'") && resetBlock.includes("'vi_locket_goal_reason'"), 'handleResetAllData must remove goal deadline & reason');
+  assert.ok(resetBlock.includes('resetBudgetState()') && resetBlock.includes('resetGamificationState()') && resetBlock.includes('resetWaitBasket()'), 'handleResetAllData must reset RAM stores');
+
+  // 4) dataBackupService & ProfileView sync
+  assert.ok(backupSrc.includes('privacyMode') && backupSrc.includes('savingsRatio') && backupSrc.includes('goalDeadline') && backupSrc.includes('goalReason'), 'BackupPayload must include Profile/Settings preferences');
+  assert.ok(backupSrc.includes('initializeCategories()') && backupSrc.includes('loadGamificationState()') && backupSrc.includes('loadItems('), 'Restore must reload in-memory stores');
+  assert.ok(profileSrc.includes('profile?.privacy_mode') && profileSrc.includes('STORAGE_KEY_GOALS_LIST'), 'ProfileView useFocusEffect must sync privacy_mode & goals after Settings changes');
+
+  console.log('✅ Test 214 Passed: Frontend/Backend Key-Value Parity & Profile <-> Settings Sync QĐ 282 verified cleanly!');
+}
+
+// ---------------------------------------------------------------------------
+// Test 215: QĐ 283 — Android APK WebGL Performance (Zero-GC Matrix, Behind-Camera Culling, No-MSAA & Mobile DPR Cap 1.35)
+// ---------------------------------------------------------------------------
+{
+  const wglSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8');
+  assert.ok(wglSrc.includes('trsInto:') && wglSrc.includes('M4.trsInto(_trsMat'), 'pixelWebgl3dEngine must reuse _trsMat via M4.trsInto (0 GC per drawMesh)');
+  assert.ok(wglSrc.includes('antialias: false'), 'WebGL context must disable 4x MSAA for mobile pixel-art performance');
+  assert.ok(wglSrc.includes('_cullCam.active') && wglSrc.includes('if (dot < -(rad + 0.65)) return;'), 'drawMesh must cull objects strictly behind camera');
+
+  const bannerFiles = [
+    'AdidasStoreBannerWebView.tsx',
+    'BenThanhMarketBannerWebView.tsx',
+    'CafeTpsBannerWebView.tsx',
+    'NotreDameCathedralBannerWebView.tsx',
+    'PagodaTempleBannerWebView.tsx',
+    'PhoRestaurantBannerWebView.tsx',
+    'StadiumBannerWebView.tsx',
+  ];
+  for (const bf of bannerFiles) {
+    const src = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', bf), 'utf8');
+    assert.ok(src.includes('dw <= 500 ? 1.35 : 1.6'), `${bf} must cap mobile WebGL DPR at 1.35`);
+  }
+
+  // Functional simulation: behind-camera drawMesh calls must be culled
+  const extractRaw215 = (src) => src.match(/return String\.raw`([\s\S]*?)`;/)[1];
+  let draws215 = 0;
+  const mockGl215 = {
+    VERTEX_SHADER: 1, FRAGMENT_SHADER: 2, COMPILE_STATUS: 3, LINK_STATUS: 4,
+    ARRAY_BUFFER: 5, ELEMENT_ARRAY_BUFFER: 6, STATIC_DRAW: 7, TRIANGLES: 8, UNSIGNED_SHORT: 9,
+    TEXTURE_2D: 10, TEXTURE0: 11, RGBA: 12, UNSIGNED_BYTE: 13, NEAREST: 14, LINEAR: 15,
+    REPEAT: 16, CLAMP_TO_EDGE: 17, TEXTURE_MIN_FILTER: 18, TEXTURE_MAG_FILTER: 19,
+    TEXTURE_WRAP_S: 20, TEXTURE_WRAP_T: 21, COLOR_BUFFER_BIT: 22, DEPTH_BUFFER_BIT: 23,
+    DEPTH_TEST: 24, BLEND: 25, SRC_ALPHA: 26, ONE: 27, ONE_MINUS_SRC_ALPHA: 28,
+    createShader: () => ({}), shaderSource: () => {}, compileShader: () => {},
+    getShaderParameter: () => true, createProgram: () => ({}), attachShader: () => {},
+    linkProgram: () => {}, getProgramParameter: () => true, useProgram: () => {},
+    getAttribLocation: () => 0, getUniformLocation: () => ({}),
+    createBuffer: () => ({}), bindBuffer: () => {}, bufferData: () => {},
+    enableVertexAttribArray: () => {}, vertexAttribPointer: () => {},
+    createTexture: () => ({}), bindTexture: () => {}, texImage2D: () => {},
+    texParameteri: () => {}, generateMipmap: () => {}, activeTexture: () => {},
+    viewport: () => {}, clearColor: () => {}, clear: () => {},
+    enable: () => {}, disable: () => {}, depthMask: () => {}, blendFunc: () => {},
+    uniformMatrix4fv: () => {}, uniform1i: () => {}, uniform1f: () => {},
+    uniform2f: () => {}, uniform3f: () => {}, uniform4f: () => {},
+    drawElements: () => { draws215++; },
+  };
+  const mockCanvas215 = { getContext: () => mockGl215 };
+  new Function('document', 'canvas', extractRaw215(wglSrc) + `
+    var wgl = createPixelWebglRenderer(canvas);
+    var cam = { pos: { x: 0, y: 2, z: 0 }, lookX: 0, lookY: 2, lookZ: 10 };
+    wgl.beginFrame(400, 720, cam);
+    wgl.drawMesh('box', 'white', 0, 1, 5, 0, 0, 0, 1, 1, 1);   // in front (+Z) -> drawn
+    wgl.drawMesh('box', 'white', 0, 1, -8, 0, 0, 0, 1, 1, 1);  // behind (-Z) -> culled
+  `)({ createElement: () => ({ width: 4, height: 4, getContext: () => ({ fillStyle: '', fillRect: () => {} }) }) }, mockCanvas215);
+
+  assert.strictEqual(draws215, 1, 'Behind-camera mesh must be culled (expected 1 draw, got ' + draws215 + ')');
+
+  console.log('✅ Test 215 Passed: Android APK WebGL Performance (Zero-GC Matrix, Behind-Camera Culling, No-MSAA & Mobile DPR Cap 1.35) QĐ 283 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 215 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (215/215)!');

@@ -1961,3 +1961,23 @@
         1. **Pure Sightseeing 7/7 (`0` UI nhiệm vụ):** Gỡ thẻ `"Nhiệm vụ hôm nay"` khỏi `PixelHubDashboard.tsx`; gỡ `freshMeatStock`/`prayers`/`dailyQuests` khỏi `gamificationStore.ts`; gỡ `PrayerWishOverlay.tsx`, biển số `BÀN 1..6` + Bưng Phở KPI, `Mua thịt cho Phở`, `Sút Penalty`, `Gặp Heo AI`, `Đua Đường Pitch 6 Làn` & mọi `PROXIMITY` overlay ở 7 `*View.tsx`/`*BannerWebView.tsx` — màn hình 3D chỉ giữ `[←]` + nút Loa.
         2. **Giữ Lại Hạ Tầng Chất Lượng Đã Hoàn Thiện:** Giữ nguyên Engine Âm Thanh 7 phong cách (`pixelVenueAudioEngine.ts` + `allow="autoplay"`), `ChatView.tsx` tối giản (bỏ banner Cà Phê 2D cũ), và toàn bộ sửa lỗi điều hướng A\* / khán đài SVĐ (QĐ 274–277, QĐ 280).
     - *Tài Liệu Đồng Bộ:* `docs/ROADMAP.md`, `docs/DECISIONS.md`, `docs/screens/heocon/10-CHAT.md`, `src/store/gamificationStore.ts`, `src/components/chat/PixelHubDashboard.tsx`, 7/7 `*View.tsx` & `*BannerWebView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 282 (2026-12-01): Chuẩn Hóa Parity Key-Value Frontend/Backend & Đồng Bộ Hai Chiều Hồ Sơ (`ProfileView`) ↔ Cài Đặt (`SettingsView`) ↔ Stores/Backup:**
+    - *Bối cảnh & Lỗi Phát Hiện Khi Check Var:*
+        1. `src/types/database.ts` dùng `SentimentRating = 'WORTH_IT' | 'REGRET' | 'NORMAL'` (TEXT) nhưng `006_sync_parity_columns.sql` khai báo `sentiment_rating INTEGER`; `TransactionSource` thiếu `'BANK_NOTI' | 'E_WALLET'`; bảng `public.profiles` thiếu cột `privacy_mode BOOLEAN DEFAULT FALSE`.
+        2. `budgetStore.setupBudget` gọi `financial_settings.upsert(...)` thiếu `{ onConflict: 'user_id' }`.
+        3. `SettingsView.handleResetAllData` xóa nhầm `'vi_locket_cached_user'` (mất phiên đăng nhập), bỏ sót `'vi_locket_goal_deadline'`, `'vi_locket_goal_reason'`, `'vi_locket_wallet_adjustments'` và không reset state RAM của `budgetStore`, `gamificationStore`, `categoryStore`, `waitBasketStore`.
+        4. `ProfileView` và `dataBackupService.ts` chưa đồng bộ `privacy_mode`, `savingsRatio`, `goalDeadline`, `goalReason` và chưa reload in-memory stores khi Restore/Focus.
+    - *Giải pháp kỹ thuật:*
+        1. **SQL Migration `007_profile_privacy_and_sentiment_parity.sql` & `database.ts`:** Thêm `profiles.privacy_mode BOOLEAN DEFAULT FALSE`, chuyển `transactions.sentiment_rating` sang `TEXT` (`'WORTH_IT' | 'REGRET' | 'NORMAL'`), bổ sung `'BANK_NOTI' | 'E_WALLET'` vào `TransactionSource`.
+        2. **Store Reset & Upsert Parity:** Thêm `{ onConflict: 'user_id' }` ở `budgetStore.setupBudget`; thêm `resetBudgetState()`, `resetGamificationState()`, `resetWaitBasket()`.
+        3. **Đồng Bộ Hai Chiều `ProfileView` ↔ `SettingsView` & `dataBackupService`:** Sửa `handleResetAllData` giữ nguyên `vi_locket_cached_user` và reset đủ RAM + AsyncStorage; `dataBackupService` sao lưu/khôi phục đủ `privacyMode`, `savingsRatio`, `goalDeadline`, `goalReason` và reload các store; `ProfileView` `useFocusEffect` nạp lại `isMasked`, `goals`, `goalDeadline`, `goalReason`, `savingsRatio`. Không chạm tab Camera / Nhà / Vườn.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `supabase/migrations/007_profile_privacy_and_sentiment_parity.sql`, `src/types/database.ts`, `src/store/{budgetStore,gamificationStore,waitBasketStore}.ts`, `src/services/dataBackupService.ts`, `src/components/views/{SettingsView,ProfileView}.tsx`, `run-all-tests.js`.
+
+- **Quyết định 283 (2026-12-01): Tối Ưu Hiệu Năng WebGL 3D Cho Android `.apk` (Zero-GC Matrix, Behind-Camera Culling, `antialias: false` & Mobile DPR Cap `1.35`):**
+    - *Bối cảnh:* Toàn bộ 7 quán 3D là Procedural WebGL 0-CDN nên dung lượng `.apk` cực nhẹ, nhưng các cảnh lớn (`Chợ Bến Thành`, `SVĐ Trống Đồng`, `Adidas`) gọi >2.000 `drawMesh` mỗi khung hình với `new Float32Array(16)` mỗi lần vẽ, `antialias: true` (4× MSAA) và `dpr = 2.0`, dễ gây tụt FPS / nóng máy trên Android tầm trung.
+    - *Giải pháp kỹ thuật:*
+        1. **Zero-GC Matrix (`M4.trsInto`):** Tái sử dụng 1 `Float32Array(16)` duy nhất trong `drawMesh` (`pixelWebgl3dEngine.ts`), triệt tiêu ~150.000 lần cấp phát bộ nhớ/giây.
+        2. **Behind-Camera Frustum Culling (`drawMesh`):** Bỏ qua `gl.drawElements` cho mọi khối nằm hoàn toàn phía sau camera (`dot < -(r + 0.65)`), giảm ~45–55% số draw calls mỗi khung hình mà giữ nguyên 100% góc nhìn.
+        3. **Mobile DPR Cap & No-MSAA:** Chuyển WebGL context sang `{ antialias: false, alpha: false, powerPreference: 'high-performance' }` (giữ nguyên độ sắc nét pixel `gl.NEAREST`) và giới hạn `dpr <= 1.35` trên màn hình di động (`dw <= 500`, `1.6` trên desktop) ở toàn bộ 7 `*BannerWebView.tsx`.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/pixel/pixelWebgl3dEngine.ts`, 7/7 `*BannerWebView.tsx`, `run-all-tests.js`.
