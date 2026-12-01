@@ -5676,7 +5676,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
       streetBannerCode.includes('Nón lá & Áo dài') &&
       streetBannerCode.includes('Gốm & Sơn mài') &&
       streetBannerCode.includes('Lồng đèn & Heo đất') &&
-      mapCode.includes('BenThanhStreetBannerWebView'),
+      mapCode.includes('PlaceOsmMapCard'),
     'BenThanhStreetBannerWebView must render scrolling 584px Ben Thanh street with food and souvenir stalls'
   );
 
@@ -12047,4 +12047,19 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 216 Passed: Real 0đ OpenStreetMap/CARTO Map (Web + Expo Go + .apk) & Favorite Quán Tủ ⭐ QĐ 284 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 216 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (216/216)!');
+// ---------------------------------------------------------------------------
+// Test 217: QĐ 285 — Quán Quen Map-First Header, Remove Old Market Banner, Search, Detail Sheet & Manual Pin
+// ---------------------------------------------------------------------------
+{
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(!mapViewSrc.includes('<BenThanhStreetBannerWebView'), 'PiggySpendMapView must remove old BenThanhStreetBannerWebView & Phở bò/Bún bò pills');
+  assert.ok(mapViewSrc.indexOf('<PlaceOsmMapCard') < mapViewSrc.indexOf('heroPassportCard'), 'PlaceOsmMapCard must be positioned at the top above heroPassportCard');
+  assert.ok(mapViewSrc.includes('searchQuery') && mapViewSrc.includes('Tìm tên quán, tên đường, món tủ...'), 'PiggySpendMapView must include quick search bar');
+  assert.ok(mapViewSrc.includes('@pigfly_place_notes_v1') && mapViewSrc.includes('Ghi chú món tủ / gửi xe'), 'PiggySpendMapView must persist favorite dish notes in detail sheet');
+  assert.ok(mapViewSrc.includes('@pigfly_manual_places_v1') && mapViewSrc.includes('Ghim quán mới'), 'PiggySpendMapView must support manual place pinning FAB & modal');
+
+  console.log('✅ Test 217 Passed: Quán Quen Map-First Header, Search, Detail Sheet & Manual Pin QĐ 285 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 217 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (217/217)!');

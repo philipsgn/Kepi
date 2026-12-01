@@ -3,10 +3,12 @@ import {
   Alert,
   Image,
   Linking,
+  Modal,
   Platform,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -21,11 +23,15 @@ import {
   LocateFixed,
   MapPin,
   Pill,
+  Plus,
+  Search,
   ShoppingBag,
   Sparkles,
   Star,
   Store,
+  Trash2,
   Utensils,
+  X,
 } from 'lucide-react-native';
 import Svg, { Rect } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -45,10 +51,11 @@ import {
   PixelIconMapPin,
   PixelIconStar,
 } from '../pixel/PixelIcons';
-import { BenThanhStreetBannerWebView } from './BenThanhStreetBannerWebView';
 import { MapPlacePin, PlaceOsmMapCard } from './PlaceOsmMapCard';
 
 const STORAGE_KEY_FAVORITE_PLACES = '@pigfly_favorite_places_v1';
+const STORAGE_KEY_PLACE_NOTES = '@pigfly_place_notes_v1';
+const STORAGE_KEY_MANUAL_PLACES = '@pigfly_manual_places_v1';
 
 // ============================================================================
 // QUÁN QUEN (PLACE CHECK-IN) — 100% NATIVE + BANNER CHỢ BẾN THÀNH CUỘN NGANG
@@ -86,6 +93,8 @@ export interface SpendPlace {
   lastTs: number;
   photoUrl?: string | null;
   photoUrls: string[];
+  isManual?: boolean;
+  items?: SpendItem[];
 }
 
 export type FilterMode = 'recent14' | 'frequent' | 'favorite' | 'trail' | 'top';
@@ -315,6 +324,7 @@ export function buildPlaces(items: SpendItem[]): SpendPlace[] {
         found.lat = item.lat;
         found.lng = item.lng;
       }
+      if (found.items) found.items.push(item);
     } else {
       places.push({
         id: `place-${item.id}`,
@@ -328,6 +338,7 @@ export function buildPlaces(items: SpendItem[]): SpendPlace[] {
         lastTs: item.ts,
         photoUrl: item.photoUrl || null,
         photoUrls: item.photoUrl ? [item.photoUrl] : [],
+        items: [item],
       });
     }
   });
@@ -468,18 +479,46 @@ export function openExternalMapDirections(
 }
 
 export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, onEnterMarket }) => {
+  void onEnterMarket;
   const { transactions, updateTransaction } = useTransactionStore();
   const [activeMode, setActiveMode] = useState<FilterMode>('recent14');
   const [userPos, setUserPos] = useState<GeoCoords | null>(getCachedLocationSync());
   const [favoritePlaceIds, setFavoritePlaceIds] = useState<string[]>([]);
+  const [placeNotes, setPlaceNotes] = useState<Record<string, string>>({});
+  const [manualPlaces, setManualPlaces] = useState<SpendPlace[]>([]);
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [detailPlaceId, setDetailPlaceId] = useState<string | null>(null);
+  const [noteDraft, setNoteDraft] = useState('');
+
+  // Modal Ghim quán mới thủ công
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [newPlaceName, setNewPlaceName] = useState('');
+  const [newPlaceAddress, setNewPlaceAddress] = useState('');
+  const [newPlaceKind, setNewPlaceKind] = useState<SpendKind>('food');
+  const [newPlaceNote, setNewPlaceNote] = useState('');
+  const [newPlaceUseGps, setNewPlaceUseGps] = useState(true);
+  const [isSavingPlace, setIsSavingPlace] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY_FAVORITE_PLACES)
-      .then((raw) => {
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setFavoritePlaceIds(parsed.map(String));
+    Promise.all([
+      AsyncStorage.getItem(STORAGE_KEY_FAVORITE_PLACES),
+      AsyncStorage.getItem(STORAGE_KEY_PLACE_NOTES),
+      AsyncStorage.getItem(STORAGE_KEY_MANUAL_PLACES),
+    ])
+      .then(([favRaw, notesRaw, manualRaw]) => {
+        if (favRaw) {
+          const parsed = JSON.parse(favRaw);
+          if (Array.isArray(parsed)) setFavoritePlaceIds(parsed.map(String));
+        }
+        if (notesRaw) {
+          const parsedNotes = JSON.parse(notesRaw);
+          if (parsedNotes && typeof parsedNotes === 'object') setPlaceNotes(parsedNotes);
+        }
+        if (manualRaw) {
+          const parsedManual = JSON.parse(manualRaw);
+          if (Array.isArray(parsedManual)) setManualPlaces(parsedManual);
+        }
       })
       .catch(() => {});
   }, []);
@@ -493,6 +532,103 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       return next;
     });
   }, []);
+
+  const handleSavePlaceNote = useCallback((placeId: string, note: string) => {
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    setPlaceNotes((prev) => {
+      const trimmed = note.trim();
+      const next = { ...prev };
+      if (trimmed) next[placeId] = trimmed;
+      else delete next[placeId];
+      AsyncStorage.setItem(STORAGE_KEY_PLACE_NOTES, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
+    Alert.alert('Đã lưu ghi chú', 'Ghi chú món tủ / địa chỉ đã được lưu lại.');
+  }, []);
+
+  const handleCreateManualPlace = useCallback(async () => {
+    const cleanName = newPlaceName.trim();
+    if (!cleanName) {
+      Alert.alert('Thiếu tên quán', 'Nhập tên quán hoặc địa điểm bạn muốn ghim nhé.');
+      return;
+    }
+    setIsSavingPlace(true);
+    try {
+      let lat: number | null = null;
+      let lng: number | null = null;
+      let addr = newPlaceAddress.trim();
+
+      if (newPlaceUseGps) {
+        const coords = userPos || (await getCurrentPositionSafeAsync(5000, true));
+        if (coords) {
+          lat = coords.lat;
+          lng = coords.lng;
+          setUserPos(coords);
+          if (!addr) {
+            const geo = await reverseGeocodePlaceAsync(coords.lat, coords.lng).catch(() => null);
+            if (geo?.district) addr = geo.district;
+            else if (geo?.shortPlaceName) addr = geo.shortPlaceName;
+          }
+        }
+      }
+
+      const newId = `manual-${Date.now()}`;
+      const newPlace: SpendPlace = {
+        id: newId,
+        name: cleanName,
+        district: addr,
+        kind: newPlaceKind,
+        lat,
+        lng,
+        visits: 1,
+        total: 0,
+        lastTs: Date.now(),
+        photoUrl: null,
+        photoUrls: [],
+        isManual: true,
+        items: [],
+      };
+
+      const nextManual = [newPlace, ...manualPlaces];
+      setManualPlaces(nextManual);
+      await AsyncStorage.setItem(STORAGE_KEY_MANUAL_PLACES, JSON.stringify(nextManual));
+
+      // Tự động đánh dấu Quán tủ ⭐
+      setFavoritePlaceIds((prev) => {
+        const nextFav = prev.includes(newId) ? prev : [newId, ...prev];
+        AsyncStorage.setItem(STORAGE_KEY_FAVORITE_PLACES, JSON.stringify(nextFav)).catch(() => {});
+        return nextFav;
+      });
+
+      if (newPlaceNote.trim()) {
+        setPlaceNotes((prev) => {
+          const nextNotes = { ...prev, [newId]: newPlaceNote.trim() };
+          AsyncStorage.setItem(STORAGE_KEY_PLACE_NOTES, JSON.stringify(nextNotes)).catch(() => {});
+          return nextNotes;
+        });
+      }
+
+      setSelectedPlaceId(newId);
+      setShowAddModal(false);
+      setNewPlaceName('');
+      setNewPlaceAddress('');
+      setNewPlaceNote('');
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    } finally {
+      setIsSavingPlace(false);
+    }
+  }, [newPlaceName, newPlaceAddress, newPlaceKind, newPlaceNote, newPlaceUseGps, userPos, manualPlaces]);
+
+  const handleDeleteManualPlace = useCallback((placeId: string) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    setManualPlaces((prev) => {
+      const next = prev.filter((p) => p.id !== placeId);
+      AsyncStorage.setItem(STORAGE_KEY_MANUAL_PLACES, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
+    setDetailPlaceId(null);
+    if (selectedPlaceId === placeId) setSelectedPlaceId(null);
+  }, [selectedPlaceId]);
 
   const refreshUserPosition = useCallback(() => {
     getCurrentPositionSafeAsync(5000, true)
@@ -515,7 +651,25 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
   }, []);
 
   const mappedExpenses = useMemo(() => mapTransactionsToSpendPoints(transactions), [transactions]);
-  const allPlaces = useMemo(() => buildPlaces(mappedExpenses), [mappedExpenses]);
+  const allPlaces = useMemo(
+    () => [...manualPlaces, ...buildPlaces(mappedExpenses)],
+    [manualPlaces, mappedExpenses]
+  );
+
+  const detailPlace = useMemo(
+    () => (detailPlaceId ? allPlaces.find((p) => p.id === detailPlaceId) || null : null),
+    [detailPlaceId, allPlaces]
+  );
+
+  const openPlaceDetail = useCallback(
+    (place: SpendPlace) => {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+      setSelectedPlaceId(place.id);
+      setDetailPlaceId(place.id);
+      setNoteDraft(placeNotes[place.id] || '');
+    },
+    [placeNotes]
+  );
 
   const unlocatedPhotoExpenses = useMemo(
     () =>
@@ -586,8 +740,20 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       list = list.sort((a, b) => b.total - a.total || b.visits - a.visits);
     }
 
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter((p) => {
+        const note = (placeNotes[p.id] || '').toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.district.toLowerCase().includes(q) ||
+          note.includes(q)
+        );
+      });
+    }
+
     return list;
-  }, [allPlaces, activeMode, userPos, favoritePlaceIds]);
+  }, [allPlaces, activeMode, userPos, favoritePlaceIds, searchQuery, placeNotes]);
 
   const mapPins: MapPlacePin[] = useMemo(() => {
     return allPlaces
@@ -657,13 +823,10 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
 
       <ScrollView
         style={styles.scrollBody}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 88 }]}
         showsVerticalScrollIndicator={false}
       >
-        {/* 2. BANNER ĐỘNG CHỢ BẾN THÀNH MỞ RỘNG CUỘN NGANG (WORLD 584px) */}
-        <BenThanhStreetBannerWebView active={true} onEnterMarket={onEnterMarket} />
-
-        {/* 2b. BẢN ĐỒ THẬT 0Đ ĐA NỀN TẢNG (OPENSTREETMAP / CARTO VOYAGER — QĐ 284) */}
+        {/* 2. BẢN ĐỒ THẬT 0Đ LÊN ĐẦU TRANG (OPENSTREETMAP + ESRI — QĐ 284 & 285) */}
         <PlaceOsmMapCard
           places={mapPins}
           userPos={userPos}
@@ -671,6 +834,24 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           onSelectPlace={(pid) => setSelectedPlaceId(pid)}
           onRequestLocateUser={refreshUserPosition}
         />
+
+        {/* 2b. Ô TÌM KIẾM NHANH QUÁN / ĐƯỜNG / MÓN TỦ */}
+        <View style={styles.searchBarWrap}>
+          <Search size={16} color="#85735E" strokeWidth={2.2} />
+          <TextInput
+            style={styles.searchInput}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholder="Tìm tên quán, tên đường, món tủ..."
+            placeholderTextColor="#85735E"
+            returnKeyType="search"
+          />
+          {searchQuery.length > 0 && (
+            <TouchableOpacity onPress={() => setSearchQuery('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+              <X size={16} color="#2B2118" strokeWidth={2.4} />
+            </TouchableOpacity>
+          )}
+        </View>
 
         {/* 3. THẺ TÓM TẮT GỘP 1 KHUNG SIÊU GỌN (.pshero Compact) + CON DẤU QUẬN THẬT */}
         <View style={styles.heroPassportCard}>
@@ -802,10 +983,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                 <TouchableOpacity
                   key={place.id}
                   activeOpacity={0.92}
-                  onPress={() => {
-                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                    setSelectedPlaceId(place.id);
-                  }}
+                  onPress={() => openPlaceDetail(place)}
                   style={[styles.placeCard, isSelected && styles.placeCardSelected]}
                 >
                   <View style={styles.cardThumbWrap}>
@@ -842,7 +1020,11 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                     </View>
 
                     <Text style={styles.cardLastText} numberOfLines={1}>
-                      Gần nhất {agoText(place.lastTs)}
+                      {placeNotes[place.id]
+                        ? `📝 ${placeNotes[place.id]}`
+                        : place.isManual
+                          ? 'Đã ghim thủ công'
+                          : `Gần nhất ${agoText(place.lastTs)}`}
                     </Text>
                   </View>
 
@@ -879,6 +1061,240 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           </View>
         )}
       </ScrollView>
+
+      {/* NÚT NỔI '+ GHIM QUÁN MỚI' Ở BOTTOM */}
+      <TouchableOpacity
+        style={styles.fabAddPlace}
+        activeOpacity={0.86}
+        onPress={() => {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+          setShowAddModal(true);
+        }}
+      >
+        <Plus size={18} color="#2B2118" strokeWidth={2.8} />
+        <Text style={styles.fabAddPlaceText}>Ghim quán mới</Text>
+      </TouchableOpacity>
+
+      {/* BOTTOM SHEET CHI TIẾT QUÁN (ẢNH + LỊCH SỬ CHI + GHI CHÚ MÓN TỦ) */}
+      <Modal
+        visible={Boolean(detailPlace)}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setDetailPlaceId(null)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={styles.sheetCard}>
+            <View style={styles.sheetHeader}>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={styles.sheetTitle} numberOfLines={1}>
+                  {detailPlace && favoritePlaceIds.includes(detailPlace.id) ? '★ ' : ''}
+                  {detailPlace?.name}
+                </Text>
+                {Boolean(detailPlace?.district) && (
+                  <Text style={styles.sheetSub} numberOfLines={2}>
+                    {detailPlace?.district}
+                  </Text>
+                )}
+              </View>
+              <TouchableOpacity style={styles.sheetCloseBtn} onPress={() => setDetailPlaceId(null)}>
+                <X size={18} color="#2B2118" strokeWidth={2.5} />
+              </TouchableOpacity>
+            </View>
+
+            {detailPlace && (
+              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 12 }}>
+                <View style={styles.sheetActionRow}>
+                  <TouchableOpacity
+                    style={[
+                      styles.sheetActionBtn,
+                      favoritePlaceIds.includes(detailPlace.id) && styles.sheetActionBtnFav,
+                    ]}
+                    onPress={() => toggleFavoritePlace(detailPlace.id)}
+                  >
+                    <Star
+                      size={15}
+                      color="#2B2118"
+                      fill={favoritePlaceIds.includes(detailPlace.id) ? '#F4B93B' : 'none'}
+                      strokeWidth={2.2}
+                    />
+                    <Text style={styles.sheetActionText}>
+                      {favoritePlaceIds.includes(detailPlace.id) ? 'Đã lưu Quán tủ' : 'Lưu Quán tủ'}
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={[styles.sheetActionBtn, { backgroundColor: '#F4B93B' }]}
+                    onPress={() =>
+                      openExternalMapDirections(
+                        detailPlace.lat,
+                        detailPlace.lng,
+                        detailPlace.name,
+                        detailPlace.district
+                      )
+                    }
+                  >
+                    <MapPin size={15} color="#2B2118" strokeWidth={2.2} />
+                    <Text style={styles.sheetActionText}>Chỉ đường</Text>
+                  </TouchableOpacity>
+
+                  {detailPlace.isManual && (
+                    <TouchableOpacity
+                      style={[styles.sheetActionBtn, { backgroundColor: '#FEE2E2', flex: 0, paddingHorizontal: 10 }]}
+                      onPress={() => handleDeleteManualPlace(detailPlace.id)}
+                    >
+                      <Trash2 size={15} color="#B91C1C" strokeWidth={2.2} />
+                    </TouchableOpacity>
+                  )}
+                </View>
+
+                {/* Ghi chú món tủ / địa chỉ gửi xe */}
+                <View style={styles.noteBox}>
+                  <Text style={styles.sectionLabel}>Ghi chú món tủ / gửi xe</Text>
+                  <TextInput
+                    style={styles.noteInput}
+                    value={noteDraft}
+                    onChangeText={setNoteDraft}
+                    placeholder="Ví dụ: Cà phê sữa đá ít ngọt, gửi xe hẻm bên cạnh..."
+                    placeholderTextColor="#85735E"
+                    multiline
+                  />
+                  <TouchableOpacity
+                    style={styles.saveNoteBtn}
+                    onPress={() => handleSavePlaceNote(detailPlace.id, noteDraft)}
+                  >
+                    <Text style={styles.saveNoteBtnText}>Lưu ghi chú</Text>
+                  </TouchableOpacity>
+                </View>
+
+                {/* Thư viện ảnh đã chụp tại quán */}
+                {detailPlace.photoUrls.length > 0 && (
+                  <View style={{ gap: 6 }}>
+                    <Text style={styles.sectionLabel}>
+                      Ảnh đã chụp ({detailPlace.photoUrls.length})
+                    </Text>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+                      {detailPlace.photoUrls.map((uri, idx) => (
+                        <Image key={`${uri}-${idx}`} source={{ uri }} style={styles.sheetPhoto} />
+                      ))}
+                    </ScrollView>
+                  </View>
+                )}
+
+                {/* Lịch sử chi tiêu tại quán */}
+                {detailPlace.items && detailPlace.items.length > 0 && (
+                  <View style={{ gap: 6 }}>
+                    <Text style={styles.sectionLabel}>
+                      Lịch sử chi tiêu ({detailPlace.visits} lần · {fmtK(detailPlace.total)})
+                    </Text>
+                    {detailPlace.items
+                      .slice()
+                      .sort((a, b) => b.ts - a.ts)
+                      .slice(0, 10)
+                      .map((tx) => (
+                        <View key={tx.id} style={styles.historyRow}>
+                          <Text style={styles.historyDate}>
+                            {new Date(tx.ts).toLocaleDateString('vi-VN')}
+                          </Text>
+                          <Text style={styles.historyAmount}>{fmtK(tx.amount)}</Text>
+                        </View>
+                      ))}
+                  </View>
+                )}
+              </ScrollView>
+            )}
+          </View>
+        </View>
+      </Modal>
+
+      {/* MODAL GHIM QUÁN MỚI THỦ CÔNG */}
+      <Modal
+        visible={showAddModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowAddModal(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={styles.sheetCard}>
+            <View style={styles.sheetHeader}>
+              <Text style={styles.sheetTitle}>Ghim quán tủ mới</Text>
+              <TouchableOpacity style={styles.sheetCloseBtn} onPress={() => setShowAddModal(false)}>
+                <X size={18} color="#2B2118" strokeWidth={2.5} />
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingBottom: 12 }}>
+              <Text style={styles.sectionLabel}>Tên quán / Địa điểm *</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={newPlaceName}
+                onChangeText={setNewPlaceName}
+                placeholder="Ví dụ: Quán ăn quen, Tiệm cà phê..."
+                placeholderTextColor="#85735E"
+              />
+
+              <Text style={styles.sectionLabel}>Địa chỉ / Tên đường / Quận</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={newPlaceAddress}
+                onChangeText={setNewPlaceAddress}
+                placeholder="Ví dụ: Tên đường, phường/quận..."
+                placeholderTextColor="#85735E"
+              />
+
+              <Text style={styles.sectionLabel}>Phân loại</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                {(Object.keys(PIXEL_KINDS) as SpendKind[]).map((k) => {
+                  const active = newPlaceKind === k;
+                  return (
+                    <TouchableOpacity
+                      key={k}
+                      style={[styles.kindChip, active && styles.kindChipActive]}
+                      onPress={() => setNewPlaceKind(k)}
+                    >
+                      {renderKindVectorIcon(k, 13, active ? '#FFFBF1' : '#2B2118')}
+                      <Text style={[styles.kindChipText, active && { color: '#FFFBF1' }]}>
+                        {PIXEL_KINDS[k].name}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </ScrollView>
+
+              <Text style={styles.sectionLabel}>Ghi chú món tủ</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={newPlaceNote}
+                onChangeText={setNewPlaceNote}
+                placeholder="Món ngon, giá tầm bao nhiêu, chỗ gửi xe..."
+                placeholderTextColor="#85735E"
+              />
+
+              <TouchableOpacity
+                style={styles.gpsToggleRow}
+                onPress={() => setNewPlaceUseGps((v) => !v)}
+                activeOpacity={0.85}
+              >
+                <LocateFixed size={16} color="#2B2118" strokeWidth={2.2} />
+                <Text style={styles.gpsToggleText}>
+                  {newPlaceUseGps
+                    ? '✓ Gắn tọa độ GPS thật hiện tại lên bản đồ'
+                    : 'Chỉ lưu tên & địa chỉ (không gắn GPS)'}
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.submitPlaceBtn, isSavingPlace && { opacity: 0.6 }]}
+                onPress={handleCreateManualPlace}
+                disabled={isSavingPlace}
+              >
+                <Text style={styles.submitPlaceBtnText}>
+                  {isSavingPlace ? 'Đang ghim...' : 'Lưu vào Quán tủ ★'}
+                </Text>
+              </TouchableOpacity>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };
@@ -1246,6 +1662,258 @@ const styles = StyleSheet.create({
     color: '#85735E',
     textAlign: 'center',
     lineHeight: 18,
+  },
+  searchBarWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 16,
+    borderWidth: 2.5,
+    borderColor: '#2B2118',
+    backgroundColor: '#FFFBF1',
+  },
+  searchInput: {
+    flex: 1,
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '700',
+    fontSize: 13,
+    color: '#2B2118',
+    paddingVertical: 2,
+  },
+  fabAddPlace: {
+    position: 'absolute',
+    right: 16,
+    bottom: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 15,
+    paddingVertical: 11,
+    borderRadius: 999,
+    borderWidth: 3,
+    borderColor: '#2B2118',
+    backgroundColor: '#F4B93B',
+    shadowColor: '#2B2118',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 5,
+  },
+  fabAddPlaceText: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 13.5,
+    color: '#2B2118',
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(43, 33, 24, 0.55)',
+    justifyContent: 'flex-end',
+  },
+  sheetCard: {
+    backgroundColor: '#F6EEDC',
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    borderWidth: 3,
+    borderBottomWidth: 0,
+    borderColor: '#2B2118',
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 24,
+    maxHeight: '82%',
+    gap: 12,
+  },
+  sheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  sheetTitle: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 19,
+    color: '#2B2118',
+  },
+  sheetSub: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '700',
+    fontSize: 12.5,
+    color: '#6E5D4F',
+  },
+  sheetCloseBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    borderWidth: 2.5,
+    borderColor: '#2B2118',
+    backgroundColor: '#FFFBF1',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sheetActionRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  sheetActionBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 10,
+    borderRadius: 14,
+    borderWidth: 2.5,
+    borderColor: '#2B2118',
+    backgroundColor: '#FFFBF1',
+  },
+  sheetActionBtnFav: {
+    backgroundColor: '#FFF4CC',
+  },
+  sheetActionText: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 12.5,
+    color: '#2B2118',
+  },
+  noteBox: {
+    backgroundColor: '#FFFBF1',
+    borderRadius: 18,
+    borderWidth: 2.5,
+    borderColor: '#2B2118',
+    padding: 12,
+    gap: 8,
+  },
+  sectionLabel: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 13,
+    color: '#2B2118',
+  },
+  noteInput: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '700',
+    fontSize: 13,
+    color: '#2B2118',
+    minHeight: 54,
+    textAlignVertical: 'top',
+  },
+  saveNoteBtn: {
+    alignSelf: 'flex-end',
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    backgroundColor: '#F4B93B',
+  },
+  saveNoteBtnText: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 12,
+    color: '#2B2118',
+  },
+  sheetPhoto: {
+    width: 96,
+    height: 96,
+    borderRadius: 14,
+    borderWidth: 2.5,
+    borderColor: '#2B2118',
+  },
+  historyRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    backgroundColor: '#FFFBF1',
+  },
+  historyDate: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '700',
+    fontSize: 12.5,
+    color: '#6E5D4F',
+  },
+  historyAmount: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 13.5,
+    color: '#E0452B',
+  },
+  modalInput: {
+    backgroundColor: '#FFFBF1',
+    borderRadius: 14,
+    borderWidth: 2.5,
+    borderColor: '#2B2118',
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '700',
+    fontSize: 13.5,
+    color: '#2B2118',
+  },
+  kindChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    backgroundColor: '#FFFBF1',
+  },
+  kindChipActive: {
+    backgroundColor: '#2B2118',
+  },
+  kindChipText: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 11.5,
+    color: '#2B2118',
+  },
+  gpsToggleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    backgroundColor: '#FFF4CC',
+  },
+  gpsToggleText: {
+    flex: 1,
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '800',
+    fontSize: 12.5,
+    color: '#2B2118',
+  },
+  submitPlaceBtn: {
+    marginTop: 4,
+    paddingVertical: 12,
+    borderRadius: 16,
+    borderWidth: 3,
+    borderColor: '#2B2118',
+    backgroundColor: '#F4B93B',
+    alignItems: 'center',
+    shadowColor: '#2B2118',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 3,
+  },
+  submitPlaceBtnText: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 14.5,
+    color: '#2B2118',
   },
 });
 

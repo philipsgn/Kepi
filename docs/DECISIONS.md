@@ -1988,3 +1988,11 @@
         1. **Bản Đồ Thật Đa Nền Tảng (`PlaceOsmMapCard.tsx`):** Dùng Leaflet + tile miễn phí OpenStreetMap / Esri World Street Map 0đ (loại bỏ hoàn toàn CARTO do trả tile `"API KEY REQUIRED"`) qua `<SafeWebView source={{ html }}>` (Android `.apk`, Expo Go, iOS — tuân thủ Luật 4 không `baseUrl: ''`) và `<iframe srcDoc>` (Web PWA).
         2. **Ghim Pin & Quán Tủ ⭐ (`@pigfly_favorite_places_v1`):** Tự động ghim mọi quán có `lat/lng` thật lên bản đồ theo màu danh mục + huy hiệu ⭐ cho Quán Tủ; chạm Pin hoặc chạm thẻ để focus bản đồ, xem địa chỉ/ảnh/tổng chi và mở Chỉ đường 1 chạm; bổ sung chip lọc **`Quán tủ`**. Tuyệt đối giữ **Zero-Hardcode Location** (Luật 5).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 285 (2026-12-01): Nâng Cấp Toàn Diện Tab Quán Quen (`PiggySpendMapView`) — Bản Đồ Lên Đầu Trang, Bỏ Banner Chợ Cũ, Tìm Kiếm, Bottom Sheet Chi Tiết + Ghi Chú Món Tủ & Ghim Quán Mới Thủ Công:**
+    - *Bối cảnh:* Người dùng muốn đưa Bản đồ thật OpenStreetMap lên đầu màn hình `Quán quen`, bỏ banner Chợ Bến Thành 2D cũ cùng dãy chip `Phở bò / Bún bò`, và nâng cấp phần Body & Bottom thành công cụ tra cứu quán tủ thực chiến.
+    - *Giải pháp kỹ thuật:*
+        1. **Top Bản Đồ Thật:** Gỡ `<BenThanhStreetBannerWebView />` khỏi `PiggySpendMapView.tsx`; đưa `<PlaceOsmMapCard />` lên ngay dưới header `Quán quen`.
+        2. **Tìm Kiếm & Bottom Sheet Chi Tiết (`PlaceDetailSheet`):** Thêm ô tìm kiếm nhanh theo tên quán / địa chỉ / ghi chú món tủ; chạm thẻ quán (hoặc nút xem chi tiết từ bản đồ) mở Bottom Sheet hiển thị thư viện ảnh tại quán, lịch sử các lần chi tiêu, ô sửa **Ghi chú món tủ** (`@pigfly_place_notes_v1`), nút ⭐ Quán tủ và nút Chỉ đường.
+        3. **Nút `+ Ghim quán mới` (`@pigfly_manual_places_v1`):** Cho phép ghim quán tủ thủ công (tên quán, địa chỉ, danh mục, ghi chú món tủ, tùy chọn gắn GPS thật hiện tại — tuân thủ Zero-Hardcode Location Luật 5) để hiển thị ngay trên Bản đồ và Danh sách.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
