@@ -12353,4 +12353,42 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 229 Passed: Cafe 3D Stair Climb Up to Floor 2 & Down to Floor 1 QĐ 298 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 229 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (229/229)!');
+// ---------------------------------------------------------------------------
+// Test 230: QĐ 299 — Adidas 3D Archway Raycast Openings & Floor 2 Stair Climb
+// ---------------------------------------------------------------------------
+{
+  const extractRaw230 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode230 = extractRaw230(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const navCode230 = extractRaw230(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const adiCode230 = extractRaw230(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'adidas', 'adidasTps3dScene.ts'), 'utf8'));
+
+  const adiRes = new Function(tpsCode230 + '\n' + navCode230 + '\n' + adiCode230 + `
+    // 1) Raycast through open archway X=6.0, Z=9.7 must NOT hit divider wall at X=6.0
+    var archWallHit = pickWallWalkTarget3D(3.0, 1.5, 9.7, 1, -0.15, 0, [{
+      axis: 'x', pos: 6.0, minSpan: 0, maxSpan: 24, minY: 0, maxY: 3.35, floorY: 0,
+      openings: [{ a1: 8.0, a2: 11.4, y1: 0, y2: 3.3 }]
+    }], 0, 0.55, 20);
+
+    // 2) Walk from Hall to Fitting Room through Archway 2 and from Hall up to Floor 2
+    var st = createAdidasTpsState();
+    st.pig.x = 2.0; st.pig.y = 0; st.pig.z = 9.7;
+    planAdidasRealtimePath(st, 8.5, 0, 9.7, null);
+    for (var i = 0; i < 400; i++) { stepAdidasTps(st, 0.05); if (!st.pig.walking) break; }
+    var fitX = st.pig.x;
+
+    st.pig.x = -5.0; st.pig.y = 0; st.pig.z = 6.0;
+    planAdidasRealtimePath(st, -6.2, 3.4, 13.35, null);
+    for (var j = 0; j < 400; j++) { stepAdidasTps(st, 0.05); if (!st.pig.walking) break; }
+    var upY = st.pig.y;
+
+    return { archWallHit: archWallHit, fitX: fitX, upY: upY };
+  `)();
+
+  assert.strictEqual(adiRes.archWallHit, null, 'Raycast through Adidas open archway must NOT stop at invisible divider wall');
+  assert.ok(adiRes.fitX >= 7.5, 'Pig must walk cleanly through Adidas archway into Fitting Room (got x=' + adiRes.fitX + ')');
+  assert.strictEqual(adiRes.upY, 3.4, 'Pig must climb Adidas stairs cleanly to Floor 2 (got y=' + adiRes.upY + ')');
+
+  console.log('✅ Test 230 Passed: Adidas 3D Archway Raycast Openings & Floor 2 Stair Climb QĐ 299 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 230 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (230/230)!');

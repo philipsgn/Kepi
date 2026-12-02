@@ -2120,3 +2120,10 @@
         1. Trong `pickCafeTarget3D`: bỏ vách `x: -3.0` khỏi `wallHit` và ưu tiên `stairHit`; khi đang ở Tầng 1 (`st.pig.y < 1.9`) chạm cầu thang → tự động dẫn thẳng lên sảnh Tầng 2 (`x: -1.9, y: 3.4, z: 14.65`); khi đang ở Tầng 2 (`st.pig.y >= 1.9`) chạm cầu thang → tự động dẫn xuống Tầng 1 (`x: -4.2, y: 0, z: 9.2`).
         2. Trong `planCafeRealtimePath`: nếu `curFloorY === 0` và `targetFloorY >= 3.0` hoặc điểm đích nằm trên cầu thang (`tx ∈ [-5.5, -2.9], tz ∈ [9.6, 14.5], targetFloorY >= 0.2`), luôn leo hết cầu thang lên Tầng 2.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/cafe/cafeTps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 299 (2026-12-02): Sửa Toàn Bộ Lỗi Vách Ngăn Ảo Qua Cổng Vòm & Cầu Thang Tầng 2 Trong Adidas Mega Mall 3D:**
+    - *Bối cảnh:* Trong Adidas 3D, khi nhìn thẳng qua các cổng vòm mở (`X = 6.0` và `Z = 14.0`) để chạm sang phòng bên cạnh, chú heo bị dừng lại trước cổng (chỉ khi xoay góc khác mới vào được), đồng thời cầu thang Tầng 2 bị chặn tương tự Quán Cafe 3D.
+    - *Nguyên nhân & Giải pháp kỹ thuật:*
+        1. **Cửa/Vòm Mở Trong `pickWallWalkTarget3D` (`pixelNavGraph3d.ts`):** Bổ sung kiểm tra `w.openings` trên `pickWallWalkTarget3D`; nếu tia chạm đi qua khoảng mở `[a1..a2, y1..y2]` thì bỏ qua vách tường đó để tia đi thẳng xuống sàn phòng bên kia.
+        2. **Adidas `wallSpecs` & Cầu Thang (`adidasTps3dScene.ts`):** Truyền `openings: dw.openings` vào `wallSpecs`; ưu tiên `stairHit` trong `pickAdidasTarget3D` để chạm cầu thang từ Tầng 1 tự động lên sảnh Tầng 2 `(-6.2, 3.4, 13.35)` và từ Tầng 2 đi xuống Tầng 1 `(-8.5, 0, 7.2)`; nới `inStairCorridor && wpInStairCorridor` trong `stepAdidasTps` tránh `f2_hole_right`; bỏ ghi đè `routed[routed.length - 1]` về tọa độ thô trong `planAdidasRealtimePath`.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/pixel/pixelNavGraph3d.ts`, `src/components/chat/adidas/adidasTps3dScene.ts`, `run-all-tests.js`.

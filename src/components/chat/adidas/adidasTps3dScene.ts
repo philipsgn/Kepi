@@ -562,12 +562,11 @@ function planAdidasRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
         }
         prev = routed[routed.length - 1];
       }
-      routed[routed.length - 1].x = tx;
-      routed[routed.length - 1].z = tz;
-      routed[routed.length - 1].y = fyTarget;
-      p.waypoints = routed;
-      p.targetX = routed[0].x; p.targetZ = routed[0].z;
-      p.walking = true;
+      if (routed.length > 0) {
+        p.waypoints = routed;
+        p.targetX = routed[0].x; p.targetZ = routed[0].z;
+        p.walking = true;
+      }
     }
     return;
   }
@@ -741,7 +740,9 @@ function stepAdidasTps(st, dt) {
         p.pendingAction = null;
       }
     } else {
-      var onStairs = (p.x >= -9.65 && p.x <= -7.35 && p.z > 7.95 && p.z < 12.85);
+      var inStairCorr = (p.x >= -9.65 && p.x <= -7.35 && p.z >= 7.35 && p.z <= 13.55);
+      var wpInStairCorr = (curWp.x >= -9.65 && curWp.x <= -7.35 && curWp.z >= 7.35 && curWp.z <= 13.55);
+      var onStairs = (p.x >= -9.65 && p.x <= -7.35 && p.z > 7.95 && p.z < 12.85) || (inStairCorr && wpInStairCorr);
       var speedNow = onStairs ? 2.6 : 3.6;
       if (onStairs) {
         var spd = Math.min(dist, speedNow * dt);
@@ -950,7 +951,8 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
         maxSpan: dw.maxSpan,
         minY: dw.minY || 0.0,
         maxY: Math.min(3.35, dw.maxY || 3.35),
-        floorY: 0.0
+        floorY: 0.0,
+        openings: dw.openings || []
       });
     }
   }
@@ -959,12 +961,15 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
     : null;
 
   var best = floorHit, bestT = tFloor;
-  if (stairHit && stairHit.t < bestT) {
-    bestT = stairHit.t;
-    best = { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
-  }
   if (wallHit && wallHit.t < bestT) {
+    bestT = wallHit.t;
     best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  if (stairHit && stairHit.t <= bestT + 0.35) {
+    var adiOnF2 = st && st.pig && (st.pig.y || 0) >= 1.9;
+    best = adiOnF2
+      ? { kind: 'stair', x: -8.5, y: 0, z: 7.2 }
+      : { kind: 'stair', x: -6.2, y: 3.4, z: 13.35 };
   }
   return best;
 }
