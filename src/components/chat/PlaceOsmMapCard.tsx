@@ -230,7 +230,7 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
           popupAnchor: [0, -36]
         });
         var mk = L.marker(ll, { icon: icon }).addTo(markersLayer);
-        var sub = (p.district ? p.district + ' · ' : '') + 'Ghé ' + p.visits + ' lần · ' + p.totalText;
+        var sub = 'Ghé ' + p.visits + ' lần · ' + p.totalText;
         mk.bindPopup(
           '<div class="heo-pop-title">' + p.name.replace(/</g, '&lt;') + '</div>' +
           '<div class="heo-pop-sub">' + sub.replace(/</g, '&lt;') + '</div>',

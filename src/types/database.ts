@@ -78,6 +78,7 @@ export interface Transaction {
   desc_position?: { x: number; y: number } | null;
   lat?: number | null;
   lng?: number | null;
+  place_name?: string | null;
   location_name?: string | null;
   district?: string | null;
   occurred_at: string;

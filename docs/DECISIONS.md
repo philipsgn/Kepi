@@ -2096,3 +2096,11 @@
         4. **Gộp Ảnh Vào Lịch Sử (`PiggySpendMapView.tsx`):** Xóa khối `"Ảnh đã chụp"`, hiển thị ảnh thu nhỏ `40×40px` (`historyThumb`) ngay trong từng dòng `historyRow`.
         5. **Pin Focus Mọi Lần Chạm Card (`PlaceOsmMapCard.tsx` + `PiggySpendMapView.tsx`):** Thêm `focusTick` để mọi lần chạm card (`focusPlaceOnMap`) luôn ép `PlaceOsmMapCard` pan/zoom & mở popup tại đúng ghim, kể cả khi chạm lại thẻ đang chọn.
     - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 296 (2026-12-02): Tách Biệt Tuyệt Đối `place_name` (Tên Quán) Khỏi `location_name` (Địa Chỉ Chi Tiết) & Popup Bản Đồ Chỉ Hiện Tên Quán:**
+    - *Bối cảnh:* Trước đây `handleSavePlaceEdit` gộp `${nextName}, ${nextWard}` vào `location_name` khiến tên đường chi tiết bị mất và tên quán bị lẫn xuống dòng địa chỉ khi mở lại Details; popup bản đồ cũng ghép thêm `p.district`.
+    - *Giải pháp kỹ thuật:*
+        1. **Schema (`src/types/database.ts` + `src/store/transactionStore.ts`):** Bổ sung trường `place_name?: string | null` độc lập với `location_name` (địa chỉ chi tiết) và `district` (Phường/Xã).
+        2. **Tách Luồng Lưu & Hiển Thị (`PiggySpendMapView.tsx`):** `openPlaceDetail` nạp `placeNameDraft = place.customName || getCompactCardTitle(place)` và `placeAddressDraft = địa chỉ chi tiết (place.name + district)` — không bao giờ trộn `customName` vào địa chỉ. `handleSavePlaceEdit` lưu `place_name: nextName || null`, `location_name: nextAddress || place.name`, `district: nextWard`, `lat`, `lng`.
+        3. **Popup Bản Đồ (`PlaceOsmMapCard.tsx`):** `mapPins` truyền `name: p.customName || getCompactCardTitle(p)`; popup trên bản đồ bỏ `p.district` khỏi `heo-pop-sub`, chỉ hiển thị tên quán và thống kê `Ghé X lần · Yđ`.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/types/database.ts`, `src/store/transactionStore.ts`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.

@@ -12257,4 +12257,31 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 226 Passed: Icon-First Minimalist Bottom Sheet, Swipe-Down Dismiss, Merged History Photos & FocusTick QĐ 295 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 226 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (226/226)!');
+// ---------------------------------------------------------------------------
+// Test 227: QĐ 296 — Separate place_name from location_name & Map Popup Shows Only Shop Name
+// ---------------------------------------------------------------------------
+{
+  const dbTypesSrc = fs.readFileSync(path.join(__dirname, 'src', 'types', 'database.ts'), 'utf8');
+  const txStoreSrc = fs.readFileSync(path.join(__dirname, 'src', 'store', 'transactionStore.ts'), 'utf8');
+  const mapCardSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PlaceOsmMapCard.tsx'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(
+    dbTypesSrc.includes('place_name?: string | null') && txStoreSrc.includes('place_name: data.place_name ?? null'),
+    'Transaction type and store must support separate place_name field'
+  );
+  assert.ok(
+    !mapCardSrc.includes("var sub = (p.district ? p.district + ' · ' : '')"),
+    'PlaceOsmMapCard popup must NOT include district/address on map'
+  );
+  assert.ok(
+    mapViewSrc.includes('place_name: nextName || null') &&
+      mapViewSrc.includes('location_name: finalAddress') &&
+      mapViewSrc.includes('name: (p.customName || getCompactCardTitle(p)).trim()'),
+    'PiggySpendMapView must save place_name and location_name separately and pass only shop name to mapPins'
+  );
+
+  console.log('✅ Test 227 Passed: Separate place_name from location_name & Map Popup Shows Only Shop Name QĐ 296 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 227 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (227/227)!');

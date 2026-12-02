@@ -44,6 +44,7 @@ interface TransactionState {
     desc_position?: { x: number; y: number } | null;
     lat?: number | null;
     lng?: number | null;
+    place_name?: string | null;
     location_name?: string | null;
     district?: string | null;
     receipt_data?: any | null;
@@ -126,6 +127,7 @@ export const useTransactionStore = create<TransactionState>((set, get) => {
         desc_position: data.desc_position || null,
         lat: typeof data.lat === 'number' && Number.isFinite(data.lat) ? data.lat : null,
         lng: typeof data.lng === 'number' && Number.isFinite(data.lng) ? data.lng : null,
+        place_name: data.place_name ?? null,
         location_name: data.location_name ?? null,
         district: data.district ?? null,
         receipt_data: data.receipt_data ?? null,

@@ -76,6 +76,7 @@ export type SpendKind = 'food' | 'cafe' | 'market' | 'shop' | 'gym' | 'gas' | 'p
 export interface SpendItem {
   id: string;
   name: string;
+  customPlaceName?: string | null;
   description?: string;
   district?: string;
   kind: SpendKind;
@@ -89,6 +90,7 @@ export interface SpendItem {
 export interface SpendPlace {
   id: string;
   name: string;
+  customName?: string | null;
   district: string;
   kind: SpendKind;
   lat: number | null;
@@ -209,6 +211,9 @@ function clampCompactText(text: string, maxLen = 26): string {
 }
 
 function getCompactCardTitle(place: SpendPlace): string {
+  const custom = (place.customName || '').trim();
+  if (custom) return clampCompactText(custom, 26);
+
   const desc = (place.lastDescription || '').trim();
   if (desc) return clampCompactText(desc, 26);
 
@@ -299,6 +304,7 @@ export function mapTransactionsToSpendPoints(transactions: any[]): SpendItem[] {
     else if (cat.includes('game') || desc.includes('phim') || desc.includes('vui') || desc.includes('giải trí')) kind = 'fun';
 
     const rawDesc = typeof t.description === 'string' ? t.description.trim() : '';
+    const customPlaceName = typeof t.place_name === 'string' ? t.place_name.trim() || null : null;
     const placeName = String(t.location_name || rawDesc || t.category || `Địa điểm #${idx + 1}`).trim();
     const lat = typeof t.lat === 'number' && Number.isFinite(t.lat) ? t.lat : null;
     const lng = typeof t.lng === 'number' && Number.isFinite(t.lng) ? t.lng : null;
@@ -311,6 +317,7 @@ export function mapTransactionsToSpendPoints(transactions: any[]): SpendItem[] {
     return {
       id: String(t.id || `tx-${idx}`),
       name: placeName,
+      customPlaceName,
       description: rawDesc || undefined,
       district,
       kind,
@@ -357,6 +364,9 @@ export function buildPlaces(items: SpendItem[]): SpendPlace[] {
         found.photoUrls.unshift(item.photoUrl);
         found.photoUrl = item.photoUrl;
       }
+      if (!found.customName && item.customPlaceName) {
+        found.customName = item.customPlaceName;
+      }
       if (!found.district && item.district) {
         found.district = item.district;
       }
@@ -369,6 +379,7 @@ export function buildPlaces(items: SpendItem[]): SpendPlace[] {
       places.push({
         id: `place-${item.id}`,
         name: item.name,
+        customName: item.customPlaceName || null,
         district: item.district || '',
         kind: item.kind,
         lat: item.lat,
@@ -627,7 +638,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       setSelectedPlaceId(place.id);
       setDetailPlaceId(place.id);
       setNoteDraft(placeNotes[place.id] || '');
-      setPlaceNameDraft(getCompactCardTitle(place));
+      setPlaceNameDraft((place.customName || getCompactCardTitle(place)).trim());
       const fullAddr = [
         place.name,
         place.district && !place.name.includes(place.district) ? place.district : '',
@@ -706,20 +717,14 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           if (parsedWard) nextWard = parsedWard;
         }
 
-        const finalLocationName =
-          nextName ||
-          nextAddress ||
-          place.name;
-        const targetLocationValue =
-          nextName && nextWard && !nextName.includes(nextWard)
-            ? `${nextName}, ${nextWard}`
-            : finalLocationName;
+        const finalAddress = nextAddress || place.name;
 
         const targetIds = (place.items && place.items.length > 0 ? place.items.map((i) => i.id) : []).filter(Boolean);
         await Promise.all(
           targetIds.map((txId) =>
             updateTransaction(txId, {
-              location_name: targetLocationValue,
+              place_name: nextName || null,
+              location_name: finalAddress,
               district: nextWard || undefined,
               lat: nextLat ?? undefined,
               lng: nextLng ?? undefined,
@@ -821,7 +826,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       .filter((p): p is SpendPlace & { lat: number; lng: number } => p.lat !== null && p.lng !== null)
       .map((p) => ({
         id: p.id,
-        name: p.name,
+        name: (p.customName || getCompactCardTitle(p)).trim(),
         district: p.district,
         color: PIXEL_KINDS[p.kind]?.color || '#E0452B',
         lat: p.lat,
@@ -1088,7 +1093,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
               </View>
 
               {detailPlace &&
-                (placeNameDraft.trim() !== getCompactCardTitle(detailPlace).trim() ||
+                (placeNameDraft.trim() !== (detailPlace.customName || getCompactCardTitle(detailPlace)).trim() ||
                   placeAddressDraft.trim() !==
                     [
                       detailPlace.name,
