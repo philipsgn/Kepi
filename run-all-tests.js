@@ -12447,4 +12447,54 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 232 Passed: Stadium 60fps Behind-Camera Culling & Smooth Stand Row Movement QĐ 301 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 232 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (232/232)!');
+// ---------------------------------------------------------------------------
+// Test 233: QĐ 302 — Stadium Stand Leg-Lane Snap & Anti-Oscillation Waypoints
+// ---------------------------------------------------------------------------
+{
+  const extractRaw233 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode233 = extractRaw233(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const navCode233 = extractRaw233(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stadCode233 = extractRaw233(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8'));
+
+  const oscRes = new Function(tpsCode233 + '\n' + navCode233 + '\n' + stadCode233 + `
+    var st = createStadiumTpsState();
+    // 1) Leg lane must stay inside clampStadiumWalkPos walkable band (no +0.56m overshoot)
+    var laneS = getStandRowLegLane('south', 35.56);
+    var laneN = getStandRowLegLane('north', 90.28);
+
+    // 2) Same-row lateral move on South Stand must NOT descend to corridor z=27.4 or overshoot
+    st.pig.x = -2.0; st.pig.y = 3.92; st.pig.z = 35.56;
+    planStadiumRealtimePath(st, 2.0, 3.92, 35.56, { targetKind: 'floor' });
+    var sameRowWps = (st.pig.waypoints || []).slice();
+    for (var i = 0; i < 200; i++) { stepStadiumTps(st, 0.05); if (!st.pig.walking) break; }
+    var sameRowEndX = st.pig.x;
+
+    // 3) Corridor (-5, 27.4) -> Stand row (-2, 35.56) must reach target smoothly with 0 stuck/backward snap
+    st.pig.x = -5.0; st.pig.y = 3.4; st.pig.z = 27.4;
+    planStadiumRealtimePath(st, -2.0, 3.92, 35.56, { targetKind: 'floor' });
+    var zs = [st.pig.z];
+    for (var j = 0; j < 200; j++) {
+      stepStadiumTps(st, 0.05);
+      zs.push(st.pig.z);
+      if (!st.pig.walking) break;
+    }
+    return {
+      laneS: laneS,
+      laneN: laneN,
+      sameRowMinZ: Math.min.apply(null, sameRowWps.map(function(w){ return w.z; })),
+      sameRowEndX: sameRowEndX,
+      corridorToRowMaxZ: Math.max.apply(null, zs),
+      corridorToRowEndZ: st.pig.z
+    };
+  `)();
+
+  assert.strictEqual(oscRes.laneS, 35.56, 'South Stand leg lane must snap directly to 35.56 (got ' + oscRes.laneS + ')');
+  assert.strictEqual(oscRes.laneN, 90.28, 'North Stand leg lane must snap directly to 90.28 (got ' + oscRes.laneN + ')');
+  assert.ok(oscRes.sameRowMinZ >= 35.0, 'Same-row lateral move must stay on row z=35.56 without descending to z=27.4 (got minZ=' + oscRes.sameRowMinZ + ')');
+  assert.ok(Math.abs(oscRes.sameRowEndX - 2.0) < 0.25, 'Pig must arrive cleanly at x=2.0 on same stand row');
+  assert.ok(oscRes.corridorToRowMaxZ <= 35.72 && Math.abs(oscRes.corridorToRowEndZ - 35.56) < 0.20, 'Corridor-to-row walk must not overshoot past 35.72 and snap back');
+
+  console.log('✅ Test 233 Passed: Stadium Stand Leg-Lane Snap & Anti-Oscillation Waypoints QĐ 302 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 233 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (233/233)!');

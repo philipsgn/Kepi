@@ -790,10 +790,19 @@ function getStandTierBandAt(x, z) {
 }
 
 function getStandRowLegLane(standId, val) {
-  if (standId === 'south') return Math.round((val + 0.56) * 100) / 100;
-  if (standId === 'north') return Math.round((val - 0.52) * 100) / 100;
-  if (standId === 'west')  return Math.round((val + 0.52) * 100) / 100;
-  return Math.round((val - 0.52) * 100) / 100;
+  var arr = standId === 'south'
+    ? [37.76, 35.56, 33.36, 31.16]
+    : (standId === 'north'
+      ? [88.68, 90.28, 91.88, 93.48]
+      : (standId === 'west'
+        ? [-25.88, -27.48, -29.08, -30.68]
+        : [25.88, 27.48, 29.08, 30.68]));
+  var best = arr[0], bestD = Math.abs(val - arr[0]);
+  for (var i = 1; i < arr.length; i++) {
+    var d = Math.abs(val - arr[i]);
+    if (d < bestD) { bestD = d; best = arr[i]; }
+  }
+  return best;
 }
 
 function snapStandFloorTarget(tx, tz) {
@@ -828,25 +837,31 @@ function snapStandFloorTarget(tx, tz) {
 }
 
 function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
+  function pushWpClean(pt) {
+    if (wps.length > 0) {
+      var prev = wps[wps.length - 1];
+      if (Math.hypot(pt.x - prev.x, pt.z - prev.z) < 0.12 && Math.abs((pt.y || 0) - (prev.y || 0)) < 0.20) {
+        return;
+      }
+    }
+    wps.push(pt);
+  }
   var fromBand = getStandTierBandAt(fromX, fromZ);
   var toBand = getStandTierBandAt(toX, toZ);
   var fromY = getStadiumTierY(fromX, fromZ);
   var sameBandSameRow = fromBand && fromBand === toBand &&
-    Math.abs((fromBand === 'south' || fromBand === 'north') ? fromZ - toZ : fromX - toX) <= 0.45 &&
-    Math.abs(fromY - targetY) <= 0.25;
+    Math.abs((fromBand === 'south' || fromBand === 'north') ? fromZ - toZ : fromX - toX) <= 0.55;
 
-  // Cùng hàng ghế trên cùng 1 khán đài -> lướt ra khe trống trước đầu gối hàng ghế rồi đi thẳng sang ghế mới (0% đi ngược xuống hành lang!)
+  // Cùng hàng ghế trên cùng 1 khán đài -> đi thẳng dọc khe chân hàng ghế tới điểm đích (0% đi ngược xuống hành lang, 0% giật lùi!)
   if (sameBandSameRow) {
     if (fromBand === 'south' || fromBand === 'north') {
       var legZSame = getStandRowLegLane(fromBand, (fromZ + toZ) * 0.5);
-      wps.push({ x: fromX, y: targetY, z: legZSame });
-      wps.push({ x: toX,   y: targetY, z: legZSame });
+      pushWpClean({ x: toX, y: targetY, z: legZSame });
     } else {
       var legXSame = getStandRowLegLane(fromBand, (fromX + toX) * 0.5);
-      wps.push({ x: legXSame, y: targetY, z: fromZ });
-      wps.push({ x: legXSame, y: targetY, z: toZ });
+      pushWpClean({ x: legXSame, y: targetY, z: toZ });
     }
-    wps.push({ x: toX, y: targetY, z: toZ });
+    pushWpClean({ x: toX, y: targetY, z: toZ });
     return;
   }
 
@@ -859,26 +874,26 @@ function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
         var fLegZ = getStandRowLegLane(fromBand, fromZ);
         var tLegZ = getStandRowLegLane(toBand, toZ);
         if (Math.abs(fromX - exSameA) > 0.4) {
-          wps.push({ x: fromX,   y: fromY,   z: fLegZ });
-          wps.push({ x: exSameA, y: fromY,   z: fLegZ });
+          pushWpClean({ x: fromX,   y: fromY,   z: fLegZ });
+          pushWpClean({ x: exSameA, y: fromY,   z: fLegZ });
         }
-        wps.push({ x: exSameA, y: targetY, z: tLegZ });
+        pushWpClean({ x: exSameA, y: targetY, z: tLegZ });
         if (Math.abs(toX - exSameA) > 0.4) {
-          wps.push({ x: toX, y: targetY, z: tLegZ });
+          pushWpClean({ x: toX, y: targetY, z: tLegZ });
         }
       } else {
         var fLegX = getStandRowLegLane(fromBand, fromX);
         var tLegX = getStandRowLegLane(toBand, toX);
         if (Math.abs(fromZ - exSameA) > 0.4) {
-          wps.push({ x: fLegX, y: fromY,   z: fromZ });
-          wps.push({ x: fLegX, y: fromY,   z: exSameA });
+          pushWpClean({ x: fLegX, y: fromY,   z: fromZ });
+          pushWpClean({ x: fLegX, y: fromY,   z: exSameA });
         }
-        wps.push({ x: tLegX, y: targetY, z: exSameA });
+        pushWpClean({ x: tLegX, y: targetY, z: exSameA });
         if (Math.abs(toZ - exSameA) > 0.4) {
-          wps.push({ x: tLegX, y: targetY, z: toZ });
+          pushWpClean({ x: tLegX, y: targetY, z: toZ });
         }
       }
-      wps.push({ x: toX, y: targetY, z: toZ });
+      pushWpClean({ x: toX, y: targetY, z: toZ });
       return;
     }
   }

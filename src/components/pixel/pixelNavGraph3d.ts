@@ -334,6 +334,22 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
     wps = pruned;
   }
 
+  // Lọc bỏ mọi waypoint trùng lặp (< 0.12m) trên cùng cao độ để tránh khựng/giật lùi (QĐ 302)
+  if (wps.length >= 2) {
+    var deduped = [];
+    for (var di = 0; di < wps.length; di++) {
+      var curW = wps[di];
+      var refPt = deduped.length > 0 ? deduped[deduped.length - 1] : { x: p.x, y: p.y || 0, z: p.z };
+      if (di < wps.length - 1 &&
+          Math.hypot(curW.x - refPt.x, curW.z - refPt.z) < 0.12 &&
+          Math.abs((curW.y || 0) - (refPt.y || 0)) < 0.25) {
+        continue;
+      }
+      deduped.push(curW);
+    }
+    if (deduped.length > 0) wps = deduped;
+  }
+
   p.waypoints = wps;
   p.targetX = wps[0].x;
   p.targetZ = wps[0].z;

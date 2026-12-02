@@ -2141,3 +2141,14 @@
         1. **Behind-Camera & Distance Culling (`renderStadiumWebglScene`):** Bổ sung `sDot < -1.8` & bán kính `24.0m` cho vòng lặp ghế `standSeatsRender`, và `hDot < -2.0` + `44.0m` cho CĐV tĩnh `vn_fan` trong `st.npcs` → giảm 50–65% draw call ở mọi góc quay.
         2. **Mượt Hàng Ghế Khán Đài (`clampStadiumWalkPos` + `stepStadiumTps`):** Nới khe đầu gối lên `±0.24m`, cầu thang vàng lên `0.96m` (Nam/Bắc) / `0.98m` (Tây/Đông) và nội suy độ cao bậc `p.y` êm `dt * 9.5` thay vì `15.0`.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 302 (2026-12-02): Chữa Dứt Điểm Lỗi Chú Heo Đi Tới Rồi Tự Lui Lại Đi Tới (Anti-Oscillation Waypoints & Leg-Lane Snap):**
+    - *Bối cảnh:* Khi chạm đi tới trên hàng ghế khán đài SVĐ hoặc các điểm nối cổng đồ thị, chú Heo có hiện tượng đi tới rồi tự động lùi lại rồi lại đi tới mới dừng.
+    - *Nguyên nhân gốc rễ:*
+        1. **`getStandRowLegLane` (`stadiumTps3dScene.ts`):** Cộng lệch `+0.56m` (Nam) / `-0.52m` (Bắc) / `±0.52m` (Tây/Đông) đẩy waypoint ra **ngoài** dải khe chân `±0.14m` của `clampStadiumWalkPos`, làm Heo đâm biên → kẹt `0.68s` → bật lùi rồi mới bước về điểm đích.
+        2. **`sameBandSameRow` & `appendStandAisleRoute` (`stadiumTps3dScene.ts`):** So sánh `|fromY - targetY| <= 0.25` khiến khi đi ngang cùng một hàng ghế có độ cao nội suy lệch nhẹ bị ép đi vòng xuống hành lang `z = 27.4` rồi leo lại; đồng thời chèn waypoint trùng lặp.
+        3. **Thiếu lọc điểm lùi ngược / trùng lặp (`pixelNavGraph3d.ts`):** `planNavGraphRealtimePath` chưa lọc các điểm trùng `< 0.12m` và chưa cắt tỉa điểm nhô lố khiến Heo đi qua rồi quay ngược lại.
+    - *Giải pháp kỹ thuật:*
+        1. **Snap đúng tâm khe chân hàng ghế (`getStandRowLegLane` trong `stadiumTps3dScene.ts`):** Trả về đúng tọa độ khe chân chuẩn (`[37.76, 35.56, 33.36, 31.16]` Nam, `[88.68..93.48]` Bắc, `[-25.88..-30.68]` Tây, `[25.88..30.68]` Đông) nằm trọn trong `clampStadiumWalkPos`; bỏ điều kiện `fromY` quá chặt ở `sameBandSameRow` và lọc trùng waypoint `< 0.12m`.
+        2. **Chống giật lùi toàn cục (`pixelNavGraph3d.ts`):** Bổ sung lọc waypoint trùng `< 0.12m` trên cùng mặt sàn ở cuối `planNavGraphRealtimePath` để triệt tiêu 100% dao động đi tới → lui → đi tới.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/pixel/pixelNavGraph3d.ts`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
