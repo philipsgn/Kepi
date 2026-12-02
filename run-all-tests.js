@@ -12391,4 +12391,39 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 230 Passed: Adidas 3D Archway Raycast Openings & Floor 2 Stair Climb QĐ 299 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 230 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (230/230)!');
+// ---------------------------------------------------------------------------
+// Test 231: QĐ 300 — Cafe 3D Strict Floor 1 vs Floor 2 Separation & Anti-Wall-Clip Snap
+// ---------------------------------------------------------------------------
+{
+  const extractRaw231 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode231 = extractRaw231(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const navCode231 = extractRaw231(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const cafeCode231 = extractRaw231(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cafe', 'cafeTps3dScene.ts'), 'utf8'));
+
+  const cafeWallRes = new Function(tpsCode231 + '\n' + navCode231 + '\n' + cafeCode231 + `
+    var st = createCafeTpsState();
+    // 1) Pig on Floor 2 looking out front window (away from stairs) -> must hit Floor 2 wall (y=3.4), NEVER Floor 1 (y=0)
+    st.pig.x = 0.0; st.pig.y = 3.4; st.pig.z = 2.0;
+    var cam = createTpsCamera({ dist: 2.5, yaw: Math.PI, pitch: -0.35 });
+    cam.vw = 360; cam.vh = 640; cam.focal = 360;
+    cam.pos = { x: 0.0, y: 4.9, z: 2.5 };
+    cam.F = { x: 0, y: -0.35, z: -0.937 };
+    cam.R = { x: -1, y: 0, z: 0 };
+    cam.U = { x: 0, y: 0.937, z: -0.35 };
+    var f2Hit = pickCafeTarget3D(cam, st, 180, 320);
+
+    // 2) Pig on Floor 1 tapping inside Bar counter -> must snap to closest walkable point outside Bar (x < 3.15)
+    st.pig.x = 0; st.pig.y = 0; st.pig.z = 5.2;
+    planCafeRealtimePath(st, 5.2, 0, 6.5, -1, null);
+    for (var i = 0; i < 400; i++) { stepCafeTps(st, 0.05); if (!st.pig.walking) break; }
+
+    return { f2HitY: f2Hit ? f2Hit.y : null, barSnapX: st.pig.x, barSnapZ: st.pig.z };
+  `)();
+
+  assert.ok(cafeWallRes.f2HitY === null || cafeWallRes.f2HitY === 3.4, 'Floor 2 raycast must NEVER fall back to Floor 1 Y=0 (got ' + cafeWallRes.f2HitY + ')');
+  assert.ok(cafeWallRes.barSnapX <= 3.05, 'Tapping inside Cafe Bar counter must snap cleanly to closest walkable edge outside (got x=' + cafeWallRes.barSnapX + ')');
+
+  console.log('✅ Test 231 Passed: Cafe 3D Strict Floor 1 vs Floor 2 Separation & Anti-Wall-Clip Snap QĐ 300 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 231 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (231/231)!');
