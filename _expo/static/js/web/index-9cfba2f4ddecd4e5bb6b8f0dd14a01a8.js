@@ -12612,59 +12612,11 @@ function segIntersectsBox(ax, az, bx, bz, box, pad) {
 
 function routeAroundCafeObstacles(st, startPt, endPt, floorY) {
   var obs = getCafeObstacles(floorY, st.f1Tables, st.f2Tables);
-  var out = [];
-  var cur = startPt;
   var pad = 0.20;
-  var needGrid = false;
-  for (var iter = 0; iter < 8; iter++) {
-    var hitBox = null;
-    for (var i = 0; i < obs.length; i++) {
-      if (segIntersectsBox(cur.x, cur.z, endPt.x, endPt.z, obs[i], pad)) {
-        hitBox = obs[i];
-        break;
-      }
-    }
-    if (!hitBox) break;
-    var cands = [
-      { x: hitBox.minX - 0.28, z: hitBox.minZ - 0.28, y: floorY },
-      { x: hitBox.maxX + 0.28, z: hitBox.minZ - 0.28, y: floorY },
-      { x: hitBox.minX - 0.28, z: hitBox.maxZ + 0.28, y: floorY },
-      { x: hitBox.maxX + 0.28, z: hitBox.maxZ + 0.28, y: floorY }
-    ];
-    var best = null, bestScore = 99999;
-    for (var ci = 0; ci < cands.length; ci++) {
-      var cp = cands[ci];
-      if (cp.x < -6.45 || cp.x > 6.45 || cp.z < 0.55 || cp.z > 15.65) continue;
-      if (Math.hypot(cp.x - cur.x, cp.z - cur.z) < 0.20) continue;
-      var seenCf = Math.hypot(cp.x - startPt.x, cp.z - startPt.z) < 0.40;
-      for (var oic = 0; oic < out.length && !seenCf; oic++) {
-        if (Math.hypot(cp.x - out[oic].x, cp.z - out[oic].z) < 0.40) seenCf = true;
-      }
-      if (seenCf) continue;
-      var blockedFirst = false;
-      for (var j = 0; j < obs.length; j++) {
-        if (segIntersectsBox(cur.x, cur.z, cp.x, cp.z, obs[j], 0.14)) {
-          blockedFirst = true;
-          break;
-        }
-      }
-      if (blockedFirst) continue;
-      var stillHits = segIntersectsBox(cp.x, cp.z, endPt.x, endPt.z, hitBox, pad) ? 40 : 0;
-      var len = stillHits + Math.hypot(cp.x - cur.x, cp.z - cur.z) + Math.hypot(endPt.x - cp.x, endPt.z - cp.z);
-      if (len < bestScore) { bestScore = len; best = cp; }
-    }
-    if (!best) { needGrid = true; break; }
-    out.push(best);
-    cur = best;
-  }
-  for (var fi = 0; fi < obs.length && !needGrid; fi++) {
-    if (segIntersectsBox(cur.x, cur.z, endPt.x, endPt.z, obs[fi], pad)) needGrid = true;
-  }
-  if (needGrid && typeof findGridFloorPath === 'function') {
+  if (typeof findGridFloorPath === 'function') {
     return findGridFloorPath({ minX: -6.45, maxX: 6.45, minZ: 0.55, maxZ: 15.65 }, obs, startPt, endPt, floorY, pad, 0.38);
   }
-  out.push(endPt);
-  return out;
+  return [endPt];
 }
 
 function planCafeRealtimePath(st, tx, targetFloorY, tz, seatChairId, pendingAction) {
@@ -12823,7 +12775,8 @@ function stepCafeTps(st, dt) {
     } else {
       var inStairCorridor = (p.x >= -5.45 && p.x <= -2.95 && p.z >= 9.35 && p.z <= 14.75);
       var wpInStairCorridor = (curWp.x >= -5.45 && curWp.x <= -2.95 && curWp.z >= 9.35 && curWp.z <= 14.75);
-      var onStairs = (p.x >= -5.45 && p.x <= -2.95 && p.z > 9.5 && p.z < 14.5) || (inStairCorridor && wpInStairCorridor);
+      var climbingOrDescending = (p.y > 0.05 && p.y < 3.28) || (typeof curWp.y === 'number' && curWp.y >= 1.9) || (p.y >= 1.9 && wpInStairCorridor);
+      var onStairs = (p.x >= -5.45 && p.x <= -2.95 && p.z > 9.5 && p.z < 14.5 && climbingOrDescending) || (inStairCorridor && wpInStairCorridor && climbingOrDescending);
       var speedCf = onStairs ? 2.6 : 3.6;
       // Tốc độ 3.6 m/s đồng bộ Quán Phở, trượt cạnh mượt & xoay hướng lerpAngle
       if (onStairs) {
@@ -12920,10 +12873,11 @@ function pickCafeTarget3D(cam, st, sx, sy) {
     });
   }
 
-  // 2. Sàn Tầng 2 hoặc Sàn Tầng 1 (0 Ban công)
+  // 2. Phân biệt tuyệt đối Tầng 1 vs Tầng 2 theo tầng hiện tại của chú Heo (QĐ 300)
+  var pigOnF2 = Boolean(st && st.pig && (st.pig.y || 0) >= 1.9);
   var floorHit = null, floorT = 999;
   if (dy < -0.025) {
-    if (oy >= 2.2) {
+    if (pigOnF2) {
       var t2 = (3.4 - oy) / dy;
       if (t2 > 0.2 && t2 < 26) {
         var x2 = ox + dx * t2, z2 = oz + dz * t2;
@@ -12933,8 +12887,7 @@ function pickCafeTarget3D(cam, st, sx, sy) {
           floorHit = { kind: 'floor', x: x2, y: 3.4, z: z2 };
         }
       }
-    }
-    if (!floorHit) {
+    } else {
       var t1 = (0 - oy) / dy;
       if (t1 > 0.2 && t1 < 30) {
         var x1 = ox + dx * t1, z1 = oz + dz * t1;
@@ -12946,16 +12899,17 @@ function pickCafeTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 3. Chạm Bất Kỳ Bức Tường Quán -> đi tới chân tường đó (Wall-Tap QĐ 268)
-  var wallFloorY = oy >= 2.2 ? 3.4 : 0.0;
-  var wMinY = oy >= 2.2 ? 3.4 : 0.0;
-  var wMaxY = oy >= 2.2 ? 6.8 : 3.35;
+  // 3. Chạm Bất Kỳ Bức Tường Quán -> đi tới điểm gần nhất sát chân tường đó (cấm xuyên tường)
+  var wallFloorY = pigOnF2 ? 3.4 : 0.0;
+  var wMinY = pigOnF2 ? 3.4 : 0.0;
+  var wMaxY = pigOnF2 ? 6.8 : 3.35;
   var wallHit = (typeof pickWallWalkTarget3D === 'function')
     ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, [
         { axis: 'x', pos: -7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: 0.5, maxClamp: 15.6 },
         { axis: 'x', pos: 7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: 0.5, maxClamp: 15.6 },
         { axis: 'z', pos: 0.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: -6.5, maxClamp: 6.5 },
-        { axis: 'z', pos: 16.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: -6.5, maxClamp: 6.5 }
+        { axis: 'z', pos: 16.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: -6.5, maxClamp: 6.5 },
+        { axis: 'x', pos: -5.45, minSpan: 9.1, maxSpan: 14.9, minY: 0.0, maxY: 4.8, floorY: wallFloorY, minClamp: 9.1, maxClamp: 14.9 }
       ], wallFloorY, 0.55, 30)
     : null;
 
@@ -12965,7 +12919,6 @@ function pickCafeTarget3D(cam, st, sx, sy) {
     best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
   }
   if (stairHit && stairHit.t <= bestT + 0.35) {
-    var pigOnF2 = st && st.pig && (st.pig.y || 0) >= 1.9;
     best = pigOnF2
       ? { kind: 'stair', x: -4.2, y: 0, z: 9.2 }
       : { kind: 'stair', x: -1.9, y: 3.4, z: 14.65 };
