@@ -2642,45 +2642,68 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
     isDirectFloorPathClear(graph, p.x, p.y || 0, p.z, tx, targetFloorY, tz);
 
   if (!directClear && srcZone && destZone && srcZone.id !== destZone.id && graph.edges) {
-    // BFS ngắn nhất tìm chuỗi cổng/cầu thang vật lý nối liền giữa srcZone và destZone
-    var queue = [[srcZone.id]];
-    var visited = {};
-    visited[srcZone.id] = true;
-    var foundChain = null;
-    while (queue.length > 0) {
-      var chain = queue.shift();
-      var curId = chain[chain.length - 1];
-      if (curId === destZone.id) { foundChain = chain; break; }
+    // Weighted Dijkstra (chuẩn Recast/Detour) tìm chuỗi cổng/cầu thang có tổng quãng đường thực (m) ngắn nhất
+    var zoneById = {};
+    for (var zmi = 0; zmi < graph.zones.length; zmi++) zoneById[graph.zones[zmi].id] = graph.zones[zmi];
+    var distCost = {};
+    var prevNode = {};
+    var prevEdgeWps = {};
+    var anchorPt = {};
+    var settled = {};
+    distCost[srcZone.id] = 0;
+    anchorPt[srcZone.id] = { x: p.x, y: p.y || 0, z: p.z };
+    var pq = [srcZone.id];
+    while (pq.length > 0) {
+      var bestIdx = 0;
+      for (var qi = 1; qi < pq.length; qi++) {
+        if ((distCost[pq[qi]] || 999999) < (distCost[pq[bestIdx]] || 999999)) bestIdx = qi;
+      }
+      var curId = pq.splice(bestIdx, 1)[0];
+      if (settled[curId]) continue;
+      settled[curId] = true;
+      if (curId === destZone.id) break;
+      var curAnc = anchorPt[curId] || { x: p.x, y: p.y || 0, z: p.z };
+      var baseD = distCost[curId] || 0;
       for (var ei = 0; ei < graph.edges.length; ei++) {
         var ed = graph.edges[ei];
         var nextId = ed.from === curId ? ed.to : (ed.to === curId ? ed.from : null);
-        if (nextId && !visited[nextId]) {
-          visited[nextId] = true;
-          queue.push(chain.concat([nextId]));
+        if (!nextId || settled[nextId]) continue;
+        var isRev = !(ed.from === curId && ed.to === nextId);
+        var nextZn = zoneById[nextId];
+        var toX = (nextId === destZone.id || !nextZn) ? tx : Math.max(nextZn.minX + 0.34, Math.min(nextZn.maxX - 0.34, tx));
+        var toZ = (nextId === destZone.id || !nextZn) ? tz : Math.max(nextZn.minZ + 0.34, Math.min(nextZn.maxZ - 0.34, tz));
+        var chosenCand = pickEdgePortalWaypoints(ed, isRev, curAnc.x, curAnc.z, toX, toZ);
+        var segCost = 0, lx = curAnc.x, ly = curAnc.y || 0, lz = curAnc.z;
+        for (var ci = 0; ci < chosenCand.length; ci++) {
+          var cwPt = chosenCand[ci];
+          segCost += Math.hypot(cwPt.x - lx, (cwPt.y || 0) - ly, cwPt.z - lz);
+          lx = cwPt.x; ly = cwPt.y || 0; lz = cwPt.z;
+        }
+        if (nextId === destZone.id) {
+          segCost += Math.hypot(tx - lx, (targetFloorY || 0) - ly, tz - lz);
+        }
+        var alt = baseD + segCost;
+        if (typeof distCost[nextId] !== 'number' || alt < distCost[nextId]) {
+          distCost[nextId] = alt;
+          prevNode[nextId] = curId;
+          prevEdgeWps[nextId] = chosenCand;
+          anchorPt[nextId] = { x: lx, y: ly, z: lz };
+          pq.push(nextId);
         }
       }
     }
-    if (foundChain && foundChain.length > 1) {
-      var curAnchorX = p.x, curAnchorZ = p.z;
-      for (var k = 0; k < foundChain.length - 1; k++) {
-        var aId = foundChain[k], bId = foundChain[k + 1];
-        var segToX = (k === foundChain.length - 2) ? tx : curAnchorX;
-        var segToZ = (k === foundChain.length - 2) ? tz : curAnchorZ;
-        if (k < foundChain.length - 2) {
-          var nextZn = findNavZoneAt(graph, tx, tz, targetFloorY, foundChain[k + 2]);
-          if (nextZn) { segToX = (nextZn.minX + nextZn.maxX) * 0.5; segToZ = (nextZn.minZ + nextZn.maxZ) * 0.5; }
-        }
-        for (var e2 = 0; e2 < graph.edges.length; e2++) {
-          var edge = graph.edges[e2];
-          var matched = (edge.from === aId && edge.to === bId) || (edge.to === aId && edge.from === bId);
-          if (!matched) continue;
-          var isRev = !(edge.from === aId && edge.to === bId);
-          var chosen = pickEdgePortalWaypoints(edge, isRev, curAnchorX, curAnchorZ, segToX, segToZ);
-          for (var cw = 0; cw < chosen.length; cw++) {
-            wps.push(chosen[cw]);
-            curAnchorX = chosen[cw].x; curAnchorZ = chosen[cw].z;
-          }
-          break;
+    if (prevNode[destZone.id]) {
+      var revChain = [];
+      var traceId = destZone.id;
+      while (traceId && traceId !== srcZone.id) {
+        revChain.push(traceId);
+        traceId = prevNode[traceId];
+      }
+      revChain.reverse();
+      for (var rci = 0; rci < revChain.length; rci++) {
+        var edgeChosen = prevEdgeWps[revChain[rci]] || [];
+        for (var ecw = 0; ecw < edgeChosen.length; ecw++) {
+          wps.push(edgeChosen[ecw]);
         }
       }
     }
@@ -2688,15 +2711,16 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
 
   wps.push({ x: tx, y: targetFloorY, z: tz });
 
-  // Cắt tỉa waypoint thừa / quay ngược thụt lùi trên cùng mặt sàn thông thoáng (giữ nguyên mốc dẫn tới cầu thang khi đổi tầng)
-  if (graph.allowOpenShortcut !== false && wps.length >= 2 && Math.abs((p.y || 0) - targetFloorY) < 0.25) {
+  // String-Pulling / Funnel Pruning trên mọi chặng cùng cao độ (kể cả khi đi nhiều tầng, tự cắt đường thẳng qua portal)
+  if (graph.allowOpenShortcut !== false && wps.length >= 2) {
     var pruned = [];
     var anchor = { x: p.x, y: p.y || 0, z: p.z };
     var idx = 0;
     while (idx < wps.length) {
       var farIdx = idx;
       for (var j = wps.length - 1; j > idx; j--) {
-        if (isDirectFloorPathClear(graph, anchor.x, anchor.y, anchor.z, wps[j].x, wps[j].y, wps[j].z)) {
+        if (Math.abs((anchor.y || 0) - (wps[j].y || 0)) < 0.25 &&
+            isDirectFloorPathClear(graph, anchor.x, anchor.y || 0, anchor.z, wps[j].x, wps[j].y || 0, wps[j].z)) {
           farIdx = j;
           break;
         }
@@ -7024,71 +7048,31 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
     }
   }
 
-  // Chèn điểm rẽ lối đi giữa trên mọi đoạn đường (tránh va vào 2 dãy ghế gỗ hoặc Bàn Thờ khi đi thẳng)
-  if (p.waypoints && p.waypoints.length > 0) {
+  // Dùng A* lưới 0.40m + String-Pulling chuẩn NavMesh cho từng chặng cùng cao độ (xóa hoàn toàn đường vòng thủ công 1.85x)
+  if (p.waypoints && p.waypoints.length > 0 && typeof findGridFloorPath === 'function') {
     var refined = [];
     var prevPt = { x: p.x, y: p.y || 0, z: p.z };
-    function segHitsCathBox(ax, az, bx, bz, x1, z1, x2, z2) {
-      var t0 = 0, t1 = 1, dx = bx - ax, dz = bz - az;
-      var ps = [-dx, dx, -dz, dz], qs = [ax - x1, x2 - ax, az - z1, z2 - az];
-      for (var ii = 0; ii < 4; ii++) {
-        if (Math.abs(ps[ii]) < 1e-6) { if (qs[ii] < 0) return false; }
-        else {
-          var r = qs[ii] / ps[ii];
-          if (ps[ii] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
-          else { if (r < t0) return false; if (r < t1) t1 = r; }
-        }
-      }
-      return t0 < t1;
-    }
+    var allObs = CATHEDRAL_NAV_GRAPH.navBoxes || [];
     for (var wi = 0; wi < p.waypoints.length; wi++) {
       var curPt = p.waypoints[wi];
-      if ((prevPt.y || 0) < 0.25 && (curPt.y || 0) < 0.25) {
-        var hitsLPew = segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z, -4.45, 2.8, -1.15, 10.1);
-        var hitsRPew = segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z,  1.15, 2.8,  4.45, 10.1);
-        if (hitsLPew || hitsRPew) {
-          var midExitZ = (curPt.z > 9.9 || prevPt.z > 9.9) ? 10.55 : 2.45;
-          if (Math.abs(prevPt.x) < 1.35) {
-            refined.push({ x: 0, y: 0, z: curPt.z > 9.9 ? 10.55 : (curPt.z < 3.0 ? 2.45 : curPt.z) });
-          } else {
-            refined.push({ x: prevPt.x, y: 0, z: midExitZ });
-            refined.push({ x: 0, y: 0, z: midExitZ });
-          }
+      var py0 = prevPt.y || 0, cy0 = curPt.y || 0;
+      if (Math.abs(py0 - cy0) < 0.22 && (py0 < 0.25 || (py0 >= 0.3 && py0 <= 0.6) || py0 >= 3.8)) {
+        var bnd = py0 < 0.25
+          ? { minX: -5.65, maxX: 5.65, minZ: 0.45, maxZ: 14.55 }
+          : (py0 <= 0.6
+              ? { minX: -5.15, maxX: 5.15, minZ: 15.1, maxZ: 24.0 }
+              : { minX: -14.8, maxX: -7.6, minZ: 4.35, maxZ: 14.45 });
+        var floorObs = [];
+        for (var obi = 0; obi < allObs.length; obi++) {
+          var ob = allObs[obi];
+          if (py0 < ob.minY - 0.1 || py0 > ob.maxY + 0.1) continue;
+          floorObs.push(ob);
         }
+        var segC = findGridFloorPath(bnd, floorObs, prevPt, curPt, cy0, 0.22, 0.40);
+        for (var sci = 0; sci < segC.length; sci++) refined.push(segC[sci]);
+      } else {
+        refined.push(curPt);
       }
-      if ((prevPt.y || 0) >= 0.3 && (prevPt.y || 0) <= 0.6 && (curPt.y || 0) >= 0.3 && (curPt.y || 0) <= 0.6) {
-        if (segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z, -2.15, 19.7, 2.15, 21.6)) {
-          refined.push({ x: prevPt.x >= 0 ? 2.45 : -2.45, y: 0.45, z: 20.65 });
-        }
-      }
-      // Né vật cản nhỏ cùng mặt phẳng (Chậu nước phép, Giá nến, Tượng Đức Mẹ, Chuông đồng)
-      if (Math.abs((prevPt.y || 0) - (curPt.y || 0)) < 0.22 && CATHEDRAL_NAV_GRAPH.navBoxes) {
-        var rFrom = refined.length ? refined[refined.length - 1] : prevPt;
-        var smallObs = CATHEDRAL_NAV_GRAPH.navBoxes;
-        for (var cbi = 0; cbi < smallObs.length; cbi++) {
-          var cb = smallObs[cbi];
-          if ((rFrom.y || 0) < cb.minY || (rFrom.y || 0) > cb.maxY) continue;
-          if (segHitsCathBox(rFrom.x, rFrom.z, curPt.x, curPt.z, cb.x1 - 0.30, cb.z1 - 0.30, cb.x2 + 0.30, cb.z2 + 0.30)) {
-            var candsC = [
-              { x: cb.x1 - 0.44, z: cb.z1 - 0.44 },
-              { x: cb.x2 + 0.44, z: cb.z1 - 0.44 },
-              { x: cb.x1 - 0.44, z: cb.z2 + 0.44 },
-              { x: cb.x2 + 0.44, z: cb.z2 + 0.44 }
-            ];
-            var bestC = null, bestSc = 99999;
-            for (var cci = 0; cci < candsC.length; cci++) {
-              var cc = candsC[cci];
-              var clc = clampCathedralWalkPos(st, cc.x, cc.z, rFrom.y || 0);
-              if (Math.hypot(clc.x - cc.x, clc.z - cc.z) > 0.08) continue;
-              if (segHitsCathBox(rFrom.x, rFrom.z, cc.x, cc.z, cb.x1 - 0.24, cb.z1 - 0.24, cb.x2 + 0.24, cb.z2 + 0.24)) continue;
-              var scC = Math.hypot(cc.x - rFrom.x, cc.z - rFrom.z) + Math.hypot(curPt.x - cc.x, curPt.z - cc.z);
-              if (scC < bestSc) { bestSc = scC; bestC = cc; }
-            }
-            if (bestC) refined.push({ x: bestC.x, y: rFrom.y || 0, z: bestC.z });
-          }
-        }
-      }
-      refined.push(curPt);
       prevPt = curPt;
     }
     p.waypoints = refined;
@@ -8782,6 +8766,30 @@ function segHitsPagodaBox(ax, az, bx, bz, b, pad) {
 }
 
 function insertPagodaObstacleDetours(startX, startZ, wps) {
+  if (typeof findGridFloorPath === 'function') {
+    var gridOut = [];
+    var cur = { x: startX, y: 0, z: startZ };
+    for (var wi = 0; wi < wps.length; wi++) {
+      var wp = wps[wi];
+      var fy = typeof wp.y === 'number' ? wp.y : 0;
+      if (fy < 0.25) {
+        var bounds = (cur.z <= 14.8 && wp.z <= 14.8)
+          ? ((cur.x <= 6.2 && wp.x <= 6.2)
+              ? { minX: -10.1, maxX: 5.9, minZ: 0.7, maxZ: 14.5 }
+              : { minX: -10.1, maxX: 16.4, minZ: 0.7, maxZ: 14.5 })
+          : { minX: -10.1, maxX: 16.4, minZ: 0.7, maxZ: 43.8 };
+        var seg = findGridFloorPath(bounds, PAGODA_OBSTACLES, cur, wp, fy, 0.24, 0.40);
+        for (var si = 0; si < seg.length; si++) {
+          var spt = seg[si];
+          gridOut.push({ x: spt.x, y: getPagodaSurfaceY(spt.x, spt.z, fy), z: spt.z });
+        }
+      } else {
+        gridOut.push(wp);
+      }
+      cur = wp;
+    }
+    return gridOut;
+  }
   var out = [];
   var cx = startX, cz = startZ;
   var margin = 0.56;
@@ -17054,11 +17062,21 @@ var STADIUM_NAV_GRAPH = {
     },
     {
       from: 'player_tunnel', to: 'home_locker',
+      portals: [
+        [{ x: -1.6, y: 0.0, z: 28.0 }, { x: -3.2, y: 0.0, z: 28.0 }],
+        [{ x: -1.6, y: 0.0, z: 30.0 }, { x: -3.2, y: 0.0, z: 30.0 }],
+        [{ x: -1.6, y: 0.0, z: 32.0 }, { x: -3.2, y: 0.0, z: 32.0 }]
+      ],
       waypointsForward: [{ x: -3.2, y: 0.0, z: 30.0 }],
       waypointsBackward: [{ x: -1.6, y: 0.0, z: 30.0 }]
     },
     {
       from: 'player_tunnel', to: 'away_locker',
+      portals: [
+        [{ x: 1.6, y: 0.0, z: 28.0 }, { x: 3.2, y: 0.0, z: 28.0 }],
+        [{ x: 1.6, y: 0.0, z: 30.0 }, { x: 3.2, y: 0.0, z: 30.0 }],
+        [{ x: 1.6, y: 0.0, z: 32.0 }, { x: 3.2, y: 0.0, z: 32.0 }]
+      ],
       waypointsForward: [{ x: 3.2, y: 0.0, z: 30.0 }],
       waypointsBackward: [{ x: 1.6, y: 0.0, z: 30.0 }]
     },
@@ -17810,30 +17828,40 @@ function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
     return;
   }
 
-  // Khác hàng ghế trên CÙNG 1 khán đài & dùng chung 1 cầu thang lối đi vàng -> bước thẳng dọc cầu thang đó tới hàng đích (0% xuống hành lang rồi leo lại!)
+  // Khác hàng ghế trên CÙNG 1 khán đài: nếu dùng chung 1 cầu thang HOẶC đang đứng trên cầu thang vàng / lệch <= 1 hàng, đi thẳng qua khe chân hàng đích (0% quay ngược xuống hành lang z=27.4!)
   if (fromBand && fromBand === toBand) {
     var exSameA = getStandNearestAisle(fromBand, (fromBand === 'south' || fromBand === 'north') ? fromX : fromZ);
     var inSameA = getStandNearestAisle(toBand, (toBand === 'south' || toBand === 'north') ? toX : toZ);
-    if (exSameA === inSameA) {
+    var onAisleAlready = (fromBand === 'south' || fromBand === 'north')
+      ? (Math.abs(fromX - exSameA) < 0.95)
+      : (Math.abs(fromZ - exSameA) < 0.95);
+    var closeRow = (fromBand === 'south' || fromBand === 'north')
+      ? (Math.abs(fromZ - toZ) <= 2.35)
+      : (Math.abs(fromX - toX) <= 1.85);
+    if (exSameA === inSameA || onAisleAlready || closeRow) {
       if (fromBand === 'south' || fromBand === 'north') {
         var fLegZ = getStandRowLegLane(fromBand, fromZ);
         var tLegZ = getStandRowLegLane(toBand, toZ);
-        if (Math.abs(fromX - exSameA) > 0.4) {
+        if (!onAisleAlready && Math.abs(fromZ - tLegZ) > 0.55) {
           pushWpClean({ x: fromX,   y: fromY,   z: fLegZ });
           pushWpClean({ x: exSameA, y: fromY,   z: fLegZ });
         }
-        pushWpClean({ x: exSameA, y: targetY, z: tLegZ });
+        if (onAisleAlready || Math.abs(fromZ - tLegZ) > 0.55) {
+          pushWpClean({ x: exSameA, y: targetY, z: tLegZ });
+        }
         if (Math.abs(toX - exSameA) > 0.4) {
           pushWpClean({ x: toX, y: targetY, z: tLegZ });
         }
       } else {
         var fLegX = getStandRowLegLane(fromBand, fromX);
         var tLegX = getStandRowLegLane(toBand, toX);
-        if (Math.abs(fromZ - exSameA) > 0.4) {
+        if (!onAisleAlready && Math.abs(fromX - tLegX) > 0.55) {
           pushWpClean({ x: fLegX, y: fromY,   z: fromZ });
           pushWpClean({ x: fLegX, y: fromY,   z: exSameA });
         }
-        pushWpClean({ x: tLegX, y: targetY, z: exSameA });
+        if (onAisleAlready || Math.abs(fromX - tLegX) > 0.55) {
+          pushWpClean({ x: tLegX, y: targetY, z: exSameA });
+        }
         if (Math.abs(toZ - exSameA) > 0.4) {
           pushWpClean({ x: tLegX, y: targetY, z: toZ });
         }
