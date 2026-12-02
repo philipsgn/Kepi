@@ -2778,7 +2778,7 @@ function pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, defaultFloorY, 
 
   for (var i = 0; i < wallSpecs.length; i++) {
     var w = wallSpecs[i];
-    var t = -1, hx = 0, hy = 0, hz = 0, spanCoord = 0;
+    var t = -1, hx = 0, hy = 0, hz = 0, spanCoord = 0, rawSpan = 0;
     if (w.axis === 'x') {
       if (Math.abs(dx) < 0.0005) continue;
       t = (w.pos - ox) / dx;
@@ -2786,6 +2786,7 @@ function pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, defaultFloorY, 
       hy = oy + dy * t;
       hz = oz + dz * t;
       if (hy < w.minY || hy > w.maxY || hz < w.minSpan || hz > w.maxSpan) continue;
+      rawSpan = hz;
       var inX = (typeof w.inwardSign === 'number') ? w.inwardSign : (ox < w.pos ? -1 : 1);
       hx = w.pos + inX * pad;
       hz = Math.max(w.minSpan + pad, Math.min(w.maxSpan - pad, hz));
@@ -2797,10 +2798,22 @@ function pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, wallSpecs, defaultFloorY, 
       hx = ox + dx * t;
       hy = oy + dy * t;
       if (hy < w.minY || hy > w.maxY || hx < w.minSpan || hx > w.maxSpan) continue;
+      rawSpan = hx;
       var inZ = (typeof w.inwardSign === 'number') ? w.inwardSign : (oz < w.pos ? -1 : 1);
       hz = w.pos + inZ * pad;
       hx = Math.max(w.minSpan + pad, Math.min(w.maxSpan - pad, hx));
       spanCoord = hx;
+    }
+    if (w.openings && w.openings.length) {
+      var inOpening = false;
+      for (var oi = 0; oi < w.openings.length; oi++) {
+        var op = w.openings[oi];
+        if (rawSpan >= op.a1 && rawSpan <= op.a2 && hy >= op.y1 && hy <= op.y2) {
+          inOpening = true;
+          break;
+        }
+      }
+      if (inOpening) continue;
     }
     if (typeof w.minClamp === 'number' || typeof w.maxClamp === 'number') {
       var mn = (typeof w.minClamp === 'number') ? w.minClamp : -999;
@@ -15009,12 +15022,11 @@ function planAdidasRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
         }
         prev = routed[routed.length - 1];
       }
-      routed[routed.length - 1].x = tx;
-      routed[routed.length - 1].z = tz;
-      routed[routed.length - 1].y = fyTarget;
-      p.waypoints = routed;
-      p.targetX = routed[0].x; p.targetZ = routed[0].z;
-      p.walking = true;
+      if (routed.length > 0) {
+        p.waypoints = routed;
+        p.targetX = routed[0].x; p.targetZ = routed[0].z;
+        p.walking = true;
+      }
     }
     return;
   }
@@ -15188,7 +15200,9 @@ function stepAdidasTps(st, dt) {
         p.pendingAction = null;
       }
     } else {
-      var onStairs = (p.x >= -9.65 && p.x <= -7.35 && p.z > 7.95 && p.z < 12.85);
+      var inStairCorr = (p.x >= -9.65 && p.x <= -7.35 && p.z >= 7.35 && p.z <= 13.55);
+      var wpInStairCorr = (curWp.x >= -9.65 && curWp.x <= -7.35 && curWp.z >= 7.35 && curWp.z <= 13.55);
+      var onStairs = (p.x >= -9.65 && p.x <= -7.35 && p.z > 7.95 && p.z < 12.85) || (inStairCorr && wpInStairCorr);
       var speedNow = onStairs ? 2.6 : 3.6;
       if (onStairs) {
         var spd = Math.min(dist, speedNow * dt);
@@ -15397,7 +15411,8 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
         maxSpan: dw.maxSpan,
         minY: dw.minY || 0.0,
         maxY: Math.min(3.35, dw.maxY || 3.35),
-        floorY: 0.0
+        floorY: 0.0,
+        openings: dw.openings || []
       });
     }
   }
@@ -15406,12 +15421,15 @@ function pickAdidasTarget3D(cam, st, sx, sy) {
     : null;
 
   var best = floorHit, bestT = tFloor;
-  if (stairHit && stairHit.t < bestT) {
-    bestT = stairHit.t;
-    best = { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
-  }
   if (wallHit && wallHit.t < bestT) {
+    bestT = wallHit.t;
     best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  if (stairHit && stairHit.t <= bestT + 0.35) {
+    var adiOnF2 = st && st.pig && (st.pig.y || 0) >= 1.9;
+    best = adiOnF2
+      ? { kind: 'stair', x: -8.5, y: 0, z: 7.2 }
+      : { kind: 'stair', x: -6.2, y: 3.4, z: 13.35 };
   }
   return best;
 }
