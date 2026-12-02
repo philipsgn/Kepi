@@ -12689,19 +12689,29 @@ function planCafeRealtimePath(st, tx, targetFloorY, tz, seatChairId, pendingActi
       pushFlatSegment(p.x, p.z, -4.2, 9.45, 0);
     }
     wps.push({ x: -4.2, z: 14.65, y: 3.4 });
-    wps.push({ x: -1.9, z: 14.65, y: 3.4 });
     if (targetFloorY >= 3.0) {
-      pushFlatSegment(-1.9, 14.65, tx, tz, 3.4);
+      pushFlatSegment(-4.2, 14.65, tx, tz, 3.4);
     }
   } else if (curFloorY >= 3.0 && targetFloorY < 1.0) {
     if (!onStairsNow) {
-      pushFlatSegment(p.x, p.z, -1.9, 14.65, 3.4);
-      wps.push({ x: -4.2, z: 14.65, y: 3.4 });
+      pushFlatSegment(p.x, p.z, -4.2, 14.65, 3.4);
     }
     wps.push({ x: -4.2, z: 9.45, y: 0 });
     pushFlatSegment(-4.2, 9.45, tx, tz, 0);
   } else {
     pushFlatSegment(p.x, p.z, tx, tz, targetFloorY >= 3.0 ? 3.4 : 0);
+  }
+
+  // Lọc bỏ waypoint trùng lặp < 0.12m (tránh khựng trên chiếu nghỉ)
+  if (wps.length >= 2) {
+    var dedupCafe = [];
+    for (var dci = 0; dci < wps.length; dci++) {
+      var cw0 = wps[dci];
+      var ref0 = dedupCafe.length > 0 ? dedupCafe[dedupCafe.length - 1] : { x: p.x, y: p.y || 0, z: p.z };
+      if (dci < wps.length - 1 && Math.hypot(cw0.x - ref0.x, cw0.z - ref0.z) < 0.12 && Math.abs((cw0.y || 0) - (ref0.y || 0)) < 0.25) continue;
+      dedupCafe.push(cw0);
+    }
+    if (dedupCafe.length > 0) wps = dedupCafe;
   }
 
   p.waypoints = wps;
@@ -14568,11 +14578,9 @@ var ADIDAS_NAV_GRAPH = {
       to: 'upper',
       waypointsForward: [
         { x: -8.5, y: 0,   z: 7.45 },
-        { x: -8.5, y: 3.4, z: 13.35 },
-        { x: -6.2, y: 3.4, z: 13.35 }
+        { x: -8.5, y: 3.4, z: 13.35 }
       ],
       waypointsBackward: [
-        { x: -6.2, y: 3.4, z: 13.35 },
         { x: -8.5, y: 3.4, z: 13.35 },
         { x: -8.5, y: 0,   z: 7.45 }
       ]
@@ -14872,6 +14880,10 @@ function clampAdidasWalkPos(st, x, z, floorY) {
 function routeAroundAdidasObstacles(startPt, endPt, floorY) {
   var fy = typeof floorY === 'number' ? floorY : 0;
   var obs = getAdidasObstacles(fy);
+  if (fy >= 1.9) {
+    obs = obs.slice();
+    obs.push({ id: 'f2_hole_body', x1: -9.65, z1: 7.90, x2: -7.25, z2: 12.75 });
+  }
   var out = [];
   var cur = { x: startPt.x, z: startPt.z, y: fy };
   var pad = 0.22;
@@ -14967,8 +14979,7 @@ function planAdidasRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
         wps.push({ x: tx, y: targetFloorY, z: tz });
       } else if (fyTarget >= 3.0) {
         wps.push({ x: -8.5, y: 3.4, z: 13.35 });
-        wps.push({ x: -6.2, y: 3.4, z: 13.35 });
-        var segU = routeAroundAdidasObstacles({ x: -6.2, z: 13.35, y: 3.4 }, { x: tx, z: tz, y: 3.4 }, 3.4);
+        var segU = routeAroundAdidasObstacles({ x: -8.5, z: 13.35, y: 3.4 }, { x: tx, z: tz, y: 3.4 }, 3.4);
         for (var ui = 0; ui < segU.length; ui++) wps.push(segU[ui]);
       } else {
         wps.push({ x: -8.5, y: 0, z: 7.45 });
@@ -14981,9 +14992,8 @@ function planAdidasRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
       }
     } else {
       if (p.y >= 1.9) {
-        var preDown = routeAroundAdidasObstacles({ x: p.x, z: p.z, y: 3.4 }, { x: -6.2, z: 13.35, y: 3.4 }, 3.4);
+        var preDown = routeAroundAdidasObstacles({ x: p.x, z: p.z, y: 3.4 }, { x: -8.5, z: 13.35, y: 3.4 }, 3.4);
         for (var di = 0; di < preDown.length; di++) wps.push(preDown[di]);
-        wps.push({ x: -8.5, y: 3.4, z: 13.35 });
       } else {
         var preUp = routeAroundAdidasObstacles({ x: p.x, z: p.z, y: 0 }, { x: -8.5, z: 7.45, y: 0 }, 0);
         for (var pi2 = 0; pi2 < preUp.length; pi2++) wps.push(preUp[pi2]);
