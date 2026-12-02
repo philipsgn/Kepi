@@ -72,21 +72,22 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
 
   var lastNow = performance.now();
   function loop(now) {
-    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+    var rawDt = Math.min(0.1, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
-      stepStadiumTps(st, dt);
-      if (wgl) {
-        cam.vw = W; cam.vh = H;
-        var asp = W / Math.max(1, H);
-        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;
-        cam.activeFovy = fovy;
-        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
-        renderStadiumWebglScene(wgl, cam, st, W, H);
-      } else {
-        updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);
-        renderStadiumTpsScene(ctx, cam, st, W, H);
-      }
+      runFixedTimestepScene(st, rawDt, stepStadiumTps, function() {
+        if (wgl) {
+          cam.vw = W; cam.vh = H;
+          var asp = W / Math.max(1, H);
+          var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;
+          cam.activeFovy = fovy;
+          cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
+          renderStadiumWebglScene(wgl, cam, st, W, H);
+        } else {
+          updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);
+          renderStadiumTpsScene(ctx, cam, st, W, H);
+        }
+      });
     }
     requestAnimationFrame(loop);
   }

@@ -1588,6 +1588,9 @@ function renderAdidasWebglScene(wgl, cam, st, W, H) {
   if (typeof drawPigBillboardWebgl === 'function') {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
+  if (typeof drawPhysicsDebugOverlay === 'function') {
+    drawPhysicsDebugOverlay(wgl, st.pig, getAdidasObstacles((st.pig.y || 0) >= 1.9 ? 3.4 : 0));
+  }
 
   // Kính cửa sổ Tầng 1-2, Lan can vòm Tầng 2 & Lưới Gôn bán trong suốt vẽ SAU cùng với alpha blend
   wgl.setBlend('alpha');

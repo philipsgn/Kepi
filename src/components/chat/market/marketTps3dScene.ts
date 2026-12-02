@@ -1625,6 +1625,9 @@ function renderMarketWebglScene(wgl, cam, st, W, H) {
   if (typeof drawPigBillboardWebgl === 'function') {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
+  if (typeof drawPhysicsDebugOverlay === 'function') {
+    drawPhysicsDebugOverlay(wgl, st.pig, MARKET_NAV_GRAPH.navBoxes);
+  }
 
   /* ---------------- E. VÒNG SÓNG CHẠM SÀN TAP-TO-WALK ---------------- */
   wgl.setBlend('add');

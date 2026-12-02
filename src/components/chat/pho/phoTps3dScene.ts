@@ -367,11 +367,23 @@ function stepPhoTpsWorld(w, dt) {
         p.pendingAction = null;
       }
     } else {
-      var step = Math.min(dist, 3.6 * dt);
-      var next = clampPigWorldPos(w, p.x + (dx / dist) * step, p.z + (dz / dist) * step);
-      p.x = next.x; p.z = next.z;
-      var tyaw = Math.atan2(dx, dz);
-      p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
+      if (typeof slidePigStep === 'function') {
+        var stpPho = slidePigStep(p, curWp.x, curWp.z, 3.6, dt, function(cx, cz) {
+          return clampPigWorldPos(w, cx, cz);
+        }, PHO_TABLE_BOXES);
+        p.x = stpPho.x; p.z = stpPho.z;
+        if (stpPho.stuck) {
+          if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
+          if (!p.waypoints || p.waypoints.length === 0) { p.walking = false; p.pendingSeatRef = null; p.pendingAction = null; }
+          p._stuckTimer = 0;
+        }
+      } else {
+        var step = Math.min(dist, 3.6 * dt);
+        var next = clampPigWorldPos(w, p.x + (dx / dist) * step, p.z + (dz / dist) * step);
+        p.x = next.x; p.z = next.z;
+        var tyaw = Math.atan2(dx, dz);
+        p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
+      }
     }
   }
   if (w.targetMarker) {
@@ -881,6 +893,9 @@ function renderPhoWebglScene(wgl, cam, st, W, H) {
   }
   if (typeof drawPigBillboardWebgl === 'function') {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
+  }
+  if (typeof drawPhysicsDebugOverlay === 'function') {
+    drawPhysicsDebugOverlay(wgl, st.pig, PHO_TABLE_BOXES);
   }
 
   // I. Hiệu ứng ánh sáng cộng hưởng: Dải nắng ngược sáng cửa, Khói bốc 3D từ 2 nồi Phở & Vòng sóng chạm sàn

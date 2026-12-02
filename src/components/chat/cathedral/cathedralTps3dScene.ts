@@ -1004,6 +1004,9 @@ function renderCathedralWebglScene(wgl, cam, st, W, H) {
   if (typeof drawPigBillboardWebgl === 'function') {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
+  if (typeof drawPhysicsDebugOverlay === 'function') {
+    drawPhysicsDebugOverlay(wgl, st.pig, CATHEDRAL_NAV_GRAPH.navBoxes);
+  }
 
   // 6. TIA NẮNG KÍNH MÀU, SÓNG ÂM CHUÔNG, HẠT NẾN & VÒNG CHẠM SÀN
   wgl.setBlend('add');

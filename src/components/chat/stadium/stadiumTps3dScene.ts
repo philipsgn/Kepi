@@ -568,7 +568,14 @@ function clampStadiumWalkPos(st, x, z, yArg) {
   var y = typeof yArg === 'number' ? yArg : (st && st.pig ? (st.pig.y || 0) : 0);
   var nx = x, nz = z;
 
-  // 0. Ưu tiên hành lang & cầu thang Vomitory (chỉ khóa hẹp khi thực sự nằm bên trong giếng thang Z < 25.45)
+  // 0. Ưu tiên hành lang & cầu thang Vomitory (thông suốt lên tới mép sàn Z = 25.92 để 0% khe tường kẹt ở bước nhỏ 60Hz)
+  var inVomShaft = ((nx >= -5.96 && nx <= -4.04) || (nx >= 4.04 && nx <= 5.96)) && nz >= 18.0 && nz < 25.92;
+  if (inVomShaft) {
+    var sxMidShaft = nx < 0 ? -5.0 : 5.0;
+    nx = Math.max(sxMidShaft - 0.96, Math.min(sxMidShaft + 0.96, nx));
+    nz = Math.max(18.0, Math.min(25.92, nz));
+    return { x: nx, z: nz };
+  }
   var inVomCorridor = ((nx >= -6.5 && nx <= -3.4) || (nx >= 3.4 && nx <= 6.5)) && nz >= 14.5 && nz < 25.45;
   if (inVomCorridor && !(y >= 2.2 && nz < 18.0)) {
     var sxMid = nx < 0 ? -5.0 : 5.0;
@@ -585,10 +592,10 @@ function clampStadiumWalkPos(st, x, z, yArg) {
   // 1. Tầng Khán Đài 4 Mặt Liên Thông 360° & Sảnh Cúp Vàng VIP Kín Trần (Y >= 2.2)
   if (y >= 2.2) {
     // 1A. Trong Sảnh Cúp Vàng VIP (X ∈ [7.0, 16.5], Z ∈ [13.5, 25.5]) — vào ra đúng qua cửa vòm Z = 25.5, X ∈ [8.4, 14.0]
-    if (nz < 25.65) {
+    if (nz < 25.65 || (nz < 25.92 && nx >= 8.6 && nx <= 13.8)) {
       if (nx >= 6.8 && nx <= 16.6) {
         nx = Math.max(7.38, Math.min(16.05, nx));
-        nz = Math.max(14.0, Math.min(25.65, nz));
+        nz = Math.max(14.0, Math.min(25.92, nz));
         if (nz >= 24.85) nx = Math.max(8.6, Math.min(13.8, nx));
         // Tránh bệ Cúp & Bàn họp báo VIP
         if (nx > 9.55 && nx < 12.85 && nz > 17.25 && nz < 19.95) {
@@ -2350,6 +2357,9 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   }
   if (typeof drawPigBillboardWebgl === 'function') {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
+  }
+  if (typeof drawPhysicsDebugOverlay === 'function') {
+    drawPhysicsDebugOverlay(wgl, st.pig, STADIUM_NAV_GRAPH.navBoxes);
   }
 
   // J. VÒNG SÓNG CHẠM SÀN & PHÁO GIẤY CỔ VŨ

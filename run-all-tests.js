@@ -12715,4 +12715,96 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 236 Passed: Cafe & Adidas Floor 2 Stair Descent Direct Path QĐ 305 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 236 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (236/236)!');
+// ---------------------------------------------------------------------------
+// Test 237: QĐ 306 — AAA Character Controller (Circle-AABB Slide, Depenetration, 15fps Substep, Spatial Hash, Fixed 60Hz & Debug Overlay)
+// ---------------------------------------------------------------------------
+{
+  const extractRaw237 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode237 = extractRaw237(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const wglCode237 = extractRaw237(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8'));
+  const navCode237 = extractRaw237(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const shellSrc237 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'WebglTpsBannerShell.tsx'), 'utf8');
+
+  const physRes = new Function(tpsCode237 + '\n' + wglCode237 + '\n' + navCode237 + `
+    // 1) Depenetration + skinWidth from inside AABB
+    var wallBoxes = [{ x1: 2.0, z1: 0.0, x2: 2.5, z2: 8.0, minY: -1, maxY: 4 }];
+    var hash = buildSpatialHash2D(wallBoxes, 2.0);
+    var posDep = { x: 2.08, z: 3.0 };
+    var velDep = { vx: 0, vz: 0 };
+    var dbgDep = { maxPenetration: 0, lastNormal: null };
+    resolveCircleAabbSubstep(posDep, velDep, PIG_PHYSICS_CFG.radius, PIG_PHYSICS_CFG.skinWidth, wallBoxes, 0, dbgDep);
+
+    // 2) Diagonal wall slide + L-corner 90-deg slide (zero jam)
+    var lBoxes = [
+      { x1: 2.0, z1: 0.0, x2: 2.4, z2: 6.0, minY: -1, maxY: 4 },
+      { x1: -2.0, z1: 6.0, x2: 2.4, z2: 6.4, minY: -1, maxY: 4 }
+    ];
+    var pSlide = { x: 1.5, y: 0, z: 2.0, yaw: 0 };
+    for (var s = 0; s < 30; s++) {
+      var resS = stepCharacterControllerXZ(pSlide, 3.5, 5.5, 4.0, 1/60, null, lBoxes, null);
+      pSlide.x = resS.x; pSlide.z = resS.z;
+    }
+
+    // 3) Ghost seam check along touching AABBs
+    var seamBoxes = [
+      { x1: 2.0, z1: 0.0, x2: 2.5, z2: 4.0, minY: -1, maxY: 4 },
+      { x1: 2.0, z1: 4.0, x2: 2.5, z2: 8.0, minY: -1, maxY: 4 }
+    ];
+    var pSeam = { x: 1.72, y: 0, z: 2.0, yaw: 0 };
+    var minSeamZMove = 999;
+    for (var k = 0; k < 40; k++) {
+      var prevZ = pSeam.z;
+      var resSeam = stepCharacterControllerXZ(pSeam, 1.85, 7.0, 3.8, 1/60, null, seamBoxes, null);
+      pSeam.x = resSeam.x; pSeam.z = resSeam.z;
+      if (pSeam.z - prevZ < minSeamZMove) minSeamZMove = pSeam.z - prevZ;
+    }
+
+    // 4) 15 FPS anti-tunneling check against thin 0.16m wall
+    var thinWall = [{ x1: -5.0, z1: 5.0, x2: 5.0, z2: 5.16, minY: -1, maxY: 4 }];
+    var pTun = { x: 0.0, y: 0, z: 4.65, yaw: 0 };
+    var maxTunSub = 1;
+    for (var t = 0; t < 15; t++) {
+      var resT = stepCharacterControllerXZ(pTun, 0.0, 9.0, 4.2, 0.10, null, thinWall, null);
+      pTun.x = resT.x; pTun.z = resT.z;
+      if (resT.substeps > maxTunSub) maxTunSub = resT.substeps;
+    }
+
+    // 5) Fixed 60Hz loop + Interpolation + Debug Wireframe Overlay
+    var fixedCount = 0;
+    var renderPos = null;
+    var stFixed = { t: 0, pig: { x: 0, y: 0, z: 0, yaw: 0, vx: 1.0, vz: 0.0, _dbg: { vx: 1.0, vz: 0, substeps: 2, maxPenetration: 0.02, lastNormal: { x: -1, z: 0 } } } };
+    runFixedTimestepScene(stFixed, 0.05, function(s, fdt) { fixedCount++; s.pig.x += fdt; s.t += fdt; }, function() { renderPos = stFixed.pig.x; });
+
+    var debugDraws = 0;
+    globalThis.window = { __tpsDebugPhysics: true };
+    drawPhysicsDebugOverlay({ drawMesh: function() { debugDraws++; } }, stFixed.pig, thinWall);
+
+    return {
+      depX: posDep.x,
+      depPen: dbgDep.maxPenetration,
+      slideZ: pSlide.z,
+      slideX: pSlide.x,
+      seamEndZ: pSeam.z,
+      minSeamZMove: minSeamZMove,
+      tunEndZ: pTun.z,
+      maxTunSub: maxTunSub,
+      fixedCount: fixedCount,
+      renderPos: renderPos,
+      hashHits: querySpatialHash2D(hash, 1.5, 2.0, 3.0, 4.0).length,
+      debugDraws: debugDraws
+    };
+  `)();
+
+  assert.ok(physRes.depX <= 2.0 - 0.27, 'Depenetration + skinWidth must push pig cleanly to radius+skinWidth outside AABB (got x=' + physRes.depX + ')');
+  assert.ok(physRes.slideZ >= 3.2 && physRes.slideX <= 1.75, 'Diagonal wall slide must move freely along wall without clipping (x=' + physRes.slideX + ', z=' + physRes.slideZ + ')');
+  assert.ok(physRes.seamEndZ >= 4.2 && physRes.minSeamZMove >= -0.001, 'Ghost seam check along adjacent colliders must slide smoothly past z=4 without reversal');
+  assert.ok(physRes.tunEndZ <= 5.0 - 0.25 && physRes.maxTunSub >= 3, '15 FPS substep <= 0.5*R must prevent tunneling through thin 0.16m wall (z=' + physRes.tunEndZ + ', substeps=' + physRes.maxTunSub + ')');
+  assert.strictEqual(physRes.fixedCount, 3, 'Fixed 60Hz loop for 0.05s frame must run 3 deterministic 1/60s substeps');
+  assert.strictEqual(physRes.hashHits, 1, 'Spatial Hash broadphase must return exact 1 nearby collider');
+  assert.ok(physRes.debugDraws >= 15, 'drawPhysicsDebugOverlay must draw wireframe collider, XZ circle, velocity & normal vectors (draws=' + physRes.debugDraws + ')');
+  assert.ok(shellSrc237.includes('SET_PHYSICS_DEBUG') && shellSrc237.includes('PHYSICS_DEBUG') && shellSrc237.includes('debugHud'), 'WebglTpsBannerShell must wire Debug Collider toggle & telemetry HUD');
+
+  console.log('✅ Test 237 Passed: AAA Character Controller (Circle-AABB Slide, Depenetration, 15fps Substep, Spatial Hash, Fixed 60Hz & Debug Overlay) QĐ 306 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 237 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (237/237)!');

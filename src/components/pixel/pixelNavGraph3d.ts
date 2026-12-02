@@ -401,38 +401,16 @@ function pushPointOutOfBoxes(x, z, boxes, pad) {
   return { x: px, z: pz };
 }
 
-function slidePigStep(p, wx, wz, speed, dt, clampFn) {
+function slidePigStep(p, wx, wz, speed, dt, clampFn, boxesOpt, spatialHashOpt) {
+  if (typeof stepCharacterControllerXZ === 'function') {
+    return stepCharacterControllerXZ(p, wx, wz, speed, dt, clampFn, boxesOpt, spatialHashOpt);
+  }
   var dx = wx - p.x, dz = wz - p.z;
   var dist = Math.hypot(dx, dz);
   if (dist < 0.001) return { x: p.x, z: p.z, dist: dist, moved: 0 };
   var step = Math.min(dist, speed * dt);
-  var ux = dx / dist, uz = dz / dist;
-  var best = clampFn(p.x + ux * step, p.z + uz * step);
-  var bestMoved = Math.hypot(best.x - p.x, best.z - p.z);
-
-  // Sliding collision khi va mép AABB: thử trượt dọc X hoặc Z để đi mượt như Quán Phở
-  if (bestMoved < step * 0.35) {
-    var tryX = clampFn(p.x + (ux >= 0 ? 1 : -1) * step, p.z);
-    var tryZ = clampFn(p.x, p.z + (uz >= 0 ? 1 : -1) * step);
-    var dX = Math.hypot(wx - tryX.x, wz - tryX.z);
-    var dZ = Math.hypot(wx - tryZ.x, wz - tryZ.z);
-    var mX = Math.hypot(tryX.x - p.x, tryX.z - p.z);
-    var mZ = Math.hypot(tryZ.x - p.x, tryZ.z - p.z);
-    if (mX > bestMoved * 1.15 && dX < dist - 0.01) { best = tryX; bestMoved = mX; }
-    if (mZ > bestMoved * 1.15 && dZ < dist - 0.01 && dZ <= dX) { best = tryZ; bestMoved = mZ; }
-  }
-
-  var stepYaw = (bestMoved > 0.004) ? Math.atan2(best.x - p.x, best.z - p.z) : Math.atan2(dx, dz);
-  p.yaw = (typeof tpsLerpAngle === 'function')
-    ? tpsLerpAngle(p.yaw || 0, stepYaw, Math.min(1, dt * 12))
-    : stepYaw;
-
-  if (bestMoved < 0.015 * step) {
-    p._stuckTimer = (p._stuckTimer || 0) + dt;
-  } else {
-    p._stuckTimer = 0;
-  }
-  return { x: best.x, z: best.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.68 };
+  var best = clampFn(p.x + (dx / dist) * step, p.z + (dz / dist) * step);
+  return { x: best.x, z: best.z, dist: dist, moved: Math.hypot(best.x - p.x, best.z - p.z), stuck: false };
 }
 
 /* ==================== 5. RAYCAST CHẠM TƯỜNG ĐI THẲNG TỚI CHÂN TƯỜNG (WALL-TAP QĐ 268) ==================== */
@@ -655,6 +633,282 @@ function findGridFloorPath(bounds, obstacles, startPt, endPt, floorY, padArg, st
     idx = far + 1;
   }
   return smooth;
+}
+
+/* ==================== 7. AAA CHARACTER CONTROLLER: CIRCLE-AABB SLIDE, DEPENETRATION, FIXED 60HZ & SPATIAL HASH (QĐ 306) ==================== */
+var PIG_PHYSICS_CFG = {
+  radius: 0.26,       // Bán kính Circle XZ (đường kính 0.52m — lọt mọi cửa >= 0.60m)
+  skinWidth: 0.015,   // Khe tách bề mặt chống dính & ghost seam (1.5cm)
+  fixedDt: 1 / 60,    // Bước vật lý cố định 60Hz
+  maxFrameTime: 0.10, // Kẹp delta frame tối đa 100ms
+  accel: 24.0,        // Gia tốc mượt (m/s^2)
+  decel: 28.0,        // Giảm tốc êm khi dừng (m/s^2)
+  turnSpeed: 14.0,    // Tốc độ xoay góc ngắn nhất (rad/s)
+  cellSize: 2.0,      // Ô lưới Spatial Hash Broadphase
+  solverIters: 3      // Vòng lặp giải quyết góc L 90° & khớp nối liền kề
+};
+
+function normalizePhysicsBoxes(boxes) {
+  var out = [];
+  if (!boxes || !boxes.length) return out;
+  for (var i = 0; i < boxes.length; i++) {
+    var b = boxes[i];
+    if (!b) continue;
+    out.push({
+      x1: typeof b.x1 === 'number' ? b.x1 : b.minX,
+      z1: typeof b.z1 === 'number' ? b.z1 : b.minZ,
+      x2: typeof b.x2 === 'number' ? b.x2 : b.maxX,
+      z2: typeof b.z2 === 'number' ? b.z2 : b.maxZ,
+      minY: typeof b.minY === 'number' ? b.minY : -99,
+      maxY: typeof b.maxY === 'number' ? b.maxY : 99
+    });
+  }
+  return out;
+}
+
+function buildSpatialHash2D(boxes, cellSize) {
+  var cs = cellSize || PIG_PHYSICS_CFG.cellSize;
+  var norm = normalizePhysicsBoxes(boxes);
+  var cells = {};
+  for (var i = 0; i < norm.length; i++) {
+    var b = norm[i];
+    var c0 = Math.floor(b.x1 / cs), c1 = Math.floor(b.x2 / cs);
+    var r0 = Math.floor(b.z1 / cs), r1 = Math.floor(b.z2 / cs);
+    for (var r = r0; r <= r1; r++) {
+      for (var c = c0; c <= c1; c++) {
+        var key = c + ',' + r;
+        if (!cells[key]) cells[key] = [];
+        cells[key].push(i);
+      }
+    }
+  }
+  return { cellSize: cs, boxes: norm, cells: cells };
+}
+
+function querySpatialHash2D(hash, minX, minZ, maxX, maxZ) {
+  if (!hash || !hash.boxes) return [];
+  var cs = hash.cellSize;
+  var c0 = Math.floor(minX / cs), c1 = Math.floor(maxX / cs);
+  var r0 = Math.floor(minZ / cs), r1 = Math.floor(maxZ / cs);
+  var seen = {};
+  var res = [];
+  for (var r = r0; r <= r1; r++) {
+    for (var c = c0; c <= c1; c++) {
+      var bucket = hash.cells[c + ',' + r];
+      if (!bucket) continue;
+      for (var bi = 0; bi < bucket.length; bi++) {
+        var idx = bucket[bi];
+        if (!seen[idx]) {
+          seen[idx] = true;
+          res.push(hash.boxes[idx]);
+        }
+      }
+    }
+  }
+  return res;
+}
+
+function resolveCircleAabbSubstep(pos, vel, radius, skin, boxes, floorY, dbg) {
+  if (!boxes || !boxes.length) return false;
+  var hitAny = false;
+  var fy = typeof floorY === 'number' ? floorY : 0;
+  var totalR = radius + skin;
+  var iters = PIG_PHYSICS_CFG.solverIters;
+  for (var it = 0; it < iters; it++) {
+    var iterHit = false;
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i];
+      if (fy < b.minY - 0.18 || fy > b.maxY + 0.05) continue;
+      var qx = Math.max(b.x1, Math.min(b.x2, pos.x));
+      var qz = Math.max(b.z1, Math.min(b.z2, pos.z));
+      var dx = pos.x - qx, dz = pos.z - qz;
+      var d = Math.hypot(dx, dz);
+      var nx = 0, nz = 0, pen = 0;
+      if (d < 1e-5) {
+        // Nhân vật lún sẵn vào tâm AABB -> đẩy ra theo mặt gần nhất + skinWidth
+        var dl = pos.x - b.x1, dr = b.x2 - pos.x, df = pos.z - b.z1, db = b.z2 - pos.z;
+        var mn = Math.min(dl, dr, df, db);
+        if (mn === dl) { nx = -1; nz = 0; pen = dl + totalR; }
+        else if (mn === dr) { nx = 1; nz = 0; pen = dr + totalR; }
+        else if (mn === df) { nx = 0; nz = -1; pen = df + totalR; }
+        else { nx = 0; nz = 1; pen = db + totalR; }
+      } else if (d < totalR) {
+        nx = dx / d; nz = dz / d;
+        pen = totalR - d;
+      } else {
+        continue;
+      }
+      // Depenetration: pos += n * (penetration + skinWidth tích hợp vào totalR)
+      pos.x += nx * pen;
+      pos.z += nz * pen;
+      // Vector Slide: v' = v - n * dot(v, n) khi vận tốc đang đâm vào bề mặt
+      var vn = vel.vx * nx + vel.vz * nz;
+      if (vn < 0) {
+        vel.vx -= nx * vn;
+        vel.vz -= nz * vn;
+      }
+      if (dbg) {
+        dbg.lastNormal = { x: Math.round(nx * 1000) / 1000, z: Math.round(nz * 1000) / 1000 };
+        if (pen > dbg.maxPenetration) dbg.maxPenetration = Math.round(pen * 1000) / 1000;
+      }
+      iterHit = true;
+      hitAny = true;
+    }
+    if (!iterHit) break;
+  }
+  return hitAny;
+}
+
+function stepCharacterControllerXZ(p, wx, wz, maxSpeed, dt, clampFn, boxesOpt, spatialHashOpt) {
+  var cfg = PIG_PHYSICS_CFG;
+  var dx = wx - p.x, dz = wz - p.z;
+  var dist = Math.hypot(dx, dz);
+  if (!p._dbg) p._dbg = { vx: 0, vz: 0, substeps: 1, maxPenetration: 0, lastNormal: null };
+  p._dbg.maxPenetration = 0;
+  p._dbg.lastNormal = null;
+
+  if (dist < 0.001) {
+    p.vx = 0; p.vz = 0;
+    p._dbg.vx = 0; p._dbg.vz = 0; p._dbg.substeps = 1;
+    return { x: p.x, z: p.z, dist: dist, moved: 0, stuck: false };
+  }
+
+  var ux = dx / dist, uz = dz / dist;
+  var targetSpd = Math.min(maxSpeed, dist / Math.max(0.008, dt));
+  var curVx = typeof p.vx === 'number' ? p.vx : ux * targetSpd;
+  var curVz = typeof p.vz === 'number' ? p.vz : uz * targetSpd;
+  // Phân tách vận tốc theo hướng tiến (gia tốc/giảm tốc mượt) & phương ngang (độ bám lề chống văng cua 90°)
+  var vPara = curVx * ux + curVz * uz;
+  var perpX = curVx - ux * vPara;
+  var perpZ = curVz - uz * vPara;
+  var latGrip = Math.exp(-42.0 * dt);
+  perpX *= latGrip;
+  perpZ *= latGrip;
+  var stepAcc = (vPara < 0 ? cfg.decel * 1.8 : (dist < 0.25 ? cfg.decel : cfg.accel)) * dt;
+  if (Math.abs(targetSpd - vPara) > stepAcc) {
+    vPara += (targetSpd > vPara ? 1 : -1) * stepAcc;
+  } else {
+    vPara = targetSpd;
+  }
+  curVx = ux * vPara + perpX;
+  curVz = uz * vPara + perpZ;
+
+  // Không cho vượt quá đích trong 1 tick
+  var spdNow = Math.hypot(curVx, curVz);
+  if (spdNow * dt > dist && spdNow > 1e-6) {
+    var scaleCap = dist / (spdNow * dt);
+    curVx *= scaleCap; curVz *= scaleCap;
+    spdNow = dist / dt;
+  }
+
+  var moveLen = spdNow * dt;
+  var maxSubStep = 0.5 * cfg.radius; // <= 0.13m/substep -> 0% tunneling cả ở 15 FPS!
+  var substeps = Math.max(1, Math.ceil(moveLen / maxSubStep));
+  var subDt = dt / substeps;
+  var pos = { x: p.x, z: p.z };
+  var vel = { vx: curVx, vz: curVz };
+  var startX = p.x, startZ = p.z;
+  var candBoxes = spatialHashOpt
+    ? querySpatialHash2D(spatialHashOpt, pos.x - cfg.radius - moveLen - 0.5, pos.z - cfg.radius - moveLen - 0.5, pos.x + cfg.radius + moveLen + 0.5, pos.z + cfg.radius + moveLen + 0.5)
+    : (boxesOpt ? normalizePhysicsBoxes(boxesOpt) : null);
+
+  for (var si = 0; si < substeps; si++) {
+    pos.x += vel.vx * subDt;
+    pos.z += vel.vz * subDt;
+    if (candBoxes && candBoxes.length) {
+      resolveCircleAabbSubstep(pos, vel, cfg.radius, cfg.skinWidth, candBoxes, p.y || 0, p._dbg);
+    }
+    if (typeof clampFn === 'function') {
+      var preX = pos.x, preZ = pos.z;
+      var cl = clampFn(pos.x, pos.z);
+      var px = cl.x - preX, pz = cl.z - preZ;
+      var plen = Math.hypot(px, pz);
+      if (plen > 0.0005) {
+        var cnx = px / plen, cnz = pz / plen;
+        var vnC = vel.vx * cnx + vel.vz * cnz;
+        if (vnC < 0) {
+          // Trượt dọc bề mặt tường clampFn theo công thức v' = v - n * dot(v, n)
+          vel.vx -= cnx * vnC;
+          vel.vz -= cnz * vnC;
+          var sl = clampFn(cl.x + vel.vx * subDt * 0.5, cl.z + vel.vz * subDt * 0.5);
+          pos.x = sl.x; pos.z = sl.z;
+        } else {
+          pos.x = cl.x; pos.z = cl.z;
+        }
+        p._dbg.lastNormal = { x: Math.round(cnx * 1000) / 1000, z: Math.round(cnz * 1000) / 1000 };
+        if (plen > p._dbg.maxPenetration) p._dbg.maxPenetration = Math.round(plen * 1000) / 1000;
+      } else {
+        pos.x = cl.x; pos.z = cl.z;
+      }
+    }
+  }
+
+  p.vx = vel.vx; p.vz = vel.vz;
+  p._dbg.vx = Math.round(vel.vx * 100) / 100;
+  p._dbg.vz = Math.round(vel.vz * 100) / 100;
+  p._dbg.substeps = substeps;
+
+  var bestMoved = Math.hypot(pos.x - startX, pos.z - startZ);
+  var stepYaw = (bestMoved > 0.003) ? Math.atan2(pos.x - startX, pos.z - startZ) : Math.atan2(dx, dz);
+  var turnAlpha = 1 - Math.exp(-cfg.turnSpeed * dt);
+  p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, stepYaw, turnAlpha) : stepYaw;
+
+  var expectedStep = Math.min(dist, maxSpeed * dt);
+  if (bestMoved < 0.015 * expectedStep) {
+    p._stuckTimer = (p._stuckTimer || 0) + dt;
+  } else {
+    p._stuckTimer = 0;
+  }
+  return { x: pos.x, z: pos.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.68, substeps: substeps };
+}
+
+function runFixedTimestepScene(st, rawDt, stepFn, renderFn) {
+  var cfg = PIG_PHYSICS_CFG;
+  var frameDt = Math.min(cfg.maxFrameTime, Math.max(0.0001, rawDt || cfg.fixedDt));
+  st._fixedAcc = (typeof st._fixedAcc === 'number' && isFinite(st._fixedAcc)) ? st._fixedAcc + frameDt : frameDt;
+  st._fpsSmooth = st._fpsSmooth ? (st._fpsSmooth * 0.9 + (1 / frameDt) * 0.1) : (1 / frameDt);
+
+  var p = st.pig;
+  var safetySteps = 0;
+  while (st._fixedAcc >= cfg.fixedDt && safetySteps < 8) {
+    if (p) {
+      p._prevX = p.x; p._prevY = p.y || 0; p._prevZ = p.z; p._prevYaw = p.yaw || 0;
+    }
+    stepFn(st, cfg.fixedDt);
+    st._fixedAcc -= cfg.fixedDt;
+    safetySteps++;
+  }
+  if (safetySteps === 0 && p && typeof p._prevX !== 'number') {
+    p._prevX = p.x; p._prevY = p.y || 0; p._prevZ = p.z; p._prevYaw = p.yaw || 0;
+  }
+
+  var alpha = Math.max(0, Math.min(1, st._fixedAcc / cfg.fixedDt));
+  if (typeof renderFn === 'function') {
+    if (p && typeof p._prevX === 'number') {
+      var trueX = p.x, trueY = p.y || 0, trueZ = p.z, trueYaw = p.yaw || 0;
+      p.x = p._prevX + (trueX - p._prevX) * alpha;
+      p.y = p._prevY + (trueY - p._prevY) * alpha;
+      p.z = p._prevZ + (trueZ - p._prevZ) * alpha;
+      p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p._prevYaw, trueYaw, alpha) : trueYaw;
+      renderFn(alpha);
+      p.x = trueX; p.y = trueY; p.z = trueZ; p.yaw = trueYaw;
+    } else {
+      renderFn(alpha);
+    }
+  }
+  if (typeof window !== 'undefined' && window.__tpsDebugPhysics && typeof postRN === 'function' && (!st._lastDbgPost || (st.t - st._lastDbgPost) > 0.12)) {
+    st._lastDbgPost = st.t;
+    var dbg = (p && p._dbg) ? p._dbg : { vx: 0, vz: 0, substeps: 1, maxPenetration: 0, lastNormal: null };
+    postRN({
+      type: 'PHYSICS_DEBUG',
+      fps: Math.round(st._fpsSmooth || 60),
+      substeps: dbg.substeps || 1,
+      vx: dbg.vx || 0,
+      vz: dbg.vz || 0,
+      penetration: dbg.maxPenetration || 0,
+      normal: dbg.lastNormal || null
+    });
+  }
 }
 `;
 }

@@ -769,5 +769,66 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   cam.R = { x: rx, y: 0, z: rz };
   cam.U = { x: -fy * rz, y: fx * rz - fz * rx, z: fy * rx };
 }
+
+/* ==================== 4. DEBUG WIREFRAME COLLIDER, CIRCLE XZ, NORMAL & VELOCITY OVERLAY (QĐ 306) ==================== */
+function drawDebugBoxWireframe(wgl, x1, y1, z1, x2, y2, z2, tintCol) {
+  if (!wgl || typeof wgl.drawMesh !== 'function') return;
+  var dm = wgl.drawMesh;
+  var cx = (x1 + x2) * 0.5, cy = (y1 + y2) * 0.5, cz = (z1 + z2) * 0.5;
+  var sx = Math.max(0.04, x2 - x1), sy = Math.max(0.04, y2 - y1), sz = Math.max(0.04, z2 - z1);
+  var t = 0.032;
+  var opt = { tint: tintCol || [0.18, 0.96, 0.42, 0.95], emissive: 1.35 };
+  dm('box', 'white', cx, y1 + t * 0.5, z1, 0, 0, 0, sx, t, t, opt);
+  dm('box', 'white', cx, y1 + t * 0.5, z2, 0, 0, 0, sx, t, t, opt);
+  dm('box', 'white', x1, y1 + t * 0.5, cz, 0, 0, 0, t, t, sz, opt);
+  dm('box', 'white', x2, y1 + t * 0.5, cz, 0, 0, 0, t, t, sz, opt);
+  dm('box', 'white', cx, y2, z1, 0, 0, 0, sx, t, t, opt);
+  dm('box', 'white', cx, y2, z2, 0, 0, 0, sx, t, t, opt);
+  dm('box', 'white', x1, y2, cz, 0, 0, 0, t, t, sz, opt);
+  dm('box', 'white', x2, y2, cz, 0, 0, 0, t, t, sz, opt);
+  dm('box', 'white', x1, cy, z1, 0, 0, 0, t, sy, t, opt);
+  dm('box', 'white', x2, cy, z1, 0, 0, 0, t, sy, t, opt);
+  dm('box', 'white', x1, cy, z2, 0, 0, 0, t, sy, t, opt);
+  dm('box', 'white', x2, cy, z2, 0, 0, 0, t, sy, t, opt);
+}
+
+function drawPhysicsDebugOverlay(wgl, pig, obsBoxes) {
+  if (!wgl || !pig || typeof window === 'undefined' || !window.__tpsDebugPhysics) return;
+  var dm = wgl.drawMesh;
+  var py = pig.y || 0;
+  var rad = (typeof PIG_PHYSICS_CFG !== 'undefined' && PIG_PHYSICS_CFG.radius) ? PIG_PHYSICS_CFG.radius : 0.26;
+  // 1) Vòng tròn Circle Collider XZ dưới chân chú Heo
+  dm('torus', 'white', pig.x, py + 0.04, pig.z, Math.PI * 0.5, 0, 0, rad * 2.0, rad * 2.0, 0.14, { tint: [1.0, 0.88, 0.12, 1], emissive: 1.4 });
+  var dbg = pig._dbg || null;
+  if (dbg) {
+    // 2) Vectơ vận tốc (vx, vz) màu xanh dương
+    var vLen = Math.hypot(dbg.vx || 0, dbg.vz || 0);
+    if (vLen > 0.05) {
+      var vYaw = Math.atan2(dbg.vx, dbg.vz);
+      var barLen = Math.min(1.6, vLen * 0.35);
+      dm('box', 'white', pig.x + Math.sin(vYaw) * barLen * 0.5, py + 0.18, pig.z + Math.cos(vYaw) * barLen * 0.5, 0, vYaw, 0, 0.045, 0.045, barLen, { tint: [0.22, 0.68, 1.0, 1], emissive: 1.45 });
+    }
+    // 3) Vectơ pháp tuyến va chạm (nx, nz) màu đỏ
+    if (dbg.lastNormal) {
+      var nYaw = Math.atan2(dbg.lastNormal.x, dbg.lastNormal.z);
+      dm('box', 'white', pig.x + dbg.lastNormal.x * 0.42, py + 0.26, pig.z + dbg.lastNormal.z * 0.42, 0, nYaw, 0, 0.055, 0.055, 0.82, { tint: [1.0, 0.18, 0.18, 1], emissive: 1.5 });
+    }
+  }
+  // 4) Wireframe các AABB collider quanh Heo (trong bán kính 10m)
+  if (obsBoxes && obsBoxes.length) {
+    for (var i = 0; i < obsBoxes.length; i++) {
+      var b = obsBoxes[i];
+      if (!b) continue;
+      var x1 = typeof b.x1 === 'number' ? b.x1 : b.minX;
+      var z1 = typeof b.z1 === 'number' ? b.z1 : b.minZ;
+      var x2 = typeof b.x2 === 'number' ? b.x2 : b.maxX;
+      var z2 = typeof b.z2 === 'number' ? b.z2 : b.maxZ;
+      if (typeof b.minY === 'number' && (py < b.minY - 0.3 || py > (b.maxY || 99) + 0.2)) continue;
+      var cx = (x1 + x2) * 0.5, cz = (z1 + z2) * 0.5;
+      if (Math.hypot(cx - pig.x, cz - pig.z) > 10.5) continue;
+      drawDebugBoxWireframe(wgl, x1, py, z1, x2, py + 0.72, z2, [0.16, 0.96, 0.44, 1]);
+    }
+  }
+}
 `;
 }

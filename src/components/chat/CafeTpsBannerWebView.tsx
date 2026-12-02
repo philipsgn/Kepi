@@ -83,20 +83,21 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
 
   var lastNow = performance.now();
   function loop(now) {
-    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+    var rawDt = Math.min(0.1, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
-      stepCafeTps(st, dt);
-      if (wgl) {
-        cam.vw = W; cam.vh = H;
-        var asp = W / Math.max(1, H);
-        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;
-        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
-        renderCafeWebglScene(wgl, cam, st, W, H);
-      } else {
-        updateTpsCamera(cam, st.pig.x, 0, st.pig.z, W, H, cafeBounds);
-        renderCafeTpsScene(ctx, cam, st, W, H);
-      }
+      runFixedTimestepScene(st, rawDt, stepCafeTps, function() {
+        if (wgl) {
+          cam.vw = W; cam.vh = H;
+          var asp = W / Math.max(1, H);
+          var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;
+          cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
+          renderCafeWebglScene(wgl, cam, st, W, H);
+        } else {
+          updateTpsCamera(cam, st.pig.x, 0, st.pig.z, W, H, cafeBounds);
+          renderCafeTpsScene(ctx, cam, st, W, H);
+        }
+      });
     }
     requestAnimationFrame(loop);
   }

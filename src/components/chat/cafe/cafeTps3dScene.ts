@@ -1212,6 +1212,9 @@ function renderCafeWebglScene(wgl, cam, st, W, H) {
   }
   drawPigBillboardWebgl(wgl, cam, st.aiCoachPig, st.t, true);
   drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
+  if (typeof drawPhysicsDebugOverlay === 'function') {
+    drawPhysicsDebugOverlay(wgl, st.pig, getCafeObstacles((st.pig.y || 0) >= 1.9 ? 3.4 : 0, st.f1Tables, st.f2Tables));
+  }
 
   // G. Vòng sóng chạm sàn + Hơi nước & Bụi nắng
   wgl.setBlend('add');

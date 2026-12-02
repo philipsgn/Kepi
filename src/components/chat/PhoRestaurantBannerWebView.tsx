@@ -73,39 +73,41 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
 
   var lastNow = performance.now();
   function loop(now) {
-    var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+    var rawDt = Math.min(0.1, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
     if (window.__isActive !== false) {
-      var fwd = (keys['w'] || keys['arrowup'] ? 1 : 0) - (keys['s'] || keys['arrowdown'] ? 1 : 0);
-      var strafe = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
-      if (fwd !== 0 || strafe !== 0) {
-        var strafeSign = wgl ? -1 : 1;
-        var mx = Math.sin(cam.yaw) * fwd + Math.cos(cam.yaw) * strafe * strafeSign;
-        var mz = Math.cos(cam.yaw) * fwd - Math.sin(cam.yaw) * strafe * strafeSign;
-        var ml = Math.hypot(mx, mz) || 1;
-        var cl = clampPigWorldPos(world, world.pig.x + (mx / ml) * 3.5 * dt, world.pig.z + (mz / ml) * 3.5 * dt);
-        world.pig.x = cl.x; world.pig.z = cl.z;
-        world.pig.tx = cl.x; world.pig.tz = cl.z;
-        world.pig.waypoints = [];
-        world.pig.yaw = Math.atan2(mx, mz);
-        world.pig.walking = true;
-      }
-
-      stepPhoTpsWorld(world, dt);
-
-      if (wgl) {
-        cam.vw = W; cam.vh = H;
-        var asp = W / Math.max(1, H);
-        var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;
-        cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
-        renderPhoWebglScene(wgl, cam, world, W, H);
-      } else {
-        ctx.imageSmoothingEnabled = false;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-        updateTpsCamera(cam, world.pig.x, 0, world.pig.z, W, H, phoBounds);
-        renderPhoTps3D(ctx, cam, world);
-      }
+      runFixedTimestepScene(world, rawDt, function(w, fdt) {
+        var fwd = (keys['w'] || keys['arrowup'] ? 1 : 0) - (keys['s'] || keys['arrowdown'] ? 1 : 0);
+        var strafe = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
+        if (fwd !== 0 || strafe !== 0) {
+          var strafeSign = wgl ? -1 : 1;
+          var mx = Math.sin(cam.yaw) * fwd + Math.cos(cam.yaw) * strafe * strafeSign;
+          var mz = Math.cos(cam.yaw) * fwd - Math.sin(cam.yaw) * strafe * strafeSign;
+          var ml = Math.hypot(mx, mz) || 1;
+          var stpK = stepCharacterControllerXZ(w.pig, w.pig.x + (mx / ml) * 1.2, w.pig.z + (mz / ml) * 1.2, 3.6, fdt, function(cx, cz) {
+            return clampPigWorldPos(w, cx, cz);
+          }, PHO_TABLE_BOXES);
+          w.pig.x = stpK.x; w.pig.z = stpK.z;
+          w.pig.tx = stpK.x; w.pig.tz = stpK.z;
+          w.pig.waypoints = [];
+          w.pig.walking = true;
+        }
+        stepPhoTpsWorld(w, fdt);
+      }, function() {
+        if (wgl) {
+          cam.vw = W; cam.vh = H;
+          var asp = W / Math.max(1, H);
+          var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;
+          cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
+          renderPhoWebglScene(wgl, cam, world, W, H);
+        } else {
+          ctx.imageSmoothingEnabled = false;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          updateTpsCamera(cam, world.pig.x, 0, world.pig.z, W, H, phoBounds);
+          renderPhoTps3D(ctx, cam, world);
+        }
+      });
     }
     requestAnimationFrame(loop);
   }

@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import * as Haptics from 'expo-haptics';
-import { Volume2, VolumeX } from 'lucide-react-native';
+import { Bug, Volume2, VolumeX } from 'lucide-react-native';
 import { buildTps3dEngineScript } from '../pixel/pixelTps3dEngine';
 import { buildPixelWebgl3dEngineScript } from '../pixel/pixelWebgl3dEngine';
 import { buildPixelTpsBillboardsScript } from '../pixel/pixelTpsBillboards';
@@ -48,6 +48,15 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
   const onPayloadRef = useRef(onPayload);
   onPayloadRef.current = onPayload;
   const [audioMuted, setAudioMuted] = useState(false);
+  const [debugPhysics, setDebugPhysics] = useState(false);
+  const [debugTelemetry, setDebugTelemetry] = useState<{
+    fps: number;
+    substeps: number;
+    vx: number;
+    vz: number;
+    penetration: number;
+    normal: { x: number; z: number } | null;
+  } | null>(null);
 
   const dispatchCommand = (cmd: Record<string, any>) => {
     const serialized = JSON.stringify(cmd);
@@ -80,6 +89,15 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     } else if (d.type === 'JS_ERROR') {
       console.warn('[WebglTpsBannerShell]', title, d.message, d.line);
+    } else if (d.type === 'PHYSICS_DEBUG') {
+      setDebugTelemetry({
+        fps: d.fps || 60,
+        substeps: d.substeps || 1,
+        vx: d.vx || 0,
+        vz: d.vz || 0,
+        penetration: d.penetration || 0,
+        normal: d.normal || null,
+      });
     }
     onPayloadRef.current?.(d);
   };
@@ -145,11 +163,13 @@ function postRN(obj) {
   } catch(e) {}
 }
 window.__isActive = ${active ? 'true' : 'false'};
+window.__tpsDebugPhysics = false;
 window.__venueAudio = null;
 window.__onHostCmd = function(cmd) {
   if (!cmd) return;
   if (cmd.type === 'SET_ACTIVE') window.__isActive = !!cmd.active;
   if (cmd.type === 'SET_AUDIO_MUTED' && window.__venueAudio) window.__venueAudio.setMuted(!!cmd.muted);
+  if (cmd.type === 'SET_PHYSICS_DEBUG') window.__tpsDebugPhysics = !!cmd.enabled;
   if (typeof window.__handleVenueCmd === 'function') window.__handleVenueCmd(cmd);
 };
 if (typeof window !== 'undefined') {
@@ -185,6 +205,36 @@ ${initScript}
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
 
+  const toggleDebug = () => {
+    const next = !debugPhysics;
+    setDebugPhysics(next);
+    if (!next) setDebugTelemetry(null);
+    dispatchCommand({ type: 'SET_PHYSICS_DEBUG', enabled: next });
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  };
+
+  const debugButton = (
+    <TouchableOpacity
+      style={[styles.debugPill, !venueAudioId && { right: 16 }, debugPhysics && styles.debugPillActive]}
+      onPress={toggleDebug}
+      activeOpacity={0.85}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      accessibilityLabel="Bật/tắt Debug Collider"
+    >
+      <Bug size={16} color={debugPhysics ? '#FFFFFF' : '#2B2118'} strokeWidth={2.3} />
+    </TouchableOpacity>
+  );
+
+  const debugHud = debugPhysics ? (
+    <View style={styles.debugHud} pointerEvents="none">
+      <Text style={styles.debugText}>
+        {debugTelemetry
+          ? `FPS:${debugTelemetry.fps} | Sub:${debugTelemetry.substeps} | Vel:(${debugTelemetry.vx},${debugTelemetry.vz}) | Pen:${debugTelemetry.penetration} | N:${debugTelemetry.normal ? `(${debugTelemetry.normal.x},${debugTelemetry.normal.z})` : 'none'}`
+          : 'Physics Debug ON (Chạm sàn để di chuyển)'}
+      </Text>
+    </View>
+  ) : null;
+
   const audioButton = venueAudioId ? (
     <TouchableOpacity
       style={styles.audioPill}
@@ -207,7 +257,9 @@ ${initScript}
           allow="autoplay"
           style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
         />
+        {debugButton}
         {audioButton}
+        {debugHud}
       </View>
     );
   }
@@ -229,7 +281,9 @@ ${initScript}
         style={[styles.webView, { backgroundColor: backgroundHex }]}
         onMessage={handleMessage}
       />
+      {debugButton}
       {audioButton}
+      {debugHud}
     </View>
   );
 };
@@ -242,6 +296,40 @@ const styles = StyleSheet.create({
   webView: {
     flex: 1,
     width: '100%',
+  },
+  debugPill: {
+    position: 'absolute',
+    top: Platform.OS === 'ios' ? 52 : 16,
+    right: 62,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255, 251, 241, 0.86)',
+    borderWidth: 2,
+    borderColor: '#2B2118',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 19,
+  },
+  debugPillActive: {
+    backgroundColor: '#16A34A',
+  },
+  debugHud: {
+    position: 'absolute',
+    left: 12,
+    bottom: Platform.OS === 'ios' ? 28 : 14,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+    backgroundColor: 'rgba(18, 22, 28, 0.82)',
+    borderWidth: 1,
+    borderColor: 'rgba(34, 197, 94, 0.7)',
+    zIndex: 19,
+  },
+  debugText: {
+    color: '#DCFCE7',
+    fontSize: 11,
+    fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   audioPill: {
     position: 'absolute',

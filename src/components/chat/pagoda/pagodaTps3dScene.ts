@@ -388,6 +388,19 @@ function insertPagodaObstacleDetours(startX, startZ, wps) {
     for (var wi = 0; wi < wps.length; wi++) {
       var wp = wps[wi];
       var fy = typeof wp.y === 'number' ? wp.y : getPagodaSurfaceY(wp.x, wp.z, 0);
+      var curInCorridor = (cur.z >= 14.75 && cur.z <= 17.65 && cur.x >= 5.8);
+      var wpInMainHall = (wp.z >= 14.75) && ((wp.z > 17.65) || (wp.x < 5.8));
+      var curInMainHallOnly = (cur.z >= 14.75) && ((cur.z > 17.65) || (cur.x < 5.8));
+      var wpInCorridor = (wp.z >= 14.75 && wp.z <= 17.65 && wp.x >= 5.8);
+      if (curInCorridor && wpInMainHall) {
+        var portalH = { x: 5.2, y: 0.48, z: 16.2 };
+        gridOut.push(portalH);
+        cur = portalH;
+      } else if (curInMainHallOnly && wpInCorridor) {
+        var segToDoor = findGridFloorPath({ minX: -10.20, maxX: 10.20, minZ: 15.05, maxZ: 44.00 }, hallObs, cur, { x: 5.2, y: 0.48, z: 16.2 }, 0.48, 0.24, 0.40);
+        for (var dsi = 0; dsi < segToDoor.length; dsi++) gridOut.push({ x: segToDoor[dsi].x, y: 0.48, z: segToDoor[dsi].z });
+        cur = { x: 5.2, y: 0.48, z: 16.2 };
+      }
       var bounds = null, useObs = PAGODA_OBSTACLES;
       if (cur.z <= 14.85 && wp.z <= 14.85) {
         if (cur.x <= 6.25 && wp.x <= 6.25) {
@@ -397,8 +410,8 @@ function insertPagodaObstacleDetours(startX, startZ, wps) {
         }
       } else if (cur.z >= 14.75 && wp.z >= 14.75) {
         var curInMainHall = (cur.z >= 17.6) || (cur.x < 5.8);
-        var wpInMainHall = (wp.z >= 17.6) || (wp.x < 5.8);
-        if (curInMainHall && wpInMainHall) {
+        var wpInMainHall2 = (wp.z >= 17.6) || (wp.x < 5.8);
+        if (curInMainHall && wpInMainHall2) {
           bounds = { minX: -10.20, maxX: 10.20, minZ: 15.05, maxZ: 44.00 };
           useObs = hallObs;
         }
@@ -1268,6 +1281,9 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
   }
   if (typeof drawPigBillboardWebgl === 'function') {
     drawPigBillboardWebgl(wgl, cam, st.pig, t, false);
+  }
+  if (typeof drawPhysicsDebugOverlay === 'function') {
+    drawPhysicsDebugOverlay(wgl, st.pig, PAGODA_OBSTACLES);
   }
 
   // I. CHỮ KINH PHẬT ÁNH KIM BAY NHẸ + KHÓI TRẦM XOẮN + VÒNG SÓNG CHẠM SÀN
