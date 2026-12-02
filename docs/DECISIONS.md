@@ -2168,3 +2168,10 @@
         2. **SVĐ Tối Ưu Góc Lag (`renderStadiumWebglScene`):** Bỏ qua hầm/phòng thay đồ khi `p.y >= 2.2`, bỏ qua sân/khán đài ngoài khi ở sâu trong hầm (`p.y < 0.6 && p.z < 35.5`), thu bán kính ghế 3D `24m → 16m` và CĐV tĩnh `44m → 26m` → giảm mạnh draw calls.
         3. **Chùa Ngọc Hoàng Unified `pad = 0.24m` & Grid A\* Toàn Gian (`pagodaTps3dScene.ts`):** Thu Khu Sư Thầy `±5.35`, Cột Lim `±6.22..±6.98` mở thông lối đi giữa; đồng bộ `pad = 0.24m` cho toàn bộ tường/cửa Đông; chạy `findGridFloorPath` theo đúng vùng phòng trên cả 3 cao độ `0.00 / 0.36 / 0.48` (kèm tường cánh `Z = 17.6`).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `src/components/chat/pagoda/pagodaTps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 305 (2026-12-02): Sửa Lỗi Quẹo Phải Rồi Quay Đầu Khi Bước Xuống Cầu Thang Tầng 2 Ở Quán Cà Phê 3D & Adidas 3D (`cafeTps3dScene.ts`, `adidasTps3dScene.ts`):**
+    - *Bối cảnh:* Khi chú Heo đang đứng ở Tầng 2 (`y = 3.4`) và chạm bước xuống cầu thang, `planCafeRealtimePath` ép đi sang phải tới `(-1.9, 14.65)` và `planAdidasRealtimePath` / `ADIDAS_NAV_GRAPH` ép đi sang phải tới `(-6.2, 13.35)` rồi mới quay đầu ngược sang trái để xuống cầu thang.
+    - *Giải pháp kỹ thuật:*
+        1. **Quán Cà Phê 3D (`cafeTps3dScene.ts`):** Trong `planCafeRealtimePath`, bỏ mốc ép cứng `(-1.9, 14.65)` khi lên/xuống Tầng 2; dẫn đường thẳng bằng `findGridFloorPath` tới đúng đầu cầu thang `(-4.2, 14.65)` (tự động lách lỗ cầu thang khi từ xa đi tới và bước thẳng xuống ngay khi đứng ở chiếu nghỉ).
+        2. **Adidas 3D (`adidasTps3dScene.ts`):** Gỡ mốc ép cứng `(-6.2, 13.35)` khỏi `ADIDAS_NAV_GRAPH.edges` (`hall ↔ upper`) và `planAdidasRealtimePath`; bổ sung hộp lỗ cầu thang `[-9.65..-7.25, 7.90..12.75]` vào `routeAroundAdidasObstacles` Tầng 2 để A\* tự đi vòng lỗ cầu thang tới thẳng `(-8.5, 13.35)` từ mọi hướng mà không quẹo phải thừa.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/cafe/cafeTps3dScene.ts`, `src/components/chat/adidas/adidasTps3dScene.ts`, `run-all-tests.js`.

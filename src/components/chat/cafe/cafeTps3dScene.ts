@@ -363,19 +363,29 @@ function planCafeRealtimePath(st, tx, targetFloorY, tz, seatChairId, pendingActi
       pushFlatSegment(p.x, p.z, -4.2, 9.45, 0);
     }
     wps.push({ x: -4.2, z: 14.65, y: 3.4 });
-    wps.push({ x: -1.9, z: 14.65, y: 3.4 });
     if (targetFloorY >= 3.0) {
-      pushFlatSegment(-1.9, 14.65, tx, tz, 3.4);
+      pushFlatSegment(-4.2, 14.65, tx, tz, 3.4);
     }
   } else if (curFloorY >= 3.0 && targetFloorY < 1.0) {
     if (!onStairsNow) {
-      pushFlatSegment(p.x, p.z, -1.9, 14.65, 3.4);
-      wps.push({ x: -4.2, z: 14.65, y: 3.4 });
+      pushFlatSegment(p.x, p.z, -4.2, 14.65, 3.4);
     }
     wps.push({ x: -4.2, z: 9.45, y: 0 });
     pushFlatSegment(-4.2, 9.45, tx, tz, 0);
   } else {
     pushFlatSegment(p.x, p.z, tx, tz, targetFloorY >= 3.0 ? 3.4 : 0);
+  }
+
+  // Lọc bỏ waypoint trùng lặp < 0.12m (tránh khựng trên chiếu nghỉ)
+  if (wps.length >= 2) {
+    var dedupCafe = [];
+    for (var dci = 0; dci < wps.length; dci++) {
+      var cw0 = wps[dci];
+      var ref0 = dedupCafe.length > 0 ? dedupCafe[dedupCafe.length - 1] : { x: p.x, y: p.y || 0, z: p.z };
+      if (dci < wps.length - 1 && Math.hypot(cw0.x - ref0.x, cw0.z - ref0.z) < 0.12 && Math.abs((cw0.y || 0) - (ref0.y || 0)) < 0.25) continue;
+      dedupCafe.push(cw0);
+    }
+    if (dedupCafe.length > 0) wps = dedupCafe;
   }
 
   p.waypoints = wps;

@@ -113,11 +113,9 @@ var ADIDAS_NAV_GRAPH = {
       to: 'upper',
       waypointsForward: [
         { x: -8.5, y: 0,   z: 7.45 },
-        { x: -8.5, y: 3.4, z: 13.35 },
-        { x: -6.2, y: 3.4, z: 13.35 }
+        { x: -8.5, y: 3.4, z: 13.35 }
       ],
       waypointsBackward: [
-        { x: -6.2, y: 3.4, z: 13.35 },
         { x: -8.5, y: 3.4, z: 13.35 },
         { x: -8.5, y: 0,   z: 7.45 }
       ]
@@ -417,6 +415,10 @@ function clampAdidasWalkPos(st, x, z, floorY) {
 function routeAroundAdidasObstacles(startPt, endPt, floorY) {
   var fy = typeof floorY === 'number' ? floorY : 0;
   var obs = getAdidasObstacles(fy);
+  if (fy >= 1.9) {
+    obs = obs.slice();
+    obs.push({ id: 'f2_hole_body', x1: -9.65, z1: 7.90, x2: -7.25, z2: 12.75 });
+  }
   var out = [];
   var cur = { x: startPt.x, z: startPt.z, y: fy };
   var pad = 0.22;
@@ -512,8 +514,7 @@ function planAdidasRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
         wps.push({ x: tx, y: targetFloorY, z: tz });
       } else if (fyTarget >= 3.0) {
         wps.push({ x: -8.5, y: 3.4, z: 13.35 });
-        wps.push({ x: -6.2, y: 3.4, z: 13.35 });
-        var segU = routeAroundAdidasObstacles({ x: -6.2, z: 13.35, y: 3.4 }, { x: tx, z: tz, y: 3.4 }, 3.4);
+        var segU = routeAroundAdidasObstacles({ x: -8.5, z: 13.35, y: 3.4 }, { x: tx, z: tz, y: 3.4 }, 3.4);
         for (var ui = 0; ui < segU.length; ui++) wps.push(segU[ui]);
       } else {
         wps.push({ x: -8.5, y: 0, z: 7.45 });
@@ -526,9 +527,8 @@ function planAdidasRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
       }
     } else {
       if (p.y >= 1.9) {
-        var preDown = routeAroundAdidasObstacles({ x: p.x, z: p.z, y: 3.4 }, { x: -6.2, z: 13.35, y: 3.4 }, 3.4);
+        var preDown = routeAroundAdidasObstacles({ x: p.x, z: p.z, y: 3.4 }, { x: -8.5, z: 13.35, y: 3.4 }, 3.4);
         for (var di = 0; di < preDown.length; di++) wps.push(preDown[di]);
-        wps.push({ x: -8.5, y: 3.4, z: 13.35 });
       } else {
         var preUp = routeAroundAdidasObstacles({ x: p.x, z: p.z, y: 0 }, { x: -8.5, z: 7.45, y: 0 }, 0);
         for (var pi2 = 0; pi2 < preUp.length; pi2++) wps.push(preUp[pi2]);

@@ -12672,4 +12672,47 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 235 Passed: Stadium Tier-Matched Aisle Steps, Seat/Fan Collision & Cross-Pitch Culling + Pagoda Zero-Trap QĐ 304 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 235 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (235/235)!');
+// ---------------------------------------------------------------------------
+// Test 236: QĐ 305 — Cafe & Adidas Floor 2 Stair Descent Direct Path (Zero Right-Turn Detour)
+// ---------------------------------------------------------------------------
+{
+  const extractRaw236 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode236 = extractRaw236(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const navCode236 = extractRaw236(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const cafeCode236 = extractRaw236(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cafe', 'cafeTps3dScene.ts'), 'utf8'));
+  const adiCode236 = extractRaw236(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'adidas', 'adidasTps3dScene.ts'), 'utf8'));
+
+  const directDesc = new Function(tpsCode236 + '\n' + navCode236 + '\n' + cafeCode236 + `
+    var st = createCafeTpsState();
+    st.pig.x = -4.2; st.pig.y = 3.4; st.pig.z = 14.8;
+    planCafeRealtimePath(st, -4.2, 0, 9.2, -1, null);
+    var xs = [st.pig.x];
+    for (var i = 0; i < 300; i++) {
+      stepCafeTps(st, 0.05);
+      xs.push(st.pig.x);
+      if (!st.pig.walking) break;
+    }
+    return { maxX: Math.max.apply(null, xs), endY: st.pig.y };
+  `)();
+  assert.ok(directDesc.maxX <= -3.5, 'Cafe Floor 2 stair descent from (-4.2,14.8) must go straight down without turning right to -1.9 (got maxX=' + directDesc.maxX + ')');
+  assert.strictEqual(directDesc.endY, 0, 'Cafe Floor 2 stair descent must reach Floor 1 (y=0)');
+
+  const adiDesc = new Function(tpsCode236 + '\n' + navCode236 + '\n' + adiCode236 + `
+    var st = createAdidasTpsState();
+    st.pig.x = -8.5; st.pig.y = 3.4; st.pig.z = 13.4;
+    planAdidasRealtimePath(st, -8.5, 0, 7.2, null);
+    var xs = [st.pig.x];
+    for (var i = 0; i < 300; i++) {
+      stepAdidasTps(st, 0.05);
+      xs.push(st.pig.x);
+      if (!st.pig.walking) break;
+    }
+    return { maxX: Math.max.apply(null, xs), endY: st.pig.y };
+  `)();
+  assert.ok(adiDesc.maxX <= -7.5, 'Adidas Floor 2 stair descent from (-8.5,13.4) must go straight down without turning right to -6.2 (got maxX=' + adiDesc.maxX + ')');
+  assert.strictEqual(adiDesc.endY, 0, 'Adidas Floor 2 stair descent must reach Floor 1 (y=0)');
+
+  console.log('✅ Test 236 Passed: Cafe & Adidas Floor 2 Stair Descent Direct Path QĐ 305 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 236 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (236/236)!');
