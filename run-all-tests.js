@@ -12426,4 +12426,25 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 231 Passed: Cafe 3D Strict Floor 1 vs Floor 2 Separation & Anti-Wall-Clip Snap QĐ 300 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 231 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (231/231)!');
+// ---------------------------------------------------------------------------
+// Test 232: QĐ 301 — Stadium 60fps Behind-Camera Culling & Smooth Stand Row Movement
+// ---------------------------------------------------------------------------
+{
+  const stadSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+
+  assert.ok(
+    stadSrc.includes('sdx * cam.F.x + sdz * cam.F.z < -1.8') &&
+      stadSrc.includes('hdx * cam.F.x + hdz * cam.F.z < -2.0') &&
+      stadSrc.includes('sdx * sdx + sdz * sdz > 576.0'),
+    'Stadium renderStadiumWebglScene must perform behind-camera and distance culling on seats and fans'
+  );
+  assert.ok(
+    stadSrc.includes('Math.abs(Math.abs(nx) - 5.0) > 0.96') &&
+      stadSrc.includes('dt * 9.5'),
+    'Stadium stand rows must use widened 0.96m aisle width and smooth dt * 9.5 tier interpolation'
+  );
+
+  console.log('✅ Test 232 Passed: Stadium 60fps Behind-Camera Culling & Smooth Stand Row Movement QĐ 301 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 232 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (232/232)!');

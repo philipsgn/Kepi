@@ -639,7 +639,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
       var nearTargetSeat = pendS && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.78;
       if (!nearTargetSeat) {
         if (nz >= 29.5 && nz <= 37.9 && nx >= -21.2 && nx <= 21.2 &&
-            Math.abs(Math.abs(nx) - 5.0) > 0.88 && Math.abs(Math.abs(nx) - 16.0) > 0.88) {
+            Math.abs(Math.abs(nx) - 5.0) > 0.96 && Math.abs(Math.abs(nx) - 16.0) > 0.96) {
           var sLegZs = [37.76, 35.56, 33.36, 31.16];
           var bestSLeg = sLegZs[0], bestSD = Math.abs(nz - sLegZs[0]);
           for (var sri = 1; sri < sLegZs.length; sri++) {
@@ -648,7 +648,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
           }
           nz = Math.max(bestSLeg - 0.14, Math.min(bestSLeg + 0.14, nz));
         } else if (nz >= 88.6 && nz <= 94.6 && nx >= -23.8 && nx <= 23.8 &&
-            Math.abs(nx + 16.0) > 0.88 && Math.abs(nx) > 0.88 && Math.abs(nx - 16.0) > 0.88) {
+            Math.abs(nx + 16.0) > 0.96 && Math.abs(nx) > 0.96 && Math.abs(nx - 16.0) > 0.96) {
           var nLegZs = [88.68, 90.28, 91.88, 93.48];
           var bestNLeg = nLegZs[0], bestND = Math.abs(nz - nLegZs[0]);
           for (var nri = 1; nri < nLegZs.length; nri++) {
@@ -657,7 +657,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
           }
           nz = Math.max(bestNLeg - 0.14, Math.min(bestNLeg + 0.14, nz));
         } else if (nx <= -25.8 && nx >= -31.8 && nz >= 41.2 && nz <= 86.8 &&
-            Math.abs(nz - 52.0) > 0.90 && Math.abs(nz - 67.0) > 0.90 && Math.abs(nz - 82.0) > 0.90) {
+            Math.abs(nz - 52.0) > 0.98 && Math.abs(nz - 67.0) > 0.98 && Math.abs(nz - 82.0) > 0.98) {
           var wLegXs = [-25.88, -27.48, -29.08, -30.68];
           var bestWLeg = wLegXs[0], bestWD = Math.abs(nx - wLegXs[0]);
           for (var wri = 1; wri < wLegXs.length; wri++) {
@@ -666,7 +666,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
           }
           nx = Math.max(bestWLeg - 0.14, Math.min(bestWLeg + 0.14, nx));
         } else if (nx >= 25.8 && nx <= 31.8 && nz >= 41.2 && nz <= 86.8 &&
-            Math.abs(nz - 52.0) > 0.90 && Math.abs(nz - 67.0) > 0.90 && Math.abs(nz - 82.0) > 0.90) {
+            Math.abs(nz - 52.0) > 0.98 && Math.abs(nz - 67.0) > 0.98 && Math.abs(nz - 82.0) > 0.98) {
           var eLegXs = [25.88, 27.48, 29.08, 30.68];
           var bestELeg = eLegXs[0], bestED = Math.abs(nx - eLegXs[0]);
           for (var eri = 1; eri < eLegXs.length; eri++) {
@@ -1258,7 +1258,7 @@ function stepStadiumTps(st, dt) {
   if (!p.seated) {
     var targetSurfY = getStadiumSurfaceY(p.x, p.z, p.y);
     if ((p.y || 0) >= 2.2 && targetSurfY >= 2.2 && Math.abs(targetSurfY - p.y) > 0.02) {
-      p.y += (targetSurfY - p.y) * Math.min(1, dt * 15.0);
+      p.y += (targetSurfY - p.y) * Math.min(1, dt * 9.5);
     } else {
       p.y = targetSurfY;
     }
@@ -2090,11 +2090,13 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     dm('box', 'white', 0.0, nrInfo.y + 0.06, nrInfo.z + 0.02, 0, 0, 0, 48.0, 0.06, 0.10, { tint: [0.18, 0.22, 0.28, 1] });
   }
 
-  // Vẽ toàn bộ 520+ Ghế Bucket 3D cong trên 4 mặt Khán Đài từ nguồn sự thật duy nhất (culling <= 32m giữ 60fps!)
+  // Vẽ toàn bộ 520+ Ghế Bucket 3D cong trên 4 mặt Khán Đài từ nguồn sự thật duy nhất (behind-camera culling + <= 24m giữ 60fps!)
   var standSeatsRender = st.standSeats || buildStadiumStandSeatsData().allSeats;
   for (var ssi = 0; ssi < standSeatsRender.length; ssi++) {
     var sObj = standSeatsRender[ssi];
-    if (Math.hypot(sObj.x - cam.pos.x, sObj.z - cam.pos.z) > 32.0) continue;
+    var sdx = sObj.x - cam.pos.x, sdz = sObj.z - cam.pos.z;
+    if (sdx * cam.F.x + sdz * cam.F.z < -1.8) continue;
+    if (sdx * sdx + sdz * sdz > 576.0) continue;
     drawFifaSeatUnitWebgl(wgl, sObj.x, sObj.y, sObj.z, sObj.seatCol, sObj.isVip, sObj.rotY);
   }
 
@@ -2242,9 +2244,12 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   if (typeof drawHumanBillboardWebgl === 'function') {
     for (var hi = 0; hi < st.npcs.length; hi++) {
       var h = st.npcs[hi];
-      var distCam = Math.hypot(h.x - cam.pos.x, h.z - cam.pos.z);
-      if (distCam > 82.0) continue;
-      h.skipShadow = distCam > 24.0;
+      var hdx = h.x - cam.pos.x, hdz = h.z - cam.pos.z;
+      if (hdx * cam.F.x + hdz * cam.F.z < -2.0) continue;
+      var distSq = hdx * hdx + hdz * hdz;
+      var maxDistSq = h.role === 'vn_fan' ? 1936.0 : 4624.0;
+      if (distSq > maxDistSq) continue;
+      h.skipShadow = distSq > 576.0;
       drawHumanBillboardWebgl(wgl, cam, h, st.t);
     }
   }

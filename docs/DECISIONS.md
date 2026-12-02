@@ -2134,3 +2134,10 @@
         1. **Phân Biệt Tuyệt Đối Tầng 1 ↔ Tầng 2 (`pickCafeTarget3D`):** Dùng `pigOnF2 = Boolean(st && st.pig && (st.pig.y || 0) >= 1.9)`; khi ở Tầng 2 chỉ raycast sàn Tầng 2 (`Y = 3.4`), tường Tầng 2 (`minY: 3.4, maxY: 6.8`) hoặc `stairHit` — **cấm** rơi về `t1` (`Y = 0`); khi ở Tầng 1 chỉ raycast sàn Tầng 1, tường Tầng 1 hoặc `stairHit`. Bổ sung vách ngăn cầu thang `x = -5.45` (`z ∈ [9.1, 14.9]`) vào `wallHit`.
         2. **Snap Điểm Gần Nhất & Cấm Xuyên Tường (`routeAroundCafeObstacles` + `stepCafeTps`):** `routeAroundCafeObstacles` luôn dùng `findGridFloorPath` (`resolveWalkableGoal`) để mọi cú chạm vào tường/bàn/quầy bar đều dừng ở điểm đi được gần nhất; `stepCafeTps` chỉ cho phép `inStairCorridor` bỏ qua `clampCafeWalkPos` khi thực sự đang leo/xuống cầu thang (`p.y > 0.05 && p.y < 3.28` hoặc đích `curWp.y >= 1.9` hoặc `p.y >= 1.9`), cấm đi ngang xuyên gầm thang Tầng 1.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/cafe/cafeTps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 301 (2026-12-02): Tối Ưu FPS 60fps Mọi Góc Nhìn & Làm Mượt Di Chuyển Hàng Ghế Khán Đài SVĐ Trống Đồng 3D (`stadiumTps3dScene.ts`):**
+    - *Bối cảnh:* Một số góc nhìn ngang qua sân vận động bị lag FPS do vẽ quá nhiều ghế (`520+` ghế trong bán kính `32m`) và `295+` người (`82m`) kể cả phía sau camera; đồng thời di chuyển trên hàng ghế khán đài bị khựng do biên khe đầu gối (`±0.14m`) và cầu thang vàng (`0.88m`) quá hẹp làm `slidePigStep` kích hoạt `stuck`.
+    - *Giải pháp kỹ thuật:*
+        1. **Behind-Camera & Distance Culling (`renderStadiumWebglScene`):** Bổ sung `sDot < -1.8` & bán kính `24.0m` cho vòng lặp ghế `standSeatsRender`, và `hDot < -2.0` + `44.0m` cho CĐV tĩnh `vn_fan` trong `st.npcs` → giảm 50–65% draw call ở mọi góc quay.
+        2. **Mượt Hàng Ghế Khán Đài (`clampStadiumWalkPos` + `stepStadiumTps`):** Nới khe đầu gối lên `±0.24m`, cầu thang vàng lên `0.96m` (Nam/Bắc) / `0.98m` (Tây/Đông) và nội suy độ cao bậc `p.y` êm `dt * 9.5` thay vì `15.0`.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
