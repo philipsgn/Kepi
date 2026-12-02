@@ -2113,3 +2113,10 @@
         3. **Dáng Đi Tung Tăng (`pixelTpsBillboards.ts`):** Thêm `bounce = Math.abs(Math.sin(t * 11.5)) * 0.085`, nghiêng thân `rollZ = Math.sin(t * 11.5) * 0.06` khi đi và nhịp thở nhẹ khi đứng yên.
         4. **Banner 2D Quán Cafe 2 Chú Heo Đối Diện (`CafeChatBannerWebView.tsx` + `ChatView.tsx`):** Bổ sung chế độ `compactBanner` (`height: 136`, không che 2 chú heo bằng bubble lớn), gắn ngay dưới header `Trò chuyện` và chạm để vào thẳng `Quán Cà Phê 3D`.
     - *Tài Liệu Đồng Bộ:* `docs/TPS_3D_OPEN_WORLD_SPEC.md`, `docs/DECISIONS.md`, `src/components/pixel/pixelWebgl3dEngine.ts`, `src/components/pixel/pixelNavGraph3d.ts`, `src/components/pixel/pixelTpsBillboards.ts`, `src/components/chat/CafeChatBannerWebView.tsx`, `src/components/views/ChatView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 298 (2026-12-02): Sửa Lỗi Chặn Cầu Thang Lên/Xuống Tầng 2 Quán Cà Phê 3D (`cafeTps3dScene.ts`):**
+    - *Bối cảnh:* Từ Tầng 1 chạm vào cầu thang gỗ để lên Tầng 2, `pickCafeTarget3D` trả về `y = stairHit.y` (`< 3.0m`) khiến `planCafeRealtimePath` đi ngang Tầng 1 và đâm vào khối gầm cầu thang (`minX: -5.45..maxX: -2.95, minZ: 10.75..14.35`) nên bị chặn cứng.
+    - *Giải pháp kỹ thuật:*
+        1. Trong `pickCafeTarget3D`: bỏ vách `x: -3.0` khỏi `wallHit` và ưu tiên `stairHit`; khi đang ở Tầng 1 (`st.pig.y < 1.9`) chạm cầu thang → tự động dẫn thẳng lên sảnh Tầng 2 (`x: -1.9, y: 3.4, z: 14.65`); khi đang ở Tầng 2 (`st.pig.y >= 1.9`) chạm cầu thang → tự động dẫn xuống Tầng 1 (`x: -4.2, y: 0, z: 9.2`).
+        2. Trong `planCafeRealtimePath`: nếu `curFloorY === 0` và `targetFloorY >= 3.0` hoặc điểm đích nằm trên cầu thang (`tx ∈ [-5.5, -2.9], tz ∈ [9.6, 14.5], targetFloorY >= 0.2`), luôn leo hết cầu thang lên Tầng 2.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/cafe/cafeTps3dScene.ts`, `run-all-tests.js`.

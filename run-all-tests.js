@@ -12323,4 +12323,34 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 228 Passed: Zero Auto-Yaw Dizziness, Safe Goal Snap, Pig Bounce & ChatView 2D Cafe Banner QĐ 297 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 228 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (228/228)!');
+// ---------------------------------------------------------------------------
+// Test 229: QĐ 298 — Cafe 3D Stair Climb Up to Floor 2 & Down to Floor 1
+// ---------------------------------------------------------------------------
+{
+  const extractRaw229 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode229 = extractRaw229(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const navCode229 = extractRaw229(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const cafeCode229 = extractRaw229(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cafe', 'cafeTps3dScene.ts'), 'utf8'));
+
+  const stairCheck = new Function(tpsCode229 + '\n' + navCode229 + '\n' + cafeCode229 + `
+    var st = createCafeTpsState();
+    st.pig.x = 0.0; st.pig.y = 0.0; st.pig.z = 5.0;
+    // Simulate tapping middle of stairs (y=1.5) from Floor 1
+    planCafeRealtimePath(st, -4.2, 1.5, 11.7, -1, null);
+    for (var i = 0; i < 400; i++) { stepCafeTps(st, 0.05); if (!st.pig.walking) break; }
+    var upY = st.pig.y;
+
+    // Simulate going back down to Floor 1
+    planCafeRealtimePath(st, -4.2, 0.0, 9.2, -1, null);
+    for (var j = 0; j < 400; j++) { stepCafeTps(st, 0.05); if (!st.pig.walking) break; }
+    var downY = st.pig.y;
+    return { upY: upY, downY: downY };
+  `)();
+
+  assert.strictEqual(stairCheck.upY, 3.4, 'Tapping Cafe 3D stairs from Floor 1 must climb all the way to Floor 2 (y=3.4, got ' + stairCheck.upY + ')');
+  assert.strictEqual(stairCheck.downY, 0, 'Tapping Cafe 3D stairs from Floor 2 must walk down to Floor 1 (y=0, got ' + stairCheck.downY + ')');
+
+  console.log('✅ Test 229 Passed: Cafe 3D Stair Climb Up to Floor 2 & Down to Floor 1 QĐ 298 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 229 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (229/229)!');

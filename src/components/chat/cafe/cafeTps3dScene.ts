@@ -405,13 +405,16 @@ function planCafeRealtimePath(st, tx, targetFloorY, tz, seatChairId, pendingActi
     for (var s = 0; s < segs.length; s++) wps.push(segs[s]);
   }
 
-  if (curFloorY === 0 && targetFloorY >= 3.0) {
+  var tappedStairUp = (curFloorY === 0 && tx >= -5.5 && tx <= -2.9 && tz >= 9.6 && tz <= 14.5 && targetFloorY >= 0.2);
+  if (curFloorY === 0 && (targetFloorY >= 3.0 || tappedStairUp)) {
     if (!onStairsNow) {
       pushFlatSegment(p.x, p.z, -4.2, 9.45, 0);
     }
     wps.push({ x: -4.2, z: 14.65, y: 3.4 });
     wps.push({ x: -1.9, z: 14.65, y: 3.4 });
-    pushFlatSegment(-1.9, 14.65, tx, tz, 3.4);
+    if (targetFloorY >= 3.0) {
+      pushFlatSegment(-1.9, 14.65, tx, tz, 3.4);
+    }
   } else if (curFloorY >= 3.0 && targetFloorY < 1.0) {
     if (!onStairsNow) {
       pushFlatSegment(p.x, p.z, -1.9, 14.65, 3.4);
@@ -534,7 +537,9 @@ function stepCafeTps(st, dt) {
         p.pendingAction = null;
       }
     } else {
-      var onStairs = (p.x >= -5.45 && p.x <= -2.95 && p.z > 9.5 && p.z < 14.5);
+      var inStairCorridor = (p.x >= -5.45 && p.x <= -2.95 && p.z >= 9.35 && p.z <= 14.75);
+      var wpInStairCorridor = (curWp.x >= -5.45 && curWp.x <= -2.95 && curWp.z >= 9.35 && curWp.z <= 14.75);
+      var onStairs = (p.x >= -5.45 && p.x <= -2.95 && p.z > 9.5 && p.z < 14.5) || (inStairCorridor && wpInStairCorridor);
       var speedCf = onStairs ? 2.6 : 3.6;
       // Tốc độ 3.6 m/s đồng bộ Quán Phở, trượt cạnh mượt & xoay hướng lerpAngle
       if (onStairs) {
@@ -666,18 +671,20 @@ function pickCafeTarget3D(cam, st, sx, sy) {
         { axis: 'x', pos: -7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: 0.5, maxClamp: 15.6 },
         { axis: 'x', pos: 7.0, minSpan: 0.0, maxSpan: 16.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: 0.5, maxClamp: 15.6 },
         { axis: 'z', pos: 0.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: -6.5, maxClamp: 6.5 },
-        { axis: 'z', pos: 16.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: -6.5, maxClamp: 6.5 },
-        { axis: 'x', pos: -3.0, minSpan: 9.6, maxSpan: 14.4, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: 1, minClamp: 9.6, maxClamp: 14.4 }
+        { axis: 'z', pos: 16.0, minSpan: -7.0, maxSpan: 7.0, minY: wMinY, maxY: wMaxY, floorY: wallFloorY, inwardSign: -1, minClamp: -6.5, maxClamp: 6.5 }
       ], wallFloorY, 0.55, 30)
     : null;
 
   var best = floorHit, bestT = floorT;
-  if (stairHit && stairHit.t < bestT) {
-    bestT = stairHit.t;
-    best = { kind: 'stair', x: stairHit.x, y: stairHit.y, z: stairHit.z };
-  }
   if (wallHit && wallHit.t < bestT) {
+    bestT = wallHit.t;
     best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  if (stairHit && stairHit.t <= bestT + 0.35) {
+    var pigOnF2 = st && st.pig && (st.pig.y || 0) >= 1.9;
+    best = pigOnF2
+      ? { kind: 'stair', x: -4.2, y: 0, z: 9.2 }
+      : { kind: 'stair', x: -1.9, y: 3.4, z: 14.65 };
   }
   return best;
 }
