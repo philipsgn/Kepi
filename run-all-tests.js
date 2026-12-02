@@ -12174,4 +12174,34 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 223 Passed: PlaceOsmMapCard Inline <script> Syntax Integrity QĐ 292 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 223 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (223/223)!');
+// ---------------------------------------------------------------------------
+// Test 224: QĐ 293 — Card Focus vs ChevronRight Detail, Icon-Only Navigation, Ward-Only & Edit Name/Address GPS Sync
+// ---------------------------------------------------------------------------
+{
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(
+    mapViewSrc.includes('focusPlaceOnMap') &&
+      mapViewSrc.includes('<ChevronRight') &&
+      mapViewSrc.includes('cardDetailIconBtn'),
+    'PiggySpendMapView must focus map pin on card press and open detail only on ChevronRight button'
+  );
+  assert.ok(
+    mapViewSrc.includes('<Navigation') &&
+      !mapViewSrc.includes('directionBtnText') &&
+      !mapViewSrc.includes('formatDistance(distM)'),
+    'PiggySpendMapView must render icon-only Navigation button and ward-only card address'
+  );
+  assert.ok(
+    mapViewSrc.includes('placeNameDraft') &&
+      mapViewSrc.includes('placeAddressDraft') &&
+      mapViewSrc.includes('handleSavePlaceEdit') &&
+      mapViewSrc.includes('geocodeAddressAsync') &&
+      mapViewSrc.includes('Promise.all('),
+    'PiggySpendMapView must allow editing place name/address and sync updated GPS coordinates across transactions'
+  );
+
+  console.log('✅ Test 224 Passed: Card Focus vs ChevronRight Detail, Icon-Only Navigation, Ward-Only & Edit Name/Address GPS Sync QĐ 293 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 224 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (224/224)!');

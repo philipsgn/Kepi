@@ -2070,3 +2070,11 @@
     - *Bối cảnh:* Khi thêm `onerror="this.style.display=\'none\'"` vào chuỗi template literal `mapHtml` trong `PlaceOsmMapCard.tsx`, dấu `\'` bị JS/TS biên dịch thành `'` không thoát, làm vỡ chuỗi JS thành `onerror="this.style.display='none'"` và gây `SyntaxError` khiến `bootMap()` không thể chạy (màn hình bản đồ trống trơn).
     - *Giải pháp kỹ thuật:* Đổi thành `onerror="this.remove()"` (không chứa dấu nháy đơn bên trong chuỗi HTML) và bổ sung **Test 223** trong `run-all-tests.js` trực tiếp biên dịch `<script>` của `PlaceOsmMapCard.tsx` bằng `new Function(...)` để chặn triệt để lỗi cú pháp WebView/iframe HTML.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `run-all-tests.js`.
+
+- **Quyết định 293 (2026-12-02): Tách Tương Tác Card Quán Quen, Tinh Gọn Icon Chỉ Đường / Phường & Chỉnh Sửa Tên + Địa Chỉ Đồng Bộ GPS Bản Đồ:**
+    - *Bối cảnh:* Người dùng muốn chạm trái/giữa thẻ quán để focus ghim trên bản đồ, chạm nút icon nhạt trơn bên phải mới mở chi tiết, bỏ chữ `"Chỉ đường"` chỉ giữ icon, card ngoài chỉ hiện tên Phường, và cho phép sửa Tên quán + Địa chỉ quán trong chi tiết để tự động geocode lại tọa độ ghim trên bản đồ đồng bộ frontend/backend.
+    - *Giải pháp kỹ thuật:*
+        1. **Tách Tương Tác Card (`PiggySpendMapView.tsx`):** Chạm trái/giữa `placeCard` gọi `focusPlaceOnMap(place)` (`setSelectedPlaceId`); nút `ChevronRight` nhạt trơn góc phải trên mở `openPlaceDetail(place)`.
+        2. **Tinh Gọn Card Ngoài:** `cardAddress` chỉ hiển thị `place.district` (Phường); `directionBtn` chỉ render icon `Navigation` (bỏ chữ `"Chỉ đường"`).
+        3. **Chỉnh Sửa Tên & Địa Chỉ Quán Đồng Bộ GPS (`PiggySpendMapView.tsx`):** Trong Bottom Sheet, thêm `placeNameDraft`, `placeAddressDraft`, gợi ý địa chỉ 0đ `searchAddressSuggestionsAsync` và `geocodeAddressAsync`; khi lưu, chạy song song `Promise.all(targetIds.map(txId => updateTransaction(txId, { location_name, district, lat, lng })))` để đồng bộ `useTransactionStore` (`AsyncStorage`, `useBudgetStore`, `lockScreen`) và cập nhật lại ghim trên `PlaceOsmMapCard`.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
