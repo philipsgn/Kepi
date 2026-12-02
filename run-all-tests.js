@@ -12151,4 +12151,27 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 222 Passed: Photo Thumbnail Map Pins, 3-Tab Segmented Card, Remove Quán Tủ & No Orange Card Border QĐ 291 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 222 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (222/222)!');
+// ---------------------------------------------------------------------------
+// Test 223: QĐ 292 — PlaceOsmMapCard Inline <script> Syntax Integrity Check
+// ---------------------------------------------------------------------------
+{
+  const mapCardSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PlaceOsmMapCard.tsx'), 'utf8');
+  const htmlMatch = mapCardSrc.match(/const mapHtml = useMemo\(\s*\(\)\s*=>\s*`([\s\S]*?)`,/);
+  assert.ok(htmlMatch, 'PlaceOsmMapCard must define mapHtml template literal');
+
+  // Simulate JS template literal evaluation for ${mapDataJson}
+  const evaluatedHtml = htmlMatch[1].replace(/\$\{mapDataJson\}/g, '{"places":[],"userPos":null,"selectedPlaceId":null}');
+  const scriptMatches = [...evaluatedHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.ok(scriptMatches.length >= 1, 'PlaceOsmMapCard mapHtml must contain inline <script>');
+
+  for (const m of scriptMatches) {
+    // Unescape template literal escapes just like JS engine does
+    const jsBody = m[1].replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+    new Function(jsBody);
+  }
+  assert.ok(!mapCardSrc.includes("this.style.display=\\'none\\'"), 'PlaceOsmMapCard must not use unescaped single quotes inside template literal script');
+
+  console.log('✅ Test 223 Passed: PlaceOsmMapCard Inline <script> Syntax Integrity QĐ 292 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 223 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (223/223)!');

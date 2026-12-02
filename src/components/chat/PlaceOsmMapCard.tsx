@@ -218,7 +218,7 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
           ? String(p.photoUrl).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
           : '';
         var imgHtml = safePhoto
-          ? '<img class="heo-pin-img" src="' + safePhoto + '" onerror="this.style.display=\'none\'" />'
+          ? '<img class="heo-pin-img" src="' + safePhoto + '" onerror="this.remove()" />'
           : '';
         var icon = L.divIcon({
           className: '',

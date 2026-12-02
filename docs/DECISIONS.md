@@ -2065,3 +2065,8 @@
         3. **Gỡ Bỏ Hoàn Toàn "Quán tủ ⭐" (`PiggySpendMapView.tsx`):** Xóa `STORAGE_KEY_FAVORITE_PLACES`, `favoritePlaceIds`, `toggleFavoritePlace`, nút `Star` trên thẻ, nút `"Lưu Quán tủ"` trong Bottom Sheet và tab lọc `Quán tủ`.
         4. **Bỏ Viền Cam Thẻ Được Chọn (`PiggySpendMapView.tsx`):** Sửa `placeCardSelected` bỏ `borderColor: '#D9822B'`, giữ viền mảnh trung tính `rgba(43, 33, 24, 0.12)` và nền kem dịu `#FFFDF7`.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 292 (2026-12-02): Sửa Lỗi Mất Bản Đồ Do Escaped Quotes Trong Template Literal (`PlaceOsmMapCard.tsx`) & Bổ Sung Kiểm Chứng Parse Script (Test 223):**
+    - *Bối cảnh:* Khi thêm `onerror="this.style.display=\'none\'"` vào chuỗi template literal `mapHtml` trong `PlaceOsmMapCard.tsx`, dấu `\'` bị JS/TS biên dịch thành `'` không thoát, làm vỡ chuỗi JS thành `onerror="this.style.display='none'"` và gây `SyntaxError` khiến `bootMap()` không thể chạy (màn hình bản đồ trống trơn).
+    - *Giải pháp kỹ thuật:* Đổi thành `onerror="this.remove()"` (không chứa dấu nháy đơn bên trong chuỗi HTML) và bổ sung **Test 223** trong `run-all-tests.js` trực tiếp biên dịch `<script>` của `PlaceOsmMapCard.tsx` bằng `new Function(...)` để chặn triệt để lỗi cú pháp WebView/iframe HTML.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `run-all-tests.js`.
