@@ -687,22 +687,14 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
     cam.pitch = -0.24;
   }
 
-  // Xoay tự do 360°: đứng yên giữ nguyên góc; chỉ Soft-Chase sau lưng khi đang bước đi (cooldown 1.6s)
+  // Khóa không tự xoay cam.yaw theo pig.yaw khi Tap-to-Walk (Zero Auto-Yaw Dizziness — QĐ 297):
+  // Người dùng muốn xoay góc nhìn 360° thì tự vuốt tay; giữ yên góc nhìn giúp hết 100% chóng mặt!
   if (typeof cam.maxYawOffset === 'number' && isFinite(cam.maxYawOffset)) {
     var maxOff = cam.maxYawOffset;
-    if (typeof cam.baseYaw !== 'number') cam.baseYaw = (pig && typeof pig.yaw === 'number') ? pig.yaw : (cam.yaw || 0);
+    if (typeof cam.baseYaw !== 'number') cam.baseYaw = cam.yaw || 0;
     if (typeof cam.yawOffset !== 'number') cam.yawOffset = 0;
-    if (pig && pig.walking && typeof pig.yaw === 'number') {
-      cam.baseYaw = wglLerpAngle(cam.baseYaw, pig.yaw, wglExpRate(6.5, stepDt));
-      if (manualCooldown > 650) cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(5.2, stepDt);
-      cam.yaw = wglLerpAngle(cam.yaw || 0, cam.baseYaw + cam.yawOffset, wglExpRate(8.5, stepDt));
-    } else if (cam._gestureBound) {
-      if (manualCooldown > 850) cam.yawOffset += (0 - cam.yawOffset) * wglExpRate(3.6, stepDt);
-      cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, cam.yawOffset));
-      cam.yaw = cam.baseYaw + cam.yawOffset;
-    }
-  } else if (pig && pig.walking && typeof pig.yaw === 'number' && manualCooldown > 1600) {
-    cam.yaw = wglLerpAngle(cam.yaw || 0, pig.yaw, wglExpRate(2.6, stepDt));
+    cam.yawOffset = Math.max(-maxOff, Math.min(maxOff, cam.yawOffset));
+    cam.yaw = cam.baseYaw + cam.yawOffset;
   }
 
   // Cho phép Zoom In/Out tự do 1.35m..6.5m (tự co gần khi vào không gian hẹp chống xuyên tường)
@@ -733,8 +725,8 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
 
   var desiredDist = Math.max(0.22, tHit);
   if (typeof cam.curDist !== 'number' || !isFinite(cam.curDist)) cam.curDist = desiredDist;
-  if (desiredDist < cam.curDist) cam.curDist += (desiredDist - cam.curDist) * wglExpRate(28, stepDt);
-  else cam.curDist += (desiredDist - cam.curDist) * wglExpRate(7.5, stepDt);
+  if (desiredDist < cam.curDist) cam.curDist += (desiredDist - cam.curDist) * wglExpRate(14, stepDt);
+  else cam.curDist += (desiredDist - cam.curDist) * wglExpRate(6.5, stepDt);
 
   var floorBase = pig.y || 0;
   var ex = tx + bx * cam.curDist;
@@ -743,18 +735,18 @@ function computeWebglTpsCamera(cam, pig, navConfig, dt) {
   var clampedTarget = clampCamPosSafe(tx, ty, tz, ex, ey, ez, floorBase, outer, navConfig);
   ex = clampedTarget.x; ey = clampedTarget.y; ez = clampedTarget.z;
 
-  var lookAhead = Math.min(0.75, cam.curDist * 0.32);
-  var targetLookX = pig.x + sy * lookAhead;
-  var targetLookY = floorBase + 0.72;
-  var targetLookZ = pig.z + cy * lookAhead;
+  // Look straight at the pig (lookAhead = 0) so tapping left/right/back never shifts horizon abruptly
+  var targetLookX = pig.x;
+  var targetLookY = floorBase + 0.52;
+  var targetLookZ = pig.z;
 
   if (!cam.cafeInited || !cam.pos || !isFinite(cam.pos.x)) {
     cam.cafeInited = true;
     cam.pos = { x: ex, y: ey, z: ez };
     cam.lookX = targetLookX; cam.lookY = targetLookY; cam.lookZ = targetLookZ;
   } else {
-    var posRate = wglExpRate(16, stepDt);
-    var lookRate = wglExpRate(16, stepDt);
+    var posRate = wglExpRate(9.5, stepDt);
+    var lookRate = wglExpRate(9.5, stepDt);
     var npx = cam.pos.x + (ex - cam.pos.x) * posRate;
     var npy = cam.pos.y + (ey - cam.pos.y) * posRate;
     var npz = cam.pos.z + (ez - cam.pos.z) * posRate;

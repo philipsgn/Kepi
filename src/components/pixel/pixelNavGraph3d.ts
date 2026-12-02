@@ -392,7 +392,7 @@ function slidePigStep(p, wx, wz, speed, dt, clampFn) {
   } else {
     p._stuckTimer = 0;
   }
-  return { x: best.x, z: best.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.42 };
+  return { x: best.x, z: best.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.68 };
 }
 
 /* ==================== 5. RAYCAST CHẠM TƯỜNG ĐI THẲNG TỚI CHÂN TƯỜNG (WALL-TAP QĐ 268) ==================== */
@@ -464,14 +464,20 @@ function findGridFloorPath(bounds, obstacles, startPt, endPt, floorY, padArg, st
       });
     }
   }
+  function isPointWalkable(px, pz) {
+    if (px < bounds.minX || px > bounds.maxX || pz < bounds.minZ || pz > bounds.maxZ) return false;
+    for (var bi = 0; bi < normObs.length; bi++) {
+      var b = normObs[bi];
+      if (px >= b.x1 - pad && px <= b.x2 + pad && pz >= b.z1 - pad && pz <= b.z2 + pad) return false;
+    }
+    return true;
+  }
+
   function isClearLine(ax, az, bx, bz) {
     for (var bi = 0; bi < normObs.length; bi++) {
       if (navSegIntersectsBox(ax, az, bx, bz, normObs[bi], pad)) return false;
     }
     return true;
-  }
-  if (isClearLine(startPt.x, startPt.z, endPt.x, endPt.z)) {
-    return [{ x: endPt.x, z: endPt.z, y: fy }];
   }
 
   var cols = Math.max(2, Math.floor((bounds.maxX - bounds.minX) / step) + 1);
@@ -503,9 +509,37 @@ function findGridFloorPath(bounds, obstacles, startPt, endPt, floorY, padArg, st
     }
     return { c: bc, r: br };
   }
+  function resolveWalkableGoal(pt) {
+    var gx = Math.max(bounds.minX, Math.min(bounds.maxX, pt.x));
+    var gz = Math.max(bounds.minZ, Math.min(bounds.maxZ, pt.z));
+    if (isPointWalkable(gx, gz)) return { x: gx, z: gz, y: fy };
+    var pushed = pushPointOutOfBoxes(gx, gz, normObs, pad + 0.02);
+    pushed.x = Math.max(bounds.minX, Math.min(bounds.maxX, pushed.x));
+    pushed.z = Math.max(bounds.minZ, Math.min(bounds.maxZ, pushed.z));
+    if (isPointWalkable(pushed.x, pushed.z)) return { x: pushed.x, z: pushed.z, y: fy };
+    // Fine radial search around tapped point before coarse grid cell fallback
+    for (var rr = 0.16; rr <= 0.65; rr += 0.16) {
+      for (var ai = 0; ai < 8; ai++) {
+        var ang = ai * (Math.PI * 0.25);
+        var cx = Math.max(bounds.minX, Math.min(bounds.maxX, gx + Math.cos(ang) * rr));
+        var cz = Math.max(bounds.minZ, Math.min(bounds.maxZ, gz + Math.sin(ang) * rr));
+        if (isPointWalkable(cx, cz)) return { x: cx, z: cz, y: fy };
+      }
+    }
+    var nc = nearestCell(gx, gz);
+    return {
+      x: Math.round((bounds.minX + nc.c * step) * 100) / 100,
+      z: Math.round((bounds.minZ + nc.r * step) * 100) / 100,
+      y: fy
+    };
+  }
+  var safeGoal = resolveWalkableGoal(endPt);
+  if (isClearLine(startPt.x, startPt.z, safeGoal.x, safeGoal.z)) {
+    return [safeGoal];
+  }
 
   var sc = nearestCell(startPt.x, startPt.z);
-  var ec = nearestCell(endPt.x, endPt.z);
+  var ec = nearestCell(safeGoal.x, safeGoal.z);
   var startK = sc.r * cols + sc.c, goalK = ec.r * cols + ec.c;
   var gScore = {}, fScore = {}, cameFrom = {}, closed = {};
   gScore[startK] = 0;
@@ -541,7 +575,7 @@ function findGridFloorPath(bounds, obstacles, startPt, endPt, floorY, padArg, st
     }
   }
 
-  if (!found) return [{ x: endPt.x, z: endPt.z, y: fy }];
+  if (!found) return [safeGoal];
 
   var raw = [];
   var tk = goalK;
@@ -551,8 +585,8 @@ function findGridFloorPath(bounds, obstacles, startPt, endPt, floorY, padArg, st
     tk = cameFrom[tk];
   }
   raw.reverse();
-  if (raw.length > 0) raw[raw.length - 1] = { x: endPt.x, z: endPt.z, y: fy };
-  else raw.push({ x: endPt.x, z: endPt.z, y: fy });
+  if (raw.length > 0) raw[raw.length - 1] = safeGoal;
+  else raw.push(safeGoal);
 
   // String-pulling: rút gọn đường đi thành các đoạn thẳng mượt né sát góc vật cản
   var smooth = [];

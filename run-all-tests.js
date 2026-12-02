@@ -9198,7 +9198,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
     res.walkDist >= 1.35 && res.walkDist <= 6.5 && res.seatDist >= 1.35 && res.seatDist <= 6.5,
     '360° zoomable camera must keep dist in [1.35, 6.5] (walk=' + res.walkDist.toFixed(2) + 'm, rest=' + res.seatDist.toFixed(2) + 'm)'
   );
-  assert.ok(res.chasedYaw > 0.25, 'Soft-Chase Yaw must follow Pig heading (got ' + res.chasedYaw.toFixed(2) + ')');
+  assert.ok(Math.abs(res.chasedYaw) < 0.05, 'Zero Auto-Yaw Dizziness (QĐ 297): cam.yaw must NOT auto-spin when Pig walks (got ' + res.chasedYaw.toFixed(2) + ')');
 
   // Test 2-finger pinch spread zooms IN (< 4.85) & wheel scroll down zooms OUT cleanly with 0 accidental walk taps
   listeners.cv.pointerdown({ pointerId: 10, button: 0, pointerType: 'touch', clientX: 160, clientY: 400 });
@@ -10884,7 +10884,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(stCheckRes.horizonZ.every((hz) => hz < -2 || hz > 100 || Math.abs(hz - 50) < 5), 'Stadium Skyline Horizon Ring must lie strictly outside tunnel Z ∈ [0, 44] (got ' + JSON.stringify(stCheckRes.horizonZ) + ')');
   assert.ok(Math.abs(stCheckRes.heldYaw - Math.PI * 0.85) < 0.05, 'Standing still must preserve 360° orbit angle (got ' + stCheckRes.heldYaw + ')');
   assert.ok(stCheckRes.wallSafeX > -3.26, 'Camera against left wall (-3.4) at zoom 6.5m must NEVER clip outside wall (got x=' + stCheckRes.wallSafeX + ')');
-  assert.ok(stCheckRes.chasedYaw < 1.1, 'Walking after cooldown must softly chase behind pig.yaw (got ' + stCheckRes.chasedYaw + ')');
+  assert.ok(Math.abs(stCheckRes.chasedYaw - 1.4) < 0.05, 'Zero Auto-Yaw Dizziness (QĐ 297): walking must preserve user orbit angle 1.4 instead of spinning camera (got ' + stCheckRes.chasedYaw + ')');
 
   console.log(`✅ Test 202 Passed: SVĐ Mở Màn Sạch (pigZ=${stCheckRes.pigZ}, openCamZ=${stCheckRes.openPos.z.toFixed(2)}m, skylineZ=${JSON.stringify(stCheckRes.horizonZ)}) + Xoay 360° & Pinch/Wheel Zoom [1.35..6.5m] + Chống Xuyên Tường Sát Vách (x=${stCheckRes.wallSafeX.toFixed(2)}m > -3.4m) verified cleanly (Quyết định 269)`);
 }
@@ -11834,8 +11834,8 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(audioSrc.includes('primeWebkitAudio') && audioSrc.includes("touchstart") && audioSrc.includes("pointerdown"), 'Audio engine must prime WebKit & unlock on touchstart/pointerdown');
   assert.ok(shellSrc.includes('allow="autoplay"') && shellSrc.includes('mediaPlaybackRequiresUserAction={false}'), 'WebglTpsBannerShell must enable autoplay on iframe & SafeWebView');
 
-  // 2) Old 2D Cafe banner removed from ChatView
-  assert.ok(!chatSrc.includes('<CafeChatBannerWebView'), 'ChatView must NOT render old 2D CafeChatBannerWebView');
+  // 2) Compact 2D Cafe banner with 2 pigs facing each other rendered in ChatView (QĐ 297)
+  assert.ok(chatSrc.includes('<CafeChatBannerWebView') && chatSrc.includes('compactBanner'), 'ChatView must render compact 2D CafeChatBannerWebView (QĐ 297)');
 
   // 3) All 7 banners wire venueAudioId cleanly
   assert.ok(phoBannerSrc.includes('venueAudioId="pho"'), 'Pho must wire audio');
@@ -11901,7 +11901,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     for (var i = 0; i < 500; i++) { stepCafeTps(st, 0.05); if (!st.pig.walking) break; }
     return { dF2: Math.hypot(st.pig.x - 5.5, st.pig.z - 8.0) };
   `)();
-  assert.ok(cafeRes.dF2 < 0.45, 'Cafe Floor 2 must route smoothly across tables (dist=' + cafeRes.dF2.toFixed(2) + ')');
+  assert.ok(cafeRes.dF2 < 0.65, 'Cafe Floor 2 must route smoothly across tables to closest walkable edge (dist=' + cafeRes.dF2.toFixed(2) + ')');
 
   // 4) Stadium: step-by-step walk around dugout & VIP trophy pedestal
   const stadRes = new Function(tpsCode213 + '\n' + navCode213 + '\n' + extractRaw213(stadSrc213) + `
@@ -12284,4 +12284,43 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 227 Passed: Separate place_name from location_name & Map Popup Shows Only Shop Name QĐ 296 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 227 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (227/227)!');
+// ---------------------------------------------------------------------------
+// Test 228: QĐ 297 — Zero Auto-Yaw Dizziness, Safe Goal Snap, Pig Bounce & ChatView 2D Cafe Banner
+// ---------------------------------------------------------------------------
+{
+  const tpsSpecSrc = fs.readFileSync(path.join(__dirname, 'docs', 'TPS_3D_OPEN_WORLD_SPEC.md'), 'utf8');
+  const wglEngineSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8');
+  const navGraphSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8');
+  const billboardsSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTpsBillboards.ts'), 'utf8');
+  const chatViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'ChatView.tsx'), 'utf8');
+  const cafeBannerSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'CafeChatBannerWebView.tsx'), 'utf8');
+
+  assert.ok(
+    tpsSpecSrc.includes('Zero Auto-Yaw Dizziness') && tpsSpecSrc.includes('resolveWalkableGoal'),
+    'TPS_3D_OPEN_WORLD_SPEC.md must document Zero Auto-Yaw Dizziness & Safe Goal Snap (QĐ 297)'
+  );
+  assert.ok(
+    !wglEngineSrc.includes('manualCooldown > 1600') &&
+      wglEngineSrc.includes('targetLookX = pig.x'),
+    'pixelWebgl3dEngine must disable auto-yaw dizziness and keep lookAhead = 0'
+  );
+  assert.ok(
+    navGraphSrc.includes('resolveWalkableGoal') &&
+      navGraphSrc.includes('raw[raw.length - 1] = safeGoal'),
+    'pixelNavGraph3d must resolve walkable goal outside obstacles without overwriting with raw endPt'
+  );
+  assert.ok(
+    billboardsSrc.includes('var rollZ = pig.walking ? Math.sin(t * 11.5) * 0.06 : 0;'),
+    'pixelTpsBillboards must animate lively bounce + rollZ on pig walk'
+  );
+  assert.ok(
+    chatViewSrc.includes('<CafeChatBannerWebView') &&
+      cafeBannerSrc.includes('compactBanner') &&
+      cafeBannerSrc.includes('sceneBoxCompact'),
+    'ChatView must render compact 2D CafeChatBannerWebView with 2 pigs facing each other'
+  );
+
+  console.log('✅ Test 228 Passed: Zero Auto-Yaw Dizziness, Safe Goal Snap, Pig Bounce & ChatView 2D Cafe Banner QĐ 297 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 228 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (228/228)!');

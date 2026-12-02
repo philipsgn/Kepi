@@ -38,6 +38,7 @@ import { BenThanhMarketView } from '../chat/BenThanhMarketView';
 import { NotreDameCathedralView } from '../chat/NotreDameCathedralView';
 import { PagodaTempleView } from '../chat/PagodaTempleView';
 import { PhoRestaurantView } from '../chat/PhoRestaurantView';
+import { CafeChatBannerWebView } from '../chat/CafeChatBannerWebView';
 import { CafeTpsView } from '../chat/CafeTpsView';
 import { AdidasStoreView } from '../chat/AdidasStoreView';
 import { StadiumView } from '../chat/StadiumView';
@@ -575,7 +576,22 @@ export const ChatView: React.FC<ChatViewProps> = ({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={0}
       >
-        {/* 2. HÀNG CHIP GỢI Ý NHANH (BỎ BANNER CÀ PHÊ 2D CŨ, GIỮ UI TỐI GIẢN — QĐ 279) */}
+        {/* 2. BANNER 2D QUÁN CÀ PHÊ 2 CHÚ HEO NGỒI ĐỐI DIỆN (QĐ 297) */}
+        <View style={styles.cafeBannerWrap}>
+          <CafeChatBannerWebView
+            compactBanner
+            latestUserText={latestUserText}
+            latestAiText={latestAiText}
+            isThinking={isThinking}
+            active={activeSubView === 'chat'}
+            onEnter3dCafe={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              setActiveSubView('cafe_tps');
+            }}
+          />
+        </View>
+
+        {/* 3. HÀNG CHIP GỢI Ý NHANH */}
         <View style={styles.chipsContainer}>
           <ScrollView
             horizontal

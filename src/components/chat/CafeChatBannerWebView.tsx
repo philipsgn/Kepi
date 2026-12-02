@@ -22,7 +22,9 @@ interface CafeChatBannerWebViewProps {
   latestAiText?: string;
   isThinking?: boolean;
   active?: boolean;
+  compactBanner?: boolean;
   onExitToHub?: () => void;
+  onEnter3dCafe?: () => void;
 }
 
 /**
@@ -39,7 +41,9 @@ export const CafeChatBannerWebView: React.FC<CafeChatBannerWebViewProps> = ({
   latestAiText = 'Chào bạn! Hỏi heo về ngân sách hoặc khoản chi vừa ghi nhé.',
   isThinking = false,
   active = true,
+  compactBanner = false,
   onExitToHub,
+  onEnter3dCafe,
 }) => {
   const webViewRef = useRef<any>(null);
   const iframeRef = useRef<any>(null);
@@ -529,7 +533,7 @@ if(reduced){cbDraw(3);}else{CB.run=true;CB.last=performance.now();requestAnimati
   const memoizedSource = useMemo(() => ({ html: htmlContent }), [htmlContent]);
 
   return (
-    <View style={styles.sceneBox}>
+    <View style={[styles.sceneBox, compactBanner && styles.sceneBoxCompact]}>
       {Platform.OS === 'web' ? (
         <iframe
           ref={iframeRef}
@@ -553,7 +557,7 @@ if(reduced){cbDraw(3);}else{CB.run=true;CB.last=performance.now();requestAnimati
       )}
 
       {/* BONG BÓNG THOẠI CHỈ HIỆN KHI CAMERA Ở KHU BÀN TRUNG TÂM CÙNG HEO AI (QĐ 203) */}
-      {isAtCenterTable && Boolean(latestUserText) && (
+      {!compactBanner && isAtCenterTable && Boolean(latestUserText) && (
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => setExpandMe((v) => !v)}
@@ -572,7 +576,7 @@ if(reduced){cbDraw(3);}else{CB.run=true;CB.last=performance.now();requestAnimati
         </TouchableOpacity>
       )}
 
-      {isAtCenterTable && (
+      {!compactBanner && isAtCenterTable && (
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => setExpandAi((v) => !v)}
@@ -590,6 +594,16 @@ if(reduced){cbDraw(3);}else{CB.run=true;CB.last=performance.now();requestAnimati
             </Text>
           )}
           <View style={[styles.tail, styles.tailAi]} />
+        </TouchableOpacity>
+      )}
+
+      {compactBanner && onEnter3dCafe && (
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={onEnter3dCafe}
+          style={styles.enterCafePill}
+        >
+          <Text style={styles.enterCafePillText}>Vào Cafe 3D →</Text>
         </TouchableOpacity>
       )}
 
@@ -619,6 +633,34 @@ const styles = StyleSheet.create({
     shadowOpacity: 1,
     shadowRadius: 0,
     elevation: 3,
+  },
+  sceneBoxCompact: {
+    aspectRatio: undefined,
+    height: 136,
+    borderRadius: 18,
+    borderWidth: 1.5,
+    borderColor: 'rgba(43, 33, 24, 0.14)',
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
+  },
+  enterCafePill: {
+    position: 'absolute',
+    right: 8,
+    bottom: 8,
+    backgroundColor: 'rgba(255, 251, 241, 0.90)',
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(43, 33, 24, 0.16)',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  enterCafePillText: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '800',
+    fontSize: 11,
+    color: '#2B2118',
   },
   webContainer: {
     flex: 1,

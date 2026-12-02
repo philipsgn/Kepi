@@ -207,7 +207,10 @@ function drawPigBillboardWebgl(wgl, cam, pig, t, isAiCoach) {
   var fwd = (pig.seated && typeof pig.seatFwd === 'number') ? pig.seatFwd : 0;
   var pxDraw = pig.x + Math.sin(pig.yaw || 0) * fwd;
   var pzDraw = pig.z + Math.cos(pig.yaw || 0) * fwd;
-  var bounce = pig.walking ? Math.abs(Math.sin(t * 14)) * 0.05 : (pig.eating ? Math.abs(Math.sin(t * 7)) * 0.02 : 0);
+  var bounce = pig.walking
+    ? Math.abs(Math.sin(t * 11.5)) * 0.085
+    : (pig.eating ? Math.abs(Math.sin(t * 7)) * 0.022 : Math.sin(t * 3.0) * 0.01);
+  var rollZ = pig.walking ? Math.sin(t * 11.5) * 0.06 : 0;
   var dxCam = cam.pos.x - pxDraw, dzCam = cam.pos.z - pzDraw;
   var faceCamYaw = Math.atan2(dxCam, dzCam);
   var camLookYaw = Math.atan2(-dxCam, -dzCam);
@@ -228,7 +231,7 @@ function drawPigBillboardWebgl(wgl, cam, pig, t, isAiCoach) {
   dm('cyl', 'white', pxDraw, (pig.y || 0) + 0.012, pzDraw, 0, 0, 0, 0.42, 0.01, 0.42, { tint: [0.08, 0.07, 0.05, 0.34], emissive: 1.0 });
   wgl.setBlend(null);
 
-  dm('quad', texKey, pxDraw, (pig.y || 0) + liftY + 0.33 + bounce, pzDraw, 0, faceCamYaw, 0, 0.72, 0.72, 1, {
+  dm('quad', texKey, pxDraw, (pig.y || 0) + liftY + 0.33 + bounce, pzDraw, 0, faceCamYaw, rollZ, 0.72, 0.72, 1, {
     tint: [1, 1, 1, 1],
     emissive: 1.0
   });
