@@ -28,6 +28,7 @@ export interface PlaceOsmMapCardProps {
   places: MapPlacePin[];
   userPos: { lat: number; lng: number } | null;
   selectedPlaceId?: string | null;
+  focusTick?: number;
   onSelectPlace?: (placeId: string) => void;
   onRequestLocateUser?: () => void;
 }
@@ -43,6 +44,7 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
   places,
   userPos,
   selectedPlaceId,
+  focusTick = 0,
   onSelectPlace,
   onRequestLocateUser,
 }) => {
@@ -58,7 +60,7 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
       userPos,
       selectedPlaceId: selectedPlaceId || null,
     }).replace(/</g, '\\u003c');
-  }, [places, userPos, selectedPlaceId]);
+  }, [places, userPos, selectedPlaceId, focusTick]);
 
   const mapHtml = useMemo(
     () => `<!DOCTYPE html>
@@ -318,7 +320,7 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
         `window.__updateMapData && window.__updateMapData(${serialized}, ${focusSelected}); true;`
       );
     } catch (_e) {}
-  }, [places, userPos, selectedPlaceId]);
+  }, [places, userPos, selectedPlaceId, focusTick]);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined') return;

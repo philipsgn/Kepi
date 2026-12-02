@@ -4,7 +4,9 @@ import {
   Image,
   Linking,
   Modal,
+  PanResponder,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,6 +17,7 @@ import {
 import {
   ArrowLeft,
   Camera,
+  Check,
   ChevronRight,
   Clock,
   Coffee,
@@ -523,6 +526,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
   const [userPos, setUserPos] = useState<GeoCoords | null>(getCachedLocationSync());
   const [placeNotes, setPlaceNotes] = useState<Record<string, string>>({});
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [focusTick, setFocusTick] = useState(0);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [detailPlaceId, setDetailPlaceId] = useState<string | null>(null);
@@ -595,7 +599,27 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
   const focusPlaceOnMap = useCallback((place: SpendPlace) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     setSelectedPlaceId(place.id);
+    setFocusTick((t) => t + 1);
   }, []);
+
+  const closePlaceDetail = useCallback(() => {
+    setEditingField(null);
+    setDetailPlaceId(null);
+  }, []);
+
+  const sheetPanResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_evt, g) => g.dy > 8 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderRelease: (_evt, g) => {
+          if (g.dy > 60 || g.vy > 0.65) {
+            setEditingField(null);
+            setDetailPlaceId(null);
+          }
+        },
+      }),
+    []
+  );
 
   const openPlaceDetail = useCallback(
     (place: SpendPlace) => {
@@ -881,6 +905,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           places={mapPins}
           userPos={userPos}
           selectedPlaceId={selectedPlaceId}
+          focusTick={focusTick}
           onSelectPlace={(pid) => setSelectedPlaceId(pid)}
           onRequestLocateUser={refreshUserPosition}
         />
@@ -1005,16 +1030,20 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
         )}
       </ScrollView>
 
-      {/* BOTTOM SHEET CHI TIẾT QUÁN (ẢNH + LỊCH SỬ CHI + GHI CHÚ MÓN TỦ) */}
+      {/* BOTTOM SHEET CHI TIẾT QUÁN (ICON-FIRST MINIMALIST + VUỐT XUỐNG ĐỂ ĐÓNG) */}
       <Modal
         visible={Boolean(detailPlace)}
         transparent
         animationType="slide"
-        onRequestClose={() => setDetailPlaceId(null)}
+        onRequestClose={closePlaceDetail}
       >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.sheetCard}>
-            <View style={styles.sheetHeader}>
+        <Pressable style={styles.modalBackdrop} onPress={closePlaceDetail}>
+          <Pressable style={styles.sheetCard} onPress={(e) => e.stopPropagation()}>
+            <View style={styles.sheetHandleWrap} {...sheetPanResponder.panHandlers}>
+              <View style={styles.sheetHandle} />
+            </View>
+
+            <View style={styles.sheetHeader} {...sheetPanResponder.panHandlers}>
               <View style={{ flex: 1, minWidth: 0 }}>
                 {editingField === 'name' ? (
                   <TextInput
@@ -1071,25 +1100,31 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                       .join(', ')
                       .trim()) && (
                   <TouchableOpacity
-                    style={[styles.inlineSavePill, savingPlaceEdit && { opacity: 0.6 }]}
+                    style={[styles.inlineSaveIconBtn, savingPlaceEdit && { opacity: 0.6 }]}
                     disabled={savingPlaceEdit}
                     onPress={() => handleSavePlaceEdit(detailPlace)}
+                    accessibilityLabel="Lưu thông tin quán"
                   >
-                    <Text style={styles.inlineSavePillText}>
-                      {savingPlaceEdit ? '...' : 'Lưu'}
-                    </Text>
+                    <Check size={16} color="#2B2118" strokeWidth={2.5} />
                   </TouchableOpacity>
                 )}
 
-              <TouchableOpacity
-                style={styles.sheetCloseBtn}
-                onPress={() => {
-                  setEditingField(null);
-                  setDetailPlaceId(null);
-                }}
-              >
-                <X size={18} color="#2B2118" strokeWidth={2.2} />
-              </TouchableOpacity>
+              {detailPlace && (
+                <TouchableOpacity
+                  style={styles.sheetDirIconBtn}
+                  onPress={() =>
+                    openExternalMapDirections(
+                      detailPlace.lat,
+                      detailPlace.lng,
+                      detailPlace.name,
+                      detailPlace.district
+                    )
+                  }
+                  accessibilityLabel={`Chỉ đường tới ${detailPlace.name}`}
+                >
+                  <Navigation size={16} color="#2B2118" strokeWidth={2.2} />
+                </TouchableOpacity>
+              )}
             </View>
 
             {addressSuggestions.length > 0 && editingField === 'address' && (
@@ -1119,62 +1154,32 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
             )}
 
             {detailPlace && (
-              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 12 }}>
-                <View style={styles.sheetActionRow}>
-                  <TouchableOpacity
-                    style={[styles.sheetActionBtn, styles.sheetActionBtnDir]}
-                    onPress={() =>
-                      openExternalMapDirections(
-                        detailPlace.lat,
-                        detailPlace.lng,
-                        detailPlace.name,
-                        detailPlace.district
-                      )
-                    }
-                  >
-                    <MapPin size={15} color="#2B2118" strokeWidth={2.2} />
-                    <Text style={styles.sheetActionText}>Chỉ đường</Text>
-                  </TouchableOpacity>
-                </View>
-
-                {/* Ghi chú món tủ / địa chỉ gửi xe */}
-                <View style={styles.noteBox}>
-                  <Text style={styles.sectionLabel}>Ghi chú món tủ / gửi xe</Text>
+              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingBottom: 10 }}>
+                {/* Thẻ ghi chú thu gọn 1 hàng (chỉ icon Lưu) */}
+                <View style={styles.noteInputRow}>
                   <TextInput
-                    style={styles.noteInput}
+                    style={styles.noteInputCompact}
                     value={noteDraft}
                     onChangeText={setNoteDraft}
-                    placeholder="Ví dụ: Cà phê sữa đá ít ngọt, gửi xe hẻm bên cạnh..."
+                    placeholder="Ghi chú..."
                     placeholderTextColor="#85735E"
-                    multiline
+                    returnKeyType="done"
+                    onSubmitEditing={() => handleSavePlaceNote(detailPlace.id, noteDraft)}
                   />
                   <TouchableOpacity
-                    style={styles.saveNoteBtn}
+                    style={styles.noteSaveIconBtn}
                     onPress={() => handleSavePlaceNote(detailPlace.id, noteDraft)}
+                    accessibilityLabel="Lưu ghi chú"
                   >
-                    <Text style={styles.saveNoteBtnText}>Lưu ghi chú</Text>
+                    <Check size={15} color="#2B2118" strokeWidth={2.5} />
                   </TouchableOpacity>
                 </View>
 
-                {/* Thư viện ảnh đã chụp tại quán */}
-                {detailPlace.photoUrls.length > 0 && (
-                  <View style={{ gap: 6 }}>
-                    <Text style={styles.sectionLabel}>
-                      Ảnh đã chụp ({detailPlace.photoUrls.length})
-                    </Text>
-                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-                      {detailPlace.photoUrls.map((uri, idx) => (
-                        <Image key={`${uri}-${idx}`} source={{ uri }} style={styles.sheetPhoto} />
-                      ))}
-                    </ScrollView>
-                  </View>
-                )}
-
-                {/* Lịch sử chi tiêu tại quán */}
+                {/* Lịch sử chi tiêu kèm ảnh tại quán */}
                 {detailPlace.items && detailPlace.items.length > 0 && (
                   <View style={{ gap: 6 }}>
                     <Text style={styles.sectionLabel}>
-                      Lịch sử chi tiêu ({detailPlace.visits} lần · {fmtK(detailPlace.total)})
+                      {detailPlace.visits} lần · {fmtK(detailPlace.total)}
                     </Text>
                     {detailPlace.items
                       .slice()
@@ -1182,6 +1187,9 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                       .slice(0, 10)
                       .map((tx) => (
                         <View key={tx.id} style={styles.historyRow}>
+                          {Boolean(tx.photoUrl) && (
+                            <Image source={{ uri: tx.photoUrl! }} style={styles.historyThumb} />
+                          )}
                           <View style={{ flex: 1, minWidth: 0, paddingRight: 8 }}>
                             <Text style={styles.historyDesc} numberOfLines={1}>
                               {tx.description || detailPlace.name}
@@ -1197,8 +1205,8 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                 )}
               </ScrollView>
             )}
-          </View>
-        </View>
+          </Pressable>
+        </Pressable>
       </Modal>
     </View>
   );
@@ -1465,10 +1473,10 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0,
     borderColor: neoTokens.sheetHairlineBorder,
     paddingHorizontal: 18,
-    paddingTop: 18,
-    paddingBottom: 26,
+    paddingTop: 10,
+    paddingBottom: 22,
     maxHeight: '82%',
-    gap: 14,
+    gap: 10,
     shadowColor: '#2B2118',
     shadowOffset: { width: 0, height: -6 },
     shadowOpacity: 0.06,
@@ -1477,6 +1485,17 @@ const styles = StyleSheet.create({
     ...(Platform.OS === 'web'
       ? ({ backdropFilter: 'blur(18px) saturate(1.15)', WebkitBackdropFilter: 'blur(18px) saturate(1.15)' } as any)
       : {}),
+  },
+  sheetHandleWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 4,
+  },
+  sheetHandle: {
+    width: 38,
+    height: 4,
+    borderRadius: 999,
+    backgroundColor: 'rgba(43, 33, 24, 0.2)',
   },
   sheetHeader: {
     flexDirection: 'row',
@@ -1497,62 +1516,66 @@ const styles = StyleSheet.create({
     color: '#6E5D4F',
     marginTop: 2,
   },
-  sheetCloseBtn: {
+  inlineSaveIconBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: neoTokens.sheetHairlineBorder,
+    backgroundColor: neoTokens.sheetPastelGoldBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sheetDirIconBtn: {
     width: 34,
     height: 34,
     borderRadius: 17,
     borderWidth: 1,
     borderColor: neoTokens.sheetHairlineBorder,
-    backgroundColor: neoTokens.sheetInnerCardBg,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sheetActionRow: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  sheetActionBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 11,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: neoTokens.sheetHairlineBorder,
-    backgroundColor: neoTokens.sheetInnerCardBg,
-  },
-  sheetActionBtnDir: {
     backgroundColor: neoTokens.sheetPastelGoldBg,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  sheetActionText: {
-    fontFamily: 'Nunito_700Bold',
-    fontWeight: '800',
-    fontSize: 13,
-    color: '#2B2118',
-  },
-  noteBox: {
+  noteInputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     backgroundColor: neoTokens.sheetInnerCardBg,
-    borderRadius: 18,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: neoTokens.sheetHairlineBorder,
-    padding: 13,
-    gap: 8,
+    paddingLeft: 12,
+    paddingRight: 6,
+    paddingVertical: 5,
   },
-  sectionLabel: {
-    fontFamily: 'Nunito_700Bold',
-    fontWeight: '800',
-    fontSize: 12.5,
-    color: '#6E5D4F',
-  },
-  noteInput: {
+  noteInputCompact: {
+    flex: 1,
     fontFamily: 'Nunito_700Bold',
     fontWeight: '700',
     fontSize: 13,
     color: '#2B2118',
-    minHeight: 50,
-    textAlignVertical: 'top',
+    paddingVertical: 4,
+  },
+  noteSaveIconBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: neoTokens.sheetPastelGoldBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sectionLabel: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '800',
+    fontSize: 12,
+    color: '#6E5D4F',
+  },
+  historyThumb: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    marginRight: 10,
+    backgroundColor: '#F6EEDC',
   },
   inlineTitleInput: {
     fontFamily: 'Baloo2_800ExtraBold',

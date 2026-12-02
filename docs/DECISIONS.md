@@ -2086,3 +2086,13 @@
         2. **Touch-to-Edit Inline Trên `sheetHeader` (`PiggySpendMapView.tsx`):** Thêm `editingField: 'name' | 'address' | null`; chạm `sheetTitle` hoặc `sheetSub` chuyển thành `TextInput` không viền (`inlineTitleInput`, `inlineSubInput`) tại chỗ; khi có thay đổi (`isPlaceEditDirty`) hiện nút pill `Lưu` gọn ngay cạnh nút `X`, kèm gợi ý địa chỉ thả xuống ngay dưới `sheetHeader`.
         3. **Chuẩn Hóa Geocode Việt Nam (`locationService.ts`):** Bổ sung `normalizeVietnameseAddressQuery` (`P.` → `Phường`, `Q.` → `Quận`, `X.` → `Xã`, `TP.` → `Thành phố`) và fallback geocode phần Phường/Xã sau dấu phẩy trong `geocodeAddressAsync` để GPS luôn cập nhật chính xác theo địa chỉ mới.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/services/locationService.ts`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 295 (2026-12-02): Icon-First Minimalist Bottom Sheet, Vuốt Xuống Để Đóng (Bỏ `X`), Gộp Ảnh Vào Lịch Sử & Pin Focus Mọi Lần Chạm Card:**
+    - *Bối cảnh:* Bottom Sheet chi tiết vẫn còn nhiều chữ (`Lưu`, `Lưu ghi chú`, `Chỉ đường`, `Ghi chú món tủ / gửi xe`), nút đóng `X`, và dải `"Ảnh đã chụp"` riêng chiếm chiều cao; đồng thời cần đảm bảo mỗi lần chạm vào card quán luôn focus/zoom đúng ghim trên bản đồ.
+    - *Giải pháp kỹ thuật:*
+        1. **Tài Liệu (`docs/STYLE_HEOCON.md` §2.2):** Chuẩn hóa quy tắc **Icon-First Minimalist Bottom Sheet**.
+        2. **Bỏ Nút `X` — Vuốt Xuống Để Tắt (`PiggySpendMapView.tsx`):** Thêm `sheetHandle` ở đỉnh `sheetCard` + `PanResponder` (`dy > 60 || vy > 0.65`) và `Pressable` nền mờ `modalBackdrop` để đóng; bỏ `sheetCloseBtn`.
+        3. **Ưu Tiên Icon (`PiggySpendMapView.tsx`):** Đổi nút lưu header và nút lưu ghi chú sang icon `<Check />`; đưa icon `<Navigation />` lên góc phải `sheetHeader` (bỏ `sheetActionRow`); thu gọn `noteBox` thành 1 hàng `noteInputRow` với placeholder `"Ghi chú..."`.
+        4. **Gộp Ảnh Vào Lịch Sử (`PiggySpendMapView.tsx`):** Xóa khối `"Ảnh đã chụp"`, hiển thị ảnh thu nhỏ `40×40px` (`historyThumb`) ngay trong từng dòng `historyRow`.
+        5. **Pin Focus Mọi Lần Chạm Card (`PlaceOsmMapCard.tsx` + `PiggySpendMapView.tsx`):** Thêm `focusTick` để mọi lần chạm card (`focusPlaceOnMap`) luôn ép `PlaceOsmMapCard` pan/zoom & mở popup tại đúng ghim, kể cả khi chạm lại thẻ đang chọn.
+    - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.

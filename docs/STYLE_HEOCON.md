@@ -57,6 +57,10 @@ CSS `box-shadow: 0 4px 0 ink` KHÔNG map trực tiếp sang RN. Chuẩn thi côn
   - **Mặt Sheet chính (`neoTokens.sheetGlassBg`):** `rgba(255, 253, 248, 0.80)` (hoặc `sheetGlassPinkBg`), kết hợp `backdropFilter: 'blur(18px) saturate(1.15)'` trên Web, bo góc trên `28px`, viền ánh sáng siêu mảnh `1px` `rgba(43, 33, 24, 0.08)`, bóng khuếch tán nhẹ (`shadowOpacity: 0.06, shadowRadius: 20`).
   - **Thẻ con bên trong (`neoTokens.sheetInnerCardBg`):** `rgba(255, 255, 255, 0.56)` (bo góc `16px–18px`, viền mảnh `1px` `neoTokens.sheetHairlineBorder = 'rgba(43, 33, 24, 0.08)'`), **0 bóng cứng**.
   - **Nút hành động Pastel (`neoTokens.sheetPastelGoldBg`):** `rgba(244, 185, 59, 0.24)` / `rgba(255, 255, 255, 0.65)` với viền mảnh `1px`, chữ nâu mực `#2B2118`, đồng nhất độ nhẹ nhàng toàn sheet.
+- **Chuẩn "Icon-First Minimalist Bottom Sheet" (Quyết định 295):**
+  - **Hạn chế chữ, ưu tiên Icon:** Mọi nút hành động ngắn trong Bottom Sheet ưu tiên dùng icon (`<Check />` cho Lưu, `<Navigation />` cho Chỉ đường), bỏ nhãn chữ dài dòng (`"Lưu"`, `"Lưu ghi chú"`, `"Chỉ đường"`).
+  - **Vuốt xuống để tắt (Bỏ nút `X`):** Không đặt nút `X` trên header Bottom Sheet; dùng thanh kéo (`sheetHandle`) ở đỉnh kết hợp `PanResponder` vuốt xuống (`dy > 60 || vy > 0.65`) và chạm vùng nền mờ bên ngoài để đóng.
+  - **Gộp ảnh vào lịch sử & thu gọn ghi chú:** Không tách riêng dải `"Ảnh đã chụp"`; ảnh thu nhỏ (`40×40px`) hiển thị trực tiếp bên trái mỗi dòng lịch sử chi tiêu. Ô ghi chú thu gọn thành 1 hàng ngang (`Ghi chú...` + icon `<Check />`).
 
 ---
 

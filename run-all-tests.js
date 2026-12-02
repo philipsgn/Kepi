@@ -12052,7 +12052,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(!mapViewSrc.includes('<BenThanhStreetBannerWebView'), 'PiggySpendMapView must remove old BenThanhStreetBannerWebView & Phở bò/Bún bò pills');
   assert.ok(mapViewSrc.indexOf('<PlaceOsmMapCard') < mapViewSrc.indexOf('placeList'), 'PlaceOsmMapCard must be positioned at the top above placeList');
   assert.ok(mapViewSrc.includes('searchQuery') && mapViewSrc.includes('Tìm tên quán, mô tả món, phường...'), 'PiggySpendMapView must include quick search bar');
-  assert.ok(mapViewSrc.includes('@pigfly_place_notes_v1') && mapViewSrc.includes('Ghi chú món tủ / gửi xe'), 'PiggySpendMapView must persist favorite dish notes in detail sheet');
+  assert.ok(mapViewSrc.includes('@pigfly_place_notes_v1') && mapViewSrc.includes('Ghi chú...'), 'PiggySpendMapView must persist favorite dish notes in detail sheet');
   assert.ok(!mapViewSrc.includes('fabAddPlace') && !mapViewSrc.includes('showAddModal'), 'PiggySpendMapView must remove manual + FAB/modal and rely on Camera/Quick Log (QĐ 288)');
 
   console.log('✅ Test 217 Passed: Quán Quen Map-First Header, Search, Detail Sheet & Auto-Only Camera Pinning QĐ 285/288 verified cleanly!');
@@ -12227,4 +12227,34 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 225 Passed: Inline-Edit on Bottom Sheet Header & Normalized VN Geocode Fallback QĐ 294 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 225 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (225/225)!');
+// ---------------------------------------------------------------------------
+// Test 226: QĐ 295 — Icon-First Minimalist Bottom Sheet, Swipe-Down Dismiss, Merged History Photos & FocusTick
+// ---------------------------------------------------------------------------
+{
+  const styleDocSrc = fs.readFileSync(path.join(__dirname, 'docs', 'STYLE_HEOCON.md'), 'utf8');
+  const mapCardSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PlaceOsmMapCard.tsx'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(
+    styleDocSrc.includes('Icon-First Minimalist Bottom Sheet'),
+    'STYLE_HEOCON.md must document Icon-First Minimalist Bottom Sheet standard'
+  );
+  assert.ok(
+    mapCardSrc.includes('focusTick') && mapViewSrc.includes('focusTick'),
+    'PlaceOsmMapCard and PiggySpendMapView must wire focusTick so every card tap focuses the map pin'
+  );
+  assert.ok(
+    mapViewSrc.includes('PanResponder') &&
+      mapViewSrc.includes('sheetHandle') &&
+      !mapViewSrc.includes('sheetCloseBtn') &&
+      !mapViewSrc.includes('Ảnh đã chụp') &&
+      mapViewSrc.includes('historyThumb') &&
+      mapViewSrc.includes('noteInputRow') &&
+      mapViewSrc.includes('<Check'),
+    'PiggySpendMapView must use swipe-down dismiss, icon-only Check/Navigation, compact note row & merged history photos'
+  );
+
+  console.log('✅ Test 226 Passed: Icon-First Minimalist Bottom Sheet, Swipe-Down Dismiss, Merged History Photos & FocusTick QĐ 295 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 226 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (226/226)!');
