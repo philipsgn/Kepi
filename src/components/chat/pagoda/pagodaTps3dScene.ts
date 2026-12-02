@@ -112,20 +112,22 @@ var PAGODA_OBSTACLES = [
   { x1: -0.62, z1:  7.05, x2:  0.62, z2:  8.10 }, // Bát Hương Tiền Đường
   { x1: -3.55, z1: 12.75, x2: -2.15, z2: 14.15 }, // Hộ Pháp Trái (Ông Thiện)
   { x1:  2.15, z1: 12.75, x2:  3.55, z2: 14.15 }, // Hộ Pháp Phải (Ông Ác)
-  // Gian 2: Đại Hùng Bảo Điện (12 Cột Lim Đỏ X = ±6.6, 2 Dãy Án Kinh Sư Thầy, Đại Lư Hương, Phật Đài 3 Tầng)
-  { x1: -7.05, z1: 17.55, x2: -6.15, z2: 18.45 }, { x1:  6.15, z1: 17.55, x2:  7.05, z2: 18.45 },
-  { x1: -7.05, z1: 22.05, x2: -6.15, z2: 22.95 }, { x1:  6.15, z1: 22.05, x2:  7.05, z2: 22.95 },
-  { x1: -7.05, z1: 26.55, x2: -6.15, z2: 27.45 }, { x1:  6.15, z1: 26.55, x2:  7.05, z2: 27.45 },
-  { x1: -7.05, z1: 31.05, x2: -6.15, z2: 31.95 }, { x1:  6.15, z1: 31.05, x2:  7.05, z2: 31.95 },
-  { x1: -7.05, z1: 35.55, x2: -6.15, z2: 36.45 }, { x1:  6.15, z1: 35.55, x2:  7.05, z2: 36.45 },
-  { x1: -5.85, z1: 22.40, x2: -2.65, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Trái
-  { x1:  2.65, z1: 22.40, x2:  5.85, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Phải
+  // Gian 2: Đại Hùng Bảo Điện (12 Cột Lim Đỏ tách khe thông thoáng khỏi Khu Sư Thầy ±5.48m — 0% bẫy kẹt!)
+  { x1: -6.96, z1: 17.64, x2: -6.24, z2: 18.36 }, { x1:  6.24, z1: 17.64, x2:  6.96, z2: 18.36 },
+  { x1: -6.96, z1: 22.14, x2: -6.24, z2: 22.86 }, { x1:  6.24, z1: 22.14, x2:  6.96, z2: 22.86 },
+  { x1: -6.96, z1: 26.64, x2: -6.24, z2: 27.36 }, { x1:  6.24, z1: 26.64, x2:  6.96, z2: 27.36 },
+  { x1: -6.96, z1: 31.14, x2: -6.24, z2: 31.86 }, { x1:  6.24, z1: 31.14, x2:  6.96, z2: 31.86 },
+  { x1: -6.96, z1: 35.64, x2: -6.24, z2: 36.36 }, { x1:  6.24, z1: 35.64, x2:  6.96, z2: 36.36 },
+  { x1: -5.48, z1: 22.40, x2: -2.65, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Trái
+  { x1:  2.65, z1: 22.40, x2:  5.48, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Phải
   { x1: -1.15, z1: 33.90, x2:  1.15, z2: 35.75 }, // Đại Lư Hương Đồng Tam Túc Chạm Rồng
   { x1: -7.90, z1: 38.00, x2:  7.90, z2: 44.20 }, // Đại Phật Đài (Phật Tổ Như Lai + Quan Âm + Địa Tạng)
   // Gian 3: Nhà Chuông & Thiền Trà
   { x1:  7.95, z1: 10.25, x2: 10.45, z2: 12.55 }, // Đại Hồng Chung
   { x1: 13.05, z1:  8.75, x2: 14.55, z2: 10.45 }  // Bàn Trà TÂM AN
 ];
+PAGODA_NAV_GRAPH.dividerWalls = PAGODA_NAV_CONFIG.dividerWalls;
+PAGODA_NAV_GRAPH.navBoxes = PAGODA_OBSTACLES;
 
 function getPagodaSurfaceY(x, z, curY) {
   if (x >= -2.0 && x <= 2.0 && z >= 14.0 && z <= 15.4) {
@@ -295,17 +297,19 @@ function createPagodaTpsState() {
 
 function clampPagodaWalkPos(st, x, z, curY) {
   var nx = x, nz = z;
-  var pad = 0.34;
+  var pad = 0.24;
   var curZone = getPagodaZoneAt(st.pig ? st.pig.x : x, st.pig ? st.pig.z : z);
 
   // Biên ngoài cổ tự khép kín 3 gian
   if (nz < 0.65) nz = 0.65;
   if (nz > 44.1) nz = 44.1;
+  if (nx > 16.8 - pad) nz < 14.8 ? (nx = 16.8 - pad) : null;
   if (nx > 16.8 - pad) nx = 16.8 - pad;
   if (nz < 14.8) {
     if (nx < -7.2 + pad) nx = -7.2 + pad;
   } else if (nz < 17.6) {
     if (nx < -5.8 + pad) nx = -5.8 + pad;
+    if (nx >  8.6 - pad) nx =  8.6 - pad;
   } else {
     if (nx < -10.5 + pad) nx = -10.5 + pad;
     if (nx >  10.5 - pad) nx =  10.5 - pad;
@@ -331,12 +335,12 @@ function clampPagodaWalkPos(st, x, z, curY) {
   if (nz < 14.8 && Math.abs(nx - 6.2) < pad && (nz < 10.4 + pad || nz > 13.0 - pad)) {
     nx = (st.pig && st.pig.x >= 6.2) ? (6.2 + pad) : (6.2 - pad);
   }
-  // Tường ngăn Tiền Sảnh Chánh Điện <-> Hành Lang Đông (X = 5.8, Z ∈ [14.8, 17.6]), mở tại Z ∈ [15.2, 17.2]
-  if (nz >= 14.8 && nz <= 17.6 && Math.abs(nx - 5.8) < pad && (nz < 15.2 + pad || nz > 17.2 - pad)) {
+  // Tường ngăn Tiền Sảnh Chánh Điện <-> Hành Lang Đông (X = 5.8, Z ∈ [14.8, 17.6]), mở rộng hơn ngưỡng raycast 0.20m để 0% sượt mép!
+  if (nz >= 14.8 && nz <= 17.6 && Math.abs(nx - 5.8) < pad && (nz < 15.2 + 0.16 || nz > 17.2 - 0.16)) {
     nx = (st.pig && st.pig.x >= 5.8) ? (5.8 + pad) : (5.8 - pad);
   }
-  // Tường ngăn Nhà Chuông <-> Hành Lang Đông (Z = 14.8), mở tại X ∈ [6.4, 8.4]
-  if (nx >= 6.2 && Math.abs(nz - 14.8) < pad && (nx < 6.4 + pad || nx > 8.4 - pad)) {
+  // Tường ngăn Nhà Chuông <-> Hành Lang Đông (Z = 14.8), mở rộng X ∈ [6.4, 8.4] khớp 100% với hành lang 8.6 - 0.24
+  if (nx >= 6.2 && Math.abs(nz - 14.8) < pad && (nx < 6.4 + 0.08 || nx > 8.4 - 0.06)) {
     nz = (st.pig && st.pig.z >= 14.8) ? (14.8 + pad) : (14.8 - pad);
   }
 
@@ -376,17 +380,31 @@ function segHitsPagodaBox(ax, az, bx, bz, b, pad) {
 function insertPagodaObstacleDetours(startX, startZ, wps) {
   if (typeof findGridFloorPath === 'function') {
     var gridOut = [];
-    var cur = { x: startX, y: 0, z: startZ };
+    var cur = { x: startX, y: getPagodaSurfaceY(startX, startZ, 0), z: startZ };
+    var hallObs = PAGODA_OBSTACLES.concat([
+      { x1: -10.5, z1: 14.8, x2: -5.8, z2: 17.6 },
+      { x1:   5.8, z1: 14.8, x2: 10.5, z2: 17.6 }
+    ]);
     for (var wi = 0; wi < wps.length; wi++) {
       var wp = wps[wi];
-      var fy = typeof wp.y === 'number' ? wp.y : 0;
-      if (fy < 0.25) {
-        var bounds = (cur.z <= 14.8 && wp.z <= 14.8)
-          ? ((cur.x <= 6.2 && wp.x <= 6.2)
-              ? { minX: -10.1, maxX: 5.9, minZ: 0.7, maxZ: 14.5 }
-              : { minX: -10.1, maxX: 16.4, minZ: 0.7, maxZ: 14.5 })
-          : { minX: -10.1, maxX: 16.4, minZ: 0.7, maxZ: 43.8 };
-        var seg = findGridFloorPath(bounds, PAGODA_OBSTACLES, cur, wp, fy, 0.24, 0.40);
+      var fy = typeof wp.y === 'number' ? wp.y : getPagodaSurfaceY(wp.x, wp.z, 0);
+      var bounds = null, useObs = PAGODA_OBSTACLES;
+      if (cur.z <= 14.85 && wp.z <= 14.85) {
+        if (cur.x <= 6.25 && wp.x <= 6.25) {
+          bounds = { minX: -6.95, maxX: 5.95, minZ: 0.70, maxZ: 14.55 };
+        } else if (cur.x >= 6.15 && wp.x >= 6.15) {
+          bounds = { minX: 6.45, maxX: 16.50, minZ: 5.85, maxZ: 14.55 };
+        }
+      } else if (cur.z >= 14.75 && wp.z >= 14.75) {
+        var curInMainHall = (cur.z >= 17.6) || (cur.x < 5.8);
+        var wpInMainHall = (wp.z >= 17.6) || (wp.x < 5.8);
+        if (curInMainHall && wpInMainHall) {
+          bounds = { minX: -10.20, maxX: 10.20, minZ: 15.05, maxZ: 44.00 };
+          useObs = hallObs;
+        }
+      }
+      if (bounds) {
+        var seg = findGridFloorPath(bounds, useObs, cur, wp, fy, 0.24, 0.40);
         for (var si = 0; si < seg.length; si++) {
           var spt = seg[si];
           gridOut.push({ x: spt.x, y: getPagodaSurfaceY(spt.x, spt.z, fy), z: spt.z });

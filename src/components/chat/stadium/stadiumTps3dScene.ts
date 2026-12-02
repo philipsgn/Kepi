@@ -246,41 +246,50 @@ var STADIUM_NAV_GRAPH = {
 };
 
 function getStadiumTierY(x, z) {
-  // Khán Đài Nam (Z ∈ [29.4, 36.2], X ∈ [-21.5, 21.5])
-  if (z >= 29.4 && z <= 36.2 && x >= -21.5 && x <= 21.5) {
-    if (Math.abs(Math.abs(x) - 5.0) >= 1.05 && Math.abs(Math.abs(x) - 16.0) >= 0.95) {
-      if (z <= 31.8) return 4.96;
-      if (z <= 34.0) return 4.44;
-      if (z <= 36.0) return 3.92;
+  // Khán Đài Nam (Z ∈ [28.2, 36.2], X ∈ [-21.5, 21.5]): cầu thang vàng ±5 & ±16 có bậc lên khớp bằng phẳng với từng hàng ghế!
+  if (z >= 28.2 && z <= 36.2 && x >= -21.5 && x <= 21.5) {
+    var onSouthAisle = (Math.abs(Math.abs(x) - 5.0) < 1.05 || Math.abs(Math.abs(x) - 16.0) < 1.02);
+    if (z < 29.6) {
+      if (onSouthAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (z - 28.2) / 1.4)) * 1.56) * 100) / 100;
+      return 3.4;
     }
+    if (z <= 31.8) return 4.96;
+    if (z <= 34.0) return 4.44;
+    if (z <= 36.0) return 3.92;
     return 3.4;
   }
-  // Khán Đài Tây (X ∈ [-32.0, -27.2], Z ∈ [40.0, 87.0])
-  if (x <= -27.2 && x >= -32.0 && z >= 40.0 && z <= 87.0) {
-    if (Math.abs(z - 52.0) >= 1.1 && Math.abs(z - 67.0) >= 1.1 && Math.abs(z - 82.0) >= 1.1) {
-      if (x <= -30.4) return 4.96;
-      if (x <= -28.8) return 4.44;
-      return 3.92;
+  // Khán Đài Tây (X ∈ [-33.0, -27.2], Z ∈ [40.0, 87.0])
+  if (x <= -27.2 && x >= -33.0 && z >= 40.0 && z <= 87.0) {
+    var onWestAisle = (Math.abs(z - 52.0) < 1.1 || Math.abs(z - 67.0) < 1.1 || Math.abs(z - 82.0) < 1.1);
+    if (x < -31.8) {
+      if (onWestAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (-x - 33.0) / -1.2)) * 1.56) * 100) / 100;
+      return 3.4;
     }
-    return 3.4;
+    if (x <= -30.4) return 4.96;
+    if (x <= -28.8) return 4.44;
+    return 3.92;
   }
-  // Khán Đài Đông (X ∈ [27.2, 32.0], Z ∈ [40.0, 87.0])
-  if (x >= 27.2 && x <= 32.0 && z >= 40.0 && z <= 87.0) {
-    if (Math.abs(z - 52.0) >= 1.1 && Math.abs(z - 67.0) >= 1.1 && Math.abs(z - 82.0) >= 1.1) {
-      if (x >= 30.4) return 4.96;
-      if (x >= 28.8) return 4.44;
-      return 3.92;
+  // Khán Đài Đông (X ∈ [27.2, 33.0], Z ∈ [40.0, 87.0])
+  if (x >= 27.2 && x <= 33.0 && z >= 40.0 && z <= 87.0) {
+    var onEastAisle = (Math.abs(z - 52.0) < 1.1 || Math.abs(z - 67.0) < 1.1 || Math.abs(z - 82.0) < 1.1);
+    if (x > 31.8) {
+      if (onEastAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (33.0 - x) / 1.2)) * 1.56) * 100) / 100;
+      return 3.4;
     }
-    return 3.4;
+    if (x >= 30.4) return 4.96;
+    if (x >= 28.8) return 4.44;
+    return 3.92;
   }
-  // Khán Đài Bắc (Z ∈ [90.0, 94.8], X ∈ [-24.5, 24.5])
-  if (z >= 90.0 && z <= 94.8 && x >= -24.5 && x <= 24.5) {
-    if (Math.abs(x + 16.0) >= 1.1 && Math.abs(x) >= 1.1 && Math.abs(x - 16.0) >= 1.1) {
-      if (z >= 93.2) return 4.96;
-      if (z >= 91.6) return 4.44;
-      return 3.92;
+  // Khán Đài Bắc (Z ∈ [90.0, 95.9], X ∈ [-24.5, 24.5])
+  if (z >= 90.0 && z <= 95.9 && x >= -24.5 && x <= 24.5) {
+    var onNorthAisle = (Math.abs(x + 16.0) < 1.1 || Math.abs(x) < 1.1 || Math.abs(x - 16.0) < 1.1);
+    if (z > 94.6) {
+      if (onNorthAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (95.9 - z) / 1.3)) * 1.56) * 100) / 100;
+      return 3.4;
     }
-    return 3.4;
+    if (z >= 93.2) return 4.96;
+    if (z >= 91.6) return 4.44;
+    return 3.92;
   }
   return 3.4;
 }
@@ -646,7 +655,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
     // Chặn tuyệt đối đi xuyên hàng ghế, CĐV & vách bậc bê tông ngoài cầu thang lối đi vàng (khóa theo khe đầu gối)
     if (st && st.pig && !st.pig.seated) {
       var pendS = (st.pig.pendingSeatId >= 0 && st.stools) ? st.stools[st.pig.pendingSeatId] : null;
-      var nearTargetSeat = pendS && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.78;
+      var nearTargetSeat = pendS && !pendS.occupied && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.50;
       if (!nearTargetSeat) {
         if (nz >= 29.5 && nz <= 37.9 && nx >= -21.2 && nx <= 21.2 &&
             Math.abs(Math.abs(nx) - 5.0) > 0.96 && Math.abs(Math.abs(nx) - 16.0) > 0.96) {
@@ -684,6 +693,22 @@ function clampStadiumWalkPos(st, x, z, yArg) {
             if (ed2 < bestED) { bestED = ed2; bestELeg = eLegXs[eri]; }
           }
           nx = Math.max(bestELeg - 0.14, Math.min(bestELeg + 0.14, nx));
+        }
+      }
+      // Khóa va chạm từng thân ghế Bucket & CĐV đang ngồi trên 4 Khán Đài (cấm đi xuyên ghế hay ngồi đè CĐV!)
+      var seatsCol = st.standSeats;
+      if (seatsCol && seatsCol.length) {
+        for (var sci = 0; sci < seatsCol.length; sci++) {
+          var sBox = seatsCol[sci];
+          if (Math.abs(nx - sBox.x) > 0.50 || Math.abs(nz - sBox.z) > 0.45) continue;
+          if (!sBox.occupied && pendS && sBox.id === pendS.id && nearTargetSeat) continue;
+          var hx = 0.40, hz = 0.34;
+          if (Math.abs(nx - sBox.x) < hx && Math.abs(nz - sBox.z) < hz) {
+            if (sBox.stand === 'south') nz = sBox.z + hz;
+            else if (sBox.stand === 'north') nz = sBox.z - hz;
+            else if (sBox.stand === 'west') nx = sBox.x + hx;
+            else nx = sBox.x - hx;
+          }
         }
       }
     }
@@ -1293,7 +1318,12 @@ function stepStadiumTps(st, dt) {
   if (!p.seated) {
     var targetSurfY = getStadiumSurfaceY(p.x, p.z, p.y);
     if ((p.y || 0) >= 2.2 && targetSurfY >= 2.2 && Math.abs(targetSurfY - p.y) > 0.02) {
-      p.y += (targetSurfY - p.y) * Math.min(1, dt * 9.5);
+      if (targetSurfY > p.y) {
+        // Leo bậc lên cao -> nâng nhanh & không trễ quá 0.08m dưới mặt bậc để 0% chìm vào bê tông!
+        p.y = Math.max(targetSurfY - 0.08, p.y + (targetSurfY - p.y) * Math.min(1, dt * 26.0));
+      } else {
+        p.y += (targetSurfY - p.y) * Math.min(1, dt * 9.5);
+      }
     } else {
       p.y = targetSurfY;
     }
@@ -1863,7 +1893,11 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('quad', 'skyNightDome',  56.0,24.0,  54.0, 0, -Math.PI * 0.5, 0, 128, 28, 1, { tint: [1, 1, 1, 1], emissive: 0.85, us: 2, vs: 1 });
   dm('quad', 'skyNightDome', 0,    37.5,  54.0, Math.PI * 0.5, 0,  0, 128, 128,1, { tint: [1, 1, 1, 1], emissive: 0.82, us: 3, vs: 3 });
 
-  // B. SẢNH LỐI VÀO & ĐƯỜNG HẦM CĐV TINH XẢO (fan_concourse: X ∈ [-3.4, 3.4], Z ∈ [0, 20.5], Y = 0 — Trần <= 3.26m!)
+  var pigOnUpperStand = (p.y || 0) >= 2.2;
+  var pigDeepInTunnel = (p.y || 0) < 0.6 && p.z < 35.5;
+
+  // B, C, D. ĐƯỜNG HẦM CĐV, CẦU THỦ & 2 PHÒNG THAY ĐỒ (chỉ vẽ khi ở hầm/sân — ẩn kín 100% dưới sàn khán đài khi pigOnUpperStand!)
+  if (!pigOnUpperStand) {
   dm('box', 'tunnelFloorTex', 0.0, -0.05, 10.25, 0, 0, 0, 6.8, 0.10, 20.5, { tint: [1, 1, 1, 1], us: 2, vs: 6 });
   // Thảm Đỏ tích hợp Mũi Tên LED Vàng dẫn thẳng đường vào sân!
   dm('box', 'floorArrowPitchTex', 0.0, 0.008, 10.25, 0, 0, 0, 2.5, 0.012, 19.6, { tint: [1, 1, 1, 1], us: 1, vs: 6, emissive: 0.25 });
@@ -1994,6 +2028,7 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('box', 'fifaGrass',  8.4, 0.82, 29.8, 0, 0, 0, 2.0, 0.04, 1.3, { tint: [1, 1, 1, 1] });
   dm('box', 'white',     11.8, 0.36, 25.0, 0, 0, 0, 1.7, 0.72, 1.4, { tint: [0.86, 0.92, 0.98, 1] });
   dm('box', 'white',     11.8, 0.74, 25.0, 0, 0, 0, 1.45, 0.05, 1.15,{ tint: [0.22, 0.74, 0.96, 1], emissive: 0.5 });
+  } // end !pigOnUpperStand
 
   // E. 2 CẦU THANG KÍNH VOMITORY 12 BẬC BỌC KÍN TƯỜNG & MÁI GIẾNG THANG (Z: 14.5 → 25.5, Y: 0 → 6.75)
   dm('box', 'tunnelFloorTex', -4.9, -0.04, 16.35, 0, 0, 0, 3.0, 0.08, 3.7, { tint: [0.86, 0.90, 0.96, 1] });
@@ -2039,21 +2074,31 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('box', 'standConcrete', -25.25,2.07, 63.65, 0, 0, 0, 0.36, 2.54, 49.0, { tint: [0.24, 0.28, 0.34, 1] });
   dm('box', 'standConcrete',  25.25,2.07, 63.65, 0, 0, 0, 0.36, 2.54, 49.0, { tint: [0.24, 0.28, 0.34, 1] });
 
-  // 2) Khán Đài Nam + 2 Sàn Góc Tây Nam & Đông Nam (lùi phủ kín tới Z=25.5, 0% trồi mái gỗ phòng thay đồ!)
+  // 2) Khán Đài Nam + 2 Sàn Góc Tây Nam & Đông Nam (mở hở đủ 4 cầu thang ±16, ±5 & dựng bậc cầu thang lên khớp cao độ hàng ghế!)
   dm('box', 'standConcrete', 0.0, 3.34, 32.35, 0, 0, 0, 71.2, 0.12, 13.7, { tint: [0.80, 0.84, 0.88, 1], us: 16, vs: 4 });
   var southTiers = [
     { z: 35.0, yTop: 3.92, h: 0.52, tint: [0.76, 0.80, 0.84, 1] },
     { z: 32.8, yTop: 4.44, h: 1.04, tint: [0.70, 0.74, 0.80, 1] },
     { z: 30.6, yTop: 4.96, h: 1.56, tint: [0.64, 0.68, 0.74, 1] }
   ];
+  var southSegs = [[-21.2, -17.0], [-15.0, -6.0], [-4.0, 4.0], [6.0, 15.0], [17.0, 21.2]];
+  var southAisleXs = [-16.0, -5.0, 5.0, 16.0];
   for (var sti = 0; sti < southTiers.length; sti++) {
     var stT = southTiers[sti];
     var yc = 3.40 + stT.h * 0.5;
-    dm('box', 'standConcrete', -14.0, yc, stT.z, 0, 0, 0, 14.0, stT.h, 2.0, { tint: stT.tint });
-    dm('box', 'standConcrete',   0.0, yc, stT.z, 0, 0, 0,  6.8, stT.h, 2.0, { tint: stT.tint });
-    dm('box', 'standConcrete',  14.0, yc, stT.z, 0, 0, 0, 14.0, stT.h, 2.0, { tint: stT.tint });
-    dm('box', 'white', -5.0, 3.42, stT.z, 0, 0, 0, 2.2, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
-    dm('box', 'white',  5.0, 3.42, stT.z, 0, 0, 0, 2.2, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+    for (var ssi2 = 0; ssi2 < southSegs.length; ssi2++) {
+      var sg2Mid = (southSegs[ssi2][0] + southSegs[ssi2][1]) * 0.5;
+      var sg2Len = southSegs[ssi2][1] - southSegs[ssi2][0];
+      dm('box', 'standConcrete', sg2Mid, yc, stT.z, 0, 0, 0, sg2Len, stT.h, 2.0, { tint: stT.tint });
+    }
+    for (var sax = 0; sax < southAisleXs.length; sax++) {
+      dm('box', 'standConcrete', southAisleXs[sax], yc, stT.z, 0, 0, 0, 2.0, stT.h, 2.0, { tint: [0.70, 0.75, 0.82, 1] });
+      dm('box', 'white', southAisleXs[sax], stT.yTop + 0.02, stT.z + 0.88, 0, 0, 0, 1.9, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+    }
+  }
+  for (var sax2 = 0; sax2 < southAisleXs.length; sax2++) {
+    dm('box', 'standConcrete', southAisleXs[sax2], 3.79, 28.9, 0, 0, 0, 2.0, 0.78, 1.4, { tint: [0.72, 0.77, 0.84, 1] });
+    dm('box', 'white', southAisleXs[sax2], 4.20, 28.4, 0, 0, 0, 1.9, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
   }
   // Thanh ray gắn hàng ghế trên cả 4 Khán Đài (Nam, Tây, Đông, Bắc)
   var southRowDefs = [
@@ -2072,11 +2117,12 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('box', 'white',   0.0, 3.41, 96.8, 0, 0, 0, 67.2, 0.015, 0.24, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.45 });
 
   var sideTiers = [
-    { off: 28.0, h: 0.52, tint: [0.76, 0.80, 0.84, 1] },
-    { off: 29.6, h: 1.04, tint: [0.70, 0.74, 0.80, 1] },
-    { off: 31.2, h: 1.56, tint: [0.64, 0.68, 0.74, 1] }
+    { off: 28.0, h: 0.52, yTop: 3.92, tint: [0.76, 0.80, 0.84, 1] },
+    { off: 29.6, h: 1.04, yTop: 4.44, tint: [0.70, 0.74, 0.80, 1] },
+    { off: 31.2, h: 1.56, yTop: 4.96, tint: [0.64, 0.68, 0.74, 1] }
   ];
   var sideSegs = [[41.0, 50.8], [53.2, 65.8], [68.2, 80.8], [83.2, 87.5]];
+  var sideVoms = [52.0, 67.0, 82.0];
   for (var wti = 0; wti < sideTiers.length; wti++) {
     var wt = sideTiers[wti];
     var wyc = 3.40 + wt.h * 0.5;
@@ -2086,11 +2132,16 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
       dm('box', 'standConcrete', -wt.off, wyc, sgMid, 0, 0, 0, 1.5, wt.h, sgLen, { tint: wt.tint });
       dm('box', 'standConcrete',  wt.off, wyc, sgMid, 0, 0, 0, 1.5, wt.h, sgLen, { tint: wt.tint });
     }
-    var sideVoms = [52.0, 67.0, 82.0];
     for (var svi = 0; svi < sideVoms.length; svi++) {
-      dm('box', 'white', -wt.off, 3.42, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.2, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
-      dm('box', 'white',  wt.off, 3.42, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.2, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+      dm('box', 'standConcrete', -wt.off, wyc, sideVoms[svi], 0, 0, 0, 1.5, wt.h, 2.2, { tint: [0.70, 0.75, 0.82, 1] });
+      dm('box', 'standConcrete',  wt.off, wyc, sideVoms[svi], 0, 0, 0, 1.5, wt.h, 2.2, { tint: [0.70, 0.75, 0.82, 1] });
+      dm('box', 'white', -wt.off + 0.68, wt.yTop + 0.02, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.1, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+      dm('box', 'white',  wt.off - 0.68, wt.yTop + 0.02, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.1, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
     }
+  }
+  for (var svi2 = 0; svi2 < sideVoms.length; svi2++) {
+    dm('box', 'standConcrete', -32.4, 3.79, sideVoms[svi2], 0, 0, 0, 1.2, 0.78, 2.2, { tint: [0.72, 0.77, 0.84, 1] });
+    dm('box', 'standConcrete',  32.4, 3.79, sideVoms[svi2], 0, 0, 0, 1.2, 0.78, 2.2, { tint: [0.72, 0.77, 0.84, 1] });
   }
   var sideRowXs = [{ off: 26.4, y: 3.40 }, { off: 28.0, y: 3.92 }, { off: 29.6, y: 4.44 }, { off: 31.2, y: 4.96 }];
   for (var sri = 0; sri < sideRowXs.length; sri++) {
@@ -2102,9 +2153,9 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   // 4) Khán Đài Bắc (X ∈ [-25.2, 25.2], Z ∈ [88.0, 98.8], Y = 3.4..4.96) + 3 Cổng Vomitory Bắc
   dm('box', 'standConcrete', 0.0, 3.34, 93.4, 0, 0, 0, 50.4, 0.12, 10.8, { tint: [0.78, 0.82, 0.86, 1], us: 12, vs: 3 });
   var northTiers = [
-    { z: 90.8, h: 0.52, tint: [0.76, 0.80, 0.84, 1] },
-    { z: 92.4, h: 1.04, tint: [0.70, 0.74, 0.80, 1] },
-    { z: 94.0, h: 1.56, tint: [0.64, 0.68, 0.74, 1] }
+    { z: 90.8, h: 0.52, yTop: 3.92, tint: [0.76, 0.80, 0.84, 1] },
+    { z: 92.4, h: 1.04, yTop: 4.44, tint: [0.70, 0.74, 0.80, 1] },
+    { z: 94.0, h: 1.56, yTop: 4.96, tint: [0.64, 0.68, 0.74, 1] }
   ];
   var northSegs = [[-24.2, -17.2], [-14.8, -1.2], [1.2, 14.8], [17.2, 24.2]];
   for (var nti = 0; nti < northTiers.length; nti++) {
@@ -2116,8 +2167,12 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
       dm('box', 'standConcrete', nMid, nyc, nt.z, 0, 0, 0, nLen, nt.h, 1.5, { tint: nt.tint });
     }
     for (var nvi2 = -16; nvi2 <= 16; nvi2 += 16) {
-      dm('box', 'white', nvi2, 3.42, nt.z, 0, 0, 0, 2.2, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+      dm('box', 'standConcrete', nvi2, nyc, nt.z, 0, 0, 0, 2.2, nt.h, 1.5, { tint: [0.70, 0.75, 0.82, 1] });
+      dm('box', 'white', nvi2, nt.yTop + 0.02, nt.z - 0.68, 0, 0, 0, 2.1, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
     }
+  }
+  for (var nvi3 = -16; nvi3 <= 16; nvi3 += 16) {
+    dm('box', 'standConcrete', nvi3, 3.79, 95.3, 0, 0, 0, 2.2, 0.78, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
   }
   var northRowZs = [{ z: 89.2, y: 3.40 }, { z: 90.8, y: 3.92 }, { z: 92.4, y: 4.44 }, { z: 94.0, y: 4.96 }];
   for (var nri = 0; nri < northRowZs.length; nri++) {
@@ -2125,14 +2180,17 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     dm('box', 'white', 0.0, nrInfo.y + 0.06, nrInfo.z + 0.02, 0, 0, 0, 48.0, 0.06, 0.10, { tint: [0.18, 0.22, 0.28, 1] });
   }
 
-  // Vẽ toàn bộ 520+ Ghế Bucket 3D cong trên 4 mặt Khán Đài từ nguồn sự thật duy nhất (behind-camera culling + <= 24m giữ 60fps!)
+  // Vẽ toàn bộ 520+ Ghế Bucket 3D cong trên 4 mặt Khán Đài từ nguồn sự thật duy nhất (behind-camera culling + <= 16m trên khán đài giữ 60fps!)
   var standSeatsRender = st.standSeats || buildStadiumStandSeatsData().allSeats;
-  for (var ssi = 0; ssi < standSeatsRender.length; ssi++) {
-    var sObj = standSeatsRender[ssi];
-    var sdx = sObj.x - cam.pos.x, sdz = sObj.z - cam.pos.z;
-    if (sdx * cam.F.x + sdz * cam.F.z < -1.8) continue;
-    if (sdx * sdx + sdz * sdz > 576.0) continue;
-    drawFifaSeatUnitWebgl(wgl, sObj.x, sObj.y, sObj.z, sObj.seatCol, sObj.isVip, sObj.rotY);
+  var maxSeatDistSq = pigOnUpperStand ? 256.0 : 576.0;
+  if (!pigDeepInTunnel) {
+    for (var ssi = 0; ssi < standSeatsRender.length; ssi++) {
+      var sObj = standSeatsRender[ssi];
+      var sdx = sObj.x - cam.pos.x, sdz = sObj.z - cam.pos.z;
+      if (sdx * cam.F.x + sdz * cam.F.z < -1.8) continue;
+      if (sdx * sdx + sdz * sdz > 576.0 || sdx * sdx + sdz * sdz > maxSeatDistSq) continue;
+      drawFifaSeatUnitWebgl(wgl, sObj.x, sObj.y, sObj.z, sObj.seatCol, sObj.isVip, sObj.rotY);
+    }
   }
 
   // 5) Lan can kính bảo vệ 4 mặt Khán Đài nhìn thẳng xuống sân 11v11
@@ -2279,12 +2337,14 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   if (typeof drawHumanBillboardWebgl === 'function') {
     for (var hi = 0; hi < st.npcs.length; hi++) {
       var h = st.npcs[hi];
+      if (pigDeepInTunnel && (h.role === 'vn_fan' || h.y >= 0.7)) continue;
+      if (pigOnUpperStand && h.y < 0.7) continue;
       var hdx = h.x - cam.pos.x, hdz = h.z - cam.pos.z;
       if (hdx * cam.F.x + hdz * cam.F.z < -2.0) continue;
       var distSq = hdx * hdx + hdz * hdz;
-      var maxDistSq = h.role === 'vn_fan' ? 1936.0 : 4624.0;
+      var maxDistSq = h.role === 'vn_fan' ? 676.0 : 4624.0;
       if (distSq > maxDistSq) continue;
-      h.skipShadow = distSq > 576.0;
+      h.skipShadow = distSq > 196.0;
       drawHumanBillboardWebgl(wgl, cam, h, st.t);
     }
   }

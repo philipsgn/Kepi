@@ -12580,4 +12580,96 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 234 Passed: Weighted Dijkstra NavMesh + Multi-Portal + Grid A* QĐ 303 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 234 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (234/234)!');
+// ---------------------------------------------------------------------------
+// Test 235: QĐ 304 — Stadium Tier-Matched Aisle Steps, Seat/Fan Collision & Cross-Pitch Culling + Pagoda Zero-Trap Audit
+// ---------------------------------------------------------------------------
+{
+  const extractRaw235 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode235 = extractRaw235(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const wglCode235 = extractRaw235(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8'));
+  const navCode235 = extractRaw235(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stadArt235 = extractRaw235(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8'));
+  const stadCode235 = extractRaw235(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8'));
+  const pagCode235 = extractRaw235(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pagoda', 'pagodaTps3dScene.ts'), 'utf8'));
+
+  // 1) Stadium: aisle step elevation matches row tiers, occupied chair pushes pig out, climbing up never sinks into concrete, & cross-pitch draw calls reduced
+  const stadCheck235 = new Function(tpsCode235 + '\n' + wglCode235 + '\n' + navCode235 + '\n' + stadArt235 + '\n' + stadCode235 + `
+    var st = createStadiumTpsState();
+    var aisle16Top = getStadiumTierY(-16.0, 30.6);
+    var aisle5Mid = getStadiumTierY(-5.0, 32.8);
+    // Occupied seat collision test
+    var occSeat = st.standSeats.find(function(s) { return s.stand === 'south' && s.occupied; });
+    var clOcc = clampStadiumWalkPos(st, occSeat.x, occSeat.z, occSeat.y);
+    // Climb up step height speed test (no concrete sink)
+    st.pig.x = -5.0; st.pig.y = 3.4; st.pig.z = 35.0;
+    stepStadiumTps(st, 0.05);
+    var stepUpY = st.pig.y;
+
+    // Cross-pitch WebGL draw count test from South Stand
+    var noop = function(){};
+    globalThis.document = { createElement: function() { return { width: 64, height: 64, getContext: function(){ return { fillRect:noop, strokeRect:noop, clearRect:noop, beginPath:noop, moveTo:noop, lineTo:noop, arc:noop, fill:noop, stroke:noop, fillText:noop, save:noop, restore:noop, clip:noop, translate:noop, rotate:noop, scale:noop, drawImage:noop, createLinearGradient:function(){return{addColorStop:noop}}, measureText:function(){return{width:20}}, createImageData:function(w,h){return{data:new Uint8ClampedArray(w*h*4)}}, putImageData:noop }; } }; } };
+    var totalDraws = 0;
+    var mockWgl = {
+      tex: {}, meshes: {},
+      createTexture: function(k) { this.tex[k] = true; return k; },
+      createCanvasTexture: function(k) { this.tex[k] = true; return k; },
+      registerTexture: function(k) { this.tex[k] = true; return k; },
+      registerTextureCanvas: function(k) { this.tex[k] = true; return k; },
+      registerTexturePixels: function(k) { this.tex[k] = true; return k; },
+      hasTexture: function(k) { return !!this.tex[k]; },
+      registerMesh: function(k) { this.meshes[k] = true; },
+      hasMesh: function(k) { return !!this.meshes[k]; },
+      beginFrame: function() {}, setBlend: function() {},
+      drawMesh: function() { totalDraws++; }
+    };
+    var cam = createTpsCamera({ yaw: 0, pitch: -0.24, dist: 2.5 });
+    cam.vw = 390; cam.vh = 760; cam.focal = 360;
+    st.pig.x = 0; st.pig.y = 4.96; st.pig.z = 31.16;
+    renderStadiumWebglScene(mockWgl, cam, st, 390, 760);
+    return {
+      aisle16Top: aisle16Top,
+      aisle5Mid: aisle5Mid,
+      occPushedOut: Math.hypot(clOcc.x - occSeat.x, clOcc.z - occSeat.z) >= 0.30,
+      stepUpY: stepUpY,
+      totalDraws: totalDraws,
+      has5Segs: typeof renderStadiumWebglScene === 'function'
+    };
+  `)();
+
+  assert.strictEqual(stadCheck235.aisle16Top, 4.96, 'Stadium -16 aisle at Row 3 must match 4.96m (got ' + stadCheck235.aisle16Top + ')');
+  assert.strictEqual(stadCheck235.aisle5Mid, 4.44, 'Stadium -5 aisle at Row 2 must match 4.44m (got ' + stadCheck235.aisle5Mid + ')');
+  assert.strictEqual(stadCheck235.occPushedOut, true, 'Pig must NEVER clip through occupied Stadium stand chairs/fans');
+  assert.ok(stadCheck235.stepUpY >= 3.82, 'Climbing up Stadium stand tier must raise p.y above 3.82m immediately (got ' + stadCheck235.stepUpY + ')');
+  assert.ok(stadCheck235.totalDraws <= 750, 'Cross-pitch WebGL draw calls from South Stand must stay <= 750 (got ' + stadCheck235.totalDraws + ')');
+
+  // 2) Pagoda: ALL 30 zone-to-zone routes must reach destination cleanly with 0 traps!
+  const pagTraps = new Function(tpsCode235 + '\n' + navCode235 + '\n' + pagCode235 + `
+    var bad = [];
+    var targets = [
+      { name: 'garden', x: 0, y: 0, z: 6 },
+      { name: 'hall_center', x: 0, y: 0.48, z: 20 },
+      { name: 'hall_west_back', x: -8.5, y: 0.48, z: 32 },
+      { name: 'hall_east_back', x: 8.5, y: 0.48, z: 32 },
+      { name: 'bell_tea', x: 11, y: 0.36, z: 10 },
+      { name: 'tam_bao_front', x: 0, y: 0.48, z: 36.5 }
+    ];
+    for (var a = 0; a < targets.length; a++) {
+      for (var b = 0; b < targets.length; b++) {
+        if (a === b) continue;
+        var s = targets[a], t = targets[b];
+        var st = createPagodaTpsState();
+        st.pig.x = s.x; st.pig.y = s.y; st.pig.z = s.z;
+        planPagodaRealtimePath(st, t.x, t.y, t.z, null);
+        for (var i = 0; i < 600; i++) { stepPagodaTps(st, 0.05); if (!st.pig.walking) break; }
+        var dist = Math.hypot(st.pig.x - t.x, st.pig.z - t.z);
+        if (dist > 0.8) bad.push({ from: s.name, to: t.name, dist: dist });
+      }
+    }
+    return bad;
+  `)();
+  assert.strictEqual(pagTraps.length, 0, 'Pagoda must have 0 stuck/trap routes across all 30 zone pairs (got ' + JSON.stringify(pagTraps) + ')');
+
+  console.log('✅ Test 235 Passed: Stadium Tier-Matched Aisle Steps, Seat/Fan Collision & Cross-Pitch Culling + Pagoda Zero-Trap QĐ 304 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 235 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (235/235)!');
