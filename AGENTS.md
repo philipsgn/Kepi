@@ -21,6 +21,7 @@
 * **SAU KHI THỰC THI & KIỂM THỬ (Post-Execution Walkthrough):**
   1. Chạy toàn bộ kiểm thử xác thực: `npx tsc --noEmit` (0 lỗi) và `node run-all-tests.js` (100% pass).
   2. Xuất **Walkthrough Report** minh bạch: Ghi nhận bằng chứng kiểm thử thực tế và kế hoạch tiếp theo.
+  3. **Tự động Commit & `git push` lên `origin/main` ngay sau khi kiểm thử pass 100%** (không cần chờ người dùng nhắc lại, trừ khi người dùng yêu cầu giữ local).
 
 ### 3. QUY TẮC "BÁM SÁT CODE ĐỒ HỌA PROTOTYPE" (STYLE "HEO CON" — PIXEL NEO-BRUTALIST)
 * **Nguồn chân lý đồ họa:** `prototype/Ví Heo Con.html` (CSS + code vẽ canvas JS). Toàn bộ hình ảnh pixel (sprite heo 24×20, mặt heo 16×16, cảnh vườn Việt hóa 176×132, máy trạng thái heo) **PHẢI PORT 1:1** từ code gốc — **CẤM TỰ CHẾ** hình dáng, tọa độ, bảng màu, seed.

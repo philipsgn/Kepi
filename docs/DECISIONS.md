@@ -2078,3 +2078,11 @@
         2. **Tinh Gọn Card Ngoài:** `cardAddress` chỉ hiển thị `place.district` (Phường); `directionBtn` chỉ render icon `Navigation` (bỏ chữ `"Chỉ đường"`).
         3. **Chỉnh Sửa Tên & Địa Chỉ Quán Đồng Bộ GPS (`PiggySpendMapView.tsx`):** Trong Bottom Sheet, thêm `placeNameDraft`, `placeAddressDraft`, gợi ý địa chỉ 0đ `searchAddressSuggestionsAsync` và `geocodeAddressAsync`; khi lưu, chạy song song `Promise.all(targetIds.map(txId => updateTransaction(txId, { location_name, district, lat, lng })))` để đồng bộ `useTransactionStore` (`AsyncStorage`, `useBudgetStore`, `lockScreen`) và cập nhật lại ghim trên `PlaceOsmMapCard`.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 294 (2026-12-02): Inline-Edit Tên Quán & Địa Chỉ Ngay Trên Header Bottom Sheet + Geocode Chuẩn Hóa Việt Nam:**
+    - *Bối cảnh:* Khung form chỉnh sửa riêng trong thân Bottom Sheet chiếm diện tích không cần thiết; người dùng muốn chạm trực tiếp vào Tên quán và Địa chỉ hiện tại trên header để sửa luôn, đồng thời khi sửa địa chỉ/Phường thì GPS ghim trên bản đồ phải dịch chuyển chính xác theo địa chỉ mới.
+    - *Giải pháp kỹ thuật:*
+        1. **Bỏ Khung Form Rời (`PiggySpendMapView.tsx`):** Gỡ bỏ khối `editFieldInput` trong thân Bottom Sheet.
+        2. **Touch-to-Edit Inline Trên `sheetHeader` (`PiggySpendMapView.tsx`):** Thêm `editingField: 'name' | 'address' | null`; chạm `sheetTitle` hoặc `sheetSub` chuyển thành `TextInput` không viền (`inlineTitleInput`, `inlineSubInput`) tại chỗ; khi có thay đổi (`isPlaceEditDirty`) hiện nút pill `Lưu` gọn ngay cạnh nút `X`, kèm gợi ý địa chỉ thả xuống ngay dưới `sheetHeader`.
+        3. **Chuẩn Hóa Geocode Việt Nam (`locationService.ts`):** Bổ sung `normalizeVietnameseAddressQuery` (`P.` → `Phường`, `Q.` → `Quận`, `X.` → `Xã`, `TP.` → `Thành phố`) và fallback geocode phần Phường/Xã sau dấu phẩy trong `geocodeAddressAsync` để GPS luôn cập nhật chính xác theo địa chỉ mới.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/services/locationService.ts`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.

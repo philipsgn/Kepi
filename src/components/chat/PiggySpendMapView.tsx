@@ -537,6 +537,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
     address: string;
   } | null>(null);
   const [savingPlaceEdit, setSavingPlaceEdit] = useState(false);
+  const [editingField, setEditingField] = useState<'name' | 'address' | null>(null);
   const [pinningPlaceId, setPinningPlaceId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -612,6 +613,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
       setPlaceAddressDraft(fullAddr);
       setAddressSuggestions([]);
       setSelectedAddressMeta(null);
+      setEditingField(null);
     },
     [placeNotes]
   );
@@ -703,6 +705,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
 
         setSelectedPlaceId(place.id);
         setAddressSuggestions([]);
+        setEditingField(null);
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
         Alert.alert('Đã cập nhật quán', 'Tên quán, địa chỉ và ghim bản đồ đã được đồng bộ.');
       } finally {
@@ -1013,21 +1016,107 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           <View style={styles.sheetCard}>
             <View style={styles.sheetHeader}>
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={styles.sheetTitle} numberOfLines={1}>
-                  {detailPlace ? getCompactCardTitle(detailPlace) : ''}
-                </Text>
-                {Boolean(detailPlace?.name || detailPlace?.district) && (
-                  <Text style={styles.sheetSub} numberOfLines={2}>
-                    {[detailPlace?.name, detailPlace?.district && !detailPlace?.name?.includes(detailPlace.district) ? detailPlace.district : '']
-                      .filter(Boolean)
-                      .join(', ')}
-                  </Text>
+                {editingField === 'name' ? (
+                  <TextInput
+                    style={styles.inlineTitleInput}
+                    value={placeNameDraft}
+                    onChangeText={setPlaceNameDraft}
+                    placeholder="Nhập tên quán..."
+                    placeholderTextColor="#85735E"
+                    returnKeyType="done"
+                    autoFocus
+                    onSubmitEditing={() => detailPlace && handleSavePlaceEdit(detailPlace)}
+                  />
+                ) : (
+                  <TouchableOpacity activeOpacity={0.7} onPress={() => setEditingField('name')}>
+                    <Text style={styles.sheetTitle} numberOfLines={1}>
+                      {placeNameDraft || (detailPlace ? getCompactCardTitle(detailPlace) : '')}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+
+                {editingField === 'address' ? (
+                  <TextInput
+                    style={styles.inlineSubInput}
+                    value={placeAddressDraft}
+                    onChangeText={(txt) => {
+                      setPlaceAddressDraft(txt);
+                      setSelectedAddressMeta(null);
+                    }}
+                    placeholder="Nhập địa chỉ, phường..."
+                    placeholderTextColor="#85735E"
+                    returnKeyType="done"
+                    autoFocus
+                    onSubmitEditing={() => detailPlace && handleSavePlaceEdit(detailPlace)}
+                  />
+                ) : (
+                  <TouchableOpacity activeOpacity={0.7} onPress={() => setEditingField('address')}>
+                    <Text style={styles.sheetSub} numberOfLines={2}>
+                      {placeAddressDraft || 'Chạm để thêm địa chỉ, phường...'}
+                    </Text>
+                  </TouchableOpacity>
                 )}
               </View>
-              <TouchableOpacity style={styles.sheetCloseBtn} onPress={() => setDetailPlaceId(null)}>
+
+              {detailPlace &&
+                (placeNameDraft.trim() !== getCompactCardTitle(detailPlace).trim() ||
+                  placeAddressDraft.trim() !==
+                    [
+                      detailPlace.name,
+                      detailPlace.district && !detailPlace.name.includes(detailPlace.district)
+                        ? detailPlace.district
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(', ')
+                      .trim()) && (
+                  <TouchableOpacity
+                    style={[styles.inlineSavePill, savingPlaceEdit && { opacity: 0.6 }]}
+                    disabled={savingPlaceEdit}
+                    onPress={() => handleSavePlaceEdit(detailPlace)}
+                  >
+                    <Text style={styles.inlineSavePillText}>
+                      {savingPlaceEdit ? '...' : 'Lưu'}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+
+              <TouchableOpacity
+                style={styles.sheetCloseBtn}
+                onPress={() => {
+                  setEditingField(null);
+                  setDetailPlaceId(null);
+                }}
+              >
                 <X size={18} color="#2B2118" strokeWidth={2.2} />
               </TouchableOpacity>
             </View>
+
+            {addressSuggestions.length > 0 && editingField === 'address' && (
+              <View style={styles.suggestionList}>
+                {addressSuggestions.map((sg) => (
+                  <TouchableOpacity
+                    key={sg.id}
+                    style={styles.suggestionItem}
+                    onPress={() => {
+                      setPlaceAddressDraft(sg.shortAddress);
+                      setSelectedAddressMeta({
+                        lat: sg.lat,
+                        lng: sg.lng,
+                        ward: sg.ward,
+                        address: sg.shortAddress,
+                      });
+                      setAddressSuggestions([]);
+                    }}
+                  >
+                    <MapPin size={12} color="#6E5D4F" strokeWidth={2} />
+                    <Text style={styles.suggestionText} numberOfLines={2}>
+                      {sg.shortAddress}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
 
             {detailPlace && (
               <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 12 }}>
@@ -1045,62 +1134,6 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                   >
                     <MapPin size={15} color="#2B2118" strokeWidth={2.2} />
                     <Text style={styles.sheetActionText}>Chỉ đường</Text>
-                  </TouchableOpacity>
-                </View>
-
-                {/* Chỉnh sửa tên quán & địa chỉ chuẩn GPS */}
-                <View style={styles.noteBox}>
-                  <Text style={styles.sectionLabel}>Tên quán & Địa chỉ (đồng bộ ghim bản đồ)</Text>
-                  <TextInput
-                    style={styles.editFieldInput}
-                    value={placeNameDraft}
-                    onChangeText={setPlaceNameDraft}
-                    placeholder="Tên quán (ví dụ: Cà phê Nhà...)"
-                    placeholderTextColor="#85735E"
-                  />
-                  <TextInput
-                    style={styles.editFieldInput}
-                    value={placeAddressDraft}
-                    onChangeText={(txt) => {
-                      setPlaceAddressDraft(txt);
-                      setSelectedAddressMeta(null);
-                    }}
-                    placeholder="Nhập địa chỉ mới nếu GPS định vị sai..."
-                    placeholderTextColor="#85735E"
-                  />
-                  {addressSuggestions.length > 0 && (
-                    <View style={styles.suggestionList}>
-                      {addressSuggestions.map((sg) => (
-                        <TouchableOpacity
-                          key={sg.id}
-                          style={styles.suggestionItem}
-                          onPress={() => {
-                            setPlaceAddressDraft(sg.shortAddress);
-                            setSelectedAddressMeta({
-                              lat: sg.lat,
-                              lng: sg.lng,
-                              ward: sg.ward,
-                              address: sg.shortAddress,
-                            });
-                            setAddressSuggestions([]);
-                          }}
-                        >
-                          <MapPin size={12} color="#6E5D4F" strokeWidth={2} />
-                          <Text style={styles.suggestionText} numberOfLines={2}>
-                            {sg.shortAddress}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  )}
-                  <TouchableOpacity
-                    style={[styles.saveNoteBtn, savingPlaceEdit && { opacity: 0.6 }]}
-                    disabled={savingPlaceEdit}
-                    onPress={() => handleSavePlaceEdit(detailPlace)}
-                  >
-                    <Text style={styles.saveNoteBtnText}>
-                      {savingPlaceEdit ? 'Đang cập nhật GPS...' : 'Lưu thông tin quán'}
-                    </Text>
                   </TouchableOpacity>
                 </View>
 
@@ -1521,17 +1554,40 @@ const styles = StyleSheet.create({
     minHeight: 50,
     textAlignVertical: 'top',
   },
-  editFieldInput: {
+  inlineTitleInput: {
+    fontFamily: 'Baloo2_800ExtraBold',
+    fontWeight: '800',
+    fontSize: 19,
+    color: '#2B2118',
+    paddingVertical: 0,
+    paddingHorizontal: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(43, 33, 24, 0.18)',
+  },
+  inlineSubInput: {
     fontFamily: 'Nunito_700Bold',
     fontWeight: '700',
-    fontSize: 13,
-    color: '#2B2118',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    borderRadius: 12,
+    fontSize: 12.5,
+    color: '#6E5D4F',
+    marginTop: 2,
+    paddingVertical: 1,
+    paddingHorizontal: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(43, 33, 24, 0.16)',
+  },
+  inlineSavePill: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
     borderWidth: 1,
     borderColor: neoTokens.sheetHairlineBorder,
-    backgroundColor: 'rgba(255, 251, 241, 0.72)',
+    backgroundColor: neoTokens.sheetPastelGoldBg,
+  },
+  inlineSavePillText: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '800',
+    fontSize: 12,
+    color: '#2B2118',
   },
   suggestionList: {
     borderRadius: 12,

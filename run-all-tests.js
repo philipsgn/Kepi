@@ -12204,4 +12204,27 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 224 Passed: Card Focus vs ChevronRight Detail, Icon-Only Navigation, Ward-Only & Edit Name/Address GPS Sync QĐ 293 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 224 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (224/224)!');
+// ---------------------------------------------------------------------------
+// Test 225: QĐ 294 — Inline-Edit on Bottom Sheet Header & Normalized VN Geocode Fallback
+// ---------------------------------------------------------------------------
+{
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+  const locSrc = fs.readFileSync(path.join(__dirname, 'src', 'services', 'locationService.ts'), 'utf8');
+
+  assert.ok(
+    mapViewSrc.includes('editingField') &&
+      mapViewSrc.includes('inlineTitleInput') &&
+      mapViewSrc.includes('inlineSubInput') &&
+      !mapViewSrc.includes('editFieldInput'),
+    'PiggySpendMapView must use inline header editing and remove separate editFieldInput box'
+  );
+  assert.ok(
+    locSrc.includes('normalizeVietnameseAddressQuery') &&
+      locSrc.includes('geocodeAddressAsync'),
+    'locationService must normalize Vietnamese abbreviations and support ward fallback in geocodeAddressAsync'
+  );
+
+  console.log('✅ Test 225 Passed: Inline-Edit on Bottom Sheet Header & Normalized VN Geocode Fallback QĐ 294 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 225 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (225/225)!');

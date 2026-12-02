@@ -521,9 +521,40 @@ export async function searchAddressSuggestionsAsync(
 }
 
 /**
+ * Chuẩn hóa viết tắt địa chỉ Việt Nam trước khi tìm kiếm Nominatim (P. -> Phường, Q. -> Quận...).
+ */
+export function normalizeVietnameseAddressQuery(raw: string): string {
+  return (raw || '')
+    .trim()
+    .replace(/(^|[,\s])p\.\s*/gi, '$1Phường ')
+    .replace(/(^|[,\s])q\.\s*/gi, '$1Quận ')
+    .replace(/(^|[,\s])x\.\s*/gi, '$1Xã ')
+    .replace(/(^|[,\s])tp\.\s*/gi, '$1Thành phố ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
  * Forward Geocoding 0đ: chuyển địa chỉ/tên đường người dùng nhập thành tọa độ (lat, lng) để ghim lên bản đồ.
  */
 export async function geocodeAddressAsync(address: string): Promise<AddressSuggestion | null> {
-  const results = await searchAddressSuggestionsAsync(address, 1);
-  return results.length > 0 ? results[0] : null;
+  const normalized = normalizeVietnameseAddressQuery(address);
+  if (!normalized) return null;
+
+  const direct = await searchAddressSuggestionsAsync(normalized, 1);
+  if (direct.length > 0) return direct[0];
+
+  // Fallback theo phần Phường/Xã/Quận sau dấu phẩy nếu số nhà/tên đường quá chi tiết
+  const parts = normalized
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  for (let i = 1; i < parts.length; i++) {
+    const subQuery = parts.slice(i).join(', ');
+    if (subQuery.length >= 3) {
+      const subRes = await searchAddressSuggestionsAsync(subQuery, 1);
+      if (subRes.length > 0) return subRes[0];
+    }
+  }
+  return null;
 }
