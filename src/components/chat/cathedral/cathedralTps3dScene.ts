@@ -346,71 +346,31 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
     }
   }
 
-  // Chèn điểm rẽ lối đi giữa trên mọi đoạn đường (tránh va vào 2 dãy ghế gỗ hoặc Bàn Thờ khi đi thẳng)
-  if (p.waypoints && p.waypoints.length > 0) {
+  // Dùng A* lưới 0.40m + String-Pulling chuẩn NavMesh cho từng chặng cùng cao độ (xóa hoàn toàn đường vòng thủ công 1.85x)
+  if (p.waypoints && p.waypoints.length > 0 && typeof findGridFloorPath === 'function') {
     var refined = [];
     var prevPt = { x: p.x, y: p.y || 0, z: p.z };
-    function segHitsCathBox(ax, az, bx, bz, x1, z1, x2, z2) {
-      var t0 = 0, t1 = 1, dx = bx - ax, dz = bz - az;
-      var ps = [-dx, dx, -dz, dz], qs = [ax - x1, x2 - ax, az - z1, z2 - az];
-      for (var ii = 0; ii < 4; ii++) {
-        if (Math.abs(ps[ii]) < 1e-6) { if (qs[ii] < 0) return false; }
-        else {
-          var r = qs[ii] / ps[ii];
-          if (ps[ii] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
-          else { if (r < t0) return false; if (r < t1) t1 = r; }
-        }
-      }
-      return t0 < t1;
-    }
+    var allObs = CATHEDRAL_NAV_GRAPH.navBoxes || [];
     for (var wi = 0; wi < p.waypoints.length; wi++) {
       var curPt = p.waypoints[wi];
-      if ((prevPt.y || 0) < 0.25 && (curPt.y || 0) < 0.25) {
-        var hitsLPew = segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z, -4.45, 2.8, -1.15, 10.1);
-        var hitsRPew = segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z,  1.15, 2.8,  4.45, 10.1);
-        if (hitsLPew || hitsRPew) {
-          var midExitZ = (curPt.z > 9.9 || prevPt.z > 9.9) ? 10.55 : 2.45;
-          if (Math.abs(prevPt.x) < 1.35) {
-            refined.push({ x: 0, y: 0, z: curPt.z > 9.9 ? 10.55 : (curPt.z < 3.0 ? 2.45 : curPt.z) });
-          } else {
-            refined.push({ x: prevPt.x, y: 0, z: midExitZ });
-            refined.push({ x: 0, y: 0, z: midExitZ });
-          }
+      var py0 = prevPt.y || 0, cy0 = curPt.y || 0;
+      if (Math.abs(py0 - cy0) < 0.22 && (py0 < 0.25 || (py0 >= 0.3 && py0 <= 0.6) || py0 >= 3.8)) {
+        var bnd = py0 < 0.25
+          ? { minX: -5.65, maxX: 5.65, minZ: 0.45, maxZ: 14.55 }
+          : (py0 <= 0.6
+              ? { minX: -5.15, maxX: 5.15, minZ: 15.1, maxZ: 24.0 }
+              : { minX: -14.8, maxX: -7.6, minZ: 4.35, maxZ: 14.45 });
+        var floorObs = [];
+        for (var obi = 0; obi < allObs.length; obi++) {
+          var ob = allObs[obi];
+          if (py0 < ob.minY - 0.1 || py0 > ob.maxY + 0.1) continue;
+          floorObs.push(ob);
         }
+        var segC = findGridFloorPath(bnd, floorObs, prevPt, curPt, cy0, 0.22, 0.40);
+        for (var sci = 0; sci < segC.length; sci++) refined.push(segC[sci]);
+      } else {
+        refined.push(curPt);
       }
-      if ((prevPt.y || 0) >= 0.3 && (prevPt.y || 0) <= 0.6 && (curPt.y || 0) >= 0.3 && (curPt.y || 0) <= 0.6) {
-        if (segHitsCathBox(prevPt.x, prevPt.z, curPt.x, curPt.z, -2.15, 19.7, 2.15, 21.6)) {
-          refined.push({ x: prevPt.x >= 0 ? 2.45 : -2.45, y: 0.45, z: 20.65 });
-        }
-      }
-      // Né vật cản nhỏ cùng mặt phẳng (Chậu nước phép, Giá nến, Tượng Đức Mẹ, Chuông đồng)
-      if (Math.abs((prevPt.y || 0) - (curPt.y || 0)) < 0.22 && CATHEDRAL_NAV_GRAPH.navBoxes) {
-        var rFrom = refined.length ? refined[refined.length - 1] : prevPt;
-        var smallObs = CATHEDRAL_NAV_GRAPH.navBoxes;
-        for (var cbi = 0; cbi < smallObs.length; cbi++) {
-          var cb = smallObs[cbi];
-          if ((rFrom.y || 0) < cb.minY || (rFrom.y || 0) > cb.maxY) continue;
-          if (segHitsCathBox(rFrom.x, rFrom.z, curPt.x, curPt.z, cb.x1 - 0.30, cb.z1 - 0.30, cb.x2 + 0.30, cb.z2 + 0.30)) {
-            var candsC = [
-              { x: cb.x1 - 0.44, z: cb.z1 - 0.44 },
-              { x: cb.x2 + 0.44, z: cb.z1 - 0.44 },
-              { x: cb.x1 - 0.44, z: cb.z2 + 0.44 },
-              { x: cb.x2 + 0.44, z: cb.z2 + 0.44 }
-            ];
-            var bestC = null, bestSc = 99999;
-            for (var cci = 0; cci < candsC.length; cci++) {
-              var cc = candsC[cci];
-              var clc = clampCathedralWalkPos(st, cc.x, cc.z, rFrom.y || 0);
-              if (Math.hypot(clc.x - cc.x, clc.z - cc.z) > 0.08) continue;
-              if (segHitsCathBox(rFrom.x, rFrom.z, cc.x, cc.z, cb.x1 - 0.24, cb.z1 - 0.24, cb.x2 + 0.24, cb.z2 + 0.24)) continue;
-              var scC = Math.hypot(cc.x - rFrom.x, cc.z - rFrom.z) + Math.hypot(curPt.x - cc.x, curPt.z - cc.z);
-              if (scC < bestSc) { bestSc = scC; bestC = cc; }
-            }
-            if (bestC) refined.push({ x: bestC.x, y: rFrom.y || 0, z: bestC.z });
-          }
-        }
-      }
-      refined.push(curPt);
       prevPt = curPt;
     }
     p.waypoints = refined;

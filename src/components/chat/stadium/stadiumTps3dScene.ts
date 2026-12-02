@@ -109,11 +109,21 @@ var STADIUM_NAV_GRAPH = {
     },
     {
       from: 'player_tunnel', to: 'home_locker',
+      portals: [
+        [{ x: -1.6, y: 0.0, z: 28.0 }, { x: -3.2, y: 0.0, z: 28.0 }],
+        [{ x: -1.6, y: 0.0, z: 30.0 }, { x: -3.2, y: 0.0, z: 30.0 }],
+        [{ x: -1.6, y: 0.0, z: 32.0 }, { x: -3.2, y: 0.0, z: 32.0 }]
+      ],
       waypointsForward: [{ x: -3.2, y: 0.0, z: 30.0 }],
       waypointsBackward: [{ x: -1.6, y: 0.0, z: 30.0 }]
     },
     {
       from: 'player_tunnel', to: 'away_locker',
+      portals: [
+        [{ x: 1.6, y: 0.0, z: 28.0 }, { x: 3.2, y: 0.0, z: 28.0 }],
+        [{ x: 1.6, y: 0.0, z: 30.0 }, { x: 3.2, y: 0.0, z: 30.0 }],
+        [{ x: 1.6, y: 0.0, z: 32.0 }, { x: 3.2, y: 0.0, z: 32.0 }]
+      ],
       waypointsForward: [{ x: 3.2, y: 0.0, z: 30.0 }],
       waypointsBackward: [{ x: 1.6, y: 0.0, z: 30.0 }]
     },
@@ -865,30 +875,40 @@ function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
     return;
   }
 
-  // Khác hàng ghế trên CÙNG 1 khán đài & dùng chung 1 cầu thang lối đi vàng -> bước thẳng dọc cầu thang đó tới hàng đích (0% xuống hành lang rồi leo lại!)
+  // Khác hàng ghế trên CÙNG 1 khán đài: nếu dùng chung 1 cầu thang HOẶC đang đứng trên cầu thang vàng / lệch <= 1 hàng, đi thẳng qua khe chân hàng đích (0% quay ngược xuống hành lang z=27.4!)
   if (fromBand && fromBand === toBand) {
     var exSameA = getStandNearestAisle(fromBand, (fromBand === 'south' || fromBand === 'north') ? fromX : fromZ);
     var inSameA = getStandNearestAisle(toBand, (toBand === 'south' || toBand === 'north') ? toX : toZ);
-    if (exSameA === inSameA) {
+    var onAisleAlready = (fromBand === 'south' || fromBand === 'north')
+      ? (Math.abs(fromX - exSameA) < 0.95)
+      : (Math.abs(fromZ - exSameA) < 0.95);
+    var closeRow = (fromBand === 'south' || fromBand === 'north')
+      ? (Math.abs(fromZ - toZ) <= 2.35)
+      : (Math.abs(fromX - toX) <= 1.85);
+    if (exSameA === inSameA || onAisleAlready || closeRow) {
       if (fromBand === 'south' || fromBand === 'north') {
         var fLegZ = getStandRowLegLane(fromBand, fromZ);
         var tLegZ = getStandRowLegLane(toBand, toZ);
-        if (Math.abs(fromX - exSameA) > 0.4) {
+        if (!onAisleAlready && Math.abs(fromZ - tLegZ) > 0.55) {
           pushWpClean({ x: fromX,   y: fromY,   z: fLegZ });
           pushWpClean({ x: exSameA, y: fromY,   z: fLegZ });
         }
-        pushWpClean({ x: exSameA, y: targetY, z: tLegZ });
+        if (onAisleAlready || Math.abs(fromZ - tLegZ) > 0.55) {
+          pushWpClean({ x: exSameA, y: targetY, z: tLegZ });
+        }
         if (Math.abs(toX - exSameA) > 0.4) {
           pushWpClean({ x: toX, y: targetY, z: tLegZ });
         }
       } else {
         var fLegX = getStandRowLegLane(fromBand, fromX);
         var tLegX = getStandRowLegLane(toBand, toX);
-        if (Math.abs(fromZ - exSameA) > 0.4) {
+        if (!onAisleAlready && Math.abs(fromX - tLegX) > 0.55) {
           pushWpClean({ x: fLegX, y: fromY,   z: fromZ });
           pushWpClean({ x: fLegX, y: fromY,   z: exSameA });
         }
-        pushWpClean({ x: tLegX, y: targetY, z: exSameA });
+        if (onAisleAlready || Math.abs(fromX - tLegX) > 0.55) {
+          pushWpClean({ x: tLegX, y: targetY, z: exSameA });
+        }
         if (Math.abs(toZ - exSameA) > 0.4) {
           pushWpClean({ x: tLegX, y: targetY, z: toZ });
         }

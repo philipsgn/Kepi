@@ -12497,4 +12497,87 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 233 Passed: Stadium Stand Leg-Lane Snap & Anti-Oscillation Waypoints QĐ 302 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 233 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (233/233)!');
+// ---------------------------------------------------------------------------
+// Test 234: QĐ 303 — Weighted Dijkstra NavMesh + Multi-Portal + Grid A* (Stadium, Pagoda, Cathedral)
+// ---------------------------------------------------------------------------
+{
+  const extractRaw234 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`/); return m ? m[1] : src; };
+  const tpsCode234 = extractRaw234(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const navCode234 = extractRaw234(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stadCode234 = extractRaw234(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8'));
+  const pagCode234 = extractRaw234(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pagoda', 'pagodaTps3dScene.ts'), 'utf8'));
+  const cathCode234 = extractRaw234(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cathedral', 'cathedralTps3dScene.ts'), 'utf8'));
+
+  // 1) Weighted Dijkstra must prefer shorter-distance 3-hop path (6m) over longer 2-hop path (40m)
+  const dijkRes = new Function(navCode234 + `
+    var g = {
+      allowOpenShortcut: false,
+      zones: [
+        { id: 'A', minX: -2, maxX: 2, minZ: 0, maxZ: 4, floorY: 0 },
+        { id: 'B', minX: 18, maxX: 22, minZ: 0, maxZ: 4, floorY: 0 },
+        { id: 'C', minX: -2, maxX: 2, minZ: 4, maxZ: 8, floorY: 0 },
+        { id: 'D', minX: -2, maxX: 2, minZ: 8, maxZ: 12, floorY: 0 }
+      ],
+      edges: [
+        { from: 'A', to: 'B', waypointsForward: [{ x: 20, y: 0, z: 2 }], waypointsBackward: [{ x: 0, y: 0, z: 2 }] },
+        { from: 'B', to: 'D', waypointsForward: [{ x: 20, y: 0, z: 10 }], waypointsBackward: [{ x: 0, y: 0, z: 10 }] },
+        { from: 'A', to: 'C', waypointsForward: [{ x: 0, y: 0, z: 4.5 }], waypointsBackward: [{ x: 0, y: 0, z: 3.5 }] },
+        { from: 'C', to: 'D', waypointsForward: [{ x: 0, y: 0, z: 8.5 }], waypointsBackward: [{ x: 0, y: 0, z: 7.5 }] }
+      ]
+    };
+    var st = { pig: { x: 0, y: 0, z: 1, seated: false, eating: false } };
+    planNavGraphRealtimePath(g, st, 0, 0, 10, null);
+    return st.pig.waypoints.map(function(w) { return w.x; });
+  `)();
+  assert.ok(dijkRes.every((x) => Math.abs(x) < 5), 'Weighted Dijkstra must choose 10m path over 40m 2-hop path (got x=' + JSON.stringify(dijkRes) + ')');
+
+  // 2) Stadium: aisle (-5, 30.5) -> (2, 31.16) must NOT descend to z=27.4 & corner south->west must not detour to x=-32.6
+  const stadOpt = new Function(tpsCode234 + '\n' + navCode234 + '\n' + stadCode234 + `
+    var st = createStadiumTpsState();
+    st.pig.x = -5; st.pig.y = 3.4; st.pig.z = 30.5;
+    planStadiumRealtimePath(st, 2, 4.96, 31.16, { targetKind: 'floor' });
+    var minZ1 = Math.min.apply(null, st.pig.waypoints.map(function(w){ return w.z; }));
+
+    st.pig.x = -15; st.pig.y = 3.4; st.pig.z = 27.4;
+    planStadiumRealtimePath(st, -33, 3.4, 45, { targetKind: 'floor' });
+    var len2 = 0, cx = -15, cz = 27.4;
+    for (var i = 0; i < st.pig.waypoints.length; i++) {
+      len2 += Math.hypot(st.pig.waypoints[i].x - cx, st.pig.waypoints[i].z - cz);
+      cx = st.pig.waypoints[i].x; cz = st.pig.waypoints[i].z;
+    }
+    return { minZ1: minZ1, ratio2: len2 / Math.hypot(-33 - (-15), 45 - 27.4) };
+  `)();
+  assert.ok(stadOpt.minZ1 >= 30.0, 'Stadium stand aisle->row must go directly without descending to z=27.4 (got minZ=' + stadOpt.minZ1 + ')');
+  assert.ok(stadOpt.ratio2 <= 1.42, 'Stadium south->west corner must route cleanly around 90-deg corner bank with ratio <= 1.42 (got ' + stadOpt.ratio2.toFixed(2) + ')');
+
+  // 3) Pagoda & Cathedral: zero 6.7x / 1.85x detours on same-floor moves
+  const pagRatio = new Function(tpsCode234 + '\n' + navCode234 + '\n' + pagCode234 + `
+    var st = createPagodaTpsState();
+    st.pig.x = 0; st.pig.y = 0; st.pig.z = 4;
+    planPagodaRealtimePath(st, -4, 0, 4, null);
+    var len = 0, cx = 0, cz = 4;
+    for (var i = 0; i < st.pig.waypoints.length; i++) {
+      len += Math.hypot(st.pig.waypoints[i].x - cx, st.pig.waypoints[i].z - cz);
+      cx = st.pig.waypoints[i].x; cz = st.pig.waypoints[i].z;
+    }
+    return len / 4.0;
+  `)();
+  assert.ok(pagRatio <= 1.45, 'Pagoda (0,4)->(-4,4) must use Grid A* instead of 6.7x box-loop detour (got ' + pagRatio.toFixed(2) + 'x)');
+
+  const cathRatio = new Function(tpsCode234 + '\n' + navCode234 + '\n' + cathCode234 + `
+    var st = createCathedralTpsState();
+    st.pig.x = -4; st.pig.y = 0; st.pig.z = 4;
+    planCathedralRealtimePath(st, -4, 0, 12, null);
+    var len = 0, cx = -4, cz = 4;
+    for (var i = 0; i < st.pig.waypoints.length; i++) {
+      len += Math.hypot(st.pig.waypoints[i].x - cx, st.pig.waypoints[i].z - cz);
+      cx = st.pig.waypoints[i].x; cz = st.pig.waypoints[i].z;
+    }
+    return len / 8.0;
+  `)();
+  assert.ok(cathRatio <= 1.20, 'Cathedral (-4,4)->(-4,12) must walk straight along side aisle (got ' + cathRatio.toFixed(2) + 'x)');
+
+  console.log('✅ Test 234 Passed: Weighted Dijkstra NavMesh + Multi-Portal + Grid A* QĐ 303 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 234 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (234/234)!');

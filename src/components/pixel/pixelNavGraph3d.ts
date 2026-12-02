@@ -268,45 +268,68 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
     isDirectFloorPathClear(graph, p.x, p.y || 0, p.z, tx, targetFloorY, tz);
 
   if (!directClear && srcZone && destZone && srcZone.id !== destZone.id && graph.edges) {
-    // BFS ngắn nhất tìm chuỗi cổng/cầu thang vật lý nối liền giữa srcZone và destZone
-    var queue = [[srcZone.id]];
-    var visited = {};
-    visited[srcZone.id] = true;
-    var foundChain = null;
-    while (queue.length > 0) {
-      var chain = queue.shift();
-      var curId = chain[chain.length - 1];
-      if (curId === destZone.id) { foundChain = chain; break; }
+    // Weighted Dijkstra (chuẩn Recast/Detour) tìm chuỗi cổng/cầu thang có tổng quãng đường thực (m) ngắn nhất
+    var zoneById = {};
+    for (var zmi = 0; zmi < graph.zones.length; zmi++) zoneById[graph.zones[zmi].id] = graph.zones[zmi];
+    var distCost = {};
+    var prevNode = {};
+    var prevEdgeWps = {};
+    var anchorPt = {};
+    var settled = {};
+    distCost[srcZone.id] = 0;
+    anchorPt[srcZone.id] = { x: p.x, y: p.y || 0, z: p.z };
+    var pq = [srcZone.id];
+    while (pq.length > 0) {
+      var bestIdx = 0;
+      for (var qi = 1; qi < pq.length; qi++) {
+        if ((distCost[pq[qi]] || 999999) < (distCost[pq[bestIdx]] || 999999)) bestIdx = qi;
+      }
+      var curId = pq.splice(bestIdx, 1)[0];
+      if (settled[curId]) continue;
+      settled[curId] = true;
+      if (curId === destZone.id) break;
+      var curAnc = anchorPt[curId] || { x: p.x, y: p.y || 0, z: p.z };
+      var baseD = distCost[curId] || 0;
       for (var ei = 0; ei < graph.edges.length; ei++) {
         var ed = graph.edges[ei];
         var nextId = ed.from === curId ? ed.to : (ed.to === curId ? ed.from : null);
-        if (nextId && !visited[nextId]) {
-          visited[nextId] = true;
-          queue.push(chain.concat([nextId]));
+        if (!nextId || settled[nextId]) continue;
+        var isRev = !(ed.from === curId && ed.to === nextId);
+        var nextZn = zoneById[nextId];
+        var toX = (nextId === destZone.id || !nextZn) ? tx : Math.max(nextZn.minX + 0.34, Math.min(nextZn.maxX - 0.34, tx));
+        var toZ = (nextId === destZone.id || !nextZn) ? tz : Math.max(nextZn.minZ + 0.34, Math.min(nextZn.maxZ - 0.34, tz));
+        var chosenCand = pickEdgePortalWaypoints(ed, isRev, curAnc.x, curAnc.z, toX, toZ);
+        var segCost = 0, lx = curAnc.x, ly = curAnc.y || 0, lz = curAnc.z;
+        for (var ci = 0; ci < chosenCand.length; ci++) {
+          var cwPt = chosenCand[ci];
+          segCost += Math.hypot(cwPt.x - lx, (cwPt.y || 0) - ly, cwPt.z - lz);
+          lx = cwPt.x; ly = cwPt.y || 0; lz = cwPt.z;
+        }
+        if (nextId === destZone.id) {
+          segCost += Math.hypot(tx - lx, (targetFloorY || 0) - ly, tz - lz);
+        }
+        var alt = baseD + segCost;
+        if (typeof distCost[nextId] !== 'number' || alt < distCost[nextId]) {
+          distCost[nextId] = alt;
+          prevNode[nextId] = curId;
+          prevEdgeWps[nextId] = chosenCand;
+          anchorPt[nextId] = { x: lx, y: ly, z: lz };
+          pq.push(nextId);
         }
       }
     }
-    if (foundChain && foundChain.length > 1) {
-      var curAnchorX = p.x, curAnchorZ = p.z;
-      for (var k = 0; k < foundChain.length - 1; k++) {
-        var aId = foundChain[k], bId = foundChain[k + 1];
-        var segToX = (k === foundChain.length - 2) ? tx : curAnchorX;
-        var segToZ = (k === foundChain.length - 2) ? tz : curAnchorZ;
-        if (k < foundChain.length - 2) {
-          var nextZn = findNavZoneAt(graph, tx, tz, targetFloorY, foundChain[k + 2]);
-          if (nextZn) { segToX = (nextZn.minX + nextZn.maxX) * 0.5; segToZ = (nextZn.minZ + nextZn.maxZ) * 0.5; }
-        }
-        for (var e2 = 0; e2 < graph.edges.length; e2++) {
-          var edge = graph.edges[e2];
-          var matched = (edge.from === aId && edge.to === bId) || (edge.to === aId && edge.from === bId);
-          if (!matched) continue;
-          var isRev = !(edge.from === aId && edge.to === bId);
-          var chosen = pickEdgePortalWaypoints(edge, isRev, curAnchorX, curAnchorZ, segToX, segToZ);
-          for (var cw = 0; cw < chosen.length; cw++) {
-            wps.push(chosen[cw]);
-            curAnchorX = chosen[cw].x; curAnchorZ = chosen[cw].z;
-          }
-          break;
+    if (prevNode[destZone.id]) {
+      var revChain = [];
+      var traceId = destZone.id;
+      while (traceId && traceId !== srcZone.id) {
+        revChain.push(traceId);
+        traceId = prevNode[traceId];
+      }
+      revChain.reverse();
+      for (var rci = 0; rci < revChain.length; rci++) {
+        var edgeChosen = prevEdgeWps[revChain[rci]] || [];
+        for (var ecw = 0; ecw < edgeChosen.length; ecw++) {
+          wps.push(edgeChosen[ecw]);
         }
       }
     }
@@ -314,15 +337,16 @@ function planNavGraphRealtimePath(graph, st, tx, targetFloorY, tz, extraOpts) {
 
   wps.push({ x: tx, y: targetFloorY, z: tz });
 
-  // Cắt tỉa waypoint thừa / quay ngược thụt lùi trên cùng mặt sàn thông thoáng (giữ nguyên mốc dẫn tới cầu thang khi đổi tầng)
-  if (graph.allowOpenShortcut !== false && wps.length >= 2 && Math.abs((p.y || 0) - targetFloorY) < 0.25) {
+  // String-Pulling / Funnel Pruning trên mọi chặng cùng cao độ (kể cả khi đi nhiều tầng, tự cắt đường thẳng qua portal)
+  if (graph.allowOpenShortcut !== false && wps.length >= 2) {
     var pruned = [];
     var anchor = { x: p.x, y: p.y || 0, z: p.z };
     var idx = 0;
     while (idx < wps.length) {
       var farIdx = idx;
       for (var j = wps.length - 1; j > idx; j--) {
-        if (isDirectFloorPathClear(graph, anchor.x, anchor.y, anchor.z, wps[j].x, wps[j].y, wps[j].z)) {
+        if (Math.abs((anchor.y || 0) - (wps[j].y || 0)) < 0.25 &&
+            isDirectFloorPathClear(graph, anchor.x, anchor.y || 0, anchor.z, wps[j].x, wps[j].y || 0, wps[j].z)) {
           farIdx = j;
           break;
         }

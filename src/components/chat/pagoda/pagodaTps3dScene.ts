@@ -374,6 +374,30 @@ function segHitsPagodaBox(ax, az, bx, bz, b, pad) {
 }
 
 function insertPagodaObstacleDetours(startX, startZ, wps) {
+  if (typeof findGridFloorPath === 'function') {
+    var gridOut = [];
+    var cur = { x: startX, y: 0, z: startZ };
+    for (var wi = 0; wi < wps.length; wi++) {
+      var wp = wps[wi];
+      var fy = typeof wp.y === 'number' ? wp.y : 0;
+      if (fy < 0.25) {
+        var bounds = (cur.z <= 14.8 && wp.z <= 14.8)
+          ? ((cur.x <= 6.2 && wp.x <= 6.2)
+              ? { minX: -10.1, maxX: 5.9, minZ: 0.7, maxZ: 14.5 }
+              : { minX: -10.1, maxX: 16.4, minZ: 0.7, maxZ: 14.5 })
+          : { minX: -10.1, maxX: 16.4, minZ: 0.7, maxZ: 43.8 };
+        var seg = findGridFloorPath(bounds, PAGODA_OBSTACLES, cur, wp, fy, 0.24, 0.40);
+        for (var si = 0; si < seg.length; si++) {
+          var spt = seg[si];
+          gridOut.push({ x: spt.x, y: getPagodaSurfaceY(spt.x, spt.z, fy), z: spt.z });
+        }
+      } else {
+        gridOut.push(wp);
+      }
+      cur = wp;
+    }
+    return gridOut;
+  }
   var out = [];
   var cx = startX, cz = startZ;
   var margin = 0.56;
