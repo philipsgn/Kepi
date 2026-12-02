@@ -1989,6 +1989,14 @@
         2. **Ghim Pin & Quán Tủ ⭐ (`@pigfly_favorite_places_v1`):** Tự động ghim mọi quán có `lat/lng` thật lên bản đồ theo màu danh mục + huy hiệu ⭐ cho Quán Tủ; chạm Pin hoặc chạm thẻ để focus bản đồ, xem địa chỉ/ảnh/tổng chi và mở Chỉ đường 1 chạm; bổ sung chip lọc **`Quán tủ`**. Tuyệt đối giữ **Zero-Hardcode Location** (Luật 5).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
 
+- **Quyết định 290 (2026-12-02): Ẩn Attribution Bản Đồ, Chống Lặp Phường Ngoài Thẻ Quán Quen & Chuẩn Design Art "Airy Minimalist Glass" (Mịn · Trơn · Bay Bổng):**
+    - *Bối cảnh:* Góc bản đồ còn dòng `"Leaflet | © OpenStreetMap"`; ngoài thẻ quán hiển thị cả đường + Phường khiến bị lặp tên Phường ở 2 dòng; Bottom Sheet & thẻ con bên trong còn viền đen `#2B2118` dày `2–3px` tạo cảm giác nặng.
+    - *Giải pháp kỹ thuật:*
+        1. **Ẩn Attribution Bản Đồ (`PlaceOsmMapCard.tsx`):** Đặt `attributionControl: false` + `.leaflet-control-attribution { display: none !important; }`.
+        2. **Chống Lặp Phường Ngoài Thẻ (`PiggySpendMapView.tsx`):** Thêm `getCompactCardTitle(place)` lược bỏ phần `, Phường ...` ở dòng tiêu đề ngoài thẻ; dòng 2 ngoài thẻ **chỉ hiện Phường** (`Phường ... · 13 m`); địa chỉ chi tiết đầy đủ hiển thị khi bấm mở Bottom Sheet.
+        3. **Design Art "Airy Minimalist Glass" (`docs/STYLE_HEOCON.md` §2.2 & `tokens.ts`):** Loại bỏ viền đen dày `2–3px` trên Bottom Sheet & thẻ con; chuyển sang kính mờ nhẹ (`sheetGlassBg`, `sheetInnerCardBg`, `sheetHairlineBorder`, `sheetPastelGoldBg`, `blur(18px) saturate(1.15)`).
+    - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
 - **Quyết định 285 (2026-12-01): Nâng Cấp Toàn Diện Tab Quán Quen (`PiggySpendMapView`) — Bản Đồ Lên Đầu Trang, Bỏ Banner Chợ Cũ, Tìm Kiếm, Bottom Sheet Chi Tiết + Ghi Chú Món Tủ & Ghim Quán Mới Thủ Công:**
     - *Bối cảnh:* Người dùng muốn đưa Bản đồ thật OpenStreetMap lên đầu màn hình `Quán quen`, bỏ banner Chợ Bến Thành 2D cũ cùng dãy chip `Phở bò / Bún bò`, và nâng cấp phần Body & Bottom thành công cụ tra cứu quán tủ thực chiến.
     - *Giải pháp kỹ thuật:*
@@ -2004,6 +2012,14 @@
         2. **Bỏ Hoàn Toàn Card Thừa & Viền Dày:** Gỡ `spotStatusBar`, `heroPassportCard`, `psstamps`, `retroTagBanner` khỏi màn chính; chuẩn hóa bản đồ (`PlaceOsmMapCard.tsx`), bộ lọc (`pillBtn`) và thẻ quán (`placeCard`) sang phong cách **Minimalist Modern** (viền mảnh `1px–1.5px`, 0 bóng cứng, 0 badge lồng nhau).
         3. **Luồng Ảnh Chi Tiêu Bên Dưới Bản Đồ:** `mapTransactionsToSpendPoints` & `buildPlaces` giữ cả các giao dịch có ảnh chụp (`photo_url || thumbnail_url`) dù chưa có tọa độ; thẻ đã gắn vị trí hiện địa chỉ ngắn gọn + nút `Chỉ đường`, thẻ chưa gắn vị trí hiện nút gọn **`+ Vị trí`** để lấy GPS thật + Phường 2026 ghim thẳng lên bản đồ.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 290 (2026-12-02): Ẩn Attribution Bản Đồ, Chống Lặp Phường Ngoài Thẻ Quán Quen & Chuẩn Design Art "Airy Minimalist Glass" (Mịn · Trơn · Bay Bổng):**
+    - *Bối cảnh:* Góc bản đồ còn dòng `"Leaflet | © OpenStreetMap"`; ngoài thẻ quán hiển thị cả đường + Phường khiến bị lặp tên Phường ở 2 dòng; Bottom Sheet & thẻ con bên trong còn viền đen `#2B2118` dày `2–3px` tạo cảm giác nặng.
+    - *Giải pháp kỹ thuật:*
+        1. **Ẩn Attribution Bản Đồ (`PlaceOsmMapCard.tsx`):** Đặt `attributionControl: false` + `.leaflet-control-attribution { display: none !important; }`.
+        2. **Chống Lặp Phường Ngoài Thẻ (`PiggySpendMapView.tsx`):** Thêm `getCompactCardTitle(place)` lược bỏ phần `, Phường ...` ở dòng tiêu đề ngoài thẻ; dòng 2 ngoài thẻ **chỉ hiện Phường** (`Phường ... · 13 m`); địa chỉ chi tiết đầy đủ hiển thị khi bấm mở Bottom Sheet.
+        3. **Design Art "Airy Minimalist Glass" (`docs/STYLE_HEOCON.md` §2.2 & `tokens.ts`):** Loại bỏ viền đen dày `2–3px` trên Bottom Sheet & thẻ con; chuyển sang kính mờ nhẹ (`sheetGlassBg`, `sheetInnerCardBg`, `sheetHairlineBorder`, `sheetPastelGoldBg`, `blur(18px) saturate(1.15)`).
+    - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
 
 - **Quyết định 286 (2026-12-01): Chuẩn Hóa Định Vị Phường/Xã 2026 (Nominatim 0đ + OS Geocoder) & Hiển Thị Mô Tả Món Tại Quán Quen (`locationService` + `PiggySpendMapView`):**
     - *Bối cảnh:* `reverseGeocodePlaceAsync` trước đây chỉ chạy trên Mobile OS Geocoder (trả `null` trên Web PWA) và ưu tiên cấp Quận/Huyện cũ; `SpendItem` chưa giữ riêng `description` món đã ghi.
@@ -2031,4 +2047,21 @@
         1. **Header Tối Giản & Tìm Kiếm Icon-Only `🔍`:** Đưa nút `🔍` lên góc phải `topHeader`; bình thường ẩn thanh tìm kiếm, chạm `🔍` mới bung ô tìm kiếm theo tên quán, mô tả món, phường/địa chỉ và lọc kết quả ngay bên dưới.
         2. **Bỏ Hoàn Toàn Card Thừa & Viền Dày:** Gỡ `spotStatusBar`, `heroPassportCard`, `psstamps`, `retroTagBanner` khỏi màn chính; chuẩn hóa bản đồ (`PlaceOsmMapCard.tsx`), bộ lọc (`pillBtn`) và thẻ quán (`placeCard`) sang phong cách **Minimalist Modern** (viền mảnh `1px–1.5px`, 0 bóng cứng, 0 badge lồng nhau).
         3. **Luồng Ảnh Chi Tiêu Bên Dưới Bản Đồ:** `mapTransactionsToSpendPoints` & `buildPlaces` giữ cả các giao dịch có ảnh chụp (`photo_url || thumbnail_url`) dù chưa có tọa độ; thẻ đã gắn vị trí hiện địa chỉ ngắn gọn + nút `Chỉ đường`, thẻ chưa gắn vị trí hiện nút gọn **`+ Vị trí`** để lấy GPS thật + Phường 2026 ghim thẳng lên bản đồ.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 290 (2026-12-02): Ẩn Attribution Bản Đồ, Chống Lặp Phường Ngoài Thẻ Quán Quen & Chuẩn Design Art "Airy Minimalist Glass" (Mịn · Trơn · Bay Bổng):**
+    - *Bối cảnh:* Góc bản đồ còn dòng `"Leaflet | © OpenStreetMap"`; ngoài thẻ quán hiển thị cả đường + Phường khiến bị lặp tên Phường ở 2 dòng; Bottom Sheet & thẻ con bên trong còn viền đen `#2B2118` dày `2–3px` tạo cảm giác nặng.
+    - *Giải pháp kỹ thuật:*
+        1. **Ẩn Attribution Bản Đồ (`PlaceOsmMapCard.tsx`):** Đặt `attributionControl: false` + `.leaflet-control-attribution { display: none !important; }`.
+        2. **Chống Lặp Phường Ngoài Thẻ (`PiggySpendMapView.tsx`):** Thêm `getCompactCardTitle(place)` lược bỏ phần `, Phường ...` ở dòng tiêu đề ngoài thẻ; dòng 2 ngoài thẻ **chỉ hiện Phường** (`Phường ... · 13 m`); địa chỉ chi tiết đầy đủ hiển thị khi bấm mở Bottom Sheet.
+        3. **Design Art "Airy Minimalist Glass" (`docs/STYLE_HEOCON.md` §2.2 & `tokens.ts`):** Loại bỏ viền đen dày `2–3px` trên Bottom Sheet & thẻ con; chuyển sang kính mờ nhẹ (`sheetGlassBg`, `sheetInnerCardBg`, `sheetHairlineBorder`, `sheetPastelGoldBg`, `blur(18px) saturate(1.15)`).
+    - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.
+
+- **Quyết định 291 (2026-12-02): Pin Ảnh Tròn Trên Bản Đồ, Thanh Lọc 3 Mục Trong 1 Segmented Card, Bỏ Quán Tủ & Bỏ Viền Cam Thẻ:**
+    - *Bối cảnh:* Ghim bản đồ trước đây dùng vòng tròn đánh số (`1`, `2`, `★`) kém trực quan; thanh lọc 5 pill rời rạc; tính năng "Quán tủ ⭐" dư thừa; thẻ quán khi chọn còn viền cam `#D9822B` dày nổi.
+    - *Giải pháp kỹ thuật:*
+        1. **Pin Ảnh Tròn Trên Bản Đồ (`PlaceOsmMapCard.tsx`):** Thay thế `isFavorite` bằng `photoUrl?: string | null` trên `MapPlacePin`. Đổi `.heo-pin` sang bong bóng ảnh tròn `34×34px` viền trắng mỏng `border: 2px solid #FFFFFF`, bóng mềm `0 4px 10px rgba(43, 33, 24, 0.24)` + mũi nhọn nhỏ phía dưới; nếu không có `photoUrl` hoặc ảnh lỗi (`onerror`), fallback sạch sẽ về chấm màu danh mục. Gỡ hoàn toàn số đếm `1`, `2`, biểu tượng `★` và viền vàng `#F4B93B`.
+        2. **Segmented Card 3 Mục (`PiggySpendMapView.tsx`):** Thu gọn `FilterMode` còn `'latest' | 'most_visit' | 'nearby'` (mặc định `'latest'`), bọc 3 nút **`Gần nhất · Ghé nhiều · Gần bạn`** vào 1 khung `segmentedFilterCard` gọn gàng.
+        3. **Gỡ Bỏ Hoàn Toàn "Quán tủ ⭐" (`PiggySpendMapView.tsx`):** Xóa `STORAGE_KEY_FAVORITE_PLACES`, `favoritePlaceIds`, `toggleFavoritePlace`, nút `Star` trên thẻ, nút `"Lưu Quán tủ"` trong Bottom Sheet và tab lọc `Quán tủ`.
+        4. **Bỏ Viền Cam Thẻ Được Chọn (`PiggySpendMapView.tsx`):** Sửa `placeCardSelected` bỏ `borderColor: '#D9822B'`, giữ viền mảnh trung tính `rgba(43, 33, 24, 0.12)` và nền kem dịu `#FFFDF7`.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/PlaceOsmMapCard.tsx`, `src/components/chat/PiggySpendMapView.tsx`, `run-all-tests.js`.

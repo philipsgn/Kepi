@@ -21,7 +21,7 @@ export interface MapPlacePin {
   lng: number;
   visits: number;
   totalText: string;
-  isFavorite: boolean;
+  photoUrl?: string | null;
 }
 
 export interface PlaceOsmMapCardProps {
@@ -70,15 +70,45 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body, #map { width: 100%; height: 100%; background: #E9DEC9; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
-  .leaflet-control-attribution { font-size: 9px !important; background: rgba(255,251,241,0.82) !important; color: #2B2118 !important; }
+  .leaflet-control-attribution { display: none !important; }
   .heo-pin {
+    position: relative;
+    width: 34px; height: 34px;
     display: flex; align-items: center; justify-content: center;
-    border-radius: 999px; border: 2.5px solid #2B2118;
-    box-shadow: 0 2px 0 #2B2118; color: #FFFBF1; font-weight: 900; font-size: 11px;
-    transition: transform 0.15s ease;
+    border-radius: 999px; border: 2px solid #FFFFFF;
+    box-shadow: 0 4px 10px rgba(43, 33, 24, 0.24);
+    overflow: visible;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
-  .heo-pin.fav { border-color: #2B2118; box-shadow: 0 0 0 2px #F4B93B, 0 3px 0 #2B2118; }
-  .heo-pin.sel { transform: scale(1.22); box-shadow: 0 0 0 3px #F4B93B, 0 3px 0 #2B2118; }
+  .heo-pin::after {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: -6px;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #FFFFFF;
+  }
+  .heo-pin-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 999px;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+  .heo-pin-dot {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 251, 241, 0.92);
+    z-index: 1;
+  }
+  .heo-pin.sel {
+    transform: scale(1.16);
+    box-shadow: 0 6px 14px rgba(43, 33, 24, 0.32);
+  }
   .heo-popup .leaflet-popup-content-wrapper {
     background: #FFFBF1; color: #2B2118; border: 2.5px solid #2B2118;
     border-radius: 14px; box-shadow: 0 3px 0 #2B2118; padding: 2px;
@@ -133,7 +163,7 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
     document.getElementById('fallbackBox').style.display = 'none';
 
   var initial = ${mapDataJson};
-  var map = L.map('map', { zoomControl: false, attributionControl: true });
+  var map = L.map('map', { zoomControl: false, attributionControl: false });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
   var osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -183,19 +213,24 @@ export const PlaceOsmMapCard: React.FC<PlaceOsmMapCardProps> = ({
         var ll = [p.lat, p.lng];
         pts.push(ll);
         var isSel = data.selectedPlaceId && data.selectedPlaceId === p.id;
-        var cls = 'heo-pin' + (p.isFavorite ? ' fav' : '') + (isSel ? ' sel' : '');
-        var label = p.isFavorite ? '★' : String(p.visits || 1);
+        var cls = 'heo-pin' + (isSel ? ' sel' : '');
+        var safePhoto = p.photoUrl
+          ? String(p.photoUrl).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+          : '';
+        var imgHtml = safePhoto
+          ? '<img class="heo-pin-img" src="' + safePhoto + '" onerror="this.style.display=\'none\'" />'
+          : '';
         var icon = L.divIcon({
           className: '',
-          html: '<div class="' + cls + '" style="width:28px;height:28px;background:' + (p.color || '#E0452B') + ';">' + label + '</div>',
-          iconSize: [28, 28],
-          iconAnchor: [14, 14],
-          popupAnchor: [0, -14]
+          html: '<div class="' + cls + '" style="background:' + (p.color || '#E0452B') + ';"><span class="heo-pin-dot"></span>' + imgHtml + '</div>',
+          iconSize: [34, 40],
+          iconAnchor: [17, 38],
+          popupAnchor: [0, -36]
         });
         var mk = L.marker(ll, { icon: icon }).addTo(markersLayer);
         var sub = (p.district ? p.district + ' · ' : '') + 'Ghé ' + p.visits + ' lần · ' + p.totalText;
         mk.bindPopup(
-          '<div class="heo-pop-title">' + (p.isFavorite ? '★ ' : '') + p.name.replace(/</g, '&lt;') + '</div>' +
+          '<div class="heo-pop-title">' + p.name.replace(/</g, '&lt;') + '</div>' +
           '<div class="heo-pop-sub">' + sub.replace(/</g, '&lt;') + '</div>',
           { className: 'heo-popup', closeButton: false }
         );

@@ -50,8 +50,13 @@ CSS `box-shadow: 0 4px 0 ink` KHÔNG map trực tiếp sang RN. Chuẩn thi côn
 - **Android:** `elevation` không tạo bóng offset cứng → dùng **lớp bóng giả (Fake Shadow Layer)**: một `View` nền `#2B2118`, cùng `borderRadius`, cùng kích thước, đặt `position: 'absolute'`, `top: +3~4px` so với bề mặt chính, render TRƯỚC bề mặt chính trong cùng container. Đây là cách duy nhất giữ bóng cứng 0-blur nhất quán 2 nền tảng.
 - Đóng gói thành component duy nhất `src/components/neo/NeoShadow.tsx` (hoặc prop `hardShadow` trong `NeoCard`) — cấm mỗi nơi tự viết một kiểu.
 
-### 2.2. Quy tắc "Nền Kính Bán Trong Suốt" cho Modal & Bottom Sheet nổi (Quyết định 287)
-- Các khung **Modal / Bottom Sheet** mọc lên trên màn hình **cấm dùng nền kem đặc cứng nhắc `#F6EEDC`**. Bắt buộc dùng nền **Kính Trắng/Kem Bán Trong Suốt (Frosted Translucent Glass)** qua token `neoTokens.sheetGlassBg` (`rgba(255, 251, 241, 0.88)`) hoặc `neoTokens.sheetGlassPinkBg` (`rgba(255, 245, 247, 0.88)`), kết hợp `backdropFilter: 'blur(12px)'` trên Web để thấy nhẹ lớp nền phía sau, giữ viền mực 3px `#2B2118` mềm mại mà thanh thoát.
+### 2.2. Quy tắc "Airy Minimalist Glass — Mịn · Trơn · Bay Bổng" cho Modal & Bottom Sheet (Quyết định 287 & 290)
+- **Triết lý Design Art:** Các khung **Modal / Bottom Sheet** mọc lên và toàn bộ **thẻ con bên trong** (ô ghi chú, lịch sử, nút hành động, ảnh thumbnail) phải tạo cảm giác **mịn, trơn, bay bổng, nhẹ nhàng** — **CẤM dùng nền kem đặc `#F6EEDC` hoặc viền đen dày `2px–3px` `#2B2118` lồng nhau**.
+- **Thông số vật liệu Kính Bán Trong Suốt (Frosted Airy Glass):**
+  - **Lớp phủ nền (`neoTokens.sheetBackdrop`):** `rgba(43, 33, 24, 0.28)` dịu mắt, không tối sầm.
+  - **Mặt Sheet chính (`neoTokens.sheetGlassBg`):** `rgba(255, 253, 248, 0.80)` (hoặc `sheetGlassPinkBg`), kết hợp `backdropFilter: 'blur(18px) saturate(1.15)'` trên Web, bo góc trên `28px`, viền ánh sáng siêu mảnh `1px` `rgba(43, 33, 24, 0.08)`, bóng khuếch tán nhẹ (`shadowOpacity: 0.06, shadowRadius: 20`).
+  - **Thẻ con bên trong (`neoTokens.sheetInnerCardBg`):** `rgba(255, 255, 255, 0.56)` (bo góc `16px–18px`, viền mảnh `1px` `neoTokens.sheetHairlineBorder = 'rgba(43, 33, 24, 0.08)'`), **0 bóng cứng**.
+  - **Nút hành động Pastel (`neoTokens.sheetPastelGoldBg`):** `rgba(244, 185, 59, 0.24)` / `rgba(255, 255, 255, 0.65)` với viền mảnh `1px`, chữ nâu mực `#2B2118`, đồng nhất độ nhẹ nhàng toàn sheet.
 
 ---
 

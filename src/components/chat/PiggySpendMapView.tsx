@@ -26,7 +26,6 @@ import {
   Search,
   ShoppingBag,
   Sparkles,
-  Star,
   Store,
   Utensils,
   X,
@@ -52,7 +51,6 @@ import {
 } from '../pixel/PixelIcons';
 import { MapPlacePin, PlaceOsmMapCard } from './PlaceOsmMapCard';
 
-const STORAGE_KEY_FAVORITE_PLACES = '@pigfly_favorite_places_v1';
 const STORAGE_KEY_PLACE_NOTES = '@pigfly_place_notes_v1';
 
 // ============================================================================
@@ -97,7 +95,7 @@ export interface SpendPlace {
   items?: SpendItem[];
 }
 
-export type FilterMode = 'recent14' | 'frequent' | 'favorite' | 'trail' | 'top';
+export type FilterMode = 'latest' | 'most_visit' | 'nearby';
 
 // ============================================================================
 // BỘ ICON PIXEL ART 5×5 CHI TIẾT PORT 1:1 TỪ PROTOTYPE Ví Heo Con 24_11.html
@@ -200,6 +198,20 @@ function clampCompactText(text: string, maxLen = 26): string {
   const clean = (text || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLen) return clean;
   return `${clean.slice(0, maxLen - 1).trim()}…`;
+}
+
+function getCompactCardTitle(place: SpendPlace): string {
+  const desc = (place.lastDescription || '').trim();
+  if (desc) return clampCompactText(desc, 26);
+
+  let title = (place.name || '').trim();
+  if (place.district && title.includes(',')) {
+    const stripped = title
+      .replace(/,\s*(Phường|Xã|Thị trấn|Đặc khu|Quận|Huyện|Thành phố|TP\.?)\s+[^,]+/gi, '')
+      .trim();
+    if (stripped) title = stripped;
+  }
+  return clampCompactText(title, 26);
 }
 
 export function extractDistrictFromNameOrCoords(
@@ -502,9 +514,8 @@ export function openExternalMapDirections(
 export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, onEnterMarket }) => {
   void onEnterMarket;
   const { transactions, updateTransaction } = useTransactionStore();
-  const [activeMode, setActiveMode] = useState<FilterMode>('recent14');
+  const [activeMode, setActiveMode] = useState<FilterMode>('latest');
   const [userPos, setUserPos] = useState<GeoCoords | null>(getCachedLocationSync());
-  const [favoritePlaceIds, setFavoritePlaceIds] = useState<string[]>([]);
   const [placeNotes, setPlaceNotes] = useState<Record<string, string>>({});
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -514,31 +525,14 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
   const [pinningPlaceId, setPinningPlaceId] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([
-      AsyncStorage.getItem(STORAGE_KEY_FAVORITE_PLACES),
-      AsyncStorage.getItem(STORAGE_KEY_PLACE_NOTES),
-    ])
-      .then(([favRaw, notesRaw]) => {
-        if (favRaw) {
-          const parsed = JSON.parse(favRaw);
-          if (Array.isArray(parsed)) setFavoritePlaceIds(parsed.map(String));
-        }
+    AsyncStorage.getItem(STORAGE_KEY_PLACE_NOTES)
+      .then((notesRaw) => {
         if (notesRaw) {
           const parsedNotes = JSON.parse(notesRaw);
           if (parsedNotes && typeof parsedNotes === 'object') setPlaceNotes(parsedNotes);
         }
       })
       .catch(() => {});
-  }, []);
-
-  const toggleFavoritePlace = useCallback((placeId: string) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    setFavoritePlaceIds((prev) => {
-      const exists = prev.includes(placeId);
-      const next = exists ? prev.filter((id) => id !== placeId) : [...prev, placeId];
-      AsyncStorage.setItem(STORAGE_KEY_FAVORITE_PLACES, JSON.stringify(next)).catch(() => {});
-      return next;
-    });
   }, []);
 
   const handleSavePlaceNote = useCallback((placeId: string, note: string) => {
@@ -631,18 +625,12 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
 
   const filteredPlaces = useMemo(() => {
     let list = [...allPlaces];
-    const now = Date.now();
 
-    if (activeMode === 'recent14') {
-      const sub = list.filter((p) => now - p.lastTs <= 14 * 86400000);
-      list = sub.sort((a, b) => b.lastTs - a.lastTs);
-    } else if (activeMode === 'frequent') {
+    if (activeMode === 'latest') {
+      list = list.sort((a, b) => b.lastTs - a.lastTs);
+    } else if (activeMode === 'most_visit') {
       list = list.sort((a, b) => b.visits - a.visits || b.total - a.total);
-    } else if (activeMode === 'favorite') {
-      list = list
-        .filter((p) => favoritePlaceIds.includes(p.id))
-        .sort((a, b) => b.visits - a.visits || b.total - a.total);
-    } else if (activeMode === 'trail') {
+    } else if (activeMode === 'nearby') {
       list = list.sort((a, b) => {
         const da =
           userPos && a.lat !== null && a.lng !== null
@@ -654,8 +642,6 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
             : Number.MAX_SAFE_INTEGER;
         return da - db;
       });
-    } else if (activeMode === 'top') {
-      list = list.sort((a, b) => b.total - a.total || b.visits - a.visits);
     }
 
     const q = searchQuery.trim().toLowerCase();
@@ -675,7 +661,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
     }
 
     return list;
-  }, [allPlaces, activeMode, userPos, favoritePlaceIds, searchQuery, placeNotes]);
+  }, [allPlaces, activeMode, userPos, searchQuery, placeNotes]);
 
   const mapPins: MapPlacePin[] = useMemo(() => {
     return allPlaces
@@ -689,9 +675,9 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
         lng: p.lng,
         visits: p.visits,
         totalText: fmtK(p.total),
-        isFavorite: favoritePlaceIds.includes(p.id),
+        photoUrl: p.photoUrl || null,
       }));
-  }, [allPlaces, favoritePlaceIds]);
+  }, [allPlaces]);
 
   return (
     <View style={styles.container}>
@@ -770,54 +756,40 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
           onRequestLocateUser={refreshUserPosition}
         />
 
-        {/* 3. THANH LỌC MINIMALIST MODERN */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.filterPillsRow}
-        >
+        {/* 3. THANH LỌC SEGMENTED CARD 3 MỤC (GẦN NHẤT · GHÉ NHIỀU · GẦN BẠN) */}
+        <View style={styles.segmentedFilterCard}>
           {[
-            { id: 'recent14', label: 'Gần đây', icon: (active: boolean) => <Clock size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
-            { id: 'favorite', label: 'Quán tủ', icon: (active: boolean) => <Star size={14} color={active ? '#F4B93B' : '#D9822B'} fill={active ? '#F4B93B' : 'none'} strokeWidth={2.2} /> },
-            { id: 'frequent', label: 'Quen', icon: (active: boolean) => <Store size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
-            { id: 'trail', label: 'Gần bạn', icon: (active: boolean) => <LocateFixed size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
-            { id: 'top', label: 'Chi nhiều', icon: (active: boolean) => <Coins size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
+            { id: 'latest', label: 'Gần nhất', icon: (active: boolean) => <Clock size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
+            { id: 'most_visit', label: 'Ghé nhiều', icon: (active: boolean) => <Store size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
+            { id: 'nearby', label: 'Gần bạn', icon: (active: boolean) => <LocateFixed size={14} color={active ? '#FFFBF1' : '#2B2118'} strokeWidth={2.0} /> },
           ].map((tab) => {
             const isActive = activeMode === tab.id;
             return (
               <TouchableOpacity
                 key={tab.id}
-                style={[styles.pillBtn, isActive && styles.pillBtnActive]}
-                activeOpacity={0.8}
+                style={[styles.segmentedTab, isActive && styles.segmentedTabActive]}
+                activeOpacity={0.85}
                 onPress={() => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                   setActiveMode(tab.id as FilterMode);
                 }}
               >
                 {tab.icon(isActive)}
-                <Text style={[styles.pillText, isActive && styles.pillTextActive]}>
+                <Text style={[styles.segmentedTabText, isActive && styles.segmentedTabTextActive]}>
                   {tab.label}
                 </Text>
               </TouchableOpacity>
             );
           })}
-        </ScrollView>
+        </View>
 
         {/* 6. DANH SÁCH THẺ QUÁN QUEN (.pscard) */}
         {filteredPlaces.length === 0 ? (
           <View style={styles.emptyCard}>
             <View style={styles.emptyIconWrap}>{drawPinCanvas('#2B2118', 3)}</View>
-            <Text style={styles.emptyTitle}>
-              {activeMode === 'favorite'
-                ? 'Chưa có Quán tủ nào được ghim ⭐'
-                : activeMode === 'recent14'
-                  ? 'Chưa có quán nào trong 14 ngày gần đây'
-                  : 'Chưa có địa điểm chi tiêu nào'}
-            </Text>
+            <Text style={styles.emptyTitle}>Chưa có địa điểm chi tiêu nào</Text>
             <Text style={styles.emptyDesc}>
-              {activeMode === 'favorite'
-                ? 'Bấm biểu tượng ngôi sao ★ trên thẻ quán để lưu vào danh sách Quán tủ nhé.'
-                : 'Chụp ảnh ở Tab Chụp để lưu lại địa điểm và quán quen tại đây nhé.'}
+              Chụp ảnh ở Tab Chụp để lưu lại địa điểm và quán quen tại đây nhé.
             </Text>
           </View>
         ) : (
@@ -827,7 +799,6 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                 userPos && place.lat !== null && place.lng !== null
                   ? haversineM(userPos.lat, userPos.lng, place.lat, place.lng)
                   : null;
-              const isFav = favoritePlaceIds.includes(place.id);
               const isSelected = selectedPlaceId === place.id;
 
               return (
@@ -848,21 +819,8 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
                   <View style={styles.cardInfoCol}>
                     <View style={styles.cardTitleRow}>
                       <Text style={styles.cardPlaceName} numberOfLines={1}>
-                        {place.name}
+                        {getCompactCardTitle(place)}
                       </Text>
-                      <TouchableOpacity
-                        activeOpacity={0.75}
-                        onPress={() => toggleFavoritePlace(place.id)}
-                        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                        accessibilityLabel={isFav ? `Bỏ Quán tủ ${place.name}` : `Lưu Quán tủ ${place.name}`}
-                      >
-                        <Star
-                          size={16}
-                          color={isFav ? '#D9822B' : '#B8A99A'}
-                          fill={isFav ? '#F4B93B' : 'none'}
-                          strokeWidth={2.0}
-                        />
-                      </TouchableOpacity>
                     </View>
 
                     <Text style={styles.cardAddress} numberOfLines={1}>
@@ -926,17 +884,18 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
             <View style={styles.sheetHeader}>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={styles.sheetTitle} numberOfLines={1}>
-                  {detailPlace && favoritePlaceIds.includes(detailPlace.id) ? '★ ' : ''}
-                  {detailPlace?.name}
+                  {detailPlace ? getCompactCardTitle(detailPlace) : ''}
                 </Text>
-                {Boolean(detailPlace?.district) && (
+                {Boolean(detailPlace?.name || detailPlace?.district) && (
                   <Text style={styles.sheetSub} numberOfLines={2}>
-                    {detailPlace?.district}
+                    {[detailPlace?.name, detailPlace?.district && !detailPlace?.name?.includes(detailPlace.district) ? detailPlace.district : '']
+                      .filter(Boolean)
+                      .join(', ')}
                   </Text>
                 )}
               </View>
               <TouchableOpacity style={styles.sheetCloseBtn} onPress={() => setDetailPlaceId(null)}>
-                <X size={18} color="#2B2118" strokeWidth={2.5} />
+                <X size={18} color="#2B2118" strokeWidth={2.2} />
               </TouchableOpacity>
             </View>
 
@@ -944,25 +903,7 @@ export const PiggySpendMapView: React.FC<PiggySpendMapViewProps> = ({ onBack, on
               <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 12 }}>
                 <View style={styles.sheetActionRow}>
                   <TouchableOpacity
-                    style={[
-                      styles.sheetActionBtn,
-                      favoritePlaceIds.includes(detailPlace.id) && styles.sheetActionBtnFav,
-                    ]}
-                    onPress={() => toggleFavoritePlace(detailPlace.id)}
-                  >
-                    <Star
-                      size={15}
-                      color="#2B2118"
-                      fill={favoritePlaceIds.includes(detailPlace.id) ? '#F4B93B' : 'none'}
-                      strokeWidth={2.2}
-                    />
-                    <Text style={styles.sheetActionText}>
-                      {favoritePlaceIds.includes(detailPlace.id) ? 'Đã lưu Quán tủ' : 'Lưu Quán tủ'}
-                    </Text>
-                  </TouchableOpacity>
-
-                  <TouchableOpacity
-                    style={[styles.sheetActionBtn, { backgroundColor: '#F4B93B' }]}
+                    style={[styles.sheetActionBtn, styles.sheetActionBtnDir]}
                     onPress={() =>
                       openExternalMapDirections(
                         detailPlace.lat,
@@ -1107,34 +1048,36 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingBottom: 8,
   },
-  filterPillsRow: {
+  segmentedFilterCard: {
     flexDirection: 'row',
-    gap: 6,
-    paddingRight: 6,
+    alignItems: 'center',
+    padding: 4,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(43, 33, 24, 0.1)',
+    backgroundColor: 'rgba(255, 251, 241, 0.82)',
+    gap: 4,
   },
-  pillBtn: {
+  segmentedTab: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 5,
-    paddingVertical: 7,
-    paddingHorizontal: 12,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(43, 33, 24, 0.12)',
-    backgroundColor: 'rgba(255, 251, 241, 0.72)',
+    paddingVertical: 8,
+    paddingHorizontal: 8,
+    borderRadius: 12,
   },
-  pillBtnActive: {
+  segmentedTabActive: {
     backgroundColor: '#2B2118',
-    borderColor: '#2B2118',
   },
-  pillText: {
+  segmentedTabText: {
     fontFamily: 'Nunito_700Bold',
     fontWeight: '800',
     fontSize: 12,
     color: '#2B2118',
   },
-  pillTextActive: {
+  segmentedTabTextActive: {
     color: '#FFFBF1',
   },
   placeList: {
@@ -1156,8 +1099,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   placeCardSelected: {
-    borderColor: '#D9822B',
-    backgroundColor: '#FFF8E1',
+    borderColor: 'rgba(43, 33, 24, 0.14)',
+    backgroundColor: '#FFFDF7',
   },
   cardTitleRow: {
     flexDirection: 'row',
@@ -1297,18 +1240,23 @@ const styles = StyleSheet.create({
   },
   sheetCard: {
     backgroundColor: neoTokens.sheetGlassBg,
-    borderTopLeftRadius: 26,
-    borderTopRightRadius: 26,
-    borderWidth: 3,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderWidth: 1,
     borderBottomWidth: 0,
-    borderColor: '#2B2118',
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 24,
+    borderColor: neoTokens.sheetHairlineBorder,
+    paddingHorizontal: 18,
+    paddingTop: 18,
+    paddingBottom: 26,
     maxHeight: '82%',
-    gap: 12,
+    gap: 14,
+    shadowColor: '#2B2118',
+    shadowOffset: { width: 0, height: -6 },
+    shadowOpacity: 0.06,
+    shadowRadius: 20,
+    elevation: 6,
     ...(Platform.OS === 'web'
-      ? ({ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' } as any)
+      ? ({ backdropFilter: 'blur(18px) saturate(1.15)', WebkitBackdropFilter: 'blur(18px) saturate(1.15)' } as any)
       : {}),
   },
   sheetHeader: {
@@ -1328,20 +1276,21 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 12.5,
     color: '#6E5D4F',
+    marginTop: 2,
   },
   sheetCloseBtn: {
     width: 34,
     height: 34,
-    borderRadius: 11,
-    borderWidth: 2.5,
-    borderColor: '#2B2118',
-    backgroundColor: '#FFFBF1',
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: neoTokens.sheetHairlineBorder,
+    backgroundColor: neoTokens.sheetInnerCardBg,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sheetActionRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 10,
   },
   sheetActionBtn: {
     flex: 1,
@@ -1349,41 +1298,41 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    paddingVertical: 10,
-    borderRadius: 14,
-    borderWidth: 2.5,
-    borderColor: '#2B2118',
-    backgroundColor: '#FFFBF1',
+    paddingVertical: 11,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: neoTokens.sheetHairlineBorder,
+    backgroundColor: neoTokens.sheetInnerCardBg,
   },
-  sheetActionBtnFav: {
-    backgroundColor: '#FFF4CC',
+  sheetActionBtnDir: {
+    backgroundColor: neoTokens.sheetPastelGoldBg,
   },
   sheetActionText: {
-    fontFamily: 'Baloo2_800ExtraBold',
-    fontWeight: '800',
-    fontSize: 12.5,
-    color: '#2B2118',
-  },
-  noteBox: {
-    backgroundColor: '#FFFBF1',
-    borderRadius: 18,
-    borderWidth: 2.5,
-    borderColor: '#2B2118',
-    padding: 12,
-    gap: 8,
-  },
-  sectionLabel: {
-    fontFamily: 'Baloo2_800ExtraBold',
+    fontFamily: 'Nunito_700Bold',
     fontWeight: '800',
     fontSize: 13,
     color: '#2B2118',
+  },
+  noteBox: {
+    backgroundColor: neoTokens.sheetInnerCardBg,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: neoTokens.sheetHairlineBorder,
+    padding: 13,
+    gap: 8,
+  },
+  sectionLabel: {
+    fontFamily: 'Nunito_700Bold',
+    fontWeight: '800',
+    fontSize: 12.5,
+    color: '#6E5D4F',
   },
   noteInput: {
     fontFamily: 'Nunito_700Bold',
     fontWeight: '700',
     fontSize: 13,
     color: '#2B2118',
-    minHeight: 54,
+    minHeight: 50,
     textAlignVertical: 'top',
   },
   saveNoteBtn: {
@@ -1391,12 +1340,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 6,
     borderRadius: 999,
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    backgroundColor: '#F4B93B',
+    borderWidth: 1,
+    borderColor: neoTokens.sheetHairlineBorder,
+    backgroundColor: neoTokens.sheetPastelGoldBg,
   },
   saveNoteBtnText: {
-    fontFamily: 'Baloo2_800ExtraBold',
+    fontFamily: 'Nunito_700Bold',
     fontWeight: '800',
     fontSize: 12,
     color: '#2B2118',
@@ -1404,20 +1353,20 @@ const styles = StyleSheet.create({
   sheetPhoto: {
     width: 96,
     height: 96,
-    borderRadius: 14,
-    borderWidth: 2.5,
-    borderColor: '#2B2118',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: neoTokens.sheetHairlineBorder,
   },
   historyRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    backgroundColor: '#FFFBF1',
+    paddingVertical: 10,
+    paddingHorizontal: 13,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: neoTokens.sheetHairlineBorder,
+    backgroundColor: neoTokens.sheetInnerCardBg,
   },
   historyDate: {
     fontFamily: 'Nunito_700Bold',
@@ -1426,7 +1375,7 @@ const styles = StyleSheet.create({
     color: '#6E5D4F',
   },
   historyDesc: {
-    fontFamily: 'Baloo2_800ExtraBold',
+    fontFamily: 'Nunito_700Bold',
     fontWeight: '800',
     fontSize: 13,
     color: '#2B2118',
@@ -1436,58 +1385,6 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     fontSize: 13.5,
     color: '#E0452B',
-  },
-  modalInput: {
-    backgroundColor: '#FFFBF1',
-    borderRadius: 14,
-    borderWidth: 2.5,
-    borderColor: '#2B2118',
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    fontFamily: 'Nunito_700Bold',
-    fontWeight: '700',
-    fontSize: 13.5,
-    color: '#2B2118',
-  },
-  kindChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 999,
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    backgroundColor: '#FFFBF1',
-  },
-  kindChipActive: {
-    backgroundColor: '#2B2118',
-  },
-  kindChipText: {
-    fontFamily: 'Baloo2_800ExtraBold',
-    fontWeight: '800',
-    fontSize: 11.5,
-    color: '#2B2118',
-  },
-  submitPlaceBtn: {
-    marginTop: 4,
-    paddingVertical: 12,
-    borderRadius: 16,
-    borderWidth: 3,
-    borderColor: '#2B2118',
-    backgroundColor: '#F4B93B',
-    alignItems: 'center',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 3,
-  },
-  submitPlaceBtnText: {
-    fontFamily: 'Baloo2_800ExtraBold',
-    fontWeight: '800',
-    fontSize: 14.5,
-    color: '#2B2118',
   },
 });
 

@@ -5770,12 +5770,12 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
     'PiggySpendMapView.tsx must move auto-pin toggle card completely to SettingsView'
   );
 
-  // 3. Tối giản spacing: Minimalist Modern (QĐ 289) & filter 'Gần đây'
+  // 3. Tối giản spacing: Minimalist Modern (QĐ 289) & Segmented Card 'Gần nhất' (QĐ 291)
   assert.ok(
     mapCode.includes('PlaceOsmMapCard') &&
       mapCode.includes('PixelIconClock') &&
-      mapCode.includes('Gần đây'),
-    'PiggySpendMapView.tsx must use Minimalist Modern layout and "Gần đây" filter'
+      mapCode.includes('Gần nhất'),
+    'PiggySpendMapView.tsx must use Minimalist Modern layout and "Gần nhất" filter'
   );
   assert.ok(
     mapCode.includes('openExternalMapDirections') &&
@@ -12035,12 +12035,12 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(!osmCardSrc.includes('cartocdn.com') && osmCardSrc.includes('tile.openstreetmap.org') && osmCardSrc.includes('server.arcgisonline.com'), 'PlaceOsmMapCard must NOT use CARTO (API KEY REQUIRED) and must use OSM + Esri fallback');
   assert.ok(osmCardSrc.includes('SELECT_PLACE') && osmCardSrc.includes('window.onerror'), 'PlaceOsmMapCard must bridge SELECT_PLACE & JS_ERROR');
 
-  // 2) PiggySpendMapView integrates PlaceOsmMapCard + Favorite Quán Tủ ⭐ + Zero-Hardcode Location
+  // 2) PiggySpendMapView integrates PlaceOsmMapCard + Segmented Filter + Zero-Hardcode Location
   assert.ok(mapViewSrc.includes('<PlaceOsmMapCard') && mapViewSrc.includes('selectedPlaceId'), 'PiggySpendMapView must render PlaceOsmMapCard and sync selectedPlaceId');
-  assert.ok(mapViewSrc.includes('@pigfly_favorite_places_v1') && mapViewSrc.includes('toggleFavoritePlace') && mapViewSrc.includes("'Quán tủ'"), 'PiggySpendMapView must support persistent Favorite Quán Tủ ⭐');
+  assert.ok(!mapViewSrc.includes('@pigfly_favorite_places_v1') && !mapViewSrc.includes('toggleFavoritePlace') && !mapViewSrc.includes("'Quán tủ'"), 'PiggySpendMapView must remove Favorite Quán Tủ ⭐ (QĐ 291)');
   assert.ok(!mapViewSrc.includes('knownDistrictCenters') && !mapViewSrc.includes('DEFAULT_VN_COORDS'), 'PiggySpendMapView must maintain Zero-Hardcode Location');
 
-  console.log('✅ Test 216 Passed: Real 0đ OpenStreetMap/CARTO Map (Web + Expo Go + .apk) & Favorite Quán Tủ ⭐ QĐ 284 verified cleanly!');
+  console.log('✅ Test 216 Passed: Real 0đ OpenStreetMap Map (Web + Expo Go + .apk) & Zero-Hardcode Location QĐ 284/291 verified cleanly!');
 }
 
 // ---------------------------------------------------------------------------
@@ -12081,7 +12081,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   const locSrc = fs.readFileSync(path.join(__dirname, 'src', 'services', 'locationService.ts'), 'utf8');
   const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
 
-  assert.ok(styleDocSrc.includes('Nền Kính Bán Trong Suốt') && tokensSrc.includes('sheetGlassBg'), 'STYLE_HEOCON.md & tokens.ts must define frosted glass sheet standard');
+  assert.ok(styleDocSrc.includes('Kính Bán Trong Suốt') && tokensSrc.includes('sheetGlassBg'), 'STYLE_HEOCON.md & tokens.ts must define frosted glass sheet standard');
   assert.ok(locSrc.includes('searchAddressSuggestionsAsync') && locSrc.includes('geocodeAddressAsync'), 'locationService must provide address suggestions & forward geocoding');
   assert.ok(mapViewSrc.includes('neoTokens.sheetGlassBg') && mapViewSrc.includes('clampCompactText') && !mapViewSrc.includes('gpsToggleRow') && !mapViewSrc.includes('fabAddPlace'), 'PiggySpendMapView must use frosted glass sheet, compact card text & auto-only Camera pinning');
 
@@ -12103,4 +12103,52 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 220 Passed: Minimalist Modern Quán Quen (Icon Search, Zero Extra Cards & + Vị trí Photo Pin) QĐ 289 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 220 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (220/220)!');
+// ---------------------------------------------------------------------------
+// Test 221: QĐ 290 — Hide Map Attribution, Deduplicate Ward on Card & Airy Minimalist Glass Sheets
+// ---------------------------------------------------------------------------
+{
+  const styleDocSrc = fs.readFileSync(path.join(__dirname, 'docs', 'STYLE_HEOCON.md'), 'utf8');
+  const tokensSrc = fs.readFileSync(path.join(__dirname, 'src', 'theme', 'tokens.ts'), 'utf8');
+  const mapCardSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PlaceOsmMapCard.tsx'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(styleDocSrc.includes('Airy Minimalist Glass') && tokensSrc.includes('sheetInnerCardBg') && tokensSrc.includes('sheetHairlineBorder'), 'STYLE_HEOCON.md & tokens.ts must document Airy Minimalist Glass tokens');
+  assert.ok(mapCardSrc.includes('attributionControl: false') && mapCardSrc.includes('leaflet-control-attribution { display: none !important; }'), 'PlaceOsmMapCard must hide Leaflet/OSM attribution');
+  assert.ok(mapViewSrc.includes('getCompactCardTitle') && mapViewSrc.includes('neoTokens.sheetInnerCardBg') && mapViewSrc.includes('neoTokens.sheetHairlineBorder'), 'PiggySpendMapView must deduplicate Ward on card & use Airy Minimalist Glass sheets');
+
+  console.log('✅ Test 221 Passed: Hide Map Attribution, Deduplicate Ward on Card & Airy Minimalist Glass Sheets QĐ 290 verified cleanly!');
+}
+
+// ---------------------------------------------------------------------------
+// Test 222: QĐ 291 — Photo Thumbnail Map Pins, 3-Tab Segmented Card, Remove Quán Tủ & No Orange Card Border
+// ---------------------------------------------------------------------------
+{
+  const mapCardSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PlaceOsmMapCard.tsx'), 'utf8');
+  const mapViewSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+
+  assert.ok(
+    mapCardSrc.includes('photoUrl?: string | null') &&
+      mapCardSrc.includes('border: 2px solid #FFFFFF') &&
+      mapCardSrc.includes('heo-pin-img') &&
+      !mapCardSrc.includes('isFavorite'),
+    'PlaceOsmMapCard must use circular photo thumbnail pins with 2px white border and remove numbered/favorite pins'
+  );
+  assert.ok(
+    mapViewSrc.includes('segmentedFilterCard') &&
+      mapViewSrc.includes('Gần nhất') &&
+      mapViewSrc.includes('Ghé nhiều') &&
+      mapViewSrc.includes('Gần bạn'),
+    'PiggySpendMapView must wrap Gần nhất · Ghé nhiều · Gần bạn inside segmentedFilterCard'
+  );
+  assert.ok(
+    !mapViewSrc.includes('@pigfly_favorite_places_v1') &&
+      !mapViewSrc.includes('favoritePlaceIds') &&
+      !mapViewSrc.includes('Quán tủ') &&
+      !mapViewSrc.includes("borderColor: '#D9822B'"),
+    'PiggySpendMapView must completely remove Quán tủ ⭐ and orange #D9822B card border'
+  );
+
+  console.log('✅ Test 222 Passed: Photo Thumbnail Map Pins, 3-Tab Segmented Card, Remove Quán Tủ & No Orange Card Border QĐ 291 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 222 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (222/222)!');
