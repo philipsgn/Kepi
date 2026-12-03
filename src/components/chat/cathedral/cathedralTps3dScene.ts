@@ -531,6 +531,8 @@ function stepCathedralTps(st, dt) {
         p.targetZ = p.waypoints[0].z;
       } else {
         p.walking = false;
+        p.vx = 0; p.vz = 0;
+        if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; p._dbg.maxPenetration = 0; p._dbg.lastNormal = null; }
         var act = p.pendingAction;
         p.pendingAction = null;
         if (act === 'dip_holy_water') {
@@ -560,22 +562,27 @@ function stepCathedralTps(st, dt) {
                       (p.x >= -7.45 && p.x <= -6.0 && p.z >= 7.8 && p.z <= 11.0) ||
                       (p.x >= -2.2 && p.x <= 2.2 && p.z >= 14.5 && p.z <= 16.1);
       var speedCt = onAnyRamp ? 2.6 : 3.6;
-      if (onAnyRamp || typeof slidePigStep !== 'function') {
+      if (typeof slidePigStep === 'function') {
+        var ctObs = (CATHEDRAL_NAV_GRAPH.navBoxes || []).concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(CATHEDRAL_NAV_GRAPH.dividerWalls, 0.08) : []);
+        var stpCt = slidePigStep(p, curWp.x, curWp.z, speedCt, dt, function(cx, cz) {
+          return clampCathedralWalkPos(st, cx, cz, p.y);
+        }, ctObs);
+        p.x = stpCt.x; p.z = stpCt.z;
+        if (stpCt.stuck) {
+          if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
+          if (!p.waypoints || p.waypoints.length === 0) {
+            p.walking = false; p.pendingAction = null;
+            p.vx = 0; p.vz = 0;
+            if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; }
+          }
+          p._stuckTimer = 0;
+        }
+      } else {
         var spd = Math.min(dist, speedCt * dt);
         var next = clampCathedralWalkPos(st, p.x + (dx / dist) * spd, p.z + (dz / dist) * spd, p.y);
         p.x = next.x; p.z = next.z;
         var tyaw = Math.atan2(dx, dz);
         p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
-      } else {
-        var stpCt = slidePigStep(p, curWp.x, curWp.z, speedCt, dt, function(cx, cz) {
-          return clampCathedralWalkPos(st, cx, cz, p.y);
-        });
-        p.x = stpCt.x; p.z = stpCt.z;
-        if (stpCt.stuck) {
-          if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
-          if (!p.waypoints || p.waypoints.length === 0) { p.walking = false; p.pendingAction = null; }
-          p._stuckTimer = 0;
-        }
       }
     }
   }
@@ -1005,7 +1012,8 @@ function renderCathedralWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
   if (typeof drawPhysicsDebugOverlay === 'function') {
-    drawPhysicsDebugOverlay(wgl, st.pig, CATHEDRAL_NAV_GRAPH.navBoxes);
+    var ctDbgObs = (CATHEDRAL_NAV_GRAPH.navBoxes || []).concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(CATHEDRAL_NAV_GRAPH.dividerWalls, 0.08) : []);
+    drawPhysicsDebugOverlay(wgl, st.pig, ctDbgObs);
   }
 
   // 6. TIA NẮNG KÍNH MÀU, SÓNG ÂM CHUÔNG, HẠT NẾN & VÒNG CHẠM SÀN

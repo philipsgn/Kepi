@@ -797,24 +797,24 @@ function drawPhysicsDebugOverlay(wgl, pig, obsBoxes) {
   var dm = wgl.drawMesh;
   var py = pig.y || 0;
   var rad = (typeof PIG_PHYSICS_CFG !== 'undefined' && PIG_PHYSICS_CFG.radius) ? PIG_PHYSICS_CFG.radius : 0.26;
-  // 1) Vòng tròn Circle Collider XZ dưới chân chú Heo
-  dm('torus', 'white', pig.x, py + 0.04, pig.z, Math.PI * 0.5, 0, 0, rad * 2.0, rad * 2.0, 0.14, { tint: [1.0, 0.88, 0.12, 1], emissive: 1.4 });
+  // 1) Vòng tròn Circle Collider XZ nâng +0.14m (không bị cắt khuất bởi bậc cầu thang)
+  dm('torus', 'white', pig.x, py + 0.14, pig.z, Math.PI * 0.5, 0, 0, rad * 2.0, rad * 2.0, 0.14, { tint: [1.0, 0.88, 0.12, 1], emissive: 1.4 });
   var dbg = pig._dbg || null;
   if (dbg) {
-    // 2) Vectơ vận tốc (vx, vz) màu xanh dương
+    // 2) Vectơ vận tốc (vx, vz) màu xanh dương gọn sắc (tách biệt với biển chỉ dẫn sàn)
     var vLen = Math.hypot(dbg.vx || 0, dbg.vz || 0);
     if (vLen > 0.05) {
       var vYaw = Math.atan2(dbg.vx, dbg.vz);
-      var barLen = Math.min(1.6, vLen * 0.35);
-      dm('box', 'white', pig.x + Math.sin(vYaw) * barLen * 0.5, py + 0.18, pig.z + Math.cos(vYaw) * barLen * 0.5, 0, vYaw, 0, 0.045, 0.045, barLen, { tint: [0.22, 0.68, 1.0, 1], emissive: 1.45 });
+      var barLen = Math.min(0.95, vLen * 0.22);
+      dm('box', 'white', pig.x + Math.sin(vYaw) * barLen * 0.5, py + 0.24, pig.z + Math.cos(vYaw) * barLen * 0.5, 0, vYaw, 0, 0.045, 0.045, barLen, { tint: [0.22, 0.68, 1.0, 1], emissive: 1.45 });
     }
     // 3) Vectơ pháp tuyến va chạm (nx, nz) màu đỏ
     if (dbg.lastNormal) {
       var nYaw = Math.atan2(dbg.lastNormal.x, dbg.lastNormal.z);
-      dm('box', 'white', pig.x + dbg.lastNormal.x * 0.42, py + 0.26, pig.z + dbg.lastNormal.z * 0.42, 0, nYaw, 0, 0.055, 0.055, 0.82, { tint: [1.0, 0.18, 0.18, 1], emissive: 1.5 });
+      dm('box', 'white', pig.x + dbg.lastNormal.x * 0.36, py + 0.30, pig.z + dbg.lastNormal.z * 0.36, 0, nYaw, 0, 0.055, 0.055, 0.72, { tint: [1.0, 0.18, 0.18, 1], emissive: 1.5 });
     }
   }
-  // 4) Wireframe các AABB collider quanh Heo (trong bán kính 10m)
+  // 4) Wireframe các AABB collider thực tế quanh Heo (đo theo điểm gần nhất, khớp độ cao [minY..maxY])
   if (obsBoxes && obsBoxes.length) {
     for (var i = 0; i < obsBoxes.length; i++) {
       var b = obsBoxes[i];
@@ -823,10 +823,14 @@ function drawPhysicsDebugOverlay(wgl, pig, obsBoxes) {
       var z1 = typeof b.z1 === 'number' ? b.z1 : b.minZ;
       var x2 = typeof b.x2 === 'number' ? b.x2 : b.maxX;
       var z2 = typeof b.z2 === 'number' ? b.z2 : b.maxZ;
-      if (typeof b.minY === 'number' && (py < b.minY - 0.3 || py > (b.maxY || 99) + 0.2)) continue;
-      var cx = (x1 + x2) * 0.5, cz = (z1 + z2) * 0.5;
-      if (Math.hypot(cx - pig.x, cz - pig.z) > 10.5) continue;
-      drawDebugBoxWireframe(wgl, x1, py, z1, x2, py + 0.72, z2, [0.16, 0.96, 0.44, 1]);
+      var bMinY = typeof b.minY === 'number' ? b.minY : py;
+      var bMaxY = typeof b.maxY === 'number' ? b.maxY : (bMinY + 0.85);
+      if (py < bMinY - 0.55 || py > bMaxY + 0.35) continue;
+      var nqx = Math.max(x1, Math.min(x2, pig.x)), nqz = Math.max(z1, Math.min(z2, pig.z));
+      if (Math.hypot(nqx - pig.x, nqz - pig.z) > 8.5) continue;
+      var wy1 = Math.max(py - 0.12, bMinY);
+      var wy2 = Math.min(wy1 + 1.55, Math.max(wy1 + 0.52, bMaxY));
+      drawDebugBoxWireframe(wgl, x1, wy1, z1, x2, wy2, z2, [0.16, 0.96, 0.44, 1]);
     }
   }
 }

@@ -564,6 +564,61 @@ function createStadiumTpsState() {
   };
 }
 
+// Nguồn sự thật chung 1:1 giữa Physics (Circle-AABB Slide + Spatial Hash) & Debug Wireframe SVĐ (QĐ 307)
+function getStadiumPhysicsData(st) {
+  if (st && st._physData) return st._physData;
+  var boxes = (typeof buildDividerWallColliders === 'function')
+    ? buildDividerWallColliders(STADIUM_NAV_GRAPH.dividerWalls, 0.08)
+    : [];
+  var statics = [
+    // 4 trụ Turnstile QR lối vào đường hầm
+    { x1: -2.48, z1: 0.07, x2: -2.22, z2: 1.03, minY: -0.2, maxY: 1.15 },
+    { x1: -1.31, z1: 0.07, x2: -1.05, z2: 1.03, minY: -0.2, maxY: 1.15 },
+    { x1:  1.05, z1: 0.07, x2:  1.31, z2: 1.03, minY: -0.2, maxY: 1.15 },
+    { x1:  2.22, z1: 0.07, x2:  2.48, z2: 1.03, minY: -0.2, maxY: 1.15 },
+    // Quầy Bar & Fan Shop hầm CĐV
+    { x1: -3.40, z1: 5.20, x2: -2.12, z2: 10.20, minY: -0.2, maxY: 1.55 },
+    { x1:  2.12, z1: 5.20, x2:  3.40, z2: 10.20, minY: -0.2, maxY: 1.55 },
+    // Thành 2 cầu thang kính Vomitory (X = ±5.0 ± 0.96, Z = 18.0..25.4)
+    { x1: -6.22, z1: 18.0, x2: -6.04, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1: -3.96, z1: 18.0, x2: -3.78, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1:  3.78, z1: 18.0, x2:  3.96, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1:  6.04, z1: 18.0, x2:  6.22, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    // Bể sục Cryo & Bàn sa bàn 2 Phòng Thay Đồ
+    { x1: -9.32, z1: 29.18, x2: -7.48, z2: 30.42, minY: -0.2, maxY: 1.15 },
+    { x1:  7.48, z1: 29.18, x2:  9.32, z2: 30.42, minY: -0.2, maxY: 1.15 },
+    { x1: -12.57, z1: 24.48, x2: -11.08, z2: 25.67, minY: -0.2, maxY: 1.15 },
+    { x1:  11.08, z1: 24.48, x2:  12.57, z2: 25.67, minY: -0.2, maxY: 1.15 },
+    // 2 Cabin Kỹ Thuật kính cong ngoài đường Piste
+    { x1: -11.80, z1: 46.00, x2: -3.40, z2: 48.20, minY: 0.5, maxY: 2.20 },
+    { x1:   3.40, z1: 46.00, x2: 11.80, z2: 48.20, minY: 0.5, maxY: 2.20 },
+    // Bệ Cúp Vàng & Bàn họp báo Sảnh VIP
+    { x1: 9.83, z1: 17.53, x2: 12.57, z2: 19.67, minY: 3.3, maxY: 4.85 },
+    // 4 Khán Đài Góc Tầng 1
+    { x1: -31.8, z1: 30.0, x2: -21.6, z2: 41.2, minY: 3.3, maxY: 5.8 },
+    { x1:  21.6, z1: 30.0, x2:  31.8, z2: 41.2, minY: 3.3, maxY: 5.8 },
+    { x1: -31.8, z1: 86.8, x2: -21.6, z2: 94.8, minY: 3.3, maxY: 5.8 },
+    { x1:  21.6, z1: 86.8, x2:  31.8, z2: 94.8, minY: 3.3, maxY: 5.8 }
+  ];
+  for (var si = 0; si < statics.length; si++) boxes.push(statics[si]);
+  var seats = (st && st.standSeats) ? st.standSeats : [];
+  for (var ci = 0; ci < seats.length; ci++) {
+    var s = seats[ci];
+    var isSide = s.stand === 'west' || s.stand === 'east';
+    var hx = isSide ? 0.16 : 0.22;
+    var hz = isSide ? 0.22 : 0.16;
+    boxes.push({
+      x1: s.x - hx, z1: s.z - hz, x2: s.x + hx, z2: s.z + hz,
+      minY: s.y - 0.12, maxY: s.y + 0.88,
+      seatId: s.occupied ? -1 : s.id
+    });
+  }
+  var hash = (typeof buildSpatialHash2D === 'function') ? buildSpatialHash2D(boxes, 2.0) : null;
+  var data = { boxes: boxes, hash: hash };
+  if (st) st._physData = data;
+  return data;
+}
+
 function clampStadiumWalkPos(st, x, z, yArg) {
   var y = typeof yArg === 'number' ? yArg : (st && st.pig ? (st.pig.y || 0) : 0);
   var nx = x, nz = z;
@@ -1283,6 +1338,8 @@ function stepStadiumTps(st, dt) {
         p.targetZ = p.waypoints[0].z;
       } else {
         p.walking = false;
+        p.vx = 0; p.vz = 0;
+        if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; p._dbg.maxPenetration = 0; p._dbg.lastNormal = null; }
         finishPendingSeat();
         if (p.pendingAction) {
           executeStadiumAction(st, p.pendingAction);
@@ -1293,23 +1350,18 @@ function stepStadiumTps(st, dt) {
       var onStairOrRamp = (Math.abs(Math.abs(p.x) - 5.0) <= 1.35 && p.z >= 17.5 && p.z <= 25.8) ||
                           (Math.abs(p.x) <= 2.4 && p.z >= 37.0 && p.z <= 44.0);
       var speedSt = onStairOrRamp ? 3.4 : 4.2;
-      if (onStairOrRamp || typeof slidePigStep !== 'function') {
-        var spd = Math.min(dist, speedSt * dt);
-        var nx = p.x + (dx / dist) * spd;
-        var nz = p.z + (dz / dist) * spd;
-        var cl = clampStadiumWalkPos(st, nx, nz, p.y);
-        p.x = cl.x; p.z = cl.z;
-        var tyaw = Math.atan2(dx, dz);
-        p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
-      } else {
+      if (typeof slidePigStep === 'function') {
+        var physSt = getStadiumPhysicsData(st);
         var stpSt = slidePigStep(p, curWp.x, curWp.z, speedSt, dt, function(cx, cz) {
           return clampStadiumWalkPos(st, cx, cz, p.y);
-        });
+        }, physSt.boxes, physSt.hash);
         p.x = stpSt.x; p.z = stpSt.z;
         if (stpSt.stuck) {
           if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
           if (!p.waypoints || p.waypoints.length === 0) {
             p.walking = false;
+            p.vx = 0; p.vz = 0;
+            if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; }
             var slStuck = (p.pendingSeatId >= 0 && st.stools) ? st.stools[p.pendingSeatId] : null;
             if (slStuck && Math.hypot(p.x - slStuck.x, p.z - slStuck.z) < 0.95) {
               finishPendingSeat();
@@ -1318,6 +1370,12 @@ function stepStadiumTps(st, dt) {
           }
           p._stuckTimer = 0;
         }
+      } else {
+        var spd = Math.min(dist, speedSt * dt);
+        var cl = clampStadiumWalkPos(st, p.x + (dx / dist) * spd, p.z + (dz / dist) * spd, p.y);
+        p.x = cl.x; p.z = cl.z;
+        var tyaw = Math.atan2(dx, dz);
+        p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
       }
     }
   }
@@ -2359,7 +2417,7 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
   if (typeof drawPhysicsDebugOverlay === 'function') {
-    drawPhysicsDebugOverlay(wgl, st.pig, STADIUM_NAV_GRAPH.navBoxes);
+    drawPhysicsDebugOverlay(wgl, st.pig, getStadiumPhysicsData(st).boxes);
   }
 
   // J. VÒNG SÓNG CHẠM SÀN & PHÁO GIẤY CỔ VŨ

@@ -217,7 +217,8 @@ function drawPigBillboardWebgl(wgl, cam, pig, t, isAiCoach) {
 
   var rel = bbNormAngle((pig.yaw || 0) - camLookYaw);
   var absRel = Math.abs(rel);
-  var view = absRel < 0.78 ? 'back' : (absRel > 2.32 ? 'front' : (rel > 0 ? 'right' : 'left'));
+  // Camera WebGL M4.lookAt có trục phải R = (-Fz, 0, Fx) => rel > 0 là quay sang TRÁI màn hình!
+  var view = absRel < 0.78 ? 'back' : (absRel > 2.32 ? 'front' : (rel > 0 ? 'left' : 'right'));
   var stepPhase = pig.walking ? (Math.sin(t * 14) >= 0 ? 1 : -1) : 0;
   var seated = pig.seated ? 1 : 0;
   var blink = (t % 3.8) < 0.14 ? 1 : 0;
@@ -502,7 +503,7 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
 
   var texKey = ensureHumanBillboardTex(wgl, role, angleKey, stepPhase, seated, blink, eating, shirtHex, hairHex, carryProp);
   var liftY = seated ? 0.24 : 0;
-  var flipX = (angleKey === 'side' && rel < 0) ? -1 : 1;
+  var flipX = (angleKey === 'side' && rel > 0) ? -1 : 1;
 
   if (!h.skipShadow) {
     wgl.setBlend('alpha');

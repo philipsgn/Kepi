@@ -478,6 +478,8 @@ function stepCafeTps(st, dt) {
         p.targetZ = p.waypoints[0].z;
       } else {
         p.walking = false;
+        p.vx = 0; p.vz = 0;
+        if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; p._dbg.maxPenetration = 0; p._dbg.lastNormal = null; }
         if (p.pendingSeatId >= 0) {
           var ch = st.chairs[p.pendingSeatId];
           if (ch) {
@@ -510,11 +512,13 @@ function stepCafeTps(st, dt) {
         p.x += (dx / dist) * spd;
         p.z += (dz / dist) * spd;
         p.yaw = cafeLerpAngle(p.yaw || 0, Math.atan2(dx, dz), Math.min(1, dt * 12));
+        p._dbg = { vx: Math.round((dx / dist) * speedCf * 100) / 100, vz: Math.round((dz / dist) * speedCf * 100) / 100, substeps: 1, maxPenetration: 0, lastNormal: null };
       } else if (typeof slidePigStep === 'function') {
         var fyCur = p.y >= 1.9 ? 3.4 : 0;
+        var cafeObs = getCafeObstacles(fyCur, st.f1Tables, st.f2Tables);
         var stp = slidePigStep(p, curWp.x, curWp.z, speedCf, dt, function(cx, cz) {
           return clampCafeWalkPos(st, cx, cz, fyCur);
-        });
+        }, cafeObs);
         p.x = stp.x; p.z = stp.z;
         if (stp.stuck) {
           if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();

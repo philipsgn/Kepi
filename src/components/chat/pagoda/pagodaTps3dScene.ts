@@ -601,6 +601,8 @@ function stepPagodaTps(st, dt) {
         p.targetZ = p.waypoints[0].z;
       } else {
         p.walking = false;
+        p.vx = 0; p.vz = 0;
+        if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; p._dbg.maxPenetration = 0; p._dbg.lastNormal = null; }
         if (p.pendingAction) {
           runPagodaContextAction(st, p.pendingAction);
           p.pendingAction = null;
@@ -609,7 +611,22 @@ function stepPagodaTps(st, dt) {
     } else {
       var onRamp = (p.y > 0.02 && p.y < 0.46);
       var speedPg = onRamp ? 2.6 : 3.8;
-      if (onRamp || typeof slidePigStep !== 'function') {
+      if (typeof slidePigStep === 'function') {
+        var pgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.08) : []);
+        var stpPg = slidePigStep(p, curWp.x, curWp.z, speedPg, dt, function(cx, cz) {
+          return clampPagodaWalkPos(st, cx, cz, p.y);
+        }, pgObs);
+        p.x = stpPg.x; p.z = stpPg.z;
+        if (stpPg.stuck) {
+          if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
+          if (!p.waypoints || p.waypoints.length === 0) {
+            p.walking = false; p.pendingAction = null;
+            p.vx = 0; p.vz = 0;
+            if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; }
+          }
+          p._stuckTimer = 0;
+        }
+      } else {
         var spd = Math.min(dist, speedPg * dt);
         var next = clampPagodaWalkPos(st, p.x + (dx / dist) * spd, p.z + (dz / dist) * spd, p.y);
         var moved = Math.hypot(next.x - p.x, next.z - p.z);
@@ -617,16 +634,6 @@ function stepPagodaTps(st, dt) {
         var tyaw = Math.atan2(dx, dz);
         p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
         if (moved < 0.002 && p.waypoints && p.waypoints.length <= 1) p.walking = false;
-      } else {
-        var stpPg = slidePigStep(p, curWp.x, curWp.z, speedPg, dt, function(cx, cz) {
-          return clampPagodaWalkPos(st, cx, cz, p.y);
-        });
-        p.x = stpPg.x; p.z = stpPg.z;
-        if (stpPg.stuck) {
-          if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
-          if (!p.waypoints || p.waypoints.length === 0) { p.walking = false; p.pendingAction = null; }
-          p._stuckTimer = 0;
-        }
       }
     }
   }
@@ -1283,7 +1290,8 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, t, false);
   }
   if (typeof drawPhysicsDebugOverlay === 'function') {
-    drawPhysicsDebugOverlay(wgl, st.pig, PAGODA_OBSTACLES);
+    var pgDbgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.08) : []);
+    drawPhysicsDebugOverlay(wgl, st.pig, pgDbgObs);
   }
 
   // I. CHỮ KINH PHẬT ÁNH KIM BAY NHẸ + KHÓI TRẦM XOẮN + VÒNG SÓNG CHẠM SÀN

@@ -779,13 +779,20 @@ function stepMarketTps(st, dt) {
       }
     } else {
       if (typeof slidePigStep === 'function') {
+        if (!st._mkHash && typeof buildSpatialHash2D === 'function') {
+          st._mkHash = buildSpatialHash2D(MARKET_STALL_AABBS, 2.0);
+        }
         var stpMk = slidePigStep(p, curWp.x, curWp.z, 3.6, dt, function(cx, cz) {
           return clampMarketWalkPos(st, cx, cz);
-        });
+        }, MARKET_STALL_AABBS, st._mkHash);
         p.x = stpMk.x; p.z = stpMk.z;
         if (stpMk.stuck) {
           if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
-          if (!p.waypoints || p.waypoints.length === 0) { p.walking = false; p.pendingAction = null; }
+          if (!p.waypoints || p.waypoints.length === 0) {
+            p.walking = false; p.pendingAction = null;
+            p.vx = 0; p.vz = 0;
+            if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; }
+          }
           p._stuckTimer = 0;
         }
       } else {
@@ -1626,7 +1633,7 @@ function renderMarketWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
   if (typeof drawPhysicsDebugOverlay === 'function') {
-    drawPhysicsDebugOverlay(wgl, st.pig, MARKET_NAV_GRAPH.navBoxes);
+    drawPhysicsDebugOverlay(wgl, st.pig, MARKET_STALL_AABBS);
   }
 
   /* ---------------- E. VÒNG SÓNG CHẠM SÀN TAP-TO-WALK ---------------- */

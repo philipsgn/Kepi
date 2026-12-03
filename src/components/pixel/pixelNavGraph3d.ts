@@ -660,8 +660,37 @@ function normalizePhysicsBoxes(boxes) {
       x2: typeof b.x2 === 'number' ? b.x2 : b.maxX,
       z2: typeof b.z2 === 'number' ? b.z2 : b.maxZ,
       minY: typeof b.minY === 'number' ? b.minY : -99,
-      maxY: typeof b.maxY === 'number' ? b.maxY : 99
+      maxY: typeof b.maxY === 'number' ? b.maxY : 99,
+      seatId: typeof b.seatId === 'number' ? b.seatId : -1,
+      skipOnStair: !!b.skipOnStair
     });
+  }
+  return out;
+}
+
+function buildDividerWallColliders(dividerWalls, halfThick) {
+  var out = [];
+  if (!dividerWalls || !dividerWalls.length) return out;
+  var ht = (typeof halfThick === 'number') ? halfThick : 0.08;
+  for (var i = 0; i < dividerWalls.length; i++) {
+    var w = dividerWalls[i];
+    if (!w) continue;
+    var ops = (w.openings && w.openings.length) ? w.openings.slice().sort(function(a, b) { return a.a1 - b.a1; }) : [];
+    var cur = w.minSpan;
+    var minY = typeof w.minY === 'number' ? w.minY : -1;
+    var maxY = typeof w.maxY === 'number' ? w.maxY : 12;
+    for (var oi = 0; oi < ops.length; oi++) {
+      var o = ops[oi];
+      if (o.a1 > cur + 0.04) {
+        if (w.axis === 'x') out.push({ x1: w.pos - ht, z1: cur, x2: w.pos + ht, z2: o.a1, minY: minY, maxY: maxY });
+        else out.push({ x1: cur, z1: w.pos - ht, x2: o.a1, z2: w.pos + ht, minY: minY, maxY: maxY });
+      }
+      if (o.a2 > cur) cur = o.a2;
+    }
+    if (w.maxSpan > cur + 0.04) {
+      if (w.axis === 'x') out.push({ x1: w.pos - ht, z1: cur, x2: w.pos + ht, z2: w.maxSpan, minY: minY, maxY: maxY });
+      else out.push({ x1: cur, z1: w.pos - ht, x2: w.maxSpan, z2: w.pos + ht, minY: minY, maxY: maxY });
+    }
   }
   return out;
 }
@@ -708,7 +737,7 @@ function querySpatialHash2D(hash, minX, minZ, maxX, maxZ) {
   return res;
 }
 
-function resolveCircleAabbSubstep(pos, vel, radius, skin, boxes, floorY, dbg) {
+function resolveCircleAabbSubstep(pos, vel, radius, skin, boxes, floorY, dbg, skipSeatId) {
   if (!boxes || !boxes.length) return false;
   var hitAny = false;
   var fy = typeof floorY === 'number' ? floorY : 0;
@@ -718,6 +747,7 @@ function resolveCircleAabbSubstep(pos, vel, radius, skin, boxes, floorY, dbg) {
     var iterHit = false;
     for (var i = 0; i < boxes.length; i++) {
       var b = boxes[i];
+      if (typeof skipSeatId === 'number' && skipSeatId >= 0 && b.seatId === skipSeatId) continue;
       if (fy < b.minY - 0.18 || fy > b.maxY + 0.05) continue;
       var qx = Math.max(b.x1, Math.min(b.x2, pos.x));
       var qz = Math.max(b.z1, Math.min(b.z2, pos.z));
@@ -812,11 +842,12 @@ function stepCharacterControllerXZ(p, wx, wz, maxSpeed, dt, clampFn, boxesOpt, s
     ? querySpatialHash2D(spatialHashOpt, pos.x - cfg.radius - moveLen - 0.5, pos.z - cfg.radius - moveLen - 0.5, pos.x + cfg.radius + moveLen + 0.5, pos.z + cfg.radius + moveLen + 0.5)
     : (boxesOpt ? normalizePhysicsBoxes(boxesOpt) : null);
 
+  var skipSId = (typeof p.pendingSeatId === 'number' && p.pendingSeatId >= 0) ? p.pendingSeatId : -1;
   for (var si = 0; si < substeps; si++) {
     pos.x += vel.vx * subDt;
     pos.z += vel.vz * subDt;
     if (candBoxes && candBoxes.length) {
-      resolveCircleAabbSubstep(pos, vel, cfg.radius, cfg.skinWidth, candBoxes, p.y || 0, p._dbg);
+      resolveCircleAabbSubstep(pos, vel, cfg.radius, cfg.skinWidth, candBoxes, p.y || 0, p._dbg, skipSId);
     }
     if (typeof clampFn === 'function') {
       var preX = pos.x, preZ = pos.z;

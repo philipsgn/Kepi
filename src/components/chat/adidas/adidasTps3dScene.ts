@@ -750,10 +750,12 @@ function stepAdidasTps(st, dt) {
         p.z = p.z + (dz / dist) * spd;
         var tyaw = Math.atan2(dx, dz);
         p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
+        p._dbg = { vx: Math.round((dx / dist) * speedNow * 100) / 100, vz: Math.round((dz / dist) * speedNow * 100) / 100, substeps: 1, maxPenetration: 0, lastNormal: null };
       } else if (typeof slidePigStep === 'function') {
+        var adObs = getAdidasObstacles((p.y || 0) >= 1.9 ? 3.4 : 0).concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(ADIDAS_NAV_GRAPH.dividerWalls, 0.08) : []);
         var stp = slidePigStep(p, curWp.x, curWp.z, speedNow, dt, function(cx, cz) {
           return clampAdidasWalkPos(st, cx, cz, p.y);
-        });
+        }, adObs);
         p.x = stp.x; p.z = stp.z;
         if (stp.stuck) {
           if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
@@ -1589,7 +1591,8 @@ function renderAdidasWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   }
   if (typeof drawPhysicsDebugOverlay === 'function') {
-    drawPhysicsDebugOverlay(wgl, st.pig, getAdidasObstacles((st.pig.y || 0) >= 1.9 ? 3.4 : 0));
+    var adDbgBoxes = getAdidasObstacles((st.pig.y || 0) >= 1.9 ? 3.4 : 0).concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(ADIDAS_NAV_GRAPH.dividerWalls, 0.08) : []);
+    drawPhysicsDebugOverlay(wgl, st.pig, adDbgBoxes);
   }
 
   // Kính cửa sổ Tầng 1-2, Lan can vòm Tầng 2 & Lưới Gôn bán trong suốt vẽ SAU cùng với alpha blend

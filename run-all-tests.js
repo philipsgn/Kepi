@@ -12807,4 +12807,106 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 237 Passed: AAA Character Controller (Circle-AABB Slide, Depenetration, 15fps Substep, Spatial Hash, Fixed 60Hz & Debug Overlay) QĐ 306 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 237 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (237/237)!');
+// ---------------------------------------------------------------------------
+// Test 238: QĐ 307 — Billboard Left/Right Parity + 7/7 Venue Physics/Debug 1:1 Sync + Stair Live Telemetry
+// ---------------------------------------------------------------------------
+{
+  const extractRaw238 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`;/); return m ? m[1] : src; };
+  const tpsCode238 = extractRaw238(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const wglCode238 = extractRaw238(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8'));
+  const bbCode238 = extractRaw238(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTpsBillboards.ts'), 'utf8'));
+  const navCode238 = extractRaw238(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stWall238 = extractRaw238(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8'));
+  const stScene238 = extractRaw238(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8'));
+
+  const res238 = new Function('document', tpsCode238 + '\n' + wglCode238 + '\n' + bbCode238 + '\n' + navCode238 + '\n' + stWall238 + '\n' + stScene238 + `
+    var drawnTexKeys = [];
+    var drawnHumanOpts = [];
+    var torusYs = [];
+    var mockWgl = {
+      hasTexture: function() { return true; },
+      registerTextureCanvas: function() {},
+      setBlend: function() {},
+      drawMesh: function(mesh, tex, x, y, z, rx, ry, rz, sx, sy, sz, opts) {
+        if (mesh === 'quad') {
+          drawnTexKeys.push(tex);
+          if (opts && typeof opts.us === 'number') drawnHumanOpts.push(opts.us);
+        }
+        if (mesh === 'torus') torusYs.push(y);
+      }
+    };
+    var cam = { pos: { x: 0, y: 2.0, z: -4.0 } }; // Nhìn về +Z => +X là bên TRÁI màn hình!
+    drawPigBillboardWebgl(mockWgl, cam, { x: 0, y: 0, z: 0, yaw: Math.PI * 0.5, walking: false }, 0, false);
+    drawPigBillboardWebgl(mockWgl, cam, { x: 0, y: 0, z: 0, yaw: -Math.PI * 0.5, walking: false }, 0, false);
+    drawHumanBillboardWebgl(mockWgl, cam, { x: 0, y: 0, z: 0, yaw: 1.0, role: 'customer' }, 0);
+    drawHumanBillboardWebgl(mockWgl, cam, { x: 0, y: 0, z: 0, yaw: -1.0, role: 'customer' }, 0);
+
+    // 2) Tách collider tường có cửa mở
+    var splitWalls = buildDividerWallColliders([
+      { axis: 'x', pos: 6.0, minSpan: 0, maxSpan: 20, minY: 0, maxY: 4, openings: [{ a1: 8, a2: 12 }] }
+    ], 0.08);
+
+    // 3) Kiểm tra Stadium Physics Data thực tế (có từng ghế standSeats & tường hầm, không dùng macro navBoxes)
+    var st = createStadiumTpsState();
+    var pData = getStadiumPhysicsData(st);
+
+    // Va chạm ghế đã ngồi ở Khán Đài Nam tạo normal & penetration thật
+    var occ = null;
+    for (var si = 0; si < st.standSeats.length; si++) {
+      if (st.standSeats[si].stand === 'south' && st.standSeats[si].occupied) { occ = st.standSeats[si]; break; }
+    }
+    st.pig.x = occ.x; st.pig.y = occ.y; st.pig.z = occ.z + 0.55;
+    st.pig.walking = true;
+    st.pig.waypoints = [{ x: occ.x, y: occ.y, z: occ.z }];
+    st.pig.targetX = occ.x; st.pig.targetZ = occ.z;
+    var hitNormal = null, hitPen = 0;
+    for (var k = 0; k < 15; k++) {
+      stepStadiumTps(st, 1/60);
+      if (st.pig._dbg && st.pig._dbg.lastNormal) hitNormal = st.pig._dbg.lastNormal;
+      if (st.pig._dbg && st.pig._dbg.maxPenetration > hitPen) hitPen = st.pig._dbg.maxPenetration;
+    }
+
+    // Leo cầu thang Vomitory cập nhật _dbg.vz sống (không bị bypass onStairOrRamp)
+    st.pig.x = -5.0; st.pig.y = 0.2; st.pig.z = 18.4;
+    st.pig.walking = true;
+    st.pig.waypoints = [{ x: -5.0, y: 3.4, z: 24.0 }];
+    st.pig.targetX = -5.0; st.pig.targetZ = 24.0;
+    stepStadiumTps(st, 1/60);
+    stepStadiumTps(st, 1/60);
+    var stairVz = st.pig._dbg ? st.pig._dbg.vz : 0;
+
+    globalThis.window = { __tpsDebugPhysics: true };
+    drawPhysicsDebugOverlay(mockWgl, st.pig, pData.boxes);
+
+    return {
+      pigPlusXTex: drawnTexKeys[0],
+      pigMinusXTex: drawnTexKeys[1],
+      humanPlusXFlip: drawnHumanOpts[0],
+      humanMinusXFlip: drawnHumanOpts[1],
+      splitCount: splitWalls.length,
+      physCount: pData.boxes.length,
+      hitNormal: hitNormal,
+      hitPen: hitPen,
+      stairVz: stairVz,
+      torusLiftY: torusYs[0] - st.pig.y
+    };
+  `)({ createElement: () => ({ getContext: () => null }) });
+
+  assert.ok(res238.pigPlusXTex.indexOf('pig_left_') === 0, 'Walking +X (screen left in WebGL lookAt) must show pig_left_* (got ' + res238.pigPlusXTex + ')');
+  assert.ok(res238.pigMinusXTex.indexOf('pig_right_') === 0, 'Walking -X (screen right in WebGL lookAt) must show pig_right_* (got ' + res238.pigMinusXTex + ')');
+  assert.strictEqual(res238.humanPlusXFlip, -1, 'Human facing +X (screen left) must flipX=-1');
+  assert.strictEqual(res238.humanMinusXFlip, 1, 'Human facing -X (screen right) must flipX=1');
+  assert.strictEqual(res238.splitCount, 2, 'Divider wall with 1 opening must split cleanly into 2 solid AABBs');
+  assert.ok(res238.physCount >= 400, 'Stadium physics colliders must include walls + individual standSeats (got ' + res238.physCount + ')');
+  assert.ok(res238.hitNormal !== null && res238.hitPen > 0, 'Touching occupied Stadium chair must emit non-zero Normal & Penetration');
+  assert.ok(res238.stairVz > 0.5, 'Climbing Vomitory stairs must update live Vel instead of bypassing controller (vz=' + res238.stairVz + ')');
+  assert.ok(res238.torusLiftY >= 0.12, 'Debug XZ circle must lift >= 0.12m above stairs (got ' + res238.torusLiftY + ')');
+
+  // Verify 1:1 collider parity on the other venues (esp. Market stalls instead of undefined navBoxes)
+  const marketSrc238 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'market', 'marketTps3dScene.ts'), 'utf8');
+  assert.ok(marketSrc238.includes('drawPhysicsDebugOverlay(wgl, st.pig, MARKET_STALL_AABBS)') && marketSrc238.includes('MARKET_STALL_AABBS, st._mkHash'), 'Market must use MARKET_STALL_AABBS + Spatial Hash in both physics & debug overlay');
+
+  console.log('✅ Test 238 Passed: Billboard Left/Right Fix, 1:1 Real Colliders (Stadium Seats/Tunnel/Stairs + 7/7 Venues) & Debug Overlay Lift QĐ 307 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 238 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (238/238)!');
