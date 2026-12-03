@@ -2268,3 +2268,14 @@
         2. **Thảm Đỏ Thẫm Viền Vàng Hoàng Gia (`stadiumWallArt.ts`):** Thay `floorArrowStandsTex` (xanh đen + mũi tên `#38BDF8`) bằng thảm đỏ `#7F1D1D` dệt hoa văn chìm nhẹ + chỉ viền vàng `#F4B93B` (0 mũi tên).
         3. **Chuyển Tam Cấp & 12 Bậc Vomitory Sang Dốc Thoai Thoải `wedge` (`stadiumTps3dScene.ts`):** Thay 12 bậc Vomitory và các tam cấp Nam/Tây/Đông/Bắc bằng `dm('wedge', ...)` liền mạch, mở rộng thành kính Vomitory ra `±6.18 / ±3.82`, rút gọn trụ Turnstile cửa hầm còn 2 trụ rìa & nới rộng lối Fan Shop.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/WebglTpsBannerShell.tsx`, `src/components/chat/StadiumBannerWebView.tsx`, `src/components/chat/stadium/stadiumWallArt.ts`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 314 (Dứt Điểm Lỗi Xoay Tròn & Đi Lùi Quanh Lối Lên Khán Đài SVĐ):**
+    - *Bối cảnh:* Kiểm tra thực tế sau `QĐ 313` phát hiện khi chạm vào hoặc gần lối đi lên 4 khán đài (đặc biệt Nam/Tây/Đông/Bắc), chú Heo vẫn quay ngược / xoay tròn trước khi tới đích do 4 nguyên nhân phối hợp:
+        1. `appendStandAisleRoute` luôn ép đẩy waypoint cổng hành lang (`z = 27.4`, `z = 96.4`, `x = ±33.4`) **ngay cả khi chú Heo đã đứng qua ranh đó trên dốc lối đi** (`z >= 27.5`), khiến Heo quay 180° lùi lại rồi mới vòng lên.
+        2. `planStadiumRealtimePath` không xóa quán tính `(p.vx, p.vz)` cũ khi người chơi tap đổi hướng gắt (`dot < 0.4`), khiến `stepCharacterControllerXZ` vẽ cung tròn lớn ở 0.2s đầu.
+        3. `sTierDefs / wSideTiers / nTierDefs` kẹp mép lối đi `[-6.0..-4.0]` rộng `1.45m` xung đột với ngưỡng khóa khe đầu gối (`0.96m`), và thiếu `rayRampQuad` cho 4 mặt dốc `wedge` lên khán đài trong `pickStadiumTarget3D`.
+    - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
+        1. Nới khe lọt lòng bê tông dọc lối đi lên khán đài thành **`2.30m`** (`±3.85 / ±6.15`, v.v.) và miễn khóa khe đầu gối trên toàn bộ bề rộng lối đi vàng (`±1.15m`).
+        2. Thêm raycast `rayRampQuad` cho cả 4 dốc lên khán đài (Nam, Tây, Đông, Bắc) trong `pickStadiumTarget3D` + chặn đi lùi `z = 27.4 / 96.4 / ±33.4` khi Heo đã vượt qua ranh cổng lối đi.
+        3. Trong `planStadiumRealtimePath`, triệt tiêu quán tính `(p.vx, p.vz)` cũ khi đổi hướng tap `> 45°` và đi thẳng trực tiếp nếu đã ở trong/trước đúng lối đi khán đài.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.

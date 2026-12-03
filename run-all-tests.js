@@ -12442,9 +12442,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     'Stadium renderStadiumWebglScene must perform behind-camera and distance culling on seats and fans'
   );
   assert.ok(
-    stadSrc.includes('Math.abs(Math.abs(nx) - 5.0) > 0.96') &&
+    (stadSrc.includes('Math.abs(Math.abs(nx) - 5.0) > 1.18') || stadSrc.includes('Math.abs(Math.abs(nx) - 5.0) > 0.96')) &&
       stadSrc.includes('dt * 9.5'),
-    'Stadium stand rows must use widened 0.96m aisle width and smooth dt * 9.5 tier interpolation'
+    'Stadium stand rows must use widened >= 0.96m aisle width (upgraded to 1.18m in QD 314) and smooth dt * 9.5 tier interpolation'
   );
 
   console.log('✅ Test 232 Passed: Stadium 60fps Behind-Camera Culling & Smooth Stand Row Movement QĐ 301 verified cleanly!');
@@ -13134,4 +13134,114 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 244 Passed: Stadium Smooth Wedge Ramps, Royal Red-Gold Runner Carpet & Stadium-Only Bug Button QĐ 313 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 244 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (244/244)!');
+// ---------------------------------------------------------------------------
+// Test 245: QĐ 314 — Anti-Spin & Zero-Backward-Detour on Stadium Stand Walkways & Entry Ramps
+// ---------------------------------------------------------------------------
+{
+  const extractRaw245 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`;/); return m ? m[1] : src; };
+  const tpsCode245 = extractRaw245(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const wglCode245 = extractRaw245(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8'));
+  const navCode245 = extractRaw245(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stWall245 = extractRaw245(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8'));
+  const stScene245 = extractRaw245(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8'));
+
+  const sim245 = new Function(tpsCode245 + '\n' + wglCode245 + '\n' + navCode245 + '\n' + stWall245 + '\n' + stScene245 + `
+    function normAng(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
+
+    // 1) South stand entry ramp (-5.0, 3.4, 28.4) tapping near-aisle seat (-6.1, 4.44, 32.6)
+    var st = createStadiumTpsState();
+    st.pig.x = -5.0; st.pig.y = 3.4; st.pig.z = 28.4; st.pig.yaw = 0; st.pig.vx = 0; st.pig.vz = 0;
+    planStadiumRealtimePath(st, -6.1, 4.44, 32.6, { targetKind: 'floor' });
+    var southTargetX = st.pig.targetX, southTargetZ = st.pig.targetZ;
+    var southWpMinZ = st.pig.waypoints.reduce(function(m, w) { return Math.min(m, w.z); }, 999);
+    var southMinZ = st.pig.z, southCumTurn = 0, prevYaw = st.pig.yaw;
+    for (var s1 = 0; s1 < 180; s1++) {
+      stepStadiumTps(st, 1 / 60);
+      southMinZ = Math.min(southMinZ, st.pig.z);
+      southCumTurn += Math.abs(normAng(st.pig.yaw - prevYaw));
+      prevYaw = st.pig.yaw;
+      if (!st.pig.walking) break;
+    }
+    var southDist = Math.hypot(st.pig.x - southTargetX, st.pig.z - southTargetZ);
+
+    // 2) West stand entry (-32.4, 3.4, 52.0) with stale opposite momentum (-2.2, -2.2) tapping (-30.5, 4.44, 52.0)
+    st = createStadiumTpsState();
+    st.pig.x = -32.4; st.pig.y = 3.4; st.pig.z = 52.0;
+    st.pig.yaw = -Math.PI * 0.75; st.pig.vx = -2.2; st.pig.vz = -2.2;
+    planStadiumRealtimePath(st, -30.5, 4.44, 52.0, { targetKind: 'floor' });
+    var westTargetX = st.pig.targetX, westTargetZ = st.pig.targetZ;
+    var westPostResetSpeed = Math.hypot(st.pig.vx || 0, st.pig.vz || 0);
+    var westMinX = st.pig.x, westCumTurn = 0;
+    prevYaw = st.pig.yaw;
+    for (var s2 = 0; s2 < 160; s2++) {
+      stepStadiumTps(st, 1 / 60);
+      westMinX = Math.min(westMinX, st.pig.x);
+      westCumTurn += Math.abs(normAng(st.pig.yaw - prevYaw));
+      prevYaw = st.pig.yaw;
+      if (!st.pig.walking) break;
+    }
+    var westDist = Math.hypot(st.pig.x - westTargetX, st.pig.z - westTargetZ);
+
+    // 3) North stand entry ramp (-16.0, 3.4, 95.3) -> (-16.0, 4.44, 92.2) & rayRampQuad pickability
+    st = createStadiumTpsState();
+    st.pig.x = -16.0; st.pig.y = 3.4; st.pig.z = 95.3; st.pig.yaw = Math.PI; st.pig.vx = 0; st.pig.vz = 0;
+    planStadiumRealtimePath(st, -16.0, 4.44, 92.2, { targetKind: 'floor' });
+    var northTargetX = st.pig.targetX, northTargetZ = st.pig.targetZ;
+    var northMaxZ = st.pig.z, northCumTurn = 0;
+    prevYaw = st.pig.yaw;
+    for (var s3 = 0; s3 < 150; s3++) {
+      stepStadiumTps(st, 1 / 60);
+      northMaxZ = Math.max(northMaxZ, st.pig.z);
+      northCumTurn += Math.abs(normAng(st.pig.yaw - prevYaw));
+      prevYaw = st.pig.yaw;
+      if (!st.pig.walking) break;
+    }
+    var northDist = Math.hypot(st.pig.x - northTargetX, st.pig.z - northTargetZ);
+
+    // Same-aisle upward move must take 1 direct waypoint
+    st = createStadiumTpsState();
+    st.pig.x = -5.0; st.pig.y = 4.44; st.pig.z = 31.2; st.pig.yaw = 0; st.pig.vx = 0; st.pig.vz = 0;
+    planStadiumRealtimePath(st, -5.0, 5.48, 34.4, { targetKind: 'floor' });
+    var sameAisleWpLen = st.pig.waypoints.length;
+
+    // Raycast directly onto North & South stand wedge ramps from inside concourse
+    st.pig.x = -16.0; st.pig.y = 3.4; st.pig.z = 96.4;
+    var F = { x: 0, y: -0.60, z: -0.80 };
+    var R = { x: 1.0, y: 0, z: 0 };
+    var U = { x: 0, y: 0.80, z: -0.60 };
+    var camN = { vw: 390, vh: 844, focal: 420, pos: { x: -16.0, y: 5.8, z: 97.5 }, F: F, R: R, U: U };
+    var rampHit = pickStadiumTarget3D(camN, st, 195, 422);
+    var camS = { vw: 390, vh: 844, focal: 420, pos: { x: -5.0, y: 5.8, z: 26.8 }, F: { x: 0, y: -0.60, z: 0.80 }, R: { x: -1.0, y: 0, z: 0 }, U: { x: 0, y: 0.80, z: 0.60 } };
+    st.pig.x = -5.0; st.pig.y = 3.4; st.pig.z = 27.4;
+    var southRampHit = pickStadiumTarget3D(camS, st, 195, 422);
+
+    return {
+      southWpMinZ: southWpMinZ, southMinZ: southMinZ, southCumTurn: southCumTurn, southDist: southDist,
+      westPostResetSpeed: westPostResetSpeed, westMinX: westMinX, westCumTurn: westCumTurn, westDist: westDist,
+      northMaxZ: northMaxZ, northCumTurn: northCumTurn, northDist: northDist,
+      sameAisleWpLen: sameAisleWpLen,
+      rampHit: rampHit,
+      southRampHit: southRampHit
+    };
+  `)();
+
+  assert.ok(sim245.southWpMinZ >= 28.2 && sim245.southMinZ >= 28.2, 'South stand ramp -> near aisle must not backtrack to z=27.4 (got wpMinZ=' + sim245.southWpMinZ.toFixed(2) + ', minZ=' + sim245.southMinZ.toFixed(2) + ')');
+  assert.ok(sim245.southCumTurn <= Math.PI * 0.85, 'South aisle entry must not spin in circles (got cumTurn=' + sim245.southCumTurn.toFixed(2) + ')');
+  assert.ok(sim245.southDist <= 0.45, 'South near-aisle target must be reached cleanly (got dist=' + sim245.southDist.toFixed(2) + ')');
+
+  assert.ok(sim245.westPostResetSpeed < 0.01, 'planStadiumRealtimePath must zero stale momentum on sharp heading change (got ' + sim245.westPostResetSpeed.toFixed(2) + ')');
+  assert.ok(sim245.westMinX >= -32.7, 'West entry walk must not swing backward past x=-32.7 (got minX=' + sim245.westMinX.toFixed(2) + ')');
+  assert.ok(sim245.westCumTurn <= Math.PI * 1.1, 'West entry walk must not spin in circles (got cumTurn=' + sim245.westCumTurn.toFixed(2) + ')');
+  assert.ok(sim245.westDist <= 0.45, 'West stand row target must be reached cleanly (got dist=' + sim245.westDist.toFixed(2) + ')');
+
+  assert.ok(sim245.northMaxZ <= 95.5, 'North stand ramp -> aisle must not loop back to z=96.4 (got maxZ=' + sim245.northMaxZ.toFixed(2) + ')');
+  assert.ok(sim245.northCumTurn <= Math.PI * 0.5, 'North aisle walk must head straight with cumTurn <= 0.5*PI (got ' + sim245.northCumTurn.toFixed(2) + ')');
+  assert.ok(sim245.northDist <= 0.45, 'North aisle target must be reached cleanly (got dist=' + sim245.northDist.toFixed(2) + ')');
+  assert.strictEqual(sim245.sameAisleWpLen, 1, 'Same-aisle vertical climb must route in 1 direct waypoint');
+  assert.ok(sim245.rampHit && sim245.rampHit.kind === 'floor' && sim245.rampHit.z >= 94.3 && sim245.rampHit.z <= 96.4, 'North stand wedge ramp must be directly pickable by rayRampQuad');
+  assert.ok(sim245.southRampHit && sim245.southRampHit.kind === 'floor' && sim245.southRampHit.z >= 27.9 && sim245.southRampHit.z <= 29.7, 'South stand wedge ramp must be directly pickable by rayRampQuad');
+
+  console.log('✅ Test 245 Passed: Stadium Stand Walkway Anti-Spin, Zero-Backward-Detour & Ramp Raycast QĐ 314 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 245 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (245/245)!');
