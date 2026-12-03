@@ -339,8 +339,8 @@ function clampPagodaWalkPos(st, x, z, curY) {
   if (nz >= 14.8 && nz <= 17.6 && Math.abs(nx - 5.8) < pad && (nz < 15.2 + 0.16 || nz > 17.2 - 0.16)) {
     nx = (st.pig && st.pig.x >= 5.8) ? (5.8 + pad) : (5.8 - pad);
   }
-  // Tường ngăn Nhà Chuông <-> Hành Lang Đông (Z = 14.8), mở rộng X ∈ [6.4, 8.4] khớp 100% với hành lang 8.6 - 0.24
-  if (nx >= 6.2 && Math.abs(nz - 14.8) < pad && (nx < 6.4 + 0.08 || nx > 8.4 - 0.06)) {
+  // Tường ngăn Nhà Chuông <-> Hành Lang Đông (Z = 14.8), mở rộng X ∈ [6.4, 8.4]
+  if (nx >= 6.2 && Math.abs(nz - 14.8) < pad && (nx < 6.42 || nx > 8.38)) {
     nz = (st.pig && st.pig.z >= 14.8) ? (14.8 + pad) : (14.8 - pad);
   }
 
@@ -612,7 +612,7 @@ function stepPagodaTps(st, dt) {
       var onRamp = (p.y > 0.02 && p.y < 0.46);
       var speedPg = onRamp ? 2.6 : 3.8;
       if (typeof slidePigStep === 'function') {
-        var pgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.08) : []);
+        var pgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.04) : []);
         var stpPg = slidePigStep(p, curWp.x, curWp.z, speedPg, dt, function(cx, cz) {
           return clampPagodaWalkPos(st, cx, cz, p.y);
         }, pgObs);
@@ -682,50 +682,54 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 2. Sàn đa cao độ (Y = 0.48 -> Y = 0.36 -> Y = 0.00)
+  // 2. Sàn đa cao độ — chọn giao điểm GẦN CAMERA NHẤT (smallest t) để đi tới/lui mọi gian không bắn xuyên tường!
   var floorHit = null, floorT = 999;
-  if (dy < -0.025) {
+  if (dy < -0.02) {
     var tMain = (0.48 - oy) / dy;
     if (tMain > 0.2 && tMain < 46) {
       var xm = ox + dx * tMain, zm = oz + dz * tMain;
       var inVest = (xm >= -5.8 && xm <= 5.8 && zm >= 14.8 && zm <= 17.6);
       var inWide = (xm >= -10.5 && xm <= 10.5 && zm >= 17.6 && zm <= 44.5);
       var inCorr = (xm >= 5.8 && xm <= 8.6 && zm >= 15.2 && zm <= 17.6);
-      if (inVest || inWide || inCorr) {
+      if ((inVest || inWide || inCorr) && tMain < floorT) {
         floorT = tMain;
         floorHit = { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
       }
     }
-    if (!floorHit) {
-      var tBell = (0.36 - oy) / dy;
-      if (tBell > 0.2 && tBell < 32) {
-        var xb = ox + dx * tBell, zb = oz + dz * tBell;
-        if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
-          floorT = tBell;
-          floorHit = { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
-        }
+    var tBell = (0.36 - oy) / dy;
+    if (tBell > 0.2 && tBell < 32 && tBell < floorT) {
+      var xb = ox + dx * tBell, zb = oz + dz * tBell;
+      if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
+        floorT = tBell;
+        floorHit = { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
       }
     }
-    if (!floorHit) {
-      var tGar = (0.0 - oy) / dy;
-      if (tGar > 0.2 && tGar < 32) {
-        var xg = ox + dx * tGar, zg = oz + dz * tGar;
-        if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
-          floorT = tGar;
-          floorHit = { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
-        }
+    var tGar = (0.0 - oy) / dy;
+    if (tGar > 0.2 && tGar < 32 && tGar < floorT) {
+      var xg = ox + dx * tGar, zg = oz + dz * tGar;
+      if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
+        floorT = tGar;
+        floorHit = { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
       }
     }
   }
 
-  // 3. Chạm Bất Kỳ Bức Tường Chùa (Tiền Đường, Hiên Chuông-Trà, Đại Hùng Bảo Điện — Wall-Tap QĐ 268)
+  // 3. Chạm Bất Kỳ Bức Tường Ngoài & Nội Thất Chùa (bao gồm Z=17.6, Z=14.8, X=6.2/5.8/8.6 — không đứng im hay bắn xuyên tường!)
   var pagodaWalls = [
     { axis: 'x', pos: -7.2, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.2 },
-    { axis: 'x', pos: 6.2, minSpan: 0.0, maxSpan: 5.6, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 5.5 },
-    { axis: 'z', pos: 0.0, minSpan: -7.2, maxSpan: 6.2, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: -6.6, maxClamp: 5.6 },
+    { axis: 'x', pos:  6.2, minSpan: 0.0, maxSpan: 10.4, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 10.3 },
+    { axis: 'x', pos:  6.2, minSpan: 13.0, maxSpan: 14.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 13.0, maxClamp: 14.4 },
+    { axis: 'z', pos:  0.0, minSpan: -7.2, maxSpan: 6.2, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: -6.6, maxClamp: 5.6 },
+    { axis: 'z', pos: 14.8, minSpan: -7.2, maxSpan: -2.0, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: -6.6, maxClamp: -2.0 },
+    { axis: 'z', pos: 14.8, minSpan:  2.0, maxSpan:  5.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp:  2.0, maxClamp:  5.5 },
+    { axis: 'z', pos: 14.8, minSpan:  8.4, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 8.4, maxClamp: 16.2 },
     { axis: 'x', pos: 16.8, minSpan: 5.6, maxSpan: 14.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.0, maxClamp: 14.2 },
-    { axis: 'z', pos: 5.6, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: 1, minClamp: 6.6, maxClamp: 16.2 },
-    { axis: 'z', pos: 14.8, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'z', pos:  5.6, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: 1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'x', pos:  8.6, minSpan: 14.8, maxSpan: 17.6, minY: 0.48, maxY: 4.5, floorY: 0.48, inwardSign: -1, minClamp: 15.1, maxClamp: 17.2 },
+    { axis: 'x', pos:  5.8, minSpan: 14.8, maxSpan: 15.2, minY: 0.48, maxY: 5.6, floorY: 0.48, inwardSign: 1, minClamp: 14.9, maxClamp: 15.2 },
+    { axis: 'x', pos:  5.8, minSpan: 17.2, maxSpan: 17.6, minY: 0.48, maxY: 5.6, floorY: 0.48, inwardSign: 1, minClamp: 17.2, maxClamp: 17.5 },
+    { axis: 'z', pos: 17.6, minSpan:  5.8, maxSpan: 10.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: 6.1, maxClamp: 8.3 },
+    { axis: 'z', pos: 17.6, minSpan: -10.5, maxSpan: -5.8, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: -10.0, maxClamp: -6.1 },
     { axis: 'x', pos: -10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: 1, minClamp: 18.0, maxClamp: 43.8 },
     { axis: 'x', pos: 10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: 18.0, maxClamp: 43.8 },
     { axis: 'z', pos: 44.5, minSpan: -10.5, maxSpan: 10.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: -9.8, maxClamp: 9.8 },
@@ -1290,7 +1294,7 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, t, false);
   }
   if (typeof drawPhysicsDebugOverlay === 'function') {
-    var pgDbgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.08) : []);
+    var pgDbgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.04) : []);
     drawPhysicsDebugOverlay(wgl, st.pig, pgDbgObs);
   }
 

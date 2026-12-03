@@ -1133,7 +1133,10 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
     var wps = [];
     if (targetKind === 'left_stair' || targetKind === 'right_stair') {
       var sx = targetKind === 'left_stair' ? -5.0 : 5.0;
-      if (curY >= 2.2) {
+      if (onAnyStair && Math.abs(p.x - sx) < 1.5) {
+        // Đang đứng trên chính cầu thang này -> đi thẳng tới lui trực tiếp dọc bậc (0% vòng lên chiếu nghỉ 25.8!)
+        wps.push({ x: Math.max(sx - 0.52, Math.min(sx + 0.52, tx)), y: targetFloorY, z: tz });
+      } else if (curY >= 2.2) {
         if (p.z < 25.6 && p.x >= 7.0) { wps.push({ x: 11.2, y: 3.4, z: 24.4 }); wps.push({ x: 11.2, y: 3.4, z: 26.4 }); }
         wps.push({ x: sx, y: 3.4, z: 25.8 });
         wps.push({ x: sx, y: 3.4, z: 24.0 });
@@ -1454,6 +1457,7 @@ function raySphereStadium(ox, oy, oz, dx, dy, dz, cx, cy, cz, rad) {
 
 function isStadiumUpperFloorAt(x, z) {
   if (z >= 13.5 && z < 25.6 && x >= 7.0 && x <= 16.5) return true;
+  if (z >= 23.8 && z < 25.6 && ((x >= -6.4 && x <= -3.6) || (x >= 3.6 && x <= 6.4))) return true;
   if (x >= -35.5 && x <= 35.5 && z >= 25.6 && z <= 98.8) {
     if (x > -25.2 && x < 25.2 && z > 39.2 && z < 88.0) return false;
     return true;
@@ -1488,19 +1492,29 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory & Dốc Đường Hầm (rayRampQuad)
+  // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory (kẹp gọn lòng an toàn ±[4.48, 5.52]) & Dốc Đường Hầm
   var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
     var leftStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -6.2, maxX: -3.8, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
-    if (leftStHit) bestRamp = { kind: 'left_stair', t: leftStHit.t, x: leftStHit.x, y: leftStHit.y, z: leftStHit.z };
+    if (leftStHit) {
+      bestRamp = {
+        kind: 'left_stair', t: leftStHit.t,
+        x: Math.max(-5.52, Math.min(-4.48, leftStHit.x)),
+        y: leftStHit.y, z: Math.max(18.1, Math.min(23.75, leftStHit.z))
+      };
+    }
 
     var rightStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: 3.8, maxX: 6.2, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
     if (rightStHit && (!bestRamp || rightStHit.t < bestRamp.t)) {
-      bestRamp = { kind: 'right_stair', t: rightStHit.t, x: rightStHit.x, y: rightStHit.y, z: rightStHit.z };
+      bestRamp = {
+        kind: 'right_stair', t: rightStHit.t,
+        x: Math.max(4.48, Math.min(5.52, rightStHit.x)),
+        y: rightStHit.y, z: Math.max(18.1, Math.min(23.75, rightStHit.z))
+      };
     }
 
     var tunnelHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
@@ -1520,9 +1534,10 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
         var fx0 = ox + dx * tFloor0, fz0 = oz + dz * tFloor0;
         var inConc  = (fx0 >= -3.4 && fx0 <= 3.4 && fz0 >= 0.0 && fz0 <= 20.5);
         var inVomF  = (fz0 >= 14.5 && fz0 <= 18.2 && Math.abs(fx0) >= 3.4 && Math.abs(fx0) <= 6.4);
-        var inPTun  = (fx0 >= -2.4 && fx0 <= 2.4 && fz0 >= 20.5 && fz0 <= 37.0);
-        var inHomeL = (fx0 >= -14.5 && fx0 < -2.4 && fz0 >= 24.0 && fz0 <= 35.5);
-        var inAwayL = (fx0 > 2.4 && fx0 <= 14.5 && fz0 >= 24.0 && fz0 <= 35.5);
+        var allowUnderSlab = !((st.pig.y || 0) >= 1.2 && oy >= 2.8);
+        var inPTun  = allowUnderSlab && (fx0 >= -2.4 && fx0 <= 2.4 && fz0 >= 20.5 && fz0 <= 37.0);
+        var inHomeL = allowUnderSlab && (fx0 >= -14.5 && fx0 < -2.4 && fz0 >= 24.0 && fz0 <= 35.5);
+        var inAwayL = allowUnderSlab && (fx0 > 2.4 && fx0 <= 14.5 && fz0 >= 24.0 && fz0 <= 35.5);
         if (inConc || inVomF || inPTun || inHomeL || inAwayL) {
           return { t: tFloor0, hit: { kind: 'floor', x: fx0, y: 0.0, z: fz0 } };
         }
@@ -1562,9 +1577,19 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
       }
       return bestTier;
     }
-    var picked = ((st.pig.y || 0) < 1.8)
-      ? (tryFloor0() || tryPitchside() || tryStands())
-      : (tryStands() || tryPitchside() || tryFloor0());
+    var pigYNow = st.pig.y || 0;
+    var picked = null;
+    if (pigYNow >= 0.15 && pigYNow <= 3.25) {
+      // Đang leo/xuống cầu thang -> chọn mặt sàn gần camera nhất (đi lên hoặc đi xuống đều mượt!)
+      var cands = [tryFloor0(), tryPitchside(), tryStands()];
+      for (var ci2 = 0; ci2 < cands.length; ci2++) {
+        if (cands[ci2] && (!picked || cands[ci2].t < picked.t)) picked = cands[ci2];
+      }
+    } else {
+      picked = (pigYNow < 1.8)
+        ? (tryFloor0() || tryPitchside() || tryStands())
+        : (tryStands() || tryPitchside() || tryFloor0());
+    }
     if (picked) {
       floorT = picked.t;
       floorHit = picked.hit;
@@ -1613,6 +1638,29 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
   }
   if (wallHit && ((!best || best.kind !== 'seat') ? wallHit.t < bestT : wallHit.t + 0.35 < bestT)) {
     best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  // Bấm vào thành kính 2 bên giếng thang Vomitory khi đang ở trên cầu thang -> dẫn bước mượt dọc cầu thang
+  if (!best && (st.pig.y || 0) >= 0.12 && (st.pig.y || 0) <= 3.35 && Math.abs(Math.abs(st.pig.x) - 5.0) <= 1.5) {
+    var stSide = st.pig.x < 0 ? -1 : 1;
+    var sideWalls = [
+      { x: stSide * 6.36, kind: stSide < 0 ? 'left_stair' : 'right_stair' },
+      { x: stSide * 3.80, kind: stSide < 0 ? 'left_stair' : 'right_stair' }
+    ];
+    for (var swi = 0; swi < sideWalls.length; swi++) {
+      var sw = sideWalls[swi];
+      if (Math.abs(dx) > 0.001) {
+        var tw = (sw.x - ox) / dx;
+        if (tw > 0.25 && tw < 24) {
+          var wz = oz + dz * tw;
+          var wy = oy + dy * tw;
+          if (wz >= 17.5 && wz <= 25.5 && wy >= 0.0 && wy <= 6.2) {
+            var czCl = Math.max(18.1, Math.min(23.75, wz));
+            var syCl = Math.max(0, Math.min(1, (czCl - 18.0) / 5.8)) * 3.4;
+            return { kind: sw.kind, x: stSide * 5.0, y: syCl, z: czCl };
+          }
+        }
+      }
+    }
   }
   return best;
 }
@@ -2021,11 +2069,11 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('quad', 'tunnelMuralVN',  -3.36, 2.1, 12.2, 0, Math.PI * 0.5, 0, 3.6, 1.85, 1, { tint: [1, 1, 1, 1], emissive: 0.48 });
   dm('quad', 'tunnelMuralVN',   3.36, 2.1, 12.2, 0, -Math.PI * 0.5,0, 3.6, 1.85, 1, { tint: [1, 1, 1, 1], emissive: 0.48 });
 
-  // Khung Vòm Sáng 2 Cửa Lên Cầu Thang Kính Vomitory (Z = 14.5..19.8, biển nghiêng 30° nhìn thấy trực diện từ cổng!)
+  // Khung Vòm Sáng 2 Cửa Lên Cầu Thang Kính Vomitory (treo cao sát dầm hành lang, không chắn camera khi leo bậc!)
   dm('box', 'white', -3.45, 3.12, 17.15, 0, 0, 0, 0.22, 0.22, 5.4, { tint: [0.98, 0.80, 0.20, 1], emissive: 0.8 });
   dm('box', 'white',  3.45, 3.12, 17.15, 0, 0, 0, 0.22, 0.22, 5.4, { tint: [0.98, 0.80, 0.20, 1], emissive: 0.8 });
-  dm('quad', 'vomitorySign', -4.8, 2.95, 17.6, 0, Math.PI * 0.82, 0, 3.2, 0.74, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
-  dm('quad', 'vomitorySign',  4.8, 2.95, 17.6, 0, -Math.PI * 0.82,0, 3.2, 0.74, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
+  dm('quad', 'vomitorySign', -3.48, 3.52, 17.15, 0,  Math.PI * 0.5, 0, 2.8, 0.46, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
+  dm('quad', 'vomitorySign',  3.48, 3.52, 17.15, 0, -Math.PI * 0.5, 0, 2.8, 0.46, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
 
   // C. NGÃ 3 VOMITORY & ĐOẠN 2 — ĐƯỜNG HẦM CẦU THỦ FIFA (Z ∈ [20.5, 39.25], trần <= 3.26m khớp cổng vòm Khán Đài Nam!)
   dm('box', 'lockerWall', -2.9, 1.63, 20.5, 0, 0, 0, 1.1, 3.26, 0.24, { tint: [0.18, 0.22, 0.30, 1] });

@@ -12909,4 +12909,74 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 238 Passed: Billboard Left/Right Fix, 1:1 Real Colliders (Stadium Seats/Tunnel/Stairs + 7/7 Venues) & Debug Overlay Lift QĐ 307 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 238 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (238/238)!');
+// ---------------------------------------------------------------------------
+// Test 239: QĐ 308 — Stadium Vomitory Sign/Stair Raycast + Pagoda East Wall/Steps + Cathedral Mid-Landing Y=2.0 & Non-Floating Pew Boxes
+// ---------------------------------------------------------------------------
+{
+  const extractRaw239 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`;/); return m ? m[1] : src; };
+  const tpsCode239 = extractRaw239(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const wglCode239 = extractRaw239(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8'));
+  const navCode239 = extractRaw239(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stWall239 = extractRaw239(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8'));
+  const stSceneRaw239 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+  const stScene239 = extractRaw239(stSceneRaw239);
+  const pgScene239 = extractRaw239(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pagoda', 'pagodaTps3dScene.ts'), 'utf8'));
+  const ctScene239 = extractRaw239(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cathedral', 'cathedralTps3dScene.ts'), 'utf8'));
+
+  // 1) Stadium check
+  assert.ok(!stSceneRaw239.includes("dm('quad', 'vomitorySign', -4.8, 2.95, 17.6"), 'vomitorySign must NOT hang low inside stairwell camera sightline');
+  const stRes239 = new Function(tpsCode239 + '\n' + wglCode239 + '\n' + navCode239 + '\n' + stWall239 + '\n' + stScene239 + `
+    var st = createStadiumTpsState();
+    st.pig.x = -5.6; st.pig.y = 2.4; st.pig.z = 22.1;
+    var cam = { vw: 390, vh: 844, focal: 420, pos: { x: -5.2, y: 4.1, z: 19.0 }, F: { x: 0, y: -0.35, z: 0.937 }, R: { x: -1, y: 0, z: 0 }, U: { x: 0, y: 0.937, z: 0.35 } };
+    var hitEdge = pickStadiumTarget3D(cam, st, 320, 480);
+    planStadiumRealtimePath(st, hitEdge.x, hitEdge.y, hitEdge.z, { targetKind: hitEdge.kind });
+    return {
+      hitKind: hitEdge ? hitEdge.kind : null,
+      hitY: hitEdge ? hitEdge.y : -1,
+      hitX: hitEdge ? hitEdge.x : 0,
+      wpsLen: st.pig.waypoints ? st.pig.waypoints.length : 0,
+      upperVomLanding: isStadiumUpperFloorAt(-5.0, 24.8)
+    };
+  `)();
+  assert.strictEqual(stRes239.hitKind, 'left_stair', 'Tapping stair edge while climbing must hit left_stair, never home_locker underground');
+  assert.ok(stRes239.hitX >= -5.52 && stRes239.hitX <= -4.48, 'Stair target X must clamp cleanly inside handrail bounds');
+  assert.strictEqual(stRes239.wpsLen, 1, 'Moving along Vomitory stairs must take 1 direct waypoint');
+  assert.strictEqual(stRes239.upperVomLanding, true, 'Top Vomitory landing Z=24.8 must be pickable upper floor');
+
+  // 2) Pagoda check (Hình 1 camera at bell_tea facing corridor_step + Z=17.6 wood wall)
+  const pgRes239 = new Function(tpsCode239 + '\n' + wglCode239 + '\n' + navCode239 + '\n' + pgScene239 + `
+    var st = createPagodaTpsState();
+    st.pig.x = 7.3; st.pig.y = 0.36; st.pig.z = 14.3;
+    var cam = { vw: 390, vh: 844, focal: 420, pos: { x: 7.3, y: 2.1, z: 11.4 }, F: { x: 0, y: -0.35, z: 0.937 }, R: { x: -1, y: 0, z: 0 }, U: { x: 0, y: 0.937, z: 0.35 } };
+    var hitFrontWall = pickPagodaTarget3D(cam, st, 195, 260);
+    var hitSteps = pickPagodaTarget3D(cam, st, 195, 420);
+    var hitBackFloor = pickPagodaTarget3D(cam, st, 195, 720);
+    return { hitFrontWall: hitFrontWall, hitSteps: hitSteps, hitBackFloor: hitBackFloor };
+  `)();
+  assert.ok(pgRes239.hitFrontWall && pgRes239.hitFrontWall.kind === 'wall' && Math.abs(pgRes239.hitFrontWall.y - 0.48) < 0.05, 'Pagoda front brown wall Z=17.6 must be clickable into east_corridor');
+  assert.ok(pgRes239.hitSteps && pgRes239.hitSteps.y >= 0.42 && pgRes239.hitSteps.z >= 14.8, 'Pagoda forward floor/steps past doorway must resolve cleanly');
+  assert.ok(pgRes239.hitBackFloor && pgRes239.hitBackFloor.kind === 'floor' && Math.abs(pgRes239.hitBackFloor.y - 0.36) < 0.05 && pgRes239.hitBackFloor.z < 14.3, 'Pagoda floor behind Pig must pick bell_tea Y=0.36 for free backward walking');
+
+  // 3) Cathedral check (Hình 4-5: pew maxY <= 0.95, landing Y=2.0 pickable, upper wall minY >= 4.05, direct L-stair move)
+  const ctRes239 = new Function(tpsCode239 + '\n' + wglCode239 + '\n' + navCode239 + '\n' + ctScene239 + `
+    var pewMaxY = CATHEDRAL_NAV_GRAPH.navBoxes[0].maxY;
+    var upperWall = CATHEDRAL_NAV_GRAPH.dividerWalls[1];
+    var st = createCathedralTpsState();
+    st.pig.x = -6.72; st.pig.y = 2.0; st.pig.z = 11.8;
+    var camMid = { vw: 390, vh: 844, focal: 420, pos: { x: -6.72, y: 3.4, z: 9.2 }, F: { x: 0, y: -0.45, z: 0.893 }, R: { x: -1, y: 0, z: 0 }, U: { x: 0, y: 0.893, z: 0.45 } };
+    var hitMid = pickCathedralTarget3D(camMid, st, 195, 480);
+    st.pig.x = -6.72; st.pig.y = 2.8; st.pig.z = 9.7;
+    planCathedralRealtimePath(st, -6.72, 2.0, 11.8, null, { isRampTap: false });
+    var wpsDownLen = st.pig.waypoints ? st.pig.waypoints.length : 0;
+    return { pewMaxY: pewMaxY, upperMinY: upperWall.minY, openA2: upperWall.openings[0].a2, hitMidY: hitMid ? hitMid.y : -1, wpsDownLen: wpsDownLen };
+  `)();
+  assert.ok(ctRes239.pewMaxY <= 1.0, 'Cathedral ground pews must keep real height maxY <= 1.0m (no floating green box at Y=2.0)');
+  assert.ok(ctRes239.upperMinY >= 4.05 && ctRes239.openA2 >= 8.2, 'Upper X=-6.0 wall must clear l_stair_2 exit at Z=7.9..8.2');
+  assert.strictEqual(ctRes239.hitMidY, 2.0, 'Cathedral mid-landing Y=2.0 must be directly pickable by raycast');
+  assert.strictEqual(ctRes239.wpsDownLen, 1, 'Moving down l_stair_2 to landing Y=2.0 must take 1 direct waypoint');
+
+  console.log('✅ Test 239 Passed: Stadium Vomitory Sign/Stair Raycast + Pagoda Interior Walls/Steps + Cathedral Mid-Landing Y=2.0 & Non-Floating Pew Boxes QĐ 308 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 239 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (239/239)!');

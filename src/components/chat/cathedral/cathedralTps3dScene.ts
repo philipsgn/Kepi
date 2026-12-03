@@ -60,8 +60,8 @@ var CATHEDRAL_NAV_GRAPH = {
   dividerWalls: [
     // Tầng dưới X = -6.0 (Y ∈ [0, 4.0]): mở vòm Nhánh 1 tại Z ∈ [10.8, 12.8]
     { axis: 'x', pos: -6.0, minSpan: 0.0,  maxSpan: 14.8, minY: 0.0, maxY: 4.0, openings: [{ a1: 10.8, a2: 12.8, y1: 0.0, y2: 4.0 }] },
-    // Tầng trên X = -6.0 (Y ∈ [4.0, 7.8]): mở lan can thông suốt Z ∈ [4.0, 7.8] & [12.9, 14.8]
-    { axis: 'x', pos: -6.0, minSpan: 0.0,  maxSpan: 24.4, minY: 4.0, maxY: 7.8, openings: [{ a1: 4.0, a2: 7.8, y1: 4.0, y2: 7.8 }, { a1: 12.9, a2: 14.8, y1: 4.0, y2: 7.8 }] },
+    // Tầng trên X = -6.0 (Y ∈ [4.06, 7.8]): mở lan can thông suốt Z ∈ [4.0, 8.2] & [12.9, 14.8]
+    { axis: 'x', pos: -6.0, minSpan: 0.0,  maxSpan: 24.4, minY: 4.06, maxY: 7.8, openings: [{ a1: 4.0, a2: 8.2, y1: 4.0, y2: 7.8 }, { a1: 12.9, a2: 14.8, y1: 4.0, y2: 7.8 }] },
     // Bao ngoài Cánh Tây (belfry) & Cung Thánh (sanctuary)
     { axis: 'z', pos:  4.0, minSpan: -15.2, maxSpan: -6.0, minY: 0.0, maxY: 7.8, openings: [] },
     { axis: 'z', pos: 14.8, minSpan: -15.2, maxSpan: -6.0, minY: 0.0, maxY: 7.8, openings: [] },
@@ -76,13 +76,13 @@ var CATHEDRAL_NAV_GRAPH = {
     }
   ],
   navBoxes: [
-    { x1: -4.15, z1:  3.1,  x2: -1.45, z2:  9.8,  minY: -0.2, maxY: 2.0 },
-    { x1:  1.45, z1:  3.1,  x2:  4.15, z2:  9.8,  minY: -0.2, maxY: 2.0 },
-    { x1:  1.80, z1:  1.1,  x2:  2.40, z2:  1.7,  minY: -0.2, maxY: 2.0 },
-    { x1: -1.85, z1: 20.0,  x2:  1.85, z2: 21.3,  minY:  0.2, maxY: 2.5 },
-    { x1: -1.05, z1: 22.5,  x2:  1.05, z2: 23.75, minY:  0.2, maxY: 2.5 },
-    { x1: -3.65, z1: 18.4,  x2: -2.75, z2: 19.4,  minY:  0.2, maxY: 2.5 },
-    { x1:  2.75, z1: 18.4,  x2:  3.65, z2: 19.4,  minY:  0.2, maxY: 2.5 },
+    { x1: -4.15, z1:  3.1,  x2: -1.45, z2:  9.8,  minY: -0.2, maxY: 0.95 },
+    { x1:  1.45, z1:  3.1,  x2:  4.15, z2:  9.8,  minY: -0.2, maxY: 0.95 },
+    { x1:  1.80, z1:  1.1,  x2:  2.40, z2:  1.7,  minY: -0.2, maxY: 1.15 },
+    { x1: -1.85, z1: 20.0,  x2:  1.85, z2: 21.3,  minY:  0.2, maxY: 1.25 },
+    { x1: -1.05, z1: 22.5,  x2:  1.05, z2: 23.75, minY:  0.2, maxY: 1.45 },
+    { x1: -3.65, z1: 18.4,  x2: -2.75, z2: 19.4,  minY:  0.2, maxY: 1.25 },
+    { x1:  2.75, z1: 18.4,  x2:  3.65, z2: 19.4,  minY:  0.2, maxY: 1.25 },
     { x1: -14.0, z1: 13.2,  x2: -8.6,  z2: 14.3,  minY:  3.7, maxY: 6.5 },
     { x1: -12.65,z1:  5.4,  x2: -10.55,z2:  6.8,  minY:  3.7, maxY: 6.5 }
   ],
@@ -323,6 +323,24 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
   }
 
   if (typeof planNavGraphRealtimePath === 'function') {
+    var onLStairOrMid = (p.x >= -7.55 && p.x <= -2.95 && p.z >= 7.6 && p.z <= 12.9 && (p.y || 0) >= 0.15 && (p.y || 0) <= 3.95);
+    var dstInStairOrMid = (tx >= -7.55 && tx <= -2.95 && tz >= 7.2 && tz <= 12.9 && targetFloorY >= 0.15);
+    if (onLStairOrMid && dstInStairOrMid && !pendingAction) {
+      // Đang ở ngay trên Cầu Thang Chữ L / Chiếu Nghỉ -> đi thẳng trực tiếp tới/lui không đi vòng
+      p.seated = false; p.walking = true; p.pendingAction = null; p._stuckTimer = 0;
+      var directCWps = [];
+      var pigOnArm1 = p.x > -6.0 && p.z >= 10.9 && p.z <= 12.7;
+      var dstOnArm2 = tx <= -6.0 && tz < 10.9;
+      var pigOnArm2 = p.x <= -6.0 && p.z < 10.9;
+      var dstOnArm1 = tx > -6.0 && tz >= 10.9;
+      if ((pigOnArm1 && dstOnArm2) || (pigOnArm2 && dstOnArm1)) {
+        directCWps.push({ x: -6.72, y: 2.0, z: 11.8 });
+      }
+      directCWps.push({ x: tx, y: isRampTap ? eo.exactY : targetFloorY, z: tz });
+      p.waypoints = directCWps;
+      p.targetX = p.waypoints[0].x; p.targetZ = p.waypoints[0].z;
+      return;
+    }
     if (isRampTap) {
       var rampZoneY = targetFloorY >= 3.2 ? 4.0 : (targetFloorY >= 1.4 ? 2.0 : 0.0);
       planNavGraphRealtimePath(CATHEDRAL_NAV_GRAPH, st, tx, rampZoneY, tz, { pendingAction: pendingAction });
@@ -648,66 +666,81 @@ function pickCathedralTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (rayRampQuad)
+  // 1. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (kẹp gọn vào lòng bậc tránh đâm tường)
   var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
     for (var ri = 0; ri < CATHEDRAL_NAV_GRAPH.ramps.length; ri++) {
       var rmp = CATHEDRAL_NAV_GRAPH.ramps[ri];
       var rh = rayRampQuad(ox, oy, oz, dx, dy, dz, rmp);
       if (rh && (!bestRamp || rh.t < bestRamp.t)) {
-        bestRamp = rh;
+        var rx = rh.x, rz = rh.z;
+        if (rmp.id === 'l_stair_1') rz = Math.max(11.4, Math.min(12.2, rz));
+        else if (rmp.id === 'l_stair_2') rx = Math.max(-7.02, Math.min(-6.42, rx));
+        bestRamp = { t: rh.t, x: rx, y: rh.y, z: rz };
       }
     }
   }
 
-  // 2. Bắn tia xuống 3 cao độ sàn: Gác Chuông (Y=4.0) -> Cung Thánh (Y=0.45) -> Thánh Đường (Y=0)
+  // 2. Bắn tia xuống 4 cao độ sàn: Gác Chuông (Y=4.0), Chiếu Nghỉ Chữ L (Y=2.0), Cung Thánh (Y=0.45) & Thánh Đường (Y=0)
   var floorHit = null, floorT = 999;
   if (dy < -0.02) {
     var t4 = (4.0 - oy) / dy;
     if (t4 > 0.2 && t4 < 34) {
       var x4 = ox + dx * t4, z4 = oz + dz * t4;
       var inStairHole = (x4 >= -7.55 && x4 <= -6.0 && z4 >= 7.9 && z4 <= 12.9);
-      if (x4 >= -15.2 && x4 <= -6.0 && z4 >= 4.0 && z4 <= 14.8 && !inStairHole) {
+      if (x4 >= -15.2 && x4 <= -6.0 && z4 >= 4.0 && z4 <= 14.8 && !inStairHole && t4 < floorT) {
         floorT = t4;
         floorHit = { kind: 'floor', x: x4, y: 4.0, z: z4 };
       }
     }
-    if (!floorHit) {
-      var ts = (0.45 - oy) / dy;
-      if (ts > 0.2 && ts < 34) {
-        var xs = ox + dx * ts, zs = oz + dz * ts;
-        if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
-          floorT = ts;
-          floorHit = { kind: 'floor', x: xs, y: 0.45, z: zs };
-        }
+    var tMid = (2.0 - oy) / dy;
+    if (tMid > 0.2 && tMid < 28 && tMid < floorT) {
+      var xm2 = ox + dx * tMid, zm2 = oz + dz * tMid;
+      if (xm2 >= -7.55 && xm2 <= -6.0 && zm2 >= 10.9 && zm2 <= 12.9) {
+        floorT = tMid;
+        floorHit = { kind: 'floor', x: Math.max(-7.05, Math.min(-6.35, xm2)), y: 2.0, z: Math.max(11.2, Math.min(12.4, zm2)) };
       }
     }
-    if (!floorHit) {
-      var t0 = (0.0 - oy) / dy;
-      if (t0 > 0.2 && t0 < 36) {
-        var x0 = ox + dx * t0, z0 = oz + dz * t0;
-        if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
-          floorT = t0;
-          floorHit = { kind: 'floor', x: x0, y: 0.0, z: z0 };
-        }
+    var ts = (0.45 - oy) / dy;
+    if (ts > 0.2 && ts < 34 && ts < floorT) {
+      var xs = ox + dx * ts, zs = oz + dz * ts;
+      if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
+        floorT = ts;
+        floorHit = { kind: 'floor', x: xs, y: 0.45, z: zs };
+      }
+    }
+    var t0 = (0.0 - oy) / dy;
+    if (t0 > 0.2 && t0 < 36 && t0 < floorT) {
+      var x0 = ox + dx * t0, z0 = oz + dz * t0;
+      if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
+        floorT = t0;
+        floorHit = { kind: 'floor', x: x0, y: 0.0, z: z0 };
       }
     }
   }
 
-  // 3. Chạm Bất Kỳ Bức Tường Thánh Đường / Gác Chuông (Wall-Tap QĐ 268)
-  var cathWalls = ((st.pig.y || 0) >= 3.0)
+  // 3. Chạm Bất Kỳ Bức Tường Thánh Đường / Chiếu Nghỉ / Gác Chuông (Wall-Tap QĐ 268)
+  var curYNow = st.pig.y || 0;
+  var cathWalls = (curYNow >= 3.2)
     ? [
         { axis: 'x', pos: -15.2, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: 4.4, maxClamp: 14.3 },
         { axis: 'x', pos: -6.0, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: 4.4, maxClamp: 14.3 },
         { axis: 'z', pos: 4.0, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: -14.7, maxClamp: -6.4 },
         { axis: 'z', pos: 14.8, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: -14.7, maxClamp: -6.4 }
       ]
-    : [
-        { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.5 },
-        { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 14.5 },
-        { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: -5.5, maxClamp: 5.5 },
-        { axis: 'z', pos: 24.4, minSpan: -5.5, maxSpan: 5.5, minY: 0.0, maxY: 7.8, floorY: 0.45, inwardSign: -1, minClamp: -5.0, maxClamp: 5.0 }
-      ];
+    : (st.pig.x <= -5.8 && curYNow >= 1.2)
+      ? [
+          { axis: 'x', pos: -7.55, minSpan: 7.6, maxSpan: 12.9, minY: 1.5, maxY: 5.5, floorY: 2.0, inwardSign: 1, minClamp: 7.9, maxClamp: 12.4 },
+          { axis: 'z', pos: 12.9, minSpan: -7.55, maxSpan: -6.0, minY: 1.5, maxY: 5.5, floorY: 2.0, inwardSign: -1, minClamp: -7.05, maxClamp: -6.4 },
+          { axis: 'z', pos: 10.9, minSpan: -7.55, maxSpan: -6.0, minY: 1.5, maxY: 4.0, floorY: 2.0, inwardSign: 1, minClamp: -7.05, maxClamp: -6.4 },
+          { axis: 'x', pos: -6.0, minSpan: 7.6, maxSpan: 10.9, minY: 1.8, maxY: 5.5, floorY: 2.8, inwardSign: -1, minClamp: 7.9, maxClamp: 10.8 }
+        ]
+      : [
+          { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.5 },
+          { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 14.5 },
+          { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: -5.5, maxClamp: 5.5 },
+          { axis: 'z', pos: 24.4, minSpan: -5.5, maxSpan: 5.5, minY: 0.0, maxY: 7.8, floorY: 0.45, inwardSign: -1, minClamp: -5.0, maxClamp: 5.0 }
+        ];
   var wallHit = (typeof pickWallWalkTarget3D === 'function')
     ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, cathWalls, 0.0, 0.55, 34)
     : null;
