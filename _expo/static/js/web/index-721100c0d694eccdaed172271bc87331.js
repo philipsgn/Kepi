@@ -7123,8 +7123,8 @@ var CATHEDRAL_NAV_GRAPH = {
   dividerWalls: [
     // Tầng dưới X = -6.0 (Y ∈ [0, 4.0]): mở vòm Nhánh 1 tại Z ∈ [10.8, 12.8]
     { axis: 'x', pos: -6.0, minSpan: 0.0,  maxSpan: 14.8, minY: 0.0, maxY: 4.0, openings: [{ a1: 10.8, a2: 12.8, y1: 0.0, y2: 4.0 }] },
-    // Tầng trên X = -6.0 (Y ∈ [4.0, 7.8]): mở lan can thông suốt Z ∈ [4.0, 7.8] & [12.9, 14.8]
-    { axis: 'x', pos: -6.0, minSpan: 0.0,  maxSpan: 24.4, minY: 4.0, maxY: 7.8, openings: [{ a1: 4.0, a2: 7.8, y1: 4.0, y2: 7.8 }, { a1: 12.9, a2: 14.8, y1: 4.0, y2: 7.8 }] },
+    // Tầng trên X = -6.0 (Y ∈ [4.06, 7.8]): mở lan can thông suốt Z ∈ [4.0, 8.2] & [12.9, 14.8]
+    { axis: 'x', pos: -6.0, minSpan: 0.0,  maxSpan: 24.4, minY: 4.06, maxY: 7.8, openings: [{ a1: 4.0, a2: 8.2, y1: 4.0, y2: 7.8 }, { a1: 12.9, a2: 14.8, y1: 4.0, y2: 7.8 }] },
     // Bao ngoài Cánh Tây (belfry) & Cung Thánh (sanctuary)
     { axis: 'z', pos:  4.0, minSpan: -15.2, maxSpan: -6.0, minY: 0.0, maxY: 7.8, openings: [] },
     { axis: 'z', pos: 14.8, minSpan: -15.2, maxSpan: -6.0, minY: 0.0, maxY: 7.8, openings: [] },
@@ -7139,13 +7139,13 @@ var CATHEDRAL_NAV_GRAPH = {
     }
   ],
   navBoxes: [
-    { x1: -4.15, z1:  3.1,  x2: -1.45, z2:  9.8,  minY: -0.2, maxY: 2.0 },
-    { x1:  1.45, z1:  3.1,  x2:  4.15, z2:  9.8,  minY: -0.2, maxY: 2.0 },
-    { x1:  1.80, z1:  1.1,  x2:  2.40, z2:  1.7,  minY: -0.2, maxY: 2.0 },
-    { x1: -1.85, z1: 20.0,  x2:  1.85, z2: 21.3,  minY:  0.2, maxY: 2.5 },
-    { x1: -1.05, z1: 22.5,  x2:  1.05, z2: 23.75, minY:  0.2, maxY: 2.5 },
-    { x1: -3.65, z1: 18.4,  x2: -2.75, z2: 19.4,  minY:  0.2, maxY: 2.5 },
-    { x1:  2.75, z1: 18.4,  x2:  3.65, z2: 19.4,  minY:  0.2, maxY: 2.5 },
+    { x1: -4.15, z1:  3.1,  x2: -1.45, z2:  9.8,  minY: -0.2, maxY: 0.95 },
+    { x1:  1.45, z1:  3.1,  x2:  4.15, z2:  9.8,  minY: -0.2, maxY: 0.95 },
+    { x1:  1.80, z1:  1.1,  x2:  2.40, z2:  1.7,  minY: -0.2, maxY: 1.15 },
+    { x1: -1.85, z1: 20.0,  x2:  1.85, z2: 21.3,  minY:  0.2, maxY: 1.25 },
+    { x1: -1.05, z1: 22.5,  x2:  1.05, z2: 23.75, minY:  0.2, maxY: 1.45 },
+    { x1: -3.65, z1: 18.4,  x2: -2.75, z2: 19.4,  minY:  0.2, maxY: 1.25 },
+    { x1:  2.75, z1: 18.4,  x2:  3.65, z2: 19.4,  minY:  0.2, maxY: 1.25 },
     { x1: -14.0, z1: 13.2,  x2: -8.6,  z2: 14.3,  minY:  3.7, maxY: 6.5 },
     { x1: -12.65,z1:  5.4,  x2: -10.55,z2:  6.8,  minY:  3.7, maxY: 6.5 }
   ],
@@ -7386,6 +7386,24 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
   }
 
   if (typeof planNavGraphRealtimePath === 'function') {
+    var onLStairOrMid = (p.x >= -7.55 && p.x <= -2.95 && p.z >= 7.6 && p.z <= 12.9 && (p.y || 0) >= 0.15 && (p.y || 0) <= 3.95);
+    var dstInStairOrMid = (tx >= -7.55 && tx <= -2.95 && tz >= 7.2 && tz <= 12.9 && targetFloorY >= 0.15);
+    if (onLStairOrMid && dstInStairOrMid && !pendingAction) {
+      // Đang ở ngay trên Cầu Thang Chữ L / Chiếu Nghỉ -> đi thẳng trực tiếp tới/lui không đi vòng
+      p.seated = false; p.walking = true; p.pendingAction = null; p._stuckTimer = 0;
+      var directCWps = [];
+      var pigOnArm1 = p.x > -6.0 && p.z >= 10.9 && p.z <= 12.7;
+      var dstOnArm2 = tx <= -6.0 && tz < 10.9;
+      var pigOnArm2 = p.x <= -6.0 && p.z < 10.9;
+      var dstOnArm1 = tx > -6.0 && tz >= 10.9;
+      if ((pigOnArm1 && dstOnArm2) || (pigOnArm2 && dstOnArm1)) {
+        directCWps.push({ x: -6.72, y: 2.0, z: 11.8 });
+      }
+      directCWps.push({ x: tx, y: isRampTap ? eo.exactY : targetFloorY, z: tz });
+      p.waypoints = directCWps;
+      p.targetX = p.waypoints[0].x; p.targetZ = p.waypoints[0].z;
+      return;
+    }
     if (isRampTap) {
       var rampZoneY = targetFloorY >= 3.2 ? 4.0 : (targetFloorY >= 1.4 ? 2.0 : 0.0);
       planNavGraphRealtimePath(CATHEDRAL_NAV_GRAPH, st, tx, rampZoneY, tz, { pendingAction: pendingAction });
@@ -7711,66 +7729,81 @@ function pickCathedralTarget3D(cam, st, sx, sy) {
   dx /= dl; dy /= dl; dz /= dl;
   var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
 
-  // 1. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (rayRampQuad)
+  // 1. Bắn tia trực tiếp lên 3 Bậc Đá Cẩm Thạch & Cầu Thang Chữ L 14 Bậc (kẹp gọn vào lòng bậc tránh đâm tường)
   var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
     for (var ri = 0; ri < CATHEDRAL_NAV_GRAPH.ramps.length; ri++) {
       var rmp = CATHEDRAL_NAV_GRAPH.ramps[ri];
       var rh = rayRampQuad(ox, oy, oz, dx, dy, dz, rmp);
       if (rh && (!bestRamp || rh.t < bestRamp.t)) {
-        bestRamp = rh;
+        var rx = rh.x, rz = rh.z;
+        if (rmp.id === 'l_stair_1') rz = Math.max(11.4, Math.min(12.2, rz));
+        else if (rmp.id === 'l_stair_2') rx = Math.max(-7.02, Math.min(-6.42, rx));
+        bestRamp = { t: rh.t, x: rx, y: rh.y, z: rz };
       }
     }
   }
 
-  // 2. Bắn tia xuống 3 cao độ sàn: Gác Chuông (Y=4.0) -> Cung Thánh (Y=0.45) -> Thánh Đường (Y=0)
+  // 2. Bắn tia xuống 4 cao độ sàn: Gác Chuông (Y=4.0), Chiếu Nghỉ Chữ L (Y=2.0), Cung Thánh (Y=0.45) & Thánh Đường (Y=0)
   var floorHit = null, floorT = 999;
   if (dy < -0.02) {
     var t4 = (4.0 - oy) / dy;
     if (t4 > 0.2 && t4 < 34) {
       var x4 = ox + dx * t4, z4 = oz + dz * t4;
       var inStairHole = (x4 >= -7.55 && x4 <= -6.0 && z4 >= 7.9 && z4 <= 12.9);
-      if (x4 >= -15.2 && x4 <= -6.0 && z4 >= 4.0 && z4 <= 14.8 && !inStairHole) {
+      if (x4 >= -15.2 && x4 <= -6.0 && z4 >= 4.0 && z4 <= 14.8 && !inStairHole && t4 < floorT) {
         floorT = t4;
         floorHit = { kind: 'floor', x: x4, y: 4.0, z: z4 };
       }
     }
-    if (!floorHit) {
-      var ts = (0.45 - oy) / dy;
-      if (ts > 0.2 && ts < 34) {
-        var xs = ox + dx * ts, zs = oz + dz * ts;
-        if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
-          floorT = ts;
-          floorHit = { kind: 'floor', x: xs, y: 0.45, z: zs };
-        }
+    var tMid = (2.0 - oy) / dy;
+    if (tMid > 0.2 && tMid < 28 && tMid < floorT) {
+      var xm2 = ox + dx * tMid, zm2 = oz + dz * tMid;
+      if (xm2 >= -7.55 && xm2 <= -6.0 && zm2 >= 10.9 && zm2 <= 12.9) {
+        floorT = tMid;
+        floorHit = { kind: 'floor', x: Math.max(-7.05, Math.min(-6.35, xm2)), y: 2.0, z: Math.max(11.2, Math.min(12.4, zm2)) };
       }
     }
-    if (!floorHit) {
-      var t0 = (0.0 - oy) / dy;
-      if (t0 > 0.2 && t0 < 36) {
-        var x0 = ox + dx * t0, z0 = oz + dz * t0;
-        if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
-          floorT = t0;
-          floorHit = { kind: 'floor', x: x0, y: 0.0, z: z0 };
-        }
+    var ts = (0.45 - oy) / dy;
+    if (ts > 0.2 && ts < 34 && ts < floorT) {
+      var xs = ox + dx * ts, zs = oz + dz * ts;
+      if (xs >= -5.5 && xs <= 5.5 && zs >= 14.8 && zs <= 24.4) {
+        floorT = ts;
+        floorHit = { kind: 'floor', x: xs, y: 0.45, z: zs };
+      }
+    }
+    var t0 = (0.0 - oy) / dy;
+    if (t0 > 0.2 && t0 < 36 && t0 < floorT) {
+      var x0 = ox + dx * t0, z0 = oz + dz * t0;
+      if (x0 >= -6.0 && x0 <= 6.0 && z0 >= 0.0 && z0 <= 14.8) {
+        floorT = t0;
+        floorHit = { kind: 'floor', x: x0, y: 0.0, z: z0 };
       }
     }
   }
 
-  // 3. Chạm Bất Kỳ Bức Tường Thánh Đường / Gác Chuông (Wall-Tap QĐ 268)
-  var cathWalls = ((st.pig.y || 0) >= 3.0)
+  // 3. Chạm Bất Kỳ Bức Tường Thánh Đường / Chiếu Nghỉ / Gác Chuông (Wall-Tap QĐ 268)
+  var curYNow = st.pig.y || 0;
+  var cathWalls = (curYNow >= 3.2)
     ? [
         { axis: 'x', pos: -15.2, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: 4.4, maxClamp: 14.3 },
         { axis: 'x', pos: -6.0, minSpan: 4.0, maxSpan: 14.8, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: 4.4, maxClamp: 14.3 },
         { axis: 'z', pos: 4.0, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: 1, minClamp: -14.7, maxClamp: -6.4 },
         { axis: 'z', pos: 14.8, minSpan: -15.2, maxSpan: -6.0, minY: 4.0, maxY: 7.8, floorY: 4.0, inwardSign: -1, minClamp: -14.7, maxClamp: -6.4 }
       ]
-    : [
-        { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.5 },
-        { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 14.5 },
-        { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: -5.5, maxClamp: 5.5 },
-        { axis: 'z', pos: 24.4, minSpan: -5.5, maxSpan: 5.5, minY: 0.0, maxY: 7.8, floorY: 0.45, inwardSign: -1, minClamp: -5.0, maxClamp: 5.0 }
-      ];
+    : (st.pig.x <= -5.8 && curYNow >= 1.2)
+      ? [
+          { axis: 'x', pos: -7.55, minSpan: 7.6, maxSpan: 12.9, minY: 1.5, maxY: 5.5, floorY: 2.0, inwardSign: 1, minClamp: 7.9, maxClamp: 12.4 },
+          { axis: 'z', pos: 12.9, minSpan: -7.55, maxSpan: -6.0, minY: 1.5, maxY: 5.5, floorY: 2.0, inwardSign: -1, minClamp: -7.05, maxClamp: -6.4 },
+          { axis: 'z', pos: 10.9, minSpan: -7.55, maxSpan: -6.0, minY: 1.5, maxY: 4.0, floorY: 2.0, inwardSign: 1, minClamp: -7.05, maxClamp: -6.4 },
+          { axis: 'x', pos: -6.0, minSpan: 7.6, maxSpan: 10.9, minY: 1.8, maxY: 5.5, floorY: 2.8, inwardSign: -1, minClamp: 7.9, maxClamp: 10.8 }
+        ]
+      : [
+          { axis: 'x', pos: -6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.5 },
+          { axis: 'x', pos: 6.0, minSpan: 0.0, maxSpan: 24.4, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 14.5 },
+          { axis: 'z', pos: 0.0, minSpan: -6.0, maxSpan: 6.0, minY: 0.0, maxY: 7.8, floorY: 0.0, inwardSign: 1, minClamp: -5.5, maxClamp: 5.5 },
+          { axis: 'z', pos: 24.4, minSpan: -5.5, maxSpan: 5.5, minY: 0.0, maxY: 7.8, floorY: 0.45, inwardSign: -1, minClamp: -5.0, maxClamp: 5.0 }
+        ];
   var wallHit = (typeof pickWallWalkTarget3D === 'function')
     ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, cathWalls, 0.0, 0.55, 34)
     : null;
@@ -9103,8 +9136,8 @@ function clampPagodaWalkPos(st, x, z, curY) {
   if (nz >= 14.8 && nz <= 17.6 && Math.abs(nx - 5.8) < pad && (nz < 15.2 + 0.16 || nz > 17.2 - 0.16)) {
     nx = (st.pig && st.pig.x >= 5.8) ? (5.8 + pad) : (5.8 - pad);
   }
-  // Tường ngăn Nhà Chuông <-> Hành Lang Đông (Z = 14.8), mở rộng X ∈ [6.4, 8.4] khớp 100% với hành lang 8.6 - 0.24
-  if (nx >= 6.2 && Math.abs(nz - 14.8) < pad && (nx < 6.4 + 0.08 || nx > 8.4 - 0.06)) {
+  // Tường ngăn Nhà Chuông <-> Hành Lang Đông (Z = 14.8), mở rộng X ∈ [6.4, 8.4]
+  if (nx >= 6.2 && Math.abs(nz - 14.8) < pad && (nx < 6.42 || nx > 8.38)) {
     nz = (st.pig && st.pig.z >= 14.8) ? (14.8 + pad) : (14.8 - pad);
   }
 
@@ -9376,7 +9409,7 @@ function stepPagodaTps(st, dt) {
       var onRamp = (p.y > 0.02 && p.y < 0.46);
       var speedPg = onRamp ? 2.6 : 3.8;
       if (typeof slidePigStep === 'function') {
-        var pgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.08) : []);
+        var pgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.04) : []);
         var stpPg = slidePigStep(p, curWp.x, curWp.z, speedPg, dt, function(cx, cz) {
           return clampPagodaWalkPos(st, cx, cz, p.y);
         }, pgObs);
@@ -9446,50 +9479,54 @@ function pickPagodaTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 2. Sàn đa cao độ (Y = 0.48 -> Y = 0.36 -> Y = 0.00)
+  // 2. Sàn đa cao độ — chọn giao điểm GẦN CAMERA NHẤT (smallest t) để đi tới/lui mọi gian không bắn xuyên tường!
   var floorHit = null, floorT = 999;
-  if (dy < -0.025) {
+  if (dy < -0.02) {
     var tMain = (0.48 - oy) / dy;
     if (tMain > 0.2 && tMain < 46) {
       var xm = ox + dx * tMain, zm = oz + dz * tMain;
       var inVest = (xm >= -5.8 && xm <= 5.8 && zm >= 14.8 && zm <= 17.6);
       var inWide = (xm >= -10.5 && xm <= 10.5 && zm >= 17.6 && zm <= 44.5);
       var inCorr = (xm >= 5.8 && xm <= 8.6 && zm >= 15.2 && zm <= 17.6);
-      if (inVest || inWide || inCorr) {
+      if ((inVest || inWide || inCorr) && tMain < floorT) {
         floorT = tMain;
         floorHit = { kind: 'floor', x: xm, y: 0.48, z: zm, pendingAction: null };
       }
     }
-    if (!floorHit) {
-      var tBell = (0.36 - oy) / dy;
-      if (tBell > 0.2 && tBell < 32) {
-        var xb = ox + dx * tBell, zb = oz + dz * tBell;
-        if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
-          floorT = tBell;
-          floorHit = { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
-        }
+    var tBell = (0.36 - oy) / dy;
+    if (tBell > 0.2 && tBell < 32 && tBell < floorT) {
+      var xb = ox + dx * tBell, zb = oz + dz * tBell;
+      if (xb >= 6.2 && xb <= 16.8 && zb >= 5.6 && zb <= 14.8) {
+        floorT = tBell;
+        floorHit = { kind: 'floor', x: xb, y: 0.36, z: zb, pendingAction: null };
       }
     }
-    if (!floorHit) {
-      var tGar = (0.0 - oy) / dy;
-      if (tGar > 0.2 && tGar < 32) {
-        var xg = ox + dx * tGar, zg = oz + dz * tGar;
-        if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
-          floorT = tGar;
-          floorHit = { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
-        }
+    var tGar = (0.0 - oy) / dy;
+    if (tGar > 0.2 && tGar < 32 && tGar < floorT) {
+      var xg = ox + dx * tGar, zg = oz + dz * tGar;
+      if (xg >= -7.2 && xg <= 6.2 && zg >= 0.0 && zg <= 14.8) {
+        floorT = tGar;
+        floorHit = { kind: 'floor', x: xg, y: 0.0, z: zg, pendingAction: null };
       }
     }
   }
 
-  // 3. Chạm Bất Kỳ Bức Tường Chùa (Tiền Đường, Hiên Chuông-Trà, Đại Hùng Bảo Điện — Wall-Tap QĐ 268)
+  // 3. Chạm Bất Kỳ Bức Tường Ngoài & Nội Thất Chùa (bao gồm Z=17.6, Z=14.8, X=6.2/5.8/8.6 — không đứng im hay bắn xuyên tường!)
   var pagodaWalls = [
     { axis: 'x', pos: -7.2, minSpan: 0.0, maxSpan: 14.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: 0.5, maxClamp: 14.2 },
-    { axis: 'x', pos: 6.2, minSpan: 0.0, maxSpan: 5.6, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 5.5 },
-    { axis: 'z', pos: 0.0, minSpan: -7.2, maxSpan: 6.2, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: -6.6, maxClamp: 5.6 },
+    { axis: 'x', pos:  6.2, minSpan: 0.0, maxSpan: 10.4, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 0.5, maxClamp: 10.3 },
+    { axis: 'x', pos:  6.2, minSpan: 13.0, maxSpan: 14.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: 13.0, maxClamp: 14.4 },
+    { axis: 'z', pos:  0.0, minSpan: -7.2, maxSpan: 6.2, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: 1, minClamp: -6.6, maxClamp: 5.6 },
+    { axis: 'z', pos: 14.8, minSpan: -7.2, maxSpan: -2.0, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp: -6.6, maxClamp: -2.0 },
+    { axis: 'z', pos: 14.8, minSpan:  2.0, maxSpan:  5.8, minY: 0.0, maxY: 6.2, floorY: 0.0, inwardSign: -1, minClamp:  2.0, maxClamp:  5.5 },
+    { axis: 'z', pos: 14.8, minSpan:  8.4, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 8.4, maxClamp: 16.2 },
     { axis: 'x', pos: 16.8, minSpan: 5.6, maxSpan: 14.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.0, maxClamp: 14.2 },
-    { axis: 'z', pos: 5.6, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: 1, minClamp: 6.6, maxClamp: 16.2 },
-    { axis: 'z', pos: 14.8, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: -1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'z', pos:  5.6, minSpan: 6.2, maxSpan: 16.8, minY: 0.36, maxY: 4.8, floorY: 0.36, inwardSign: 1, minClamp: 6.6, maxClamp: 16.2 },
+    { axis: 'x', pos:  8.6, minSpan: 14.8, maxSpan: 17.6, minY: 0.48, maxY: 4.5, floorY: 0.48, inwardSign: -1, minClamp: 15.1, maxClamp: 17.2 },
+    { axis: 'x', pos:  5.8, minSpan: 14.8, maxSpan: 15.2, minY: 0.48, maxY: 5.6, floorY: 0.48, inwardSign: 1, minClamp: 14.9, maxClamp: 15.2 },
+    { axis: 'x', pos:  5.8, minSpan: 17.2, maxSpan: 17.6, minY: 0.48, maxY: 5.6, floorY: 0.48, inwardSign: 1, minClamp: 17.2, maxClamp: 17.5 },
+    { axis: 'z', pos: 17.6, minSpan:  5.8, maxSpan: 10.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: 6.1, maxClamp: 8.3 },
+    { axis: 'z', pos: 17.6, minSpan: -10.5, maxSpan: -5.8, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: -10.0, maxClamp: -6.1 },
     { axis: 'x', pos: -10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: 1, minClamp: 18.0, maxClamp: 43.8 },
     { axis: 'x', pos: 10.5, minSpan: 17.6, maxSpan: 44.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: 18.0, maxClamp: 43.8 },
     { axis: 'z', pos: 44.5, minSpan: -10.5, maxSpan: 10.5, minY: 0.48, maxY: 9.6, floorY: 0.48, inwardSign: -1, minClamp: -9.8, maxClamp: 9.8 },
@@ -10054,7 +10091,7 @@ function renderPagodaWebglScene(wgl, cam, st, W, H) {
     drawPigBillboardWebgl(wgl, cam, st.pig, t, false);
   }
   if (typeof drawPhysicsDebugOverlay === 'function') {
-    var pgDbgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.08) : []);
+    var pgDbgObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.04) : []);
     drawPhysicsDebugOverlay(wgl, st.pig, pgDbgObs);
   }
 
@@ -18538,7 +18575,10 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
     var wps = [];
     if (targetKind === 'left_stair' || targetKind === 'right_stair') {
       var sx = targetKind === 'left_stair' ? -5.0 : 5.0;
-      if (curY >= 2.2) {
+      if (onAnyStair && Math.abs(p.x - sx) < 1.5) {
+        // Đang đứng trên chính cầu thang này -> đi thẳng tới lui trực tiếp dọc bậc (0% vòng lên chiếu nghỉ 25.8!)
+        wps.push({ x: Math.max(sx - 0.52, Math.min(sx + 0.52, tx)), y: targetFloorY, z: tz });
+      } else if (curY >= 2.2) {
         if (p.z < 25.6 && p.x >= 7.0) { wps.push({ x: 11.2, y: 3.4, z: 24.4 }); wps.push({ x: 11.2, y: 3.4, z: 26.4 }); }
         wps.push({ x: sx, y: 3.4, z: 25.8 });
         wps.push({ x: sx, y: 3.4, z: 24.0 });
@@ -18859,6 +18899,7 @@ function raySphereStadium(ox, oy, oz, dx, dy, dz, cx, cy, cz, rad) {
 
 function isStadiumUpperFloorAt(x, z) {
   if (z >= 13.5 && z < 25.6 && x >= 7.0 && x <= 16.5) return true;
+  if (z >= 23.8 && z < 25.6 && ((x >= -6.4 && x <= -3.6) || (x >= 3.6 && x <= 6.4))) return true;
   if (x >= -35.5 && x <= 35.5 && z >= 25.6 && z <= 98.8) {
     if (x > -25.2 && x < 25.2 && z > 39.2 && z < 88.0) return false;
     return true;
@@ -18893,19 +18934,29 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
     }
   }
 
-  // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory & Dốc Đường Hầm (rayRampQuad)
+  // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory (kẹp gọn lòng an toàn ±[4.48, 5.52]) & Dốc Đường Hầm
   var bestRamp = null;
   if (typeof rayRampQuad === 'function') {
     var leftStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: -6.2, maxX: -3.8, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
-    if (leftStHit) bestRamp = { kind: 'left_stair', t: leftStHit.t, x: leftStHit.x, y: leftStHit.y, z: leftStHit.z };
+    if (leftStHit) {
+      bestRamp = {
+        kind: 'left_stair', t: leftStHit.t,
+        x: Math.max(-5.52, Math.min(-4.48, leftStHit.x)),
+        y: leftStHit.y, z: Math.max(18.1, Math.min(23.75, leftStHit.z))
+      };
+    }
 
     var rightStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
       axis: 'z', minX: 3.8, maxX: 6.2, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
     });
     if (rightStHit && (!bestRamp || rightStHit.t < bestRamp.t)) {
-      bestRamp = { kind: 'right_stair', t: rightStHit.t, x: rightStHit.x, y: rightStHit.y, z: rightStHit.z };
+      bestRamp = {
+        kind: 'right_stair', t: rightStHit.t,
+        x: Math.max(4.48, Math.min(5.52, rightStHit.x)),
+        y: rightStHit.y, z: Math.max(18.1, Math.min(23.75, rightStHit.z))
+      };
     }
 
     var tunnelHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
@@ -18925,9 +18976,10 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
         var fx0 = ox + dx * tFloor0, fz0 = oz + dz * tFloor0;
         var inConc  = (fx0 >= -3.4 && fx0 <= 3.4 && fz0 >= 0.0 && fz0 <= 20.5);
         var inVomF  = (fz0 >= 14.5 && fz0 <= 18.2 && Math.abs(fx0) >= 3.4 && Math.abs(fx0) <= 6.4);
-        var inPTun  = (fx0 >= -2.4 && fx0 <= 2.4 && fz0 >= 20.5 && fz0 <= 37.0);
-        var inHomeL = (fx0 >= -14.5 && fx0 < -2.4 && fz0 >= 24.0 && fz0 <= 35.5);
-        var inAwayL = (fx0 > 2.4 && fx0 <= 14.5 && fz0 >= 24.0 && fz0 <= 35.5);
+        var allowUnderSlab = !((st.pig.y || 0) >= 1.2 && oy >= 2.8);
+        var inPTun  = allowUnderSlab && (fx0 >= -2.4 && fx0 <= 2.4 && fz0 >= 20.5 && fz0 <= 37.0);
+        var inHomeL = allowUnderSlab && (fx0 >= -14.5 && fx0 < -2.4 && fz0 >= 24.0 && fz0 <= 35.5);
+        var inAwayL = allowUnderSlab && (fx0 > 2.4 && fx0 <= 14.5 && fz0 >= 24.0 && fz0 <= 35.5);
         if (inConc || inVomF || inPTun || inHomeL || inAwayL) {
           return { t: tFloor0, hit: { kind: 'floor', x: fx0, y: 0.0, z: fz0 } };
         }
@@ -18967,9 +19019,19 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
       }
       return bestTier;
     }
-    var picked = ((st.pig.y || 0) < 1.8)
-      ? (tryFloor0() || tryPitchside() || tryStands())
-      : (tryStands() || tryPitchside() || tryFloor0());
+    var pigYNow = st.pig.y || 0;
+    var picked = null;
+    if (pigYNow >= 0.15 && pigYNow <= 3.25) {
+      // Đang leo/xuống cầu thang -> chọn mặt sàn gần camera nhất (đi lên hoặc đi xuống đều mượt!)
+      var cands = [tryFloor0(), tryPitchside(), tryStands()];
+      for (var ci2 = 0; ci2 < cands.length; ci2++) {
+        if (cands[ci2] && (!picked || cands[ci2].t < picked.t)) picked = cands[ci2];
+      }
+    } else {
+      picked = (pigYNow < 1.8)
+        ? (tryFloor0() || tryPitchside() || tryStands())
+        : (tryStands() || tryPitchside() || tryFloor0());
+    }
     if (picked) {
       floorT = picked.t;
       floorHit = picked.hit;
@@ -19018,6 +19080,29 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
   }
   if (wallHit && ((!best || best.kind !== 'seat') ? wallHit.t < bestT : wallHit.t + 0.35 < bestT)) {
     best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
+  }
+  // Bấm vào thành kính 2 bên giếng thang Vomitory khi đang ở trên cầu thang -> dẫn bước mượt dọc cầu thang
+  if (!best && (st.pig.y || 0) >= 0.12 && (st.pig.y || 0) <= 3.35 && Math.abs(Math.abs(st.pig.x) - 5.0) <= 1.5) {
+    var stSide = st.pig.x < 0 ? -1 : 1;
+    var sideWalls = [
+      { x: stSide * 6.36, kind: stSide < 0 ? 'left_stair' : 'right_stair' },
+      { x: stSide * 3.80, kind: stSide < 0 ? 'left_stair' : 'right_stair' }
+    ];
+    for (var swi = 0; swi < sideWalls.length; swi++) {
+      var sw = sideWalls[swi];
+      if (Math.abs(dx) > 0.001) {
+        var tw = (sw.x - ox) / dx;
+        if (tw > 0.25 && tw < 24) {
+          var wz = oz + dz * tw;
+          var wy = oy + dy * tw;
+          if (wz >= 17.5 && wz <= 25.5 && wy >= 0.0 && wy <= 6.2) {
+            var czCl = Math.max(18.1, Math.min(23.75, wz));
+            var syCl = Math.max(0, Math.min(1, (czCl - 18.0) / 5.8)) * 3.4;
+            return { kind: sw.kind, x: stSide * 5.0, y: syCl, z: czCl };
+          }
+        }
+      }
+    }
   }
   return best;
 }
@@ -19426,11 +19511,11 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('quad', 'tunnelMuralVN',  -3.36, 2.1, 12.2, 0, Math.PI * 0.5, 0, 3.6, 1.85, 1, { tint: [1, 1, 1, 1], emissive: 0.48 });
   dm('quad', 'tunnelMuralVN',   3.36, 2.1, 12.2, 0, -Math.PI * 0.5,0, 3.6, 1.85, 1, { tint: [1, 1, 1, 1], emissive: 0.48 });
 
-  // Khung Vòm Sáng 2 Cửa Lên Cầu Thang Kính Vomitory (Z = 14.5..19.8, biển nghiêng 30° nhìn thấy trực diện từ cổng!)
+  // Khung Vòm Sáng 2 Cửa Lên Cầu Thang Kính Vomitory (treo cao sát dầm hành lang, không chắn camera khi leo bậc!)
   dm('box', 'white', -3.45, 3.12, 17.15, 0, 0, 0, 0.22, 0.22, 5.4, { tint: [0.98, 0.80, 0.20, 1], emissive: 0.8 });
   dm('box', 'white',  3.45, 3.12, 17.15, 0, 0, 0, 0.22, 0.22, 5.4, { tint: [0.98, 0.80, 0.20, 1], emissive: 0.8 });
-  dm('quad', 'vomitorySign', -4.8, 2.95, 17.6, 0, Math.PI * 0.82, 0, 3.2, 0.74, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
-  dm('quad', 'vomitorySign',  4.8, 2.95, 17.6, 0, -Math.PI * 0.82,0, 3.2, 0.74, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
+  dm('quad', 'vomitorySign', -3.48, 3.52, 17.15, 0,  Math.PI * 0.5, 0, 2.8, 0.46, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
+  dm('quad', 'vomitorySign',  3.48, 3.52, 17.15, 0, -Math.PI * 0.5, 0, 2.8, 0.46, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
 
   // C. NGÃ 3 VOMITORY & ĐOẠN 2 — ĐƯỜNG HẦM CẦU THỦ FIFA (Z ∈ [20.5, 39.25], trần <= 3.26m khớp cổng vòm Khán Đài Nam!)
   dm('box', 'lockerWall', -2.9, 1.63, 20.5, 0, 0, 0, 1.1, 3.26, 0.24, { tint: [0.18, 0.22, 0.30, 1] });
