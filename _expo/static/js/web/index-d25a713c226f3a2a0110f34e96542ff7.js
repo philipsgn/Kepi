@@ -17620,7 +17620,7 @@ function drawStadiumRoomWalls3D(ctx, cam, room, st) {
   }
 }
 `}},871,[]);
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildStadiumTps3dSceneScript=function(){return String.raw`
+__d(function(t,a,n,i,s,r,e){"use strict";Object.defineProperty(r,'__esModule',{value:!0}),r.buildStadiumTps3dSceneScript=function(){return String.raw`
 /* ==================== 1. ĐỒ THỊ KHÔNG GIAN SVĐ TRỐNG ĐỒNG 44M TUNNEL & GRANDSTAND (STADIUM_NAV_GRAPH) ==================== */
 var STADIUM_NAV_GRAPH = {
   zones: [
@@ -18208,9 +18208,9 @@ function getStadiumPhysicsData(st) {
     { isObb: true, cx: -31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry: -Math.PI * 0.25, minY: 4.95, maxY: 8.8 },
     { isObb: true, cx:  31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry:  Math.PI * 0.25, minY: 4.95, maxY: 8.8 }
   ];
-  // Khối Bê Tông Giật Cấp 4 Khán Đài (Nam / Tây / Đông / Bắc) chừa cầu thang vàng (QĐ 309 — hết Hình 4 & 6!)
+  // Khối Bê Tông Giật Cấp 4 Khán Đài (Nam / Tây / Đông / Bắc) nới rộng lọt lòng lối đi vàng ≥ 2.44m chống kẹt rìa (QĐ 314)
   var sTierDefs = [{ z: 35.0, topY: 3.92 }, { z: 32.8, topY: 4.44 }, { z: 30.6, topY: 4.96 }];
-  var sTierSegs = [[-21.2, -17.0], [-15.0, -6.0], [-4.0, 4.0], [6.0, 15.0], [17.0, 21.2]];
+  var sTierSegs = [[-21.2, -17.22], [-14.78, -6.22], [-3.78, 3.78], [6.22, 14.78], [17.22, 21.2]];
   for (var stiP = 0; stiP < sTierDefs.length; stiP++) {
     var td = sTierDefs[stiP];
     for (var sgiP = 0; sgiP < sTierSegs.length; sgiP++) {
@@ -18218,7 +18218,7 @@ function getStadiumPhysicsData(st) {
     }
   }
   var wSideTiers = [{ off: 28.0, topY: 3.92 }, { off: 29.6, topY: 4.44 }, { off: 31.2, topY: 4.96 }];
-  var wSideSegs = [[41.0, 50.8], [53.2, 65.8], [68.2, 80.8], [83.2, 87.5]];
+  var wSideSegs = [[41.0, 50.65], [53.35, 65.65], [68.35, 80.65], [83.35, 87.5]];
   for (var wtiP = 0; wtiP < wSideTiers.length; wtiP++) {
     var wtd = wSideTiers[wtiP];
     for (var wsgiP = 0; wsgiP < wSideSegs.length; wsgiP++) {
@@ -18227,7 +18227,7 @@ function getStadiumPhysicsData(st) {
     }
   }
   var nTierDefs = [{ z: 90.8, topY: 3.92 }, { z: 92.4, topY: 4.44 }, { z: 94.0, topY: 4.96 }];
-  var nTierSegs = [[-24.2, -17.2], [-14.8, -1.2], [1.2, 14.8], [17.2, 24.2]];
+  var nTierSegs = [[-24.2, -17.35], [-14.65, -1.35], [1.35, 14.65], [17.35, 24.2]];
   for (var ntiP = 0; ntiP < nTierDefs.length; ntiP++) {
     var ntd = nTierDefs[ntiP];
     for (var nsgP = 0; nsgP < nTierSegs.length; nsgP++) {
@@ -18354,7 +18354,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
       var nearTargetSeat = pendS && !pendS.occupied && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.50;
       if (!nearTargetSeat && y >= 3.82) {
         if (nz >= 29.8 && nz <= 37.9 && nx >= -21.2 && nx <= 21.2 &&
-            Math.abs(Math.abs(nx) - 5.0) > 0.96 && Math.abs(Math.abs(nx) - 16.0) > 0.96) {
+            Math.abs(Math.abs(nx) - 5.0) > 1.18 && Math.abs(Math.abs(nx) - 16.0) > 1.18) {
           var sLegZs = [37.76, 35.56, 33.36, 31.16];
           var bestSLeg = sLegZs[0], bestSD = Math.abs(nz - sLegZs[0]);
           for (var sri = 1; sri < sLegZs.length; sri++) {
@@ -18363,7 +18363,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
           }
           nz = Math.max(bestSLeg - 0.14, Math.min(bestSLeg + 0.14, nz));
         } else if (nz >= 88.6 && nz <= 94.6 && nx >= -23.8 && nx <= 23.8 &&
-            Math.abs(nx + 16.0) > 0.96 && Math.abs(nx) > 0.96 && Math.abs(nx - 16.0) > 0.96) {
+            Math.abs(nx + 16.0) > 1.18 && Math.abs(nx) > 1.18 && Math.abs(nx - 16.0) > 1.18) {
           var nLegZs = [88.68, 90.28, 91.88, 93.48];
           var bestNLeg = nLegZs[0], bestND = Math.abs(nz - nLegZs[0]);
           for (var nri = 1; nri < nLegZs.length; nri++) {
@@ -18372,7 +18372,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
           }
           nz = Math.max(bestNLeg - 0.14, Math.min(bestNLeg + 0.14, nz));
         } else if (nx <= -25.8 && nx >= -31.8 && nz >= 41.2 && nz <= 86.8 &&
-            Math.abs(nz - 52.0) > 0.98 && Math.abs(nz - 67.0) > 0.98 && Math.abs(nz - 82.0) > 0.98) {
+            Math.abs(nz - 52.0) > 1.18 && Math.abs(nz - 67.0) > 1.18 && Math.abs(nz - 82.0) > 1.18) {
           var wLegXs = [-25.88, -27.48, -29.08, -30.68];
           var bestWLeg = wLegXs[0], bestWD = Math.abs(nx - wLegXs[0]);
           for (var wri = 1; wri < wLegXs.length; wri++) {
@@ -18381,7 +18381,7 @@ function clampStadiumWalkPos(st, x, z, yArg) {
           }
           nx = Math.max(bestWLeg - 0.14, Math.min(bestWLeg + 0.14, nx));
         } else if (nx >= 25.8 && nx <= 31.8 && nz >= 41.2 && nz <= 86.8 &&
-            Math.abs(nz - 52.0) > 0.98 && Math.abs(nz - 67.0) > 0.98 && Math.abs(nz - 82.0) > 0.98) {
+            Math.abs(nz - 52.0) > 1.18 && Math.abs(nz - 67.0) > 1.18 && Math.abs(nz - 82.0) > 1.18) {
           var eLegXs = [25.88, 27.48, 29.08, 30.68];
           var bestELeg = eLegXs[0], bestED = Math.abs(nx - eLegXs[0]);
           for (var eri = 1; eri < eLegXs.length; eri++) {
@@ -18514,9 +18514,13 @@ function getStandNearestAisle(standId, coord) {
 
 function getStandTierBandAt(x, z) {
   if (z >= 29.4 && z <= 37.8 && x >= -21.5 && x <= 21.5) return 'south';
+  if (z >= 28.0 && z < 29.4 && (Math.abs(Math.abs(x) - 5.0) <= 1.2 || Math.abs(Math.abs(x) - 16.0) <= 1.2)) return 'south';
   if (z >= 88.6 && z <= 94.8 && x >= -24.5 && x <= 24.5) return 'north';
+  if (z > 94.8 && z <= 96.0 && (Math.abs(x + 16.0) <= 1.2 || Math.abs(x) <= 1.2 || Math.abs(x - 16.0) <= 1.2)) return 'north';
   if (x <= -25.8 && x >= -32.0 && z >= 40.0 && z <= 87.0) return 'west';
+  if (x < -32.0 && x >= -33.2 && (Math.abs(z - 52.0) <= 1.25 || Math.abs(z - 67.0) <= 1.25 || Math.abs(z - 82.0) <= 1.25)) return 'west';
   if (x >= 25.8 && x <= 32.0 && z >= 40.0 && z <= 87.0) return 'east';
+  if (x > 32.0 && x <= 33.2 && (Math.abs(z - 52.0) <= 1.25 || Math.abs(z - 67.0) <= 1.25 || Math.abs(z - 82.0) <= 1.25)) return 'east';
   return null;
 }
 
@@ -18610,27 +18614,46 @@ function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
       if (fromBand === 'south' || fromBand === 'north') {
         var fLegZ = getStandRowLegLane(fromBand, fromZ);
         var tLegZ = getStandRowLegLane(toBand, toZ);
-        if (!onAisleAlready && Math.abs(fromZ - tLegZ) > 0.55) {
+        var toOnSameAisle = Math.abs(toX - inSameA) <= 1.15;
+        var fromOnRamp = (fromBand === 'south' && fromZ < 29.7) || (fromBand === 'north' && fromZ > 94.5);
+        var toOnRamp = (toBand === 'south' && toZ < 29.7) || (toBand === 'north' && toZ > 94.5);
+        if (onAisleAlready && (toOnSameAisle || toOnRamp)) {
+          // Đang đứng trên/cửa dốc lối đi và chạm ngay trên/cạnh cùng lối đi -> đi thẳng trực tiếp (0% quay đầu!)
+          pushWpClean({ x: toX, y: targetY, z: toZ });
+          return;
+        }
+        if (!onAisleAlready && !fromOnRamp && Math.abs(fromZ - tLegZ) > 0.55) {
           pushWpClean({ x: fromX,   y: fromY,   z: fLegZ });
           pushWpClean({ x: exSameA, y: fromY,   z: fLegZ });
+        } else if (onAisleAlready && Math.abs(fromX - inSameA) > 0.35 && !toOnSameAisle) {
+          pushWpClean({ x: inSameA, y: targetY, z: fromZ });
         }
-        if (onAisleAlready || Math.abs(fromZ - tLegZ) > 0.55) {
-          pushWpClean({ x: exSameA, y: targetY, z: tLegZ });
+        if (!toOnRamp && (onAisleAlready || Math.abs(fromZ - tLegZ) > 0.55)) {
+          pushWpClean({ x: inSameA, y: targetY, z: tLegZ });
         }
-        if (Math.abs(toX - exSameA) > 0.4) {
+        if (!toOnRamp && Math.abs(toX - inSameA) > 0.4) {
           pushWpClean({ x: toX, y: targetY, z: tLegZ });
         }
       } else {
         var fLegX = getStandRowLegLane(fromBand, fromX);
         var tLegX = getStandRowLegLane(toBand, toX);
-        if (!onAisleAlready && Math.abs(fromX - tLegX) > 0.55) {
+        var toOnSameSideAisle = Math.abs(toZ - inSameA) <= 1.18;
+        var fromOnSideRamp = (fromBand === 'west' && fromX < -31.7) || (fromBand === 'east' && fromX > 31.7);
+        var toOnSideRamp = (toBand === 'west' && toX < -31.7) || (toBand === 'east' && toX > 31.7);
+        if (onAisleAlready && (toOnSameSideAisle || toOnSideRamp)) {
+          pushWpClean({ x: toX, y: targetY, z: toZ });
+          return;
+        }
+        if (!onAisleAlready && !fromOnSideRamp && Math.abs(fromX - tLegX) > 0.55) {
           pushWpClean({ x: fLegX, y: fromY,   z: fromZ });
           pushWpClean({ x: fLegX, y: fromY,   z: exSameA });
+        } else if (onAisleAlready && Math.abs(fromZ - inSameA) > 0.35 && !toOnSameSideAisle) {
+          pushWpClean({ x: fromX, y: targetY, z: inSameA });
         }
-        if (onAisleAlready || Math.abs(fromX - tLegX) > 0.55) {
-          pushWpClean({ x: tLegX, y: targetY, z: exSameA });
+        if (!toOnSideRamp && (onAisleAlready || Math.abs(fromX - tLegX) > 0.55)) {
+          pushWpClean({ x: tLegX, y: targetY, z: inSameA });
         }
-        if (Math.abs(toZ - exSameA) > 0.4) {
+        if (!toOnSideRamp && Math.abs(toZ - inSameA) > 0.4) {
           pushWpClean({ x: tLegX, y: targetY, z: toZ });
         }
       }
@@ -18644,68 +18667,68 @@ function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
     var exAisle = getStandNearestAisle(fromBand, (fromBand === 'south' || fromBand === 'north') ? fromX : fromZ);
     if (fromBand === 'south') {
       var legZS = getStandRowLegLane('south', fromZ);
-      if (Math.abs(fromX - exAisle) > 0.4) {
-        wps.push({ x: fromX,   y: fromY, z: legZS });
-        wps.push({ x: exAisle, y: fromY, z: legZS });
+      if (fromZ >= 29.6 && Math.abs(fromX - exAisle) > 0.4) {
+        pushWpClean({ x: fromX,   y: fromY, z: legZS });
+        pushWpClean({ x: exAisle, y: fromY, z: legZS });
       }
-      wps.push({ x: exAisle, y: 3.4, z: 27.4 });
+      if (fromZ > 27.6) pushWpClean({ x: exAisle, y: 3.4, z: 27.4 });
     } else if (fromBand === 'north') {
       var legZN = getStandRowLegLane('north', fromZ);
-      if (Math.abs(fromX - exAisle) > 0.4) {
-        wps.push({ x: fromX,   y: fromY, z: legZN });
-        wps.push({ x: exAisle, y: fromY, z: legZN });
+      if (fromZ <= 94.6 && Math.abs(fromX - exAisle) > 0.4) {
+        pushWpClean({ x: fromX,   y: fromY, z: legZN });
+        pushWpClean({ x: exAisle, y: fromY, z: legZN });
       }
-      wps.push({ x: exAisle, y: 3.4, z: 96.4 });
+      if (fromZ < 96.2) pushWpClean({ x: exAisle, y: 3.4, z: 96.4 });
     } else if (fromBand === 'west') {
       var legXW = getStandRowLegLane('west', fromX);
-      if (Math.abs(fromZ - exAisle) > 0.4) {
-        wps.push({ x: legXW, y: fromY, z: fromZ });
-        wps.push({ x: legXW, y: fromY, z: exAisle });
+      if (fromX >= -31.8 && Math.abs(fromZ - exAisle) > 0.4) {
+        pushWpClean({ x: legXW, y: fromY, z: fromZ });
+        pushWpClean({ x: legXW, y: fromY, z: exAisle });
       }
-      wps.push({ x: -33.4, y: 3.4, z: exAisle });
+      if (fromX > -33.2) pushWpClean({ x: -33.4, y: 3.4, z: exAisle });
     } else if (fromBand === 'east') {
       var legXE = getStandRowLegLane('east', fromX);
-      if (Math.abs(fromZ - exAisle) > 0.4) {
-        wps.push({ x: legXE, y: fromY, z: fromZ });
-        wps.push({ x: legXE, y: fromY, z: exAisle });
+      if (fromX <= 31.8 && Math.abs(fromZ - exAisle) > 0.4) {
+        pushWpClean({ x: legXE, y: fromY, z: fromZ });
+        pushWpClean({ x: legXE, y: fromY, z: exAisle });
       }
-      wps.push({ x: 33.4, y: 3.4, z: exAisle });
+      if (fromX < 33.2) pushWpClean({ x: 33.4, y: 3.4, z: exAisle });
     }
   }
-  // Lên cầu thang lối đi vàng gần nhất -> đi dọc khe trước đầu gối hàng đích -> lùi vào đúng điểm/ghế đích
+  // Lên cầu thang lối đi vàng gần nhất -> đi dọc khe trước đầu gối hàng đích -> lùi vào đúng điểm/ghế đích (KHÔNG chèn điểm sau lưng nếu Heo đã qua cửa dốc!)
   if (toBand) {
     var inAisle = getStandNearestAisle(toBand, (toBand === 'south' || toBand === 'north') ? toX : toZ);
     if (toBand === 'south') {
       var toLegZS = getStandRowLegLane('south', toZ);
-      wps.push({ x: inAisle, y: 3.4, z: 27.4 });
+      if (fromZ < 27.55 || Math.abs(fromX - inAisle) > 1.25) pushWpClean({ x: inAisle, y: 3.4, z: 27.4 });
       if (Math.abs(toX - inAisle) > 0.4) {
-        wps.push({ x: inAisle, y: targetY, z: toLegZS });
-        wps.push({ x: toX,     y: targetY, z: toLegZS });
+        pushWpClean({ x: inAisle, y: targetY, z: toLegZS });
+        pushWpClean({ x: toX,     y: targetY, z: toLegZS });
       }
     } else if (toBand === 'north') {
       var toLegZN = getStandRowLegLane('north', toZ);
-      wps.push({ x: inAisle, y: 3.4, z: 96.4 });
+      if (fromZ > 96.25 || Math.abs(fromX - inAisle) > 1.25) pushWpClean({ x: inAisle, y: 3.4, z: 96.4 });
       if (Math.abs(toX - inAisle) > 0.4) {
-        wps.push({ x: inAisle, y: targetY, z: toLegZN });
-        wps.push({ x: toX,     y: targetY, z: toLegZN });
+        pushWpClean({ x: inAisle, y: targetY, z: toLegZN });
+        pushWpClean({ x: toX,     y: targetY, z: toLegZN });
       }
     } else if (toBand === 'west') {
       var toLegXW = getStandRowLegLane('west', toX);
-      wps.push({ x: -33.4, y: 3.4, z: inAisle });
+      if (fromX < -33.25 || Math.abs(fromZ - inAisle) > 1.25) pushWpClean({ x: -33.4, y: 3.4, z: inAisle });
       if (Math.abs(toZ - inAisle) > 0.4) {
-        wps.push({ x: toLegXW, y: targetY, z: inAisle });
-        wps.push({ x: toLegXW, y: targetY, z: toZ });
+        pushWpClean({ x: toLegXW, y: targetY, z: inAisle });
+        pushWpClean({ x: toLegXW, y: targetY, z: toZ });
       }
     } else if (toBand === 'east') {
       var toLegXE = getStandRowLegLane('east', toX);
-      wps.push({ x: 33.4, y: 3.4, z: inAisle });
+      if (fromX > 33.25 || Math.abs(fromZ - inAisle) > 1.25) pushWpClean({ x: 33.4, y: 3.4, z: inAisle });
       if (Math.abs(toZ - inAisle) > 0.4) {
-        wps.push({ x: toLegXE, y: targetY, z: inAisle });
-        wps.push({ x: toLegXE, y: targetY, z: toZ });
+        pushWpClean({ x: toLegXE, y: targetY, z: inAisle });
+        pushWpClean({ x: toLegXE, y: targetY, z: toZ });
       }
     }
   }
-  wps.push({ x: toX, y: targetY, z: toZ });
+  pushWpClean({ x: toX, y: targetY, z: toZ });
 }
 
 function routeAroundStadiumObstacles(fromPt, toPt, floorY) {
@@ -18764,6 +18787,17 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
     var projSt = projectTargetOutOfColliders(tx, tz, targetFloorY || 0, physProj.boxes, 0.03, p.pendingSeatId);
     tx = projSt.x; tz = projSt.z;
   }
+
+  // Xóa quán tính (vx, vz) cũ khi đổi hướng gắt hoặc tap cự ly ngắn -> triệt tiêu 100% văng cung xoay tròn (QĐ 314!)
+  var tdx = tx - p.x, tdz = tz - p.z, tLen = Math.hypot(tdx, tdz);
+  var vLen = Math.hypot(p.vx || 0, p.vz || 0);
+  if (vLen > 0.05 && tLen > 0.05) {
+    var dotHeading = ((p.vx * tdx) + (p.vz * tdz)) / (vLen * tLen);
+    if (dotHeading < 0.76 || tLen < 2.2) {
+      p.vx = 0; p.vz = 0;
+    }
+  }
+  p._stuckTimer = 0;
 
   var curY = p.y || 0;
   var onAnyStair = (Math.abs(Math.abs(p.x) - 5.0) <= 1.35 && p.z >= 17.8 && p.z <= 24.2 && curY > 0.12 && curY < 3.28);
@@ -18901,6 +18935,21 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
       }
     }
     if (p.waypoints && p.waypoints.length > 0) {
+      while (p.waypoints.length > 1 && Math.hypot(p.waypoints[0].x - p.x, p.waypoints[0].z - p.z) < 0.18) {
+        p.waypoints.shift();
+      }
+      if (p.waypoints.length >= 2) {
+        var w0 = p.waypoints[0], w1 = p.waypoints[1];
+        var d0x = w0.x - p.x, d0z = w0.z - p.z, d1x = w1.x - w0.x, d1z = w1.z - w0.z;
+        var l0 = Math.hypot(d0x, d0z), l1 = Math.hypot(d1x, d1z);
+        if (l0 > 0.05 && l1 > 0.05 && ((d0x * d1x + d0z * d1z) / (l0 * l1)) < -0.25 && l0 < 1.8) {
+          var physCheck = getStadiumPhysicsData(st);
+          var blockedCut = (typeof isSegmentBlockedByBoxes === 'function')
+            ? isSegmentBlockedByBoxes(p.x, p.z, w1.x, w1.z, w1.y || 0, physCheck.boxes, 0.27, p.pendingSeatId)
+            : false;
+          if (!blockedCut) p.waypoints.shift();
+        }
+      }
       p.targetX = p.waypoints[0].x;
       p.targetZ = p.waypoints[0].z;
     }
@@ -19161,6 +19210,29 @@ function pickStadiumTarget3D(cam, st, sx, sy) {
     });
     if (tunnelHit && (!bestRamp || tunnelHit.t < bestRamp.t)) {
       bestRamp = { kind: 'tunnel_ramp', t: tunnelHit.t, x: tunnelHit.x, y: tunnelHit.y, z: tunnelHit.z };
+    }
+    // Raycast trực tiếp lên các dốc wedge lên 4 Khán Đài (khi đang ở tầng khán đài Y >= 2.0) -> chạm mặt dốc chuẩn mm (QĐ 314!)
+    if ((st.pig.y || 0) >= 2.0) {
+      var sRamps = [-16.0, -5.0, 5.0, 16.0];
+      for (var sriR = 0; sriR < sRamps.length; sriR++) {
+        var srX = sRamps[sriR];
+        var srHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'z', minX: srX - 1.05, maxX: srX + 1.05, zStart: 28.2, zEnd: 29.6, yStart: 3.40, yEnd: 4.96 });
+        if (srHit && (!bestRamp || srHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: srHit.t, x: srHit.x, y: srHit.y, z: srHit.z };
+      }
+      var nRamps = [-16.0, 0.0, 16.0];
+      for (var nriR = 0; nriR < nRamps.length; nriR++) {
+        var nrX = nRamps[nriR];
+        var nrHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'z', minX: nrX - 1.10, maxX: nrX + 1.10, zStart: 95.9, zEnd: 94.6, yStart: 3.40, yEnd: 4.96 });
+        if (nrHit && (!bestRamp || nrHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: nrHit.t, x: nrHit.x, y: nrHit.y, z: nrHit.z };
+      }
+      var sideRamps = [52.0, 67.0, 82.0];
+      for (var wriR = 0; wriR < sideRamps.length; wriR++) {
+        var szR = sideRamps[wriR];
+        var wrHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'x', minZ: szR - 1.15, maxZ: szR + 1.15, xStart: -33.0, xEnd: -31.8, yStart: 3.40, yEnd: 4.96 });
+        if (wrHit && (!bestRamp || wrHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: wrHit.t, x: wrHit.x, y: wrHit.y, z: wrHit.z };
+        var erHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'x', minZ: szR - 1.15, maxZ: szR + 1.15, xStart: 33.0, xEnd: 31.8, yStart: 3.40, yEnd: 4.96 });
+        if (erHit && (!bestRamp || erHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: erHit.t, x: erHit.x, y: erHit.y, z: erHit.z };
+      }
     }
   }
 
