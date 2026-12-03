@@ -20,6 +20,7 @@ import { Strings } from '../../constants/strings';
 import { useTransactionStore } from '../../store/transactionStore';
 import { useBudgetStore } from '../../store/budgetStore';
 import { useGamificationStore } from '../../store/gamificationStore';
+import { usePreferencesStore } from '../../store/preferencesStore';
 import { Transaction } from '../../types/database';
 import { formatVND } from '../../utils/currency';
 import { PixelHouseWebView, RoomInfo } from '../pixel/PixelHouseWebView';
@@ -75,7 +76,8 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
   const [showMagazine, setShowMagazine] = useState(false);
   const { transactions, updateTransaction } = useTransactionStore();
 
-  const [isMasked, setIsMasked] = useState<boolean>(false);
+  const isMasked = usePreferencesStore((s) => s.isMoneyMasked);
+  const setMoneyMasked = usePreferencesStore((s) => s.setMoneyMasked);
   const [selectedFilter, setSelectedFilter] = useState<FilterType>('ALL');
   const [activeMonthKey, setActiveMonthKey] = useState<string>('');
   const [viewMode, setViewMode] = useState<'HOUSE' | 'ALBUM' | 'ANALYTICS' | 'MAGAZINE'>('HOUSE');
@@ -163,22 +165,10 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
 
   const sectionListRef = useRef<SectionList<RowData>>(null);
 
-  // 1. TẢI CÀI ĐẶT ẨN TIỀN (Thống nhất key vi_locket_mask_money — QĐ 200)
-  useEffect(() => {
-    AsyncStorage.getItem(STORAGE_MASK_KEY).then((val) => {
-      if (val !== null) {
-        setIsMasked(val === 'true');
-      }
-    });
-  }, []);
-
+  // 1. ĐỒNG BỘ ẨN TIỀN REACTIVE QUA PREFERENCES STORE (QĐ 200 & 311)
   const toggleMaskMoney = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    const nextVal = !isMasked;
-    setIsMasked(nextVal);
-    try {
-      await AsyncStorage.setItem(STORAGE_MASK_KEY, String(nextVal));
-    } catch (_) {}
+    await setMoneyMasked(!isMasked);
   };
 
   // 2. GOM NHÓM THEO THÁNG
@@ -476,13 +466,13 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                     style={[
                       styles.filterChip,
                       { backgroundColor: tokens.surfaceAlt, borderColor: tokens.border },
-                      active && [styles.filterChipActive, { backgroundColor: tokens.primary }],
+                      active && [styles.filterChipActive, { backgroundColor: tokens.primary, borderColor: tokens.border, shadowColor: tokens.shadowColor }],
                     ]}
                   >
                     <Text
                       style={[
                         styles.filterChipText,
-                        { color: active ? '#1B2733' : tokens.textMuted },
+                        { color: active ? tokens.textOnPrimary : tokens.textMuted },
                       ]}
                     >
                       {item.label}
@@ -515,9 +505,9 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                   if (onNavigateToCamera) onNavigateToCamera();
                 }}
-                style={[styles.emptyCtaButton, { backgroundColor: tokens.primary }]}
+                style={[styles.emptyCtaButton, { backgroundColor: tokens.primary, borderColor: tokens.border, shadowColor: tokens.shadowColor }]}
               >
-                <Text style={styles.emptyCtaText}>{Strings.stats.emptyCta}</Text>
+                <Text style={[styles.emptyCtaText, { color: tokens.textOnPrimary }]}>{Strings.stats.emptyCta}</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -732,7 +722,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                 onPress={handleSaveUnpriced}
                 style={[styles.unpricedSaveBtn, { backgroundColor: tokens.primary }]}
               >
-                <Text style={styles.unpricedSaveText}>Lưu giá</Text>
+                <Text style={[styles.unpricedSaveText, { color: tokens.textOnPrimary }]}>Lưu giá</Text>
               </TouchableOpacity>
             </View>
           </View>

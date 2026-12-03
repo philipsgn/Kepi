@@ -17,6 +17,7 @@ import { Spacing } from '../../constants/layout';
 import { useAuthStore } from '../../store/authStore';
 import { useBudgetStore } from '../../store/budgetStore';
 import { useTransactionStore } from '../../store/transactionStore';
+import { usePreferencesStore } from '../../store/preferencesStore';
 import { ProfileDeskBanner } from '../profile/ProfileDeskBanner';
 import { ProfileQuickJumpBar, ProfileSectionKey } from '../profile/ProfileQuickJumpBar';
 import { ProfileIdentityCard } from '../profile/ProfileIdentityCard';
@@ -98,8 +99,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   } = useBudgetStore();
   const { transactions } = useTransactionStore();
 
-  // Local Settings State
-  const [isMasked, setIsMasked] = useState(false);
+  // Local & Reactive Preferences State (Đồng bộ 4 chiều QĐ 311)
+  const isMasked = usePreferencesStore((s) => s.isMoneyMasked);
+  const loadPreferences = usePreferencesStore((s) => s.loadPreferences);
   const [showStreakModal, setShowStreakModal] = useState(false);
   const [goalDeadline, setGoalDeadline] = useState('');
   const [goalReason, setGoalReason] = useState('');
@@ -144,15 +146,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   useEffect(() => {
     (async () => {
       try {
-        const [savedMask, savedDeadline, savedReason, savedRatio] =
+        loadPreferences();
+        const [savedDeadline, savedReason, savedRatio] =
           await Promise.all([
-            AsyncStorage.getItem(STORAGE_KEY_MASK_MONEY),
             AsyncStorage.getItem(STORAGE_KEY_GOAL_DEADLINE),
             AsyncStorage.getItem(STORAGE_KEY_GOAL_REASON),
             AsyncStorage.getItem(STORAGE_KEY_SAVINGS_RATIO),
           ]);
-
-        if (savedMask !== null) setIsMasked(savedMask === 'true');
 
         // Dọn sạch mock/hardcode cũ để bảo đảm "trang giấy trắng tinh" theo yêu cầu
         if (savedDeadline === '31/12/2026') {
@@ -217,21 +217,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   // Tự động đồng bộ lại Ẩn tiền & dữ liệu Hồ sơ khi quay lại từ màn Cài Đặt (Restore / Reset)
   useFocusEffect(
     useCallback(() => {
+      loadPreferences();
       Promise.all([
-        AsyncStorage.getItem(STORAGE_KEY_MASK_MONEY),
         AsyncStorage.getItem(STORAGE_KEY_GOALS_LIST),
         AsyncStorage.getItem(STORAGE_KEY_GOAL_DEADLINE),
         AsyncStorage.getItem(STORAGE_KEY_GOAL_REASON),
         AsyncStorage.getItem(STORAGE_KEY_SAVINGS_RATIO),
       ])
-        .then(([savedMask, savedGoalsStr, savedDeadline, savedReason, savedRatio]) => {
-          if (typeof profile?.privacy_mode === 'boolean') {
-            setIsMasked(profile.privacy_mode);
-          } else if (savedMask !== null) {
-            setIsMasked(savedMask === 'true');
-          } else {
-            setIsMasked(false);
-          }
+        .then(([savedGoalsStr, savedDeadline, savedReason, savedRatio]) => {
 
           if (savedGoalsStr) {
             try {
@@ -255,7 +248,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           }
         })
         .catch(() => {});
-    }, [profile?.privacy_mode])
+    }, [loadPreferences, profile?.privacy_mode])
   );
 
   // Handler: Save Goal (Tạo mới hoặc chỉnh sửa mục tiêu trong danh sách)

@@ -125,7 +125,7 @@
 
 ---
 
-### 📌 ĐỢT NÂNG CẤP HIỆN TẠI (QĐ 310 — CHIA 2 CHẶNG):
-- [/] **Đợt 1 (Đang triển khai — QĐ 310):** Tắt Icon Bug 3D (`WebglTpsBannerShell`), dựng lại Quán Cà Phê 2D Sài Gòn 16-bit bố cục 50/50 (thu gọn ~22% khi mở bàn phím), và Đồng bộ Data 4 Chiều (`Settings` ↔ `Khám phá` ↔ `Chat / Cà Phê 2D` ↔ `Game & 7 Cảnh 3D`).
-- [ ] **Đợt 2 (Kế tiếp):** Nâng cấp Design đồng bộ 100% 4 Tab chính (`Khám phá`, `Thống kê`, `Hồ sơ`, `Cài đặt`) theo chuẩn Token Kem/Hồng Neo-Brutalist Pixel + Soft-Paper.
-- [ ] **Đợt 3 (Tiếp nối Final Phase QĐ 281):** Kích hoạt Hệ thống Nhiệm Vụ Hằng Ngày & Đời Sống 7 Công Trình 3D (`Phở`, `Chợ`, `Adidas`, `SVĐ`, `Chùa`, `Nhà Thờ`).
+### 📌 ĐỢT NÂNG CẤP HIỆN TẠI (QĐ 310–311):
+- [x] **Đợt 1 (Hoàn tất — QĐ 310):** Tắt Icon Bug 3D (`WebglTpsBannerShell`), dựng lại Quán Cà Phê 2D Sài Gòn 16-bit bố cục 50/50 (thu gọn ~22% khi mở bàn phím), và Đồng bộ Data 4 Chiều (`Settings` ↔ `Khám phá` ↔ `Chat / Cà Phê 2D` ↔ `Game & 7 Cảnh 3D`).
+- [/] **Đợt 2 (Đang triển khai — QĐ 311):** Chuẩn hóa từ phải sang trái (`StatsView` → `JournalView` → `ProfileView` → Locket History): đồng bộ `isMoneyMasked` qua `usePreferencesStore`, phủ 100% Theme `tokens` (`Kem`/`Hồng`), và thưởng `+1 vé` khi ghi nhanh ở Vườn.
+- [ ] **Đợt 3 (Chặng cuối cùng — QĐ 281):** Kích hoạt Hệ thống Nhiệm Vụ Hằng Ngày & Đời Sống 7 Công Trình 3D (`Phở`, `Chợ`, `Adidas`, `SVĐ`, `Chùa`, `Nhà Thờ`).

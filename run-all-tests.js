@@ -13081,4 +13081,21 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 241 Passed: Hide 3D Bug Icon, 50/50 Cozy 2D Cafe Rebuild & 4-Way Data Sync QĐ 310 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 241 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (241/241)!');
+// ---------------------------------------------------------------------------
+// Test 242: QĐ 311 — Đợt 2 Right-to-Left Sync (StatsView, JournalView, ProfileView & Locket History)
+// ---------------------------------------------------------------------------
+{
+  const statsSrc242 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const journalSrc242 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'JournalView.tsx'), 'utf8');
+  const profileSrc242 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'ProfileView.tsx'), 'utf8');
+  const mainIdxSrc242 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+
+  assert.ok(statsSrc242.includes('usePreferencesStore') && statsSrc242.includes('tokens.textOnPrimary'), 'StatsView must sync isMoneyMasked via usePreferencesStore and use Theme tokens');
+  assert.ok(journalSrc242.includes('usePreferencesStore') && journalSrc242.includes('addGameTickets(1)') && journalSrc242.includes("isPrivacyHidden ? '−••••'"), 'JournalView must sync isMoneyMasked, reward +1 ticket on quick log & mask temporaryQuote');
+  assert.ok(profileSrc242.includes('usePreferencesStore') && profileSrc242.includes('loadPreferences'), 'ProfileView must read reactive isMoneyMasked from usePreferencesStore');
+  assert.ok(mainIdxSrc242.includes('isMasked={isMoneyMasked}') && !mainIdxSrc242.includes('isMasked={false}'), 'LocketMomentCard in app/(main)/index.tsx must bind isMoneyMasked instead of hardcoding false');
+
+  console.log('✅ Test 242 Passed: StatsView, JournalView, ProfileView & Locket History Reactive Masking + Theme Tokens + Ticket Reward QĐ 311 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 242 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (242/242)!');

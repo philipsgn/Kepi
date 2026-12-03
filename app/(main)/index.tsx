@@ -62,6 +62,7 @@ import { BlockLayout, Spacing } from '../../src/constants/layout';
 import { Typography } from '../../src/constants/typography';
 import { Strings } from '../../src/constants/strings';
 import { useTheme } from '../../src/theme/ThemeContext';
+import { usePreferencesStore } from '../../src/store/preferencesStore';
 import { radii, spacing } from '../../src/theme/tokens';
 
 // Custom Components
@@ -179,6 +180,7 @@ export default function MainAppScreen() {
     recordSavedMoney } = useBudgetStore();
   const { items: waitItems, addItem: addToWaitBasket } = useWaitBasketStore();
   const { transactions, addTransaction } = useTransactionStore();
+  const isMoneyMasked = usePreferencesStore((s) => s.isMoneyMasked);
 
   const {
     cameraGranted,
@@ -2176,7 +2178,7 @@ export default function MainAppScreen() {
                 <View style={styles.historyCardCentering}>
                   <LocketMomentCard
                     item={tx}
-                    isMasked={false}
+                    isMasked={isMoneyMasked}
                   />
                 </View>
               </View>

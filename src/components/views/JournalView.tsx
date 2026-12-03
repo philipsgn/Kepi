@@ -60,6 +60,8 @@ import { useAuthStore } from '../../store/authStore';
 import { useBudgetStore } from '../../store/budgetStore';
 import { useTransactionStore } from '../../store/transactionStore';
 import { useCategoryStore } from '../../store/categoryStore';
+import { useGamificationStore } from '../../store/gamificationStore';
+import { usePreferencesStore } from '../../store/preferencesStore';
 import { renderCategoryMonochromeIcon } from '../../constants/categories';
 import { formatVND } from '../../utils/currency';
 import {
@@ -119,8 +121,9 @@ export const JournalView: React.FC<JournalViewProps> = ({
   // Danh mục chi tiêu động cho dải Ghi Nhanh
   const expenseCategories = useMemo(() => getExpenseCategories(), [getExpenseCategories]);
 
-  // View state
-  const [isPrivacyHidden, setIsPrivacyHidden] = useState<boolean>(false);
+  // View state (Đồng bộ 4 chiều qua PreferencesStore — QĐ 311)
+  const isPrivacyHidden = usePreferencesStore((s) => s.isMoneyMasked);
+  const setMoneyMasked = usePreferencesStore((s) => s.setMoneyMasked);
   const [temporaryQuote, setTemporaryQuote] = useState<string | null>(null);
 
   // Modals & Sheets
@@ -139,29 +142,13 @@ export const JournalView: React.FC<JournalViewProps> = ({
   // Confirmation Inbox
   const { totalCount: inboxCount } = useConfirmationInbox();
 
-  // Load preferences (single privacy key vi_locket_mask_money — QĐ 200)
-  useEffect(() => {
-    (async () => {
-      try {
-        const raw = await AsyncStorage.getItem(STORAGE_MASK_KEY);
-        if (raw !== null) {
-          setIsPrivacyHidden(raw === 'true');
-        }
-      } catch (err) {}
-    })();
-  }, []);
-
   useEffect(() => {
     checkAndApplyMonthRollover();
   }, [checkAndApplyMonthRollover]);
 
   const handleTogglePrivacy = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    const nextVal = !isPrivacyHidden;
-    setIsPrivacyHidden(nextVal);
-    try {
-      await AsyncStorage.setItem(STORAGE_MASK_KEY, String(nextVal));
-    } catch (e) {}
+    await setMoneyMasked(!isPrivacyHidden);
   };
 
   const userName =
@@ -216,8 +203,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
 
       gardenRef.current?.feedPig();
       gardenRef.current?.updateBudget(todaySpent + amount, effectiveLimit);
+      useGamificationStore.getState().addGameTickets(1);
+      useGamificationStore.getState().addChoreProgress({ pig: 6 });
 
-      setTemporaryQuote(`${name} −${formatVND(amount)}! Heo đã ghi vào sổ rồi nha.`);
+      setTemporaryQuote(
+        `${name} ${isPrivacyHidden ? '−••••' : `−${formatVND(amount)}`}! Heo đã ghi vào sổ rồi nha.`
+      );
     } catch (e) {
       Alert.alert('Lỗi', 'Không thể ghi nhận khoản chi');
     }
@@ -249,7 +240,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
       style={[
         styles.container,
         {
-          backgroundColor: tokens.bg || '#F6EEDC',
+          backgroundColor: tokens.bg,
           paddingTop: insets.top + 4,
         },
       ]}
@@ -258,7 +249,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <TouchableOpacity
-            style={styles.avatarBox}
+            style={[styles.avatarBox, { borderColor: tokens.border, backgroundColor: tokens.accent }]}
             onPress={onOpenProfile}
             activeOpacity={0.8}
             accessibilityLabel="Mở Hồ sơ"
@@ -269,16 +260,16 @@ export const JournalView: React.FC<JournalViewProps> = ({
           </TouchableOpacity>
 
           <View style={styles.headerUserInfo}>
-            <Text style={[styles.userName, { color: tokens.text || '#2B2118' }]} numberOfLines={1}>
+            <Text style={[styles.userName, { color: tokens.text }]} numberOfLines={1}>
               {userName}
             </Text>
             <TouchableOpacity
-              style={styles.streakPill}
+              style={[styles.streakPill, { backgroundColor: tokens.border }]}
               activeOpacity={0.7}
               onPress={() => setShowStreakModal(true)}
             >
-              <Flame size={12} color="#F4B93B" fill="#F4B93B" />
-              <Text style={styles.streakText}>Chuỗi {currentStreak}N</Text>
+              <Flame size={12} color={tokens.primary} fill={tokens.primary} />
+              <Text style={[styles.streakText, { color: tokens.primary }]}>Chuỗi {currentStreak}N</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -297,9 +288,9 @@ export const JournalView: React.FC<JournalViewProps> = ({
             onPress={handleTogglePrivacy}
             icon={
               isPrivacyHidden ? (
-                <EyeOff size={16} color="#2B2118" strokeWidth={2.6} />
+                <EyeOff size={16} color={tokens.text} strokeWidth={2.6} />
               ) : (
-                <Eye size={16} color="#2B2118" strokeWidth={2.6} />
+                <Eye size={16} color={tokens.text} strokeWidth={2.6} />
               )
             }
           />
@@ -308,7 +299,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
           <NeoButton
             variant="round"
             onPress={() => setIsSettingsOpen(true)}
-            icon={<Settings size={16} color="#2B2118" strokeWidth={2.6} />}
+            icon={<Settings size={16} color={tokens.text} strokeWidth={2.6} />}
           />
         </View>
       </View>
@@ -397,7 +388,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   </Text>
                   {!isPrivacyHidden && <DongMark size={18} />}
                 </View>
-                <Text style={styles.limitTargetText}>
+                <Text style={[styles.limitTargetText, { color: tokens.textMuted }]}>
                   {isPrivacyHidden
                     ? '••••••'
                     : isOverBudget
@@ -430,13 +421,13 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 gardenRef.current?.triggerReaction('happy');
               }}
             >
-              <View style={styles.pigTalkAvatar}>
+              <View style={[styles.pigTalkAvatar, { borderColor: tokens.border, backgroundColor: tokens.accent }]}>
                 <PixelPigAvatar size={24} mood={displayedPigMood} borderless />
               </View>
               <Text
                 style={[
                   styles.pigTalkText,
-                  { color: tokens.text || '#2B2118' },
+                  { color: tokens.text },
                 ]}
               >
                 {displayedAdviceText}
@@ -456,17 +447,24 @@ export const JournalView: React.FC<JournalViewProps> = ({
             {expenseCategories.map((cat) => (
               <TouchableOpacity
                 key={cat.id}
-                style={styles.quickTagChip}
+                style={[
+                  styles.quickTagChip,
+                  {
+                    backgroundColor: tokens.surface,
+                    borderColor: tokens.border,
+                    shadowColor: tokens.shadowColor,
+                  },
+                ]}
                 onPress={() => handleOpenQuickLogTag(cat.id)}
                 activeOpacity={0.75}
               >
                 {renderCategoryMonochromeIcon({
                   categoryId: cat.id,
                   size: 15,
-                  color: '#2B2118',
+                  color: tokens.text,
                   strokeWidth: 2.4,
                 })}
-                <Text style={styles.quickTagText}>{cat.name}</Text>
+                <Text style={[styles.quickTagText, { color: tokens.text }]}>{cat.name}</Text>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -498,17 +496,17 @@ export const JournalView: React.FC<JournalViewProps> = ({
           onPress={() => setQuickLogModalVisible(false)}
         >
           <Pressable
-            style={styles.keyboardModalCard}
+            style={[styles.keyboardModalCard, { backgroundColor: tokens.surface, borderColor: tokens.border }]}
             onPress={(e) => e.stopPropagation()}
           >
             <View style={styles.keyboardModalHeader}>
-              <Text style={styles.keyboardModalTitle}>GHI NHANH CHI TIÊU</Text>
+              <Text style={[styles.keyboardModalTitle, { color: tokens.text }]}>GHI NHANH CHI TIÊU</Text>
               <TouchableOpacity
                 onPress={() => setQuickLogModalVisible(false)}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 style={styles.keyboardCloseBtn}
               >
-                <X size={20} color="#2B2118" strokeWidth={2.6} />
+                <X size={20} color={tokens.text} strokeWidth={2.6} />
               </TouchableOpacity>
             </View>
 
