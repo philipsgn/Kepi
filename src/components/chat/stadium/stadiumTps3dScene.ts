@@ -594,12 +594,42 @@ function getStadiumPhysicsData(st) {
     { x1:   3.40, z1: 46.00, x2: 11.80, z2: 48.20, minY: 0.5, maxY: 2.20 },
     // Bệ Cúp Vàng & Bàn họp báo Sảnh VIP
     { x1: 9.83, z1: 17.53, x2: 12.57, z2: 19.67, minY: 3.3, maxY: 4.85 },
-    // 4 Khán Đài Góc Tầng 1
-    { x1: -31.8, z1: 30.0, x2: -21.6, z2: 41.2, minY: 3.3, maxY: 5.8 },
-    { x1:  21.6, z1: 30.0, x2:  31.8, z2: 41.2, minY: 3.3, maxY: 5.8 },
-    { x1: -31.8, z1: 86.8, x2: -21.6, z2: 94.8, minY: 3.3, maxY: 5.8 },
-    { x1:  21.6, z1: 86.8, x2:  31.8, z2: 94.8, minY: 3.3, maxY: 5.8 }
+    // 4 Khán Đài Góc Tầng 1 & 4 Khán Đài Góc Tầng 2 — Circle-OBB xoay đúng 45° khớp 1:1 mesh bowlCorners (QĐ 309 — hết Hình 5!)
+    { isObb: true, cx: -25.6, cz: 36.2, sx: 9.2, sz: 4.2, ry: -Math.PI * 0.75, minY: 3.3, maxY: 4.95 },
+    { isObb: true, cx:  25.6, cz: 36.2, sx: 9.2, sz: 4.2, ry:  Math.PI * 0.75, minY: 3.3, maxY: 4.95 },
+    { isObb: true, cx: -25.6, cz: 90.6, sx: 9.2, sz: 4.2, ry: -Math.PI * 0.25, minY: 3.3, maxY: 4.95 },
+    { isObb: true, cx:  25.6, cz: 90.6, sx: 9.2, sz: 4.2, ry:  Math.PI * 0.25, minY: 3.3, maxY: 4.95 },
+    { isObb: true, cx: -31.8, cz: 30.2, sx: 18.0, sz: 5.4, ry: -Math.PI * 0.75, minY: 4.95, maxY: 8.8 },
+    { isObb: true, cx:  31.8, cz: 30.2, sx: 18.0, sz: 5.4, ry:  Math.PI * 0.75, minY: 4.95, maxY: 8.8 },
+    { isObb: true, cx: -31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry: -Math.PI * 0.25, minY: 4.95, maxY: 8.8 },
+    { isObb: true, cx:  31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry:  Math.PI * 0.25, minY: 4.95, maxY: 8.8 }
   ];
+  // Khối Bê Tông Giật Cấp 4 Khán Đài (Nam / Tây / Đông / Bắc) chừa cầu thang vàng (QĐ 309 — hết Hình 4 & 6!)
+  var sTierDefs = [{ z: 35.0, topY: 3.92 }, { z: 32.8, topY: 4.44 }, { z: 30.6, topY: 4.96 }];
+  var sTierSegs = [[-21.2, -17.0], [-15.0, -6.0], [-4.0, 4.0], [6.0, 15.0], [17.0, 21.2]];
+  for (var stiP = 0; stiP < sTierDefs.length; stiP++) {
+    var td = sTierDefs[stiP];
+    for (var sgiP = 0; sgiP < sTierSegs.length; sgiP++) {
+      statics.push({ x1: sTierSegs[sgiP][0], z1: td.z - 1.0, x2: sTierSegs[sgiP][1], z2: td.z + 1.0, minY: 3.30, maxY: td.topY - 0.14 });
+    }
+  }
+  var wSideTiers = [{ off: 28.0, topY: 3.92 }, { off: 29.6, topY: 4.44 }, { off: 31.2, topY: 4.96 }];
+  var wSideSegs = [[41.0, 50.8], [53.2, 65.8], [68.2, 80.8], [83.2, 87.5]];
+  for (var wtiP = 0; wtiP < wSideTiers.length; wtiP++) {
+    var wtd = wSideTiers[wtiP];
+    for (var wsgiP = 0; wsgiP < wSideSegs.length; wsgiP++) {
+      statics.push({ x1: -wtd.off - 0.75, z1: wSideSegs[wsgiP][0], x2: -wtd.off + 0.75, z2: wSideSegs[wsgiP][1], minY: 3.30, maxY: wtd.topY - 0.14 });
+      statics.push({ x1:  wtd.off - 0.75, z1: wSideSegs[wsgiP][0], x2:  wtd.off + 0.75, z2: wSideSegs[wsgiP][1], minY: 3.30, maxY: wtd.topY - 0.14 });
+    }
+  }
+  var nTierDefs = [{ z: 90.8, topY: 3.92 }, { z: 92.4, topY: 4.44 }, { z: 94.0, topY: 4.96 }];
+  var nTierSegs = [[-24.2, -17.2], [-14.8, -1.2], [1.2, 14.8], [17.2, 24.2]];
+  for (var ntiP = 0; ntiP < nTierDefs.length; ntiP++) {
+    var ntd = nTierDefs[ntiP];
+    for (var nsgP = 0; nsgP < nTierSegs.length; nsgP++) {
+      statics.push({ x1: nTierSegs[nsgP][0], z1: ntd.z - 0.75, x2: nTierSegs[nsgP][1], z2: ntd.z + 0.75, minY: 3.30, maxY: ntd.topY - 0.14 });
+    }
+  }
   for (var si = 0; si < statics.length; si++) boxes.push(statics[si]);
   var seats = (st && st.standSeats) ? st.standSeats : [];
   for (var ci = 0; ci < seats.length; ci++) {
@@ -680,26 +710,26 @@ function clampStadiumWalkPos(st, x, z, yArg) {
       else if (mVoid === dWest) nx = -25.45;
       else nx = 25.45;
     }
-    // Chặn 4 Khán Đài Góc Tầng 1 (bowlCorners) để Heo tuyệt đối không chui xuyên qua bậc khán đài góc!
-    var cornerBanks = [
-      { x1: -31.8, z1: 30.0, x2: -21.6, z2: 41.2 },
-      { x1:  21.6, z1: 30.0, x2:  31.8, z2: 41.2 },
-      { x1: -31.8, z1: 86.8, x2: -21.6, z2: 94.8 },
-      { x1:  21.6, z1: 86.8, x2:  31.8, z2: 94.8 }
-    ];
-    for (var cbi = 0; cbi < cornerBanks.length; cbi++) {
-      var cb = cornerBanks[cbi];
-      if (nx > cb.x1 && nx < cb.x2 && nz > cb.z1 && nz < cb.z2) {
-        var cdl = Math.abs(nx - cb.x1), cdr = Math.abs(cb.x2 - nx);
-        var cdt = Math.abs(nz - cb.z1), cdb = Math.abs(cb.z2 - nz);
-        var cm = Math.min(cdl, cdr, cdt, cdb);
-        if (cm === cdl) nx = cb.x1;
-        else if (cm === cdr) nx = cb.x2;
-        else if (cm === cdt) nz = cb.z1;
-        else nz = cb.z2;
+    // Chặn 4 góc khán đài Tier 1 theo đúng 4 khối hộp xoay 45° (khớp 1:1 bowlCorners — không dùng hộp chữ nhật trục X/Z cắt bậc đỏ!)
+    if (y >= 2.2) {
+      var cornerObbs = [
+        { cx: -25.6, cz: 36.2, hx: 4.6, hz: 2.1, ry: -Math.PI * 0.75 },
+        { cx:  25.6, cz: 36.2, hx: 4.6, hz: 2.1, ry:  Math.PI * 0.75 },
+        { cx: -25.6, cz: 90.6, hx: 4.6, hz: 2.1, ry: -Math.PI * 0.25 },
+        { cx:  25.6, cz: 90.6, hx: 4.6, hz: 2.1, ry:  Math.PI * 0.25 }
+      ];
+      for (var cbi = 0; cbi < cornerObbs.length; cbi++) {
+        var co = cornerObbs[cbi];
+        var cosR = Math.cos(co.ry), sinR = Math.sin(co.ry);
+        var obbBox = { isObb: true, cx: co.cx, cz: co.cz, hx: co.hx, hz: co.hz, cosR: cosR, sinR: sinR };
+        var cPush = (typeof computeCircleBoxPush === 'function') ? computeCircleBoxPush(nx, nz, obbBox, 0.36) : null;
+        if (cPush && cPush.pen > 0) {
+          nx += cPush.nx * cPush.pen;
+          nz += cPush.nz * cPush.pen;
+        }
       }
     }
-    // Chặn 4 góc bo vát 45° ngoài ranh hành lang vòng (0% đi xuyên tường góc)
+    // Chặn 4 góc bo vát 45° ngoài ranh hành lang vòng (4 khối góc xoay 45° đã xử lý 1:1 bằng Circle-OBB trong getStadiumPhysicsData)
     var cornerMaxSum = 19.2;
     if (nx < -25.2 && nz < 39.2 && (-nx - 25.2) + (39.2 - nz) > cornerMaxSum) {
       var exW = ((-nx - 25.2) + (39.2 - nz) - cornerMaxSum) * 0.5;
@@ -714,12 +744,12 @@ function clampStadiumWalkPos(st, x, z, yArg) {
       var exNE = ((nx - 25.2) + (nz - 88.0) - cornerMaxSum) * 0.5;
       nx -= exNE; nz -= exNE;
     }
-    // Chặn tuyệt đối đi xuyên hàng ghế, CĐV & vách bậc bê tông ngoài cầu thang lối đi vàng (khóa theo khe đầu gối)
+    // Chặn tuyệt đối đi xuyên hàng ghế & CĐV; chỉ khóa khe đầu gối khi đã thực sự đứng trên tầng ghế cao (y >= 3.82 — không tạo tường tàng hình ở hành lang 3.4m!)
     if (st && st.pig && !st.pig.seated) {
       var pendS = (st.pig.pendingSeatId >= 0 && st.stools) ? st.stools[st.pig.pendingSeatId] : null;
       var nearTargetSeat = pendS && !pendS.occupied && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.50;
-      if (!nearTargetSeat) {
-        if (nz >= 29.5 && nz <= 37.9 && nx >= -21.2 && nx <= 21.2 &&
+      if (!nearTargetSeat && y >= 3.82) {
+        if (nz >= 29.8 && nz <= 37.9 && nx >= -21.2 && nx <= 21.2 &&
             Math.abs(Math.abs(nx) - 5.0) > 0.96 && Math.abs(Math.abs(nx) - 16.0) > 0.96) {
           var sLegZs = [37.76, 35.56, 33.36, 31.16];
           var bestSLeg = sLegZs[0], bestSD = Math.abs(nz - sLegZs[0]);
@@ -1124,6 +1154,11 @@ function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
   if (targetFloorY >= 2.2 && p.pendingSeatId < 0) {
     var snpSt = snapStandFloorTarget(tx, tz);
     tx = snpSt.x; tz = snpSt.z;
+  }
+  if (typeof projectTargetOutOfColliders === 'function' && targetKind !== 'seat') {
+    var physProj = getStadiumPhysicsData(st);
+    var projSt = projectTargetOutOfColliders(tx, tz, targetFloorY || 0, physProj.boxes, 0.03, p.pendingSeatId);
+    tx = projSt.x; tz = projSt.z;
   }
 
   var curY = p.y || 0;
@@ -2210,8 +2245,13 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     }
   }
   for (var sax2 = 0; sax2 < southAisleXs.length; sax2++) {
-    dm('box', 'standConcrete', southAisleXs[sax2], 3.79, 28.9, 0, 0, 0, 2.0, 0.78, 1.4, { tint: [0.72, 0.77, 0.84, 1] });
-    dm('box', 'white', southAisleXs[sax2], 4.20, 28.4, 0, 0, 0, 1.9, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+    // 4 bậc thang vát mượt dẫn từ hành lang Y=3.4 lên thẳng tầng trên (hết cục bê tông vuông chắn đầu ở Hình 4!)
+    for (var sb = 0; sb < 4; sb++) {
+      var stepH = 0.28 + sb * 0.26;
+      var stepZ = 28.35 + sb * 0.36;
+      dm('box', 'standConcrete', southAisleXs[sax2], 3.40 + stepH * 0.5, stepZ, 0, 0, 0, 2.0, stepH, 0.38, { tint: [0.72, 0.77, 0.84, 1] });
+      dm('box', 'white', southAisleXs[sax2], 3.40 + stepH + 0.015, stepZ - 0.14, 0, 0, 0, 1.9, 0.03, 0.10, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
+    }
   }
   // Thanh ray gắn hàng ghế trên cả 4 Khán Đài (Nam, Tây, Đông, Bắc)
   var southRowDefs = [

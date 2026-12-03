@@ -497,9 +497,14 @@ function planAdidasRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
 
   var fyTarget = (typeof targetFloorY === 'number' && targetFloorY >= 1.9) ? 3.4 : 0;
   var isStairTarget = (tx >= -9.6 && tx <= -7.4 && tz >= 8.0 && tz <= 12.8 && targetFloorY > 0.05 && targetFloorY < 3.35);
-  var pushed = isStairTarget || typeof pushPointOutOfBoxes !== 'function'
-    ? { x: tx, z: tz }
-    : pushPointOutOfBoxes(tx, tz, getAdidasObstacles(fyTarget), 0.14);
+  var pushed = { x: tx, z: tz };
+  if (!isStairTarget) {
+    if (typeof projectTargetOutOfColliders === 'function') {
+      pushed = projectTargetOutOfColliders(tx, tz, fyTarget, getAdidasObstacles(fyTarget), 0.03);
+    } else if (typeof pushPointOutOfBoxes === 'function') {
+      pushed = pushPointOutOfBoxes(tx, tz, getAdidasObstacles(fyTarget), 0.14);
+    }
+  }
   var cl = isStairTarget
     ? { x: Math.max(-9.3, Math.min(-7.7, pushed.x)), z: Math.max(8.05, Math.min(12.75, pushed.z)) }
     : clampAdidasWalkPos(st, pushed.x, pushed.z, fyTarget);

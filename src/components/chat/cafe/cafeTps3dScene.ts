@@ -343,6 +343,11 @@ function planCafeRealtimePath(st, tx, targetFloorY, tz, seatChairId, pendingActi
   p.pendingSeatId = typeof seatChairId === 'number' ? seatChairId : -1;
   p.pendingAction = pendingAction || null;
 
+  var isCafeStairTap = (tx >= -5.45 && tx <= -2.95 && tz >= 9.4 && tz <= 14.4 && targetFloorY > 0.05 && targetFloorY < 3.35);
+  if (!isCafeStairTap && !(typeof seatChairId === 'number' && seatChairId >= 0) && typeof projectTargetOutOfColliders === 'function') {
+    var projCf = projectTargetOutOfColliders(tx, tz, targetFloorY || 0, getCafeObstacles(targetFloorY >= 1.9 ? 3.4 : 0, st.f1Tables, st.f2Tables), 0.03);
+    tx = projCf.x; tz = projCf.z;
+  }
   var cl = (typeof seatChairId === 'number' && seatChairId >= 0)
     ? { x: tx, z: tz }
     : clampCafeWalkPos(st, tx, tz, targetFloorY);

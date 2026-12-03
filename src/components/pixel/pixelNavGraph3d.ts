@@ -654,16 +654,31 @@ function normalizePhysicsBoxes(boxes) {
   for (var i = 0; i < boxes.length; i++) {
     var b = boxes[i];
     if (!b) continue;
-    out.push({
-      x1: typeof b.x1 === 'number' ? b.x1 : b.minX,
-      z1: typeof b.z1 === 'number' ? b.z1 : b.minZ,
-      x2: typeof b.x2 === 'number' ? b.x2 : b.maxX,
-      z2: typeof b.z2 === 'number' ? b.z2 : b.maxZ,
-      minY: typeof b.minY === 'number' ? b.minY : -99,
-      maxY: typeof b.maxY === 'number' ? b.maxY : 99,
-      seatId: typeof b.seatId === 'number' ? b.seatId : -1,
-      skipOnStair: !!b.skipOnStair
-    });
+    var minY = typeof b.minY === 'number' ? b.minY : -99;
+    var maxY = typeof b.maxY === 'number' ? b.maxY : 99;
+    var seatId = typeof b.seatId === 'number' ? b.seatId : -1;
+    var ry = typeof b.ry === 'number' ? b.ry : 0;
+    if (Math.abs(ry) > 0.01 && typeof b.cx === 'number' && typeof b.cz === 'number') {
+      var hx = typeof b.hx === 'number' ? b.hx : ((b.sx || 1) * 0.5);
+      var hz = typeof b.hz === 'number' ? b.hz : ((b.sz || 1) * 0.5);
+      var cR = Math.cos(ry), sR = Math.sin(ry);
+      var extX = hx * Math.abs(cR) + hz * Math.abs(sR);
+      var extZ = hx * Math.abs(sR) + hz * Math.abs(cR);
+      out.push({
+        isObb: true, cx: b.cx, cz: b.cz, hx: hx, hz: hz, ry: ry, cosR: cR, sinR: sR,
+        x1: b.cx - extX, z1: b.cz - extZ, x2: b.cx + extX, z2: b.cz + extZ,
+        minY: minY, maxY: maxY, seatId: seatId, skipOnStair: !!b.skipOnStair
+      });
+    } else {
+      out.push({
+        isObb: false,
+        x1: typeof b.x1 === 'number' ? b.x1 : b.minX,
+        z1: typeof b.z1 === 'number' ? b.z1 : b.minZ,
+        x2: typeof b.x2 === 'number' ? b.x2 : b.maxX,
+        z2: typeof b.z2 === 'number' ? b.z2 : b.maxZ,
+        minY: minY, maxY: maxY, seatId: seatId, skipOnStair: !!b.skipOnStair
+      });
+    }
   }
   return out;
 }
@@ -737,6 +752,101 @@ function querySpatialHash2D(hash, minX, minZ, maxX, maxZ) {
   return res;
 }
 
+function computeCircleBoxPush(px, pz, b, totalR) {
+  var nx = 0, nz = 0, pen = 0;
+  if (b.isObb) {
+    var dxW = px - b.cx, dzW = pz - b.cz;
+    var lx = dxW * b.cosR - dzW * b.sinR;
+    var lz = dxW * b.sinR + dzW * b.cosR;
+    var lqx = Math.max(-b.hx, Math.min(b.hx, lx));
+    var lqz = Math.max(-b.hz, Math.min(b.hz, lz));
+    var ldx = lx - lqx, ldz = lz - lqz;
+    var ld = Math.hypot(ldx, ldz);
+    var lnx = 0, lnz = 0;
+    if (ld < 1e-5) {
+      var odl = lx + b.hx, odr = b.hx - lx, odf = lz + b.hz, odb = b.hz - lz;
+      var omn = Math.min(odl, odr, odf, odb);
+      if (omn === odl) { lnx = -1; lnz = 0; pen = odl + totalR; }
+      else if (omn === odr) { lnx = 1; lnz = 0; pen = odr + totalR; }
+      else if (omn === odf) { lnx = 0; lnz = -1; pen = odf + totalR; }
+      else { lnx = 0; lnz = 1; pen = odb + totalR; }
+    } else if (ld < totalR) {
+      lnx = ldx / ld; lnz = ldz / ld;
+      pen = totalR - ld;
+    } else {
+      return null;
+    }
+    nx = lnx * b.cosR + lnz * b.sinR;
+    nz = -lnx * b.sinR + lnz * b.cosR;
+    return { nx: nx, nz: nz, pen: pen };
+  }
+  var qx = Math.max(b.x1, Math.min(b.x2, px));
+  var qz = Math.max(b.z1, Math.min(b.z2, pz));
+  var dx = px - qx, dz = pz - qz;
+  var d = Math.hypot(dx, dz);
+  if (d < 1e-5) {
+    var dl = px - b.x1, dr = b.x2 - px, df = pz - b.z1, db = b.z2 - pz;
+    var mn = Math.min(dl, dr, df, db);
+    if (mn === dl) { nx = -1; nz = 0; pen = dl + totalR; }
+    else if (mn === dr) { nx = 1; nz = 0; pen = dr + totalR; }
+    else if (mn === df) { nx = 0; nz = -1; pen = df + totalR; }
+    else { nx = 0; nz = 1; pen = db + totalR; }
+  } else if (d < totalR) {
+    nx = dx / d; nz = dz / d;
+    pen = totalR - d;
+  } else {
+    return null;
+  }
+  return { nx: nx, nz: nz, pen: pen };
+}
+
+function projectTargetOutOfColliders(tx, tz, floorY, boxes, margin, skipSeatId) {
+  if (!boxes || !boxes.length) return { x: tx, z: tz };
+  var norm = normalizePhysicsBoxes(boxes);
+  var cfg = PIG_PHYSICS_CFG;
+  var totalR = cfg.radius + cfg.skinWidth + (typeof margin === 'number' ? margin : 0.03);
+  var fy = typeof floorY === 'number' ? floorY : 0;
+  var pt = { x: tx, z: tz };
+  var skipId = typeof skipSeatId === 'number' ? skipSeatId : -1;
+  for (var it = 0; it < 3; it++) {
+    var changed = false;
+    for (var i = 0; i < norm.length; i++) {
+      var b = norm[i];
+      if (skipId >= 0 && b.seatId === skipId) continue;
+      if (fy < b.minY - 0.18 || fy > b.maxY + 0.05) continue;
+      var push = computeCircleBoxPush(pt.x, pt.z, b, totalR);
+      if (push) {
+        pt.x += push.nx * push.pen;
+        pt.z += push.nz * push.pen;
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return pt;
+}
+
+function isSegmentBlockedByBoxes(ax, az, bx, bz, floorY, boxes, pad, skipSeatId) {
+  if (!boxes || !boxes.length) return false;
+  var norm = normalizePhysicsBoxes(boxes);
+  var fy = typeof floorY === 'number' ? floorY : 0;
+  var rCheck = typeof pad === 'number' ? pad : (PIG_PHYSICS_CFG.radius + PIG_PHYSICS_CFG.skinWidth);
+  var skipId = typeof skipSeatId === 'number' ? skipSeatId : -1;
+  var len = Math.hypot(bx - ax, bz - az);
+  var steps = Math.max(1, Math.ceil(len / 0.22));
+  for (var s = 0; s <= steps; s++) {
+    var t = s / steps;
+    var sx = ax + (bx - ax) * t, sz = az + (bz - az) * t;
+    for (var i = 0; i < norm.length; i++) {
+      var b = norm[i];
+      if (skipId >= 0 && b.seatId === skipId) continue;
+      if (fy < b.minY - 0.18 || fy > b.maxY + 0.05) continue;
+      if (computeCircleBoxPush(sx, sz, b, rCheck)) return true;
+    }
+  }
+  return false;
+}
+
 function resolveCircleAabbSubstep(pos, vel, radius, skin, boxes, floorY, dbg, skipSeatId) {
   if (!boxes || !boxes.length) return false;
   var hitAny = false;
@@ -749,25 +859,9 @@ function resolveCircleAabbSubstep(pos, vel, radius, skin, boxes, floorY, dbg, sk
       var b = boxes[i];
       if (typeof skipSeatId === 'number' && skipSeatId >= 0 && b.seatId === skipSeatId) continue;
       if (fy < b.minY - 0.18 || fy > b.maxY + 0.05) continue;
-      var qx = Math.max(b.x1, Math.min(b.x2, pos.x));
-      var qz = Math.max(b.z1, Math.min(b.z2, pos.z));
-      var dx = pos.x - qx, dz = pos.z - qz;
-      var d = Math.hypot(dx, dz);
-      var nx = 0, nz = 0, pen = 0;
-      if (d < 1e-5) {
-        // Nhân vật lún sẵn vào tâm AABB -> đẩy ra theo mặt gần nhất + skinWidth
-        var dl = pos.x - b.x1, dr = b.x2 - pos.x, df = pos.z - b.z1, db = b.z2 - pos.z;
-        var mn = Math.min(dl, dr, df, db);
-        if (mn === dl) { nx = -1; nz = 0; pen = dl + totalR; }
-        else if (mn === dr) { nx = 1; nz = 0; pen = dr + totalR; }
-        else if (mn === df) { nx = 0; nz = -1; pen = df + totalR; }
-        else { nx = 0; nz = 1; pen = db + totalR; }
-      } else if (d < totalR) {
-        nx = dx / d; nz = dz / d;
-        pen = totalR - d;
-      } else {
-        continue;
-      }
+      var push = computeCircleBoxPush(pos.x, pos.z, b, totalR);
+      if (!push) continue;
+      var nx = push.nx, nz = push.nz, pen = push.pen;
       // Depenetration: pos += n * (penetration + skinWidth tích hợp vào totalR)
       pos.x += nx * pen;
       pos.z += nz * pen;
@@ -880,17 +974,20 @@ function stepCharacterControllerXZ(p, wx, wz, maxSpeed, dt, clampFn, boxesOpt, s
   p._dbg.substeps = substeps;
 
   var bestMoved = Math.hypot(pos.x - startX, pos.z - startZ);
-  var stepYaw = (bestMoved > 0.003) ? Math.atan2(pos.x - startX, pos.z - startZ) : Math.atan2(dx, dz);
-  var turnAlpha = 1 - Math.exp(-cfg.turnSpeed * dt);
-  p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, stepYaw, turnAlpha) : stepYaw;
+  // Chuẩn LoL/PUBG: chỉ xoay đầu khi dịch chuyển thực > 8mm để không xoay vòng tại chỗ lúc chạm tường/dừng
+  if (bestMoved > 0.008) {
+    var stepYaw = Math.atan2(pos.x - startX, pos.z - startZ);
+    var turnAlpha = 1 - Math.exp(-cfg.turnSpeed * dt);
+    p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, stepYaw, turnAlpha) : stepYaw;
+  }
 
   var expectedStep = Math.min(dist, maxSpeed * dt);
-  if (bestMoved < 0.015 * expectedStep) {
+  if (bestMoved < 0.02 * expectedStep) {
     p._stuckTimer = (p._stuckTimer || 0) + dt;
   } else {
     p._stuckTimer = 0;
   }
-  return { x: pos.x, z: pos.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.68, substeps: substeps };
+  return { x: pos.x, z: pos.z, dist: dist, moved: bestMoved, stuck: (p._stuckTimer || 0) > 0.24, substeps: substeps };
 }
 
 function runFixedTimestepScene(st, rawDt, stepFn, renderFn) {

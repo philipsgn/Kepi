@@ -792,13 +792,41 @@ function drawDebugBoxWireframe(wgl, x1, y1, z1, x2, y2, z2, tintCol) {
   dm('box', 'white', x2, cy, z2, 0, 0, 0, t, sy, t, opt);
 }
 
+function drawDebugObbWireframe(wgl, cx, y1, cz, sx, y2, sz, ry, tintCol) {
+  if (!wgl || typeof wgl.drawMesh !== 'function') return;
+  var dm = wgl.drawMesh;
+  var hx = sx * 0.5, hz = sz * 0.5;
+  var cy = (y1 + y2) * 0.5, sy = Math.max(0.04, y2 - y1);
+  var t = 0.032;
+  var cR = Math.cos(ry), sR = Math.sin(ry);
+  var opt = { tint: tintCol || [0.18, 0.96, 0.42, 0.95], emissive: 1.35 };
+  // 4 cạnh trên/dưới theo trục local X (của khối xoay góc ry)
+  for (var zi = -1; zi <= 1; zi += 2) {
+    var pxZ = cx + zi * hz * sR, pzZ = cz + zi * hz * cR;
+    dm('box', 'white', pxZ, y1 + t * 0.5, pzZ, 0, ry, 0, sx, t, t, opt);
+    dm('box', 'white', pxZ, y2, pzZ, 0, ry, 0, sx, t, t, opt);
+  }
+  // 4 cạnh trên/dưới theo trục local Z
+  for (var xi = -1; xi <= 1; xi += 2) {
+    var pxX = cx + xi * hx * cR, pzX = cz - xi * hx * sR;
+    dm('box', 'white', pxX, y1 + t * 0.5, pzX, 0, ry, 0, t, t, sz, opt);
+    dm('box', 'white', pxX, y2, pzX, 0, ry, 0, t, t, sz, opt);
+  }
+  // 4 trụ góc đứng
+  for (var cxS = -1; cxS <= 1; cxS += 2) {
+    for (var czS = -1; czS <= 1; czS += 2) {
+      dm('box', 'white', cx + cxS * hx * cR + czS * hz * sR, cy, cz - cxS * hx * sR + czS * hz * cR, 0, ry, 0, t, sy, t, opt);
+    }
+  }
+}
+
 function drawPhysicsDebugOverlay(wgl, pig, obsBoxes) {
   if (!wgl || !pig || typeof window === 'undefined' || !window.__tpsDebugPhysics) return;
   var dm = wgl.drawMesh;
   var py = pig.y || 0;
   var rad = (typeof PIG_PHYSICS_CFG !== 'undefined' && PIG_PHYSICS_CFG.radius) ? PIG_PHYSICS_CFG.radius : 0.26;
-  // 1) Vòng tròn Circle Collider XZ nâng +0.14m (không bị cắt khuất bởi bậc cầu thang)
-  dm('torus', 'white', pig.x, py + 0.14, pig.z, Math.PI * 0.5, 0, 0, rad * 2.0, rad * 2.0, 0.14, { tint: [1.0, 0.88, 0.12, 1], emissive: 1.4 });
+  // 1) Vòng tròn Circle Collider XZ nâng +0.15m (không bị cắt khuất bởi bậc cầu thang)
+  dm('torus', 'white', pig.x, py + 0.15, pig.z, Math.PI * 0.5, 0, 0, rad * 2.0, rad * 2.0, 0.14, { tint: [1.0, 0.88, 0.12, 1], emissive: 1.4 });
   var dbg = pig._dbg || null;
   if (dbg) {
     // 2) Vectơ vận tốc (vx, vz) màu xanh dương gọn sắc (tách biệt với biển chỉ dẫn sàn)
@@ -814,22 +842,29 @@ function drawPhysicsDebugOverlay(wgl, pig, obsBoxes) {
       dm('box', 'white', pig.x + dbg.lastNormal.x * 0.36, py + 0.30, pig.z + dbg.lastNormal.z * 0.36, 0, nYaw, 0, 0.055, 0.055, 0.72, { tint: [1.0, 0.18, 0.18, 1], emissive: 1.5 });
     }
   }
-  // 4) Wireframe các AABB collider thực tế quanh Heo (đo theo điểm gần nhất, khớp độ cao [minY..maxY])
+  // 4) Wireframe các AABB & OBB 45° collider thực tế quanh Heo (khớp 1:1 vật thể thật)
   if (obsBoxes && obsBoxes.length) {
     for (var i = 0; i < obsBoxes.length; i++) {
       var b = obsBoxes[i];
       if (!b) continue;
+      var bMinY = typeof b.minY === 'number' ? b.minY : py;
+      var bMaxY = typeof b.maxY === 'number' ? b.maxY : (bMinY + 0.85);
+      if (py < bMinY - 0.55 || py > bMaxY + 0.35) continue;
+      var wy1 = Math.max(py - 0.12, bMinY);
+      var wy2 = Math.min(wy1 + 1.55, Math.max(wy1 + 0.52, bMaxY));
+      if (typeof b.ry === 'number' && Math.abs(b.ry) > 0.01 && typeof b.cx === 'number') {
+        var osx = typeof b.sx === 'number' ? b.sx : ((b.hx || 0.5) * 2);
+        var osz = typeof b.sz === 'number' ? b.sz : ((b.hz || 0.5) * 2);
+        if (Math.hypot(b.cx - pig.x, b.cz - pig.z) > 14.5) continue;
+        drawDebugObbWireframe(wgl, b.cx, wy1, b.cz, osx, wy2, osz, b.ry, [0.16, 0.96, 0.44, 1]);
+        continue;
+      }
       var x1 = typeof b.x1 === 'number' ? b.x1 : b.minX;
       var z1 = typeof b.z1 === 'number' ? b.z1 : b.minZ;
       var x2 = typeof b.x2 === 'number' ? b.x2 : b.maxX;
       var z2 = typeof b.z2 === 'number' ? b.z2 : b.maxZ;
-      var bMinY = typeof b.minY === 'number' ? b.minY : py;
-      var bMaxY = typeof b.maxY === 'number' ? b.maxY : (bMinY + 0.85);
-      if (py < bMinY - 0.55 || py > bMaxY + 0.35) continue;
       var nqx = Math.max(x1, Math.min(x2, pig.x)), nqz = Math.max(z1, Math.min(z2, pig.z));
       if (Math.hypot(nqx - pig.x, nqz - pig.z) > 8.5) continue;
-      var wy1 = Math.max(py - 0.12, bMinY);
-      var wy2 = Math.min(wy1 + 1.55, Math.max(wy1 + 0.52, bMaxY));
       drawDebugBoxWireframe(wgl, x1, wy1, z1, x2, wy2, z2, [0.16, 0.96, 0.44, 1]);
     }
   }

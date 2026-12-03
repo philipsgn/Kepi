@@ -271,7 +271,11 @@ function planPhoRealtimePath(st, tx, tz, seatTarget, actionTag) {
     if (actionTag === 'watch_chef' || tz >= 10.75) tz = 11.95;
     else tz = 9.75;
   }
-  if (!seatTarget && typeof pushPointOutOfBoxes === 'function') {
+  if (!seatTarget && typeof projectTargetOutOfColliders === 'function') {
+    var projPho = projectTargetOutOfColliders(tx, tz, 0, PHO_TABLE_BOXES, 0.03);
+    tx = Math.max(-5.25, Math.min(5.25, projPho.x));
+    tz = Math.max(0.7, Math.min(14.1, projPho.z));
+  } else if (!seatTarget && typeof pushPointOutOfBoxes === 'function') {
     var pushedP = pushPointOutOfBoxes(tx, tz, PHO_TABLE_BOXES, 0.28);
     tx = Math.max(-5.25, Math.min(5.25, pushedP.x));
     tz = Math.max(0.7, Math.min(14.1, pushedP.z));

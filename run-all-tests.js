@@ -11484,7 +11484,10 @@ console.log('\n🧪 Running Test 207: No-Backtrack Smart Routing & Anti-Clipping
     // 1D. Chặn cứng chui xuyên: góc khán đài Tier 1, hàng ghế có người ngồi, Cryo, tủ đồ Tây, trụ Cổng Z=20.5
     st.pig.seated = false; st.pig.pendingSeatId = -1; st.pig.y = 3.4;
     var clCorner = clampStadiumWalkPos(st, -26.0, 35.5, 3.4);
-    var cornerBlocked = !(clCorner.x > -31.8 && clCorner.x < -21.6 && clCorner.z > 30.0 && clCorner.z < 41.2);
+    var cosSW = Math.cos(-Math.PI * 0.75), sinSW = Math.sin(-Math.PI * 0.75);
+    var cDx = clCorner.x - (-25.6), cDz = clCorner.z - 36.2;
+    var cLx = cDx * cosSW - cDz * sinSW, cLz = cDx * sinSW + cDz * cosSW;
+    var cornerBlocked = (Math.abs(cLx) >= 4.6 || Math.abs(cLz) >= 2.1) && Math.hypot(clCorner.x - (-26.0), clCorner.z - 35.5) > 0.5;
     var clRow = clampStadiumWalkPos(st, -8.5, 32.8, 4.44);
     var rowBlocked = Math.abs(clRow.z - 32.8) >= 0.34;
     var clCryo = clampStadiumWalkPos(st, -11.8, 25.0, 0.0);
@@ -12979,4 +12982,77 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 239 Passed: Stadium Vomitory Sign/Stair Raycast + Pagoda Interior Walls/Steps + Cathedral Mid-Landing Y=2.0 & Non-Floating Pew Boxes QĐ 308 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 239 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (239/239)!');
+// ---------------------------------------------------------------------------
+// Test 240: QĐ 309 — Circle-OBB 45°, Stadium Concrete Tier Colliders, Pagoda 12 Monk Stations, LoL Target Projection & Anti-Spin
+// ---------------------------------------------------------------------------
+{
+  const extractRaw240 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`;/); return m ? m[1] : src; };
+  const tpsCode240 = extractRaw240(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const wglCode240 = extractRaw240(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8'));
+  const navCode240 = extractRaw240(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stWall240 = extractRaw240(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8'));
+  const stScene240 = extractRaw240(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8'));
+  const pgScene240 = extractRaw240(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'pagoda', 'pagodaTps3dScene.ts'), 'utf8'));
+
+  const lolRes = new Function(tpsCode240 + '\n' + wglCode240 + '\n' + navCode240 + '\n' + stWall240 + '\n' + stScene240 + `
+    // 1) Circle-OBB 45 deg (Stadium SW corner block at (-25.6, 36.2, ry=-0.75*PI))
+    var obbArr = [{ isObb: true, cx: -25.6, cz: 36.2, sx: 9.2, sz: 4.2, ry: -Math.PI * 0.75, minY: 3.3, maxY: 4.95 }];
+    var obbHash = buildSpatialHash2D(obbArr, 2.0);
+    var pObb = { x: -27.5, y: 3.4, z: 34.0, yaw: 0 };
+    for (var i = 0; i < 30; i++) {
+      var rO = stepCharacterControllerXZ(pObb, -24.0, 38.0, 4.0, 1/60, null, obbArr, obbHash);
+      pObb.x = rO.x; pObb.z = rO.z;
+    }
+    // Draw OBB wireframe
+    var obbDrawRys = [];
+    globalThis.window = { __tpsDebugPhysics: true };
+    drawPhysicsDebugOverlay({ drawMesh: function(m, t, x, y, z, rx, ry) { if (Math.abs(ry) > 0.1) obbDrawRys.push(ry); } }, { x: -28.2, y: 3.4, z: 33.2, _dbg: null }, obbArr);
+
+    // 2) Stadium Concrete Tier Wall Collider (Y=3.4, Z=29.0 walking north into South Row 3 concrete block [-4..4, 29.6..31.6])
+    var st = createStadiumTpsState();
+    st.pig.x = 0.0; st.pig.y = 3.4; st.pig.z = 29.0;
+    st.pig.walking = true; st.pig.waypoints = [{ x: 0.0, y: 3.4, z: 30.8 }]; st.pig.targetX = 0.0; st.pig.targetZ = 30.8;
+    for (var s = 0; s < 12; s++) stepStadiumTps(st, 1/60);
+    var tierHitNormal = st.pig._dbg ? st.pig._dbg.lastNormal : null;
+    var tierHitPen = st.pig._dbg ? st.pig._dbg.maxPenetration : 0;
+    var tierBlockedZ = st.pig.z;
+
+    // 3) Target Projection out of wall/table collider & Anti-Spin when stopped near wall
+    var obsProj = [{ x1: -2.0, z1: 2.0, x2: 2.0, z2: 4.0, minY: -1, maxY: 4 }];
+    var projected = projectTargetOutOfColliders(0.0, 3.0, 0.0, obsProj, 0.03);
+    var pSpin = { x: 0.0, y: 0.0, z: 1.72, yaw: 0.5 };
+    stepCharacterControllerXZ(pSpin, 0.0, 2.5, 3.8, 1/60, null, obsProj, null);
+
+    return {
+      obbNormal: pObb._dbg ? pObb._dbg.lastNormal : null,
+      obbYawDraws: obbDrawRys.length,
+      tierHitNormal: tierHitNormal,
+      tierHitPen: tierHitPen,
+      tierBlockedZ: tierBlockedZ,
+      projZ: projected.z,
+      spinYawUnchanged: Math.abs(pSpin.yaw - 0.5) < 0.05
+    };
+  `)();
+
+  assert.ok(lolRes.obbNormal && Math.abs(Math.abs(lolRes.obbNormal.x) - Math.abs(lolRes.obbNormal.z)) < 0.15, 'Circle-OBB 45 deg must emit rotated diagonal surface normal (got ' + JSON.stringify(lolRes.obbNormal) + ')');
+  assert.ok(lolRes.obbYawDraws >= 12, 'drawPhysicsDebugOverlay must draw 12 rotated edges for OBB (got ' + lolRes.obbYawDraws + ')');
+  assert.ok(lolRes.tierHitNormal && lolRes.tierHitNormal.z < -0.9 && lolRes.tierHitPen > 0 && lolRes.tierBlockedZ <= 29.4, 'Stadium concrete tier wall at Y=3.4 must block cleanly with normal (0,-1) instead of invisible clamp (z=' + lolRes.tierBlockedZ + ')');
+  assert.ok(lolRes.projZ <= 2.0 - 0.29 || lolRes.projZ >= 4.0 + 0.29, 'LoL projectTargetOutOfColliders must push interior click cleanly outside R+skin+0.03 (z=' + lolRes.projZ + ')');
+  assert.strictEqual(lolRes.spinYawUnchanged, true, 'Anti-spin guard must preserve heading when pressed against wall (<8mm move)');
+
+  // 4) Pagoda 12 separate monk boxes must open the 2m cross-aisle between Row 1 (z=23.2) and Row 2 (z=26.6)
+  const pgCross = new Function(tpsCode240 + '\n' + navCode240 + '\n' + pgScene240 + `
+    var st = createPagodaTpsState();
+    st.pig.x = -5.8; st.pig.y = 0.48; st.pig.z = 24.9;
+    planPagodaRealtimePath(st, -2.0, 0.48, 24.9, null);
+    var wpsLen = st.pig.waypoints ? st.pig.waypoints.length : 0;
+    for (var i = 0; i < 80; i++) { stepPagodaTps(st, 0.05); if (!st.pig.walking) break; }
+    return { wpsLen: wpsLen, endX: st.pig.x, endZ: st.pig.z };
+  `)();
+  assert.strictEqual(pgCross.wpsLen, 1, 'Walking between Pagoda monk rows at z=24.9 must take 1 direct path instead of detouring 8.4m (wps=' + pgCross.wpsLen + ')');
+  assert.ok(Math.abs(pgCross.endX - (-2.0)) < 0.2 && Math.abs(pgCross.endZ - 24.9) < 0.2, 'Pig must walk straight through monk row aisle to (-2.0, 24.9)');
+
+  console.log('✅ Test 240 Passed: Circle-OBB 45°, Stadium Concrete Tier Colliders, Pagoda 12 Monk Stations & LoL Target Projection/Anti-Spin QĐ 309 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 240 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (240/240)!');

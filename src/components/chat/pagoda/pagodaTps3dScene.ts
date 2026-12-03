@@ -118,8 +118,18 @@ var PAGODA_OBSTACLES = [
   { x1: -6.96, z1: 26.64, x2: -6.24, z2: 27.36 }, { x1:  6.24, z1: 26.64, x2:  6.96, z2: 27.36 },
   { x1: -6.96, z1: 31.14, x2: -6.24, z2: 31.86 }, { x1:  6.24, z1: 31.14, x2:  6.96, z2: 31.86 },
   { x1: -6.96, z1: 35.64, x2: -6.24, z2: 36.36 }, { x1:  6.24, z1: 35.64, x2:  6.96, z2: 36.36 },
-  { x1: -5.48, z1: 22.40, x2: -2.65, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Trái
-  { x1:  2.65, z1: 22.40, x2:  5.48, z2: 30.80 }, // Khu 6 Sư Thầy Tụng Kinh cánh Phải
+  // 12 Cụm Sư Thầy Tụng Kinh tách riêng từng bục (Bồ Đoàn + Án Kinh, mở thông 2 lối ngang rộng 2.04m giữa các hàng — QĐ 309!)
+  { x1: -5.56, z1: 22.74, x2: -4.64, z2: 24.10 }, { x1: -3.86, z1: 22.74, x2: -2.94, z2: 24.10 },
+  { x1: -5.56, z1: 26.14, x2: -4.64, z2: 27.50 }, { x1: -3.86, z1: 26.14, x2: -2.94, z2: 27.50 },
+  { x1: -5.56, z1: 29.54, x2: -4.64, z2: 30.90 }, { x1: -3.86, z1: 29.54, x2: -2.94, z2: 30.90 },
+  { x1:  2.94, z1: 22.74, x2:  3.86, z2: 24.10 }, { x1:  4.64, z1: 22.74, x2:  5.56, z2: 24.10 },
+  { x1:  2.94, z1: 26.14, x2:  3.86, z2: 27.50 }, { x1:  4.64, z1: 26.14, x2:  5.56, z2: 27.50 },
+  { x1:  2.94, z1: 29.54, x2:  3.86, z2: 30.90 }, { x1:  4.64, z1: 29.54, x2:  5.56, z2: 30.90 },
+  // 8 Bệ Gỗ Chư Vị La Hán hai cánh Đại Điện (X = ±8.95)
+  { x1: -9.63, z1: 19.72, x2: -8.27, z2: 21.08 }, { x1:  8.27, z1: 19.72, x2:  9.63, z2: 21.08 },
+  { x1: -9.63, z1: 24.72, x2: -8.27, z2: 26.08 }, { x1:  8.27, z1: 24.72, x2:  9.63, z2: 26.08 },
+  { x1: -9.63, z1: 29.72, x2: -8.27, z2: 31.08 }, { x1:  8.27, z1: 29.72, x2:  9.63, z2: 31.08 },
+  { x1: -9.63, z1: 34.72, x2: -8.27, z2: 36.08 }, { x1:  8.27, z1: 34.72, x2:  9.63, z2: 36.08 },
   { x1: -1.15, z1: 33.90, x2:  1.15, z2: 35.75 }, // Đại Lư Hương Đồng Tam Túc Chạm Rồng
   { x1: -7.90, z1: 38.00, x2:  7.90, z2: 44.20 }, // Đại Phật Đài (Phật Tổ Như Lai + Quan Âm + Địa Tạng)
   // Gian 3: Nhà Chuông & Thiền Trà
@@ -486,6 +496,11 @@ function planPagodaRealtimePath(st, tx, targetFloorY, tz, pendingAction) {
   p.chanting = false;
   p.eating = false;
   if (!pendingAction) {
+    if (typeof projectTargetOutOfColliders === 'function') {
+      var pgProjObs = PAGODA_OBSTACLES.concat(typeof buildDividerWallColliders === 'function' ? buildDividerWallColliders(PAGODA_NAV_CONFIG.dividerWalls, 0.04) : []);
+      var pgProj = projectTargetOutOfColliders(tx, tz, targetFloorY || 0, pgProjObs, 0.03);
+      tx = pgProj.x; tz = pgProj.z;
+    }
     var clPg = clampPagodaWalkPos(st, tx, tz, targetFloorY || 0);
     tx = clPg.x; tz = clPg.z;
   }

@@ -318,6 +318,10 @@ function planCathedralRealtimePath(st, tx, targetFloorY, tz, pendingAction, extr
   var eo = extraOpts || {};
   var isRampTap = !!eo.isRampTap;
   if (!isRampTap) {
+    if (!pendingAction && typeof projectTargetOutOfColliders === 'function') {
+      var projCt = projectTargetOutOfColliders(tx, tz, targetFloorY || 0, CATHEDRAL_NAV_GRAPH.navBoxes || [], 0.03);
+      tx = projCt.x; tz = projCt.z;
+    }
     var clC = clampCathedralWalkPos(st, tx, tz, targetFloorY);
     tx = clC.x; tz = clC.z;
   }

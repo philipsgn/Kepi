@@ -543,9 +543,9 @@ function planMarketRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
   if (eo.dish) p.activeDish = eo.dish;
   p._stuckTimer = 0;
 
-  var pushed = (typeof pushPointOutOfBoxes === 'function')
-    ? pushPointOutOfBoxes(tx, tz, MARKET_STALL_AABBS, 0.38)
-    : { x: tx, z: tz };
+  var pushed = (typeof projectTargetOutOfColliders === 'function')
+    ? projectTargetOutOfColliders(tx, tz, 0, MARKET_STALL_AABBS, 0.03)
+    : ((typeof pushPointOutOfBoxes === 'function') ? pushPointOutOfBoxes(tx, tz, MARKET_STALL_AABBS, 0.38) : { x: tx, z: tz });
   var cl = clampMarketWalkPos(st, pushed.x, pushed.z);
   tx = cl.x; tz = cl.z;
 
