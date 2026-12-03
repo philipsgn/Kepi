@@ -2260,3 +2260,11 @@
         2. **Loại bỏ nút Vào Quán 3D (`ChatView.tsx`, `CafeChatBannerWebView.tsx`):** Gỡ nút `"Vào Quán Cà Phê 3D →"` ở header và pill `"Vào 3D →"` góc dưới cảnh 2D.
         3. **Tone màu 3D & Không khí Tết/Noel (`cafeInteriorArt.ts`):** Giữ nền tường kem sáng `#F6E8CC`, đổi gỗ trần/lambris/quầy/kệ sang **gỗ gụ tối `#4D2E1B`**, bảng menu **xanh rêu `#364627`**, đệm **Chăn Con Công đỏ `#B91C1C`** hoa mẫu đơn, treo **lồng đèn đỏ** dưới dầm trần, thêm **chậu mai vàng**, **cành đào hồng**, và **hộp quà quanh cây thông Noel** (đặt sát tường/trên cao, 0% cản `walkBounds`).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/ChatInputBar.tsx`, `src/components/views/ChatView.tsx`, `src/components/chat/CafeChatBannerWebView.tsx`, `src/components/chat/cafe/cafeInteriorArt.ts`, `run-all-tests.js`.
+
+- **Quyết định 313 (Tái Cấu Trúc Dốc Phẳng Sân Vận Động, Đổi Thảm Đỏ Vàng Bỏ Mũi Tên Xanh & Bật Debug Riêng SVĐ):**
+    - *Bối cảnh:* Bậc cầu thang tam cấp ở 4 mặt khán đài (đặc biệt khối `0.78m` tại Tây/Đông/Bắc) và 12 bậc Vomitory kẹp hẹp ở SVĐ gây khó di chuyển; thảm `floorArrowStandsTex` màu xanh dương + mũi tên trông lạt quẻ; và người dùng muốn bật lại nút `<Bug />` riêng trên SVĐ để kiểm tra thực tế.
+    - *Giải pháp kỹ thuật:*
+        1. **Bật Debug Riêng SVĐ (`WebglTpsBannerShell.tsx`, `StadiumBannerWebView.tsx`):** Thêm prop `showDebugButton = false` trên shell dùng chung và bật `showDebugButton={true}` tại `StadiumBannerWebView` (6 công trình còn lại giữ ẩn sạch).
+        2. **Thảm Đỏ Thẫm Viền Vàng Hoàng Gia (`stadiumWallArt.ts`):** Thay `floorArrowStandsTex` (xanh đen + mũi tên `#38BDF8`) bằng thảm đỏ `#7F1D1D` dệt hoa văn chìm nhẹ + chỉ viền vàng `#F4B93B` (0 mũi tên).
+        3. **Chuyển Tam Cấp & 12 Bậc Vomitory Sang Dốc Thoai Thoải `wedge` (`stadiumTps3dScene.ts`):** Thay 12 bậc Vomitory và các tam cấp Nam/Tây/Đông/Bắc bằng `dm('wedge', ...)` liền mạch, mở rộng thành kính Vomitory ra `±6.18 / ±3.82`, rút gọn trụ Turnstile cửa hầm còn 2 trụ rìa & nới rộng lối Fan Shop.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/WebglTpsBannerShell.tsx`, `src/components/chat/StadiumBannerWebView.tsx`, `src/components/chat/stadium/stadiumWallArt.ts`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.

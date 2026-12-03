@@ -571,19 +571,17 @@ function getStadiumPhysicsData(st) {
     ? buildDividerWallColliders(STADIUM_NAV_GRAPH.dividerWalls, 0.08)
     : [];
   var statics = [
-    // 4 trụ Turnstile QR lối vào đường hầm
+    // 2 trụ Turnstile QR rìa cửa vào (mở thông lối giữa rộng thoáng X ∈ [-2.2, 2.2] — QĐ 313)
     { x1: -2.48, z1: 0.07, x2: -2.22, z2: 1.03, minY: -0.2, maxY: 1.15 },
-    { x1: -1.31, z1: 0.07, x2: -1.05, z2: 1.03, minY: -0.2, maxY: 1.15 },
-    { x1:  1.05, z1: 0.07, x2:  1.31, z2: 1.03, minY: -0.2, maxY: 1.15 },
     { x1:  2.22, z1: 0.07, x2:  2.48, z2: 1.03, minY: -0.2, maxY: 1.15 },
-    // Quầy Bar & Fan Shop hầm CĐV
-    { x1: -3.40, z1: 5.20, x2: -2.12, z2: 10.20, minY: -0.2, maxY: 1.55 },
-    { x1:  2.12, z1: 5.20, x2:  3.40, z2: 10.20, minY: -0.2, maxY: 1.55 },
-    // Thành 2 cầu thang kính Vomitory (X = ±5.0 ± 0.96, Z = 18.0..25.4)
-    { x1: -6.22, z1: 18.0, x2: -6.04, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1: -3.96, z1: 18.0, x2: -3.78, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1:  3.78, z1: 18.0, x2:  3.96, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1:  6.04, z1: 18.0, x2:  6.22, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    // Quầy Bar & Fan Shop hầm CĐV (thu gọn nhẹ lề vào sát tường để đi lại thoáng)
+    { x1: -3.40, z1: 5.20, x2: -2.35, z2: 10.20, minY: -0.2, maxY: 1.55 },
+    { x1:  2.35, z1: 5.20, x2:  3.40, z2: 10.20, minY: -0.2, maxY: 1.55 },
+    // Thành 2 dốc kính Vomitory nới rộng lọt lòng (X = ±6.18 / ±3.82, Z = 18.0..25.4)
+    { x1: -6.32, z1: 18.0, x2: -6.18, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1: -3.82, z1: 18.0, x2: -3.68, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1:  3.68, z1: 18.0, x2:  3.82, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1:  6.18, z1: 18.0, x2:  6.32, z2: 25.45, minY: 0.0, maxY: 4.35 },
     // Bể sục Cryo & Bàn sa bàn 2 Phòng Thay Đồ
     { x1: -9.32, z1: 29.18, x2: -7.48, z2: 30.42, minY: -0.2, maxY: 1.15 },
     { x1:  7.48, z1: 29.18, x2:  9.32, z2: 30.42, minY: -0.2, maxY: 1.15 },
@@ -2049,14 +2047,14 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('box', 'tunnelFloorTex', 0.0, -0.05, 10.25, 0, 0, 0, 6.8, 0.10, 20.5, { tint: [1, 1, 1, 1], us: 2, vs: 6 });
   // Thảm Đỏ tích hợp Mũi Tên LED Vàng dẫn thẳng đường vào sân!
   dm('box', 'floorArrowPitchTex', 0.0, 0.008, 10.25, 0, 0, 0, 2.5, 0.012, 19.6, { tint: [1, 1, 1, 1], us: 1, vs: 6, emissive: 0.25 });
-  // 2 Dải mũi tên LED Xanh-Vàng sàn rẽ trực tiếp vào 2 Cầu Thang Kính lên Khán Đài A!
-  dm('box', 'floorArrowStandsTex', -2.65, 0.010, 16.8, 0, -Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.45 });
-  dm('box', 'floorArrowStandsTex',  2.65, 0.010, 16.8, 0,  Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.45 });
+  // 2 Dải Thảm Đỏ Thẫm Viền Vàng dẫn vào 2 Dốc Kính lên Khán Đài (QĐ 313 — bỏ mũi tên xanh!)
+  dm('box', 'floorArrowStandsTex', -2.65, 0.010, 16.8, 0, -Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.16 });
+  dm('box', 'floorArrowStandsTex',  2.65, 0.010, 16.8, 0,  Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.16 });
 
-  // Cổng Kính Turnstile QR Z = 0 (Mở lối thảm đỏ trung tâm X ∈ [-1.05, 1.05] + 4 trụ kiểm soát 2 bên)
+  // Cổng Kính Turnstile QR Z = 0 (2 trụ rìa mở thông lối giữa X ∈ [-2.2, 2.2] rộng rãi!)
   dm('box', 'lockerWall', 0.0, 1.63, -0.08, 0, 0, 0, 7.0, 3.26, 0.16, { tint: [0.18, 0.22, 0.30, 1] });
   dm('quad', 'gateSign',  0.0, 2.65,  0.05, 0, 0, 0, 5.6, 1.10, 1, { tint: [1, 1, 1, 1], emissive: 0.72 });
-  var tsCols = [-2.35, -1.18, 1.18, 2.35];
+  var tsCols = [-2.35, 2.35];
   for (var tsi = 0; tsi < tsCols.length; tsi++) {
     dm('box', 'white', tsCols[tsi], 0.52, 0.55, 0, 0, 0, 0.26, 1.04, 0.96, { tint: [0.76, 0.82, 0.90, 1], specPow: 96 });
     dm('box', 'white', tsCols[tsi], 1.06, 0.55, 0, 0, 0, 0.22, 0.05, 0.42, { tint: [0.14, 0.92, 0.48, 1], emissive: 1.1 });
@@ -2190,16 +2188,10 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
   dm('box', 'lockerWall',  4.9,  3.40, 14.48,0, 0, 0, 3.0,  6.80, 0.16, { tint: [0.38, 0.36, 0.40, 1] });
   dm('box', 'lockerWall', -4.9,  6.72, 20.0, 0, 0, 0, 3.1,  0.16, 11.1, { tint: [0.22, 0.25, 0.32, 1] });
   dm('box', 'lockerWall',  4.9,  6.72, 20.0, 0, 0, 0, 3.1,  0.16, 11.1, { tint: [0.22, 0.25, 0.32, 1] });
-  for (var vs = 0; vs < 12; vs++) {
-    var vStepZ = 18.0 + (vs + 0.5) * (5.8 / 12);
-    var vStepY = (vs + 1) * (3.4 / 12);
-    dm('box', 'standConcrete', -5.0, vStepY * 0.5, vStepZ, 0, 0, 0, 2.4, vStepY, 0.48, { tint: [0.84, 0.88, 0.92, 1] });
-    dm('box', 'standConcrete',  5.0, vStepY * 0.5, vStepZ, 0, 0, 0, 2.4, vStepY, 0.48, { tint: [0.84, 0.88, 0.92, 1] });
-    // Dải LED mũi bậc phát sáng giúp nhìn rõ cầu thang lên Khán Đài từ xa!
-    dm('box', 'white', -5.0, vStepY, vStepZ - 0.22, 0, 0, 0, 2.42, 0.04, 0.06, { tint: [1.0, 0.84, 0.24, 1], emissive: 0.95 });
-    dm('box', 'white',  5.0, vStepY, vStepZ - 0.22, 0, 0, 0, 2.42, 0.04, 0.06, { tint: [1.0, 0.84, 0.24, 1], emissive: 0.95 });
-  }
-  // Chiếu nghỉ đỉnh cầu thang Vomitory (Z = 23.8..25.8, Y = 3.4 — nằm TRÊN trần Phòng Thay Đồ, 0mm đâm xuống dưới!)
+  // Dốc Thoai Thoải Vomitory 1 Mảnh Liên Tục (Z: 18.0 -> 23.8, Y: 0 -> 3.4 — bỏ 12 bậc gồ ghề, QĐ 313!)
+  dm('wedge', 'standConcrete', -5.0, 1.70, 20.9, 0, 0, 0, 2.4, 3.40, 5.8, { tint: [0.80, 0.84, 0.90, 1], us: 2, vs: 4 });
+  dm('wedge', 'standConcrete',  5.0, 1.70, 20.9, 0, 0, 0, 2.4, 3.40, 5.8, { tint: [0.80, 0.84, 0.90, 1], us: 2, vs: 4 });
+  // Chiếu nghỉ đỉnh dốc Vomitory (Z = 23.8..25.8, Y = 3.4 — nằm TRÊN trần Phòng Thay Đồ, 0mm đâm xuống dưới!)
   dm('box', 'standConcrete', -5.0, 3.34, 24.8, 0, 0, 0, 2.6, 0.12, 2.0, { tint: [0.82, 0.86, 0.90, 1] });
   dm('box', 'standConcrete',  5.0, 3.34, 24.8, 0, 0, 0, 2.6, 0.12, 2.0, { tint: [0.82, 0.86, 0.90, 1] });
   // Tay vịn inox đôi + Lan can kính cường lực trong suốt 2 bên cầu thang Vomitory
@@ -2245,13 +2237,9 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     }
   }
   for (var sax2 = 0; sax2 < southAisleXs.length; sax2++) {
-    // 4 bậc thang vát mượt dẫn từ hành lang Y=3.4 lên thẳng tầng trên (hết cục bê tông vuông chắn đầu ở Hình 4!)
-    for (var sb = 0; sb < 4; sb++) {
-      var stepH = 0.28 + sb * 0.26;
-      var stepZ = 28.35 + sb * 0.36;
-      dm('box', 'standConcrete', southAisleXs[sax2], 3.40 + stepH * 0.5, stepZ, 0, 0, 0, 2.0, stepH, 0.38, { tint: [0.72, 0.77, 0.84, 1] });
-      dm('box', 'white', southAisleXs[sax2], 3.40 + stepH + 0.015, stepZ - 0.14, 0, 0, 0, 1.9, 0.03, 0.10, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
-    }
+    // Dốc thoai thoải nối liền hành lang Y=3.4 lên hàng ghế cao Khán Đài Nam (Z = 28.2..29.6 — QĐ 313!)
+    dm('wedge', 'standConcrete', southAisleXs[sax2], 4.18, 28.9, 0, 0, 0, 2.0, 1.56, 1.4, { tint: [0.72, 0.77, 0.84, 1] });
+    dm('box', 'redCarpet', southAisleXs[sax2], 3.41, 28.05, 0, 0, 0, 1.8, 0.02, 0.4, { tint: [1, 1, 1, 1] });
   }
   // Thanh ray gắn hàng ghế trên cả 4 Khán Đài (Nam, Tây, Đông, Bắc)
   var southRowDefs = [
@@ -2293,8 +2281,9 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     }
   }
   for (var svi2 = 0; svi2 < sideVoms.length; svi2++) {
-    dm('box', 'standConcrete', -32.4, 3.79, sideVoms[svi2], 0, 0, 0, 1.2, 0.78, 2.2, { tint: [0.72, 0.77, 0.84, 1] });
-    dm('box', 'standConcrete',  32.4, 3.79, sideVoms[svi2], 0, 0, 0, 1.2, 0.78, 2.2, { tint: [0.72, 0.77, 0.84, 1] });
+    // Dốc thoai thoải lên Khán Đài Tây/Đông (thay cục tam cấp 0.78m dựng đứng — QĐ 313!)
+    dm('wedge', 'standConcrete', -32.45, 4.18, sideVoms[svi2], 0,  Math.PI * 0.5, 0, 2.2, 1.56, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
+    dm('wedge', 'standConcrete',  32.45, 4.18, sideVoms[svi2], 0, -Math.PI * 0.5, 0, 2.2, 1.56, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
   }
   var sideRowXs = [{ off: 26.4, y: 3.40 }, { off: 28.0, y: 3.92 }, { off: 29.6, y: 4.44 }, { off: 31.2, y: 4.96 }];
   for (var sri = 0; sri < sideRowXs.length; sri++) {
@@ -2325,7 +2314,8 @@ function renderStadiumWebglScene(wgl, cam, st, W, H) {
     }
   }
   for (var nvi3 = -16; nvi3 <= 16; nvi3 += 16) {
-    dm('box', 'standConcrete', nvi3, 3.79, 95.3, 0, 0, 0, 2.2, 0.78, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
+    // Dốc thoai thoải lên Khán Đài Bắc (thay cục tam cấp 0.78m dựng đứng — QĐ 313!)
+    dm('wedge', 'standConcrete', nvi3, 4.18, 95.35, 0, Math.PI, 0, 2.2, 1.56, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
   }
   var northRowZs = [{ z: 89.2, y: 3.40 }, { z: 90.8, y: 3.92 }, { z: 92.4, y: 4.44 }, { z: 94.0, y: 4.96 }];
   for (var nri = 0; nri < northRowZs.length; nri++) {

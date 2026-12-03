@@ -592,15 +592,14 @@ function buildStadiumProceduralTextures(wgl) {
 
   // 25b. 6 Texture Dẫn Đường LED Sàn, Cổng Vòm Phòng Thay Đồ/Sân 11v11 & Vân Ghế Bucket FIFA (QĐ 266)
   (function() {
-    // 1) Dải mũi tên LED sàn dẫn vào Cầu Thang Khán Đài (floorArrowStandsTex)
+    // 1) Thảm Đỏ Thẫm Viền Vàng Hoàng Gia dẫn vào Lối Lên Khán Đài (floorArrowStandsTex — 0 mũi tên xanh, QĐ 313)
     var fa = mkCanvas(256, 256), fg = fa.getContext('2d');
-    fg.fillStyle = '#0F172A'; fg.fillRect(0, 0, 256, 256);
-    fg.fillStyle = '#0EA5E9'; fg.fillRect(8, 0, 10, 256); fg.fillRect(238, 0, 10, 256);
-    for (var ai = 0; ai < 3; ai++) {
-      var ay = 36 + ai * 84;
-      fg.fillStyle = '#38BDF8';
-      fg.beginPath(); fg.moveTo(128, ay - 22); fg.lineTo(206, ay + 24); fg.lineTo(176, ay + 24);
-      fg.lineTo(128, ay - 4); fg.lineTo(80, ay + 24); fg.lineTo(50, ay + 24); fg.closePath(); fg.fill();
+    fg.fillStyle = '#7F1D1D'; fg.fillRect(0, 0, 256, 256);
+    fg.fillStyle = '#991B1B'; fg.fillRect(22, 0, 212, 256);
+    fg.fillStyle = '#F4B93B'; fg.fillRect(10, 0, 8, 256); fg.fillRect(238, 0, 8, 256);
+    fg.fillStyle = 'rgba(250, 204, 21, 0.22)';
+    for (var ri = 16; ri < 256; ri += 32) {
+      fg.fillRect(24, ri, 208, 2);
     }
     wgl.registerTextureCanvas('floorArrowStandsTex', fa, true, true);
 

@@ -12,8 +12,6 @@ import { buildSaigonStreetBackdrop3dScript } from '../pixel/saigonStreetBackdrop
 import { buildPixelVenueAudioEngineScript } from '../pixel/pixelVenueAudioEngine';
 
 const SafeWebView = WebView as unknown as React.ComponentType<any>;
-// Quyết định 310: Đã ổn định di chuyển 3D (QĐ 306-309) -> Tắt nút Bug Debug khỏi UI người dùng
-const SHOW_PHYSICS_DEBUG_BUTTON = false;
 
 export type VenueAudioId = 'pho' | 'cafe' | 'market' | 'adidas' | 'pagoda' | 'cathedral' | 'stadium';
 
@@ -22,6 +20,7 @@ export interface WebglTpsBannerShellProps {
   backgroundHex?: string;
   active?: boolean;
   venueAudioId?: VenueAudioId;
+  showDebugButton?: boolean;
   wallArtScript: string;
   sceneScript: string;
   initScript: string;
@@ -40,6 +39,7 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
   backgroundHex = '#2B2118',
   active = true,
   venueAudioId,
+  showDebugButton = false,
   wallArtScript,
   sceneScript,
   initScript,
@@ -222,7 +222,7 @@ ${initScript}
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
 
-  const debugButton = SHOW_PHYSICS_DEBUG_BUTTON ? (
+  const debugButton = showDebugButton ? (
     <TouchableOpacity
       style={[styles.debugPill, !venueAudioId && { right: 16 }, debugPhysics && styles.debugPillActive]}
       onPress={toggleDebug}
@@ -234,7 +234,7 @@ ${initScript}
     </TouchableOpacity>
   ) : null;
 
-  const debugHud = SHOW_PHYSICS_DEBUG_BUTTON && debugPhysics ? (
+  const debugHud = showDebugButton && debugPhysics ? (
     <View style={styles.debugHud} pointerEvents="none">
       <Text style={styles.debugText}>
         {debugTelemetry

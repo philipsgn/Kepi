@@ -13068,7 +13068,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   const hubSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PixelHubDashboard.tsx'), 'utf8');
   const chatUtilsSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'utils', 'chatUtils.ts'), 'utf8');
 
-  assert.ok(shellSrc241.includes('SHOW_PHYSICS_DEBUG_BUTTON = false'), 'WebglTpsBannerShell must turn off Bug debug icon via SHOW_PHYSICS_DEBUG_BUTTON = false');
+  assert.ok(shellSrc241.includes('showDebugButton = false'), 'WebglTpsBannerShell must default showDebugButton = false for 6 venues');
   assert.ok(shellSrc241.includes('usePreferencesStore') && shellSrc241.includes('soundEnabled'), 'WebglTpsBannerShell must sync global soundEnabled from preferencesStore');
   assert.ok(prefSrc241.includes('isMoneyMasked') && prefSrc241.includes('soundEnabled') && prefSrc241.includes('setMoneyMasked') && prefSrc241.includes('setSoundEnabled'), 'preferencesStore must manage reactive isMoneyMasked & soundEnabled');
   assert.ok(settingsSrc241.includes('Âm thanh & Hiệu ứng') && settingsSrc241.includes('usePreferencesStore'), 'SettingsView must expose global sound toggle synced via usePreferencesStore');
@@ -13115,4 +13115,23 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 243 Passed: 1.5/3 2D Cafe Split, IG/Mess Keyboard, No 3D Links & Mahogany/Peacock/Tet-Noel Decor QĐ 312 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 243 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (243/243)!');
+// ---------------------------------------------------------------------------
+// Test 244: QĐ 313 — Stadium Smooth Wedge Ramps, Royal Red-Gold Runner Carpet & Stadium-Only Bug Button
+// ---------------------------------------------------------------------------
+{
+  const shellSrc244 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'WebglTpsBannerShell.tsx'), 'utf8');
+  const stBanner244 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'StadiumBannerWebView.tsx'), 'utf8');
+  const stWall244 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8');
+  const stScene244 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+
+  assert.ok(shellSrc244.includes('showDebugButton = false') && stBanner244.includes('showDebugButton={true}'), 'Bug debug toggle must be enabled exclusively on StadiumBannerWebView');
+  const standsIdx = stWall244.lastIndexOf('floorArrowStandsTex');
+  const standsTexBlock = stWall244.slice(standsIdx - 380, standsIdx + 40);
+  assert.ok(standsTexBlock.includes('#7F1D1D') && standsTexBlock.includes('#F4B93B') && !standsTexBlock.includes('#38BDF8'), 'floorArrowStandsTex must replace neon-blue arrow carpet with Royal Red-Gold FIFA runner (0 blue arrows)');
+  assert.ok(stScene244.includes("dm('wedge', 'standConcrete', -5.0, 1.70, 20.9") && stScene244.includes("dm('wedge', 'standConcrete', -32.45, 4.18") && stScene244.includes("dm('wedge', 'standConcrete', nvi3, 4.18, 95.35"), 'Stadium must use smooth wedge ramps for Vomitory & 4-side stand entries');
+  assert.ok(!stScene244.includes('for (var vs = 0; vs < 12; vs++)'), 'Stadium Vomitory must remove old 12-step discrete boxes in favor of smooth wedge ramp');
+
+  console.log('✅ Test 244 Passed: Stadium Smooth Wedge Ramps, Royal Red-Gold Runner Carpet & Stadium-Only Bug Button QĐ 313 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 244 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (244/244)!');
