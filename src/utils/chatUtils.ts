@@ -41,7 +41,11 @@ export interface FinancialContext {
   flowerWater?: number;
   gameTickets?: number;
   pigFood?: number;
+  isMasked?: boolean;
 }
+
+const maskOrFormatVND = (amount: number, isMasked?: boolean): string =>
+  isMasked ? '••••' : formatVND(amount);
 
 /**
  * Đoán danh mục từ mô tả món đồ
@@ -169,12 +173,13 @@ export const generateLocalCoachResponse = (
 ): CoachReplyResult => {
   const query = userQuery.toLowerCase().trim();
   const userGreeting = context.nickname ? `${context.nickname}` : 'bạn';
+  const fmtMoney = (amt: number) => maskOrFormatVND(amt, context.isMasked);
 
   // 1. Kiểm tra lệnh ghi chép
   const parsed = parseQuickRecordCommand(userQuery);
   if (parsed.isRecordCommand && parsed.amount > 0) {
     return {
-      text: `Heo đã chuẩn bị sẵn thẻ ghi ${formatVND(parsed.amount)} cho món "${parsed.description}". Bạn kiểm tra rồi bấm Lưu nhé!`,
+      text: `Heo đã chuẩn bị sẵn thẻ ghi ${fmtMoney(parsed.amount)} cho món "${parsed.description}". Bạn kiểm tra rồi bấm Lưu nhé!`,
       cardType: 'CONFIRMATION',
       cardData: parsed,
     };
@@ -193,12 +198,12 @@ export const generateLocalCoachResponse = (
 
     if (context.remainingToday > 30000) {
       return {
-        text: `Hôm nay ${userGreeting} đã chi ${formatVND(spent)} (${pct}% hạn mức). Còn ${formatVND(context.remainingToday)}. ${pct < 50 ? 'Đang rất ổn, đường trong Heo qua đường cũng thưa hơn đó.' : 'Vừa phải, giữ nhịp này nha.'}`,
+        text: `Hôm nay ${userGreeting} đã chi ${fmtMoney(spent)} (${pct}% hạn mức). Còn ${fmtMoney(context.remainingToday)}. ${pct < 50 ? 'Đang rất ổn, đường trong Heo qua đường cũng thưa hơn đó.' : 'Vừa phải, giữ nhịp này nha.'}`,
         cardType: 'NONE',
       };
     } else if (context.remainingToday > 0) {
       return {
-        text: `Hôm nay chỉ còn ${formatVND(context.remainingToday)} (${pct}% hạn mức) thôi nha ${userGreeting}. Sắp chạm hạn mức rồi, mình cân nhắc khoản tiếp theo xíu nhé.`,
+        text: `Hôm nay chỉ còn ${fmtMoney(context.remainingToday)} (${pct}% hạn mức) thôi nha ${userGreeting}. Sắp chạm hạn mức rồi, mình cân nhắc khoản tiếp theo xíu nhé.`,
         cardType: 'NONE',
       };
     } else {
@@ -221,7 +226,7 @@ export const generateLocalCoachResponse = (
         ? Math.round((context.topCategoryAmount / context.totalSpentThisMonth) * 100)
         : 0;
       return {
-        text: `Tháng này bạn chi tổng ${formatVND(context.totalSpentThisMonth)}. Nhiều nhất là ${context.topCategoryName}: ${formatVND(context.topCategoryAmount)} (${pct}%).`,
+        text: `Tháng này bạn chi tổng ${fmtMoney(context.totalSpentThisMonth)}. Nhiều nhất là ${context.topCategoryName}: ${fmtMoney(context.topCategoryAmount)} (${pct}%).`,
         cardType: 'METRIC',
         cardData: {
           title: context.topCategoryName,
@@ -251,7 +256,7 @@ export const generateLocalCoachResponse = (
         : 0;
 
     return {
-      text: `Từ đầu tháng, ${userGreeting} đã chi ${formatVND(context.coffeeSpentThisMonth)} cho cà phê (${pct}% tổng chi). Heo tóm tắt ở thẻ dưới nè:`,
+      text: `Từ đầu tháng, ${userGreeting} đã chi ${fmtMoney(context.coffeeSpentThisMonth)} cho cà phê (${pct}% tổng chi). Heo tóm tắt ở thẻ dưới nè:`,
       cardType: 'METRIC',
       cardData: {
         title: 'Cà phê & Đồ uống',
@@ -279,7 +284,7 @@ export const generateLocalCoachResponse = (
   ) {
     if (context.recentExpenseName && context.recentExpenseAmount) {
       return {
-        text: `Khoản gần nhất: ${context.recentExpenseName}, ${formatVND(context.recentExpenseAmount)}. Heo hỏi ba câu: (1) cần hay muốn? (2) có cách rẻ hơn không? (3) tuần sau còn thấy xứng đáng không?`,
+        text: `Khoản gần nhất: ${context.recentExpenseName}, ${fmtMoney(context.recentExpenseAmount)}. Heo hỏi ba câu: (1) cần hay muốn? (2) có cách rẻ hơn không? (3) tuần sau còn thấy xứng đáng không?`,
         cardType: 'NONE',
       };
     }

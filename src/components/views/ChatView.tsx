@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   FlatList,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -21,6 +23,7 @@ import { useTransactionStore } from '../../store/transactionStore';
 import { useBudgetStore } from '../../store/budgetStore';
 import { useAuthStore } from '../../store/authStore';
 import { useGamificationStore } from '../../store/gamificationStore';
+import { usePreferencesStore } from '../../store/preferencesStore';
 import { generateLocalCoachResponse, parseQuickRecordCommand } from '../../utils/chatUtils';
 import * as ImagePicker from 'expo-image-picker';
 import { formatCategoryName } from '../../constants/categoryDefaults';
@@ -93,10 +96,38 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const insets = useSafeAreaInsets();
   const { tokens, mode } = useTheme();
   const isHeocon = mode === 'heocon' || !mode;
-  const screenBg = isHeocon ? '#F6EEDC' : tokens.bg || '#FFF5F7';
+  const screenBg = tokens.bg;
   const { bottomInset, contentBottomPadding } = useBottomInset();
   const [activeSubView, setActiveSubView] = useState<SubViewType>('hub');
   const [marketReturnSubView, setMarketReturnSubView] = useState<'hub' | 'map'>('map');
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+  const bannerFlexAnim = useRef(new Animated.Value(1)).current;
+  const isMoneyMasked = usePreferencesStore((s) => s.isMoneyMasked);
+
+  useEffect(() => {
+    const showEv = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEv = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const subShow = Keyboard.addListener(showEv, () => {
+      setKeyboardOpen(true);
+      Animated.timing(bannerFlexAnim, {
+        toValue: 0.28,
+        duration: 220,
+        useNativeDriver: false,
+      }).start();
+    });
+    const subHide = Keyboard.addListener(hideEv, () => {
+      setKeyboardOpen(false);
+      Animated.timing(bannerFlexAnim, {
+        toValue: 1,
+        duration: 220,
+        useNativeDriver: false,
+      }).start();
+    });
+    return () => {
+      subShow.remove();
+      subHide.remove();
+    };
+  }, [bannerFlexAnim]);
 
   // Điều hướng trực tiếp từ Cổng Phòng Tab Nhà hoặc Hồ Sơ
   useEffect(() => {
@@ -144,6 +175,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
     crossRoadLevelStars,
     feedPig,
     addChoreProgress,
+    addGameTickets,
     updateGameStats,
     addPigFood,
     useGameTicket,
@@ -253,6 +285,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
         flowerWater,
         gameTickets,
         pigFood,
+        isMasked: isMoneyMasked,
       });
 
       const coachMsg: ChatMessage = {
@@ -348,6 +381,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
         payment_method: 'CASH',
         source: cardData.photoUrl ? 'PHOTO' : 'MANUAL',
       });
+
+      // Đồng bộ thưởng vé & no heo sang Tab Khám phá ngay khi lưu từ Chat (QĐ 310)
+      addGameTickets(1);
+      addChoreProgress({ pig: 6 });
 
       setMessages((prev) =>
         prev.map((m) => {
@@ -542,10 +579,17 @@ export const ChatView: React.FC<ChatViewProps> = ({
   // MÀN TRÒ CHUYỆN CÙNG HEO AI (1:1 PLAN 17 + LOG TIN NHẮN CUỘN BÊN DƯỚI)
   return (
     <View style={[styles.container, { backgroundColor: screenBg, paddingTop: insets.top }]}>
-      {/* 1. HEADER TỐI GIẢN CHUẨN CÔNG THÁI HỌC (QĐ 191) */}
+      {/* 1. HEADER TỐI GIẢN CHUẨN CÔNG THÁI HỌC (QĐ 191 & 310) */}
       <View style={styles.chatHeaderRow}>
         <TouchableOpacity
-          style={styles.hubBackButton}
+          style={[
+            styles.hubBackButton,
+            {
+              backgroundColor: tokens.surface,
+              borderColor: tokens.border,
+              shadowColor: tokens.shadowColor,
+            },
+          ]}
           accessibilityLabel="Trung tâm Heo Con"
           onPress={() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -565,7 +609,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
           style={{ marginLeft: 'auto', paddingHorizontal: 10, paddingVertical: 5 }}
           activeOpacity={0.78}
         >
-          <Text style={{ fontFamily: 'Nunito', fontWeight: '800', fontSize: 12, color: '#5A4A3A' }}>
+          <Text style={{ fontFamily: 'Nunito', fontWeight: '800', fontSize: 12, color: tokens.textSub }}>
             Vào Quán Cà Phê 3D →
           </Text>
         </TouchableOpacity>
@@ -576,77 +620,86 @@ export const ChatView: React.FC<ChatViewProps> = ({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={0}
       >
-        {/* 2. BANNER 2D QUÁN CÀ PHÊ 2 CHÚ HEO NGỒI ĐỐI DIỆN (QĐ 297) */}
-        <View style={styles.cafeBannerWrap}>
+        {/* 2. NỬA TRÊN 50/50: QUÁN CÀ PHÊ 2D (THU GỌN MƯỢT ~22% KHI MỞ BÀN PHÍM — QĐ 310) */}
+        <Animated.View style={[styles.cafeBannerWrap, { flex: bannerFlexAnim }]}>
           <CafeChatBannerWebView
             compactBanner
+            keyboardCollapsed={keyboardOpen}
             latestUserText={latestUserText}
             latestAiText={latestAiText}
             isThinking={isThinking}
             active={activeSubView === 'chat'}
+            onExitToHub={() => setActiveSubView('hub')}
             onEnter3dCafe={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               setActiveSubView('cafe_tps');
             }}
           />
-        </View>
+        </Animated.View>
 
-        {/* 3. HÀNG CHIP GỢI Ý NHANH */}
-        <View style={styles.chipsContainer}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.chipsScrollContent}
-          >
-            {PROMPT_CHIPS.map((chip, idx) => (
-              <TouchableOpacity
-                key={`chip-${idx}`}
-                style={styles.chipButton}
-                onPress={() => handlePromptChipPress(chip)}
-                activeOpacity={0.78}
-              >
-                <Text style={styles.chipText}>{chip}</Text>
-              </TouchableOpacity>
-            ))}
-          </ScrollView>
-        </View>
+        {/* 3. NỬA DƯỚI 50/50: KHUNG CHAT (GỢI Ý + TIN NHẮN + THANH NHẬP) */}
+        <View style={styles.chatSectionHalf}>
+          <View style={styles.chipsContainer}>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.chipsScrollContent}
+            >
+              {PROMPT_CHIPS.map((chip, idx) => (
+                <TouchableOpacity
+                  key={`chip-${idx}`}
+                  style={[
+                    styles.chipButton,
+                    {
+                      backgroundColor: tokens.surface,
+                      borderColor: tokens.border,
+                      shadowColor: tokens.shadowColor,
+                    },
+                  ]}
+                  onPress={() => handlePromptChipPress(chip)}
+                  activeOpacity={0.78}
+                >
+                  <Text style={[styles.chipText, { color: tokens.text }]}>{chip}</Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          </View>
 
-        {/* 4. DANH SÁCH TIN NHẮN CUỘN BÌNH THƯỜNG (.chatlog) */}
-        <View style={styles.chatlogWrapperHeocon}>
-          <FlatList
-            ref={flatListRef}
-            data={messages}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={styles.messagesContent}
-            renderItem={({ item }) => {
-              if (item.sender === 'USER') {
-                return <UserMessageBubble message={item} />;
+          <View style={styles.chatlogWrapperHeocon}>
+            <FlatList
+              ref={flatListRef}
+              data={messages}
+              keyExtractor={(item) => item.id}
+              contentContainerStyle={styles.messagesContent}
+              renderItem={({ item }) => {
+                if (item.sender === 'USER') {
+                  return <UserMessageBubble message={item} />;
+                }
+                return (
+                  <CoachMessageBubble
+                    message={item}
+                    onNavigateToStats={onNavigateToStats}
+                    onConfirmRecord={handleConfirmRecord}
+                  />
+                );
+              }}
+              ListFooterComponent={
+                isThinking ? (
+                  <View style={[styles.thinkingBubble, { borderColor: tokens.border }]}>
+                    <PixelIconPigCoach size={16} />
+                    <Text style={[styles.thinkingText, { color: tokens.text }]}>Heo AI đang nghĩ...</Text>
+                  </View>
+                ) : undefined
               }
-              return (
-                <CoachMessageBubble
-                  message={item}
-                  onNavigateToStats={onNavigateToStats}
-                  onConfirmRecord={handleConfirmRecord}
-                />
-              );
-            }}
-            ListFooterComponent={
-              isThinking ? (
-                <View style={styles.thinkingBubble}>
-                  <PixelIconPigCoach size={16} />
-                  <Text style={styles.thinkingText}>Heo AI đang nghĩ...</Text>
-                </View>
-              ) : undefined
-            }
+            />
+          </View>
+
+          <ChatInputBar
+            onSendMessage={handleSendMessage}
+            onPickImage={handlePickImage}
+            isThinking={isThinking}
           />
         </View>
-
-        {/* 5. THANH NHẬP LIỆU CHAT */}
-        <ChatInputBar
-          onSendMessage={handleSendMessage}
-          onPickImage={handlePickImage}
-          isThinking={isThinking}
-        />
 
         <UndoToastBar
           visible={undoToast.visible}
@@ -718,11 +771,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   cafeBannerWrap: {
+    flex: 1,
+    minHeight: 112,
     paddingHorizontal: 14,
-    marginBottom: 4,
+    paddingBottom: 6,
+  },
+  chatSectionHalf: {
+    flex: 1,
   },
   chipsContainer: {
-    paddingVertical: 6,
+    paddingVertical: 4,
   },
   chipsScrollContent: {
     paddingHorizontal: 14,

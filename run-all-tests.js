@@ -13055,4 +13055,30 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 240 Passed: Circle-OBB 45°, Stadium Concrete Tier Colliders, Pagoda 12 Monk Stations & LoL Target Projection/Anti-Spin QĐ 309 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 240 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (240/240)!');
+// ---------------------------------------------------------------------------
+// Test 241: QĐ 310 — Hide Bug Icon, 50/50 Cozy 2D Cafe Rebuild & 4-Way Data Sync
+// ---------------------------------------------------------------------------
+{
+  const shellSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'WebglTpsBannerShell.tsx'), 'utf8');
+  const prefSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'store', 'preferencesStore.ts'), 'utf8');
+  const settingsSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'SettingsView.tsx'), 'utf8');
+  const chatViewSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'ChatView.tsx'), 'utf8');
+  const cafeBannerSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'CafeChatBannerWebView.tsx'), 'utf8');
+  const cafeArtSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cafe', 'cafeInteriorArt.ts'), 'utf8');
+  const hubSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PixelHubDashboard.tsx'), 'utf8');
+  const chatUtilsSrc241 = fs.readFileSync(path.join(__dirname, 'src', 'utils', 'chatUtils.ts'), 'utf8');
+
+  assert.ok(shellSrc241.includes('SHOW_PHYSICS_DEBUG_BUTTON = false'), 'WebglTpsBannerShell must turn off Bug debug icon via SHOW_PHYSICS_DEBUG_BUTTON = false');
+  assert.ok(shellSrc241.includes('usePreferencesStore') && shellSrc241.includes('soundEnabled'), 'WebglTpsBannerShell must sync global soundEnabled from preferencesStore');
+  assert.ok(prefSrc241.includes('isMoneyMasked') && prefSrc241.includes('soundEnabled') && prefSrc241.includes('setMoneyMasked') && prefSrc241.includes('setSoundEnabled'), 'preferencesStore must manage reactive isMoneyMasked & soundEnabled');
+  assert.ok(settingsSrc241.includes('Âm thanh & Hiệu ứng') && settingsSrc241.includes('usePreferencesStore'), 'SettingsView must expose global sound toggle synced via usePreferencesStore');
+  assert.ok(chatViewSrc241.includes('chatSectionHalf') && chatViewSrc241.includes('bannerFlexAnim') && chatViewSrc241.includes('keyboardCollapsed={keyboardOpen}') && chatViewSrc241.includes('addGameTickets(1)'), 'ChatView must split 50/50 with keyboard collapse and reward tickets to Khám phá');
+  assert.ok(cafeBannerSrc241.includes('sceneBoxHalfFill') && cafeBannerSrc241.includes('!keyboardCollapsed && isAtCenterTable') && cafeBannerSrc241.includes('isMoneyMasked'), 'CafeChatBannerWebView must fill 50/50 split, show table bubbles, and mask VND amounts when isMoneyMasked is true');
+  assert.ok(cafeArtSrc241.includes('Edison') && cafeArtSrc241.includes('dropPhase'), 'cafeInteriorArt must include upgraded Edison lighting, sky rays/stars, and dripping phin animation');
+  assert.ok(hubSrc241.includes('usePreferencesStore') && hubSrc241.includes('tokens.surfaceAlt'), 'PixelHubDashboard must sync preferencesStore and full Theme tokens');
+  assert.ok(chatUtilsSrc241.includes('maskOrFormatVND') && chatUtilsSrc241.includes('context.isMasked'), 'generateLocalCoachResponse must mask VND outputs when context.isMasked is true');
+
+  console.log('✅ Test 241 Passed: Hide 3D Bug Icon, 50/50 Cozy 2D Cafe Rebuild & 4-Way Data Sync QĐ 310 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 241 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (241/241)!');

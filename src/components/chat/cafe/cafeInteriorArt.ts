@@ -98,12 +98,24 @@ function drawCafeBg(x, WORLD_W, WORLD_H, tod) {
   }
   R(x, 0, 19, WORLD_W, 2, INK);
 
-  // 2. TƯỜNG VỮA KEM ẤM + LAMBRIS GỖ (y: 21..94)
-  R(x, 0, 21, WORLD_W, 57, '#F6E8CC');
+  // 2. TƯỜNG VỮA KEM ẤM + LAMBRIS GỖ + GẠCH NỔI ĐIỂM NHẤN (y: 21..94)
+  var wallTone = tod === 'night' ? '#EAD4AE' : (tod === 'sunset' ? '#F7DFBE' : '#F6E8CC');
+  R(x, 0, 21, WORLD_W, 57, wallTone);
+  R(x, 0, 21, WORLD_W, 3, 'rgba(92,56,30,0.16)'); // bóng đổ trần xuống tường
+  // Gạch bông trang trí viền trên lambris
+  for (var wx2 = 4; wx2 < WORLD_W; wx2 += 24) {
+    R(x, wx2, 74, 10, 3, 'rgba(166,110,62,0.28)');
+  }
   R(x, 0, 78, WORLD_W, 16, '#A66E3E');
   R(x, 0, 78, WORLD_W, 2, INK);
   R(x, 0, 93, WORLD_W, 2, INK);
   for (var lx = 0; lx < WORLD_W; lx += 12) R(x, lx, 80, 1, 13, '#7C4D27');
+  // 5 Dây đèn thả Edison đồng thau rủ từ trần (trên Quầy Bar, Bàn Heo AI, Thư viện, Workshop, Boutique)
+  [64, 208, 340, 474, 594].forEach(function (px) {
+    R(x, px, 20, 1, 8, INK);
+    R(x, px - 4, 27, 9, 3, INK); R(x, px - 3, 28, 7, 1, '#D97706');
+    R(x, px - 2, 30, 5, 3, INK); R(x, px - 1, 30, 3, 2, '#FEF08A');
+  });
 
   // 3. SÀN GẠCH BÔNG INDOCHINE 16x16 LIỀN MẠCH (y: 94..176)
   drawIndochineFloor(x, WORLD_W, WORLD_H);
@@ -123,8 +135,9 @@ function drawCafeBg(x, WORLD_W, WORLD_H, tod) {
   // Quầy pha chế gỗ chữ L + Máy Espresso + Dãy 4 Phin Cà Phê Nhôm
   R(x, 6, 72, 120, 34, INK); R(x, 7, 73, 118, 8, '#E6C28B'); R(x, 7, 81, 118, 24, '#8C5832');
   for (var wx = 18; wx < 120; wx += 14) R(x, wx, 82, 1, 22, '#5C381E');
-  // Máy espresso inox
+  // Máy espresso inox + đồng hồ áp suất & đèn báo ấm
   R(x, 14, 58, 20, 16, INK); R(x, 15, 59, 18, 14, '#CBD5E1'); R(x, 17, 61, 14, 4, '#334155'); R(x, 19, 67, 10, 5, '#1E293B');
+  R(x, 18, 62, 3, 2, '#38BDF8'); R(x, 26, 62, 2, 2, '#EF4444'); R(x, 21, 68, 6, 3, '#6F4E37');
   // 4 Ly cà phê phin nhôm đang nhỏ giọt trên mặt quầy
   drawPhinCup(x, 42, 66); drawPhinCup(x, 54, 66); drawPhinCup(x, 82, 66); drawPhinCup(x, 94, 66);
   // Tủ bánh ngọt nhỏ bên phải quầy
@@ -285,19 +298,38 @@ function drawCafeLiveEffects(x, t, tod) {
     R(x, fx - 2, 22, 6, 4, '#F5CA72');
   });
 
-  // 3. Ánh sáng ấm dây đèn trần & Đèn LED Cây Thông Noel nhấp nháy
+  // 3. Ánh sáng ấm dây đèn trần, tia nắng cửa sổ & Đèn LED Cây Thông Noel nhấp nháy
   x.save();
-  x.globalAlpha = (tod === 'night' ? 0.34 : 0.18) + Math.sin(t * 3) * 0.04;
+  x.globalAlpha = (tod === 'night' ? 0.38 : (tod === 'sunset' ? 0.28 : 0.16)) + Math.sin(t * 3) * 0.04;
   [64, 208, 340, 474, 594].forEach(function (lx) {
-    E(x, lx, 28, 14, 10, '#FFE08A');
+    E(x, lx, 36, 16, 12, '#FFE08A');
   });
   x.restore();
+  // Tia nắng xiên hoặc sao đêm ngoài cửa kính x:646..682
+  if (tod === 'night') {
+    [[652, 32], [671, 35], [658, 41], [675, 43]].forEach(function (st, si) {
+      if ((((t * 2 + si) | 0) % 2) === 0) R(x, st[0], st[1], 1, 1, '#FEF08A');
+    });
+  } else {
+    x.save();
+    x.globalAlpha = tod === 'sunset' ? 0.16 : 0.11;
+    for (var ray = 0; ray < 4; ray++) {
+      R(x, 646 - ray * 6, 48 + ray * 10, 26, 8, tod === 'sunset' ? '#FDBA74' : '#FEF9C3');
+    }
+    x.restore();
+  }
   [[624, 56], [630, 64], [620, 72], [632, 78], [626, 84]].forEach(function (pt, i) {
     var on = (((t * 2.5 + i) | 0) % 2) === 0;
     R(x, pt[0], pt[1], 2, 2, on ? ['#EF4444', '#FACC15', '#38BDF8', '#EC4899', '#FEF08A'][i] : '#166534');
   });
 
-  // 4. Khói cà phê phin bốc lên từ quầy Bar, Bàn Heo AI, Workshop & Bàn tiền cảnh
+  // 4. Giọt cà phê phin nhỏ động & Khói cà phê phin bốc lên từ quầy Bar, Bàn Heo AI, Workshop & Bàn tiền cảnh
+  [[44, 68], [84, 68], [200, 106], [216, 106]].forEach(function (dp, di) {
+    var dropPhase = (t * 1.4 + di * 0.35) % 1;
+    if (dropPhase < 0.45) {
+      R(x, dp[0], dp[1] + Math.round(dropPhase * 4), 1, 1, '#3E2723');
+    }
+  });
   [[44, 65], [84, 65], [200, 103], [216, 103], [440, 99], [470, 99], [145, 145], [364, 142]].forEach(function (pt) {
     for (var i = 0; i < 2; i++) {
       var p = ((t * 0.8 + i * 0.5) % 1);

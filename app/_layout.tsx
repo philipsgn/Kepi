@@ -17,6 +17,7 @@ import { useTransactionStore } from '../src/store/transactionStore';
 import { useGamificationStore } from '../src/store/gamificationStore';
 import { useCategoryStore } from '../src/store/categoryStore';
 import { useWaitBasketStore } from '../src/store/waitBasketStore';
+import { usePreferencesStore } from '../src/store/preferencesStore';
 import { ThemeProvider } from '../src/theme';
 import { PWAInstallBanner } from '../src/components/PWAInstallBanner';
 
@@ -43,6 +44,7 @@ export default function RootLayout() {
         useGamificationStore.getState().loadGamificationState(),
         useCategoryStore.getState().initializeCategories(),
         useWaitBasketStore.getState().loadItems(uid),
+        usePreferencesStore.getState().loadPreferences(),
       ]).catch(() => {});
     });
     // Quyết định 195: Triệt tiêu viền focus xanh mặc định của trình duyệt Web quanh TextInput/textarea

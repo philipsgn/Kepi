@@ -25,6 +25,7 @@ import {
 import { useGamificationStore } from '../../store/gamificationStore';
 import { useAuthStore } from '../../store/authStore';
 import { useTransactionStore } from '../../store/transactionStore';
+import { usePreferencesStore } from '../../store/preferencesStore';
 import { useTheme } from '../../theme/ThemeContext';
 import {
   PixelIconBowl,
@@ -106,6 +107,7 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
   } = useGamificationStore();
   const { profile } = useAuthStore();
   const { transactions } = useTransactionStore();
+  const soundEnabled = usePreferencesStore((s) => s.soundEnabled);
   const { tokens, mode } = useTheme();
   const isPink = mode === 'pink';
   const [feedToast, setFeedToast] = useState<string | null>(null);
@@ -221,8 +223,8 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
 
         <View style={styles.bannerRow}>
           <PixelPigAvatar size={34} mood={pigHunger >= 60 ? 'happy' : 'idle'} />
-          <Text style={[styles.greetText, { color: tokens.text }]} numberOfLines={1}>
-            Chào {profile?.full_name || 'Bạn'}! Khám phá hôm nay cùng heo
+          <Text style={[styles.greetText, { color: tokens.textSub }]} numberOfLines={1}>
+            Chào {profile?.full_name || 'Bạn'}! Khám phá hôm nay cùng heo{!soundEnabled ? ' · Tắt tiếng' : ''}
           </Text>
         </View>
 
@@ -230,7 +232,7 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
           <View style={[styles.metricChip, { backgroundColor: tokens.surface, borderColor: tokens.border, shadowColor: tokens.shadowColor }]}>
             <Ticket size={18} color="#D97706" strokeWidth={2.0} />
             <View style={styles.chipTextCol}>
-              <Text style={styles.chipLabel}>Vé</Text>
+              <Text style={[styles.chipLabel, { color: tokens.textMuted }]}>Vé</Text>
               <Text style={[styles.chipValue, { color: tokens.text }]}>{gameTickets} vé</Text>
             </View>
           </View>
@@ -238,7 +240,7 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
           <View style={[styles.metricChip, { backgroundColor: tokens.surface, borderColor: tokens.border, shadowColor: tokens.shadowColor }]}>
             <Wheat size={18} color="#D97706" strokeWidth={2.0} />
             <View style={styles.chipTextCol}>
-              <Text style={styles.chipLabel}>Cám</Text>
+              <Text style={[styles.chipLabel, { color: tokens.textMuted }]}>Cám</Text>
               <Text style={[styles.chipValue, { color: tokens.text }]}>{pigFood} cám</Text>
             </View>
           </View>
@@ -252,7 +254,7 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
           {CONNECT_CARDS.map((card) => (
             <TouchableOpacity
               key={card.id}
-              style={[styles.connectTile, { backgroundColor: isPink ? '#FFF5F8' : '#F6EEDC', borderColor: tokens.border }]}
+              style={[styles.connectTile, { backgroundColor: tokens.surfaceAlt, borderColor: tokens.border }]}
               activeOpacity={0.85}
               onPress={() => handlePressCard(card.id)}
             >
@@ -260,9 +262,9 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
                 {card.icon}
               </View>
               <View style={styles.tileTextCol}>
-                <Text style={styles.tileTitle} numberOfLines={1}>{card.shortTitle}</Text>
+                <Text style={[styles.tileTitle, { color: tokens.text }]} numberOfLines={1}>{card.shortTitle}</Text>
                 {card.statusText ? (
-                  <Text style={styles.tileSub} numberOfLines={1}>{card.statusText}</Text>
+                  <Text style={[styles.tileSub, { color: tokens.textSub }]} numberOfLines={1}>{card.statusText}</Text>
                 ) : null}
               </View>
             </TouchableOpacity>
@@ -277,15 +279,15 @@ export const PixelHubDashboard: React.FC<PixelHubDashboardProps> = ({
           {GAME_CARDS.map((card) => (
             <TouchableOpacity
               key={card.id}
-              style={[styles.gameTile, { backgroundColor: isPink ? '#FFF5F8' : '#F6EEDC', borderColor: tokens.border }]}
+              style={[styles.gameTile, { backgroundColor: tokens.surfaceAlt, borderColor: tokens.border }]}
               activeOpacity={0.85}
               onPress={() => handlePressCard(card.id)}
             >
               <View style={[styles.gameIconBox, { backgroundColor: card.accentBg, borderColor: tokens.border }]}>
                 {card.icon}
               </View>
-              <Text style={styles.gameTileTitle} numberOfLines={1}>{card.shortTitle}</Text>
-              <View style={[styles.gameStatPill, { borderColor: tokens.border }]}>
+              <Text style={[styles.gameTileTitle, { color: tokens.text }]} numberOfLines={1}>{card.shortTitle}</Text>
+              <View style={[styles.gameStatPill, { backgroundColor: tokens.surface, borderColor: tokens.border }]}>
                 <Text style={styles.gameStatText} numberOfLines={1}>{card.statusText}</Text>
               </View>
             </TouchableOpacity>

@@ -11,6 +11,8 @@ import { WebView } from 'react-native-webview';
 import * as Haptics from 'expo-haptics';
 import { useBudgetStore } from '../../store/budgetStore';
 import { useGamificationStore } from '../../store/gamificationStore';
+import { usePreferencesStore } from '../../store/preferencesStore';
+import { useTheme } from '../../theme/ThemeContext';
 import { formatVND } from '../../utils/currency';
 import { buildOpenRoomEngineScript } from '../pixel/pixelOpenRoomEngine';
 import { buildCafeInteriorArtScript } from './cafe/cafeInteriorArt';
@@ -23,6 +25,7 @@ interface CafeChatBannerWebViewProps {
   isThinking?: boolean;
   active?: boolean;
   compactBanner?: boolean;
+  keyboardCollapsed?: boolean;
   onExitToHub?: () => void;
   onEnter3dCafe?: () => void;
 }
@@ -42,14 +45,19 @@ export const CafeChatBannerWebView: React.FC<CafeChatBannerWebViewProps> = ({
   isThinking = false,
   active = true,
   compactBanner = false,
+  keyboardCollapsed = false,
   onExitToHub,
   onEnter3dCafe,
 }) => {
   const webViewRef = useRef<any>(null);
   const iframeRef = useRef<any>(null);
 
+  const { tokens, mode } = useTheme();
+  const isPink = mode === 'pink';
+  const isMoneyMasked = usePreferencesStore((s) => s.isMoneyMasked);
   const { todayBudget, todaySpent } = useBudgetStore();
   const { streakDays } = useGamificationStore();
+  const fmtMoney = (v: number) => (isMoneyMasked ? '••••' : formatVND(v));
   const [roomToast, setRoomToast] = useState<string | null>(null);
   const [isAtCenterTable, setIsAtCenterTable] = useState<boolean>(true);
   const roomToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -206,7 +214,7 @@ export const CafeChatBannerWebView: React.FC<CafeChatBannerWebViewProps> = ({
             standY: 120,
             standFace: -1,
             actionType: 'sip_coffee',
-            bubbleText: `Quầy bar cà phê phin · Barista đang pha · Đã chi ${formatVND(todaySpent || 0)}`,
+            bubbleText: `Quầy bar cà phê phin · Barista đang pha · Đã chi ${fmtMoney(todaySpent || 0)}`,
           },
           {
             id: 'ai_table',
@@ -218,7 +226,7 @@ export const CafeChatBannerWebView: React.FC<CafeChatBannerWebViewProps> = ({
             standY: 124,
             standFace: 1,
             actionType: 'jump_joy',
-            bubbleText: `Còn lại hôm nay: ${formatVND(remainingToday)} · Chuỗi ${streakDays || 0} ngày!`,
+            bubbleText: `Còn lại hôm nay: ${fmtMoney(remainingToday)} · Chuỗi ${streakDays || 0} ngày!`,
           },
           {
             id: 'reading_nook',
@@ -230,7 +238,7 @@ export const CafeChatBannerWebView: React.FC<CafeChatBannerWebViewProps> = ({
             standY: 136,
             standFace: 1,
             actionType: 'check_ledger',
-            bubbleText: `Thư viện 3 kệ sách & Sofa ấm cúng · Hạn mức ${formatVND(todayBudget || 0)}`,
+            bubbleText: `Thư viện 3 kệ sách & Sofa ấm cúng · Hạn mức ${fmtMoney(todayBudget || 0)}`,
           },
           {
             id: 'coffee_workshop',
@@ -296,7 +304,7 @@ export const CafeChatBannerWebView: React.FC<CafeChatBannerWebViewProps> = ({
           },
         ],
       }),
-    [todayBudget, todaySpent, remainingToday, streakDays]
+    [todayBudget, todaySpent, remainingToday, streakDays, isMoneyMasked]
   );
 
   const htmlContent = useMemo(
@@ -533,7 +541,17 @@ if(reduced){cbDraw(3);}else{CB.run=true;CB.last=performance.now();requestAnimati
   const memoizedSource = useMemo(() => ({ html: htmlContent }), [htmlContent]);
 
   return (
-    <View style={[styles.sceneBox, compactBanner && styles.sceneBoxCompact]}>
+    <View
+      style={[
+        styles.sceneBox,
+        compactBanner && styles.sceneBoxHalfFill,
+        keyboardCollapsed && styles.sceneBoxCompact,
+        {
+          borderColor: tokens.border,
+          shadowColor: tokens.shadowColor,
+        },
+      ]}
+    >
       {Platform.OS === 'web' ? (
         <iframe
           ref={iframeRef}
@@ -556,54 +574,84 @@ if(reduced){cbDraw(3);}else{CB.run=true;CB.last=performance.now();requestAnimati
         />
       )}
 
-      {/* BONG BÓNG THOẠI CHỈ HIỆN KHI CAMERA Ở KHU BÀN TRUNG TÂM CÙNG HEO AI (QĐ 203) */}
-      {!compactBanner && isAtCenterTable && Boolean(latestUserText) && (
+      {/* BONG BÓNG THOẠI HIỆN KHI CAMERA Ở KHU BÀN TRUNG TÂM & KHÔNG THU GỌN BÀN PHÍM (QĐ 310) */}
+      {!keyboardCollapsed && isAtCenterTable && Boolean(latestUserText) && (
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => setExpandMe((v) => !v)}
-          style={[styles.bubble, styles.bubbleMe]}
+          style={[
+            styles.bubble,
+            styles.bubbleMe,
+            {
+              borderColor: tokens.border,
+              shadowColor: tokens.shadowColor,
+              backgroundColor: isPink ? '#FCE7F3' : '#F9B8C4',
+            },
+          ]}
         >
           {expandMe ? (
             <ScrollView style={styles.bubbleScroll} nestedScrollEnabled>
-              <Text style={styles.bubbleText}>{latestUserText}</Text>
+              <Text style={[styles.bubbleText, { color: tokens.text }]}>{latestUserText}</Text>
             </ScrollView>
           ) : (
-            <Text style={styles.bubbleText} numberOfLines={3}>
+            <Text style={[styles.bubbleText, { color: tokens.text }]} numberOfLines={2}>
               {latestUserText}
             </Text>
           )}
-          <View style={[styles.tail, styles.tailMe]} />
+          <View
+            style={[
+              styles.tail,
+              styles.tailMe,
+              {
+                borderColor: tokens.border,
+                backgroundColor: isPink ? '#FCE7F3' : '#F9B8C4',
+              },
+            ]}
+          />
         </TouchableOpacity>
       )}
 
-      {!compactBanner && isAtCenterTable && (
+      {!keyboardCollapsed && isAtCenterTable && (
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => setExpandAi((v) => !v)}
-          style={[styles.bubble, styles.bubbleAi]}
+          style={[
+            styles.bubble,
+            styles.bubbleAi,
+            {
+              borderColor: tokens.border,
+              shadowColor: tokens.shadowColor,
+            },
+          ]}
         >
           {isThinking ? (
-            <Text style={[styles.bubbleText, styles.typingDots]}>· · ·</Text>
+            <Text style={[styles.bubbleText, styles.typingDots, { color: tokens.text }]}>· · ·</Text>
           ) : expandAi ? (
             <ScrollView style={styles.bubbleScroll} nestedScrollEnabled>
-              <Text style={styles.bubbleText}>{typedAiText}</Text>
+              <Text style={[styles.bubbleText, { color: tokens.text }]}>{typedAiText}</Text>
             </ScrollView>
           ) : (
-            <Text style={styles.bubbleText} numberOfLines={3}>
+            <Text style={[styles.bubbleText, { color: tokens.text }]} numberOfLines={3}>
               {typedAiText}
             </Text>
           )}
-          <View style={[styles.tail, styles.tailAi]} />
+          <View style={[styles.tail, styles.tailAi, { borderColor: tokens.border }]} />
         </TouchableOpacity>
       )}
 
-      {compactBanner && onEnter3dCafe && (
+      {onEnter3dCafe && (
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={onEnter3dCafe}
-          style={styles.enterCafePill}
+          style={[
+            styles.enterCafePill,
+            {
+              backgroundColor: tokens.surface,
+              borderColor: tokens.border,
+            },
+          ]}
         >
-          <Text style={styles.enterCafePillText}>Vào Cafe 3D →</Text>
+          <Text style={[styles.enterCafePillText, { color: tokens.text }]}>Vào 3D →</Text>
         </TouchableOpacity>
       )}
 
@@ -634,25 +682,28 @@ const styles = StyleSheet.create({
     shadowRadius: 0,
     elevation: 3,
   },
-  sceneBoxCompact: {
+  sceneBoxHalfFill: {
+    flex: 1,
     aspectRatio: undefined,
-    height: 136,
-    borderRadius: 18,
-    borderWidth: 1.5,
-    borderColor: 'rgba(43, 33, 24, 0.14)',
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
+    borderRadius: 22,
+    borderWidth: 3,
     shadowOffset: { width: 0, height: 3 },
-    elevation: 2,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 3,
+  },
+  sceneBoxCompact: {
+    borderRadius: 18,
+    borderWidth: 2,
   },
   enterCafePill: {
     position: 'absolute',
-    right: 8,
-    bottom: 8,
-    backgroundColor: 'rgba(255, 251, 241, 0.90)',
+    right: 10,
+    bottom: 10,
+    backgroundColor: 'rgba(255, 251, 241, 0.94)',
     borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(43, 33, 24, 0.16)',
+    borderWidth: 2,
+    borderColor: '#2B2118',
     paddingHorizontal: 10,
     paddingVertical: 4,
   },

@@ -3,6 +3,7 @@ import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native
 import { WebView } from 'react-native-webview';
 import * as Haptics from 'expo-haptics';
 import { Bug, Volume2, VolumeX } from 'lucide-react-native';
+import { usePreferencesStore } from '../../store/preferencesStore';
 import { buildTps3dEngineScript } from '../pixel/pixelTps3dEngine';
 import { buildPixelWebgl3dEngineScript } from '../pixel/pixelWebgl3dEngine';
 import { buildPixelTpsBillboardsScript } from '../pixel/pixelTpsBillboards';
@@ -11,6 +12,8 @@ import { buildSaigonStreetBackdrop3dScript } from '../pixel/saigonStreetBackdrop
 import { buildPixelVenueAudioEngineScript } from '../pixel/pixelVenueAudioEngine';
 
 const SafeWebView = WebView as unknown as React.ComponentType<any>;
+// Quyết định 310: Đã ổn định di chuyển 3D (QĐ 306-309) -> Tắt nút Bug Debug khỏi UI người dùng
+const SHOW_PHYSICS_DEBUG_BUTTON = false;
 
 export type VenueAudioId = 'pho' | 'cafe' | 'market' | 'adidas' | 'pagoda' | 'cathedral' | 'stadium';
 
@@ -47,7 +50,9 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
   const iframeRef = useRef<any>(null);
   const onPayloadRef = useRef(onPayload);
   onPayloadRef.current = onPayload;
-  const [audioMuted, setAudioMuted] = useState(false);
+  const soundEnabled = usePreferencesStore((s) => s.soundEnabled);
+  const setSoundEnabled = usePreferencesStore((s) => s.setSoundEnabled);
+  const audioMuted = !soundEnabled;
   const [debugPhysics, setDebugPhysics] = useState(false);
   const [debugTelemetry, setDebugTelemetry] = useState<{
     fps: number;
@@ -76,6 +81,10 @@ export const WebglTpsBannerShell: React.FC<WebglTpsBannerShellProps> = ({
   useEffect(() => {
     dispatchCommand({ type: 'SET_ACTIVE', active });
   }, [active]);
+
+  useEffect(() => {
+    dispatchCommand({ type: 'SET_AUDIO_MUTED', muted: audioMuted });
+  }, [audioMuted]);
 
   useEffect(() => {
     if (commandPayload) dispatchCommand(commandPayload);
@@ -186,7 +195,7 @@ ${billboardsScript}
 ${navGraphScript}
 ${streetBackdropScript}
 ${venueAudioScript}
-${venueAudioId ? `window.__venueAudio = createVenueAudioEngine('${venueAudioId}');` : ''}
+${venueAudioId ? `window.__venueAudio = createVenueAudioEngine('${venueAudioId}'); window.__venueAudio.setMuted(${audioMuted ? 'true' : 'false'});` : ''}
 ${wallArtScript}
 ${sceneScript}
 ${initScript}
@@ -199,9 +208,9 @@ ${initScript}
   const memoizedSource = useMemo(() => ({ html: htmlContent }), [htmlContent]);
 
   const toggleMute = () => {
-    const next = !audioMuted;
-    setAudioMuted(next);
-    dispatchCommand({ type: 'SET_AUDIO_MUTED', muted: next });
+    const nextMuted = !audioMuted;
+    setSoundEnabled(!nextMuted);
+    dispatchCommand({ type: 'SET_AUDIO_MUTED', muted: nextMuted });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
 
@@ -213,7 +222,7 @@ ${initScript}
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
 
-  const debugButton = (
+  const debugButton = SHOW_PHYSICS_DEBUG_BUTTON ? (
     <TouchableOpacity
       style={[styles.debugPill, !venueAudioId && { right: 16 }, debugPhysics && styles.debugPillActive]}
       onPress={toggleDebug}
@@ -223,9 +232,9 @@ ${initScript}
     >
       <Bug size={16} color={debugPhysics ? '#FFFFFF' : '#2B2118'} strokeWidth={2.3} />
     </TouchableOpacity>
-  );
+  ) : null;
 
-  const debugHud = debugPhysics ? (
+  const debugHud = SHOW_PHYSICS_DEBUG_BUTTON && debugPhysics ? (
     <View style={styles.debugHud} pointerEvents="none">
       <Text style={styles.debugText}>
         {debugTelemetry

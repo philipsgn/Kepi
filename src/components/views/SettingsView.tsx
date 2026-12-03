@@ -35,6 +35,8 @@ import {
   Smartphone,
   Trash2,
   UserX,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react-native';
 import { Spacing } from '../../constants/layout';
@@ -44,6 +46,7 @@ import { useCategoryStore } from '../../store/categoryStore';
 import { useGamificationStore } from '../../store/gamificationStore';
 import { useTransactionStore } from '../../store/transactionStore';
 import { useWaitBasketStore } from '../../store/waitBasketStore';
+import { usePreferencesStore } from '../../store/preferencesStore';
 import { ThemeSettingsCard } from '../profile/ThemeSettingsCard';
 import { DataBackupCard } from '../profile/DataBackupCard';
 import { LockScreenSettingsCard } from '../profile/LockScreenSettingsCard';
@@ -96,7 +99,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
   const { user, profile, updateProfile, signOut } = useAuthStore();
   const { loadTransactions } = useTransactionStore();
 
-  const [isMasked, setIsMasked] = useState(false);
+  const isMasked = usePreferencesStore((s) => s.isMoneyMasked);
+  const setMoneyMasked = usePreferencesStore((s) => s.setMoneyMasked);
+  const soundEnabled = usePreferencesStore((s) => s.soundEnabled);
+  const setSoundEnabled = usePreferencesStore((s) => s.setSoundEnabled);
+  const loadPreferences = usePreferencesStore((s) => s.loadPreferences);
   const [isLocationPinEnabled, setIsLocationPinEnabledState] = useState(true);
   const [locationAppEnabled, setLocationAppEnabledState] = useState(true);
   const [locationGranted, setLocationGranted] = useState(false);
@@ -132,12 +139,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
   useEffect(() => {
     (async () => {
       try {
-        const savedMask = await AsyncStorage.getItem(STORAGE_KEY_MASK_MONEY);
-        if (typeof profile?.privacy_mode === 'boolean') {
-          setIsMasked(profile.privacy_mode);
-        } else if (savedMask !== null) {
-          setIsMasked(savedMask === 'true');
-        }
+        await loadPreferences();
         await refreshLocationPermissions();
       } catch (err) {
         console.warn('Failed to load settings preferences:', err);
@@ -150,15 +152,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
       }
     });
     return () => sub.remove();
-  }, [refreshLocationPermissions]);
+  }, [loadPreferences, refreshLocationPermissions]);
 
-  // Handler: Toggle Mask Money
+  // Handler: Toggle Mask Money (đồng bộ 4 chiều qua PreferencesStore)
   const handleToggleMask = async (val: boolean) => {
-    setIsMasked(val);
-    try {
-      await AsyncStorage.setItem(STORAGE_KEY_MASK_MONEY, String(val));
-      await updateProfile({ privacy_mode: val });
-    } catch {}
+    await setMoneyMasked(val);
+  };
+
+  // Handler: Toggle Sound Enabled (đồng bộ 7 cảnh 3D + 2 game)
+  const handleToggleSound = async (val: boolean) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    await setSoundEnabled(val);
   };
 
   // Handler: Toggle Camera Permission (Bật/tắt thật cấp App + xin quyền OS khi bật — QĐ 198)
@@ -306,8 +310,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
                 STORAGE_KEY_MASK_MONEY,
               ]);
 
-              setIsMasked(false);
-              await updateProfile({ privacy_mode: false });
+              await usePreferencesStore.getState().resetPreferences();
               useBudgetStore.getState().resetBudgetState();
               useGamificationStore.getState().resetGamificationState();
               await useCategoryStore.getState().resetToDefaults();
@@ -485,6 +488,36 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSignOut }) => {
               <ChevronRight size={17} color={inkBorder} strokeWidth={2.4} />
             </View>
           </TouchableOpacity>
+
+          <View style={[styles.rowDivider, { backgroundColor: isPink ? 'rgba(59, 7, 19, 0.08)' : 'rgba(43, 33, 24, 0.08)' }]} />
+
+          {/* Row: Âm thanh & Hiệu ứng (đồng bộ 7 cảnh 3D & 2 Game — QĐ 310) */}
+          <View style={styles.settingRow}>
+            <View style={styles.rowLeft}>
+              <View style={styles.iconContainerFloating}>
+                {soundEnabled ? (
+                  <Volume2 size={22} color={tokens.primary} strokeWidth={2.8} />
+                ) : (
+                  <VolumeX size={22} color={textMutedColor} strokeWidth={2.8} />
+                )}
+              </View>
+              <View style={{ flex: 1, paddingRight: 8 }}>
+                <Text style={[styles.rowTitle, { color: inkBorder }]}>
+                  Âm thanh & Hiệu ứng
+                </Text>
+                <Text style={{ fontSize: 11, color: textMutedColor, fontFamily: 'Nunito', fontWeight: '600' }} numberOfLines={1}>
+                  {soundEnabled ? 'Đang bật · Đồng bộ phố 3D & Game' : 'Đang tắt tiếng toàn app'}
+                </Text>
+              </View>
+            </View>
+
+            <Switch
+              value={soundEnabled}
+              onValueChange={handleToggleSound}
+              trackColor={{ false: isPink ? '#FCE7F3' : '#E8DEC8', true: accentColor }}
+              thumbColor={soundEnabled ? (isPink ? '#FFFFFF' : '#2B2118') : '#FFFFFF'}
+            />
+          </View>
         </View>
 
         {/* ================= NHÓM 3: BẢO MẬT & QUYỀN TRUY CẬP ================= */}

@@ -122,3 +122,10 @@
   - [ ] Đua chạy bộ 6 làn trên đường Pitch đỏ cùng 5 đối thủ 3D, tap tăng tốc & xếp hạng về đích.
 - [ ] **Bảng Nhiệm Vụ Hằng Ngày (`PixelHubDashboard`):**
   - [ ] Kết hợp `Nhập chi tiêu hôm nay` + các nhiệm vụ 7 công trình để thưởng **Cám & Vé** nuôi Heo.
+
+---
+
+### 📌 ĐỢT NÂNG CẤP HIỆN TẠI (QĐ 310 — CHIA 2 CHẶNG):
+- [/] **Đợt 1 (Đang triển khai — QĐ 310):** Tắt Icon Bug 3D (`WebglTpsBannerShell`), dựng lại Quán Cà Phê 2D Sài Gòn 16-bit bố cục 50/50 (thu gọn ~22% khi mở bàn phím), và Đồng bộ Data 4 Chiều (`Settings` ↔ `Khám phá` ↔ `Chat / Cà Phê 2D` ↔ `Game & 7 Cảnh 3D`).
+- [ ] **Đợt 2 (Kế tiếp):** Nâng cấp Design đồng bộ 100% 4 Tab chính (`Khám phá`, `Thống kê`, `Hồ sơ`, `Cài đặt`) theo chuẩn Token Kem/Hồng Neo-Brutalist Pixel + Soft-Paper.
+- [ ] **Đợt 3 (Tiếp nối Final Phase QĐ 281):** Kích hoạt Hệ thống Nhiệm Vụ Hằng Ngày & Đời Sống 7 Công Trình 3D (`Phở`, `Chợ`, `Adidas`, `SVĐ`, `Chùa`, `Nhà Thờ`).
