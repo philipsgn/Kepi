@@ -32,9 +32,8 @@ export const ChatInputBar: React.FC<ChatInputBarProps> = ({
   isThinking = false,
 }) => {
   const { tokens } = useTheme();
-  // Quyết định 144: Cố định 100% Neo-Brutalist Pixel Art cho Tab Giải Trí độc lập với Theme máy
   const isHeocon = true;
-  const { bottomInset, insets } = useBottomInset();
+  const { insets } = useBottomInset();
   const [inputText, setInputText] = useState('');
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
@@ -60,7 +59,6 @@ export const ChatInputBar: React.FC<ChatInputBarProps> = ({
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     onSendMessage(trimmed);
     setInputText('');
-    Keyboard.dismiss();
   };
 
   const hasText = inputText.trim().length > 0;
@@ -72,17 +70,11 @@ export const ChatInputBar: React.FC<ChatInputBarProps> = ({
     <View
       style={[
         styles.container,
-        isHeocon
-          ? {
-              backgroundColor: '#F6EEDC',
-              borderTopWidth: 0,
-              paddingBottom: currentBottomPadding,
-            }
-          : {
-              backgroundColor: tokens.bg || tokens.surface,
-              borderTopWidth: 0,
-              paddingBottom: currentBottomPadding,
-            },
+        {
+          backgroundColor: tokens.bg || '#F6EEDC',
+          borderTopWidth: 0,
+          paddingBottom: currentBottomPadding,
+        },
       ]}
     >
       <View style={styles.inputRow}>
@@ -91,14 +83,14 @@ export const ChatInputBar: React.FC<ChatInputBarProps> = ({
           <TouchableOpacity
             style={[
               styles.attachButton,
-              isHeocon && {
-                backgroundColor: '#FFFBF1',
+              {
+                backgroundColor: tokens.surface,
                 borderWidth: 2,
-                borderColor: '#2B2118',
+                borderColor: tokens.border,
                 borderRadius: 999,
                 width: 42,
                 height: 42,
-                shadowColor: '#2B2118',
+                shadowColor: tokens.shadowColor,
                 shadowOffset: { width: 0, height: 1.5 },
                 shadowOpacity: 1,
                 shadowRadius: 0,
@@ -118,26 +110,21 @@ export const ChatInputBar: React.FC<ChatInputBarProps> = ({
         <TextInput
           style={[
             styles.textInput,
-            isHeocon
-              ? {
-                  backgroundColor: '#FFFBF1',
-                  borderColor: '#2B2118',
-                  borderWidth: 2.5,
-                  color: '#2B2118',
-                  fontFamily: 'Nunito',
-                  fontWeight: '700',
-                }
-              : {
-                  backgroundColor: tokens.surfaceAlt,
-                  borderColor: tokens.border,
-                  color: tokens.text,
-                },
+            {
+              backgroundColor: tokens.surface,
+              borderColor: tokens.border,
+              borderWidth: 2.5,
+              color: tokens.text,
+              fontFamily: 'Nunito',
+              fontWeight: '700',
+            },
           ]}
           placeholder="Nói chuyện với Heo AI"
-          placeholderTextColor={isHeocon ? '#85735E' : tokens.textMuted}
+          placeholderTextColor={tokens.textMuted}
           value={inputText}
           onChangeText={setInputText}
           multiline={false}
+          blurOnSubmit={false}
           returnKeyType="send"
           onSubmitEditing={handleSend}
           editable={!isThinking}
@@ -147,28 +134,23 @@ export const ChatInputBar: React.FC<ChatInputBarProps> = ({
         <TouchableOpacity
           style={[
             styles.actionButton,
-            isHeocon
-              ? {
-                  backgroundColor: hasText ? '#F4B93B' : '#EADFC7',
-                  borderColor: '#2B2118',
-                  borderWidth: 2.5,
-                  shadowColor: '#2B2118',
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: hasText ? 1 : 0,
-                  shadowRadius: 0,
-                  elevation: hasText ? 2 : 0,
-                }
-              : {
-                  backgroundColor: hasText ? tokens.primary : tokens.surfaceAlt,
-                  borderColor: tokens.border,
-                },
+            {
+              backgroundColor: hasText ? tokens.primary : tokens.surfaceAlt,
+              borderColor: tokens.border,
+              borderWidth: 2.5,
+              shadowColor: tokens.shadowColor,
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: hasText ? 1 : 0,
+              shadowRadius: 0,
+              elevation: hasText ? 2 : 0,
+            },
             (!hasText || isThinking) && styles.buttonDisabled,
           ]}
           onPress={handleSend}
           disabled={!hasText || isThinking}
           activeOpacity={0.8}
         >
-          <Send size={18} color="#2B2118" strokeWidth={2.2} />
+          <Send size={18} color={hasText ? tokens.textOnPrimary : tokens.text} strokeWidth={2.2} />
         </TouchableOpacity>
       </View>
     </View>
@@ -177,6 +159,7 @@ export const ChatInputBar: React.FC<ChatInputBarProps> = ({
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: '#F6EEDC',
     borderTopWidth: 0,
     paddingHorizontal: 16,
     paddingTop: 8,

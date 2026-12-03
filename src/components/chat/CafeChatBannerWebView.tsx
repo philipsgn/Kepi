@@ -639,22 +639,6 @@ if(reduced){cbDraw(3);}else{CB.run=true;CB.last=performance.now();requestAnimati
         </TouchableOpacity>
       )}
 
-      {onEnter3dCafe && (
-        <TouchableOpacity
-          activeOpacity={0.85}
-          onPress={onEnter3dCafe}
-          style={[
-            styles.enterCafePill,
-            {
-              backgroundColor: tokens.surface,
-              borderColor: tokens.border,
-            },
-          ]}
-        >
-          <Text style={[styles.enterCafePillText, { color: tokens.text }]}>Vào 3D →</Text>
-        </TouchableOpacity>
-      )}
-
       {Boolean(roomToast) && (
         <View style={styles.roomActionToast} pointerEvents="none">
           <Text style={styles.roomActionToastText} numberOfLines={1}>

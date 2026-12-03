@@ -13098,4 +13098,21 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 242 Passed: StatsView, JournalView, ProfileView & Locket History Reactive Masking + Theme Tokens + Ticket Reward QĐ 311 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 242 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (242/242)!');
+// ---------------------------------------------------------------------------
+// Test 243: QĐ 312 — 1.5/3 2D Cafe Split, IG/Mess Keyboard, Remove 3D Links & 3D Tone/Tet-Noel Decor
+// ---------------------------------------------------------------------------
+{
+  const chatViewSrc243 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'ChatView.tsx'), 'utf8');
+  const inputBarSrc243 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'ChatInputBar.tsx'), 'utf8');
+  const cafeBannerSrc243 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'CafeChatBannerWebView.tsx'), 'utf8');
+  const cafeArtSrc243 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'cafe', 'cafeInteriorArt.ts'), 'utf8');
+
+  assert.ok(chatViewSrc243.includes('new Animated.Value(1.5)') && chatViewSrc243.includes('flex: 3') && chatViewSrc243.includes('keyboardDismissMode="interactive"'), 'ChatView must use 1.5:3 top/bottom split and interactive keyboardDismissMode');
+  assert.ok(!chatViewSrc243.includes('Vào Quán Cà Phê 3D') && !cafeBannerSrc243.includes('Vào 3D →'), 'ChatView & CafeChatBannerWebView must remove 3D Cafe entry links');
+  assert.ok(!inputBarSrc243.includes('Keyboard.dismiss()') && inputBarSrc243.includes('blurOnSubmit={false}'), 'ChatInputBar must keep keyboard open like IG/Messenger after sending');
+  assert.ok(cafeArtSrc243.includes('#4D2E1B') && cafeArtSrc243.includes('#364627') && cafeArtSrc243.includes('#B91C1C') && cafeArtSrc243.includes('#FACC15'), 'cafeInteriorArt must sync 3D mahogany wood, olive menu, peacock fabric & Tet/Noel accents');
+
+  console.log('✅ Test 243 Passed: 1.5/3 2D Cafe Split, IG/Mess Keyboard, No 3D Links & Mahogany/Peacock/Tet-Noel Decor QĐ 312 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 243 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (243/243)!');

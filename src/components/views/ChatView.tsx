@@ -101,7 +101,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
   const [activeSubView, setActiveSubView] = useState<SubViewType>('hub');
   const [marketReturnSubView, setMarketReturnSubView] = useState<'hub' | 'map'>('map');
   const [keyboardOpen, setKeyboardOpen] = useState(false);
-  const bannerFlexAnim = useRef(new Animated.Value(1)).current;
+  const bannerFlexAnim = useRef(new Animated.Value(1.5)).current;
   const isMoneyMasked = usePreferencesStore((s) => s.isMoneyMasked);
 
   useEffect(() => {
@@ -110,16 +110,19 @@ export const ChatView: React.FC<ChatViewProps> = ({
     const subShow = Keyboard.addListener(showEv, () => {
       setKeyboardOpen(true);
       Animated.timing(bannerFlexAnim, {
-        toValue: 0.28,
-        duration: 220,
+        toValue: 1.05,
+        duration: 200,
         useNativeDriver: false,
       }).start();
+      setTimeout(() => {
+        flatListRef.current?.scrollToEnd({ animated: true });
+      }, 120);
     });
     const subHide = Keyboard.addListener(hideEv, () => {
       setKeyboardOpen(false);
       Animated.timing(bannerFlexAnim, {
-        toValue: 1,
-        duration: 220,
+        toValue: 1.5,
+        duration: 200,
         useNativeDriver: false,
       }).start();
     });
@@ -601,27 +604,15 @@ export const ChatView: React.FC<ChatViewProps> = ({
         </TouchableOpacity>
 
         <Text style={[styles.chatTitleText, { color: tokens.text }]}>Trò chuyện</Text>
-        <TouchableOpacity
-          onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            setActiveSubView('cafe_tps');
-          }}
-          style={{ marginLeft: 'auto', paddingHorizontal: 10, paddingVertical: 5 }}
-          activeOpacity={0.78}
-        >
-          <Text style={{ fontFamily: 'Nunito', fontWeight: '800', fontSize: 12, color: tokens.textSub }}>
-            Vào Quán Cà Phê 3D →
-          </Text>
-        </TouchableOpacity>
       </View>
 
       <KeyboardAvoidingView
         style={styles.coachContainer}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={0}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? insets.top + 54 : 0}
       >
-        {/* 2. NỬA TRÊN 50/50: QUÁN CÀ PHÊ 2D (THU GỌN MƯỢT ~22% KHI MỞ BÀN PHÍM — QĐ 310) */}
-        <Animated.View style={[styles.cafeBannerWrap, { flex: bannerFlexAnim }]}>
+        {/* 2. QUÁN CÀ PHÊ 2D TỶ LỆ 1.5 / 3 TRÊN (~33% MÀN HÌNH — QĐ 312) */}
+        <Animated.View style={[styles.cafeBannerWrap, { flex: bannerFlexAnim }, keyboardOpen && styles.cafeBannerKeyboardCap]}>
           <CafeChatBannerWebView
             compactBanner
             keyboardCollapsed={keyboardOpen}
@@ -630,14 +621,10 @@ export const ChatView: React.FC<ChatViewProps> = ({
             isThinking={isThinking}
             active={activeSubView === 'chat'}
             onExitToHub={() => setActiveSubView('hub')}
-            onEnter3dCafe={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-              setActiveSubView('cafe_tps');
-            }}
           />
         </Animated.View>
 
-        {/* 3. NỬA DƯỚI 50/50: KHUNG CHAT (GỢI Ý + TIN NHẮN + THANH NHẬP) */}
+        {/* 3. KHUNG CHAT NỬA DƯỚI (~67% MÀN HÌNH, VUỐT MƯỢT CHUẨN IG/MESSENGER) */}
         <View style={styles.chatSectionHalf}>
           <View style={styles.chipsContainer}>
             <ScrollView
@@ -670,6 +657,8 @@ export const ChatView: React.FC<ChatViewProps> = ({
               ref={flatListRef}
               data={messages}
               keyExtractor={(item) => item.id}
+              keyboardDismissMode="interactive"
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.messagesContent}
               renderItem={({ item }) => {
                 if (item.sender === 'USER') {
@@ -771,13 +760,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   cafeBannerWrap: {
-    flex: 1,
+    flex: 1.5,
     minHeight: 112,
     paddingHorizontal: 14,
     paddingBottom: 6,
   },
+  cafeBannerKeyboardCap: {
+    maxHeight: 152,
+  },
   chatSectionHalf: {
-    flex: 1,
+    flex: 3,
   },
   chipsContainer: {
     paddingVertical: 4,
