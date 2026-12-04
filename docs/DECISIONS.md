@@ -2142,6 +2142,13 @@
         2. **Mượt Hàng Ghế Khán Đài (`clampStadiumWalkPos` + `stepStadiumTps`):** Nới khe đầu gối lên `±0.24m`, cầu thang vàng lên `0.96m` (Nam/Bắc) / `0.98m` (Tây/Đông) và nội suy độ cao bậc `p.y` êm `dt * 9.5` thay vì `15.0`.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
 
+- **Quyết định 321 (2026-12-04): Phẳng Hóa 100% SVĐ Về 1 Tầng `Y = 0` (Xóa Toàn Bộ Cầu Thang & Dốc Nghiêng Chống Kẹt Tuyệt Đối):**
+    - *Bối cảnh:* Người dùng yêu cầu xóa toàn bộ cầu thang & dốc nghiêng trong SVĐ để chú Heo di chuyển mượt mà trên một mặt phẳng duy nhất, loại bỏ hoàn toàn lỗi chuyển tầng `Y = 0 → 3.4 → 4.96`.
+    - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
+        1. Xóa toàn bộ `dm('wedge', ...)` (2 dốc Vomitory và 13 dốc lên khán đài) và đặt `getStadiumSurfaceY(x, z) = 0`.
+        2. Phẳng hóa `clampStadiumWalkPos`, `planStadiumRealtimePath` và `pickStadiumTarget3D` về mặt phẳng `Y = 0` duy nhất (giữ nguyên toàn bộ mỹ thuật sân cỏ, cầu thủ, ghế ngồi, cờ, bảng LED, cúp VIP).
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
 - **Quyết định 315 (2026-12-04): Nâng Cấp Toàn Hệ Sinh Thái Tab Camera Sang Tactile 3D Frosted Glass Sạch Thoáng & Đồng Bộ 2 Theme (`heocon` / `pink`):**
     - *Bối cảnh:* Tab Camera và bàn phím nhập tiền `MandCashierKeyboard` còn nhiều viền đen dày `#2B2118` (2.5–3.5px) và hộp tối (`#1C1814`, `#162231`, `#1E2836`, `rgba(14,22,32,0.88)`); ngoài ra `MandCashierKeyboard.tsx` khóa cứng `isHeocon = mode === 'heocon' || true` khiến giao diện không đổi theo Theme Hồng (`pink`), và các token kính mờ chưa nằm trong `ColorTokens`.
     - *Giải pháp kỹ thuật:*
@@ -2186,6 +2193,13 @@
     - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
         1. Gỡ bỏ hoàn toàn các vòng lặp `sTierDefs / wSideTiers / nTierDefs` khỏi `getStadiumPhysicsData`, giữ nguyên collider từng ghế `standSeats`, 4 góc xoay 45° `bowlCorners` và ranh hở lòng chảo.
         2. Thu gọn biên kẹp `inVomShaft` / `inVomCorridor` từ `±0.96` về `±0.78` để bán kính `0.36m` không chạm thành kính Vomitory.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 321 (2026-12-04): Phẳng Hóa 100% SVĐ Về 1 Tầng `Y = 0` (Xóa Toàn Bộ Cầu Thang & Dốc Nghiêng Chống Kẹt Tuyệt Đối):**
+    - *Bối cảnh:* Người dùng yêu cầu xóa toàn bộ cầu thang & dốc nghiêng trong SVĐ để chú Heo di chuyển mượt mà trên một mặt phẳng duy nhất, loại bỏ hoàn toàn lỗi chuyển tầng `Y = 0 → 3.4 → 4.96`.
+    - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
+        1. Xóa toàn bộ `dm('wedge', ...)` (2 dốc Vomitory và 13 dốc lên khán đài) và đặt `getStadiumSurfaceY(x, z) = 0`.
+        2. Phẳng hóa `clampStadiumWalkPos`, `planStadiumRealtimePath` và `pickStadiumTarget3D` về mặt phẳng `Y = 0` duy nhất (giữ nguyên toàn bộ mỹ thuật sân cỏ, cầu thủ, ghế ngồi, cờ, bảng LED, cúp VIP).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
 
 - **Quyết định 302 (2026-12-02): Chữa Dứt Điểm Lỗi Chú Heo Đi Tới Rồi Tự Lui Lại Đi Tới (Anti-Oscillation Waypoints & Leg-Lane Snap):**
@@ -2326,6 +2340,13 @@
         3. Trong `planStadiumRealtimePath`, triệt tiêu quán tính `(p.vx, p.vz)` cũ khi đổi hướng tap `> 45°` và đi thẳng trực tiếp nếu đã ở trong/trước đúng lối đi khán đài.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
 
+- **Quyết định 321 (2026-12-04): Phẳng Hóa 100% SVĐ Về 1 Tầng `Y = 0` (Xóa Toàn Bộ Cầu Thang & Dốc Nghiêng Chống Kẹt Tuyệt Đối):**
+    - *Bối cảnh:* Người dùng yêu cầu xóa toàn bộ cầu thang & dốc nghiêng trong SVĐ để chú Heo di chuyển mượt mà trên một mặt phẳng duy nhất, loại bỏ hoàn toàn lỗi chuyển tầng `Y = 0 → 3.4 → 4.96`.
+    - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
+        1. Xóa toàn bộ `dm('wedge', ...)` (2 dốc Vomitory và 13 dốc lên khán đài) và đặt `getStadiumSurfaceY(x, z) = 0`.
+        2. Phẳng hóa `clampStadiumWalkPos`, `planStadiumRealtimePath` và `pickStadiumTarget3D` về mặt phẳng `Y = 0` duy nhất (giữ nguyên toàn bộ mỹ thuật sân cỏ, cầu thủ, ghế ngồi, cờ, bảng LED, cúp VIP).
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
 - **Quyết định 315 (2026-12-04): Nâng Cấp Toàn Hệ Sinh Thái Tab Camera Sang Tactile 3D Frosted Glass Sạch Thoáng & Đồng Bộ 2 Theme (`heocon` / `pink`):**
     - *Bối cảnh:* Tab Camera và bàn phím nhập tiền `MandCashierKeyboard` còn nhiều viền đen dày `#2B2118` (2.5–3.5px) và hộp tối (`#1C1814`, `#162231`, `#1E2836`, `rgba(14,22,32,0.88)`); ngoài ra `MandCashierKeyboard.tsx` khóa cứng `isHeocon = mode === 'heocon' || true` khiến giao diện không đổi theo Theme Hồng (`pink`), và các token kính mờ chưa nằm trong `ColorTokens`.
     - *Giải pháp kỹ thuật:*
@@ -2370,4 +2391,11 @@
     - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
         1. Gỡ bỏ hoàn toàn các vòng lặp `sTierDefs / wSideTiers / nTierDefs` khỏi `getStadiumPhysicsData`, giữ nguyên collider từng ghế `standSeats`, 4 góc xoay 45° `bowlCorners` và ranh hở lòng chảo.
         2. Thu gọn biên kẹp `inVomShaft` / `inVomCorridor` từ `±0.96` về `±0.78` để bán kính `0.36m` không chạm thành kính Vomitory.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
+- **Quyết định 321 (2026-12-04): Phẳng Hóa 100% SVĐ Về 1 Tầng `Y = 0` (Xóa Toàn Bộ Cầu Thang & Dốc Nghiêng Chống Kẹt Tuyệt Đối):**
+    - *Bối cảnh:* Người dùng yêu cầu xóa toàn bộ cầu thang & dốc nghiêng trong SVĐ để chú Heo di chuyển mượt mà trên một mặt phẳng duy nhất, loại bỏ hoàn toàn lỗi chuyển tầng `Y = 0 → 3.4 → 4.96`.
+    - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
+        1. Xóa toàn bộ `dm('wedge', ...)` (2 dốc Vomitory và 13 dốc lên khán đài) và đặt `getStadiumSurfaceY(x, z) = 0`.
+        2. Phẳng hóa `clampStadiumWalkPos`, `planStadiumRealtimePath` và `pickStadiumTarget3D` về mặt phẳng `Y = 0` duy nhất (giữ nguyên toàn bộ mỹ thuật sân cỏ, cầu thủ, ghế ngồi, cờ, bảng LED, cúp VIP).
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
