@@ -79,8 +79,8 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
       onPress={handlePress}
       style={[
         styles.polaroidFrame,
-        getTactileGlass3DStyle(tokens, 'strong', 3),
-        { backgroundColor: tokens.glassSurfaceStrong || tokens.surface || '#FFFBF1' },
+        getTactileGlass3DStyle(tokens, 'surface', 2),
+        { backgroundColor: tokens.glassSurface || '#FFFBF1' },
       ]}
     >
       <GlassBlurFill intensity={26} />
@@ -146,29 +146,26 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
 
       {/* 3. LỀ ĐÁY DÀY KIỂU ẢNH POLAROID RỬA PHIM */}
       <View style={styles.polaroidBottomBar}>
-        {/* Nhãn tem giá tiền (Price Stamp) */}
+        {/* Nhãn tem giá tiền kính mờ phân biệt Chi/Thu bằng màu sắc (bỏ dấu + / - - QĐ 316) */}
         <View
           style={[
             styles.priceStamp,
-            isIncome
-              ? { backgroundColor: tokens.success, borderWidth: 1, borderColor: tokens.glassBorder, borderBottomWidth: 2, borderBottomColor: 'rgba(45, 105, 45, 0.38)' }
-              : getTactileGlass3DStyle(tokens, 'primary', 2),
+            getTactileGlass3DStyle(tokens, 'key', 1.5),
           ]}
         >
           {renderCategoryMonochromeIcon({
             categoryId: item.category,
             isIncome,
             size: 13,
-            color: isIncome ? '#FFFBF1' : tokens.textOnPrimary,
-            strokeWidth: 2.4,
+            color: isIncome ? tokens.success : tokens.danger,
+            strokeWidth: 1.8,
           })}
           <Text
             style={[
               styles.priceStampText,
-              { color: isIncome ? '#FFFBF1' : tokens.textOnPrimary },
+              { color: isIncome ? tokens.success : tokens.danger },
             ]}
           >
-            {isIncome ? '+' : '−'}
             {maskMoney(formatVND(item.amount), isMasked)}
           </Text>
         </View>
@@ -192,12 +189,12 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
 const styles = StyleSheet.create({
   polaroidFrame: {
     width: SCREEN_WIDTH - 24,
-    borderRadius: 20,
-    paddingTop: 10,
-    paddingHorizontal: 10,
-    paddingBottom: 10,
+    borderRadius: 18,
+    paddingTop: 7,
+    paddingHorizontal: 7,
+    paddingBottom: 8,
     alignSelf: 'center',
-    marginVertical: 14,
+    marginVertical: 10,
     position: 'relative',
   },
   washiTapeWrapper: {

@@ -109,28 +109,28 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
   // Format số có dấu chấm ngăn cách hàng nghìn
   const formattedAmount = amount.toLocaleString('vi-VN');
 
-  // Đồng bộ động 2 Theme (heocon Kem & pink Hồng) chuẩn Tactile 3D Frosted Glass (QĐ 315)
+  // Đồng bộ động 2 Theme (heocon Kem & pink Hồng) chuẩn Tactile 3D Frosted Glass trong suốt (QĐ 315 & 316)
   const isHeocon = mode !== 'pink';
-  const glassSheetStyle = getTactileGlass3DStyle(tokens, 'strong', 0);
-  const glassKeyStyle = getTactileGlass3DStyle(tokens, 'key', 3);
-  const glassPrimaryStyle = getTactileGlass3DStyle(tokens, 'primary', 3);
+  const glassSheetStyle = getTactileGlass3DStyle(tokens, 'surface', 0);
+  const glassKeyStyle = getTactileGlass3DStyle(tokens, 'key', 2);
+  const glassPrimaryStyle = getTactileGlass3DStyle(tokens, 'primary', 2.5);
   const keyText = tokens.text || '#2B2118';
   const accentColor = tokens.primary || '#F4B93B';
-  const disabledSubmitBg = isHeocon ? 'rgba(226, 216, 195, 0.72)' : 'rgba(252, 231, 243, 0.78)';
+  const disabledSubmitBg = isHeocon ? 'rgba(226, 216, 195, 0.50)' : 'rgba(252, 231, 243, 0.55)';
 
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: tokens.glassSurfaceStrong || tokens.bg || '#F6EEDC',
+          backgroundColor: tokens.glassSurface || tokens.bg || '#F6EEDC',
           borderTopColor: tokens.glassHighlight,
           borderTopWidth: 1,
         },
         glassSheetStyle,
       ]}
     >
-      <GlassBlurFill intensity={30} />
+      <GlassBlurFill intensity={36} />
       {/* ================= ZONE 1: MICRO CATEGORY STRIP ================= */}
       <View style={styles.categoryStripWrapper}>
         <ScrollView

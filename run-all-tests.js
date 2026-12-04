@@ -13282,4 +13282,23 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 246 Passed: Tab Camera Tactile 3D Frosted Glass, Keypad Theme Sync & Zero Dark Boxes QĐ 315 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 246 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (246/246)!');
+// ---------------------------------------------------------------------------
+// Test 247: QĐ 316 — Borderless Flash Hidden on Capture, Save-to-Device, Icon-Only History Back, Color-Only Money & Transparent Keypad
+// ---------------------------------------------------------------------------
+{
+  const indexSrc247 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+  const momentSrc247 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'LocketMomentCard.tsx'), 'utf8');
+  const keypadSrc247 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'common', 'MandCashierKeyboard.tsx'), 'utf8');
+
+  assert.ok(indexSrc247.includes('{!capturedPhotoUri && (') && indexSrc247.includes('camInFrameFlashBtn'), 'Flash button must be borderless and hidden after photo capture');
+  assert.ok(indexSrc247.includes('handleSaveCapturedPhotoToDevice') && indexSrc247.includes('<Download'), 'Post-capture bar must include Save-to-Device Download button');
+  assert.ok(indexSrc247.includes('strokeWidth={1.75}') && indexSrc247.includes('color={tokens.textSub}'), 'Upload & Rotate icons must use thin 1.75px stroke and softer tokens.textSub');
+  assert.ok(!indexSrc247.includes('Trở lại Camera\n                  </Text>'), 'History back-to-camera pill must show icon-only without text');
+  assert.ok(!momentSrc247.includes("isIncome ? '+' : '−'"), 'LocketMomentCard must omit + and - signs and rely on color');
+  assert.ok(momentSrc247.includes('paddingTop: 7'), 'LocketMomentCard frame must use thinner padding');
+  assert.ok(keypadSrc247.includes('intensity={36}'), 'MandCashierKeyboard must use higher-blur transparent glass surface');
+
+  console.log('✅ Test 247 Passed: Borderless Flash Hidden on Capture, Save-to-Device, Icon-Only Back, Color-Only Money & Transparent Keypad QĐ 316 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 247 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (247/247)!');

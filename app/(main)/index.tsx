@@ -24,6 +24,7 @@ import { CameraView } from 'expo-camera';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
+import * as Sharing from 'expo-sharing';
 import { Image as ExpoImage } from 'expo-image';
 import {
   Mic,
@@ -38,6 +39,7 @@ import {
   ArrowUpRight,
   ArrowDownLeft,
   CreditCard,
+  Download,
   Edit3,
   Filter,
   Flame,
@@ -389,6 +391,28 @@ export default function MainAppScreen() {
   const handleStepInFrameAmount = (delta: number) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setInFrameAmount((prev) => Math.max(0, prev + delta));
+  };
+
+  const handleSaveCapturedPhotoToDevice = async () => {
+    if (!capturedPhotoUri) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    try {
+      if (Platform.OS === 'web' && typeof document !== 'undefined') {
+        const a = document.createElement('a');
+        a.href = capturedPhotoUri;
+        a.download = `kepi-moment-${Date.now()}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else if (await Sharing.isAvailableAsync()) {
+        await Sharing.shareAsync(capturedPhotoUri, {
+          mimeType: 'image/jpeg',
+          dialogTitle: 'Lưu ảnh chi tiêu',
+        });
+      }
+    } catch (err) {
+      console.warn('[Save Photo Error]', err);
+    }
   };
 
   const handleRetakeCamera = () => {
@@ -1870,20 +1894,22 @@ export default function MainAppScreen() {
                   />
                 )}
 
-                {/* NÚT FLASH KÍNH MỜ Ở GÓC TRÊN TRÁI KHUNG CAMERA */}
-                <TouchableOpacity
-                  style={[styles.camInFrameFlashBtn, getTactileGlass3DStyle(tokens, 'strong', 2)]}
-                  onPress={toggleFlash}
-                  activeOpacity={0.75}
-                  hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-                  accessibilityLabel="Bật/Tắt Flash"
-                >
-                  {flashMode === 'off' ? (
-                    <ZapOff size={20} color={tokens.text} strokeWidth={2.2} />
-                  ) : (
-                    <Zap size={20} color={tokens.primary} strokeWidth={2.6} />
-                  )}
-                </TouchableOpacity>
+                {/* NÚT FLASH KHÔNG KHUNG VIỀN (CHỈ HIỆN KHI CHƯA CHỤP ẢNH - QĐ 316) */}
+                {!capturedPhotoUri && (
+                  <TouchableOpacity
+                    style={styles.camInFrameFlashBtn}
+                    onPress={toggleFlash}
+                    activeOpacity={0.7}
+                    hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                    accessibilityLabel="Bật/Tắt Flash"
+                  >
+                    {flashMode === 'off' ? (
+                      <ZapOff size={20} color="#FFFBF1" strokeWidth={1.8} />
+                    ) : (
+                      <Zap size={20} color={tokens.primary} strokeWidth={2.2} />
+                    )}
+                  </TouchableOpacity>
+                )}
 
                 {/* CHÚ HEO PIXEL NGỦ GÓC TRÊN PHẢI KHUNG HÌNH (0 REC, 0 VIỀN VUÔNG) */}
                 <ViewfinderCornerMascot
@@ -2091,7 +2117,7 @@ export default function MainAppScreen() {
                         hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                         accessibilityLabel="Chọn ảnh từ thư viện"
                       >
-                        <ImagePlus size={24} color={tokens.text || '#2B2118'} strokeWidth={2.6} />
+                        <ImagePlus size={22} color={tokens.textSub} strokeWidth={1.75} />
                       </TouchableOpacity>
 
                       <ShutterButton
@@ -2108,28 +2134,37 @@ export default function MainAppScreen() {
                         hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                         accessibilityLabel="Lật camera"
                       >
-                        <RotateCcw size={24} color={tokens.text || '#2B2118'} strokeWidth={2.6} />
+                        <RotateCcw size={22} color={tokens.textSub} strokeWidth={1.75} />
                       </TouchableOpacity>
                     </View>
                   ) : (
-                    /* SAU KHI CHỤP: 2 NÚT BO TRÒN TACTILE 3D GLASS [ ↺ ] VÀ [ ✓ ] */
+                    /* SAU KHI CHỤP: [ ↺ ] CHỤP LẠI, [ ✓ ] LƯU VÍ & [ ↓ ] LƯU ẢNH VỀ MÁY (QĐ 316) */
                     <View style={styles.camReviewTwoButtonsRow}>
                       <TouchableOpacity
-                        style={[styles.camReviewBtnRetakeRound, getTactileGlass3DStyle(tokens, 'key', 3)]}
+                        style={[styles.camReviewBtnRetakeRound, getTactileGlass3DStyle(tokens, 'key', 2.5)]}
                         onPress={handleRetakeCamera}
                         activeOpacity={0.85}
                         accessibilityLabel="Chụp lại"
                       >
-                        <RotateCcw size={25} color={tokens.text} strokeWidth={2.6} />
+                        <RotateCcw size={23} color={tokens.textSub} strokeWidth={1.9} />
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        style={[styles.camReviewBtnSaveRound, getTactileGlass3DStyle(tokens, 'primary', 3.5)]}
+                        style={[styles.camReviewBtnSaveRound, getTactileGlass3DStyle(tokens, 'primary', 3)]}
                         onPress={() => handleSaveInFramePhoto()}
                         activeOpacity={0.85}
                         accessibilityLabel="Lưu vào ví"
                       >
-                        <Check size={31} color={tokens.textOnPrimary} strokeWidth={3.2} />
+                        <Check size={30} color={tokens.textOnPrimary} strokeWidth={3} />
+                      </TouchableOpacity>
+
+                      <TouchableOpacity
+                        style={[styles.camReviewBtnRetakeRound, getTactileGlass3DStyle(tokens, 'key', 2.5)]}
+                        onPress={handleSaveCapturedPhotoToDevice}
+                        activeOpacity={0.85}
+                        accessibilityLabel="Lưu ảnh về máy"
+                      >
+                        <Download size={22} color={tokens.textSub} strokeWidth={1.9} />
                       </TouchableOpacity>
                     </View>
                   )}
@@ -2156,11 +2191,9 @@ export default function MainAppScreen() {
                   style={[styles.backToCameraPill, getTactileGlass3DStyle(tokens, 'key', 2)]}
                   onPress={scrollToCamera}
                   activeOpacity={0.8}
+                  accessibilityLabel="Trở lại Camera"
                 >
-                  <ChevronDown size={14} color={tokens.text} strokeWidth={2.6} />
-                  <Text style={[styles.backToCameraText, { color: tokens.text }]}>
-                    Trở lại Camera
-                  </Text>
+                  <ChevronUp size={18} color={tokens.textSub} strokeWidth={2} />
                 </TouchableOpacity>
 
                 {/* KHUNG ẢNH POLAROID CĂN GIỮA TOÀN MÀN HÌNH */}
@@ -2189,11 +2222,9 @@ export default function MainAppScreen() {
                   style={[styles.backToCameraPill, getTactileGlass3DStyle(tokens, 'key', 2)]}
                   onPress={scrollToCamera}
                   activeOpacity={0.8}
+                  accessibilityLabel="Trở lại Camera"
                 >
-                  <ChevronDown size={14} color={tokens.text} strokeWidth={2.6} />
-                  <Text style={[styles.backToCameraText, { color: tokens.text }]}>
-                    Trở lại Camera
-                  </Text>
+                  <ChevronUp size={18} color={tokens.textSub} strokeWidth={2} />
                 </TouchableOpacity>
 
                 <View style={styles.emptyGridContainer}>
@@ -2362,11 +2393,11 @@ export default function MainAppScreen() {
           <View
             style={[
               styles.camKeyboardModalContent,
-              getTactileGlass3DStyle(tokens, 'strong', 0),
+              getTactileGlass3DStyle(tokens, 'surface', 0),
               { borderBottomWidth: 0 },
             ]}
           >
-            <GlassBlurFill intensity={32} />
+            <GlassBlurFill intensity={38} />
             <View style={styles.camKeyboardDragHandleWrap}>
               <View style={[styles.camKeyboardDragHandle, { backgroundColor: tokens.glassBorder }]} />
             </View>
@@ -2554,8 +2585,9 @@ const styles = StyleSheet.create({
     top: 12,
     left: 12,
     zIndex: 20,
-    padding: 8,
-    borderRadius: 999 },
+    padding: 6,
+    backgroundColor: 'transparent',
+    borderWidth: 0 },
   camStoryDraggableContainer: {
     position: 'absolute',
     alignSelf: 'center',
@@ -3264,11 +3296,10 @@ const styles = StyleSheet.create({
     letterSpacing: 0.2 },
   backToCameraPill: {
     alignSelf: 'center',
-    flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 16,
-    paddingVertical: 7,
+    justifyContent: 'center',
+    width: 38,
+    height: 34,
     borderRadius: 999,
     marginTop: 4,
     marginBottom: 6,

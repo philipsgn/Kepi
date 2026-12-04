@@ -99,9 +99,9 @@ export const heoconTokens: ColorTokens = {
   shadowColor: '#2B2118',
   shadowOpacity: 1,           // bóng CỨNG 0-blur
 
-  glassSurface: 'rgba(255, 253, 248, 0.78)',
-  glassSurfaceStrong: 'rgba(255, 252, 244, 0.90)',
-  glassKeySurface: 'rgba(255, 255, 255, 0.78)',
+  glassSurface: 'rgba(255, 253, 248, 0.62)',
+  glassSurfaceStrong: 'rgba(255, 252, 244, 0.72)',
+  glassKeySurface: 'rgba(255, 255, 255, 0.56)',
   glassBorder: 'rgba(43, 33, 24, 0.11)',
   glassHighlight: 'rgba(255, 255, 255, 0.85)',
   glassEdge3D: 'rgba(133, 115, 82, 0.28)',
@@ -144,9 +144,9 @@ export const pinkTokens: ColorTokens = {
   shadowColor: '#3B0713',
   shadowOpacity: 1,           // bóng CỨNG 0-blur
 
-  glassSurface: 'rgba(255, 255, 255, 0.80)',
-  glassSurfaceStrong: 'rgba(255, 247, 250, 0.92)',
-  glassKeySurface: 'rgba(255, 255, 255, 0.84)',
+  glassSurface: 'rgba(255, 255, 255, 0.64)',
+  glassSurfaceStrong: 'rgba(255, 247, 250, 0.74)',
+  glassKeySurface: 'rgba(255, 255, 255, 0.60)',
   glassBorder: 'rgba(59, 7, 19, 0.11)',
   glassHighlight: 'rgba(255, 255, 255, 0.88)',
   glassEdge3D: 'rgba(244, 63, 94, 0.22)',

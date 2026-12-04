@@ -2151,6 +2151,14 @@
         4. **Toàn màn Tab Camera, Shutter 3D & Lịch sử (`app/(main)/index.tsx`, `ShutterButton.tsx`, `LocketMomentCard.tsx`, `BankNotificationFloatingPill.tsx`, `ConfirmationPillBanner.tsx`, `VietQRDetectedCard.tsx`, `EWalletDetectedCard.tsx`, `CompactVoiceWaveSheet.tsx`):** Loại bỏ toàn bộ nền tối/viền đen dày, nâng cấp Shutter sang vòng kính 3D pha lê, giữ chú heo ngủ góc khung ngắm và đồng bộ 100% theo 2 theme.
     - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `src/components/camera/GlassCameraPrimitives.tsx`, `src/components/common/MandCashierKeyboard.tsx`, `src/components/camera/ShutterButton.tsx`, `src/components/camera/LocketMomentCard.tsx`, `src/components/camera/BankNotificationFloatingPill.tsx`, `src/components/inbox/ConfirmationPillBanner.tsx`, `src/components/camera/VietQRDetectedCard.tsx`, `src/components/camera/EWalletDetectedCard.tsx`, `src/components/camera/CompactVoiceWaveSheet.tsx`, `app/(main)/index.tsx`, `run-all-tests.js`.
 
+- **Quyết định 316 (2026-12-04): Tinh Chỉnh Độ Trong Suốt Kính Mờ, Flash Không Bo Ẩn Sau Chụp, Lưu Ảnh Về Máy & Khung Kỷ Niệm Lịch Sử (Tab Camera):**
+    - *Bối cảnh:* Người dùng phản hồi muốn nút Flash bỏ khung bo và ẩn khi đã chụp, icon Upload/Xoay cam mảnh & dịu hơn, có nút lưu ảnh về máy sau khi chụp, nút quay lại Camera ở lịch sử chỉ hiện icon, thẻ lịch sử mỏng & tươi như khung kỷ niệm (bỏ dấu `+`/`−`, chỉ dùng màu phân biệt Chi/Thu) và bàn phím tiền trong suốt hơn.
+    - *Giải pháp kỹ thuật:*
+        1. `tokens.ts`: Hạ opacity `glassSurfaceStrong` (`0.72/0.74`) & `glassKeySurface` (`0.56/0.60`) để kính trong suốt hơn.
+        2. `app/(main)/index.tsx`: Flash không khung (`!capturedPhotoUri`), icon Upload/Xoay `strokeWidth={1.75}` `tokens.textSub`, thêm `handleSaveCapturedPhotoToDevice` (`expo-sharing` / Web download), `backToCameraPill` chỉ hiện `<ChevronUp />`.
+        3. `LocketMomentCard.tsx` & `MandCashierKeyboard.tsx`: Khung Polaroid mỏng (`padding: 7`, `borderBottomWidth: 2`), bỏ `+`/`−` dùng màu `tokens.danger`/`tokens.success`, bàn phím dùng `tokens.glassSurface` + blur `36`.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `src/components/common/MandCashierKeyboard.tsx`, `run-all-tests.js`.
+
 - **Quyết định 302 (2026-12-02): Chữa Dứt Điểm Lỗi Chú Heo Đi Tới Rồi Tự Lui Lại Đi Tới (Anti-Oscillation Waypoints & Leg-Lane Snap):**
     - *Bối cảnh:* Khi chạm đi tới trên hàng ghế khán đài SVĐ hoặc các điểm nối cổng đồ thị, chú Heo có hiện tượng đi tới rồi tự động lùi lại rồi lại đi tới mới dừng.
     - *Nguyên nhân gốc rễ:*
@@ -2297,3 +2305,11 @@
         3. **Bàn phím số từ dưới lên (`MandCashierKeyboard.tsx` & `app/(main)/index.tsx`):** Gỡ bỏ ép cứng `heocon`, chuyển modal và các phím số sang Airy Frosted Glass 3D Bottom Sheet sáng thoáng.
         4. **Toàn màn Tab Camera, Shutter 3D & Lịch sử (`app/(main)/index.tsx`, `ShutterButton.tsx`, `LocketMomentCard.tsx`, `BankNotificationFloatingPill.tsx`, `ConfirmationPillBanner.tsx`, `VietQRDetectedCard.tsx`, `EWalletDetectedCard.tsx`, `CompactVoiceWaveSheet.tsx`):** Loại bỏ toàn bộ nền tối/viền đen dày, nâng cấp Shutter sang vòng kính 3D pha lê, giữ chú heo ngủ góc khung ngắm và đồng bộ 100% theo 2 theme.
     - *Tài Liệu Đồng Bộ:* `docs/STYLE_HEOCON.md`, `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `src/components/camera/GlassCameraPrimitives.tsx`, `src/components/common/MandCashierKeyboard.tsx`, `src/components/camera/ShutterButton.tsx`, `src/components/camera/LocketMomentCard.tsx`, `src/components/camera/BankNotificationFloatingPill.tsx`, `src/components/inbox/ConfirmationPillBanner.tsx`, `src/components/camera/VietQRDetectedCard.tsx`, `src/components/camera/EWalletDetectedCard.tsx`, `src/components/camera/CompactVoiceWaveSheet.tsx`, `app/(main)/index.tsx`, `run-all-tests.js`.
+
+- **Quyết định 316 (2026-12-04): Tinh Chỉnh Độ Trong Suốt Kính Mờ, Flash Không Bo Ẩn Sau Chụp, Lưu Ảnh Về Máy & Khung Kỷ Niệm Lịch Sử (Tab Camera):**
+    - *Bối cảnh:* Người dùng phản hồi muốn nút Flash bỏ khung bo và ẩn khi đã chụp, icon Upload/Xoay cam mảnh & dịu hơn, có nút lưu ảnh về máy sau khi chụp, nút quay lại Camera ở lịch sử chỉ hiện icon, thẻ lịch sử mỏng & tươi như khung kỷ niệm (bỏ dấu `+`/`−`, chỉ dùng màu phân biệt Chi/Thu) và bàn phím tiền trong suốt hơn.
+    - *Giải pháp kỹ thuật:*
+        1. `tokens.ts`: Hạ opacity `glassSurfaceStrong` (`0.72/0.74`) & `glassKeySurface` (`0.56/0.60`) để kính trong suốt hơn.
+        2. `app/(main)/index.tsx`: Flash không khung (`!capturedPhotoUri`), icon Upload/Xoay `strokeWidth={1.75}` `tokens.textSub`, thêm `handleSaveCapturedPhotoToDevice` (`expo-sharing` / Web download), `backToCameraPill` chỉ hiện `<ChevronUp />`.
+        3. `LocketMomentCard.tsx` & `MandCashierKeyboard.tsx`: Khung Polaroid mỏng (`padding: 7`, `borderBottomWidth: 2`), bỏ `+`/`−` dùng màu `tokens.danger`/`tokens.success`, bàn phím dùng `tokens.glassSurface` + blur `36`.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `src/components/common/MandCashierKeyboard.tsx`, `run-all-tests.js`.
