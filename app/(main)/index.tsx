@@ -2213,6 +2213,7 @@ export default function MainAppScreen() {
                   <LocketMomentCard
                     item={tx}
                     isMasked={isMoneyMasked}
+                    onDelete={(item) => useTransactionStore.getState().deleteTransaction(item.id)}
                   />
                 </View>
               </View>

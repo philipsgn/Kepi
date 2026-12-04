@@ -2174,6 +2174,13 @@
         2. `src/components/camera/LocketMomentCard.tsx`: Bỏ `borderWidth` trên `photoContainer` & `washiTape`, bỏ hộp card `getTactileGlass3DStyle` bọc `priceStamp` để icon + số tiền màu nằm trực tiếp gọn gàng trên thanh đáy.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `run-all-tests.js`.
 
+- **Quyết định 319 (2026-12-04): Khung Kỷ Niệm Lịch Sử Tương Tác (3D Spring + Tap-to-Flip) & Rút Gọn Thời Gian `s/m/h`:**
+    - *Bối cảnh:* Thanh đáy `LocketMomentCard` lặp chữ tên danh mục (`Ăn uống`, `Đi lại...`) khi đã có icon cạnh số tiền, chữ `"trước"` ở thời gian hơi dài, và khung ảnh cần tương tác sinh động hơn.
+    - *Giải pháp kỹ thuật:*
+        1. `LocketMomentCard.tsx`: Bỏ `photoDescText` khỏi thanh đáy; đổi `formatRelativeTime` sang `Xs`, `Xm`, `Xh`, `Xd` (bỏ `"trước"` & dấu `•`); thêm `Animated.spring` nhấn 3D (`0.975`) và chạm khung để bật/tắt **Frosted Memory Overlay** hiển thị danh mục, địa điểm (`place_name`/`location_name`), nút Lưu ảnh (`Download`) và Xóa (`Trash2`).
+        2. `app/(main)/index.tsx`: Truyền `onDelete={(tx) => deleteTransaction(tx.id)}` vào `<LocketMomentCard />`.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/components/camera/LocketMomentCard.tsx`, `app/(main)/index.tsx`, `run-all-tests.js`.
+
 - **Quyết định 302 (2026-12-02): Chữa Dứt Điểm Lỗi Chú Heo Đi Tới Rồi Tự Lui Lại Đi Tới (Anti-Oscillation Waypoints & Leg-Lane Snap):**
     - *Bối cảnh:* Khi chạm đi tới trên hàng ghế khán đài SVĐ hoặc các điểm nối cổng đồ thị, chú Heo có hiện tượng đi tới rồi tự động lùi lại rồi lại đi tới mới dừng.
     - *Nguyên nhân gốc rễ:*
@@ -2343,3 +2350,10 @@
         1. `app/(main)/index.tsx`: Thay `camStepBtn` (`[-]`/`[+]`) trong `camBelowAmountRow` bằng 2 `TouchableOpacity` tàng hình `flex: 1, height: 44` ở hai bên trái/phải và `paddingHorizontal: 18` quanh `camAmountDisplayFlat`.
         2. `src/components/camera/LocketMomentCard.tsx`: Bỏ `borderWidth` trên `photoContainer` & `washiTape`, bỏ hộp card `getTactileGlass3DStyle` bọc `priceStamp` để icon + số tiền màu nằm trực tiếp gọn gàng trên thanh đáy.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `run-all-tests.js`.
+
+- **Quyết định 319 (2026-12-04): Khung Kỷ Niệm Lịch Sử Tương Tác (3D Spring + Tap-to-Flip) & Rút Gọn Thời Gian `s/m/h`:**
+    - *Bối cảnh:* Thanh đáy `LocketMomentCard` lặp chữ tên danh mục (`Ăn uống`, `Đi lại...`) khi đã có icon cạnh số tiền, chữ `"trước"` ở thời gian hơi dài, và khung ảnh cần tương tác sinh động hơn.
+    - *Giải pháp kỹ thuật:*
+        1. `LocketMomentCard.tsx`: Bỏ `photoDescText` khỏi thanh đáy; đổi `formatRelativeTime` sang `Xs`, `Xm`, `Xh`, `Xd` (bỏ `"trước"` & dấu `•`); thêm `Animated.spring` nhấn 3D (`0.975`) và chạm khung để bật/tắt **Frosted Memory Overlay** hiển thị danh mục, địa điểm (`place_name`/`location_name`), nút Lưu ảnh (`Download`) và Xóa (`Trash2`).
+        2. `app/(main)/index.tsx`: Truyền `onDelete={(tx) => deleteTransaction(tx.id)}` vào `<LocketMomentCard />`.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/components/camera/LocketMomentCard.tsx`, `app/(main)/index.tsx`, `run-all-tests.js`.

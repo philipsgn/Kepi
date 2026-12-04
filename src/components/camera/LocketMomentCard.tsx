@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import {
+  Animated,
   Dimensions,
+  Platform,
+  Pressable,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -8,7 +11,8 @@ import {
 } from 'react-native';
 import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
-import { ShieldCheck } from 'lucide-react-native';
+import * as Sharing from 'expo-sharing';
+import { Download, MapPin, ShieldCheck, Trash2 } from 'lucide-react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { radii, spacing } from '../../theme/tokens';
 import { GlassBlurFill, getTactileGlass3DStyle } from './GlassCameraPrimitives';
@@ -24,6 +28,7 @@ interface LocketMomentCardProps {
   item: Transaction;
   isMasked?: boolean;
   onPress?: (item: Transaction) => void;
+  onDelete?: (item: Transaction) => void;
 }
 
 /**
@@ -36,17 +41,58 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
   item,
   isMasked = false,
   onPress,
+  onDelete,
 }) => {
-  const { tokens, isDark } = useTheme();
+  const { tokens } = useTheme();
+  const [showMemoryOverlay, setShowMemoryOverlay] = useState(false);
+  const scaleAnim = useRef(new Animated.Value(1)).current;
   const hasPhoto = Boolean(item.photo_url || item.thumbnail_url);
+  const photoSourceUri = item.photo_url || item.thumbnail_url;
   const isIncome = item.type === 'INCOME';
   const isSkipped = (item as any).is_skipped || item.category === 'Cứu ví';
 
+  const handlePressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.975,
+      useNativeDriver: true,
+      speed: 28,
+      bounciness: 4,
+    }).start();
+  };
+
+  const handlePressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 22,
+      bounciness: 6,
+    }).start();
+  };
+
   const handlePress = () => {
-    if (onPress) {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      onPress(item);
-    }
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    setShowMemoryOverlay((prev) => !prev);
+    onPress?.(item);
+  };
+
+  const handleSavePhoto = async () => {
+    if (!photoSourceUri) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    try {
+      if (Platform.OS === 'web' && typeof document !== 'undefined') {
+        const a = document.createElement('a');
+        a.href = photoSourceUri;
+        a.download = `kepi-memory-${Date.now()}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else if (await Sharing.isAvailableAsync()) {
+        await Sharing.shareAsync(photoSourceUri, {
+          mimeType: 'image/jpeg',
+          dialogTitle: 'Lưu ảnh kỷ niệm',
+        });
+      }
+    } catch {}
   };
 
   const formatRelativeTime = (isoString?: string) => {
@@ -54,19 +100,18 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
     try {
       const d = new Date(isoString);
       const now = new Date();
-      const diffMs = now.getTime() - d.getTime();
-      const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+      const diffMs = Math.max(0, now.getTime() - d.getTime());
+      const diffSecs = Math.max(1, Math.floor(diffMs / 1000));
+      if (diffSecs < 60) return `${diffSecs}s`;
 
-      if (diffHours < 1) {
-        const diffMins = Math.max(1, Math.floor(diffMs / (1000 * 60)));
-        return `${diffMins}m trước`;
-      }
-      if (diffHours < 24) {
-        return `${diffHours}h trước`;
-      }
+      const diffMins = Math.floor(diffSecs / 60);
+      if (diffMins < 60) return `${diffMins}m`;
+
+      const diffHours = Math.floor(diffMins / 60);
+      if (diffHours < 24) return `${diffHours}h`;
+
       const days = Math.floor(diffHours / 24);
-      if (days === 1) return 'Hôm qua';
-      if (days < 7) return `${days}d trước`;
+      if (days < 7) return `${days}d`;
       return `${d.getDate()}/${d.getMonth() + 1}`;
     } catch {
       return '';
@@ -74,15 +119,17 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
   };
 
   return (
-    <TouchableOpacity
-      activeOpacity={0.92}
-      onPress={handlePress}
-      style={[
-        styles.polaroidFrame,
-        getTactileGlass3DStyle(tokens, 'surface', 2),
-        { backgroundColor: tokens.glassSurface || '#FFFBF1' },
-      ]}
-    >
+    <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+      <Pressable
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        onPress={handlePress}
+        style={[
+          styles.polaroidFrame,
+          getTactileGlass3DStyle(tokens, 'surface', 2),
+          { backgroundColor: tokens.glassSurface || '#FFFBF1' },
+        ]}
+      >
       <GlassBlurFill intensity={26} />
       {/* 1. MIẾNG BĂNG KEO WASHI TAPE KÍNH MỜ DÁN GÓC TRÊN */}
       <View style={styles.washiTapeWrapper} pointerEvents="none">
@@ -142,18 +189,60 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
             </Text>
           </View>
         )}
+        {/* LỚP KÍNH MỜ TƯƠNG TÁC KHI CHẠM KHUNG KỶ NIỆM (TAP-TO-FLIP MEMORY OVERLAY - QĐ 319) */}
+        {showMemoryOverlay && (
+          <View style={[styles.memoryOverlay, { backgroundColor: tokens.glassSurfaceStrong }]}>
+            <GlassBlurFill intensity={30} />
+            <Text style={[styles.memoryCategoryTitle, { color: tokens.text }]}>
+              {formatCategoryName(item.category)}
+            </Text>
+            {Boolean(item.place_name || item.location_name) && (
+              <View style={styles.memoryPlaceRow}>
+                <MapPin size={13} color={tokens.textSub} strokeWidth={2} />
+                <Text style={[styles.memoryPlaceText, { color: tokens.textSub }]} numberOfLines={2}>
+                  {item.place_name || item.location_name}
+                </Text>
+              </View>
+            )}
+            <View style={styles.memoryActionsRow}>
+              {hasPhoto && (
+                <TouchableOpacity
+                  style={[styles.memoryActionBtn, getTactileGlass3DStyle(tokens, 'key', 2)]}
+                  onPress={handleSavePhoto}
+                  activeOpacity={0.8}
+                  accessibilityLabel="Lưu ảnh"
+                >
+                  <Download size={17} color={tokens.textSub} strokeWidth={1.9} />
+                </TouchableOpacity>
+              )}
+              {onDelete && (
+                <TouchableOpacity
+                  style={[styles.memoryActionBtn, getTactileGlass3DStyle(tokens, 'key', 2)]}
+                  onPress={() => {
+                    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+                    setShowMemoryOverlay(false);
+                    onDelete(item);
+                  }}
+                  activeOpacity={0.8}
+                  accessibilityLabel="Xóa khoảnh khắc"
+                >
+                  <Trash2 size={17} color={tokens.danger} strokeWidth={1.9} />
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+        )}
       </View>
 
-      {/* 3. LỀ ĐÁY DÀY KIỂU ẢNH POLAROID RỬA PHIM */}
+      {/* 3. LỀ ĐÁY GỌN SẠCH (CHỈ ICON + SỐ TIỀN MÀU & THỜI GIAN s/m/h - QĐ 319) */}
       <View style={styles.polaroidBottomBar}>
-        {/* Nhãn số tiền phân biệt Chi/Thu bằng màu sắc (không bọc thêm hộp card - QĐ 318) */}
         <View style={styles.priceStamp}>
           {renderCategoryMonochromeIcon({
             categoryId: item.category,
             isIncome,
-            size: 13,
+            size: 14,
             color: isIncome ? tokens.success : tokens.danger,
-            strokeWidth: 1.8,
+            strokeWidth: 1.85,
           })}
           <Text
             style={[
@@ -165,19 +254,12 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
           </Text>
         </View>
 
-        {/* Tên danh mục CÓ DẤU CHUẨN (Right ngoài khung ảnh) & Thời gian */}
-        <View style={styles.photoInfoCol}>
-          <Text style={[styles.photoDescText, { color: tokens.text }]} numberOfLines={1}>
-            {formatCategoryName(item.category)}
-          </Text>
-          <View style={styles.stampDateBadge}>
-            <Text style={[styles.stampDateText, { color: tokens.textMuted }]}>
-              • {formatRelativeTime(item.created_at)}
-            </Text>
-          </View>
-        </View>
+        <Text style={[styles.stampDateText, { color: tokens.textMuted }]}>
+          {formatRelativeTime(item.created_at)}
+        </Text>
       </View>
-    </TouchableOpacity>
+      </Pressable>
+    </Animated.View>
   );
 };
 
@@ -258,9 +340,48 @@ const styles = StyleSheet.create({
   },
   stampDateText: {
     fontFamily: 'Nunito',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
-    color: '#85735E',
+    fontVariant: ['tabular-nums'],
+  },
+  memoryOverlay: {
+    ...StyleSheet.absoluteFill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 18,
+    gap: 8,
+    zIndex: 20,
+  },
+  memoryCategoryTitle: {
+    fontFamily: 'Baloo2-Bold',
+    fontSize: 18,
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  memoryPlaceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    maxWidth: '88%',
+  },
+  memoryPlaceText: {
+    fontFamily: 'Nunito',
+    fontSize: 12.5,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  memoryActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    marginTop: 6,
+  },
+  memoryActionBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   skippedTag: {
     position: 'absolute',

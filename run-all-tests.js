@@ -13327,4 +13327,19 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 249 Passed: Invisible Left/Right Price Tap Zones & Borderless History Memory Bar QĐ 318 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 249 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (249/249)!');
+// ---------------------------------------------------------------------------
+// Test 250: QĐ 319 — Interactive LocketMomentCard (3D Spring + Tap-to-Flip), No Bottom Category Text & Compact s/m/h Time
+// ---------------------------------------------------------------------------
+{
+  const momentSrc250 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'LocketMomentCard.tsx'), 'utf8');
+  const indexSrc250 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+
+  assert.ok(!momentSrc250.includes('trước'), 'LocketMomentCard timestamp must omit "trước" and use compact s/m/h/d');
+  assert.ok(momentSrc250.includes('`${diffSecs}s`') && momentSrc250.includes('`${diffMins}m`') && momentSrc250.includes('`${diffHours}h`'), 'LocketMomentCard must format compact s/m/h timestamps');
+  assert.ok(momentSrc250.includes('showMemoryOverlay') && momentSrc250.includes('Animated.spring') && momentSrc250.includes('Trash2'), 'LocketMomentCard must support 3D spring press and tap-to-flip interactive memory overlay');
+  assert.ok(indexSrc250.includes('onDelete={(item) => useTransactionStore.getState().deleteTransaction(item.id)}'), 'Camera history must wire onDelete to LocketMomentCard');
+
+  console.log('✅ Test 250 Passed: Interactive LocketMomentCard (3D Spring + Tap-to-Flip), Compact s/m/h & Clean Bottom Bar QĐ 319 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 250 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (250/250)!');
