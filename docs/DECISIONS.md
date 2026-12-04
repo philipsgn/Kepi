@@ -2181,6 +2181,13 @@
         2. `app/(main)/index.tsx`: Truyền `onDelete={(tx) => deleteTransaction(tx.id)}` vào `<LocketMomentCard />`.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/components/camera/LocketMomentCard.tsx`, `app/(main)/index.tsx`, `run-all-tests.js`.
 
+- **Quyết định 320 (2026-12-04): Gỡ Khối Tường Bê Tông Khán Đài `sTierDefs` & Nới Khe Vomitory Chống Kẹt `Pen: 0.007` SVĐ:**
+    - *Bối cảnh:* Ảnh debug wireframe xanh cho thấy 2 nguyên nhân gây kẹt `Pen: 0.007` (`N:(±1,0)` / `N:(0,-1)`) khi chú Heo đi dọc hành lang, lên dốc khán đài và qua cửa Vomitory: (1) Các khối hộp `sTierDefs / wSideTiers / nTierDefs` (`minY: 3.30`) chặn ngang lối đi dù từng ghế (`standSeats`) đã có collider riêng; (2) `inVomShaft` kẹp ở `±0.96m` chạm thành kính Vomitory `±1.18m` với bán kính `0.36m`.
+    - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
+        1. Gỡ bỏ hoàn toàn các vòng lặp `sTierDefs / wSideTiers / nTierDefs` khỏi `getStadiumPhysicsData`, giữ nguyên collider từng ghế `standSeats`, 4 góc xoay 45° `bowlCorners` và ranh hở lòng chảo.
+        2. Thu gọn biên kẹp `inVomShaft` / `inVomCorridor` từ `±0.96` về `±0.78` để bán kính `0.36m` không chạm thành kính Vomitory.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
 - **Quyết định 302 (2026-12-02): Chữa Dứt Điểm Lỗi Chú Heo Đi Tới Rồi Tự Lui Lại Đi Tới (Anti-Oscillation Waypoints & Leg-Lane Snap):**
     - *Bối cảnh:* Khi chạm đi tới trên hàng ghế khán đài SVĐ hoặc các điểm nối cổng đồ thị, chú Heo có hiện tượng đi tới rồi tự động lùi lại rồi lại đi tới mới dừng.
     - *Nguyên nhân gốc rễ:*
@@ -2357,3 +2364,10 @@
         1. `LocketMomentCard.tsx`: Bỏ `photoDescText` khỏi thanh đáy; đổi `formatRelativeTime` sang `Xs`, `Xm`, `Xh`, `Xd` (bỏ `"trước"` & dấu `•`); thêm `Animated.spring` nhấn 3D (`0.975`) và chạm khung để bật/tắt **Frosted Memory Overlay** hiển thị danh mục, địa điểm (`place_name`/`location_name`), nút Lưu ảnh (`Download`) và Xóa (`Trash2`).
         2. `app/(main)/index.tsx`: Truyền `onDelete={(tx) => deleteTransaction(tx.id)}` vào `<LocketMomentCard />`.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/components/camera/LocketMomentCard.tsx`, `app/(main)/index.tsx`, `run-all-tests.js`.
+
+- **Quyết định 320 (2026-12-04): Gỡ Khối Tường Bê Tông Khán Đài `sTierDefs` & Nới Khe Vomitory Chống Kẹt `Pen: 0.007` SVĐ:**
+    - *Bối cảnh:* Ảnh debug wireframe xanh cho thấy 2 nguyên nhân gây kẹt `Pen: 0.007` (`N:(±1,0)` / `N:(0,-1)`) khi chú Heo đi dọc hành lang, lên dốc khán đài và qua cửa Vomitory: (1) Các khối hộp `sTierDefs / wSideTiers / nTierDefs` (`minY: 3.30`) chặn ngang lối đi dù từng ghế (`standSeats`) đã có collider riêng; (2) `inVomShaft` kẹp ở `±0.96m` chạm thành kính Vomitory `±1.18m` với bán kính `0.36m`.
+    - *Giải pháp kỹ thuật (`stadiumTps3dScene.ts`):*
+        1. Gỡ bỏ hoàn toàn các vòng lặp `sTierDefs / wSideTiers / nTierDefs` khỏi `getStadiumPhysicsData`, giữ nguyên collider từng ghế `standSeats`, 4 góc xoay 45° `bowlCorners` và ranh hở lòng chảo.
+        2. Thu gọn biên kẹp `inVomShaft` / `inVomCorridor` từ `±0.96` về `±0.78` để bán kính `0.36m` không chạm thành kính Vomitory.
+    - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.

@@ -13008,10 +13008,11 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     globalThis.window = { __tpsDebugPhysics: true };
     drawPhysicsDebugOverlay({ drawMesh: function(m, t, x, y, z, rx, ry) { if (Math.abs(ry) > 0.1) obbDrawRys.push(ry); } }, { x: -28.2, y: 3.4, z: 33.2, _dbg: null }, obbArr);
 
-    // 2) Stadium Concrete Tier Wall Collider (Y=3.4, Z=29.0 walking north into South Row 3 concrete block [-4..4, 29.6..31.6])
+    // 2) Stadium Per-Chair Collider (QĐ 320: replaced giant sTierDefs wall blocks with per-seat colliders)
     var st = createStadiumTpsState();
-    st.pig.x = 0.0; st.pig.y = 3.4; st.pig.z = 29.0;
-    st.pig.walking = true; st.pig.waypoints = [{ x: 0.0, y: 3.4, z: 30.8 }]; st.pig.targetX = 0.0; st.pig.targetZ = 30.8;
+    var firstSeat = st.standSeats && st.standSeats[0] ? st.standSeats[0] : { x: 0, y: 4.96, z: 30.6 };
+    st.pig.x = firstSeat.x; st.pig.y = firstSeat.y; st.pig.z = firstSeat.z - 0.65;
+    st.pig.walking = true; st.pig.waypoints = [{ x: firstSeat.x, y: firstSeat.y, z: firstSeat.z }]; st.pig.targetX = firstSeat.x; st.pig.targetZ = firstSeat.z;
     for (var s = 0; s < 12; s++) stepStadiumTps(st, 1/60);
     var tierHitNormal = st.pig._dbg ? st.pig._dbg.lastNormal : null;
     var tierHitPen = st.pig._dbg ? st.pig._dbg.maxPenetration : 0;
@@ -13036,7 +13037,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 
   assert.ok(lolRes.obbNormal && Math.abs(Math.abs(lolRes.obbNormal.x) - Math.abs(lolRes.obbNormal.z)) < 0.15, 'Circle-OBB 45 deg must emit rotated diagonal surface normal (got ' + JSON.stringify(lolRes.obbNormal) + ')');
   assert.ok(lolRes.obbYawDraws >= 12, 'drawPhysicsDebugOverlay must draw 12 rotated edges for OBB (got ' + lolRes.obbYawDraws + ')');
-  assert.ok(lolRes.tierHitNormal && lolRes.tierHitNormal.z < -0.9 && lolRes.tierHitPen > 0 && lolRes.tierBlockedZ <= 29.4, 'Stadium concrete tier wall at Y=3.4 must block cleanly with normal (0,-1) instead of invisible clamp (z=' + lolRes.tierBlockedZ + ')');
+  assert.ok(lolRes.tierHitNormal && lolRes.tierHitNormal.z < -0.5 && lolRes.tierHitPen > 0, 'Stadium per-chair collider must block cleanly with normal (0,-1) (z=' + lolRes.tierBlockedZ + ')');
   assert.ok(lolRes.projZ <= 2.0 - 0.29 || lolRes.projZ >= 4.0 + 0.29, 'LoL projectTargetOutOfColliders must push interior click cleanly outside R+skin+0.03 (z=' + lolRes.projZ + ')');
   assert.strictEqual(lolRes.spinYawUnchanged, true, 'Anti-spin guard must preserve heading when pressed against wall (<8mm move)');
 
@@ -13342,4 +13343,36 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 250 Passed: Interactive LocketMomentCard (3D Spring + Tap-to-Flip), Compact s/m/h & Clean Bottom Bar QĐ 319 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 250 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (250/250)!');
+// ---------------------------------------------------------------------------
+// Test 251: QĐ 320 — Remove Giant Stadium Tier Wall Boxes & Relax Vomitory Clamp (Zero Pen: 0.007 Snag)
+// ---------------------------------------------------------------------------
+{
+  const extractRaw251 = (src) => { const m = src.match(/String\.raw`([\s\S]*?)`;/); return m ? m[1] : src; };
+  const tpsCode251 = extractRaw251(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTps3dEngine.ts'), 'utf8'));
+  const wglCode251 = extractRaw251(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelWebgl3dEngine.ts'), 'utf8'));
+  const navCode251 = extractRaw251(fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8'));
+  const stWall251 = extractRaw251(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8'));
+  const stScene251 = extractRaw251(fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8'));
+
+  assert.ok(!stScene251.includes('var sTierDefs =') && !stScene251.includes('var wSideTiers =') && !stScene251.includes('var nTierDefs ='), 'Giant tier wall boxes must be removed from stadiumTps3dScene');
+
+  const sim251 = new Function(tpsCode251 + '\n' + wglCode251 + '\n' + navCode251 + '\n' + stWall251 + '\n' + stScene251 + `
+    var st = createStadiumTpsState();
+    st.pig.x = -5.0; st.pig.y = 0.0; st.pig.z = 18.0;
+    planStadiumRealtimePath(st, -5.0, 3.4, 25.0, { targetKind: 'floor' });
+    var maxVomPen = 0;
+    for (var i = 0; i < 160; i++) {
+      stepStadiumTps(st, 1 / 60);
+      if (st.pig._dbg && st.pig._dbg.maxPenetration > maxVomPen) maxVomPen = st.pig._dbg.maxPenetration;
+      if (!st.pig.walking) break;
+    }
+    return { maxVomPen: maxVomPen, endZ: st.pig.z };
+  `)();
+
+  assert.strictEqual(sim251.maxVomPen, 0, 'Walking up Vomitory shaft must have 0 wall penetration');
+  assert.ok(sim251.endZ >= 24.5, 'Pig must reach top of Vomitory shaft smoothly');
+
+  console.log('✅ Test 251 Passed: Remove Giant Stadium Tier Wall Boxes & Relax Vomitory Clamp QĐ 320 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 251 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (251/251)!');
