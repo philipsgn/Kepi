@@ -17897,24 +17897,7 @@ function getStadiumTierY(x, z) {
 }
 
 function getStadiumSurfaceY(x, z, curY) {
-  var cy = curY || 0;
-  var onVomLanding = (z >= 23.8 && z <= 25.8 && ((x >= -6.4 && x <= -3.6) || (x >= 3.6 && x <= 6.4)));
-  if (onVomLanding && cy >= 1.8) return 3.4;
-  if (x >= -6.3 && x <= -3.7 && z >= 18.0 && z <= 23.8 && (cy >= 0.0 || z <= 19.2)) {
-    return Math.max(0, Math.min(1, (z - 18.0) / 5.8)) * 3.4;
-  }
-  if (x >= 3.7 && x <= 6.3 && z >= 18.0 && z <= 23.8 && (cy >= 0.0 || z <= 19.2)) {
-    return Math.max(0, Math.min(1, (z - 18.0) / 5.8)) * 3.4;
-  }
-  if (x >= -2.4 && x <= 2.4 && z >= 37.0 && z <= 44.0 && cy <= 2.1) {
-    return Math.max(0, Math.min(1, (z - 37.0) / 7.0)) * 0.8;
-  }
-  // Đang ở tầng khán đài / Sảnh Cúp VIP (cy >= 2.2) -> KHÔNG BAO GIỜ rớt về 0.0 ở kẽ X=6.4..7.0 hay góc
-  if (cy >= 2.2) return getStadiumTierY(x, z);
-  if (typeof getNavGraphSurfaceY === 'function') {
-    return getNavGraphSurfaceY(STADIUM_NAV_GRAPH, x, z, curY);
-  }
-  if (z >= 44.0) return 0.8;
+  // QĐ 321: Phẳng hóa 100% SVĐ về 1 mặt phẳng Y = 0 (0 cầu thang, 0 dốc nghiêng)
   return 0.0;
 }
 
@@ -18249,8 +18232,8 @@ function clampStadiumWalkPos(st, x, z, yArg) {
     return { x: nx, z: nz };
   }
 
-  // 1. Tầng Khán Đài 4 Mặt Liên Thông 360° & Sảnh Cúp Vàng VIP Kín Trần (Y >= 2.2)
-  if (y >= 2.2) {
+  // 1. Tầng Khán Đài 4 Mặt Liên Thông 360° & Sảnh Cúp Vàng VIP trên mặt phẳng Y = 0 (QĐ 321)
+  if ((nz >= 25.85 && (Math.abs(nx) > 6.6 || nz >= 88.0) && !(nz >= 44.0 && nz <= 60.0 && Math.abs(nx) <= 19.5)) || (nz < 25.65 && nx >= 6.8 && nx <= 16.6)) {
     // 1A. Trong Sảnh Cúp Vàng VIP (X ∈ [7.0, 16.5], Z ∈ [13.5, 25.5]) — vào ra đúng qua cửa vòm Z = 25.5, X ∈ [8.4, 14.0]
     if (nz < 25.65 || (nz < 25.92 && nx >= 8.6 && nx <= 13.8)) {
       if (nx >= 6.8 && nx <= 16.6) {
