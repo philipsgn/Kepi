@@ -17616,7 +17616,7 @@ function drawStadiumRoomWalls3D(ctx, cam, room, st) {
   }
 }
 `}},867,[]);
-__d(function(t,a,n,i,s,r,e){"use strict";Object.defineProperty(r,'__esModule',{value:!0}),r.buildStadiumTps3dSceneScript=function(){return String.raw`
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildStadiumTps3dSceneScript=function(){return String.raw`
 /* ==================== 1. ĐỒ THỊ KHÔNG GIAN SVĐ TRỐNG ĐỒNG 44M TUNNEL & GRANDSTAND (STADIUM_NAV_GRAPH) ==================== */
 var STADIUM_NAV_GRAPH = {
   zones: [
@@ -18179,11 +18179,11 @@ function getStadiumPhysicsData(st) {
     // Quầy Bar & Fan Shop hầm CĐV (thu gọn nhẹ lề vào sát tường để đi lại thoáng)
     { x1: -3.40, z1: 5.20, x2: -2.35, z2: 10.20, minY: -0.2, maxY: 1.55 },
     { x1:  2.35, z1: 5.20, x2:  3.40, z2: 10.20, minY: -0.2, maxY: 1.55 },
-    // Thành 2 dốc kính Vomitory nới rộng lọt lòng (X = ±6.18 / ±3.82, Z = 18.0..25.4)
-    { x1: -6.32, z1: 18.0, x2: -6.18, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1: -3.82, z1: 18.0, x2: -3.68, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1:  3.68, z1: 18.0, x2:  3.82, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1:  6.18, z1: 18.0, x2:  6.32, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    // Thành 2 dốc kính Vomitory nới rộng lọt lòng (X = ±6.34 / ±3.66, Z = 18.0..25.4 — hết Pen:0.007 QĐ 320)
+    { x1: -6.48, z1: 18.0, x2: -6.34, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1: -3.66, z1: 18.0, x2: -3.52, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1:  3.52, z1: 18.0, x2:  3.66, z2: 25.45, minY: 0.0, maxY: 4.35 },
+    { x1:  6.34, z1: 18.0, x2:  6.48, z2: 25.45, minY: 0.0, maxY: 4.35 },
     // Bể sục Cryo & Bàn sa bàn 2 Phòng Thay Đồ
     { x1: -9.32, z1: 29.18, x2: -7.48, z2: 30.42, minY: -0.2, maxY: 1.15 },
     { x1:  7.48, z1: 29.18, x2:  9.32, z2: 30.42, minY: -0.2, maxY: 1.15 },
@@ -18204,32 +18204,7 @@ function getStadiumPhysicsData(st) {
     { isObb: true, cx: -31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry: -Math.PI * 0.25, minY: 4.95, maxY: 8.8 },
     { isObb: true, cx:  31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry:  Math.PI * 0.25, minY: 4.95, maxY: 8.8 }
   ];
-  // Khối Bê Tông Giật Cấp 4 Khán Đài (Nam / Tây / Đông / Bắc) nới rộng lọt lòng lối đi vàng ≥ 2.44m chống kẹt rìa (QĐ 314)
-  var sTierDefs = [{ z: 35.0, topY: 3.92 }, { z: 32.8, topY: 4.44 }, { z: 30.6, topY: 4.96 }];
-  var sTierSegs = [[-21.2, -17.22], [-14.78, -6.22], [-3.78, 3.78], [6.22, 14.78], [17.22, 21.2]];
-  for (var stiP = 0; stiP < sTierDefs.length; stiP++) {
-    var td = sTierDefs[stiP];
-    for (var sgiP = 0; sgiP < sTierSegs.length; sgiP++) {
-      statics.push({ x1: sTierSegs[sgiP][0], z1: td.z - 1.0, x2: sTierSegs[sgiP][1], z2: td.z + 1.0, minY: 3.30, maxY: td.topY - 0.14 });
-    }
-  }
-  var wSideTiers = [{ off: 28.0, topY: 3.92 }, { off: 29.6, topY: 4.44 }, { off: 31.2, topY: 4.96 }];
-  var wSideSegs = [[41.0, 50.65], [53.35, 65.65], [68.35, 80.65], [83.35, 87.5]];
-  for (var wtiP = 0; wtiP < wSideTiers.length; wtiP++) {
-    var wtd = wSideTiers[wtiP];
-    for (var wsgiP = 0; wsgiP < wSideSegs.length; wsgiP++) {
-      statics.push({ x1: -wtd.off - 0.75, z1: wSideSegs[wsgiP][0], x2: -wtd.off + 0.75, z2: wSideSegs[wsgiP][1], minY: 3.30, maxY: wtd.topY - 0.14 });
-      statics.push({ x1:  wtd.off - 0.75, z1: wSideSegs[wsgiP][0], x2:  wtd.off + 0.75, z2: wSideSegs[wsgiP][1], minY: 3.30, maxY: wtd.topY - 0.14 });
-    }
-  }
-  var nTierDefs = [{ z: 90.8, topY: 3.92 }, { z: 92.4, topY: 4.44 }, { z: 94.0, topY: 4.96 }];
-  var nTierSegs = [[-24.2, -17.35], [-14.65, -1.35], [1.35, 14.65], [17.35, 24.2]];
-  for (var ntiP = 0; ntiP < nTierDefs.length; ntiP++) {
-    var ntd = nTierDefs[ntiP];
-    for (var nsgP = 0; nsgP < nTierSegs.length; nsgP++) {
-      statics.push({ x1: nTierSegs[nsgP][0], z1: ntd.z - 0.75, x2: nTierSegs[nsgP][1], z2: ntd.z + 0.75, minY: 3.30, maxY: ntd.topY - 0.14 });
-    }
-  }
+  // QĐ 320: Bỏ khối tường bê tông sTierDefs/wSideTiers/nTierDefs để Heo lên dốc & đi dọc hành lang mượt mà (giữ collider từng ghế standSeats & 4 góc OBB)
   for (var si = 0; si < statics.length; si++) boxes.push(statics[si]);
   var seats = (st && st.standSeats) ? st.standSeats : [];
   for (var ci = 0; ci < seats.length; ci++) {
