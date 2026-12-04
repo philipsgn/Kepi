@@ -299,6 +299,7 @@ export default function MainAppScreen() {
   const [showInFrameCategoryPicker, setShowInFrameCategoryPicker] = useState<boolean>(false);
   const [inFrameDescription, setInFrameDescription] = useState<string>('');
   const [isEditingStoryText, setIsEditingStoryText] = useState<boolean>(false);
+  const [isDraggingStoryText, setIsDraggingStoryText] = useState<boolean>(false);
   const storyInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   // Chữ mô tả IG Story trong suốt kéo thả tự do (Quyết định 138 & 139)
@@ -332,9 +333,12 @@ export default function MainAppScreen() {
     () =>
       PanResponder.create({
         onStartShouldSetPanResponder: () => true,
+        onStartShouldSetPanResponderCapture: () => true,
         onMoveShouldSetPanResponder: (_, gestureState) =>
           Math.abs(gestureState.dx) > 2 || Math.abs(gestureState.dy) > 2,
+        onPanResponderTerminationRequest: () => false,
         onPanResponderGrant: () => {
+          setIsDraggingStoryText(true);
           descPan.setOffset({
             x: descPanOffset.current.x,
             y: descPanOffset.current.y,
@@ -345,6 +349,7 @@ export default function MainAppScreen() {
           useNativeDriver: false,
         }),
         onPanResponderRelease: (_, gestureState) => {
+          setIsDraggingStoryText(false);
           descPan.flattenOffset();
           // Cú chạm nhẹ (Tap): mở chế độ gõ chữ
           if (Math.abs(gestureState.dx) < 6 && Math.abs(gestureState.dy) < 6) {
@@ -355,6 +360,7 @@ export default function MainAppScreen() {
           }
         },
         onPanResponderTerminate: () => {
+          setIsDraggingStoryText(false);
           descPan.flattenOffset();
         },
       }),
@@ -1692,7 +1698,7 @@ export default function MainAppScreen() {
         <View style={{ width: SCREEN_WIDTH, height: SCREEN_HEIGHT }}>
           <ScrollView
             ref={verticalHistoryScrollRef}
-            pagingEnabled={Platform.OS === 'android'}
+            pagingEnabled={true}
             decelerationRate="fast"
             snapToInterval={SCREEN_HEIGHT}
             snapToAlignment="start"
@@ -1700,8 +1706,12 @@ export default function MainAppScreen() {
             showsVerticalScrollIndicator={false}
             onScroll={handleVerticalScroll}
             scrollEventThrottle={16}
-            scrollEnabled={!showKeyboardModal && !detectedPayload && !detectedWalletPayload}
-            style={[styles.verticalScroll, { backgroundColor: isDark ? '#0E1620' : (tokens.bg || '#F6EEDC') }]}
+            scrollEnabled={!showKeyboardModal && !detectedPayload && !detectedWalletPayload && !isDraggingStoryText}
+            style={[
+              styles.verticalScroll,
+              { backgroundColor: isDark ? '#0E1620' : (tokens.bg || '#F6EEDC') },
+              Platform.OS === 'web' ? ({ scrollSnapType: 'y mandatory' } as any) : null,
+            ]}
           >
             {/* --- TOP 100vh: CAMERA TINH GỌN CHUẨN LOCKET 1:1 VUÔNG (ĐỒNG BỘ THEO TOKENS.BG) --- */}
             <View
@@ -1714,6 +1724,7 @@ export default function MainAppScreen() {
                   paddingBottom: insets.bottom + 85,
                   justifyContent: 'space-between',
                 },
+                Platform.OS === 'web' ? ({ scrollSnapAlign: 'start', scrollSnapStop: 'always' } as any) : null,
               ]}
             >
               {/* TOP HEADER CONTROLS: 2 NÚT [ CHI ] VÀ [ THU ] TACTILE 3D GLASS */}
@@ -1882,16 +1893,26 @@ export default function MainAppScreen() {
                   )}
                 </View>
 
-                {/* LỚP 2: ẢNH CHỤP TĨNH PHỦ LÊN TRÊN (SEAMLESS FREEZE-FRAME, 0 DELAY, KHÔNG CO GIẬT KHUNG) */}
+                {/* LỚP 2: ẢNH CHỤP TĨNH PHỦ LÊN TRÊN — CHẠM ĐỂ GÕ MÔ TẢ (QĐ 317) */}
                 {capturedPhotoUri && (
-                  <ExpoImage
-                    source={{ uri: capturedPhotoUri }}
+                  <Pressable
                     style={StyleSheet.absoluteFill}
-                    contentFit="cover"
-                    transition={0}
-                    priority="high"
-                    cachePolicy="memory-disk"
-                  />
+                    onPress={() => {
+                      setIsEditingStoryText(true);
+                      setTimeout(() => {
+                        storyInputRef.current?.focus();
+                      }, 60);
+                    }}
+                  >
+                    <ExpoImage
+                      source={{ uri: capturedPhotoUri }}
+                      style={StyleSheet.absoluteFill}
+                      contentFit="cover"
+                      transition={0}
+                      priority="high"
+                      cachePolicy="memory-disk"
+                    />
+                  </Pressable>
                 )}
 
                 {/* NÚT FLASH KHÔNG KHUNG VIỀN (CHỈ HIỆN KHI CHƯA CHỤP ẢNH - QĐ 316) */}
@@ -2184,6 +2205,7 @@ export default function MainAppScreen() {
                     paddingTop: insets.top + 6,
                     paddingBottom: insets.bottom + 85,
                   },
+                  Platform.OS === 'web' ? ({ scrollSnapAlign: 'start', scrollSnapStop: 'always' } as any) : null,
                 ]}
               >
                 {/* NÚT TRỞ LẠI CAMERA Ở ĐỈNH KHUNG HÌNH */}
@@ -2216,6 +2238,7 @@ export default function MainAppScreen() {
                     paddingTop: insets.top + 6,
                     paddingBottom: insets.bottom + 85,
                   },
+                  Platform.OS === 'web' ? ({ scrollSnapAlign: 'start', scrollSnapStop: 'always' } as any) : null,
                 ]}
               >
                 <TouchableOpacity

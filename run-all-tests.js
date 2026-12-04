@@ -13301,4 +13301,16 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 247 Passed: Borderless Flash Hidden on Capture, Save-to-Device, Icon-Only Back, Color-Only Money & Transparent Keypad QĐ 316 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 247 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (247/247)!');
+// ---------------------------------------------------------------------------
+// Test 248: QĐ 317 — Tap Captured Photo to Type Description, Drag Scroll Lock & 1-Screen-Per-Picture Paging
+// ---------------------------------------------------------------------------
+{
+  const indexSrc248 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+  assert.ok(indexSrc248.includes('isDraggingStoryText') && indexSrc248.includes('!isDraggingStoryText'), 'verticalHistoryScrollRef must lock scrollEnabled while dragging story text');
+  assert.ok(indexSrc248.includes('onPanResponderTerminationRequest: () => false'), 'descPanResponder must prevent parent ScrollView from stealing drag gesture');
+  assert.ok(indexSrc248.includes('pagingEnabled={true}') && indexSrc248.includes("scrollSnapType: 'y mandatory'"), 'History scroll must enforce strict 1-screen-per-picture paging on Native & Web');
+
+  console.log('✅ Test 248 Passed: Tap Captured Photo to Type, Drag Scroll Lock & 1-Screen-Per-Picture Paging QĐ 317 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 248 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (248/248)!');

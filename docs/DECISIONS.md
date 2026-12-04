@@ -2159,6 +2159,14 @@
         3. `LocketMomentCard.tsx` & `MandCashierKeyboard.tsx`: Khung Polaroid mỏng (`padding: 7`, `borderBottomWidth: 2`), bỏ `+`/`−` dùng màu `tokens.danger`/`tokens.success`, bàn phím dùng `tokens.glassSurface` + blur `36`.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `src/components/common/MandCashierKeyboard.tsx`, `run-all-tests.js`.
 
+- **Quyết định 317 (2026-12-04): Chạm Ảnh Vừa Chụp Để Gõ Mô Tả, Khóa Cuộn Dọc Khi Kéo Chữ & Phân Trang Lịch Sử 1 Màn Hình = 1 Ảnh:**
+    - *Bối cảnh:* Khi kéo chữ mô tả trên ảnh vừa chụp, `ScrollView` cha (`verticalHistoryScrollRef`) bị cuộn theo làm cả màn Camera trôi lên xuống; đồng thời cuộn lịch sử trên iOS/Web chưa khóa cứng 1 lần vuốt = 1 ảnh (`1 -> 2 -> 3`).
+    - *Giải pháp kỹ thuật (`app/(main)/index.tsx`):*
+        1. Thêm `isDraggingStoryText`, bật `onPanResponderTerminationRequest: () => false` trong `descPanResponder`, và truyền `!isDraggingStoryText` vào `scrollEnabled` của `verticalHistoryScrollRef`.
+        2. Bọc `ExpoImage` (`capturedPhotoUri`) bằng `<Pressable>` để chạm bất kỳ đâu trên ảnh vừa chụp là mở ô nhập mô tả ngay.
+        3. Bật `pagingEnabled={true}` kèm Web CSS `scrollSnapType: 'y mandatory'` trên `verticalHistoryScrollRef` và `scrollSnapAlign: 'start'`, `scrollSnapStop: 'always'` trên `cameraScreenSection` & `historySnapPage`.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `run-all-tests.js`.
+
 - **Quyết định 302 (2026-12-02): Chữa Dứt Điểm Lỗi Chú Heo Đi Tới Rồi Tự Lui Lại Đi Tới (Anti-Oscillation Waypoints & Leg-Lane Snap):**
     - *Bối cảnh:* Khi chạm đi tới trên hàng ghế khán đài SVĐ hoặc các điểm nối cổng đồ thị, chú Heo có hiện tượng đi tới rồi tự động lùi lại rồi lại đi tới mới dừng.
     - *Nguyên nhân gốc rễ:*
@@ -2313,3 +2321,11 @@
         2. `app/(main)/index.tsx`: Flash không khung (`!capturedPhotoUri`), icon Upload/Xoay `strokeWidth={1.75}` `tokens.textSub`, thêm `handleSaveCapturedPhotoToDevice` (`expo-sharing` / Web download), `backToCameraPill` chỉ hiện `<ChevronUp />`.
         3. `LocketMomentCard.tsx` & `MandCashierKeyboard.tsx`: Khung Polaroid mỏng (`padding: 7`, `borderBottomWidth: 2`), bỏ `+`/`−` dùng màu `tokens.danger`/`tokens.success`, bàn phím dùng `tokens.glassSurface` + blur `36`.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `src/theme/tokens.ts`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `src/components/common/MandCashierKeyboard.tsx`, `run-all-tests.js`.
+
+- **Quyết định 317 (2026-12-04): Chạm Ảnh Vừa Chụp Để Gõ Mô Tả, Khóa Cuộn Dọc Khi Kéo Chữ & Phân Trang Lịch Sử 1 Màn Hình = 1 Ảnh:**
+    - *Bối cảnh:* Khi kéo chữ mô tả trên ảnh vừa chụp, `ScrollView` cha (`verticalHistoryScrollRef`) bị cuộn theo làm cả màn Camera trôi lên xuống; đồng thời cuộn lịch sử trên iOS/Web chưa khóa cứng 1 lần vuốt = 1 ảnh (`1 -> 2 -> 3`).
+    - *Giải pháp kỹ thuật (`app/(main)/index.tsx`):*
+        1. Thêm `isDraggingStoryText`, bật `onPanResponderTerminationRequest: () => false` trong `descPanResponder`, và truyền `!isDraggingStoryText` vào `scrollEnabled` của `verticalHistoryScrollRef`.
+        2. Bọc `ExpoImage` (`capturedPhotoUri`) bằng `<Pressable>` để chạm bất kỳ đâu trên ảnh vừa chụp là mở ô nhập mô tả ngay.
+        3. Bật `pagingEnabled={true}` kèm Web CSS `scrollSnapType: 'y mandatory'` trên `verticalHistoryScrollRef` và `scrollSnapAlign: 'start'`, `scrollSnapStop: 'always'` trên `cameraScreenSection` & `historySnapPage`.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `run-all-tests.js`.
