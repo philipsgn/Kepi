@@ -2167,6 +2167,13 @@
         3. Bật `pagingEnabled={true}` kèm Web CSS `scrollSnapType: 'y mandatory'` trên `verticalHistoryScrollRef` và `scrollSnapAlign: 'start'`, `scrollSnapStop: 'always'` trên `cameraScreenSection` & `historySnapPage`.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `run-all-tests.js`.
 
+- **Quyết định 318 (2026-12-04): Vùng Chạm Trái/Phải Tăng Giảm Tiền Tàng Hình & Giảm Card Lồng Nhau Ở Lịch Sử:**
+    - *Bối cảnh:* Người dùng muốn bỏ 2 icon `[-]`/`[+]` trên hàng số tiền (vẫn chạm trái để giảm, chạm phải để tăng với khoảng cách an toàn quanh số tiền) và bỏ các hộp/viền card thừa lồng bên trong `LocketMomentCard`.
+    - *Giải pháp kỹ thuật:*
+        1. `app/(main)/index.tsx`: Thay `camStepBtn` (`[-]`/`[+]`) trong `camBelowAmountRow` bằng 2 `TouchableOpacity` tàng hình `flex: 1, height: 44` ở hai bên trái/phải và `paddingHorizontal: 18` quanh `camAmountDisplayFlat`.
+        2. `src/components/camera/LocketMomentCard.tsx`: Bỏ `borderWidth` trên `photoContainer` & `washiTape`, bỏ hộp card `getTactileGlass3DStyle` bọc `priceStamp` để icon + số tiền màu nằm trực tiếp gọn gàng trên thanh đáy.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `run-all-tests.js`.
+
 - **Quyết định 302 (2026-12-02): Chữa Dứt Điểm Lỗi Chú Heo Đi Tới Rồi Tự Lui Lại Đi Tới (Anti-Oscillation Waypoints & Leg-Lane Snap):**
     - *Bối cảnh:* Khi chạm đi tới trên hàng ghế khán đài SVĐ hoặc các điểm nối cổng đồ thị, chú Heo có hiện tượng đi tới rồi tự động lùi lại rồi lại đi tới mới dừng.
     - *Nguyên nhân gốc rễ:*
@@ -2329,3 +2336,10 @@
         2. Bọc `ExpoImage` (`capturedPhotoUri`) bằng `<Pressable>` để chạm bất kỳ đâu trên ảnh vừa chụp là mở ô nhập mô tả ngay.
         3. Bật `pagingEnabled={true}` kèm Web CSS `scrollSnapType: 'y mandatory'` trên `verticalHistoryScrollRef` và `scrollSnapAlign: 'start'`, `scrollSnapStop: 'always'` trên `cameraScreenSection` & `historySnapPage`.
     - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `run-all-tests.js`.
+
+- **Quyết định 318 (2026-12-04): Vùng Chạm Trái/Phải Tăng Giảm Tiền Tàng Hình & Giảm Card Lồng Nhau Ở Lịch Sử:**
+    - *Bối cảnh:* Người dùng muốn bỏ 2 icon `[-]`/`[+]` trên hàng số tiền (vẫn chạm trái để giảm, chạm phải để tăng với khoảng cách an toàn quanh số tiền) và bỏ các hộp/viền card thừa lồng bên trong `LocketMomentCard`.
+    - *Giải pháp kỹ thuật:*
+        1. `app/(main)/index.tsx`: Thay `camStepBtn` (`[-]`/`[+]`) trong `camBelowAmountRow` bằng 2 `TouchableOpacity` tàng hình `flex: 1, height: 44` ở hai bên trái/phải và `paddingHorizontal: 18` quanh `camAmountDisplayFlat`.
+        2. `src/components/camera/LocketMomentCard.tsx`: Bỏ `borderWidth` trên `photoContainer` & `washiTape`, bỏ hộp card `getTactileGlass3DStyle` bọc `priceStamp` để icon + số tiền màu nằm trực tiếp gọn gàng trên thanh đáy.
+    - *Tài Liệu Đồng Bộ:* `docs/screens/heocon/09-CAMERA.md`, `docs/DECISIONS.md`, `app/(main)/index.tsx`, `src/components/camera/LocketMomentCard.tsx`, `run-all-tests.js`.

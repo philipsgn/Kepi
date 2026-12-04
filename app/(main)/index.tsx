@@ -2038,19 +2038,14 @@ export default function MainAppScreen() {
 
               {/* CỤM ĐIỀU KHIỂN CHI TIÊU & NÚT HÀNH ĐỘNG DƯỚI KHUNG ẢNH */}
               <View style={[styles.camBelowCluster, styles.camControlsSection]}>
-                {/* HÀNG 1: BỘ ĐẾM SỐ TIỀN NỀN TRƠN [-] [SỐ TIỀN đ] [+] (BỎ CHỮ "SỐ TIỀN") */}
+                {/* HÀNG 1: VÙNG CHẠM TRÁI (GIẢM) / SỐ TIỀN GIỮA (MỞ BÀN PHÍM) / VÙNG CHẠM PHẢI (TĂNG) — QĐ 318 */}
                 <View style={styles.camBelowAmountRow}>
                   <TouchableOpacity
-                    style={[
-                      styles.camStepBtn,
-                      getTactileGlass3DStyle(tokens, 'key', 2.5),
-                    ]}
+                    style={styles.camAmountSideTapZone}
                     onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? -500000 : -5000)}
-                    activeOpacity={0.8}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  >
-                    <Minus size={18} color={tokens.text || '#2B2118'} strokeWidth={2.8} />
-                  </TouchableOpacity>
+                    activeOpacity={0.6}
+                    accessibilityLabel="Giảm số tiền"
+                  />
 
                   <TouchableOpacity
                     style={styles.camAmountDisplayFlat}
@@ -2064,16 +2059,11 @@ export default function MainAppScreen() {
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    style={[
-                      styles.camStepBtn,
-                      getTactileGlass3DStyle(tokens, 'key', 2.5),
-                    ]}
+                    style={styles.camAmountSideTapZone}
                     onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? 500000 : 5000)}
-                    activeOpacity={0.8}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  >
-                    <Plus size={18} color={tokens.text || '#2B2118'} strokeWidth={2.8} />
-                  </TouchableOpacity>
+                    activeOpacity={0.6}
+                    accessibilityLabel="Tăng số tiền"
+                  />
                 </View>
 
                 {/* HÀNG 2: DẢI TAG DANH MỤC 1 HÀNG TRƯỢT NGANG CHỮ TO */}
@@ -2932,8 +2922,12 @@ const styles = StyleSheet.create({
   camBelowAmountRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8 },
+    justifyContent: 'space-between',
+    width: '100%' },
+  camAmountSideTapZone: {
+    flex: 1,
+    height: 44,
+    backgroundColor: 'transparent' },
   camStepBtn: {
     width: 36,
     height: 36,
@@ -3006,9 +3000,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'transparent',
-    paddingVertical: 2,
-    paddingHorizontal: 10,
-    minWidth: 130 },
+    paddingVertical: 4,
+    paddingHorizontal: 18,
+    minWidth: 120 },
   camAmountNumberTextFlat: {
     fontFamily: 'Baloo2-Bold',
     fontSize: 28,

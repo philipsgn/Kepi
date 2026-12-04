@@ -86,11 +86,11 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
       <GlassBlurFill intensity={26} />
       {/* 1. MIẾNG BĂNG KEO WASHI TAPE KÍNH MỜ DÁN GÓC TRÊN */}
       <View style={styles.washiTapeWrapper} pointerEvents="none">
-        <View style={[styles.washiTape, { backgroundColor: tokens.accentSoft, borderColor: tokens.glassBorder }]} />
+        <View style={[styles.washiTape, { backgroundColor: tokens.accentSoft }]} />
       </View>
 
-      {/* 2. KHU VỰC BỨC ẢNH CHỤP (PHOTO APERTURE) */}
-      <View style={[styles.photoContainer, { borderColor: tokens.glassBorder, backgroundColor: tokens.glassFallbackBg }]}>
+      {/* 2. KHU VỰC BỨC ẢNH CHỤP (PHOTO APERTURE — KHÔNG VIỀN LỒNG NHAU) */}
+      <View style={[styles.photoContainer, { backgroundColor: tokens.glassFallbackBg }]}>
         {hasPhoto ? (
           <Image
             source={{ uri: (item.photo_url || item.thumbnail_url) ?? undefined }}
@@ -146,13 +146,8 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
 
       {/* 3. LỀ ĐÁY DÀY KIỂU ẢNH POLAROID RỬA PHIM */}
       <View style={styles.polaroidBottomBar}>
-        {/* Nhãn tem giá tiền kính mờ phân biệt Chi/Thu bằng màu sắc (bỏ dấu + / - - QĐ 316) */}
-        <View
-          style={[
-            styles.priceStamp,
-            getTactileGlass3DStyle(tokens, 'key', 1.5),
-          ]}
-        >
+        {/* Nhãn số tiền phân biệt Chi/Thu bằng màu sắc (không bọc thêm hộp card - QĐ 318) */}
+        <View style={styles.priceStamp}>
           {renderCategoryMonochromeIcon({
             categoryId: item.category,
             isIncome,
@@ -206,8 +201,7 @@ const styles = StyleSheet.create({
   },
   washiTape: {
     width: 60,
-    height: 16,
-    borderWidth: 1,
+    height: 14,
     borderRadius: 4,
   },
   photoContainer: {
@@ -215,7 +209,6 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     borderRadius: 14,
     overflow: 'hidden',
-    borderWidth: 1,
     position: 'relative',
   },
   imageBackground: {
@@ -239,9 +232,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    borderRadius: 10,
+    paddingVertical: 2,
+    paddingHorizontal: 2,
   },
   priceStampText: {
     fontFamily: 'Baloo2-Bold',

@@ -13313,4 +13313,18 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 248 Passed: Tap Captured Photo to Type, Drag Scroll Lock & 1-Screen-Per-Picture Paging QĐ 317 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 248 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (248/248)!');
+// ---------------------------------------------------------------------------
+// Test 249: QĐ 318 — Invisible Left/Right Price Tap Zones & Borderless History Memory Bar
+// ---------------------------------------------------------------------------
+{
+  const indexSrc249 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+  const momentSrc249 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'LocketMomentCard.tsx'), 'utf8');
+
+  assert.ok(indexSrc249.includes('camAmountSideTapZone') && indexSrc249.includes('Giảm số tiền') && indexSrc249.includes('Tăng số tiền'), 'Camera amount row must use invisible left/right tap zones');
+  assert.ok(!indexSrc249.includes('<Minus size={18}'), 'Visible Minus button must be removed from Camera amount row');
+  assert.ok(!momentSrc249.includes("getTactileGlass3DStyle(tokens, 'key', 1.5)"), 'LocketMomentCard priceStamp must remove nested card wrapper');
+
+  console.log('✅ Test 249 Passed: Invisible Left/Right Price Tap Zones & Borderless History Memory Bar QĐ 318 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 249 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (249/249)!');
