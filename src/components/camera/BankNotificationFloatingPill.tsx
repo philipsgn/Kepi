@@ -10,6 +10,8 @@ import { Camera, Check, Sparkles, X, Zap } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { BankNotificationEvent, bankNotificationService } from '../../services/bankNotificationService';
 import { radii } from '../../theme/tokens';
+import { useTheme } from '../../theme/ThemeContext';
+import { GlassBlurFill, getTactileGlass3DStyle } from './GlassCameraPrimitives';
 
 interface Props {
   onPressAttach?: (event: BankNotificationEvent) => void;
@@ -20,6 +22,7 @@ export const BankNotificationFloatingPill: React.FC<Props> = ({
   onPressAttach,
   onDismiss,
 }) => {
+  const { tokens } = useTheme();
   const [activeEvent, setActiveEvent] = useState<BankNotificationEvent | null>(null);
   const slideAnim = useRef(new Animated.Value(-100)).current;
   const timeoutRef = useRef<any>(null);
@@ -90,11 +93,11 @@ export const BankNotificationFloatingPill: React.FC<Props> = ({
       <View
         style={[
           styles.pillInner,
-          {
-            borderColor: parsed.brandColor,
-          },
+          getTactileGlass3DStyle(tokens, 'strong', 2.5),
+          { overflow: 'hidden' },
         ]}
       >
+        <GlassBlurFill intensity={28} />
         {/* Badge Ngân Hàng */}
         <View style={[styles.bankBadge, { backgroundColor: parsed.brandColor }]}>
           <Text style={styles.bankBadgeText}>{parsed.bankCode}</Text>
@@ -103,30 +106,30 @@ export const BankNotificationFloatingPill: React.FC<Props> = ({
         {/* Nội Dung Thông Báo */}
         <View style={styles.textContainer}>
           <View style={styles.titleRow}>
-            <Zap size={13} color="#E59844" />
-            <Text style={styles.titleText}>
+            <Zap size={13} color={tokens.primary} />
+            <Text style={[styles.titleText, { color: tokens.text }]}>
               Đã ghi nhận{' '}
-              <Text style={{ color: isExpense ? '#C86D51' : '#7E9F80', fontWeight: '800' }}>
+              <Text style={{ color: isExpense ? tokens.danger : tokens.success, fontWeight: '800' }}>
                 {isExpense ? '-' : '+'}
                 {parsed.amount.toLocaleString('vi-VN')}đ
               </Text>
             </Text>
           </View>
-          <Text style={styles.subtitleText} numberOfLines={1}>
+          <Text style={[styles.subtitleText, { color: tokens.textSub }]} numberOfLines={1}>
             {parsed.categoryName} • Bấm nút Shutter để gắn ảnh món đồ
           </Text>
         </View>
 
         {/* Nút Đóng */}
         <TouchableOpacity
-          style={styles.closeBtn}
+          style={[styles.closeBtn, { backgroundColor: tokens.glassBorder }]}
           onPress={() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
             dismissPill();
           }}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
-          <X size={15} color="rgba(255, 255, 255, 0.7)" />
+          <X size={15} color={tokens.text} />
         </TouchableOpacity>
       </View>
     </Animated.View>
@@ -144,16 +147,9 @@ const styles = StyleSheet.create({
   pillInner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(14, 22, 32, 0.88)',
     borderRadius: radii.full,
     paddingVertical: 8,
     paddingHorizontal: 12,
-    borderWidth: 1.5,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
-    elevation: 8,
   },
   bankBadge: {
     width: 32,

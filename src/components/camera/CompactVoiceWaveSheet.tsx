@@ -14,6 +14,7 @@ import * as Haptics from 'expo-haptics';
 import { useTheme } from '../../theme/ThemeContext';
 import { parseVoiceExpense, ParsedVoiceExpense } from '../../utils/ai/voiceExpenseParser';
 import { formatVND } from '../../utils/currency';
+import { GlassBlurFill, getTactileGlass3DStyle } from './GlassCameraPrimitives';
 
 interface CompactVoiceWaveSheetProps {
   visible: boolean;
@@ -121,8 +122,16 @@ export const CompactVoiceWaveSheet: React.FC<CompactVoiceWaveSheetProps> = ({
 
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <View style={styles.modalOverlay}>
-        <View style={[styles.modalCard, { backgroundColor: tokens.surface, borderColor: tokens.border }]}>
+      <View style={[styles.modalOverlay, { backgroundColor: tokens.glassBackdrop }]}>
+        <GlassBlurFill intensity={16} />
+        <View
+          style={[
+            styles.modalCard,
+            getTactileGlass3DStyle(tokens, 'strong', 0),
+            { borderBottomWidth: 0, overflow: 'hidden' },
+          ]}
+        >
+          <GlassBlurFill intensity={30} />
           {/* Header */}
           <View style={styles.headerRow}>
             <View style={styles.headerTitleGroup}>

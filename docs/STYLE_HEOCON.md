@@ -61,6 +61,9 @@ CSS `box-shadow: 0 4px 0 ink` KHÔNG map trực tiếp sang RN. Chuẩn thi côn
   - **Hạn chế chữ, ưu tiên Icon:** Mọi nút hành động ngắn trong Bottom Sheet ưu tiên dùng icon (`<Check />` cho Lưu, `<Navigation />` cho Chỉ đường), bỏ nhãn chữ dài dòng (`"Lưu"`, `"Lưu ghi chú"`, `"Chỉ đường"`).
   - **Vuốt xuống để tắt (Bỏ nút `X`):** Không đặt nút `X` trên header Bottom Sheet; dùng thanh kéo (`sheetHandle`) ở đỉnh kết hợp `PanResponder` vuốt xuống (`dy > 60 || vy > 0.65`) và chạm vùng nền mờ bên ngoài để đóng.
   - **Gộp ảnh vào lịch sử & thu gọn ghi chú:** Không tách riêng dải `"Ảnh đã chụp"`; ảnh thu nhỏ (`40×40px`) hiển thị trực tiếp bên trái mỗi dòng lịch sử chi tiêu. Ô ghi chú thu gọn thành 1 hàng ngang (`Ghi chú...` + icon `<Check />`).
+- **Chuẩn "Tactile 3D Frosted Glass" cho Tab Camera & Bàn phím số (Quyết định 315):**
+  - Áp dụng bề mặt kính mờ bán trong suốt (`BlurView` trên Native + `backdropFilter: 'blur(18px) saturate(1.15)'` trên Web) qua `tokens.glassSurface` / `tokens.glassSurfaceStrong` / `tokens.glassKeySurface`.
+  - Viền tinh thể mảnh `1px` (`tokens.glassBorder`) kết hợp viền sáng đỉnh `tokens.glassHighlight` và **môi nổi 3D đáy `2.5px–3px` nhuộm màu theo Theme** (`tokens.glassEdge3D` / `tokens.glassPrimaryEdge3D`), loại bỏ hoàn toàn viền đen dày `#2B2118` và hộp tối `#1C1814` / `#162231` / `#0E1620`.
 
 ---
 
@@ -114,6 +117,17 @@ export const heoconTokens: ColorTokens = {
 
   shadowColor: '#2B2118',
   shadowOpacity: 1,           // bóng CỨNG 0-blur, opacity đầy (khác bóng mềm 0.06 của pink/mint)
+
+  // Tactile 3D Frosted Glass (QĐ 315 — đồng bộ động cả 2 theme heocon & pink)
+  glassSurface: 'rgba(255, 253, 248, 0.78)',
+  glassSurfaceStrong: 'rgba(255, 252, 244, 0.90)',
+  glassKeySurface: 'rgba(255, 255, 255, 0.78)',
+  glassBorder: 'rgba(43, 33, 24, 0.11)',
+  glassHighlight: 'rgba(255, 255, 255, 0.85)',
+  glassEdge3D: 'rgba(133, 115, 82, 0.28)',
+  glassPrimaryEdge3D: 'rgba(196, 138, 22, 0.48)',
+  glassFallbackBg: 'rgba(246, 238, 220, 0.92)',
+  glassBackdrop: 'rgba(43, 33, 24, 0.18)',
 };
 ```
 

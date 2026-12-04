@@ -11,6 +11,7 @@ import * as Haptics from 'expo-haptics';
 import { ShieldCheck } from 'lucide-react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { radii, spacing } from '../../theme/tokens';
+import { GlassBlurFill, getTactileGlass3DStyle } from './GlassCameraPrimitives';
 import { Transaction } from '../../types/database';
 import { formatVND, maskMoney } from '../../utils/currency';
 import { renderCategoryMonochromeIcon } from '../../constants/categories';
@@ -76,15 +77,20 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
     <TouchableOpacity
       activeOpacity={0.92}
       onPress={handlePress}
-      style={styles.polaroidFrame}
+      style={[
+        styles.polaroidFrame,
+        getTactileGlass3DStyle(tokens, 'strong', 3),
+        { backgroundColor: tokens.glassSurfaceStrong || tokens.surface || '#FFFBF1' },
+      ]}
     >
-      {/* 1. MIẾNG BĂNG KEO WASHI TAPE PIXEL DÁN GÓC TRÊN */}
+      <GlassBlurFill intensity={26} />
+      {/* 1. MIẾNG BĂNG KEO WASHI TAPE KÍNH MỜ DÁN GÓC TRÊN */}
       <View style={styles.washiTapeWrapper} pointerEvents="none">
-        <View style={styles.washiTape} />
+        <View style={[styles.washiTape, { backgroundColor: tokens.accentSoft, borderColor: tokens.glassBorder }]} />
       </View>
 
       {/* 2. KHU VỰC BỨC ẢNH CHỤP (PHOTO APERTURE) */}
-      <View style={styles.photoContainer}>
+      <View style={[styles.photoContainer, { borderColor: tokens.glassBorder, backgroundColor: tokens.glassFallbackBg }]}>
         {hasPhoto ? (
           <Image
             source={{ uri: (item.photo_url || item.thumbnail_url) ?? undefined }}
@@ -94,12 +100,12 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
             transition={200}
           />
         ) : (
-          <View style={styles.noPhotoCenterBox}>
+          <View style={[styles.noPhotoCenterBox, { backgroundColor: tokens.glassFallbackBg }]}>
             {renderCategoryMonochromeIcon({
               categoryId: item.category,
               isIncome,
               size: 54,
-              color: isIncome ? '#5E9A57' : '#2B2118',
+              color: isIncome ? tokens.success : tokens.text,
               strokeWidth: 2,
             })}
           </View>
@@ -107,9 +113,9 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
 
         {/* Badge Không mua (Cứu ví) nếu có */}
         {isSkipped && (
-          <View style={styles.skippedTag}>
-            <ShieldCheck size={13} color="#2B2118" strokeWidth={2.6} />
-            <Text style={styles.skippedText}>Cứu ví</Text>
+          <View style={[styles.skippedTag, getTactileGlass3DStyle(tokens, 'primary', 2)]}>
+            <ShieldCheck size={13} color={tokens.textOnPrimary} strokeWidth={2.4} />
+            <Text style={[styles.skippedText, { color: tokens.textOnPrimary }]}>Cứu ví</Text>
           </View>
         )}
 
@@ -144,20 +150,22 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
         <View
           style={[
             styles.priceStamp,
-            { backgroundColor: isIncome ? '#5E9A57' : '#F4B93B' },
+            isIncome
+              ? { backgroundColor: tokens.success, borderWidth: 1, borderColor: tokens.glassBorder, borderBottomWidth: 2, borderBottomColor: 'rgba(45, 105, 45, 0.38)' }
+              : getTactileGlass3DStyle(tokens, 'primary', 2),
           ]}
         >
           {renderCategoryMonochromeIcon({
             categoryId: item.category,
             isIncome,
             size: 13,
-            color: isIncome ? '#FFFBF1' : '#2B2118',
+            color: isIncome ? '#FFFBF1' : tokens.textOnPrimary,
             strokeWidth: 2.4,
           })}
           <Text
             style={[
               styles.priceStampText,
-              { color: isIncome ? '#FFFBF1' : '#2B2118' },
+              { color: isIncome ? '#FFFBF1' : tokens.textOnPrimary },
             ]}
           >
             {isIncome ? '+' : '−'}
@@ -167,11 +175,11 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
 
         {/* Tên danh mục CÓ DẤU CHUẨN (Right ngoài khung ảnh) & Thời gian */}
         <View style={styles.photoInfoCol}>
-          <Text style={styles.photoDescText} numberOfLines={1}>
+          <Text style={[styles.photoDescText, { color: tokens.text }]} numberOfLines={1}>
             {formatCategoryName(item.category)}
           </Text>
           <View style={styles.stampDateBadge}>
-            <Text style={styles.stampDateText}>
+            <Text style={[styles.stampDateText, { color: tokens.textMuted }]}>
               • {formatRelativeTime(item.created_at)}
             </Text>
           </View>
@@ -184,21 +192,13 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
 const styles = StyleSheet.create({
   polaroidFrame: {
     width: SCREEN_WIDTH - 24,
-    backgroundColor: '#FFFBF1',
-    borderWidth: 2.5,
-    borderColor: '#2B2118',
-    borderRadius: 16,
+    borderRadius: 20,
     paddingTop: 10,
     paddingHorizontal: 10,
     paddingBottom: 10,
     alignSelf: 'center',
     marginVertical: 14,
     position: 'relative',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 4,
   },
   washiTapeWrapper: {
     position: 'absolute',
@@ -210,23 +210,15 @@ const styles = StyleSheet.create({
   washiTape: {
     width: 60,
     height: 16,
-    backgroundColor: 'rgba(249, 184, 196, 0.92)',
-    borderWidth: 1.5,
-    borderColor: '#2B2118',
-    borderRadius: 2,
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.3,
-    shadowRadius: 0,
+    borderWidth: 1,
+    borderRadius: 4,
   },
   photoContainer: {
     width: '100%',
     aspectRatio: 1,
-    borderRadius: 10,
+    borderRadius: 14,
     overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    backgroundColor: '#1E2836',
+    borderWidth: 1,
     position: 'relative',
   },
   imageBackground: {
@@ -237,7 +229,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF6EC',
   },
   polaroidBottomBar: {
     flexDirection: 'row',
@@ -252,15 +243,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 5,
     paddingVertical: 5,
-    paddingHorizontal: 9,
-    borderRadius: 8,
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 1.5 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 2,
+    paddingHorizontal: 10,
+    borderRadius: 10,
   },
   priceStampText: {
     fontFamily: 'Baloo2-Bold',

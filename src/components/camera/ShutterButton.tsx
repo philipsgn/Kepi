@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, TouchableOpacity, View } from 'react-nati
 import * as Haptics from 'expo-haptics';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '../../theme/ThemeContext';
-import { radii } from '../../theme/tokens';
+import { GlassBlurFill, getTactileGlass3DStyle } from './GlassCameraPrimitives';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -190,7 +190,7 @@ export const ShutterButton: React.FC<ShutterButtonProps> = ({
         </Svg>
       </View>
 
-      {/* NÚT BẤM SHUTTER CHÍNH (CHUẨN NEO-BRUTALIST ĐỒNG BỘ THEO THEME VÀNG NÂU & HỒNG PASTEL) */}
+      {/* NÚT BẤM SHUTTER CHÍNH — TACTILE 3D FROSTED GLASS CRYSTAL (QĐ 315) */}
       <TouchableOpacity
         activeOpacity={0.92}
         disabled={disabled}
@@ -199,27 +199,27 @@ export const ShutterButton: React.FC<ShutterButtonProps> = ({
         onPress={handlePress}
         style={[
           styles.shutterOuterRing,
+          getTactileGlass3DStyle(tokens, 'strong', isPressed ? 1.5 : 3.5),
           {
-            borderColor: tokens.border || '#2B2118',
-            backgroundColor: tokens.primary || '#F4B93B',
-            shadowColor: tokens.shadowColor || '#2B2118',
-            shadowOffset: { width: 0, height: isPressed ? 4 : 8 },
-            shadowOpacity: 1,
-            shadowRadius: 0,
-            elevation: isPressed ? 3 : 8,
-            transform: [{ translateY: isPressed ? 4 : 0 }],
+            borderColor: tokens.glassHighlight,
+            borderBottomColor: tokens.glassPrimaryEdge3D,
+            transform: [{ translateY: isPressed ? 2.5 : 0 }],
+            overflow: 'hidden',
           },
         ]}
       >
+        <GlassBlurFill intensity={28} />
         <View
           style={[
             styles.shutterCenterCore,
             {
               backgroundColor: (recordingActive || isAnyVoiceActive)
-                ? (isPink ? '#9F1239' : '#B93220')
-                : (isPink ? '#E11D48' : '#E0452B'),
-              borderColor: tokens.border || '#2B2118',
-              borderWidth: 3.5,
+                ? (isPink ? '#BE123C' : '#C83721')
+                : tokens.primary || (isPink ? '#E11D48' : '#E0452B'),
+              borderColor: tokens.glassHighlight,
+              borderWidth: 1.5,
+              borderBottomWidth: 2.5,
+              borderBottomColor: tokens.glassPrimaryEdge3D,
             },
             (recordingActive || isAnyVoiceActive) && { borderRadius: 18, width: 44, height: 44 },
           ]}

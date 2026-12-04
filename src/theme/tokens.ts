@@ -49,6 +49,17 @@ export interface ColorTokens {
   // Bóng đổ
   shadowColor: string;
   shadowOpacity: number;
+
+  // Tactile 3D Frosted Glass (QĐ 315)
+  glassSurface: string;
+  glassSurfaceStrong: string;
+  glassKeySurface: string;
+  glassBorder: string;
+  glassHighlight: string;
+  glassEdge3D: string;
+  glassPrimaryEdge3D: string;
+  glassFallbackBg: string;
+  glassBackdrop: string;
 }
 
 /**
@@ -87,6 +98,16 @@ export const heoconTokens: ColorTokens = {
 
   shadowColor: '#2B2118',
   shadowOpacity: 1,           // bóng CỨNG 0-blur
+
+  glassSurface: 'rgba(255, 253, 248, 0.78)',
+  glassSurfaceStrong: 'rgba(255, 252, 244, 0.90)',
+  glassKeySurface: 'rgba(255, 255, 255, 0.78)',
+  glassBorder: 'rgba(43, 33, 24, 0.11)',
+  glassHighlight: 'rgba(255, 255, 255, 0.85)',
+  glassEdge3D: 'rgba(133, 115, 82, 0.28)',
+  glassPrimaryEdge3D: 'rgba(196, 138, 22, 0.48)',
+  glassFallbackBg: 'rgba(246, 238, 220, 0.92)',
+  glassBackdrop: 'rgba(43, 33, 24, 0.18)',
 };
 
 /**
@@ -122,6 +143,16 @@ export const pinkTokens: ColorTokens = {
 
   shadowColor: '#3B0713',
   shadowOpacity: 1,           // bóng CỨNG 0-blur
+
+  glassSurface: 'rgba(255, 255, 255, 0.80)',
+  glassSurfaceStrong: 'rgba(255, 247, 250, 0.92)',
+  glassKeySurface: 'rgba(255, 255, 255, 0.84)',
+  glassBorder: 'rgba(59, 7, 19, 0.11)',
+  glassHighlight: 'rgba(255, 255, 255, 0.88)',
+  glassEdge3D: 'rgba(244, 63, 94, 0.22)',
+  glassPrimaryEdge3D: 'rgba(190, 18, 60, 0.42)',
+  glassFallbackBg: 'rgba(255, 240, 244, 0.94)',
+  glassBackdrop: 'rgba(59, 7, 19, 0.18)',
 };
 
 // Neo-Brutalist design tokens

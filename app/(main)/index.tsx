@@ -132,6 +132,7 @@ import { DongMark } from '../../src/components/neo';
 import { useCategoryStore } from '../../src/store/categoryStore';
 import { renderCategoryMonochromeIcon } from '../../src/constants/categories';
 import { MandCashierKeyboard } from '../../src/components/common/MandCashierKeyboard';
+import { GlassBlurFill, getTactileGlass3DStyle } from '../../src/components/camera/GlassCameraPrimitives';
 
 // Stores & Services
 import { useAuthStore } from '../../src/store/authStore';
@@ -1691,18 +1692,16 @@ export default function MainAppScreen() {
                 },
               ]}
             >
-              {/* TOP HEADER CONTROLS: 2 NÚT [ CHI ] VÀ [ THU ] ÁP SÁT TRẦN (1:1 PROTOTYPE) */}
+              {/* TOP HEADER CONTROLS: 2 NÚT [ CHI ] VÀ [ THU ] TACTILE 3D GLASS */}
               <View style={styles.camCeilingSegWrap}>
                 <TouchableOpacity
                   style={[
                     styles.camCeilingSegBtn,
-                    {
-                      borderColor: tokens.border || '#2B2118',
-                      shadowColor: tokens.shadowColor || '#2B2118',
+                    getTactileGlass3DStyle(tokens, 'surface', 3),
+                    inFrameType === 'EXPENSE' && {
+                      backgroundColor: tokens.danger || '#E0452B',
+                      borderBottomColor: 'rgba(160, 35, 20, 0.38)',
                     },
-                    inFrameType === 'EXPENSE'
-                      ? { backgroundColor: tokens.danger || '#E0452B' }
-                      : { backgroundColor: tokens.surface || '#FFFBF1' },
                   ]}
                   onPress={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -1724,13 +1723,11 @@ export default function MainAppScreen() {
                 <TouchableOpacity
                   style={[
                     styles.camCeilingSegBtn,
-                    {
-                      borderColor: tokens.border || '#2B2118',
-                      shadowColor: tokens.shadowColor || '#2B2118',
+                    getTactileGlass3DStyle(tokens, 'surface', 3),
+                    inFrameType === 'INCOME' && {
+                      backgroundColor: tokens.success || '#5E9A57',
+                      borderBottomColor: 'rgba(45, 105, 45, 0.38)',
                     },
-                    inFrameType === 'INCOME'
-                      ? { backgroundColor: tokens.success || '#5E9A57' }
-                      : { backgroundColor: tokens.surface || '#FFFBF1' },
                   ]}
                   onPress={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -1785,8 +1782,8 @@ export default function MainAppScreen() {
                 />
               )}
 
-              {/* CAMERA VIEWFINDER (LIVE KHUNG NGẮM LOCKET 1:1 VUÔNG 348x348px) */}
-              <View style={[styles.viewfinderContainer, { borderColor: tokens.border || '#2B2118', shadowColor: tokens.shadowColor || '#2B2118' }]}>
+              {/* CAMERA VIEWFINDER (LIVE KHUNG NGẮM LOCKET 1:1 VUÔNG — TACTILE 3D FROSTED GLASS QĐ 315) */}
+              <View style={[styles.viewfinderContainer, getTactileGlass3DStyle(tokens, 'surface', 3), { backgroundColor: tokens.glassFallbackBg, borderWidth: 1.5 }]}>
                 {/* LỚP 1: LIVE CAMERAVIEW GIỮ NGUYÊN KHÔNG UNMOUNT ĐỂ CHỐNG NHÁY */}
                 <View
                   style={styles.viewfinder}
@@ -1812,9 +1809,10 @@ export default function MainAppScreen() {
                       />
                     </>
                   ) : (
-                    <View style={styles.permissionFallback}>
-                      <Camera size={44} color="#666666" strokeWidth={2} />
-                      <Text style={styles.permissionText}>
+                    <View style={[styles.permissionFallback, { backgroundColor: tokens.glassFallbackBg }]}>
+                      <GlassBlurFill intensity={24} />
+                      <Camera size={42} color={tokens.textSub} strokeWidth={1.8} />
+                      <Text style={[styles.permissionText, { color: tokens.textSub }]}>
                         {!cameraAppEnabled
                           ? 'Camera đang tắt trong Cài đặt'
                           : Platform.OS === 'web'
@@ -1872,18 +1870,18 @@ export default function MainAppScreen() {
                   />
                 )}
 
-                {/* NÚT FLASH NỔI TRẦN KHÔNG VIỀN Ở GÓC TRÊN TRÁI KHUNG CAMERA */}
+                {/* NÚT FLASH KÍNH MỜ Ở GÓC TRÊN TRÁI KHUNG CAMERA */}
                 <TouchableOpacity
-                  style={styles.camInFrameFlashBtn}
+                  style={[styles.camInFrameFlashBtn, getTactileGlass3DStyle(tokens, 'strong', 2)]}
                   onPress={toggleFlash}
-                  activeOpacity={0.7}
+                  activeOpacity={0.75}
                   hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                   accessibilityLabel="Bật/Tắt Flash"
                 >
                   {flashMode === 'off' ? (
-                    <ZapOff size={22} color="#FFFBF1" strokeWidth={2.4} />
+                    <ZapOff size={20} color={tokens.text} strokeWidth={2.2} />
                   ) : (
-                    <Zap size={22} color="#F4B93B" strokeWidth={2.8} />
+                    <Zap size={20} color={tokens.primary} strokeWidth={2.6} />
                   )}
                 </TouchableOpacity>
 
@@ -1998,17 +1996,13 @@ export default function MainAppScreen() {
                   <TouchableOpacity
                     style={[
                       styles.camStepBtn,
-                      {
-                        backgroundColor: tokens.surface || '#FFFBF1',
-                        borderColor: tokens.border || '#2B2118',
-                        shadowColor: tokens.shadowColor || '#2B2118',
-                      },
+                      getTactileGlass3DStyle(tokens, 'key', 2.5),
                     ]}
                     onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? -500000 : -5000)}
                     activeOpacity={0.8}
                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                   >
-                    <Minus size={18} color={tokens.text || '#2B2118'} strokeWidth={3} />
+                    <Minus size={18} color={tokens.text || '#2B2118'} strokeWidth={2.8} />
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -2025,17 +2019,13 @@ export default function MainAppScreen() {
                   <TouchableOpacity
                     style={[
                       styles.camStepBtn,
-                      {
-                        backgroundColor: tokens.surface || '#FFFBF1',
-                        borderColor: tokens.border || '#2B2118',
-                        shadowColor: tokens.shadowColor || '#2B2118',
-                      },
+                      getTactileGlass3DStyle(tokens, 'key', 2.5),
                     ]}
                     onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? 500000 : 5000)}
                     activeOpacity={0.8}
                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                   >
-                    <Plus size={18} color={tokens.text || '#2B2118'} strokeWidth={3} />
+                    <Plus size={18} color={tokens.text || '#2B2118'} strokeWidth={2.8} />
                   </TouchableOpacity>
                 </View>
 
@@ -2056,11 +2046,10 @@ export default function MainAppScreen() {
                         key={cat.id}
                         style={[
                           styles.camCatChipLarge,
-                          {
-                            backgroundColor: chipBg,
-                            borderColor: tokens.border || '#2B2118',
-                            shadowColor: tokens.shadowColor || '#2B2118',
-                          },
+                          isSelected
+                            ? getTactileGlass3DStyle(tokens, 'primary', 2.5)
+                            : getTactileGlass3DStyle(tokens, 'key', 2.5),
+                          { backgroundColor: chipBg },
                         ]}
                         onPress={() => {
                           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -2123,24 +2112,24 @@ export default function MainAppScreen() {
                       </TouchableOpacity>
                     </View>
                   ) : (
-                    /* SAU KHI CHỤP: 2 NÚT BO TRÒN TO NGANG HÀNG [ ↺ ] VÀ [ ✓ ] THAY THẾ SHUTTER */
+                    /* SAU KHI CHỤP: 2 NÚT BO TRÒN TACTILE 3D GLASS [ ↺ ] VÀ [ ✓ ] */
                     <View style={styles.camReviewTwoButtonsRow}>
                       <TouchableOpacity
-                        style={styles.camReviewBtnRetakeRound}
+                        style={[styles.camReviewBtnRetakeRound, getTactileGlass3DStyle(tokens, 'key', 3)]}
                         onPress={handleRetakeCamera}
                         activeOpacity={0.85}
                         accessibilityLabel="Chụp lại"
                       >
-                        <RotateCcw size={26} color="#2B2118" strokeWidth={3} />
+                        <RotateCcw size={25} color={tokens.text} strokeWidth={2.6} />
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        style={styles.camReviewBtnSaveRound}
+                        style={[styles.camReviewBtnSaveRound, getTactileGlass3DStyle(tokens, 'primary', 3.5)]}
                         onPress={() => handleSaveInFramePhoto()}
                         activeOpacity={0.85}
                         accessibilityLabel="Lưu vào ví"
                       >
-                        <Check size={32} color="#2B2118" strokeWidth={3.5} />
+                        <Check size={31} color={tokens.textOnPrimary} strokeWidth={3.2} />
                       </TouchableOpacity>
                     </View>
                   )}
@@ -2164,12 +2153,12 @@ export default function MainAppScreen() {
               >
                 {/* NÚT TRỞ LẠI CAMERA Ở ĐỈNH KHUNG HÌNH */}
                 <TouchableOpacity
-                  style={styles.backToCameraPill}
+                  style={[styles.backToCameraPill, getTactileGlass3DStyle(tokens, 'key', 2)]}
                   onPress={scrollToCamera}
                   activeOpacity={0.8}
                 >
-                  <ChevronDown size={14} color="#2B2118" strokeWidth={2.8} />
-                  <Text style={styles.backToCameraText}>
+                  <ChevronDown size={14} color={tokens.text} strokeWidth={2.6} />
+                  <Text style={[styles.backToCameraText, { color: tokens.text }]}>
                     Trở lại Camera
                   </Text>
                 </TouchableOpacity>
@@ -2197,19 +2186,19 @@ export default function MainAppScreen() {
                 ]}
               >
                 <TouchableOpacity
-                  style={styles.backToCameraPill}
+                  style={[styles.backToCameraPill, getTactileGlass3DStyle(tokens, 'key', 2)]}
                   onPress={scrollToCamera}
                   activeOpacity={0.8}
                 >
-                  <ChevronDown size={14} color="#2B2118" strokeWidth={2.8} />
-                  <Text style={styles.backToCameraText}>
+                  <ChevronDown size={14} color={tokens.text} strokeWidth={2.6} />
+                  <Text style={[styles.backToCameraText, { color: tokens.text }]}>
                     Trở lại Camera
                   </Text>
                 </TouchableOpacity>
 
                 <View style={styles.emptyGridContainer}>
-                  <Leaf size={32} color="#2B2118" strokeWidth={2} />
-                  <Text style={[styles.emptyGridText, { color: '#2B2118' }]}>
+                  <Leaf size={32} color={tokens.text} strokeWidth={2} />
+                  <Text style={[styles.emptyGridText, { color: tokens.text }]}>
                     Chưa có khoảnh khắc nào. Chụp thử món đầu tiên nhé!
                   </Text>
                 </View>
@@ -2366,13 +2355,24 @@ export default function MainAppScreen() {
         onConfirmExpense={handleVoiceConfirmExpense}
       />
 
-      {/* MODAL BÀN PHÍM MAND CASHIER KEYBOARD CHUẨN NEO-BRUTALIST PIXEL ART */}
+      {/* MODAL BÀN PHÍM MAND CASHIER KEYBOARD CHUẨN TACTILE 3D FROSTED GLASS (QĐ 315) */}
       <Modal visible={showKeyboardModal} animationType="slide" transparent>
-        <View style={styles.camKeyboardModalOverlay}>
-          <View style={[styles.camKeyboardModalContent, { backgroundColor: tokens.bg || '#F6EEDC', borderColor: tokens.border || '#2B2118' }]}>
+        <View style={[styles.camKeyboardModalOverlay, { backgroundColor: tokens.glassBackdrop }]}>
+          <GlassBlurFill intensity={16} />
+          <View
+            style={[
+              styles.camKeyboardModalContent,
+              getTactileGlass3DStyle(tokens, 'strong', 0),
+              { borderBottomWidth: 0 },
+            ]}
+          >
+            <GlassBlurFill intensity={32} />
+            <View style={styles.camKeyboardDragHandleWrap}>
+              <View style={[styles.camKeyboardDragHandle, { backgroundColor: tokens.glassBorder }]} />
+            </View>
             <View style={styles.camKeyboardHeader}>
-              <Text style={styles.camKeyboardTitle}>
-                {pendingSaveAfterKeyboard ? 'Nhập số tiền để lưu & ghim bản đồ' : 'Nhập số tiền chi tiêu'}
+              <Text style={[styles.camKeyboardTitle, { color: tokens.text }]}>
+                {pendingSaveAfterKeyboard ? 'Nhập số tiền để lưu & ghim bản đồ' : 'Nhập số tiền'}
               </Text>
               <TouchableOpacity
                 onPress={() => {
@@ -2380,9 +2380,9 @@ export default function MainAppScreen() {
                   setShowKeyboardModal(false);
                 }}
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                style={styles.camKeyboardCloseBtn}
+                style={[styles.camKeyboardCloseBtn, getTactileGlass3DStyle(tokens, 'key', 2)]}
               >
-                <X size={18} color="#2B2118" strokeWidth={2.6} />
+                <X size={16} color={tokens.text} strokeWidth={2.4} />
               </TouchableOpacity>
             </View>
             <MandCashierKeyboard
@@ -2521,16 +2521,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginVertical: 4,
     borderRadius: 24,
-    borderWidth: 3,
-    borderColor: '#2B2118',
     overflow: 'hidden',
-    position: 'relative',
-    backgroundColor: '#1C1814',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 4 },
+    position: 'relative' },
   camCeilingSegWrap: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2540,18 +2532,10 @@ const styles = StyleSheet.create({
     marginBottom: 4 },
   camCeilingSegBtn: {
     flex: 1,
-    minHeight: 46,
+    minHeight: 42,
     borderRadius: 999,
-    borderWidth: 3,
-    borderColor: '#2B2118',
-    backgroundColor: '#FFFFFF',
     alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 3 },
+    justifyContent: 'center' },
   camCeilingSegBtnActiveChi: {
     backgroundColor: '#E0452B' },
   camCeilingSegBtnActiveThu: {
@@ -2570,8 +2554,7 @@ const styles = StyleSheet.create({
     top: 12,
     left: 12,
     zIndex: 20,
-    padding: 7,
-    backgroundColor: 'rgba(0, 0, 0, 0.35)',
+    padding: 8,
     borderRadius: 999 },
   camStoryDraggableContainer: {
     position: 'absolute',
@@ -2900,16 +2883,8 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 999,
-    backgroundColor: '#FFFBF1',
-    borderWidth: 2,
-    borderColor: '#2B2118',
     alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 2 },
+    justifyContent: 'center' },
   camAmountDisplay: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2999,17 +2974,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 2.2,
-    borderColor: '#2B2118',
     borderRadius: 999,
     paddingVertical: 6,
-    paddingHorizontal: 14,
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.8,
-    shadowRadius: 0,
-    elevation: 2 },
+    paddingHorizontal: 14 },
   camCatChipLargeSelected: {
     borderWidth: 2.5,
     shadowOpacity: 1 },
@@ -3039,30 +3006,14 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 3,
-    borderColor: '#2B2118',
     alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 3 },
+    justifyContent: 'center' },
   camReviewBtnSaveRound: {
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#F4B93B',
-    borderWidth: 3.5,
-    borderColor: '#2B2118',
     alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 4 },
+    justifyContent: 'center' },
   camCatChipSelected: {
     backgroundColor: '#F4B93B',
     borderColor: '#2B2118',
@@ -3127,41 +3078,38 @@ const styles = StyleSheet.create({
     color: '#2B2118' },
   camKeyboardModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backgroundColor: 'rgba(43, 33, 24, 0.18)',
     justifyContent: 'flex-end' },
   camKeyboardModalContent: {
-    backgroundColor: '#FFF5F7',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    borderWidth: 3,
-    borderColor: '#2B2118',
-    paddingTop: 12,
-    paddingBottom: 24 },
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    overflow: 'hidden',
+    paddingTop: 8,
+    paddingBottom: 20 },
+  camKeyboardDragHandleWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingBottom: 4 },
+  camKeyboardDragHandle: {
+    width: 38,
+    height: 4,
+    borderRadius: 999 },
   camKeyboardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    marginBottom: 8 },
+    paddingHorizontal: 18,
+    marginBottom: 4 },
   camKeyboardTitle: {
     fontFamily: 'Baloo2-Bold',
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#2B2118' },
+    fontSize: 15,
+    fontWeight: '800' },
   camKeyboardCloseBtn: {
-    width: 32,
-    height: 32,
+    width: 30,
+    height: 30,
     borderRadius: 999,
-    backgroundColor: '#FFFBF1',
-    borderWidth: 2,
-    borderColor: '#2B2118',
     alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 1.5 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 2 },
+    justifyContent: 'center' },
   viewfinder: {
     flex: 1,
     position: 'relative' },
@@ -3170,12 +3118,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: spacing.xl,
-    backgroundColor: '#162231',
     gap: spacing.md },
   permissionText: {
-    color: '#A3B0BF',
     fontSize: 13,
-    fontWeight: '500',
+    fontWeight: '600',
     textAlign: 'center' },
   // 4 Corner Brackets (18x18, 1.5px delicate gold hairline guides)
   cornerBracket: {
@@ -3324,14 +3270,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 7,
     borderRadius: 999,
-    backgroundColor: '#FFFBF1',
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.8,
-    shadowRadius: 0,
-    elevation: 2,
     marginTop: 4,
     marginBottom: 6,
     zIndex: 10,
@@ -3420,12 +3358,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 6,
-    backgroundColor: '#162231',
+    backgroundColor: 'rgba(255, 253, 248, 0.85)',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.08)',
+    borderBottomColor: 'rgba(43, 33, 24, 0.08)',
     marginBottom: 4 },
   dayGroupDateText: {
-    color: '#FAF6EC',
+    color: '#2B2118',
     fontSize: 12,
     fontWeight: '700',
     textTransform: 'uppercase',

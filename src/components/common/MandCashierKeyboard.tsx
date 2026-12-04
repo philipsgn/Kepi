@@ -11,6 +11,7 @@ import * as Haptics from 'expo-haptics';
 
 import { useTheme } from '../../theme/ThemeContext';
 import { radii } from '../../theme/tokens';
+import { GlassBlurFill, getTactileGlass3DStyle } from '../camera/GlassCameraPrimitives';
 import { CategoryItem } from '../../types/category';
 import { useCategoryStore } from '../../store/categoryStore';
 import { renderCategoryMonochromeIcon } from '../../constants/categories';
@@ -108,24 +109,28 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
   // Format số có dấu chấm ngăn cách hàng nghìn
   const formattedAmount = amount.toLocaleString('vi-VN');
 
-  // Màu sắc phím bấm theo phong cách Neo-Brutalist Pixel Art (Heo Con)
-  const isHeocon = mode === 'heocon' || true; // Luôn áp dụng Neo-Brutalist Pixel Art chuẩn
-  const keypadBg = '#F6EEDC'; // Kem Sàn
-  const keyBg = '#FFFBF1'; // Trắng Sữa
-  const keyText = '#2B2118'; // Nâu Mực
-  const accentColor = '#F4B93B'; // Vàng Cám
+  // Đồng bộ động 2 Theme (heocon Kem & pink Hồng) chuẩn Tactile 3D Frosted Glass (QĐ 315)
+  const isHeocon = mode !== 'pink';
+  const glassSheetStyle = getTactileGlass3DStyle(tokens, 'strong', 0);
+  const glassKeyStyle = getTactileGlass3DStyle(tokens, 'key', 3);
+  const glassPrimaryStyle = getTactileGlass3DStyle(tokens, 'primary', 3);
+  const keyText = tokens.text || '#2B2118';
+  const accentColor = tokens.primary || '#F4B93B';
+  const disabledSubmitBg = isHeocon ? 'rgba(226, 216, 195, 0.72)' : 'rgba(252, 231, 243, 0.78)';
 
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: keypadBg,
-          borderTopColor: isHeocon ? '#2B2118' : tokens.border,
-          borderTopWidth: isHeocon ? 3 : StyleSheet.hairlineWidth,
+          backgroundColor: tokens.glassSurfaceStrong || tokens.bg || '#F6EEDC',
+          borderTopColor: tokens.glassHighlight,
+          borderTopWidth: 1,
         },
+        glassSheetStyle,
       ]}
     >
+      <GlassBlurFill intensity={30} />
       {/* ================= ZONE 1: MICRO CATEGORY STRIP ================= */}
       <View style={styles.categoryStripWrapper}>
         <ScrollView
@@ -135,51 +140,29 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
         >
           {currentCategories.map((cat) => {
             const isSelected = category === cat.id;
+            const chipFg = isSelected ? tokens.textOnPrimary : tokens.text;
             return (
               <TouchableOpacity
                 key={cat.id}
                 style={[
                   styles.categoryChip,
-                  isHeocon && {
-                    backgroundColor: isSelected ? '#F4B93B' : '#FFFBF1',
-                    borderColor: '#2B2118',
-                    borderWidth: 2,
-                    shadowColor: '#2B2118',
-                    shadowOffset: { width: 0, height: 1.5 },
-                    shadowOpacity: isSelected ? 1 : 0.4,
-                    shadowRadius: 0,
-                  },
-                  !isHeocon && {
-                    backgroundColor: isSelected
-                      ? isDark
-                        ? 'rgba(45, 212, 191, 0.18)'
-                        : 'rgba(229, 152, 68, 0.22)'
-                      : 'transparent',
-                    borderColor: isSelected ? accentColor : 'transparent',
-                  },
+                  isSelected ? glassPrimaryStyle : glassKeyStyle,
+                  { borderBottomWidth: 2 },
                 ]}
                 onPress={() => handleCategorySelect(cat.id)}
-                activeOpacity={0.7}
+                activeOpacity={0.75}
               >
                 {renderCategoryMonochromeIcon({
                   categoryId: cat.id,
                   size: 14,
-                  color: isHeocon
-                    ? '#2B2118'
-                    : isSelected
-                    ? accentColor
-                    : tokens.textSub,
+                  color: chipFg,
                   strokeWidth: 2.2,
                 })}
                 <Text
                   style={[
                     styles.categoryText,
                     {
-                      color: isHeocon
-                        ? '#2B2118'
-                        : isSelected
-                        ? accentColor
-                        : tokens.textSub,
+                      color: chipFg,
                       fontWeight: isSelected ? '800' : '600',
                     },
                   ]}
@@ -199,7 +182,7 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
           <Text
             style={[
               styles.amountValueText,
-              { color: isHeocon ? '#2B2118' : tokens.text },
+              { color: tokens.text },
             ]}
           >
             {formattedAmount}
@@ -207,7 +190,7 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
           <Text
             style={[
               styles.currencySuffix,
-              { color: isHeocon ? '#2B2118' : tokens.textSub },
+              { color: tokens.textSub },
             ]}
           >
             đ
@@ -216,7 +199,7 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
             style={[
               styles.cursorBar,
               {
-                backgroundColor: isHeocon ? '#2B2118' : accentColor,
+                backgroundColor: accentColor,
                 opacity: cursorVisible ? 1 : 0,
               },
             ]}
@@ -235,8 +218,8 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
                 key={d}
                 style={[
                   styles.digitKey,
-                  { backgroundColor: keyBg },
-                  isHeocon && styles.neoDigitKey,
+                  styles.neoDigitKey,
+                  glassKeyStyle,
                 ]}
                 onPress={() => handlePressDigit(d)}
                 activeOpacity={0.65}
@@ -253,8 +236,8 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
                 key={d}
                 style={[
                   styles.digitKey,
-                  { backgroundColor: keyBg },
-                  isHeocon && styles.neoDigitKey,
+                  styles.neoDigitKey,
+                  glassKeyStyle,
                 ]}
                 onPress={() => handlePressDigit(d)}
                 activeOpacity={0.65}
@@ -271,8 +254,8 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
                 key={d}
                 style={[
                   styles.digitKey,
-                  { backgroundColor: keyBg },
-                  isHeocon && styles.neoDigitKey,
+                  styles.neoDigitKey,
+                  glassKeyStyle,
                 ]}
                 onPress={() => handlePressDigit(d)}
                 activeOpacity={0.65}
@@ -282,13 +265,13 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
             ))}
           </View>
 
-          {/* Hàng 4: . | 0 | 000 */}
+          {/* Hàng 4: 0 | 000 | C */}
           <View style={styles.gridRow}>
             <TouchableOpacity
               style={[
                 styles.digitKey,
-                { backgroundColor: keyBg },
-                isHeocon && styles.neoDigitKey,
+                styles.neoDigitKey,
+                glassKeyStyle,
               ]}
               onPress={() => handlePressDigit('0')}
               activeOpacity={0.65}
@@ -299,8 +282,8 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
             <TouchableOpacity
               style={[
                 styles.digitKey,
-                { backgroundColor: keyBg },
-                isHeocon && styles.neoDigitKey,
+                styles.neoDigitKey,
+                glassKeyStyle,
               ]}
               onPress={handlePressTripleZero}
               activeOpacity={0.65}
@@ -308,7 +291,7 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
               <Text
                 style={[
                   styles.digitKeySpecialText,
-                  { color: isHeocon ? '#2B2118' : accentColor },
+                  { color: keyText },
                 ]}
               >
                 000
@@ -318,8 +301,8 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
             <TouchableOpacity
               style={[
                 styles.digitKey,
-                { backgroundColor: keyBg },
-                isHeocon && styles.neoDigitKey,
+                styles.neoDigitKey,
+                glassKeyStyle,
               ]}
               onPress={handleClearAll}
               activeOpacity={0.65}
@@ -328,7 +311,7 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
                 style={[
                   styles.digitKeyText,
                   {
-                    color: isHeocon ? '#E0452B' : tokens.textMuted,
+                    color: tokens.danger,
                     fontSize: 16,
                     fontWeight: '800',
                   },
@@ -346,8 +329,8 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
           <TouchableOpacity
             style={[
               styles.backspaceKey,
-              { backgroundColor: keyBg },
-              isHeocon && styles.neoBackspaceKey,
+              styles.neoBackspaceKey,
+              glassKeyStyle,
             ]}
             onPress={handleBackspace}
             onLongPress={handleClearAll}
@@ -355,7 +338,7 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
           >
             <Delete
               size={22}
-              color={isHeocon ? '#2B2118' : tokens.text}
+              color={keyText}
               strokeWidth={2.4}
             />
           </TouchableOpacity>
@@ -364,26 +347,12 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
           <TouchableOpacity
             style={[
               styles.submitKey,
-              isHeocon
-                ? {
-                    backgroundColor:
-                      amount > 0 && !disabled ? '#F4B93B' : '#E2D8C3',
-                    borderWidth: 3,
-                    borderColor: '#2B2118',
-                    shadowColor: '#2B2118',
-                    shadowOffset: { width: 0, height: 3 },
-                    shadowOpacity: 1,
-                    shadowRadius: 0,
-                    elevation: 3,
-                  }
-                : {
-                    backgroundColor:
-                      amount > 0 && !disabled
-                        ? accentColor
-                        : isDark
-                        ? '#253242'
-                        : '#E2D8C3',
-                  },
+              amount > 0 && !disabled
+                ? glassPrimaryStyle
+                : [
+                    glassKeyStyle,
+                    { backgroundColor: disabledSubmitBg, borderBottomWidth: 2 },
+                  ],
             ]}
             onPress={handleSubmit}
             disabled={disabled || amount <= 0}
@@ -391,7 +360,7 @@ export const MandCashierKeyboard: React.FC<MandCashierKeyboardProps> = ({
           >
             <Check
               size={28}
-              color={isHeocon ? '#2B2118' : '#FFFFFF'}
+              color={amount > 0 && !disabled ? tokens.textOnPrimary : tokens.textMuted}
               strokeWidth={3.2}
             />
           </TouchableOpacity>
@@ -539,23 +508,9 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   neoDigitKey: {
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    borderRadius: 12,
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 2,
+    borderRadius: 14,
   },
   neoBackspaceKey: {
-    borderWidth: 2,
-    borderColor: '#2B2118',
-    borderRadius: 12,
-    shadowColor: '#2B2118',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 2,
+    borderRadius: 14,
   },
 });

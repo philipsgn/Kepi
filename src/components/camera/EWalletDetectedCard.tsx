@@ -22,6 +22,7 @@ import { Colors } from '../../constants/colors';
 import { EWalletDetectionResult } from '../../utils/qr/walletDeeplink';
 import { useTheme } from '../../theme/ThemeContext';
 import { useBudgetStore } from '../../store/budgetStore';
+import { GlassBlurFill, getTactileGlass3DStyle } from './GlassCameraPrimitives';
 
 interface EWalletDetectedCardProps {
   wallet: EWalletDetectionResult;
@@ -72,12 +73,11 @@ export const EWalletDetectedCard: React.FC<EWalletDetectedCardProps> = ({
     <View
       style={[
         styles.cardContainer,
-        {
-          backgroundColor: isDark ? 'rgba(18, 24, 34, 0.96)' : 'rgba(255, 253, 248, 0.98)',
-          borderColor: isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(22, 34, 49, 0.12)',
-        },
+        getTactileGlass3DStyle(tokens, 'strong', 3),
+        { overflow: 'hidden' },
       ]}
     >
+      <GlassBlurFill intensity={30} />
       {/* 1. Header Bar: E-Wallet Identity & Dismiss Button */}
       <View style={styles.cardHeader}>
         <View style={styles.headerLeft}>

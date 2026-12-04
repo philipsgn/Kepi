@@ -4,6 +4,7 @@ import { Inbox, ChevronRight } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { Colors } from '../../constants/colors';
 import { useTheme } from '../../theme/ThemeContext';
+import { GlassBlurFill, getTactileGlass3DStyle } from '../camera/GlassCameraPrimitives';
 
 interface ConfirmationPillBannerProps {
   count: number;
@@ -16,7 +17,7 @@ export const ConfirmationPillBanner: React.FC<ConfirmationPillBannerProps> = ({
   onPress,
   style,
 }) => {
-  const { isDark } = useTheme();
+  const { tokens } = useTheme();
 
   if (count <= 0) return null;
 
@@ -31,29 +32,27 @@ export const ConfirmationPillBanner: React.FC<ConfirmationPillBannerProps> = ({
       onPress={handlePress}
       style={[
         styles.pillContainer,
-        {
-          backgroundColor: isDark ? 'rgba(26, 36, 51, 0.92)' : 'rgba(255, 255, 255, 0.95)',
-          borderColor: isDark ? 'rgba(229, 152, 68, 0.40)' : 'rgba(229, 152, 68, 0.45)',
-          shadowColor: Colors.primaryYellow,
-        },
+        getTactileGlass3DStyle(tokens, 'strong', 2),
+        { overflow: 'hidden' },
         style,
       ]}
     >
+      <GlassBlurFill intensity={24} />
       {/* Icon with glowing notification dot */}
       <View style={styles.iconWrapper}>
-        <Inbox size={16} color={Colors.primaryYellow} strokeWidth={2.4} />
-        <View style={styles.glowDot} />
+        <Inbox size={16} color={tokens.primary} strokeWidth={2.4} />
+        <View style={[styles.glowDot, { backgroundColor: tokens.primary }]} />
       </View>
 
       {/* Label with count */}
-      <Text style={[styles.pillText, { color: isDark ? '#FAF6EC' : '#141D26' }]}>
-        <Text style={styles.countText}>{count}</Text> khoản cần xác nhận
+      <Text style={[styles.pillText, { color: tokens.text }]}>
+        <Text style={[styles.countText, { color: tokens.primary }]}>{count}</Text> khoản cần xác nhận
       </Text>
 
       {/* Trailing chevron */}
       <ChevronRight
         size={14}
-        color={isDark ? '#8C9DAC' : '#65778B'}
+        color={tokens.textMuted}
         strokeWidth={2.2}
       />
     </TouchableOpacity>

@@ -3126,10 +3126,10 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(roofCode.includes('zzzContainer') && roofCode.includes('zzzText'), 'PiggyCameraRoof must display sleeping Zzz effect');
   assert.ok(roofCode.includes('#F9B8C4') || roofCode.includes('#F4B93B'), 'PiggyCameraRoof must use prototype brand colors');
 
-  // 2. ShutterButton Neo-Brutalist
-  assert.ok(shutterCode.includes('#F4B93B'), 'Shutter outer ring must use yellow brand color #F4B93B');
-  assert.ok(shutterCode.includes('#E0452B'), 'Shutter inner core must use red accent #E0452B');
-  assert.ok(shutterCode.includes('#2B2118'), 'Shutter must use ink border #2B2118');
+  // 2. ShutterButton Tactile 3D Frosted Glass (QĐ 315)
+  assert.ok(shutterCode.includes('tokens.glassHighlight') && shutterCode.includes('tokens.glassPrimaryEdge3D'), 'Shutter outer ring must use frosted 3D glass rim & depth lip');
+  assert.ok(shutterCode.includes('tokens.primary'), 'Shutter inner core must adapt dynamically to tokens.primary');
+  assert.ok(shutterCode.includes('GlassBlurFill'), 'Shutter must render GlassBlurFill frosted backdrop');
 
   // 3. PolaroidReviewCard Component
   assert.ok(polaroidCode.includes("rotate: '-3deg'") || polaroidCode.includes('rotate: "-3deg"'), 'Polaroid frame must have -3deg retro tilt');
@@ -4430,8 +4430,8 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   // 5. Cấu hình barcodeScannerEnabled: true trong app.json
   assert.ok(appJsonCode.includes('"barcodeScannerEnabled": true'), 'app.json expo-camera must enable barcodeScannerEnabled');
 
-  // 6. Đổi màu placeholder sang Đen Thao Tác Ống Kính (#1C1814)
-  assert.ok(indexCode.includes("backgroundColor: '#1C1814'"), 'viewfinderContainer must use neutral dark aperture #1C1814');
+  // 6. Đổi màu nền khung ngắm sang kính mờ sáng (nâng cấp từ #1C1814 theo QĐ 315)
+  assert.ok(indexCode.includes('tokens.glassFallbackBg'), 'viewfinderContainer must use bright frosted glass tokens.glassFallbackBg (QD 315)');
 
   // 7. Living Documentation Sync Audit
   assert.ok(decisionsCode.includes('159'), 'DECISIONS.md must document Quyết định 159');
@@ -4549,10 +4549,10 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(tabbarCode.includes('getTabActiveStyle'), 'FloatingPillTabBar must use getTabActiveStyle for theme sync');
   assert.ok(tabbarCode.includes('#F43F5E') && tabbarCode.includes('#3B0713'), 'FloatingPillTabBar must support pink active pills');
 
-  // 2. ShutterButton chuẩn Neo-Brutalist cả 2 Theme
-  assert.ok(shutterCode.includes('tokens.border'), 'ShutterButton must adapt outer ring border to tokens.border');
+  // 2. ShutterButton chuẩn Tactile 3D Frosted Glass cả 2 Theme (QĐ 315)
+  assert.ok(shutterCode.includes('tokens.glassHighlight') || shutterCode.includes('tokens.border'), 'ShutterButton must adapt outer ring rim to theme tokens');
   assert.ok(shutterCode.includes('tokens.primary'), 'ShutterButton must adapt outer ring background to tokens.primary');
-  assert.ok(shutterCode.includes('borderWidth: 3.5'), 'ShutterButton inner core must have 3.5px border');
+  assert.ok(shutterCode.includes('tokens.glassPrimaryEdge3D'), 'ShutterButton must use themed 3D glass lip tokens.glassPrimaryEdge3D');
 
   // 3. Tab Camera (index.tsx) không còn fallback cứng #FFF5F7, chip chọn bừng tokens.primary
   assert.ok(!indexCode.includes("tokens.bg || '#FFF5F7'"), 'index.tsx must not fallback to hardcoded #FFF5F7');
@@ -13244,4 +13244,42 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 245 Passed: Stadium Stand Walkway Anti-Spin, Zero-Backward-Detour & Ramp Raycast QĐ 314 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 245 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (245/245)!');
+// ---------------------------------------------------------------------------
+// Test 246: QĐ 315 — Tab Camera Tactile 3D Frosted Glass, Keypad Theme Sync & Zero Dark Boxes
+// ---------------------------------------------------------------------------
+{
+  const tokensSrc246 = fs.readFileSync(path.join(__dirname, 'src', 'theme', 'tokens.ts'), 'utf8');
+  const primSrc246 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'GlassCameraPrimitives.tsx'), 'utf8');
+  const keypadSrc246 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'common', 'MandCashierKeyboard.tsx'), 'utf8');
+  const indexSrc246 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+  const momentSrc246 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'LocketMomentCard.tsx'), 'utf8');
+  const bankPillSrc246 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'BankNotificationFloatingPill.tsx'), 'utf8');
+  const styleDoc246 = fs.readFileSync(path.join(__dirname, 'docs', 'STYLE_HEOCON.md'), 'utf8');
+  const camDoc246 = fs.readFileSync(path.join(__dirname, 'docs', 'screens', 'heocon', '09-CAMERA.md'), 'utf8');
+  const decDoc246 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+
+  // 1. Reactive glass & 3D edge tokens on ColorTokens
+  const glassKeys = ['glassSurface', 'glassSurfaceStrong', 'glassKeySurface', 'glassBorder', 'glassHighlight', 'glassEdge3D', 'glassPrimaryEdge3D', 'glassFallbackBg', 'glassBackdrop'];
+  for (const k of glassKeys) {
+    assert.ok(tokensSrc246.includes(k), 'tokens.ts must define ' + k + ' on ColorTokens, heoconTokens, and pinkTokens');
+  }
+
+  // 2. Shared GlassCameraPrimitives helper
+  assert.ok(primSrc246.includes('BlurView') && primSrc246.includes('backdropFilter') && primSrc246.includes('getTactileGlass3DStyle'), 'GlassCameraPrimitives must provide BlurView, backdropFilter, and getTactileGlass3DStyle');
+
+  // 3. MandCashierKeyboard must not force heocon and must use glass 3D styles
+  assert.ok(!keypadSrc246.includes("mode === 'heocon' || true"), 'MandCashierKeyboard must NOT force heocon theme over pink theme');
+  assert.ok(keypadSrc246.includes('getTactileGlass3DStyle') && keypadSrc246.includes('GlassBlurFill'), 'MandCashierKeyboard must use Tactile 3D Frosted Glass primitives');
+
+  // 4. Zero dark/black cards across Camera screen, LocketMomentCard, BankNotificationFloatingPill
+  assert.ok(!indexSrc246.includes('#1C1814') && !indexSrc246.includes('#162231'), 'app/(main)/index.tsx Camera screen must remove dark #1C1814 / #162231 boxes');
+  assert.ok(!momentSrc246.includes('#1E2836'), 'LocketMomentCard must remove dark #1E2836 photo well');
+  assert.ok(!bankPillSrc246.includes('rgba(14, 22, 32'), 'BankNotificationFloatingPill must remove dark rgba(14, 22, 32) fill');
+
+  // 5. Docs sync
+  assert.ok(styleDoc246.includes('315') && camDoc246.includes('315') && decDoc246.includes('315'), 'STYLE_HEOCON.md, 09-CAMERA.md, and DECISIONS.md must document Quyết định 315');
+
+  console.log('✅ Test 246 Passed: Tab Camera Tactile 3D Frosted Glass, Keypad Theme Sync & Zero Dark Boxes QĐ 315 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 246 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (246/246)!');
