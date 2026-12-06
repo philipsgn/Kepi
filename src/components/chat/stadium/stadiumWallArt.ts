@@ -17,11 +17,15 @@ function buildStadiumProceduralTextures(wgl) {
     return [cv, cv.getContext('2d')];
   }
 
-  function uploadTex(cv, repeat) {
-    if (!wgl || !wgl.gl) return null;
+  function uploadTex(name, cv, repeat) {
+    if (!wgl) return null;
+    if (typeof wgl.registerTextureCanvas === 'function') {
+      wgl.registerTextureCanvas(name, cv);
+    }
+    if (!wgl.gl) return name;
     var gl = wgl.gl;
     var tex = gl.createTexture();
-    if (!tex) return null;
+    if (!tex) return name;
     gl.bindTexture(gl.TEXTURE_2D, tex);
     if (typeof gl.pixelStorei === 'function') gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
@@ -30,7 +34,7 @@ function buildStadiumProceduralTextures(wgl) {
     var wrap = repeat !== false ? gl.REPEAT : gl.CLAMP_TO_EDGE;
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
-    return tex;
+    return name;
   }
 
   function buildCobbleFloorTex() {
@@ -50,7 +54,7 @@ function buildStadiumProceduralTextures(wgl) {
         ctx.fillRect(x + offset + 1, y + 1, tile - 2, 2);
       }
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildHoiAnWallTex() {
@@ -68,7 +72,7 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillRect(0, 114, 128, 14);
     ctx.fillStyle = '#4A5D34';
     ctx.fillRect(0, 110, 128, 4);
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildWoodCeilingTex() {
@@ -82,7 +86,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = '#2B160A';
       ctx.fillRect(0, y + 14, 128, 2);
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildFestivalCarpetTex() {
@@ -97,7 +101,7 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillRect(16, 16, 96, 96);
     ctx.fillStyle = '#FDE047';
     ctx.fillRect(58, 58, 12, 12);
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildDarkWoodTex() {
@@ -109,7 +113,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = x % 16 === 0 ? '#6E4225' : '#492914';
       ctx.fillRect(x, 0, 6, 64);
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildLanternSilkTex() {
@@ -121,7 +125,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = 'rgba(120,40,10,0.22)';
       ctx.fillRect(0, y, 64, 1);
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildDrumTex() {

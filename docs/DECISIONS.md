@@ -2473,3 +2473,10 @@
   1. **Khép kín 100% (`Y = 0..5.2m`):** Đóng trần gỗ lim + xà ngang treo dày đặc đèn lồng Hội An đa sắc + 4 bức tường vàng Phố Cổ khép kín (`X ∈ [-14.0, 14.0], Z ∈ [0, 28.0]`), xóa bỏ hoàn toàn `drawSaigonHorizonRing3D`.
   2. **Heo Con TPS 3D (`drawTpsPigWebgl`):** Dùng `drawTpsPigWebgl(wgl, st.pig, ...)` chuẩn từ `pixelTpsBillboards.ts`, di chuyển mượt trên sàn phẳng `Y = 0`, chạm ghế để ngồi nghỉ.
   3. **26 NPCs (`drawPixelHumanWebgl`) & Sân Khấu Múa Lân:** Đội Múa Lân đỏ-vàng nhún nhảy + người đánh trống hội ở trung tâm, khán giả vây quanh vỗ tay, khách đi dạo tung tăng, người ngồi thưởng trà, và 4 gian hàng văn hóa (Quầy Trà Sen, Bàn Thư Pháp Ông Đồ, Quầy Tò He, Sạp Đèn Lồng).
+
+
+---
+
+### Quyết định 324: Sửa Lỗi Màn Hình Vàng Phòng Lễ Hội Hội An 3D (Camera Trong Phòng & `registerTextureCanvas`)
+- **Nguyên nhân:** (1) Heo Con spawn ở `pigZ = 4.5` với `camDist = 6.2` đẩy camera ra `Z ≈ -1.4m` (sau bức tường vàng Nam `Z = 0.5`); (2) `stadiumWallArt.ts` chưa gọi `wgl.registerTextureCanvas(name, cv)` để `wgl.drawMesh` map texture.
+- **Giải pháp:** Spawn Heo Con tại `pigZ = 9.0`, clamp `cam.pos` trong `[X ∈ [-13.4, 13.4], Z ∈ [1.4, 26.0], Y ∈ [0.8, 4.8]]`, và đăng ký toàn bộ 11 texture qua `wgl.registerTextureCanvas(name, cv)` + truyền chuỗi tên texture vào `drawMesh`.

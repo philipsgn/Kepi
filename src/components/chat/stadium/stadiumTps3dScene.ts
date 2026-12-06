@@ -31,17 +31,17 @@ function getStadiumZoneAt(x, z) {
 
 function createStadiumTpsState() {
   var base = {
-    pig: { x: 0, y: 0.0, z: 4.5, face: 0, vx: 0, vz: 0, waypoints: [], blink: false, seated: false },
+    pig: { x: 0, y: 0.0, z: 9.0, face: 0, vx: 0, vz: 0, waypoints: [], blink: false, seated: false },
     pigX: 0,
     pigY: 0.0,
-    pigZ: 4.5,
+    pigZ: 9.0,
     pigFace: 0,
     pigVx: 0,
     pigVz: 0,
     walkPath: [],
     walkIdx: 0,
     targetX: 0,
-    targetZ: 4.5,
+    targetZ: 9.0,
     walking: false,
     t: 0,
     camYaw: 0,
@@ -361,6 +361,9 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     : (rawPos && rawPos.x !== undefined ? rawPos : { x: (cam && cam.x) || 0, y: (cam && cam.y) || 3, z: (cam && cam.z) || 0 });
   var lookPt = (cam && (cam.look || cam.target)) || { x: st.pigX, y: st.pigY + 0.85, z: st.pigZ };
   if (cam) {
+    camPos.x = Math.max(-13.4, Math.min(13.4, camPos.x));
+    camPos.y = Math.max(0.8, Math.min(4.8, camPos.y));
+    camPos.z = Math.max(1.4, Math.min(26.0, camPos.z));
     cam.pos = camPos;
     cam.lookX = cam.lookX !== undefined ? cam.lookX : lookPt.x;
     cam.lookY = cam.lookY !== undefined ? cam.lookY : lookPt.y;
@@ -381,45 +384,45 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
   }
 
   // 1. Nền sàn đá cuội cổ & Thảm lễ hội đỏ-vàng ở trung tâm (Y = 0)
-  drawBox(0, -0.25, 14.0, 30, 0.5, 28, [0.85, 0.82, 0.78], texSet && texSet.cobbleFloor);
-  drawBox(0, 0.02, 14.0, 7.2, 0.04, 7.2, [0.95, 0.85, 0.80], texSet && texSet.festivalCarpet);
+  drawBox(0, -0.25, 14.0, 30, 0.5, 28, [0.85, 0.82, 0.78], 'cobbleFloor');
+  drawBox(0, 0.02, 14.0, 7.2, 0.04, 7.2, [0.95, 0.85, 0.80], 'festivalCarpet');
 
   // 2. Trần gỗ lim khép kín 100% (Y = 5.2m) + Xà ngang gỗ
-  drawBox(0, 5.35, 14.0, 30, 0.3, 28, [0.55, 0.34, 0.18], texSet && texSet.woodCeiling);
+  drawBox(0, 5.35, 14.0, 30, 0.3, 28, [0.55, 0.34, 0.18], 'woodCeiling');
   for (var bz = 4.0; bz <= 24.0; bz += 4.0) {
-    drawBox(0, 5.05, bz, 29, 0.32, 0.36, [0.48, 0.28, 0.14], texSet && texSet.darkWood);
+    drawBox(0, 5.05, bz, 29, 0.32, 0.36, [0.48, 0.28, 0.14], 'darkWood');
   }
 
   // 3. 4 Bức tường vàng Phố Cổ khép kín 100% (không mở ra ngoài trời / nhà cao tầng)
-  drawBox(0, 2.6, 27.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(0, 2.6, 0.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(-14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(0, 4.1, 26.8, 7.5, 1.1, 0.2, [0.65, 0.38, 0.20], texSet && texSet.gateSign);
+  drawBox(0, 2.6, 27.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(0, 2.6, 0.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(-14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(0, 4.1, 26.8, 7.5, 1.1, 0.2, [0.65, 0.38, 0.20], 'gateSign');
 
   // 4. 4 Gian hàng lễ hội quanh phòng
-  drawBox(-12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
-  drawBox(-12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], texSet && texSet.teaSign);
-  drawBox(12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
-  drawBox(12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], texSet && texSet.calligraphySign);
-  drawBox(-12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
-  drawBox(-12.2, 2.8, 6.5, 2.2, 0.7, 3.2, [0.95, 0.85, 0.55], texSet && texSet.toHeSign);
-  drawBox(12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
+  drawBox(-12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], 'darkWood');
+  drawBox(-12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], 'teaSign');
+  drawBox(12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], 'darkWood');
+  drawBox(12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], 'calligraphySign');
+  drawBox(-12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], 'darkWood');
+  drawBox(-12.2, 2.8, 6.5, 2.2, 0.7, 3.2, [0.95, 0.85, 0.55], 'toHeSign');
+  drawBox(12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], 'darkWood');
 
   // 5. Trống hội múa lân ở trung tâm
-  drawBox(2.1, 0.45, 15.6, 0.9, 0.9, 0.9, [0.95, 0.82, 0.70], texSet && texSet.drumTex);
+  drawBox(2.1, 0.45, 15.6, 0.9, 0.9, 0.9, [0.95, 0.82, 0.70], 'drumTex');
 
   // 6. Ghế gỗ ngồi nghỉ
   for (var j = 0; j < st.stools.length; j++) {
     var b = st.stools[j];
-    drawBox(b.x, 0.24, b.z, b.w, 0.48, b.d, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
+    drawBox(b.x, 0.24, b.z, b.w, 0.48, b.d, [0.60, 0.36, 0.18], 'darkWood');
   }
 
   // 7. Dàn đèn lồng Hội An treo kín dưới trần gỗ đung đưa nhẹ
   for (var l = 0; l < st.lanterns.length; l++) {
     var ln = st.lanterns[l];
     var sway = Math.sin(st.t * 1.9 + ln.phase) * 0.08;
-    drawBox(ln.x + sway, ln.y, ln.z, 0.42, 0.58, 0.42, [0.98, 0.74, 0.36], texSet && texSet.lanternSilk);
+    drawBox(ln.x + sway, ln.y, ln.z, 0.42, 0.58, 0.42, [0.98, 0.74, 0.36], 'lanternSilk');
   }
 
   // 8. 26 NPCs tung tăng (dùng drawPixelHumanWebgl chuẩn TPS 3D)
