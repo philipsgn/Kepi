@@ -207,7 +207,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: 1,
             actionType: 'jump_joy',
             fastDash: true,
-            bubbleText: 'Đang bước vào Sân Vận Động Trống Đồng FIFA...',
+            bubbleText: 'Đang bước vào Phố Cổ Hội An...',
           },
           {
             id: 'pagoda_gate',

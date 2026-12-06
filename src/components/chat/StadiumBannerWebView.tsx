@@ -108,10 +108,10 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
 
   return (
     <WebglTpsBannerShell
-      title="Sân Vận Động Trống Đồng FIFA WebGL 3D"
+      title="Sân Đèn Lồng Phố Cổ Hội An WebGL 3D"
       backgroundHex="#2B120C"
       venueAudioId="stadium"
-      showDebugButton={true}
+      showDebugButton={false}
       wallArtScript={wallArtScript}
       sceneScript={sceneScript}
       initScript={initScript}

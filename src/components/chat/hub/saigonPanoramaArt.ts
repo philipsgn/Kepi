@@ -444,54 +444,50 @@ function drawSaigonLandmarks(c, pal) {
   R(c, 448, 62, 6, 6, '#B55B34'); E(c, 451, 59, 4, 3, '#3D8C40');
   R(c, 486, 62, 6, 6, '#B55B34'); E(c, 489, 59, 4, 3, '#3D8C40');
 
-  // ---- 6. SÂN VẬN ĐỘNG BÓNG ĐÁ THỐNG NHẤT (x: 536..686, y: 10..68) — MỚI ----
-  // 4 Trụ đèn pha cao vút
-  var floodXs = [544, 576, 646, 678];
-  for (var fi = 0; fi < floodXs.length; fi++) {
-    var fx = floodXs[fi];
-    R(c, fx, 14, 3, 36, '#7C8B99');
-    R(c, fx, 14, 1, 36, '#B5C4D1');
-    // Giàn đèn pha lớn trên đỉnh
-    R(c, fx - 5, 9, 13, 6, '#2B2118');
-    R(c, fx - 4, 10, 11, 4, '#FFF9C4');
-    R(c, fx - 3, 11, 2, 2, '#FFFFFF'); R(c, fx + 1, 11, 2, 2, '#FFFFFF'); R(c, fx + 4, 11, 2, 2, '#FFFFFF');
+  // ---- 6. PHỐ CỔ HỘI AN — SÂN ĐÈN LỒNG & CỔNG GỖ CỔ (x: 536..686, y: 10..68) — QĐ 322 ----
+  // Dãy nhà cổ tường vàng mù tạt 2 bên & mái ngói âm dương rêu phong
+  R(c, 538, 30, 146, 38, '#F4C842'); // Tường vàng Hội An ấm áp
+  R(c, 538, 30, 2, 38, '#2B2118'); R(c, 682, 30, 2, 38, '#2B2118');
+  R(c, 540, 32, 142, 3, '#E5B230'); // Bóng hắt dưới mái
+  // Mái ngói âm dương đất nung rêu phong 2 tầng
+  R(c, 535, 22, 152, 9, '#8F3D28');
+  R(c, 535, 22, 152, 2, '#B35237');
+  R(c, 535, 30, 152, 2, '#2B2118');
+  for (var htx = 539; htx < 682; htx += 6) {
+    R(c, htx, 23, 2, 7, '#6D2C1D'); // Rãnh ngói âm dương
+    if (htx % 12 === 3) R(c, htx + 2, 25, 2, 3, '#4F6A3A'); // Rêu xanh cổ kính
   }
-  // Sân cỏ xanh & hàng khán đài lộ phía trên
-  R(c, 542, 26, 138, 16, '#2E7D32');
-  R(c, 542, 32, 138, 1, '#FFFFFF'); // Đường biên sân cỏ
-  R(c, 560, 27, 102, 5, '#455A64'); // Khán đài đối diện
-  // Khán giả chấm sắc màu trên khán đài
-  var fanCols = ['#E0452B','#F4B93B','#FFFFFF','#38BDF8','#EF4444'];
-  for (var fxi = 562; fxi < 660; fxi += 3) {
-    R(c, fxi, 28 + (fxi % 2), 2, 2, fanCols[fxi % fanCols.length]);
+  // Lầu vọng cảnh mái cong ở giữa (x: 582..640)
+  R(c, 584, 14, 54, 10, '#F4C842');
+  R(c, 578, 10, 66, 6, '#8F3D28');
+  R(c, 578, 10, 66, 2, '#B35237');
+  R(c, 576, 12, 4, 2, '#F4B93B'); R(c, 642, 12, 4, 2, '#F4B93B'); // Đầu đao cong vàng
+  R(c, 594, 16, 34, 6, '#4A2C18'); // Cửa gỗ lầu trên
+  // Cửa sổ gỗ song con tiện 2 bên
+  var hoiAnWins = [550, 568, 646, 664];
+  for (var hwi = 0; hwi < hoiAnWins.length; hwi++) {
+    var wx = hoiAnWins[hwi];
+    R(c, wx, 39, 12, 14, '#4A2C18');
+    R(c, wx + 2, 41, 8, 10, '#784828');
+    R(c, wx + 5, 41, 2, 10, '#4A2C18');
   }
-  // Mái vòm khán đài A đúc hoa văn Trống Đồng Đông Sơn (ánh đồng-đỏ son — QĐ 231)
-  R(c, 538, 34, 146, 8, '#E6EEF5');
-  R(c, 542, 31, 138, 4, '#9A631B'); // Mái vòm đồng cổ Trống Đồng
-  R(c, 544, 32, 134, 1, '#F3C969'); // Chỉ vàng đồng ánh kim
-  for (var tdm = 548; tdm < 672; tdm += 12) {
-    R(c, tdm, 33, 6, 1, '#B8291E'); // Họa tiết Chim Lạc & Mặt Trời Trống Đồng
+  // Dây đèn lồng Hội An nhiều màu treo dọc mái hiên
+  var lanternCols = ['#EF4444', '#F59E0B', '#EC4899', '#38BDF8', '#22C55E'];
+  for (var lxi = 544; lxi <= 676; lxi += 11) {
+    var lc = lanternCols[(lxi / 11 | 0) % lanternCols.length];
+    R(c, lxi + 1, 32, 1, 3, '#2B2118');
+    R(c, lxi, 35, 3, 4, lc);
+    R(c, lxi + 1, 36, 1, 2, '#FFF7CC');
   }
-  R(c, 538, 34, 146, 2, '#B8291E'); // Viền đỏ son biểu tượng SVĐ Trống Đồng
-  R(c, 538, 41, 146, 2, '#2B2118');
-  // Khối mặt tiền khán đài A & cổng chính
-  R(c, 540, 43, 142, 25, '#EEF2F5');
-  R(c, 540, 43, 2, 25, '#2B2118'); R(c, 680, 43, 2, 25, '#2B2118');
-  // Các trụ vòm xanh-trắng
-  for (var sx = 548; sx <= 668; sx += 15) {
-    R(c, sx, 43, 4, 25, '#2563EB');
-    R(c, sx + 1, 43, 1, 25, '#60A5FA');
-  }
-  // Bảng hiệu lớn "SVD THONG NHAT" chính giữa
-  R(c, 578, 44, 66, 9, '#1B3B73');
-  R(c, 579, 45, 64, 7, '#1D4ED8');
-  R(c, 581, 47, 60, 2, '#FFE066'); // Chữ vàng nổi bật
-  // Cổng vào sân cỏ & bảng tỷ số
-  R(c, 594, 54, 34, 14, '#2B2118');
-  R(c, 596, 56, 30, 12, '#2E7D32');
-  R(c, 606, 59, 10, 9, '#1B4D21');
-  // Quả bóng pixel trang trí trên cổng
-  E(c, 611, 56, 3, 3, '#FFFFFF'); R(c, 611, 56, 1, 1, '#2B2118');
+  // Cổng vòm gỗ chính giữa dẫn vào Sân Đèn Lồng
+  R(c, 594, 48, 34, 20, '#4A2C18');
+  R(c, 596, 50, 30, 18, '#2B2118');
+  R(c, 598, 52, 26, 16, '#784828');
+  R(c, 603, 55, 16, 13, '#1C1410'); // Lối vào sân trong
+  // Biển hiệu gỗ "PHỐ CỔ HỘI AN"
+  R(c, 586, 38, 50, 9, '#5C3419');
+  R(c, 587, 39, 48, 7, '#7A4624');
+  R(c, 591, 42, 40, 2, '#FFE066');
 
   // ---- 7. CHÙA VIỆT NAM CỔ KÍNH HÙNG VĨ (x: 688..856, y: 4..68) — 3 LỚP: CÂY XANH XA + CHÙA MỘT CỘT + TAM QUAN + CÂY ĐA (QĐ 230) ----
   // Lớp 1A: Rặng cây xanh xa mướt mắt bao quanh khuôn viên chùa
