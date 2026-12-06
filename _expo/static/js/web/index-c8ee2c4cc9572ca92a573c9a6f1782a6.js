@@ -16788,11 +16788,15 @@ function buildStadiumProceduralTextures(wgl) {
     return [cv, cv.getContext('2d')];
   }
 
-  function uploadTex(cv, repeat) {
-    if (!wgl || !wgl.gl) return null;
+  function uploadTex(name, cv, repeat) {
+    if (!wgl) return null;
+    if (typeof wgl.registerTextureCanvas === 'function') {
+      wgl.registerTextureCanvas(name, cv);
+    }
+    if (!wgl.gl) return name;
     var gl = wgl.gl;
     var tex = gl.createTexture();
-    if (!tex) return null;
+    if (!tex) return name;
     gl.bindTexture(gl.TEXTURE_2D, tex);
     if (typeof gl.pixelStorei === 'function') gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
@@ -16801,7 +16805,7 @@ function buildStadiumProceduralTextures(wgl) {
     var wrap = repeat !== false ? gl.REPEAT : gl.CLAMP_TO_EDGE;
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
-    return tex;
+    return name;
   }
 
   function buildCobbleFloorTex() {
@@ -16821,7 +16825,7 @@ function buildStadiumProceduralTextures(wgl) {
         ctx.fillRect(x + offset + 1, y + 1, tile - 2, 2);
       }
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildHoiAnWallTex() {
@@ -16839,7 +16843,7 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillRect(0, 114, 128, 14);
     ctx.fillStyle = '#4A5D34';
     ctx.fillRect(0, 110, 128, 4);
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildWoodCeilingTex() {
@@ -16853,7 +16857,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = '#2B160A';
       ctx.fillRect(0, y + 14, 128, 2);
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildFestivalCarpetTex() {
@@ -16868,7 +16872,7 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillRect(16, 16, 96, 96);
     ctx.fillStyle = '#FDE047';
     ctx.fillRect(58, 58, 12, 12);
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildDarkWoodTex() {
@@ -16880,7 +16884,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = x % 16 === 0 ? '#6E4225' : '#492914';
       ctx.fillRect(x, 0, 6, 64);
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildLanternSilkTex() {
@@ -16892,7 +16896,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = 'rgba(120,40,10,0.22)';
       ctx.fillRect(0, y, 64, 1);
     }
-    return uploadTex(cv, true);
+    return uploadTex('cobbleFloor', cv, true);
   }
 
   function buildDrumTex() {
@@ -16960,17 +16964,17 @@ function getStadiumZoneAt(x, z) {
 
 function createStadiumTpsState() {
   var base = {
-    pig: { x: 0, y: 0.0, z: 4.5, face: 0, vx: 0, vz: 0, waypoints: [], blink: false, seated: false },
+    pig: { x: 0, y: 0.0, z: 9.0, face: 0, vx: 0, vz: 0, waypoints: [], blink: false, seated: false },
     pigX: 0,
     pigY: 0.0,
-    pigZ: 4.5,
+    pigZ: 9.0,
     pigFace: 0,
     pigVx: 0,
     pigVz: 0,
     walkPath: [],
     walkIdx: 0,
     targetX: 0,
-    targetZ: 4.5,
+    targetZ: 9.0,
     walking: false,
     t: 0,
     camYaw: 0,
@@ -17290,6 +17294,9 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     : (rawPos && rawPos.x !== undefined ? rawPos : { x: (cam && cam.x) || 0, y: (cam && cam.y) || 3, z: (cam && cam.z) || 0 });
   var lookPt = (cam && (cam.look || cam.target)) || { x: st.pigX, y: st.pigY + 0.85, z: st.pigZ };
   if (cam) {
+    camPos.x = Math.max(-13.4, Math.min(13.4, camPos.x));
+    camPos.y = Math.max(0.8, Math.min(4.8, camPos.y));
+    camPos.z = Math.max(1.4, Math.min(26.0, camPos.z));
     cam.pos = camPos;
     cam.lookX = cam.lookX !== undefined ? cam.lookX : lookPt.x;
     cam.lookY = cam.lookY !== undefined ? cam.lookY : lookPt.y;
@@ -17310,45 +17317,45 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
   }
 
   // 1. Nền sàn đá cuội cổ & Thảm lễ hội đỏ-vàng ở trung tâm (Y = 0)
-  drawBox(0, -0.25, 14.0, 30, 0.5, 28, [0.85, 0.82, 0.78], texSet && texSet.cobbleFloor);
-  drawBox(0, 0.02, 14.0, 7.2, 0.04, 7.2, [0.95, 0.85, 0.80], texSet && texSet.festivalCarpet);
+  drawBox(0, -0.25, 14.0, 30, 0.5, 28, [0.85, 0.82, 0.78], 'cobbleFloor');
+  drawBox(0, 0.02, 14.0, 7.2, 0.04, 7.2, [0.95, 0.85, 0.80], 'festivalCarpet');
 
   // 2. Trần gỗ lim khép kín 100% (Y = 5.2m) + Xà ngang gỗ
-  drawBox(0, 5.35, 14.0, 30, 0.3, 28, [0.55, 0.34, 0.18], texSet && texSet.woodCeiling);
+  drawBox(0, 5.35, 14.0, 30, 0.3, 28, [0.55, 0.34, 0.18], 'woodCeiling');
   for (var bz = 4.0; bz <= 24.0; bz += 4.0) {
-    drawBox(0, 5.05, bz, 29, 0.32, 0.36, [0.48, 0.28, 0.14], texSet && texSet.darkWood);
+    drawBox(0, 5.05, bz, 29, 0.32, 0.36, [0.48, 0.28, 0.14], 'darkWood');
   }
 
   // 3. 4 Bức tường vàng Phố Cổ khép kín 100% (không mở ra ngoài trời / nhà cao tầng)
-  drawBox(0, 2.6, 27.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(0, 2.6, 0.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(-14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
-  drawBox(0, 4.1, 26.8, 7.5, 1.1, 0.2, [0.65, 0.38, 0.20], texSet && texSet.gateSign);
+  drawBox(0, 2.6, 27.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(0, 2.6, 0.5, 30, 5.2, 1.0, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(-14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(14.5, 2.6, 14.0, 1.0, 5.2, 28, [0.95, 0.85, 0.55], 'hoiAnWall');
+  drawBox(0, 4.1, 26.8, 7.5, 1.1, 0.2, [0.65, 0.38, 0.20], 'gateSign');
 
   // 4. 4 Gian hàng lễ hội quanh phòng
-  drawBox(-12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
-  drawBox(-12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], texSet && texSet.teaSign);
-  drawBox(12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
-  drawBox(12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], texSet && texSet.calligraphySign);
-  drawBox(-12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
-  drawBox(-12.2, 2.8, 6.5, 2.2, 0.7, 3.2, [0.95, 0.85, 0.55], texSet && texSet.toHeSign);
-  drawBox(12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
+  drawBox(-12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], 'darkWood');
+  drawBox(-12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], 'teaSign');
+  drawBox(12.2, 0.55, 21.6, 2.4, 1.1, 4.0, [0.60, 0.36, 0.18], 'darkWood');
+  drawBox(12.2, 2.8, 21.6, 2.2, 0.7, 3.4, [0.95, 0.85, 0.55], 'calligraphySign');
+  drawBox(-12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], 'darkWood');
+  drawBox(-12.2, 2.8, 6.5, 2.2, 0.7, 3.2, [0.95, 0.85, 0.55], 'toHeSign');
+  drawBox(12.2, 0.55, 6.5, 2.4, 1.1, 3.6, [0.60, 0.36, 0.18], 'darkWood');
 
   // 5. Trống hội múa lân ở trung tâm
-  drawBox(2.1, 0.45, 15.6, 0.9, 0.9, 0.9, [0.95, 0.82, 0.70], texSet && texSet.drumTex);
+  drawBox(2.1, 0.45, 15.6, 0.9, 0.9, 0.9, [0.95, 0.82, 0.70], 'drumTex');
 
   // 6. Ghế gỗ ngồi nghỉ
   for (var j = 0; j < st.stools.length; j++) {
     var b = st.stools[j];
-    drawBox(b.x, 0.24, b.z, b.w, 0.48, b.d, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
+    drawBox(b.x, 0.24, b.z, b.w, 0.48, b.d, [0.60, 0.36, 0.18], 'darkWood');
   }
 
   // 7. Dàn đèn lồng Hội An treo kín dưới trần gỗ đung đưa nhẹ
   for (var l = 0; l < st.lanterns.length; l++) {
     var ln = st.lanterns[l];
     var sway = Math.sin(st.t * 1.9 + ln.phase) * 0.08;
-    drawBox(ln.x + sway, ln.y, ln.z, 0.42, 0.58, 0.42, [0.98, 0.74, 0.36], texSet && texSet.lanternSilk);
+    drawBox(ln.x + sway, ln.y, ln.z, 0.42, 0.58, 0.42, [0.98, 0.74, 0.36], 'lanternSilk');
   }
 
   // 8. 26 NPCs tung tăng (dùng drawPixelHumanWebgl chuẩn TPS 3D)
