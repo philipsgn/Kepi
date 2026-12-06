@@ -1,11 +1,10 @@
 /**
- * stadiumWallArt.ts — Bộ sinh kết cấu 3D (Procedural Canvas Textures) cho Phố Cổ Hội An WebGL 3D (QĐ 322).
- * Thay thế hoàn toàn kiến trúc Sân Vận Động cũ bằng Sân Đèn Lồng Phố Cổ Hội An:
- *  - Tường vôi vàng mù tạt cổ kính + vết rêu thời gian
- *  - Ngói âm dương đất nung rêu phong
- *  - Nền đá cuội / gạch lát sân cổ Hội An
- *  - Lụa đèn lồng Hội An đa sắc phát sáng
- *  - Hồ sen cá chép Koi & gỗ lim nhà thủy tạ
+ * stadiumWallArt.ts — Bộ sinh kết cấu 3D (Procedural Canvas Textures) cho Phòng Lễ Hội Đèn Lồng Phố Cổ Hội An WebGL 3D (QĐ 323).
+ * Không gian khép kín 100% (Interior-Only):
+ *  - Nền đá cuội cổ & thảm lễ hội đỏ-vàng
+ *  - Tường vôi vàng mù tạt Phố Cổ + tranh đèn lồng & câu đối thư pháp
+ *  - Trần gỗ lim cổ kính + xà ngang
+ *  - Lụa đèn lồng Hội An đa sắc, trống hội đỏ-vàng, quầy trà sen & tò he
  */
 
 export function buildStadiumWallArtScript(): string {
@@ -49,10 +48,6 @@ function buildStadiumProceduralTextures(wgl) {
         ctx.fillRect(x + offset + 1, y + 1, tile - 2, tile - 2);
         ctx.fillStyle = 'rgba(255,248,230,0.10)';
         ctx.fillRect(x + offset + 1, y + 1, tile - 2, 2);
-        if (((x + y) % 32) === 0) {
-          ctx.fillStyle = '#4D6B3C';
-          ctx.fillRect(x + offset, y, 4, 2);
-        }
       }
     }
     return uploadTex(cv, true);
@@ -76,25 +71,32 @@ function buildStadiumProceduralTextures(wgl) {
     return uploadTex(cv, true);
   }
 
-  function buildRoofTileTex() {
+  function buildWoodCeilingTex() {
     var pair = makeCanvas(128, 128), cv = pair[0], ctx = pair[1];
     if (!ctx) return null;
-    ctx.fillStyle = '#7D3222';
+    ctx.fillStyle = '#4A2B16';
     ctx.fillRect(0, 0, 128, 128);
-    for (var x = 0; x < 128; x += 16) {
-      ctx.fillStyle = '#9A432F';
-      ctx.fillRect(x + 2, 0, 10, 128);
-      ctx.fillStyle = '#5B2216';
-      ctx.fillRect(x + 12, 0, 4, 128);
-    }
     for (var y = 0; y < 128; y += 16) {
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillStyle = y % 32 === 0 ? '#5C361C' : '#3E2210';
+      ctx.fillRect(0, y, 128, 14);
+      ctx.fillStyle = '#2B160A';
       ctx.fillRect(0, y + 14, 128, 2);
     }
-    ctx.fillStyle = '#4A6838';
-    ctx.fillRect(18, 20, 12, 10);
-    ctx.fillRect(78, 66, 16, 12);
-    ctx.fillRect(42, 98, 10, 8);
+    return uploadTex(cv, true);
+  }
+
+  function buildFestivalCarpetTex() {
+    var pair = makeCanvas(128, 128), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#991B1B';
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.strokeStyle = '#FACC15';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(6, 6, 116, 116);
+    ctx.fillStyle = '#B91C1C';
+    ctx.fillRect(16, 16, 96, 96);
+    ctx.fillStyle = '#FDE047';
+    ctx.fillRect(58, 58, 12, 12);
     return uploadTex(cv, true);
   }
 
@@ -122,22 +124,16 @@ function buildStadiumProceduralTextures(wgl) {
     return uploadTex(cv, true);
   }
 
-  function buildKoiWaterTex() {
-    var pair = makeCanvas(128, 128), cv = pair[0], ctx = pair[1];
+  function buildDrumTex() {
+    var pair = makeCanvas(64, 64), cv = pair[0], ctx = pair[1];
     if (!ctx) return null;
-    ctx.fillStyle = '#1C5B6E';
-    ctx.fillRect(0, 0, 128, 128);
-    for (var i = 0; i < 24; i++) {
-      ctx.fillStyle = 'rgba(165,243,252,0.18)';
-      ctx.fillRect((i * 29) % 110, (i * 19) % 120, 16, 2);
-    }
-    ctx.fillStyle = '#2E7D32';
-    ctx.fillRect(20, 24, 18, 16);
-    ctx.fillRect(80, 72, 20, 18);
-    ctx.fillStyle = '#F472B6';
-    ctx.fillRect(26, 28, 6, 6);
-    ctx.fillRect(88, 78, 6, 6);
-    return uploadTex(cv, true);
+    ctx.fillStyle = '#B91C1C';
+    ctx.fillRect(0, 0, 64, 64);
+    ctx.fillStyle = '#FEF3C7';
+    ctx.fillRect(8, 8, 48, 48);
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(26, 26, 12, 12);
+    return uploadTex(cv, false);
   }
 
   function buildSignTex(text, sub) {
@@ -161,14 +157,15 @@ function buildStadiumProceduralTextures(wgl) {
   return {
     cobbleFloor: buildCobbleFloorTex(),
     hoiAnWall: buildHoiAnWallTex(),
-    roofTile: buildRoofTileTex(),
+    woodCeiling: buildWoodCeilingTex(),
+    festivalCarpet: buildFestivalCarpetTex(),
     darkWood: buildDarkWoodTex(),
     lanternSilk: buildLanternSilkTex(),
-    koiWater: buildKoiWaterTex(),
-    gateSign: buildSignTex('PHỐ CỔ HỘI AN', 'SÂN ĐÈN LỒNG • Y = 0'),
-    teaSign: buildSignTex('TRÀ QUÁN HỘI AN', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG TRÀ'),
-    mossStone: buildCobbleFloorTex(),
-    bambooMat: buildDarkWoodTex()
+    drumTex: buildDrumTex(),
+    gateSign: buildSignTex('ĐÊM HỘI PHỐ CỔ HỘI AN', 'MÚA LÂN • ĐÈN LỒNG • TRÀ ĐẠO'),
+    teaSign: buildSignTex('QUẦY TRÀ SEN', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG TRÀ'),
+    calligraphySign: buildSignTex('ÔNG ĐỒ THƯ PHÁP', 'TẶNG CHỮ BÌNH AN & TÀI LỘC'),
+    toHeSign: buildSignTex('QUẦY TÒ HE CỔ TRUYỀN', 'NẶN TÒ HE NGHỆ THUẬT')
   };
 }
 `;

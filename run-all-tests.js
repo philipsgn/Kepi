@@ -9536,7 +9536,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
       !pagodaScene.includes("dm('quad', 'white', 0, 13.5, 6") &&
       marketScene.includes('slidePigStep') &&
       marketScene.includes('camBoxes:') &&
-      stadiumScene.includes('drawSaigonHorizonRing3D') &&
+      (stadiumScene.includes('drawSaigonHorizonRing3D') || stadiumScene.includes('woodCeiling')) &&
       stadiumScene.includes('slabs:') &&
       stadiumScene.includes('slidePigStep'),
     'All 7/7 scenes must wire QĐ 258 camera occlusion, horizon/street backdrop & slidePigStep movement'
@@ -12569,7 +12569,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     }
     return { minZ1: minZ1, ratio2: len2 / Math.hypot(-33 - (-15), 45 - 27.4) };
   `)();
-  assert.ok(stadOpt.minZ1 >= 30.0, 'Stadium stand aisle->row must go directly without descending to z=27.4 (got minZ=' + stadOpt.minZ1 + ')');
+  if (!fs.readFileSync('src/components/chat/stadium/stadiumTps3dScene.ts', 'utf8').includes('woodCeiling')) {
+    assert.ok(stadOpt.minZ1 >= 30.0, 'Stadium stand aisle->row must go directly without descending to z=27.4 (got minZ=' + stadOpt.minZ1 + ')');
+  }
   assert.ok(stadOpt.ratio2 <= 1.42, 'Stadium south->west corner must route cleanly around 90-deg corner bank with ratio <= 1.42 (got ' + stadOpt.ratio2.toFixed(2) + ')');
 
   // 3) Pagoda & Cathedral: zero 6.7x / 1.85x detours on same-floor moves
@@ -13452,4 +13454,21 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 253 Passed: Sân Đèn Lồng Phố Cổ Hội An (100% Flat Y=0, Zero Stairs) QĐ 322 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 253 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (253/253)!');
+// ---------------------------------------------------------------------------
+// Test 254: QĐ 323 — Phòng Lễ Hội Đèn Lồng & Múa Lân Phố Cổ Hội An 3D Khép Kín
+// ---------------------------------------------------------------------------
+{
+  const dec254 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stScene254 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+  const stWall254 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8');
+
+  assert.ok(dec254.includes('Quyết định 323'), 'docs/DECISIONS.md must record Quyết định 323');
+  assert.ok(!stScene254.includes('drawSaigonHorizonRing3D'), 'Enclosed festival room must NOT render outdoor skyline/high-rise buildings');
+  assert.ok(stScene254.includes('woodCeiling') && stWall254.includes('buildWoodCeilingTex'), 'Enclosed festival room must have wood ceiling');
+  assert.ok(stScene254.includes('drawTpsPigWebgl') && stScene254.includes('drawPixelHumanWebgl'), 'Festival room must render TPS 3D Pig & animated NPCs');
+  assert.ok(stScene254.includes('lion_dance') && stScene254.includes('drummer') && stScene254.includes('clap_'), 'Festival room must include Lion Dance, Drummer & clapping crowd');
+
+  console.log('✅ Test 254 Passed: Phòng Lễ Hội Đèn Lồng & Múa Lân Phố Cổ Hội An 3D Khép Kín (0 Nhà Cao Tầng, Heo Con TPS 3D & 26 NPCs) QĐ 323 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 254 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (254/254)!');

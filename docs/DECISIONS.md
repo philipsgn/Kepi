@@ -2463,3 +2463,13 @@
         2. `StadiumBannerWebView.tsx`: Đổi tiêu đề sang `"Sân Đèn Lồng Phố Cổ Hội An WebGL 3D"` và tắt `showDebugButton={false}`.
         3. `stadiumWallArt.ts` & `stadiumTps3dScene.ts`: Dựng mới hoàn toàn **Sân Đèn Lồng Phố Cổ Hội An** 1 tầng phẳng `Y = 0` (`X ∈ [-16, 16], Z ∈ [0, 32]`), đình trà gỗ mở 4 cột, đèn lồng ngũ sắc treo cao, hồ sen cá Koi, ghế gỗ ngồi nghỉ (`stools`), 0 cầu thang, 0 dốc nghiêng, 0 hành lang hẹp.
     - *Tài Liệu Đồng Bộ:* `docs/DECISIONS.md`, `src/components/chat/EntertainmentBannerWebView.tsx`, `src/components/chat/StadiumBannerWebView.tsx`, `src/components/chat/stadium/stadiumWallArt.ts`, `src/components/chat/stadium/stadiumTps3dScene.ts`, `run-all-tests.js`.
+
+
+---
+
+### Quyết định 323: Phòng Lễ Hội Đèn Lồng & Múa Lân Phố Cổ Hội An 3D Khép Kín (Interior-Only, Heo Con TPS 3D & 26 NPCs Tung Tăng)
+- **Bối cảnh:** Sau QĐ 322, không gian 3D bên trong Phố Cổ Hội An vẫn còn mở ra ngoài trời (gọi `drawSaigonHorizonRing3D` có nhà cao tầng) và chỉ có khối hộp tĩnh. Người dùng yêu cầu biến thành **căn phòng lễ hội khép kín 100%** (có trần nhà, 0 nhà cao tầng), có chú Heo Con TPS 3D khám phá và thật nhiều người tung tăng với nhiều hành động.
+- **Giải pháp:**
+  1. **Khép kín 100% (`Y = 0..5.2m`):** Đóng trần gỗ lim + xà ngang treo dày đặc đèn lồng Hội An đa sắc + 4 bức tường vàng Phố Cổ khép kín (`X ∈ [-14.0, 14.0], Z ∈ [0, 28.0]`), xóa bỏ hoàn toàn `drawSaigonHorizonRing3D`.
+  2. **Heo Con TPS 3D (`drawTpsPigWebgl`):** Dùng `drawTpsPigWebgl(wgl, st.pig, ...)` chuẩn từ `pixelTpsBillboards.ts`, di chuyển mượt trên sàn phẳng `Y = 0`, chạm ghế để ngồi nghỉ.
+  3. **26 NPCs (`drawPixelHumanWebgl`) & Sân Khấu Múa Lân:** Đội Múa Lân đỏ-vàng nhún nhảy + người đánh trống hội ở trung tâm, khán giả vây quanh vỗ tay, khách đi dạo tung tăng, người ngồi thưởng trà, và 4 gian hàng văn hóa (Quầy Trà Sen, Bàn Thư Pháp Ông Đồ, Quầy Tò He, Sạp Đèn Lồng).
