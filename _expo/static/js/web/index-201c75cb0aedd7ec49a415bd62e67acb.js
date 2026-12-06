@@ -36,9 +36,9 @@ __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"PixelIconChat",{enumerable:!0,get:function(){return n}}),Object.defineProperty(e,"PixelIconMapPin",{enumerable:!0,get:function(){return s}}),Object.defineProperty(e,"PixelIconGamepad",{enumerable:!0,get:function(){return c}}),Object.defineProperty(e,"PixelIconBack",{enumerable:!0,get:function(){return l}}),Object.defineProperty(e,"PixelIconReload",{enumerable:!0,get:function(){return u}}),Object.defineProperty(e,"PixelIconTicket",{enumerable:!0,get:function(){return h}}),Object.defineProperty(e,"PixelIconWing",{enumerable:!0,get:function(){return b}}),Object.defineProperty(e,"PixelIconTraffic",{enumerable:!0,get:function(){return f}}),Object.defineProperty(e,"PixelIconFootprints",{enumerable:!0,get:function(){return k}}),Object.defineProperty(e,"PixelIconPigCoach",{enumerable:!0,get:function(){return P}}),Object.defineProperty(e,"PixelIconSquad",{enumerable:!0,get:function(){return W}}),Object.defineProperty(e,"PixelIconFlyWing",{enumerable:!0,get:function(){return j}}),Object.defineProperty(e,"PixelIconCrossRoad",{enumerable:!0,get:function(){return x}}),Object.defineProperty(e,"PixelIconFlame",{enumerable:!0,get:function(){return z}}),Object.defineProperty(e,"PixelIconGrain",{enumerable:!0,get:function(){return p}}),Object.defineProperty(e,"PixelIconBowl",{enumerable:!0,get:function(){return O}}),Object.defineProperty(e,"PixelIconFish",{enumerable:!0,get:function(){return y}}),Object.defineProperty(e,"PixelIconRose",{enumerable:!0,get:function(){return I}}),Object.defineProperty(e,"PixelIconStar",{enumerable:!0,get:function(){return B}}),Object.defineProperty(e,"PixelIconCoin",{enumerable:!0,get:function(){return F}}),Object.defineProperty(e,"PixelIconCameraMini",{enumerable:!0,get:function(){return C}}),Object.defineProperty(e,"PixelIconCrosshair",{enumerable:!0,get:function(){return S}}),Object.defineProperty(e,"PixelIconSend",{enumerable:!0,get:function(){return T}}),Object.defineProperty(e,"PixelIconClock",{enumerable:!0,get:function(){return _}}),Object.defineProperty(e,"PixelIconTabGarden",{enumerable:!0,get:function(){return M}}),Object.defineProperty(e,"PixelIconTabHouse",{enumerable:!0,get:function(){return E}}),Object.defineProperty(e,"PixelIconTabCamera",{enumerable:!0,get:function(){return R}}),Object.defineProperty(e,"PixelIconTabFun",{enumerable:!0,get:function(){return G}}),Object.defineProperty(e,"PixelIconTabProfile",{enumerable:!0,get:function(){return w}}),Object.defineProperty(e,"__SLIM_ICONS_REGRESSION_META",{enumerable:!0,get:function(){return A}}),r(d[0]);var o=r(d[1]),t=r(d[2]);const n=({size:n=24,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.MessageSquare,{size:n,color:s,strokeWidth:c}),s=({size:n=24,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.MapPin,{size:n,color:s,strokeWidth:c}),c=({size:n=24,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Gamepad2,{size:n,color:s,strokeWidth:c}),l=({size:n=18,color:s="#2B2118",strokeWidth:c=2.8})=>(0,t.jsx)(o.ArrowLeft,{size:n,color:s,strokeWidth:c}),u=({size:n=18,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.RotateCw,{size:n,color:s,strokeWidth:c}),h=({size:n=18,color:s="#D97706",strokeWidth:c=2})=>(0,t.jsx)(o.Ticket,{size:n,color:s,strokeWidth:c}),b=({size:n=20,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Wind,{size:n,color:s,strokeWidth:c}),f=({size:n=20,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Footprints,{size:n,color:s,strokeWidth:c}),k=({size:n=20,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Footprints,{size:n,color:s,strokeWidth:c}),P=({size:n=24,color:s="#5E9A57",strokeWidth:c=2})=>(0,t.jsx)(o.Sparkles,{size:n,color:s,strokeWidth:c}),W=({size:n=24,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Users,{size:n,color:s,strokeWidth:c}),j=({size:n=24,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Feather,{size:n,color:s,strokeWidth:c}),x=({size:n=24,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Route,{size:n,color:s,strokeWidth:c}),z=({size:n=16,color:s="#E0452B",strokeWidth:c=2.2})=>(0,t.jsx)(o.Flame,{size:n,color:s,strokeWidth:c}),p=({size:n=16,color:s="#D97706",strokeWidth:c=2})=>(0,t.jsx)(o.Wheat,{size:n,color:s,strokeWidth:c}),O=({size:n=16,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.UtensilsCrossed,{size:n,color:s,strokeWidth:c}),y=({size:n=16,color:s="#2563EB",strokeWidth:c=2})=>(0,t.jsx)(o.Fish,{size:n,color:s,strokeWidth:c}),I=({size:n=16,color:s="#E11D48",strokeWidth:c=2})=>(0,t.jsx)(o.Flower2,{size:n,color:s,strokeWidth:c}),B=({size:n=16,color:s="#F4B93B",strokeWidth:c=2})=>(0,t.jsx)(o.Star,{size:n,color:s,strokeWidth:c}),F=({size:n=16,color:s="#F4B93B",strokeWidth:c=2})=>(0,t.jsx)(o.Coins,{size:n,color:s,strokeWidth:c}),C=({size:n=16,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Camera,{size:n,color:s,strokeWidth:c}),S=({size:n=16,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.LocateFixed,{size:n,color:s,strokeWidth:c}),T=({size:n=16,color:s="#2B2118",strokeWidth:c=2.2})=>(0,t.jsx)(o.Send,{size:n,color:s,strokeWidth:c}),_=({size:n=16,color:s="#2B2118",strokeWidth:c=2})=>(0,t.jsx)(o.Clock,{size:n,color:s,strokeWidth:c}),M=({size:n=20,color:s="#2B2118",strokeWidth:c=2.2})=>(0,t.jsx)(o.Trees,{size:n,color:s,strokeWidth:c}),E=({size:n=20,color:s="#2B2118",strokeWidth:c=2.2})=>(0,t.jsx)(o.Home,{size:n,color:s,strokeWidth:c}),R=({size:n=20,color:s="#2B2118",strokeWidth:c=2.2})=>(0,t.jsx)(o.Camera,{size:n,color:s,strokeWidth:c}),G=({size:n=20,color:s="#2B2118",strokeWidth:c=2.2})=>(0,t.jsx)(o.Gamepad2,{size:n,color:s,strokeWidth:c}),w=({size:n=20,color:s="#2B2118",strokeWidth:c=2.2})=>(0,t.jsx)(o.User,{size:n,color:s,strokeWidth:c}),A={palette:{asphalt:'#4A4658',zebra:'#FFFBF1'},mode:'SlimMonochromeVector',strokeWidth:2}},821,[39,777,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"guessCategoryFromText",{enumerable:!0,get:function(){return t}}),Object.defineProperty(e,"parseQuickRecordCommand",{enumerable:!0,get:function(){return c}}),Object.defineProperty(e,"generateLocalCoachResponse",{enumerable:!0,get:function(){return h}});var n=r(d[0]);const t=n=>{const t=n.toLowerCase();return t.includes('x\u0103ng')||t.includes('grab')||t.includes('be')||t.includes('xe')||t.includes('g\u1eedi xe')||t.includes('v\xe9 xe')?'Di chuy\u1ec3n':t.includes('\xe1o')||t.includes('qu\u1ea7n')||t.includes('gi\xe0y')||t.includes('d\xe9p')||t.includes('m\u0169')||t.includes('s\xe1ch')||t.includes('mua s\u1eafm')?'Mua s\u1eafm':t.includes('l\u01b0\u01a1ng')||t.includes('th\u01b0\u1edfng')||t.includes('ti\u1ec1n v\u1ec1')?'Thu nh\u1eadp':(t.includes('c\xe0 ph\xea')||t.includes('coffee')||t.includes('tr\xe0')||t.includes('b\xfan')||t.includes('ph\u1edf')||t.includes('c\u01a1m')||t.includes('x\xf4i')||t.includes('b\xe1nh')||t.includes('\u0103n u\u1ed1ng')||t.startsWith('\u0103n'),'\u0102n u\u1ed1ng')},c=n=>{const c=n.trim(),h=c.toLowerCase(),u=['ghi','chi','mua','\u0103n','u\u1ed1ng','ti\xeau','\u0111\u1ed5 x\u0103ng','h\u1ebft'].some(n=>h.startsWith(n)||h.includes(` ${n} `)),o=c.match(/(\d+(?:[.,]\d+)?)\s*(k|ng\xe0n|ngh\xecn|tr|tri\u1ec7u|\u0111|vnd)?/i);if(!o||!u&&!c.match(/^\d+\s*(k|tr)/i))return{isRecordCommand:!1,amount:0,description:'',category:'\u0102n u\u1ed1ng',type:'EXPENSE'};const s=parseFloat(o[1].replace(',','.')),l=(o[2]||'').toLowerCase();let p=s;'k'===l||'ng\xe0n'===l||'ngh\xecn'===l?p=1e3*s:'tr'===l||'tri\u1ec7u'===l?p=1e6*s:p<1e3&&!l&&(p=1e3*s);let y=c.replace(o[0],'').replace(/^(ghi|chi|h\u1ebft|mua|\u0103n|u\u1ed1ng)\s+/i,'').trim();y||(y='Kho\u1ea3n chi ghi nhanh');const T=h.includes('thu')||h.includes('l\u01b0\u01a1ng')||h.includes('th\u01b0\u1edfng'),N=T?'Thu nh\u1eadp':t(y);return{isRecordCommand:!0,amount:Math.round(p),description:y,category:N,type:T?'INCOME':'EXPENSE'}},h=(t,h)=>{const u=t.toLowerCase().trim(),o=h.nickname?`${h.nickname}`:'b\u1ea1n',s=t=>{return c=t,h.isMasked?'\u2022\u2022\u2022\u2022':(0,n.formatVND)(c);var c},l=c(t);if(l.isRecordCommand&&l.amount>0)return{text:`Heo \u0111\xe3 chu\u1ea9n b\u1ecb s\u1eb5n th\u1ebb ghi ${s(l.amount)} cho m\xf3n "${l.description}". B\u1ea1n ki\u1ec3m tra r\u1ed3i b\u1ea5m L\u01b0u nh\xe9!`,cardType:'CONFIRMATION',cardData:l};if(u.includes('h\xf4m nay')||u.includes('ti\xeau \u0111\u01b0\u1ee3c')||u.includes('c\xf2n bao nhi\xeau')||u.includes('ng\xe2n s\xe1ch')){const n=h.todaySpent??0,t=h.todayBudget??n+Math.max(0,h.remainingToday),c=t>0?Math.round(n/t*100):0;return h.remainingToday>3e4?{text:`H\xf4m nay ${o} \u0111\xe3 chi ${s(n)} (${c}% h\u1ea1n m\u1ee9c). C\xf2n ${s(h.remainingToday)}. ${c<50?'\u0110ang r\u1ea5t \u1ed5n, \u0111\u01b0\u1eddng trong Heo qua \u0111\u01b0\u1eddng c\u0169ng th\u01b0a h\u01a1n \u0111\xf3.':'V\u1eeba ph\u1ea3i, gi\u1eef nh\u1ecbp n\xe0y nha.'}`,cardType:'NONE'}:h.remainingToday>0?{text:`H\xf4m nay ch\u1ec9 c\xf2n ${s(h.remainingToday)} (${c}% h\u1ea1n m\u1ee9c) th\xf4i nha ${o}. S\u1eafp ch\u1ea1m h\u1ea1n m\u1ee9c r\u1ed3i, m\xecnh c\xe2n nh\u1eafc kho\u1ea3n ti\u1ebfp theo x\xedu nh\xe9.`,cardType:'NONE'}:{text:`L\u1ed1 r\u1ed3i... h\xf4m nay ${o} chi v\u01b0\u1ee3t nh\u1eb9 h\u1ea1n m\u1ee9c r\u1ed3i. Heo bu\u1ed3n x\xedu, mai m\xecnh chi g\u1ecdn l\u1ea1i \u0111\u1ec3 c\xe2n l\u1ea1i nh\xe9.`,cardType:'NONE'}}if((u.includes('nhi\u1ec1u nh\u1ea5t')||u.includes('t\u1ed1n nh\u1ea5t')||u.includes('danh m\u1ee5c')||u.includes('chi v\xe0o \u0111\xe2u'))&&h.topCategoryName&&h.topCategoryAmount){const n=h.totalSpentThisMonth>0?Math.round(h.topCategoryAmount/h.totalSpentThisMonth*100):0;return{text:`Th\xe1ng n\xe0y b\u1ea1n chi t\u1ed5ng ${s(h.totalSpentThisMonth)}. Nhi\u1ec1u nh\u1ea5t l\xe0 ${h.topCategoryName}: ${s(h.topCategoryAmount)} (${n}%).`,cardType:'METRIC',cardData:{title:h.topCategoryName,amount:h.topCategoryAmount,percentage:n,category:h.topCategoryName}}}if((u.includes('m\u1ee5c ti\xeau')||u.includes('ti\u1ebft ki\u1ec7m')||u.includes('t\xedch l\u0169y')||u.includes('\u0111\u1ea1t \u0111\u01b0\u1ee3c'))&&h.savingsGoalText)return{text:`V\u1ec1 m\u1ee5c ti\xeau c\u1ee7a ${o}: ${h.savingsGoalText}. Heo lu\xf4n \u1edf \u0111\xe2y \u0111\u1ed3ng h\xe0nh t\u1eebng b\u01b0\u1edbc nha!`,cardType:'NONE'};if(u.includes('c\xe0 ph\xea')||u.includes('coffee')||u.includes('tr\xe0 s\u1eefa')){const n=h.totalSpentThisMonth>0?Math.round(h.coffeeSpentThisMonth/h.totalSpentThisMonth*100):0;return{text:`T\u1eeb \u0111\u1ea7u th\xe1ng, ${o} \u0111\xe3 chi ${s(h.coffeeSpentThisMonth)} cho c\xe0 ph\xea (${n}% t\u1ed5ng chi). Heo t\xf3m t\u1eaft \u1edf th\u1ebb d\u01b0\u1edbi n\xe8:`,cardType:'METRIC',cardData:{title:'C\xe0 ph\xea & \u0110\u1ed3 u\u1ed1ng',amount:h.coffeeSpentThisMonth,percentage:n,category:'\u0102n u\u1ed1ng'}}}if(u.includes('c\xf3 n\xean mua')||u.includes('n\xean mua')||u.includes('\u0111\u1ecbnh mua'))return{text:"Heo h\u1ecfi ba c\xe2u nh\u1ecf: (1) c\u1ea7n hay mu\u1ed1n? (2) c\xf3 c\xe1ch r\u1ebb h\u01a1n kh\xf4ng? (3) tu\u1ea7n sau c\xf2n th\u1ea5y x\u1ee9ng \u0111\xe1ng kh\xf4ng? N\u1ebfu ch\u01b0a g\u1ea5p, th\u1eed ch\u1edd 24 gi\u1edd xem sao nha.",cardType:'NONE'};if(u.includes('ph\u1ea3n bi\u1ec7n')||u.includes('v\u1eeba ghi')||u.includes('g\u1ea7n nh\u1ea5t')||u.includes('kho\u1ea3n v\u1eeba'))return h.recentExpenseName&&h.recentExpenseAmount?{text:`Kho\u1ea3n g\u1ea7n nh\u1ea5t: ${h.recentExpenseName}, ${s(h.recentExpenseAmount)}. Heo h\u1ecfi ba c\xe2u: (1) c\u1ea7n hay mu\u1ed1n? (2) c\xf3 c\xe1ch r\u1ebb h\u01a1n kh\xf4ng? (3) tu\u1ea7n sau c\xf2n th\u1ea5y x\u1ee9ng \u0111\xe1ng kh\xf4ng?`,cardType:'NONE'}:{text:'Ch\u01b0a c\xf3 kho\u1ea3n n\xe0o \u0111\u1ec3 ph\u1ea3n bi\u1ec7n. Khi b\u1ea1n ghi m\u1ed9t kho\u1ea3n m\u1edbi, heo s\u1ebd gi\xfap b\u1ea1n c\xe2n nh\u1eafc ba c\xe2u h\u1ecfi nh\u1ecf nh\xe9.',cardType:'NONE'};if(u.includes('\u0111\xf3i')||u.includes('heo nh\xe0')||u.includes('cho \u0103n')||u.includes('no ch\u01b0a')||u.includes('c\xe1')||u.includes('hoa')){const n=void 0!==h.pigHunger?Math.round(h.pigHunger):75,t=void 0!==h.fishHunger?Math.round(h.fishHunger):72,c=void 0!==h.flowerWater?Math.round(h.flowerWater):68;return{text:`Heo ${n}%, c\xe1 ao ${t}%, hoa h\u1ed3ng ${c}%. ${n<25?'Heo \u0111\xf3i r\u1ed3i, cho \u0103n c\xe1m \u0111i!':t<25?'C\xe1 \u0111ang \u0111\xf3i, ch\u01a1i Heo bay h\xe1i b\u1eafp v\xe0 c\xe0 r\u1ed1t nha.':c<25?'Hoa h\u1ed3ng kh\xe1t, ch\u01a1i Heo bay h\xe1i chu\u1ed1i v\xe0 t\xe1o nh\xe9.':'C\u1ea3 nh\xe0 \u0111\u1ec1u no, gi\u1eef \u0111\u1ec1u v\u1eady l\xe0 \u1ed5n \xe1p!'}`,cardType:'NONE'}}if(u.includes('v\xe9')||u.includes('c\xe1m')||u.includes('m\u1eb9o')||u.includes('ki\u1ebfm v\xe9')){return{text:`B\u1ea1n c\xf3 ${h.gameTickets||0} v\xe9 v\xe0 ${h.pigFood||0} c\xe1m. Ghi m\u1ed9t kho\u1ea3n chi \u0111\u01b0\u1ee3c t\u1eb7ng +1 v\xe9, 10 c\xe1m \u0111\u1ed5i 1 v\xe9. Ch\u01a1i Heo bay nh\u1edb mang \u0111\u1ed3 \u0103n v\u1ec1 cho c\xe1 v\xe0 hoa nh\xe9.`,cardType:'NONE'}}return u.includes('b\u1ea1n')||u.includes('h\u1ed9i')||u.includes('squad')?{text:'M\xecnh ch\u1ea1y ngay trong m\xe1y b\u1ea1n n\xean kh\xf4ng c\xf3 h\u1ed9i b\u1ea1n th\xe2n. Gi\u1edd ch\u1ec9 c\xf3 heo v\u1edbi b\u1ea1n th\xf4i, h\u1ecfi heo v\u1ec1 h\u1ea1n m\u1ee9c hay kho\u1ea3n chi nh\xe9.',cardType:'NONE'}:{text:"Heo tr\u1ea3 l\u1eddi \u0111\u01b0\u1ee3c v\u1ec1 h\u1ea1n m\u1ee9c h\xf4m nay, danh m\u1ee5c chi nhi\u1ec1u nh\u1ea5t, ph\u1ea3n bi\u1ec7n kho\u1ea3n g\u1ea7n nh\u1ea5t, heo nh\xe0 v\xe0 v\xe9 ch\u01a1i. Ch\u1ecdn m\u1ed9t g\u1ee3i \xfd b\xean d\u01b0\u1edbi nh\xe9.",cardType:'NONE'}}},822,[780]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PixelHubDashboard",{enumerable:!0,get:function(){return w}});var o=r(_d[0]),t=e(r(_d[1])),n=e(r(_d[2])),l=e(r(_d[3])),d=e(r(_d[4])),s=e(r(_d[5])),c=(function(e){if(e&&e.__esModule)return e;var o={};return e&&Object.keys(e).forEach(function(t){if('default'!==t){var n=Object.getOwnPropertyDescriptor(e,t);Object.defineProperty(o,t,n.get?n:{enumerable:!0,get:function(){return e[t]}})}}),o.default=e,o})(r(_d[6])),h=r(_d[7]),f=r(_d[8]),u=r(_d[9]),x=r(_d[10]),b=r(_d[11]),p=r(_d[12]),B=r(_d[13]),y=r(_d[14]),C=r(_d[15]);const w=({onSelectSubView:e})=>{const{streakDays:n,gameTickets:w,pigFood:F,pigHunger:S,fishHunger:j,flowerWater:W,flyBestScore:k,flyFoodEarned:z,crossRoadStars:R,crossRoadFoodEarned:A,feedPig:D}=(0,f.useGamificationStore)(),{profile:E}=(0,u.useAuthStore)(),{transactions:I}=(0,x.useTransactionStore)(),H=(0,b.usePreferencesStore)(e=>e.soundEnabled),{tokens:O,mode:N}=(0,p.useTheme)(),[P,_]=(0,o.useState)(null),L=I.filter(e=>'EXPENSE'===e.type&&'CANCELLED'!==e.status&&(Boolean(e.location_name)||'number'==typeof e.lat&&'number'==typeof e.lng)).length,v=o=>{c.impactAsync(c.ImpactFeedbackStyle.Medium),e(o)},V=[{id:'chat',title:'Tr\xf2 chuy\u1ec7n Heo AI',shortTitle:'Heo AI',badge:'CH\u1ea0Y TRONG M\xc1Y',accentBg:'#BFDDF2',icon:(0,C.jsx)(h.MessageSquare,{size:26,color:"#2B2118",strokeWidth:2}),desc:'H\u1ecfi ng\xe2n s\xe1ch, ph\u1ea3n bi\u1ec7n chi ti\xeau',statusText:''},{id:'map',title:'Qu\xe1n quen',shortTitle:'Qu\xe1n quen',badge:'CHECK-IN',accentBg:'#CDE6C4',icon:(0,C.jsx)(h.MapPin,{size:26,color:"#2B2118",strokeWidth:2}),desc:'Qu\xe1n \u0111\xe3 gh\xe9 & ch\u1ec9 \u0111\u01b0\u1eddng 1 ch\u1ea1m',statusText:`${L} l\u01b0\u1ee3t gh\xe9`}],M=[{id:'fly',title:'Heo bay',shortTitle:'Heo bay',badge:'V\u1ed6 C\xc1NH',accentBg:'#FBD3DC',icon:(0,C.jsx)(h.Wind,{size:28,color:"#2B2118",strokeWidth:2}),desc:'S\xe0i G\xf2n 9:16',statusText:`\u0110\xe3 ki\u1ebfm: ${z||0} c\xe1m`},{id:'cross',title:'Heo qua \u0111\u01b0\u1eddng',shortTitle:'Qua \u0111\u01b0\u1eddng',badge:'L\xc1CH \u0110\u01af\u1edcNG',accentBg:'#F2DFA8',icon:(0,C.jsx)(h.Footprints,{size:28,color:"#2B2118",strokeWidth:2}),desc:'Ph\u1ed1 S\xe0i G\xf2n',statusText:`\u0110\xe3 ki\u1ebfm: ${A||0} c\xe1m`}];h.Sparkles,h.Fish,h.Flower2;return(0,C.jsxs)(t.default,{style:[T.container,{backgroundColor:O.bg}],contentContainerStyle:T.contentContainer,showsVerticalScrollIndicator:!1,children:[(0,C.jsxs)(s.default,{style:T.header,children:[(0,C.jsxs)(s.default,{style:T.headerTopRow,children:[(0,C.jsx)(l.default,{style:[T.screenTitle,{color:O.text}],children:"Kh\xe1m ph\xe1"}),(0,C.jsxs)(s.default,{style:[T.streakBadge,{backgroundColor:O.surface,borderColor:O.border,shadowColor:O.shadowColor}],children:[(0,C.jsx)(h.Flame,{size:15,color:"#E0452B",strokeWidth:2.2}),(0,C.jsxs)(l.default,{style:[T.streakText,{color:O.text}],children:[n||1," ng\xe0y"]})]})]}),(0,C.jsx)(y.EntertainmentBannerWebView,{onEnterPho:()=>v('pho'),onEnterCafe:()=>v('cafe_tps'),onEnterAdidas:()=>v('adidas'),onEnterStadium:()=>v('stadium'),onEnterMarket:()=>v('market'),onEnterCathedral:()=>v('cathedral'),onEnterPagoda:()=>v('pagoda')}),(0,C.jsxs)(s.default,{style:T.bannerRow,children:[(0,C.jsx)(B.PixelPigAvatar,{size:34,mood:S>=60?'happy':'idle'}),(0,C.jsxs)(l.default,{style:[T.greetText,{color:O.textSub}],numberOfLines:1,children:["Ch\xe0o ",E?.full_name||'B\u1ea1n',"! Kh\xe1m ph\xe1 h\xf4m nay c\xf9ng heo",H?'':' \xb7 T\u1eaft ti\u1ebfng']})]}),(0,C.jsxs)(s.default,{style:T.chipsRow,children:[(0,C.jsxs)(s.default,{style:[T.metricChip,{backgroundColor:O.surface,borderColor:O.border,shadowColor:O.shadowColor}],children:[(0,C.jsx)(h.Ticket,{size:18,color:"#D97706",strokeWidth:2}),(0,C.jsxs)(s.default,{style:T.chipTextCol,children:[(0,C.jsx)(l.default,{style:[T.chipLabel,{color:O.textMuted}],children:"V\xe9"}),(0,C.jsxs)(l.default,{style:[T.chipValue,{color:O.text}],children:[w," v\xe9"]})]})]}),(0,C.jsxs)(s.default,{style:[T.metricChip,{backgroundColor:O.surface,borderColor:O.border,shadowColor:O.shadowColor}],children:[(0,C.jsx)(h.Wheat,{size:18,color:"#D97706",strokeWidth:2}),(0,C.jsxs)(s.default,{style:T.chipTextCol,children:[(0,C.jsx)(l.default,{style:[T.chipLabel,{color:O.textMuted}],children:"C\xe1m"}),(0,C.jsxs)(l.default,{style:[T.chipValue,{color:O.text}],children:[F," c\xe1m"]})]})]})]})]}),(0,C.jsxs)(s.default,{style:[T.sectionBox,{backgroundColor:O.surface,borderColor:O.border,shadowColor:O.shadowColor}],children:[(0,C.jsx)(l.default,{style:[T.sectionBoxLabel,{color:O.text}],children:"Heo AI & qu\xe1n quen"}),(0,C.jsx)(s.default,{style:T.connectRow,children:V.map(e=>(0,C.jsxs)(d.default,{style:[T.connectTile,{backgroundColor:O.surfaceAlt,borderColor:O.border}],activeOpacity:.85,onPress:()=>v(e.id),children:[(0,C.jsx)(s.default,{style:[T.tileIconBox,{backgroundColor:e.accentBg,borderColor:O.border}],children:e.icon}),(0,C.jsxs)(s.default,{style:T.tileTextCol,children:[(0,C.jsx)(l.default,{style:[T.tileTitle,{color:O.text}],numberOfLines:1,children:e.shortTitle}),e.statusText?(0,C.jsx)(l.default,{style:[T.tileSub,{color:O.textSub}],numberOfLines:1,children:e.statusText}):null]})]},e.id))})]}),(0,C.jsxs)(s.default,{style:[T.sectionBox,{backgroundColor:O.surface,borderColor:O.border,shadowColor:O.shadowColor}],children:[(0,C.jsx)(l.default,{style:[T.sectionBoxLabel,{color:O.text}],children:"Tr\xf2 ch\u01a1i heo con"}),(0,C.jsx)(s.default,{style:T.gamesRow,children:M.map(e=>(0,C.jsxs)(d.default,{style:[T.gameTile,{backgroundColor:O.surfaceAlt,borderColor:O.border}],activeOpacity:.85,onPress:()=>v(e.id),children:[(0,C.jsx)(s.default,{style:[T.gameIconBox,{backgroundColor:e.accentBg,borderColor:O.border}],children:e.icon}),(0,C.jsx)(l.default,{style:[T.gameTileTitle,{color:O.text}],numberOfLines:1,children:e.shortTitle}),(0,C.jsx)(s.default,{style:[T.gameStatPill,{backgroundColor:O.surface,borderColor:O.border}],children:(0,C.jsx)(l.default,{style:T.gameStatText,numberOfLines:1,children:e.statusText})})]},e.id))})]}),(0,C.jsx)(s.default,{style:T.bottomSpacer})]})},T=n.default.create({container:{flex:1},contentContainer:{paddingHorizontal:14,paddingTop:4,paddingBottom:120},header:{marginBottom:8},headerTopRow:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:6},screenTitle:{fontFamily:'Baloo2_800ExtraBold',fontSize:22,fontWeight:'800',letterSpacing:.3},streakBadge:{flexDirection:'row',alignItems:'center',gap:5,backgroundColor:'#FFFBF1',borderWidth:2,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:10,paddingVertical:4,shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},streakText:{fontFamily:'Nunito',fontWeight:'800',fontSize:12,color:'#2B2118'},bannerRow:{flexDirection:'row',alignItems:'center',gap:8,marginBottom:6},greetText:{flex:1,fontFamily:'Nunito',fontWeight:'700',fontSize:13,color:'#5A4A3A',paddingHorizontal:2},chipsRow:{flexDirection:'row',gap:10},metricChip:{flex:1,flexDirection:'row',alignItems:'center',gap:8,backgroundColor:'#FFFBF1',borderWidth:2.5,borderColor:'#2B2118',borderRadius:14,paddingVertical:6,paddingHorizontal:10,shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},chipTextCol:{flexDirection:'column'},chipLabel:{fontFamily:'Nunito',fontWeight:'700',fontSize:10,color:'#8A7A6A'},chipValue:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:14,color:'#2B2118'},careCard:{backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',borderRadius:18,padding:12,marginBottom:12,shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:3},careHeader:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:8},careTitle:{fontFamily:'Nunito',fontWeight:'800',fontSize:11,color:'#8A7A6A',letterSpacing:.5},careSub:{fontFamily:'Nunito',fontWeight:'700',fontSize:12,color:'#2B2118',marginTop:2},feedButton:{flexDirection:'row',alignItems:'center',gap:4,backgroundColor:'#F4B93B',borderWidth:2,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:10,paddingVertical:5,shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},feedButtonText:{fontFamily:'Nunito',fontWeight:'800',fontSize:11,color:'#2B2118'},progressBarTrack:{height:8,backgroundColor:'#E6D7B8',borderRadius:4,borderWidth:1.5,borderColor:'#2B2118',overflow:'hidden'},choreRow:{flexDirection:'row',alignItems:'center',gap:8},choreLabelCol:{width:78,flexDirection:'row',alignItems:'center',gap:5},choreLabel:{fontFamily:'Nunito',fontWeight:'800',fontSize:11.5,color:'#2B2118'},chorePct:{width:34,textAlign:'right',fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:11.5,color:'#2B2118'},progressBarFill:{height:'100%',borderRadius:2},feedToastText:{marginTop:6,fontFamily:'Nunito',fontWeight:'700',fontSize:11,color:'#5E9A57',textAlign:'center'},cardsGrid:{gap:12},compactCard:{flexDirection:'row',backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',borderRadius:20,padding:12,alignItems:'flex-start',shadowColor:'#2B2118',shadowOffset:{width:0,height:3.5},shadowOpacity:1,shadowRadius:0,elevation:3},compactIconBox:{width:52,height:52,borderRadius:14,borderWidth:2.5,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',marginRight:12,marginTop:2},compactInfoCol:{flex:1},compactTopRow:{flexDirection:'row',justifyContent:'flex-start',alignItems:'center',marginBottom:3},compactBadgePill:{backgroundColor:'#F6EEDC',borderWidth:1.5,borderColor:'#2B2118',borderRadius:6,paddingHorizontal:6,paddingVertical:2},compactBadgeText:{fontFamily:'Nunito',fontWeight:'800',fontSize:9,color:'#2B2118',letterSpacing:.5},compactTitle:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:16,color:'#2B2118',marginBottom:2},compactStatusText:{fontFamily:'Nunito',fontWeight:'800',fontSize:12,color:'#2B8246',marginBottom:3},compactDescText:{fontFamily:'Nunito',fontWeight:'600',fontSize:11.5,color:'#5A4A3A',lineHeight:15,marginBottom:6},compactActionBtn:{flexDirection:'row',alignItems:'center',alignSelf:'flex-start',gap:3},compactActionText:{fontFamily:'Nunito',fontWeight:'800',fontSize:11.5,color:'#2B2118'},bottomSpacer:{height:24},sectionHeaderRow:{marginBottom:6,paddingHorizontal:2},sectionTitle:{fontFamily:'Baloo2_800ExtraBold',fontSize:12,letterSpacing:.8},sectionBox:{borderWidth:3,borderRadius:18,padding:9,marginBottom:8,shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:3},sectionBoxLabel:{fontFamily:'Baloo2_800ExtraBold',fontSize:12,letterSpacing:.6,marginBottom:6},connectRow:{flexDirection:'row',gap:8},connectTile:{flex:1,flexDirection:'row',alignItems:'center',borderWidth:2,borderRadius:14,padding:8,gap:8},tileIconBox:{width:38,height:38,borderRadius:10,borderWidth:2,alignItems:'center',justifyContent:'center'},tileTextCol:{flex:1},tileHeaderRow:{flexDirection:'row',alignItems:'center'},tileTitle:{fontFamily:'Baloo2_800ExtraBold',fontSize:14,color:'#2B2118'},tileSub:{fontFamily:'Nunito',fontWeight:'700',fontSize:11,color:'#5A4A3A'},gamesRow:{flexDirection:'row',gap:7},gameTile:{flex:1,alignItems:'center',borderWidth:2,borderRadius:14,paddingVertical:8,paddingHorizontal:4},gameIconBox:{width:40,height:40,borderRadius:11,borderWidth:2,alignItems:'center',justifyContent:'center',marginBottom:5},gameTileTitle:{fontFamily:'Baloo2_800ExtraBold',fontSize:13,color:'#2B2118',marginBottom:3,textAlign:'center'},gameStatPill:{backgroundColor:'#FFFBF1',borderWidth:1.5,borderRadius:999,paddingHorizontal:6,paddingVertical:1},gameStatText:{fontFamily:'Nunito',fontWeight:'800',fontSize:10,color:'#2B8246'}})},823,[39,177,80,229,270,154,775,777,956,778,947,932,781,961,824,60]);
-__d(function(g,r,i,a,m,_e2,_d){"use strict";function n(n){return n&&n.__esModule?n:{default:n}}Object.defineProperty(_e2,'__esModule',{value:!0}),Object.defineProperty(_e2,"EntertainmentBannerWebView",{enumerable:!0,get:function(){return y}});var t=r(_d[0]);r(_d[1]);var e=n(r(_d[2])),o=n(r(_d[3])),c=n(r(_d[4])),d=r(_d[5]),s=(function(n){if(n&&n.__esModule)return n;var t={};return n&&Object.keys(n).forEach(function(e){if('default'!==e){var o=Object.getOwnPropertyDescriptor(n,e);Object.defineProperty(t,e,o.get?o:{enumerable:!0,get:function(){return n[e]}})}}),t.default=n,t})(r(_d[6])),h=r(_d[7]),l=r(_d[8]),x=r(_d[9]),p=r(_d[10]),u=r(_d[11]);d.WebView;const y=({onPressBanner:n,onEnterPho:e,onEnterCafe:d,onEnterAdidas:y,onEnterMarket:v,onEnterCathedral:b,onEnterStadium:B,onEnterPagoda:F})=>{const{tokens:w}=(0,h.useTheme)(),{gameTickets:k,pigFood:S,streakDays:T}=((0,t.useRef)(null),(0,l.useGamificationStore)()),[M,C]=(0,t.useState)(null),A=(0,t.useRef)(null),P=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{A.current&&clearTimeout(A.current),P.current&&clearTimeout(P.current)},[]);const _=n=>{var t;if(n)if('HAPTIC_LIGHT'===n.type)s.impactAsync(s.ImpactFeedbackStyle.Light).catch(()=>{});else if('ROOM_ACTION'===n.type){n.text&&(t=String(n.text),C(t),A.current&&clearTimeout(A.current),A.current=setTimeout(()=>C(null),2600));const o=n=>{n&&(s.impactAsync(s.ImpactFeedbackStyle.Medium).catch(()=>{}),P.current&&clearTimeout(P.current),P.current=setTimeout(()=>n(),120))};'pho_old_quarter'===n.id&&n.userTriggered&&e?o(e):'saigon_cafe'===n.id&&n.userTriggered&&d?o(d):'adidas_store'===n.id&&n.userTriggered&&y?o(y):'ben_thanh_notre'===n.id&&n.userTriggered&&v?o(v):'notre_dame_gate'===n.id&&n.userTriggered&&b?o(b):'thong_nhat_stadium'===n.id&&n.userTriggered&&B?o(B):'pagoda_gate'===n.id&&n.userTriggered&&F&&o(F)}};(0,t.useEffect)(()=>{if('undefined'==typeof window)return;const n=n=>{try{const t='string'==typeof n.data?JSON.parse(n.data):n.data;_(t)}catch(n){}};return window.addEventListener('message',n),()=>window.removeEventListener('message',n)},[e,d,y,v,b,B,F]);const R=(0,t.useMemo)(()=>(0,x.buildOpenRoomEngineScript)({canvasId:'funCv',worldWidth:1360,worldHeight:164,viewWidth:224,viewHeight:116,walkBounds:{minX:50,maxX:1322,minY:68,maxY:146},initialX:468,initialY:112,initialCamX:356,initialCamY:28,speed:62,hotspots:[{id:'accident_left',x:0,y:74,w:48,h:90,standX:54,standY:112,standFace:-1,actionType:'look_window',bubbleText:'Ph\xeda tr\u01b0\u1edbc c\xf3 va ch\u1ea1m giao th\xf4ng, CSGT \u0111ang ph\xe2n lu\u1ed3ng \u2014 \u0111i l\u1ed1i kh\xe1c nh\xe9!'},{id:'pho_old_quarter',x:42,y:18,w:56,h:56,standX:70,standY:82,standFace:-1,actionType:'eat_snack',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Qu\xe1n Ph\u1edf C\u1ed5 Truy\u1ec1n...'},{id:'saigon_cafe',x:106,y:16,w:98,h:58,standX:155,standY:82,standFace:1,actionType:'sip_coffee',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Ti\u1ec7m CAFE...'},{id:'adidas_store',x:214,y:18,w:100,h:56,standX:264,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Adidas Flagship 2 T\u1ea7ng...'},{id:'notre_dame_gate',x:324,y:6,w:80,h:68,standX:362,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Nh\xe0 Th\u1edd \u0110\u1ee9c B\xe0...'},{id:'ben_thanh_notre',x:414,y:8,w:112,h:66,standX:470,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Ch\u1ee3 B\u1ebfn Th\xe0nh...'},{id:'thong_nhat_stadium',x:536,y:8,w:150,h:66,standX:611,standY:82,standFace:1,actionType:'jump_joy',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o S\xe2n V\u1eadn \u0110\u1ed9ng Tr\u1ed1ng \u0110\u1ed3ng FIFA...'},{id:'pagoda_gate',x:696,y:8,w:144,h:66,standX:797,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Ng\xf4i Ch\xf9a c\u1ed5 k\xednh...'},{id:'bach_dang_wharf',x:846,y:44,w:40,h:48,standX:866,standY:80,standFace:1,actionType:'play_arcade',bubbleText:`B\u1ebfn B\u1ea1ch \u0110\u1eb1ng \xb7 Tr\u1ea1m Waterbus \xb7 ${k} v\xe9`},{id:'pedestrian_bridge',x:890,y:48,w:376,h:34,standX:1080,standY:67,standFace:1,actionType:'look_window',bubbleText:'C\u1ea7u \u0110i B\u1ed9 qua s\xf4ng S\xe0i G\xf2n \xb7 Ch\u1ec9 d\xe0nh cho ng\u01b0\u1eddi \u0111i b\u1ed9!'},{id:'ba_son_bridge',x:890,y:94,w:376,h:44,standX:1080,standY:112,standFace:1,actionType:'jump_joy',bubbleText:'C\u1ea7u Ba Son d\xe2y v\u0103ng \xb7 Ch\xfa Heo vi vu xe m\xe1y sang Th\u1ee7 Thi\xeam!'},{id:'thu_thiem_park',x:1268,y:44,w:54,h:110,standX:1304,standY:78,standFace:-1,actionType:'jump_joy',bubbleText:'C\xf4ng vi\xean Th\u1ee7 Thi\xeam b\xean kia s\xf4ng \xb7 Gi\xf3 m\xe1t qu\xe1!'},{id:'pig_ban_sign',x:1322,y:46,w:38,h:118,standX:1318,standY:80,standFace:1,actionType:'look_window',bubbleText:'Bi\u1ec3n C\u1ea4M HEO \ud83d\udeab\ud83d\udc37! Ch\u1ec9 xe c\u1ed9 \u0111\u01b0\u1ee3c \u0111i ti\u1ebfp sang h\u1ebft \u0111\u01b0\u1eddng Th\u1ee7 Thi\xeam th\xf4i!'}]}),[S,T,k]),E=(0,t.useMemo)(()=>(0,p.buildSaigonPanoramaArtScript)(),[]),L=(0,t.useMemo)(()=>`<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }\n  html, body { width: 100%; height: 100%; overflow: hidden; background: #2B2118; }\n  canvas {\n    display: block; width: 100%; height: 100%;\n    image-rendering: pixelated;\n    image-rendering: -webkit-crisp-edges;\n    image-rendering: crisp-edges;\n    touch-action: none;\n    cursor: grab;\n  }\n  canvas:active { cursor: grabbing; }\n</style>\n</head>\n<body>\n<canvas id="funCv" width="224" height="116"></canvas>\n<script>\n(function(){\nvar VW = 224, VH = 116, W = 1360, H = 164;\n\nvar PAL = {\n  ink: '#2B2118', k: '#2B2118', p: '#F596A8', pig: '#F596A8',\n  h: '#FDBAC7', pigHi: '#FDBAC7', s: '#D96D85', pigSh: '#D96D85',\n  pigDk: '#B84E68', n: '#FBC2CE', snout: '#FBC2CE', ear: '#DE7A90',\n  cheek: '#F06A86', w: '#FFFFFF', coin: '#F4B93B', coinHi: '#FBE08A'\n};\n\nfunction R(c, x, y, w, h, col) {\n  c.fillStyle = col;\n  c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));\n}\nfunction E(c, cx, cy, rx, ry, col) {\n  c.fillStyle = col;\n  var x0 = Math.floor(cx - rx), x1 = Math.ceil(cx + rx);\n  var y0 = Math.floor(cy - ry), y1 = Math.ceil(cy + ry);\n  for (var y = y0; y <= y1; y++) {\n    for (var x = x0; x <= x1; x++) {\n      var dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;\n      if (dx * dx + dy * dy <= 1) c.fillRect(x, y, 1, 1);\n    }\n  }\n}\nfunction mk(w, h, fn) {\n  var cv = document.createElement('canvas'); cv.width = w; cv.height = h;\n  var x = cv.getContext('2d'); x.imageSmoothingEnabled = false;\n  if (fn) fn(x);\n  return cv;\n}\nfunction shape4(c, draw, ink) {\n  var b = mk(c.canvas.width, c.canvas.height);\n  var bc = b.getContext('2d'); bc.imageSmoothingEnabled = false;\n  draw(bc);\n  var d = bc.getImageData(0, 0, b.width, b.height).data;\n  var bw = b.width, bh = b.height;\n  var hit = function(x, y) { return x >= 0 && y >= 0 && x < bw && y < bh && d[(y * bw + x) * 4 + 3] > 20; };\n  c.fillStyle = ink || PAL.ink;\n  for (var y = 0; y < bh; y++) {\n    for (var x = 0; x < bw; x++) {\n      if (!hit(x, y) && (hit(x - 1, y) || hit(x + 1, y) || hit(x, y - 1) || hit(x, y + 1))) {\n        c.fillRect(x, y, 1, 1);\n      }\n    }\n  }\n  c.drawImage(b, 0, 0);\n}\n\n/* Port 1:1 h\xe0m shape() & drawPigSprite() chu\u1ea9n Tab V\u01b0\u1eddn (PixelGardenWebView.tsx \u2014 thanh tho\xe1t, h\u1ebft m\xfap) */\nfunction shape(c, rows, fill, ox, oy) {\n  ox = ox || 0; oy = oy || 0;\n  var pts = {}, i, r, x;\n  for (i = 0; i < rows.length; i++) {\n    r = rows[i];\n    for (x = r[1]; x <= r[2]; x++) pts[x + ',' + r[0]] = 1;\n  }\n  c.fillStyle = PAL.k;\n  var dirs = [[-1,0],[1,0],[0,-1],[0,1]];\n  for (i = 0; i < rows.length; i++) {\n    r = rows[i];\n    for (x = r[1]; x <= r[2]; x++) {\n      for (var d = 0; d < 4; d++) {\n        var nx = x + dirs[d][0], ny = r[0] + dirs[d][1];\n        if (!pts[nx + ',' + ny]) c.fillRect(ox + nx, oy + ny, 1, 1);\n      }\n    }\n  }\n  c.fillStyle = fill;\n  for (i = 0; i < rows.length; i++) {\n    r = rows[i];\n    c.fillRect(ox + r[1], oy + r[0], r[2] - r[1] + 1, 1);\n  }\n}\n\nfunction drawPigSprite(c, o) {\n  var ox = 1, oy = 3;\n  var walk = !!(o.step && o.step > 0);\n  var frame = o.step === 1 ? 0 : 1;\n  var bob = (walk && frame === 1) ? -1 : 0;\n  var bodyDy = bob, headDy = bob, headDx = 0;\n  // 4 ch\xe2n m\u1ea3nh chu\u1ea9n Tab V\u01b0\u1eddn\n  var raised = function(i) { return walk && (frame === 0 ? (i === 1 || i === 2) : (i === 0 || i === 3)); };\n  var legs = [[3, PAL.p], [9, PAL.p], [6, PAL.s], [12, PAL.s]];\n  var order = [2, 3, 0, 1];\n  for (var li = 0; li < order.length; li++) {\n    var idx = order[li], lx = legs[idx][0];\n    var rows = [[11, lx, lx + 1], [12, lx, lx + 1], [13, lx, lx + 1]];\n    if (!raised(idx)) rows.push([14, lx, lx + 1]);\n    shape(c, rows, legs[idx][1], ox, oy);\n  }\n  // \u0110u\xf4i & th\xe2n heo thon g\u1ecdn 1:1 Tab V\u01b0\u1eddn\n  shape(c, [[4,0,1],[5,0,0],[6,0,1]], PAL.p, ox, oy + bodyDy);\n  shape(c, [[4,4,12],[5,3,13],[6,2,14],[7,2,14],[8,2,14],[9,2,14],[10,2,14],[11,3,13]], PAL.p, ox, oy + bodyDy);\n  R(c, ox + 5, oy + bodyDy + 5, 3, 1, PAL.h);\n  R(c, ox + 7, oy + bodyDy + 4, 3, 1, PAL.coin); // Khe ti\u1ec1n v\xe0ng tr\xean l\u01b0ng\n  // \u0110\u1ea7u tr\xf2n t\xe1ch bi\u1ec7t + tai v\u1ec3nh + m\xf5m nh\xf4\n  var hx = ox + headDx, hy = oy + headDy;\n  var hp = function(x, y, col) { R(c, hx + x, hy + y, 1, 1, col); };\n  shape(c, [[6,20,21],[7,20,21],[8,20,21]], PAL.n, hx, hy);\n  shape(c, [[3,14,18],[4,13,19],[5,13,19],[6,13,19],[7,13,19],[8,13,19],[9,14,18]], PAL.p, hx, hy);\n  shape(c, [[1,15,16],[2,14,17]], PAL.p, hx, hy);\n  R(c, hx + 14, hy + 3, 5, 1, PAL.p);\n  hp(16, 2, PAL.s);\n  R(c, hx + 14, hy + 4, 2, 1, PAL.h);\n  hp(21, 6, PAL.k); hp(21, 8, PAL.k);\n  if (o.blink) {\n    hp(16, 6, PAL.k); hp(17, 6, PAL.k);\n  } else {\n    R(c, hx + 16, hy + 5, 2, 2, PAL.k);\n    hp(16, 5, PAL.w);\n  }\n}\n\n${E}\n\nfunction fbSky(c, pal) {\n  var bandH = Math.ceil(66 / pal.sky.length);\n  for (var i = 0; i < pal.sky.length; i++) {\n    R(c, 0, i * bandH, W, bandH + 1, pal.sky[i]);\n  }\n  if (pal.mode === 'night') {\n    for (var s = 0; s < 36; s++) {\n      var sx = (s * 97 + 19) % W, sy = 3 + ((s * 31) % 28);\n      R(c, sx, sy, 1, 1, s % 3 === 0 ? '#FFE891' : '#FFFFFF');\n    }\n  }\n}\n\nfunction fbStatic(pal) {\n  return mk(W, H, function(c) {\n    fbSky(c, pal);\n    drawFarSkyline(c, pal, W);\n    drawSaigonLandmarks(c, pal);\n    drawAvenueAndSidewalk(c, pal);\n    drawBachDangRiverStatic(c, pal);\n  });\n}\n\nfunction fbPlane(c, x, y, pal) {\n  x = Math.round(x); y = Math.round(y);\n  R(c, x, y + 2, 11, 2, '#FFFFFF');\n  R(c, x + 2, y, 2, 2, '#1D5AA6');\n  R(c, x + 3, y + 1, 1, 1, '#F4B93B');\n  R(c, x + 5, y + 3, 3, 1, '#CBD5E1');\n  if (pal.mode !== 'day') R(c, x + 11, y + 2, 1, 1, '#EF4444');\n}\n\nfunction fbBird(c, x, y, t) {\n  var flap = Math.sin(t * 7 + x * 0.2) > 0 ? 1 : 0;\n  R(c, x, y, 1, 1, '#2B2118');\n  R(c, x - 2, y - flap, 2, 1, '#2B2118');\n  R(c, x + 1, y - flap, 2, 1, '#2B2118');\n}\n\nfunction fbRider(c, x, y, col) {\n  R(c, x, y, 3, 3, col || '#8EC9E8');\n}\n\nfunction fbSpark(c, x, y, t) {\n  if (Math.sin(t * 5 + x) > 0.3) R(c, x, y, 2, 2, '#FFF7CC');\n}\n\nvar FB = {\n  t: 0, last: 0, boost: 0, hour: new Date().getHours(), pal: null, bg: null,\n  pigSprites: null,\n  planeX: 40,\n  clouds: [\n    { x: 40, y: 8, w: 26, sp: 3.5 },\n    { x: 220, y: 12, w: 32, sp: 2.8 },\n    { x: 440, y: 7, w: 28, sp: 3.2 },\n    { x: 690, y: 11, w: 30, sp: 2.5 },\n    { x: 980, y: 9, w: 28, sp: 3.0 },\n    { x: 1240, y: 12, w: 28, sp: 2.6 }\n  ],\n  pedestrians: [\n    { x: 920, dir: 1, sp: 8, shirt: '#E0452B', hair: '#2B2118' },\n    { x: 990, dir: -1, sp: 7, shirt: '#2563EB', hair: '#4A3222' },\n    { x: 1050, dir: 1, sp: 9, shirt: '#F4B93B', hair: '#2B2118' },\n    { x: 1120, dir: -1, sp: 8.5, shirt: '#EC4899', hair: '#1E293B' },\n    { x: 1185, dir: 1, sp: 7.5, shirt: '#16A34A', hair: '#2B2118' },\n    { x: 1240, dir: -1, sp: 9, shirt: '#8B5CF6', hair: '#3B2618' }\n  ],\n  vehicles: [\n    // L\xe0n 0 (tr\xean, \u0111i sang tr\xe1i dir: -1). G\u1eb7p n\xfat quay \u0111\u1ea7u x \u2248 62..86 tr\u01b0\u1edbc tai n\u1ea1n tr\xe1i s\u1ebd b\u1eadt xi-nhan r\u1ebd sang L\xe0n 1 (dir: 1) \u2014 0% ch\u1ea1y xuy\xean tai n\u1ea1n!\n    { kind: 'moto', lane: 0, dir: -1, x: 1280, y: 101, w: 22, h: 16, sp: 34, canBridge: true, turning: false, col: '#E0452B', riderCol: '#2563EB', helmCol: '#FFFFFF' },\n    { kind: 'car', lane: 0, dir: -1, x: 1120, y: 98, w: 40, h: 20, sp: 30, canBridge: true, turning: false, col: '#F8FAFC' },\n    { kind: 'truck', lane: 0, dir: -1, x: 950, y: 96, w: 52, h: 24, sp: 24, canBridge: true, turning: false, col: '#0284C7' },\n    { kind: 'police', lane: 0, dir: -1, x: 760, y: 101, w: 40, h: 20, sp: 34, canBridge: true, turning: false, col: '#FFFFFF' },\n    { kind: 'bus', lane: 0, dir: -1, x: 580, y: 97, w: 66, h: 25, sp: 24, canBridge: true, turning: false, col: '#2563EB' },\n    { kind: 'moto', lane: 0, dir: -1, x: 360, y: 104, w: 22, h: 16, sp: 36, canBridge: true, turning: false, col: '#16A34A', riderCol: '#F4B93B', helmCol: '#1E293B' },\n    { kind: 'car', lane: 0, dir: -1, x: 170, y: 101, w: 40, h: 20, sp: 32, canBridge: true, turning: false, col: '#DC2626' },\n    // L\xe0n 1 (d\u01b0\u1edbi, \u0111i sang ph\u1ea3i dir: 1): ch\u1ea1y li\u1ec1n m\u1ea1ch qua \u0111o\u1ea1n thu\xf4n B\u1ebfn B\u1ea1ch \u0110\u1eb1ng -> C\u1ea7u Ba Son -> v\u01b0\u1ee3t bi\u1ec3n C\u1ea5m Heo Th\u1ee7 Thi\xeam b\xecnh th\u01b0\u1eddng!\n    { kind: 'container', lane: 1, dir: 1, x: 110, y: 132, w: 82, h: 28, sp: 20, canBridge: true, turning: false, col: '#EA580C' },\n    { kind: 'moto', lane: 1, dir: 1, x: 250, y: 136, w: 22, h: 16, sp: 36, canBridge: true, turning: false, col: '#2563EB', riderCol: '#E0452B', helmCol: '#F4B93B' },\n    { kind: 'car', lane: 1, dir: 1, x: 370, y: 134, w: 40, h: 20, sp: 32, canBridge: true, turning: false, col: '#1E3A8A' },\n    { kind: 'police', lane: 1, dir: 1, x: 530, y: 136, w: 40, h: 20, sp: 36, canBridge: true, turning: false, col: '#FFFFFF' },\n    { kind: 'bus', lane: 1, dir: 1, x: 680, y: 134, w: 66, h: 25, sp: 24, canBridge: true, turning: false, col: '#2563EB' },\n    { kind: 'truck', lane: 1, dir: 1, x: 960, y: 118, w: 52, h: 24, sp: 25, canBridge: true, turning: false, col: '#16A34A' },\n    { kind: 'car', lane: 1, dir: 1, x: 1140, y: 119, w: 40, h: 20, sp: 31, canBridge: true, turning: false, col: '#94A3B8' }\n  ],\n  boats: [\n    { kind: 'cruise', dir: 1, x: 920, y: 139, w: 68, h: 22, sp: 10.5, phase: 0.4 },\n    { kind: 'waterbus', dir: -1, x: 1150, y: 142, w: 54, h: 20, sp: 14.5, phase: 1.8 },\n    { kind: 'barge', dir: 1, x: 1040, y: 140, w: 78, h: 24, sp: 7.2, phase: 3.1 }\n  ]\n};\n\nfunction buildPigSpriteSet() {\n  return {\n    idle: mk(24, 20, function(g) { drawPigSprite(g, { step: 0, blink: false, mood: 'happy' }); }),\n    step1: mk(24, 20, function(g) { drawPigSprite(g, { step: 1, blink: false, mood: 'happy' }); }),\n    step2: mk(24, 20, function(g) { drawPigSprite(g, { step: 2, blink: false, mood: 'happy' }); }),\n    blink: mk(24, 20, function(g) { drawPigSprite(g, { step: 0, blink: true, mood: 'happy' }); })\n  };\n}\n\nfunction drawMascotPig(ctx, st, t) {\n  if (!FB.pigSprites) return;\n  var px = Math.round(st.x);\n  var py = Math.round(st.y);\n  var bounce = st.walking\n    ? Math.round(Math.abs(Math.sin(t * 11)) * 1.5)\n    : (st.action ? Math.round(Math.abs(Math.sin(t * 7)) * 2.5) : 0);\n  var sp = FB.pigSprites.idle;\n  if (st.walking) {\n    sp = (Math.floor(t * 10) % 2 === 0) ? FB.pigSprites.step1 : FB.pigSprites.step2;\n  } else if ((t % 3.6) < 0.14) {\n    sp = FB.pigSprites.blink;\n  }\n  E(ctx, px, py + 1, 7.5, 2.2, 'rgba(43,33,24,0.30)');\n  ctx.save();\n  ctx.translate(px, py - 17 - bounce);\n  if (st.facing < 0) ctx.scale(-1, 1);\n  ctx.drawImage(sp, -12, 0);\n  ctx.restore();\n}\n\n/* Ch\xfa Heo 1:1 Tab V\u01b0\u1eddn \u0111\u1ed9i m\u0169 b\u1ea3o hi\u1ec3m v\xe0ng-tr\u1eafng l\xe1i xe m\xe1y ch\u1ea1y tr\xean ph\u1ed1 & C\u1ea7u Ba Son */\nfunction drawPigOnMoto(ctx, st, t, isDark) {\n  if (!FB.pigSprites) return;\n  var px = Math.round(st.x);\n  var py = Math.round(st.y);\n  var vib = st.walking ? (Math.floor(t * 16) % 2) : 0;\n  var sp = ((t % 3.6) < 0.14) ? FB.pigSprites.blink : FB.pigSprites.idle;\n\n  // B\xf3ng xe m\xe1y tr\xean m\u1eb7t \u0111\u01b0\u1eddng\n  R(ctx, px - 13, py + 1, 26, 3, 'rgba(18,14,10,0.42)');\n\n  ctx.save();\n  ctx.translate(px, py + vib);\n  if (st.facing < 0) ctx.scale(-1, 1);\n\n  // Kh\xf3i \u1ed1ng p\xf4 tr\u1eafng mini khi \u0111ang ch\u1ea1y\n  if (st.walking) {\n    var puff = (t * 4) % 1;\n    ctx.globalAlpha = (1 - puff) * 0.55;\n    E(ctx, -14 - puff * 9, -2 - puff * 4, 2.2, 1.8, '#FFFDF7');\n    ctx.globalAlpha = 1;\n  }\n\n  // 2 B\xe1nh xe m\xe1y c\xf3 v\xe0nh b\u1ea1c\n  drawWheel(ctx, -8, -2, 3.6);\n  drawWheel(ctx, 9, -2, 3.6);\n\n  // Khung & y\u1ebfm xe m\xe1y Vi\u1ec7t Nam (\u0111\u1ecf-kem n\u1ed5i b\u1eadt)\n  R(ctx, -11, -8, 22, 6, '#2B2118');\n  R(ctx, -10, -7, 20, 4, '#E0452B');\n  R(ctx, -10, -7, 11, 2, '#2B2118'); // Y\xean da \u0111en\n  R(ctx, 6, -12, 5, 8, '#2B2118');\n  R(ctx, 7, -11, 3, 6, '#FFF6E5'); // Y\u1ebfm tr\u01b0\u1edbc m\xe0u kem\n  R(ctx, 8, -14, 3, 3, '#3B424C'); // Ghi-\u0111\xf4ng & g\u01b0\u01a1ng\n  R(ctx, 11, -10, 2, 3, '#FEF08A'); // \u0110\xe8n pha\n  R(ctx, -12, -7, 2, 2, '#EF4444'); // \u0110\xe8n h\u1eadu\n  if (isDark) R(ctx, 13, -11, 10, 5, 'rgba(255,232,140,0.36)');\n\n  // Ch\xfa Heo Mascot 1:1 chu\u1ea9n Tab V\u01b0\u1eddn ng\u1ed3i tr\xean y\xean xe\n  ctx.drawImage(sp, -13, -22);\n\n  // M\u0169 b\u1ea3o hi\u1ec3m v\xe0ng-tr\u1eafng c\xf3 k\xednh ch\u1eafn gi\xf3 \u0111\u1ed9i ngay tr\xean \u0111\u1ea7u ch\xfa Heo\n  R(ctx, 0, -21, 10, 5, '#2B2118');\n  R(ctx, 1, -20, 8, 4, '#F4B93B'); // N\xf3n b\u1ea3o hi\u1ec3m v\xe0ng r\u1ef1c\n  R(ctx, 2, -20, 6, 1, '#FFE891'); // Highlight s\xe1ng\n  R(ctx, 1, -18, 8, 1, '#FFFFFF'); // S\u1ecdc tr\u1eafng th\u1ec3 thao\n  R(ctx, 7, -18, 4, 3, '#BAE6FD'); // K\xednh ch\u1eafn gi\xf3 trong xanh\n\n  ctx.restore();\n}\n\nfunction getSaigonVehicleTargetY(v, xPos) {\n  var isMoto = v.kind === 'moto';\n  var roadL0 = isMoto ? 102 : (v.kind === 'bus' ? 95 : 99);\n  var bridgeL0 = isMoto ? 98 : (v.kind === 'bus' ? 93 : 96);\n  var roadL1 = isMoto ? 136 : (v.kind === 'container' ? 128 : (v.kind === 'bus' ? 131 : 134));\n  var bridgeL1 = isMoto ? 119 : (v.kind === 'container' ? 110 : (v.kind === 'bus' ? 112 : 116));\n  var k = 0;\n  if (xPos >= 894) k = 1;\n  else if (xPos > 760) {\n    var t = (xPos - 760) / 134;\n    k = t * t * (3 - 2 * t);\n  }\n  return v.lane === 0 ? (roadL0 + (bridgeL0 - roadL0) * k) : (roadL1 + (bridgeL1 - roadL1) * k);\n}\n\n/* B\u1ed9 l\u1ecdc \u0111\u01b0\u1eddng \u0111i chu\u1ea9n ki\u1ebfn tr\xfac (ch\u1eb7n tai n\u1ea1n tr\xe1i, bi\u1ec3n C\u1ea5m Heo ph\u1ea3i & kh\xf3a m\u1eb7t n\u01b0\u1edbc 2 b\u1edd s\xf4ng) */\nfunction enforceSaigonBridgePath(x, y, refY, _isTarget) {\n  var nx = Math.max(50, Math.min(1322, x));\n  var ny = Math.max(68, Math.min(146, y));\n  var basisY = typeof refY === 'number' ? refY : ny;\n\n  // 1. Tr\xean S\xf4ng S\xe0i G\xf2n (x \u2208 [886, 1272]): ch\u1ec9 \u0111\u01b0\u1ee3c \u0111i b\u1ed9 tr\xean m\u1eb7t C\u1ea7u \u0110i B\u1ed9 (deckY) ho\u1eb7c l\xe1i xe m\xe1y tr\xean C\u1ea7u Ba Son\n  if (nx >= 886 && nx <= 1272) {\n    if (basisY < 88) {\n      var u = Math.max(0, Math.min(1, (nx - 890) / 378));\n      var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);\n      ny = Math.max(deckY - 1, Math.min(deckY + 2, ny));\n      if (ny < deckY - 1 || ny > deckY + 2) ny = deckY + 1;\n    } else {\n      ny = Math.max(100, Math.min(132, ny));\n    }\n    return { x: nx, y: ny };\n  }\n\n  // 2. \u0110o\u1ea1n chuy\u1ec3n ti\u1ebfp thu\xf4n g\xf3c B\u1ebfn B\u1ea1ch \u0110\u1eb1ng (x \u2208 [760, 886])\n  if (nx >= 760 && nx < 886) {\n    if (ny < 92) {\n      ny = Math.max(70, Math.min(88, ny));\n    } else {\n      var kt = (nx - 760) / 126;\n      var maxRoadY = Math.round(146 - 14 * kt);\n      ny = Math.max(98, Math.min(maxRoadY, ny));\n    }\n    return { x: nx, y: ny };\n  }\n\n  // 3. B\u1edd \u0110\xf4ng Th\u1ee7 Thi\xeam (x > 1272): v\u1ec9a h\xe8 c\xf4ng vi\xean ho\u1eb7c m\u1eb7t \u0111\u01b0\u1eddng nh\u1ef1a 2 l\xe0n\n  if (nx > 1272) {\n    if (basisY < 92) {\n      ny = Math.max(71, Math.min(84, ny));\n    } else {\n      ny = Math.max(99, Math.min(132, ny));\n    }\n    return { x: nx, y: ny };\n  }\n\n  return { x: nx, y: ny };\n}\n\n/* Thu\u1eadt to\xe1n Tr\xe1nh Va Ch\u1ea1m 2 L\u1edbp + Quay \u0110\u1ea7u Tr\u01b0\u1edbc Tai N\u1ea1n Tr\xe1i (0% Ghost Xe) */\nfunction stepTrafficSafe(dt, pigSt) {\n  var pigRiding = !!(pigSt && pigSt.y >= 94);\n  var pigX = pigSt ? pigSt.x : -999;\n  var pigY = pigSt ? pigSt.y : -999;\n\n  for (var i = 0; i < FB.vehicles.length; i++) {\n    var v = FB.vehicles[i];\n    var curSp = v.sp * (1 + FB.boost * 0.35);\n    var safeGap = 24;\n\n    // N\xfat quay \u0111\u1ea7u ph\xe2n lu\u1ed3ng tr\u01b0\u1edbc hi\u1ec7n tr\u01b0\u1eddng tai n\u1ea1n tr\xe1i (x: 62..88)\n    if (v.lane === 0 && v.dir < 0 && v.x <= 84) {\n      v.turning = true;\n      var l1Y = getSaigonVehicleTargetY({ kind: v.kind, lane: 1 }, v.x);\n      var lane1Blocked = false;\n      for (var tbi = 0; tbi < FB.vehicles.length; tbi++) {\n        if (tbi === i) continue;\n        var ob = FB.vehicles[tbi];\n        if (ob.lane === 1 && ob.x > 46 && ob.x < 146 && Math.abs(ob.x - v.x) < v.w + 22) {\n          lane1Blocked = true;\n          break;\n        }\n      }\n      if (!lane1Blocked || v.y > 114) {\n        v.x = Math.max(60, v.x - curSp * 0.28 * dt);\n        v.y += Math.min(l1Y - v.y, 68 * dt);\n        if (v.y >= l1Y - 1.5) {\n          v.y = l1Y;\n          v.lane = 1;\n          v.dir = 1;\n          v.turning = false;\n        }\n      }\n      continue;\n    }\n\n    // \u0110i\u1ec1u ch\u1ec9nh y m\u01b0\u1ee3t theo \u0111o\u1ea1n thu\xf4n B\u1ebfn B\u1ea1ch \u0110\u1eb1ng & C\u1ea7u Ba Son\n    var targetY = getSaigonVehicleTargetY(v, v.x);\n    v.y += (targetY - v.y) * Math.min(1, dt * 6.5);\n\n    // Tr\xe1nh va ch\u1ea1m v\u1edbi c\xe1c xe kh\xe1c c\xf9ng l\xe0n\n    for (var j = 0; j < FB.vehicles.length; j++) {\n      if (i === j) continue;\n      var o = FB.vehicles[j];\n      if (o.lane !== v.lane || o.turning) continue;\n      var distAhead = v.dir > 0 ? (o.x - (v.x + v.w)) : (v.x - (o.x + o.w));\n      if (distAhead >= -4 && distAhead < safeGap) {\n        curSp = Math.min(curSp, Math.max(0, (distAhead / safeGap) * o.sp * 0.7));\n      }\n    }\n\n    // Tr\xe1nh va ch\u1ea1m v\u1edbi ch\xfa Heo \u0111ang l\xe1i xe m\xe1y (nh\u01b0\u1eddng \u0111\u01b0\u1eddng 100%)\n    if (pigRiding) {\n      var pigLeft = pigX - 16, pigRight = pigX + 16;\n      var sameBand = Math.abs((v.y + v.h * 0.6) - pigY) < 18;\n      if (sameBand) {\n        var gapToPig = v.dir > 0 ? (pigLeft - (v.x + v.w)) : (v.x - pigRight);\n        if (gapToPig >= -6 && gapToPig < 34) {\n          curSp = 0;\n        }\n      }\n    }\n\n    v.x += v.dir * curSp * dt;\n    // Xe L\xe0n 1 v\u01b0\u1ee3t qua c\u1ee5m bi\u1ec3n C\u1ea5m Heo t\u1ea1i Th\u1ee7 Thi\xeam (x > 1388) th\xec v\xf2ng v\u1ec1 L\xe0n 0 t\u1eeb bi\xean ph\u1ea3i\n    if (v.dir > 0 && v.x > 1388) {\n      v.lane = 0;\n      v.dir = -1;\n      v.turning = false;\n      v.x = 1386;\n      v.y = getSaigonVehicleTargetY(v, v.x);\n    }\n    if (v.dir < 0 && v.x < 60) {\n      v.x = 60;\n    }\n  }\n\n  // L\u1edbp 2: Ch\xfa Heo ch\u1ee7 \u0111\u1ed9ng l\xe1ch khe an to\xe0n trong l\xf2ng \u0111\u01b0\u1eddng n\u1ebfu \u0111ang ch\u1ea1y s\xe1t 1 xe c\xf9ng l\xe0n\n  if (pigRiding && pigSt) {\n    for (var k = 0; k < FB.vehicles.length; k++) {\n      var veh = FB.vehicles[k];\n      var overlapX = (pigSt.x + 15 > veh.x) && (pigSt.x - 15 < veh.x + veh.w);\n      var vehCenterY = veh.y + veh.h * 0.65;\n      var dy = pigSt.y - vehCenterY;\n      if (overlapX && Math.abs(dy) < 18) {\n        var pushDir = dy >= 0 ? 1 : -1;\n        pigSt.y = Math.max(98, Math.min(146, pigSt.y + pushDir * 48 * dt));\n      }\n    }\n    var postF = enforceSaigonBridgePath(pigSt.x, pigSt.y, pigSt.y, false);\n    pigSt.x = postF.x;\n    pigSt.y = postF.y;\n  }\n}\n\nfunction fbFrame(now) {\n  var dt = Math.min(0.05, (now - FB.last) / 1000);\n  FB.last = now;\n  FB.t += dt * (1 + FB.boost * 1.1);\n  FB.boost = Math.max(0, FB.boost - dt * 1.4);\n\n  // C\u1eadp nh\u1eadt m\xe2y & m\xe1y bay\n  FB.planeX += dt * 16;\n  if (FB.planeX > W + 30) FB.planeX = -30;\n  for (var ci = 0; ci < FB.clouds.length; ci++) {\n    FB.clouds[ci].x += FB.clouds[ci].sp * dt;\n    if (FB.clouds[ci].x > W + 40) FB.clouds[ci].x = -40;\n  }\n\n  // C\u1eadp nh\u1eadt 6 ng\u01b0\u1eddi \u0111i b\u1ed9 t\u1ea3n b\u1ed9 tr\xean C\u1ea7u \u0110i B\u1ed9 (x: 896..1260)\n  for (var pi = 0; pi < FB.pedestrians.length; pi++) {\n    var pd = FB.pedestrians[pi];\n    pd.x += pd.dir * pd.sp * dt;\n    if (pd.x > 1258) { pd.x = 1258; pd.dir = -1; }\n    if (pd.x < 896) { pd.x = 896; pd.dir = 1; }\n  }\n\n  // C\u1eadp nh\u1eadt 3 t\xe0u thuy\u1ec1n kh\u1ed5ng l\u1ed3 ch\u1ea1y d\u01b0\u1edbi g\u1ea7m C\u1ea7u Ba Son (x: 880..1270)\n  for (var bi = 0; bi < FB.boats.length; bi++) {\n    var b = FB.boats[bi];\n    b.x += b.dir * b.sp * dt;\n    if (b.dir > 0 && b.x > 1272) b.x = 890 - b.w;\n    if (b.dir < 0 && b.x < 888 - b.w) b.x = 1268;\n  }\n\n  var eng = window.__openRoom;\n  var cv = document.getElementById('funCv');\n  if (!cv || !FB.bg) { requestAnimationFrame(fbFrame); return; }\n  var ctx = cv.getContext('2d');\n  ctx.imageSmoothingEnabled = false;\n\n  if (eng) eng.step(dt, now);\n  // C\u1eadp nh\u1eadt giao th\xf4ng tr\xe1nh va ch\u1ea1m 0% v\u1edbi ch\xfa Heo\n  stepTrafficSafe(dt, eng ? eng.state : null);\n\n  var camX = eng ? Math.round(eng.state.camX) : 356;\n  var camY = eng ? Math.round(eng.state.camY) : 28;\n  var isDark = FB.pal.mode !== 'day';\n\n  ctx.save();\n  ctx.translate(-camX, -camY);\n\n  // 1. N\u1ec1n t\u0129nh 1360\xd7164\n  ctx.drawImage(FB.bg, 0, 0);\n\n  // 2. M\xe2y tr\xf4i, m\xe1y bay & \u0111\xe0n chim\n  for (var c2 = 0; c2 < FB.clouds.length; c2++) {\n    var cl = FB.clouds[c2];\n    E(ctx, cl.x, cl.y, cl.w * 0.45, 4, FB.pal.cloud);\n    E(ctx, cl.x + 6, cl.y + 1, cl.w * 0.35, 3, FB.pal.cloudSh);\n  }\n  fbPlane(ctx, FB.planeX, 7, FB.pal);\n  fbBird(ctx, (FB.t * 14 + 120) % W, 16 + Math.sin(FB.t * 2) * 2, FB.t);\n  fbBird(ctx, (FB.t * 14 + 132) % W, 19 + Math.cos(FB.t * 2) * 2, FB.t + 0.5);\n  fbSpark(ctx, 251, 3, FB.t);\n  fbSpark(ctx, 797, 1, FB.t + 1.2);\n\n  // 3. Giao th\xf4ng 2 l\xe0n + C\u1ea7u Ba Son + C\u1ea7u \u0110i B\u1ed9 + Ch\xfa Heo (t\u1ef1 \u0111\u1ed9ng chuy\u1ec3n L\xe1i xe m\xe1y / \u0110i b\u1ed9) + T\xe0u thuy\u1ec1n\n  var drawPigSmart = function() {\n    if (!eng) return;\n    if (eng.state.y >= 94) {\n      drawPigOnMoto(ctx, eng.state, FB.t, isDark);\n    } else {\n      drawMascotPig(ctx, eng.state, FB.t);\n    }\n  };\n  drawSaigonLiveTrafficAndRiver(\n    ctx,\n    FB.t,\n    FB.pal,\n    FB.vehicles,\n    FB.boats,\n    FB.pedestrians,\n    eng ? eng.state : null,\n    drawPigSmart\n  );\n\n  // 4. V\xf2ng ch\u1ea1m, bong b\xf3ng l\u1eddi tho\u1ea1i & 4 m\u0169i t\xean ch\u1ec9 th\u1ecb bi\xean\n  ctx.restore();\n  if (eng) {\n    eng.drawOverlays(ctx, now);\n  }\n\n  requestAnimationFrame(fbFrame);\n}\n\nfunction funBanStart() {\n  FB.hour = new Date().getHours();\n  FB.pal = fbTimePalette(FB.hour);\n  FB.bg = fbStatic(FB.pal);\n  FB.pigSprites = buildPigSpriteSet();\n  if (window.__openRoom && typeof window.__openRoom.setPositionFilter === 'function') {\n    window.__openRoom.setPositionFilter(enforceSaigonBridgePath);\n  }\n  var cv = document.getElementById('funCv');\n  if (cv) {\n    cv.addEventListener('pointerdown', function() { FB.boost = 1; }, { passive: true });\n  }\n  FB.last = performance.now();\n  requestAnimationFrame(fbFrame);\n}\n\n${R}\n\nif (document.readyState === 'loading') {\n  document.addEventListener('DOMContentLoaded', funBanStart);\n} else {\n  funBanStart();\n}\n})();\n<\/script>\n</body>\n</html>`,[R,E]);return(0,u.jsx)(c.default,{style:f.container,children:(0,u.jsxs)(c.default,{style:f.webViewWrapper,children:[(0,u.jsx)("iframe",{srcDoc:L,style:{width:'100%',height:'100%',border:'none',backgroundColor:'#2B2118'}}),Boolean(M)&&(0,u.jsx)(c.default,{style:f.roomToast,pointerEvents:"none",children:(0,u.jsx)(o.default,{style:f.roomToastText,numberOfLines:1,children:M})})]})})},f=e.default.create({container:{width:'100%',aspectRatio:1.9310344827586208,borderRadius:22,borderWidth:3,borderColor:'#2B2118',backgroundColor:'#2B2118',overflow:'hidden',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,marginBottom:10},webViewWrapper:{flex:1,width:'100%',height:'100%',backgroundColor:'#2B2118'},webView:{flex:1,width:'100%',height:'100%',backgroundColor:'#2B2118'},roomToast:{position:'absolute',top:8,alignSelf:'center',backgroundColor:'#2B2118',paddingHorizontal:10,paddingVertical:4,borderRadius:999,borderWidth:2,borderColor:'#F4B93B'},roomToastText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:11,color:'#FFFBF1'}})},824,[39,29,80,229,154,959,775,781,956,825,826,60]);
+__d(function(g,r,i,a,m,_e2,_d){"use strict";function n(n){return n&&n.__esModule?n:{default:n}}Object.defineProperty(_e2,'__esModule',{value:!0}),Object.defineProperty(_e2,"EntertainmentBannerWebView",{enumerable:!0,get:function(){return y}});var t=r(_d[0]);r(_d[1]);var e=n(r(_d[2])),o=n(r(_d[3])),c=n(r(_d[4])),d=r(_d[5]),s=(function(n){if(n&&n.__esModule)return n;var t={};return n&&Object.keys(n).forEach(function(e){if('default'!==e){var o=Object.getOwnPropertyDescriptor(n,e);Object.defineProperty(t,e,o.get?o:{enumerable:!0,get:function(){return n[e]}})}}),t.default=n,t})(r(_d[6])),h=r(_d[7]),l=r(_d[8]),x=r(_d[9]),p=r(_d[10]),u=r(_d[11]);d.WebView;const y=({onPressBanner:n,onEnterPho:e,onEnterCafe:d,onEnterAdidas:y,onEnterMarket:v,onEnterCathedral:b,onEnterStadium:B,onEnterPagoda:F})=>{const{tokens:w}=(0,h.useTheme)(),{gameTickets:k,pigFood:S,streakDays:T}=((0,t.useRef)(null),(0,l.useGamificationStore)()),[M,C]=(0,t.useState)(null),A=(0,t.useRef)(null),P=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{A.current&&clearTimeout(A.current),P.current&&clearTimeout(P.current)},[]);const _=n=>{var t;if(n)if('HAPTIC_LIGHT'===n.type)s.impactAsync(s.ImpactFeedbackStyle.Light).catch(()=>{});else if('ROOM_ACTION'===n.type){n.text&&(t=String(n.text),C(t),A.current&&clearTimeout(A.current),A.current=setTimeout(()=>C(null),2600));const o=n=>{n&&(s.impactAsync(s.ImpactFeedbackStyle.Medium).catch(()=>{}),P.current&&clearTimeout(P.current),P.current=setTimeout(()=>n(),120))};'pho_old_quarter'===n.id&&n.userTriggered&&e?o(e):'saigon_cafe'===n.id&&n.userTriggered&&d?o(d):'adidas_store'===n.id&&n.userTriggered&&y?o(y):'ben_thanh_notre'===n.id&&n.userTriggered&&v?o(v):'notre_dame_gate'===n.id&&n.userTriggered&&b?o(b):'thong_nhat_stadium'===n.id&&n.userTriggered&&B?o(B):'pagoda_gate'===n.id&&n.userTriggered&&F&&o(F)}};(0,t.useEffect)(()=>{if('undefined'==typeof window)return;const n=n=>{try{const t='string'==typeof n.data?JSON.parse(n.data):n.data;_(t)}catch(n){}};return window.addEventListener('message',n),()=>window.removeEventListener('message',n)},[e,d,y,v,b,B,F]);const R=(0,t.useMemo)(()=>(0,x.buildOpenRoomEngineScript)({canvasId:'funCv',worldWidth:1360,worldHeight:164,viewWidth:224,viewHeight:116,walkBounds:{minX:50,maxX:1322,minY:68,maxY:146},initialX:468,initialY:112,initialCamX:356,initialCamY:28,speed:62,hotspots:[{id:'accident_left',x:0,y:74,w:48,h:90,standX:54,standY:112,standFace:-1,actionType:'look_window',bubbleText:'Ph\xeda tr\u01b0\u1edbc c\xf3 va ch\u1ea1m giao th\xf4ng, CSGT \u0111ang ph\xe2n lu\u1ed3ng \u2014 \u0111i l\u1ed1i kh\xe1c nh\xe9!'},{id:'pho_old_quarter',x:42,y:18,w:56,h:56,standX:70,standY:82,standFace:-1,actionType:'eat_snack',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Qu\xe1n Ph\u1edf C\u1ed5 Truy\u1ec1n...'},{id:'saigon_cafe',x:106,y:16,w:98,h:58,standX:155,standY:82,standFace:1,actionType:'sip_coffee',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Ti\u1ec7m CAFE...'},{id:'adidas_store',x:214,y:18,w:100,h:56,standX:264,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Adidas Flagship 2 T\u1ea7ng...'},{id:'notre_dame_gate',x:324,y:6,w:80,h:68,standX:362,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Nh\xe0 Th\u1edd \u0110\u1ee9c B\xe0...'},{id:'ben_thanh_notre',x:414,y:8,w:112,h:66,standX:470,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Ch\u1ee3 B\u1ebfn Th\xe0nh...'},{id:'thong_nhat_stadium',x:536,y:8,w:150,h:66,standX:611,standY:82,standFace:1,actionType:'jump_joy',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Ph\u1ed1 C\u1ed5 H\u1ed9i An...'},{id:'pagoda_gate',x:696,y:8,w:144,h:66,standX:797,standY:82,standFace:1,actionType:'look_window',fastDash:!0,bubbleText:'\u0110ang b\u01b0\u1edbc v\xe0o Ng\xf4i Ch\xf9a c\u1ed5 k\xednh...'},{id:'bach_dang_wharf',x:846,y:44,w:40,h:48,standX:866,standY:80,standFace:1,actionType:'play_arcade',bubbleText:`B\u1ebfn B\u1ea1ch \u0110\u1eb1ng \xb7 Tr\u1ea1m Waterbus \xb7 ${k} v\xe9`},{id:'pedestrian_bridge',x:890,y:48,w:376,h:34,standX:1080,standY:67,standFace:1,actionType:'look_window',bubbleText:'C\u1ea7u \u0110i B\u1ed9 qua s\xf4ng S\xe0i G\xf2n \xb7 Ch\u1ec9 d\xe0nh cho ng\u01b0\u1eddi \u0111i b\u1ed9!'},{id:'ba_son_bridge',x:890,y:94,w:376,h:44,standX:1080,standY:112,standFace:1,actionType:'jump_joy',bubbleText:'C\u1ea7u Ba Son d\xe2y v\u0103ng \xb7 Ch\xfa Heo vi vu xe m\xe1y sang Th\u1ee7 Thi\xeam!'},{id:'thu_thiem_park',x:1268,y:44,w:54,h:110,standX:1304,standY:78,standFace:-1,actionType:'jump_joy',bubbleText:'C\xf4ng vi\xean Th\u1ee7 Thi\xeam b\xean kia s\xf4ng \xb7 Gi\xf3 m\xe1t qu\xe1!'},{id:'pig_ban_sign',x:1322,y:46,w:38,h:118,standX:1318,standY:80,standFace:1,actionType:'look_window',bubbleText:'Bi\u1ec3n C\u1ea4M HEO \ud83d\udeab\ud83d\udc37! Ch\u1ec9 xe c\u1ed9 \u0111\u01b0\u1ee3c \u0111i ti\u1ebfp sang h\u1ebft \u0111\u01b0\u1eddng Th\u1ee7 Thi\xeam th\xf4i!'}]}),[S,T,k]),E=(0,t.useMemo)(()=>(0,p.buildSaigonPanoramaArtScript)(),[]),L=(0,t.useMemo)(()=>`<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }\n  html, body { width: 100%; height: 100%; overflow: hidden; background: #2B2118; }\n  canvas {\n    display: block; width: 100%; height: 100%;\n    image-rendering: pixelated;\n    image-rendering: -webkit-crisp-edges;\n    image-rendering: crisp-edges;\n    touch-action: none;\n    cursor: grab;\n  }\n  canvas:active { cursor: grabbing; }\n</style>\n</head>\n<body>\n<canvas id="funCv" width="224" height="116"></canvas>\n<script>\n(function(){\nvar VW = 224, VH = 116, W = 1360, H = 164;\n\nvar PAL = {\n  ink: '#2B2118', k: '#2B2118', p: '#F596A8', pig: '#F596A8',\n  h: '#FDBAC7', pigHi: '#FDBAC7', s: '#D96D85', pigSh: '#D96D85',\n  pigDk: '#B84E68', n: '#FBC2CE', snout: '#FBC2CE', ear: '#DE7A90',\n  cheek: '#F06A86', w: '#FFFFFF', coin: '#F4B93B', coinHi: '#FBE08A'\n};\n\nfunction R(c, x, y, w, h, col) {\n  c.fillStyle = col;\n  c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));\n}\nfunction E(c, cx, cy, rx, ry, col) {\n  c.fillStyle = col;\n  var x0 = Math.floor(cx - rx), x1 = Math.ceil(cx + rx);\n  var y0 = Math.floor(cy - ry), y1 = Math.ceil(cy + ry);\n  for (var y = y0; y <= y1; y++) {\n    for (var x = x0; x <= x1; x++) {\n      var dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;\n      if (dx * dx + dy * dy <= 1) c.fillRect(x, y, 1, 1);\n    }\n  }\n}\nfunction mk(w, h, fn) {\n  var cv = document.createElement('canvas'); cv.width = w; cv.height = h;\n  var x = cv.getContext('2d'); x.imageSmoothingEnabled = false;\n  if (fn) fn(x);\n  return cv;\n}\nfunction shape4(c, draw, ink) {\n  var b = mk(c.canvas.width, c.canvas.height);\n  var bc = b.getContext('2d'); bc.imageSmoothingEnabled = false;\n  draw(bc);\n  var d = bc.getImageData(0, 0, b.width, b.height).data;\n  var bw = b.width, bh = b.height;\n  var hit = function(x, y) { return x >= 0 && y >= 0 && x < bw && y < bh && d[(y * bw + x) * 4 + 3] > 20; };\n  c.fillStyle = ink || PAL.ink;\n  for (var y = 0; y < bh; y++) {\n    for (var x = 0; x < bw; x++) {\n      if (!hit(x, y) && (hit(x - 1, y) || hit(x + 1, y) || hit(x, y - 1) || hit(x, y + 1))) {\n        c.fillRect(x, y, 1, 1);\n      }\n    }\n  }\n  c.drawImage(b, 0, 0);\n}\n\n/* Port 1:1 h\xe0m shape() & drawPigSprite() chu\u1ea9n Tab V\u01b0\u1eddn (PixelGardenWebView.tsx \u2014 thanh tho\xe1t, h\u1ebft m\xfap) */\nfunction shape(c, rows, fill, ox, oy) {\n  ox = ox || 0; oy = oy || 0;\n  var pts = {}, i, r, x;\n  for (i = 0; i < rows.length; i++) {\n    r = rows[i];\n    for (x = r[1]; x <= r[2]; x++) pts[x + ',' + r[0]] = 1;\n  }\n  c.fillStyle = PAL.k;\n  var dirs = [[-1,0],[1,0],[0,-1],[0,1]];\n  for (i = 0; i < rows.length; i++) {\n    r = rows[i];\n    for (x = r[1]; x <= r[2]; x++) {\n      for (var d = 0; d < 4; d++) {\n        var nx = x + dirs[d][0], ny = r[0] + dirs[d][1];\n        if (!pts[nx + ',' + ny]) c.fillRect(ox + nx, oy + ny, 1, 1);\n      }\n    }\n  }\n  c.fillStyle = fill;\n  for (i = 0; i < rows.length; i++) {\n    r = rows[i];\n    c.fillRect(ox + r[1], oy + r[0], r[2] - r[1] + 1, 1);\n  }\n}\n\nfunction drawPigSprite(c, o) {\n  var ox = 1, oy = 3;\n  var walk = !!(o.step && o.step > 0);\n  var frame = o.step === 1 ? 0 : 1;\n  var bob = (walk && frame === 1) ? -1 : 0;\n  var bodyDy = bob, headDy = bob, headDx = 0;\n  // 4 ch\xe2n m\u1ea3nh chu\u1ea9n Tab V\u01b0\u1eddn\n  var raised = function(i) { return walk && (frame === 0 ? (i === 1 || i === 2) : (i === 0 || i === 3)); };\n  var legs = [[3, PAL.p], [9, PAL.p], [6, PAL.s], [12, PAL.s]];\n  var order = [2, 3, 0, 1];\n  for (var li = 0; li < order.length; li++) {\n    var idx = order[li], lx = legs[idx][0];\n    var rows = [[11, lx, lx + 1], [12, lx, lx + 1], [13, lx, lx + 1]];\n    if (!raised(idx)) rows.push([14, lx, lx + 1]);\n    shape(c, rows, legs[idx][1], ox, oy);\n  }\n  // \u0110u\xf4i & th\xe2n heo thon g\u1ecdn 1:1 Tab V\u01b0\u1eddn\n  shape(c, [[4,0,1],[5,0,0],[6,0,1]], PAL.p, ox, oy + bodyDy);\n  shape(c, [[4,4,12],[5,3,13],[6,2,14],[7,2,14],[8,2,14],[9,2,14],[10,2,14],[11,3,13]], PAL.p, ox, oy + bodyDy);\n  R(c, ox + 5, oy + bodyDy + 5, 3, 1, PAL.h);\n  R(c, ox + 7, oy + bodyDy + 4, 3, 1, PAL.coin); // Khe ti\u1ec1n v\xe0ng tr\xean l\u01b0ng\n  // \u0110\u1ea7u tr\xf2n t\xe1ch bi\u1ec7t + tai v\u1ec3nh + m\xf5m nh\xf4\n  var hx = ox + headDx, hy = oy + headDy;\n  var hp = function(x, y, col) { R(c, hx + x, hy + y, 1, 1, col); };\n  shape(c, [[6,20,21],[7,20,21],[8,20,21]], PAL.n, hx, hy);\n  shape(c, [[3,14,18],[4,13,19],[5,13,19],[6,13,19],[7,13,19],[8,13,19],[9,14,18]], PAL.p, hx, hy);\n  shape(c, [[1,15,16],[2,14,17]], PAL.p, hx, hy);\n  R(c, hx + 14, hy + 3, 5, 1, PAL.p);\n  hp(16, 2, PAL.s);\n  R(c, hx + 14, hy + 4, 2, 1, PAL.h);\n  hp(21, 6, PAL.k); hp(21, 8, PAL.k);\n  if (o.blink) {\n    hp(16, 6, PAL.k); hp(17, 6, PAL.k);\n  } else {\n    R(c, hx + 16, hy + 5, 2, 2, PAL.k);\n    hp(16, 5, PAL.w);\n  }\n}\n\n${E}\n\nfunction fbSky(c, pal) {\n  var bandH = Math.ceil(66 / pal.sky.length);\n  for (var i = 0; i < pal.sky.length; i++) {\n    R(c, 0, i * bandH, W, bandH + 1, pal.sky[i]);\n  }\n  if (pal.mode === 'night') {\n    for (var s = 0; s < 36; s++) {\n      var sx = (s * 97 + 19) % W, sy = 3 + ((s * 31) % 28);\n      R(c, sx, sy, 1, 1, s % 3 === 0 ? '#FFE891' : '#FFFFFF');\n    }\n  }\n}\n\nfunction fbStatic(pal) {\n  return mk(W, H, function(c) {\n    fbSky(c, pal);\n    drawFarSkyline(c, pal, W);\n    drawSaigonLandmarks(c, pal);\n    drawAvenueAndSidewalk(c, pal);\n    drawBachDangRiverStatic(c, pal);\n  });\n}\n\nfunction fbPlane(c, x, y, pal) {\n  x = Math.round(x); y = Math.round(y);\n  R(c, x, y + 2, 11, 2, '#FFFFFF');\n  R(c, x + 2, y, 2, 2, '#1D5AA6');\n  R(c, x + 3, y + 1, 1, 1, '#F4B93B');\n  R(c, x + 5, y + 3, 3, 1, '#CBD5E1');\n  if (pal.mode !== 'day') R(c, x + 11, y + 2, 1, 1, '#EF4444');\n}\n\nfunction fbBird(c, x, y, t) {\n  var flap = Math.sin(t * 7 + x * 0.2) > 0 ? 1 : 0;\n  R(c, x, y, 1, 1, '#2B2118');\n  R(c, x - 2, y - flap, 2, 1, '#2B2118');\n  R(c, x + 1, y - flap, 2, 1, '#2B2118');\n}\n\nfunction fbRider(c, x, y, col) {\n  R(c, x, y, 3, 3, col || '#8EC9E8');\n}\n\nfunction fbSpark(c, x, y, t) {\n  if (Math.sin(t * 5 + x) > 0.3) R(c, x, y, 2, 2, '#FFF7CC');\n}\n\nvar FB = {\n  t: 0, last: 0, boost: 0, hour: new Date().getHours(), pal: null, bg: null,\n  pigSprites: null,\n  planeX: 40,\n  clouds: [\n    { x: 40, y: 8, w: 26, sp: 3.5 },\n    { x: 220, y: 12, w: 32, sp: 2.8 },\n    { x: 440, y: 7, w: 28, sp: 3.2 },\n    { x: 690, y: 11, w: 30, sp: 2.5 },\n    { x: 980, y: 9, w: 28, sp: 3.0 },\n    { x: 1240, y: 12, w: 28, sp: 2.6 }\n  ],\n  pedestrians: [\n    { x: 920, dir: 1, sp: 8, shirt: '#E0452B', hair: '#2B2118' },\n    { x: 990, dir: -1, sp: 7, shirt: '#2563EB', hair: '#4A3222' },\n    { x: 1050, dir: 1, sp: 9, shirt: '#F4B93B', hair: '#2B2118' },\n    { x: 1120, dir: -1, sp: 8.5, shirt: '#EC4899', hair: '#1E293B' },\n    { x: 1185, dir: 1, sp: 7.5, shirt: '#16A34A', hair: '#2B2118' },\n    { x: 1240, dir: -1, sp: 9, shirt: '#8B5CF6', hair: '#3B2618' }\n  ],\n  vehicles: [\n    // L\xe0n 0 (tr\xean, \u0111i sang tr\xe1i dir: -1). G\u1eb7p n\xfat quay \u0111\u1ea7u x \u2248 62..86 tr\u01b0\u1edbc tai n\u1ea1n tr\xe1i s\u1ebd b\u1eadt xi-nhan r\u1ebd sang L\xe0n 1 (dir: 1) \u2014 0% ch\u1ea1y xuy\xean tai n\u1ea1n!\n    { kind: 'moto', lane: 0, dir: -1, x: 1280, y: 101, w: 22, h: 16, sp: 34, canBridge: true, turning: false, col: '#E0452B', riderCol: '#2563EB', helmCol: '#FFFFFF' },\n    { kind: 'car', lane: 0, dir: -1, x: 1120, y: 98, w: 40, h: 20, sp: 30, canBridge: true, turning: false, col: '#F8FAFC' },\n    { kind: 'truck', lane: 0, dir: -1, x: 950, y: 96, w: 52, h: 24, sp: 24, canBridge: true, turning: false, col: '#0284C7' },\n    { kind: 'police', lane: 0, dir: -1, x: 760, y: 101, w: 40, h: 20, sp: 34, canBridge: true, turning: false, col: '#FFFFFF' },\n    { kind: 'bus', lane: 0, dir: -1, x: 580, y: 97, w: 66, h: 25, sp: 24, canBridge: true, turning: false, col: '#2563EB' },\n    { kind: 'moto', lane: 0, dir: -1, x: 360, y: 104, w: 22, h: 16, sp: 36, canBridge: true, turning: false, col: '#16A34A', riderCol: '#F4B93B', helmCol: '#1E293B' },\n    { kind: 'car', lane: 0, dir: -1, x: 170, y: 101, w: 40, h: 20, sp: 32, canBridge: true, turning: false, col: '#DC2626' },\n    // L\xe0n 1 (d\u01b0\u1edbi, \u0111i sang ph\u1ea3i dir: 1): ch\u1ea1y li\u1ec1n m\u1ea1ch qua \u0111o\u1ea1n thu\xf4n B\u1ebfn B\u1ea1ch \u0110\u1eb1ng -> C\u1ea7u Ba Son -> v\u01b0\u1ee3t bi\u1ec3n C\u1ea5m Heo Th\u1ee7 Thi\xeam b\xecnh th\u01b0\u1eddng!\n    { kind: 'container', lane: 1, dir: 1, x: 110, y: 132, w: 82, h: 28, sp: 20, canBridge: true, turning: false, col: '#EA580C' },\n    { kind: 'moto', lane: 1, dir: 1, x: 250, y: 136, w: 22, h: 16, sp: 36, canBridge: true, turning: false, col: '#2563EB', riderCol: '#E0452B', helmCol: '#F4B93B' },\n    { kind: 'car', lane: 1, dir: 1, x: 370, y: 134, w: 40, h: 20, sp: 32, canBridge: true, turning: false, col: '#1E3A8A' },\n    { kind: 'police', lane: 1, dir: 1, x: 530, y: 136, w: 40, h: 20, sp: 36, canBridge: true, turning: false, col: '#FFFFFF' },\n    { kind: 'bus', lane: 1, dir: 1, x: 680, y: 134, w: 66, h: 25, sp: 24, canBridge: true, turning: false, col: '#2563EB' },\n    { kind: 'truck', lane: 1, dir: 1, x: 960, y: 118, w: 52, h: 24, sp: 25, canBridge: true, turning: false, col: '#16A34A' },\n    { kind: 'car', lane: 1, dir: 1, x: 1140, y: 119, w: 40, h: 20, sp: 31, canBridge: true, turning: false, col: '#94A3B8' }\n  ],\n  boats: [\n    { kind: 'cruise', dir: 1, x: 920, y: 139, w: 68, h: 22, sp: 10.5, phase: 0.4 },\n    { kind: 'waterbus', dir: -1, x: 1150, y: 142, w: 54, h: 20, sp: 14.5, phase: 1.8 },\n    { kind: 'barge', dir: 1, x: 1040, y: 140, w: 78, h: 24, sp: 7.2, phase: 3.1 }\n  ]\n};\n\nfunction buildPigSpriteSet() {\n  return {\n    idle: mk(24, 20, function(g) { drawPigSprite(g, { step: 0, blink: false, mood: 'happy' }); }),\n    step1: mk(24, 20, function(g) { drawPigSprite(g, { step: 1, blink: false, mood: 'happy' }); }),\n    step2: mk(24, 20, function(g) { drawPigSprite(g, { step: 2, blink: false, mood: 'happy' }); }),\n    blink: mk(24, 20, function(g) { drawPigSprite(g, { step: 0, blink: true, mood: 'happy' }); })\n  };\n}\n\nfunction drawMascotPig(ctx, st, t) {\n  if (!FB.pigSprites) return;\n  var px = Math.round(st.x);\n  var py = Math.round(st.y);\n  var bounce = st.walking\n    ? Math.round(Math.abs(Math.sin(t * 11)) * 1.5)\n    : (st.action ? Math.round(Math.abs(Math.sin(t * 7)) * 2.5) : 0);\n  var sp = FB.pigSprites.idle;\n  if (st.walking) {\n    sp = (Math.floor(t * 10) % 2 === 0) ? FB.pigSprites.step1 : FB.pigSprites.step2;\n  } else if ((t % 3.6) < 0.14) {\n    sp = FB.pigSprites.blink;\n  }\n  E(ctx, px, py + 1, 7.5, 2.2, 'rgba(43,33,24,0.30)');\n  ctx.save();\n  ctx.translate(px, py - 17 - bounce);\n  if (st.facing < 0) ctx.scale(-1, 1);\n  ctx.drawImage(sp, -12, 0);\n  ctx.restore();\n}\n\n/* Ch\xfa Heo 1:1 Tab V\u01b0\u1eddn \u0111\u1ed9i m\u0169 b\u1ea3o hi\u1ec3m v\xe0ng-tr\u1eafng l\xe1i xe m\xe1y ch\u1ea1y tr\xean ph\u1ed1 & C\u1ea7u Ba Son */\nfunction drawPigOnMoto(ctx, st, t, isDark) {\n  if (!FB.pigSprites) return;\n  var px = Math.round(st.x);\n  var py = Math.round(st.y);\n  var vib = st.walking ? (Math.floor(t * 16) % 2) : 0;\n  var sp = ((t % 3.6) < 0.14) ? FB.pigSprites.blink : FB.pigSprites.idle;\n\n  // B\xf3ng xe m\xe1y tr\xean m\u1eb7t \u0111\u01b0\u1eddng\n  R(ctx, px - 13, py + 1, 26, 3, 'rgba(18,14,10,0.42)');\n\n  ctx.save();\n  ctx.translate(px, py + vib);\n  if (st.facing < 0) ctx.scale(-1, 1);\n\n  // Kh\xf3i \u1ed1ng p\xf4 tr\u1eafng mini khi \u0111ang ch\u1ea1y\n  if (st.walking) {\n    var puff = (t * 4) % 1;\n    ctx.globalAlpha = (1 - puff) * 0.55;\n    E(ctx, -14 - puff * 9, -2 - puff * 4, 2.2, 1.8, '#FFFDF7');\n    ctx.globalAlpha = 1;\n  }\n\n  // 2 B\xe1nh xe m\xe1y c\xf3 v\xe0nh b\u1ea1c\n  drawWheel(ctx, -8, -2, 3.6);\n  drawWheel(ctx, 9, -2, 3.6);\n\n  // Khung & y\u1ebfm xe m\xe1y Vi\u1ec7t Nam (\u0111\u1ecf-kem n\u1ed5i b\u1eadt)\n  R(ctx, -11, -8, 22, 6, '#2B2118');\n  R(ctx, -10, -7, 20, 4, '#E0452B');\n  R(ctx, -10, -7, 11, 2, '#2B2118'); // Y\xean da \u0111en\n  R(ctx, 6, -12, 5, 8, '#2B2118');\n  R(ctx, 7, -11, 3, 6, '#FFF6E5'); // Y\u1ebfm tr\u01b0\u1edbc m\xe0u kem\n  R(ctx, 8, -14, 3, 3, '#3B424C'); // Ghi-\u0111\xf4ng & g\u01b0\u01a1ng\n  R(ctx, 11, -10, 2, 3, '#FEF08A'); // \u0110\xe8n pha\n  R(ctx, -12, -7, 2, 2, '#EF4444'); // \u0110\xe8n h\u1eadu\n  if (isDark) R(ctx, 13, -11, 10, 5, 'rgba(255,232,140,0.36)');\n\n  // Ch\xfa Heo Mascot 1:1 chu\u1ea9n Tab V\u01b0\u1eddn ng\u1ed3i tr\xean y\xean xe\n  ctx.drawImage(sp, -13, -22);\n\n  // M\u0169 b\u1ea3o hi\u1ec3m v\xe0ng-tr\u1eafng c\xf3 k\xednh ch\u1eafn gi\xf3 \u0111\u1ed9i ngay tr\xean \u0111\u1ea7u ch\xfa Heo\n  R(ctx, 0, -21, 10, 5, '#2B2118');\n  R(ctx, 1, -20, 8, 4, '#F4B93B'); // N\xf3n b\u1ea3o hi\u1ec3m v\xe0ng r\u1ef1c\n  R(ctx, 2, -20, 6, 1, '#FFE891'); // Highlight s\xe1ng\n  R(ctx, 1, -18, 8, 1, '#FFFFFF'); // S\u1ecdc tr\u1eafng th\u1ec3 thao\n  R(ctx, 7, -18, 4, 3, '#BAE6FD'); // K\xednh ch\u1eafn gi\xf3 trong xanh\n\n  ctx.restore();\n}\n\nfunction getSaigonVehicleTargetY(v, xPos) {\n  var isMoto = v.kind === 'moto';\n  var roadL0 = isMoto ? 102 : (v.kind === 'bus' ? 95 : 99);\n  var bridgeL0 = isMoto ? 98 : (v.kind === 'bus' ? 93 : 96);\n  var roadL1 = isMoto ? 136 : (v.kind === 'container' ? 128 : (v.kind === 'bus' ? 131 : 134));\n  var bridgeL1 = isMoto ? 119 : (v.kind === 'container' ? 110 : (v.kind === 'bus' ? 112 : 116));\n  var k = 0;\n  if (xPos >= 894) k = 1;\n  else if (xPos > 760) {\n    var t = (xPos - 760) / 134;\n    k = t * t * (3 - 2 * t);\n  }\n  return v.lane === 0 ? (roadL0 + (bridgeL0 - roadL0) * k) : (roadL1 + (bridgeL1 - roadL1) * k);\n}\n\n/* B\u1ed9 l\u1ecdc \u0111\u01b0\u1eddng \u0111i chu\u1ea9n ki\u1ebfn tr\xfac (ch\u1eb7n tai n\u1ea1n tr\xe1i, bi\u1ec3n C\u1ea5m Heo ph\u1ea3i & kh\xf3a m\u1eb7t n\u01b0\u1edbc 2 b\u1edd s\xf4ng) */\nfunction enforceSaigonBridgePath(x, y, refY, _isTarget) {\n  var nx = Math.max(50, Math.min(1322, x));\n  var ny = Math.max(68, Math.min(146, y));\n  var basisY = typeof refY === 'number' ? refY : ny;\n\n  // 1. Tr\xean S\xf4ng S\xe0i G\xf2n (x \u2208 [886, 1272]): ch\u1ec9 \u0111\u01b0\u1ee3c \u0111i b\u1ed9 tr\xean m\u1eb7t C\u1ea7u \u0110i B\u1ed9 (deckY) ho\u1eb7c l\xe1i xe m\xe1y tr\xean C\u1ea7u Ba Son\n  if (nx >= 886 && nx <= 1272) {\n    if (basisY < 88) {\n      var u = Math.max(0, Math.min(1, (nx - 890) / 378));\n      var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);\n      ny = Math.max(deckY - 1, Math.min(deckY + 2, ny));\n      if (ny < deckY - 1 || ny > deckY + 2) ny = deckY + 1;\n    } else {\n      ny = Math.max(100, Math.min(132, ny));\n    }\n    return { x: nx, y: ny };\n  }\n\n  // 2. \u0110o\u1ea1n chuy\u1ec3n ti\u1ebfp thu\xf4n g\xf3c B\u1ebfn B\u1ea1ch \u0110\u1eb1ng (x \u2208 [760, 886])\n  if (nx >= 760 && nx < 886) {\n    if (ny < 92) {\n      ny = Math.max(70, Math.min(88, ny));\n    } else {\n      var kt = (nx - 760) / 126;\n      var maxRoadY = Math.round(146 - 14 * kt);\n      ny = Math.max(98, Math.min(maxRoadY, ny));\n    }\n    return { x: nx, y: ny };\n  }\n\n  // 3. B\u1edd \u0110\xf4ng Th\u1ee7 Thi\xeam (x > 1272): v\u1ec9a h\xe8 c\xf4ng vi\xean ho\u1eb7c m\u1eb7t \u0111\u01b0\u1eddng nh\u1ef1a 2 l\xe0n\n  if (nx > 1272) {\n    if (basisY < 92) {\n      ny = Math.max(71, Math.min(84, ny));\n    } else {\n      ny = Math.max(99, Math.min(132, ny));\n    }\n    return { x: nx, y: ny };\n  }\n\n  return { x: nx, y: ny };\n}\n\n/* Thu\u1eadt to\xe1n Tr\xe1nh Va Ch\u1ea1m 2 L\u1edbp + Quay \u0110\u1ea7u Tr\u01b0\u1edbc Tai N\u1ea1n Tr\xe1i (0% Ghost Xe) */\nfunction stepTrafficSafe(dt, pigSt) {\n  var pigRiding = !!(pigSt && pigSt.y >= 94);\n  var pigX = pigSt ? pigSt.x : -999;\n  var pigY = pigSt ? pigSt.y : -999;\n\n  for (var i = 0; i < FB.vehicles.length; i++) {\n    var v = FB.vehicles[i];\n    var curSp = v.sp * (1 + FB.boost * 0.35);\n    var safeGap = 24;\n\n    // N\xfat quay \u0111\u1ea7u ph\xe2n lu\u1ed3ng tr\u01b0\u1edbc hi\u1ec7n tr\u01b0\u1eddng tai n\u1ea1n tr\xe1i (x: 62..88)\n    if (v.lane === 0 && v.dir < 0 && v.x <= 84) {\n      v.turning = true;\n      var l1Y = getSaigonVehicleTargetY({ kind: v.kind, lane: 1 }, v.x);\n      var lane1Blocked = false;\n      for (var tbi = 0; tbi < FB.vehicles.length; tbi++) {\n        if (tbi === i) continue;\n        var ob = FB.vehicles[tbi];\n        if (ob.lane === 1 && ob.x > 46 && ob.x < 146 && Math.abs(ob.x - v.x) < v.w + 22) {\n          lane1Blocked = true;\n          break;\n        }\n      }\n      if (!lane1Blocked || v.y > 114) {\n        v.x = Math.max(60, v.x - curSp * 0.28 * dt);\n        v.y += Math.min(l1Y - v.y, 68 * dt);\n        if (v.y >= l1Y - 1.5) {\n          v.y = l1Y;\n          v.lane = 1;\n          v.dir = 1;\n          v.turning = false;\n        }\n      }\n      continue;\n    }\n\n    // \u0110i\u1ec1u ch\u1ec9nh y m\u01b0\u1ee3t theo \u0111o\u1ea1n thu\xf4n B\u1ebfn B\u1ea1ch \u0110\u1eb1ng & C\u1ea7u Ba Son\n    var targetY = getSaigonVehicleTargetY(v, v.x);\n    v.y += (targetY - v.y) * Math.min(1, dt * 6.5);\n\n    // Tr\xe1nh va ch\u1ea1m v\u1edbi c\xe1c xe kh\xe1c c\xf9ng l\xe0n\n    for (var j = 0; j < FB.vehicles.length; j++) {\n      if (i === j) continue;\n      var o = FB.vehicles[j];\n      if (o.lane !== v.lane || o.turning) continue;\n      var distAhead = v.dir > 0 ? (o.x - (v.x + v.w)) : (v.x - (o.x + o.w));\n      if (distAhead >= -4 && distAhead < safeGap) {\n        curSp = Math.min(curSp, Math.max(0, (distAhead / safeGap) * o.sp * 0.7));\n      }\n    }\n\n    // Tr\xe1nh va ch\u1ea1m v\u1edbi ch\xfa Heo \u0111ang l\xe1i xe m\xe1y (nh\u01b0\u1eddng \u0111\u01b0\u1eddng 100%)\n    if (pigRiding) {\n      var pigLeft = pigX - 16, pigRight = pigX + 16;\n      var sameBand = Math.abs((v.y + v.h * 0.6) - pigY) < 18;\n      if (sameBand) {\n        var gapToPig = v.dir > 0 ? (pigLeft - (v.x + v.w)) : (v.x - pigRight);\n        if (gapToPig >= -6 && gapToPig < 34) {\n          curSp = 0;\n        }\n      }\n    }\n\n    v.x += v.dir * curSp * dt;\n    // Xe L\xe0n 1 v\u01b0\u1ee3t qua c\u1ee5m bi\u1ec3n C\u1ea5m Heo t\u1ea1i Th\u1ee7 Thi\xeam (x > 1388) th\xec v\xf2ng v\u1ec1 L\xe0n 0 t\u1eeb bi\xean ph\u1ea3i\n    if (v.dir > 0 && v.x > 1388) {\n      v.lane = 0;\n      v.dir = -1;\n      v.turning = false;\n      v.x = 1386;\n      v.y = getSaigonVehicleTargetY(v, v.x);\n    }\n    if (v.dir < 0 && v.x < 60) {\n      v.x = 60;\n    }\n  }\n\n  // L\u1edbp 2: Ch\xfa Heo ch\u1ee7 \u0111\u1ed9ng l\xe1ch khe an to\xe0n trong l\xf2ng \u0111\u01b0\u1eddng n\u1ebfu \u0111ang ch\u1ea1y s\xe1t 1 xe c\xf9ng l\xe0n\n  if (pigRiding && pigSt) {\n    for (var k = 0; k < FB.vehicles.length; k++) {\n      var veh = FB.vehicles[k];\n      var overlapX = (pigSt.x + 15 > veh.x) && (pigSt.x - 15 < veh.x + veh.w);\n      var vehCenterY = veh.y + veh.h * 0.65;\n      var dy = pigSt.y - vehCenterY;\n      if (overlapX && Math.abs(dy) < 18) {\n        var pushDir = dy >= 0 ? 1 : -1;\n        pigSt.y = Math.max(98, Math.min(146, pigSt.y + pushDir * 48 * dt));\n      }\n    }\n    var postF = enforceSaigonBridgePath(pigSt.x, pigSt.y, pigSt.y, false);\n    pigSt.x = postF.x;\n    pigSt.y = postF.y;\n  }\n}\n\nfunction fbFrame(now) {\n  var dt = Math.min(0.05, (now - FB.last) / 1000);\n  FB.last = now;\n  FB.t += dt * (1 + FB.boost * 1.1);\n  FB.boost = Math.max(0, FB.boost - dt * 1.4);\n\n  // C\u1eadp nh\u1eadt m\xe2y & m\xe1y bay\n  FB.planeX += dt * 16;\n  if (FB.planeX > W + 30) FB.planeX = -30;\n  for (var ci = 0; ci < FB.clouds.length; ci++) {\n    FB.clouds[ci].x += FB.clouds[ci].sp * dt;\n    if (FB.clouds[ci].x > W + 40) FB.clouds[ci].x = -40;\n  }\n\n  // C\u1eadp nh\u1eadt 6 ng\u01b0\u1eddi \u0111i b\u1ed9 t\u1ea3n b\u1ed9 tr\xean C\u1ea7u \u0110i B\u1ed9 (x: 896..1260)\n  for (var pi = 0; pi < FB.pedestrians.length; pi++) {\n    var pd = FB.pedestrians[pi];\n    pd.x += pd.dir * pd.sp * dt;\n    if (pd.x > 1258) { pd.x = 1258; pd.dir = -1; }\n    if (pd.x < 896) { pd.x = 896; pd.dir = 1; }\n  }\n\n  // C\u1eadp nh\u1eadt 3 t\xe0u thuy\u1ec1n kh\u1ed5ng l\u1ed3 ch\u1ea1y d\u01b0\u1edbi g\u1ea7m C\u1ea7u Ba Son (x: 880..1270)\n  for (var bi = 0; bi < FB.boats.length; bi++) {\n    var b = FB.boats[bi];\n    b.x += b.dir * b.sp * dt;\n    if (b.dir > 0 && b.x > 1272) b.x = 890 - b.w;\n    if (b.dir < 0 && b.x < 888 - b.w) b.x = 1268;\n  }\n\n  var eng = window.__openRoom;\n  var cv = document.getElementById('funCv');\n  if (!cv || !FB.bg) { requestAnimationFrame(fbFrame); return; }\n  var ctx = cv.getContext('2d');\n  ctx.imageSmoothingEnabled = false;\n\n  if (eng) eng.step(dt, now);\n  // C\u1eadp nh\u1eadt giao th\xf4ng tr\xe1nh va ch\u1ea1m 0% v\u1edbi ch\xfa Heo\n  stepTrafficSafe(dt, eng ? eng.state : null);\n\n  var camX = eng ? Math.round(eng.state.camX) : 356;\n  var camY = eng ? Math.round(eng.state.camY) : 28;\n  var isDark = FB.pal.mode !== 'day';\n\n  ctx.save();\n  ctx.translate(-camX, -camY);\n\n  // 1. N\u1ec1n t\u0129nh 1360\xd7164\n  ctx.drawImage(FB.bg, 0, 0);\n\n  // 2. M\xe2y tr\xf4i, m\xe1y bay & \u0111\xe0n chim\n  for (var c2 = 0; c2 < FB.clouds.length; c2++) {\n    var cl = FB.clouds[c2];\n    E(ctx, cl.x, cl.y, cl.w * 0.45, 4, FB.pal.cloud);\n    E(ctx, cl.x + 6, cl.y + 1, cl.w * 0.35, 3, FB.pal.cloudSh);\n  }\n  fbPlane(ctx, FB.planeX, 7, FB.pal);\n  fbBird(ctx, (FB.t * 14 + 120) % W, 16 + Math.sin(FB.t * 2) * 2, FB.t);\n  fbBird(ctx, (FB.t * 14 + 132) % W, 19 + Math.cos(FB.t * 2) * 2, FB.t + 0.5);\n  fbSpark(ctx, 251, 3, FB.t);\n  fbSpark(ctx, 797, 1, FB.t + 1.2);\n\n  // 3. Giao th\xf4ng 2 l\xe0n + C\u1ea7u Ba Son + C\u1ea7u \u0110i B\u1ed9 + Ch\xfa Heo (t\u1ef1 \u0111\u1ed9ng chuy\u1ec3n L\xe1i xe m\xe1y / \u0110i b\u1ed9) + T\xe0u thuy\u1ec1n\n  var drawPigSmart = function() {\n    if (!eng) return;\n    if (eng.state.y >= 94) {\n      drawPigOnMoto(ctx, eng.state, FB.t, isDark);\n    } else {\n      drawMascotPig(ctx, eng.state, FB.t);\n    }\n  };\n  drawSaigonLiveTrafficAndRiver(\n    ctx,\n    FB.t,\n    FB.pal,\n    FB.vehicles,\n    FB.boats,\n    FB.pedestrians,\n    eng ? eng.state : null,\n    drawPigSmart\n  );\n\n  // 4. V\xf2ng ch\u1ea1m, bong b\xf3ng l\u1eddi tho\u1ea1i & 4 m\u0169i t\xean ch\u1ec9 th\u1ecb bi\xean\n  ctx.restore();\n  if (eng) {\n    eng.drawOverlays(ctx, now);\n  }\n\n  requestAnimationFrame(fbFrame);\n}\n\nfunction funBanStart() {\n  FB.hour = new Date().getHours();\n  FB.pal = fbTimePalette(FB.hour);\n  FB.bg = fbStatic(FB.pal);\n  FB.pigSprites = buildPigSpriteSet();\n  if (window.__openRoom && typeof window.__openRoom.setPositionFilter === 'function') {\n    window.__openRoom.setPositionFilter(enforceSaigonBridgePath);\n  }\n  var cv = document.getElementById('funCv');\n  if (cv) {\n    cv.addEventListener('pointerdown', function() { FB.boost = 1; }, { passive: true });\n  }\n  FB.last = performance.now();\n  requestAnimationFrame(fbFrame);\n}\n\n${R}\n\nif (document.readyState === 'loading') {\n  document.addEventListener('DOMContentLoaded', funBanStart);\n} else {\n  funBanStart();\n}\n})();\n<\/script>\n</body>\n</html>`,[R,E]);return(0,u.jsx)(c.default,{style:f.container,children:(0,u.jsxs)(c.default,{style:f.webViewWrapper,children:[(0,u.jsx)("iframe",{srcDoc:L,style:{width:'100%',height:'100%',border:'none',backgroundColor:'#2B2118'}}),Boolean(M)&&(0,u.jsx)(c.default,{style:f.roomToast,pointerEvents:"none",children:(0,u.jsx)(o.default,{style:f.roomToastText,numberOfLines:1,children:M})})]})})},f=e.default.create({container:{width:'100%',aspectRatio:1.9310344827586208,borderRadius:22,borderWidth:3,borderColor:'#2B2118',backgroundColor:'#2B2118',overflow:'hidden',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,marginBottom:10},webViewWrapper:{flex:1,width:'100%',height:'100%',backgroundColor:'#2B2118'},webView:{flex:1,width:'100%',height:'100%',backgroundColor:'#2B2118'},roomToast:{position:'absolute',top:8,alignSelf:'center',backgroundColor:'#2B2118',paddingHorizontal:10,paddingVertical:4,borderRadius:999,borderWidth:2,borderColor:'#F4B93B'},roomToastText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:11,color:'#FFFBF1'}})},824,[39,29,80,229,154,959,775,781,956,825,826,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildOpenRoomEngineScript=function(t){return`\n  (function(cfg){\n    var cv = document.getElementById(cfg.canvasId);\n    if (!cv) return;\n    var maxCamX = Math.max(0, cfg.worldWidth - cfg.viewWidth);\n    var maxCamY = Math.max(0, cfg.worldHeight - cfg.viewHeight);\n    function clamp(v, mn, mx) {\n      return Math.max(mn, Math.min(mx, v));\n    }\n\n    var startCamX = typeof cfg.initialCamX === 'number'\n      ? clamp(cfg.initialCamX, 0, maxCamX)\n      : clamp(cfg.initialX - cfg.viewWidth * 0.5, 0, maxCamX);\n    var startCamY = typeof cfg.initialCamY === 'number'\n      ? clamp(cfg.initialCamY, 0, maxCamY)\n      : clamp(cfg.initialY - cfg.viewHeight * 0.55, 0, maxCamY);\n\n    var state = {\n      x: cfg.initialX,\n      y: cfg.initialY,\n      tx: cfg.initialX,\n      ty: cfg.initialY,\n      facing: 1,\n      walking: false,\n      action: null,\n      actionEnd: 0,\n      pendingHotspot: null,\n      pendingUserTriggered: false,\n      tapMarker: null,\n      bubbleText: '',\n      bubbleEnd: 0,\n      lastInteractAt: performance.now(),\n      nextAutoAt: performance.now() + 4500,\n      camX: startCamX,\n      camY: startCamY,\n      targetCamX: startCamX,\n      targetCamY: startCamY,\n      isPanning: false,\n      panHoldUntil: 0\n    };\n\n    function notifyRoom(type, extra) {\n      var msg = JSON.stringify(Object.assign({ type: type }, extra || {}));\n      if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {\n        window.ReactNativeWebView.postMessage(msg);\n      } else if (window.parent && window.parent !== window) {\n        window.parent.postMessage(msg, '*');\n      }\n    }\n\n    function triggerAction(hs, now, userTriggered) {\n      state.action = hs.actionType;\n      state.actionEnd = now + (hs.duration || 2800);\n      if (hs.standFace) state.facing = hs.standFace;\n      state.bubbleText = hs.bubbleText || '';\n      state.bubbleEnd = now + (hs.duration || 3200);\n      notifyRoom('ROOM_ACTION', { id: hs.id, actionType: hs.actionType, text: hs.bubbleText, userTriggered: !!userTriggered });\n    }\n\n    var filterPosFn = null;\n    function applyPosFilter(px, py, refY, isTarget) {\n      var cx = clamp(px, cfg.walkBounds.minX, cfg.walkBounds.maxX);\n      var cy = clamp(py, cfg.walkBounds.minY, cfg.walkBounds.maxY);\n      if (typeof filterPosFn === 'function') {\n        var res = filterPosFn(cx, cy, refY, isTarget);\n        if (res && typeof res.x === 'number' && typeof res.y === 'number') {\n          cx = clamp(res.x, cfg.walkBounds.minX, cfg.walkBounds.maxX);\n          cy = clamp(res.y, cfg.walkBounds.minY, cfg.walkBounds.maxY);\n        }\n      }\n      return { x: cx, y: cy };\n    }\n\n    function handleRoomTap(clientX, clientY) {\n      var rect = cv.getBoundingClientRect();\n      if (!rect || !rect.width || !rect.height) return;\n      var vx = ((clientX - rect.left) / rect.width) * cfg.viewWidth;\n      var vy = ((clientY - rect.top) / rect.height) * cfg.viewHeight;\n      var wx = vx + state.camX;\n      var wy = vy + state.camY;\n      var now = performance.now();\n      state.lastInteractAt = now;\n      state.nextAutoAt = now + 5600;\n      state.panHoldUntil = 0;\n\n      // 1. Check hotspots in 2D world coordinates\n      for (var i = 0; i < cfg.hotspots.length; i++) {\n        var hs = cfg.hotspots[i];\n        if (wx >= hs.x && wx <= hs.x + hs.w && wy >= hs.y && wy <= hs.y + hs.h) {\n          notifyRoom('HAPTIC_LIGHT');\n          var hsPt = applyPosFilter(hs.standX, hs.standY, state.y, true);\n          state.tx = hsPt.x;\n          state.ty = hsPt.y;\n          state.pendingHotspot = hs;\n          state.pendingUserTriggered = true;\n          state.fastDash = !!hs.fastDash;\n          state.tapMarker = { x: state.tx, y: state.ty, until: now + 750 };\n          state.action = null;\n          return;\n        }\n      }\n\n      // 2. Tap-to-Walk anywhere on the 2D floor (if tapping near viewport edge, nudge deeper into next zone)\n      notifyRoom('HAPTIC_LIGHT');\n      var nudgeX = 0, nudgeY = 0;\n      if (vx < cfg.viewWidth * 0.14 && state.camX > 1) nudgeX = -26;\n      else if (vx > cfg.viewWidth * 0.86 && state.camX < maxCamX - 1) nudgeX = 26;\n      if (vy < cfg.viewHeight * 0.16 && state.camY > 1) nudgeY = -20;\n      else if (vy > cfg.viewHeight * 0.84 && state.camY < maxCamY - 1) nudgeY = 20;\n\n      var tappedPt = applyPosFilter(wx + nudgeX, wy + nudgeY, wy, true);\n      state.tx = tappedPt.x;\n      state.ty = tappedPt.y;\n      state.pendingHotspot = null;\n      state.pendingUserTriggered = false;\n      state.fastDash = false;\n      state.action = null;\n      state.tapMarker = { x: state.tx, y: state.ty, until: now + 750 };\n    }\n\n    // Unified Pointer + Touch Drag-to-Pan vs Tap-to-Walk\n    try {\n      cv.style.touchAction = 'none';\n      cv.style.cursor = 'grab';\n    } catch (_e) {}\n    var drag = { active: false, moved: false, startX: 0, startY: 0, camStartX: 0, camStartY: 0 };\n    function getPt(e) {\n      if (e.touches && e.touches.length > 0) return e.touches[0];\n      if (e.changedTouches && e.changedTouches.length > 0) return e.changedTouches[0];\n      return e;\n    }\n\n    function onDown(e) {\n      var pt = getPt(e);\n      if (!pt || typeof pt.clientX !== 'number') return;\n      drag.active = true;\n      drag.moved = false;\n      drag.startX = pt.clientX;\n      drag.startY = pt.clientY;\n      drag.camStartX = state.camX;\n      drag.camStartY = state.camY;\n      try { cv.style.cursor = 'grabbing'; } catch (_e) {}\n    }\n\n    function onMove(e) {\n      if (!drag.active) return;\n      var pt = getPt(e);\n      if (!pt || typeof pt.clientX !== 'number') return;\n      var dxPx = pt.clientX - drag.startX;\n      var dyPx = pt.clientY - drag.startY;\n      if (!drag.moved && Math.hypot(dxPx, dyPx) > 6) {\n        drag.moved = true;\n        state.isPanning = true;\n      }\n      if (drag.moved) {\n        if (e.cancelable) e.preventDefault();\n        var rect = cv.getBoundingClientRect();\n        if (!rect || !rect.width || !rect.height) return;\n        var dxWorld = (dxPx / rect.width) * cfg.viewWidth;\n        var dyWorld = (dyPx / rect.height) * cfg.viewHeight;\n        state.camX = clamp(drag.camStartX - dxWorld, 0, maxCamX);\n        state.camY = clamp(drag.camStartY - dyWorld, 0, maxCamY);\n        state.targetCamX = state.camX;\n        state.targetCamY = state.camY;\n        state.panHoldUntil = performance.now() + 3000;\n      }\n    }\n\n    var lastTapMs = 0;\n    function onUp(e) {\n      if (!drag.active) return;\n      var wasDrag = drag.moved;\n      drag.active = false;\n      drag.moved = false;\n      state.isPanning = false;\n      try { cv.style.cursor = 'grab'; } catch (_e) {}\n      if (wasDrag) {\n        state.panHoldUntil = performance.now() + 3000;\n      } else {\n        var nowMs = Date.now();\n        if (nowMs - lastTapMs < 140) return;\n        lastTapMs = nowMs;\n        var pt = getPt(e);\n        if (pt && typeof pt.clientX === 'number') {\n          handleRoomTap(pt.clientX, pt.clientY);\n        }\n      }\n    }\n\n    cv.addEventListener('pointerdown', onDown);\n    window.addEventListener('pointermove', onMove, { passive: false });\n    window.addEventListener('pointerup', onUp);\n    cv.addEventListener('touchstart', onDown, { passive: true });\n    window.addEventListener('touchmove', onMove, { passive: false });\n    window.addEventListener('touchend', onUp, { passive: true });\n\n    window.__openRoom = {\n      state: state,\n      resize: function(nextVw, nextVh) {\n        if (typeof nextVw === 'number' && nextVw > 0) cfg.viewWidth = nextVw;\n        if (typeof nextVh === 'number' && nextVh > 0) cfg.viewHeight = nextVh;\n        maxCamX = Math.max(0, cfg.worldWidth - cfg.viewWidth);\n        maxCamY = Math.max(0, cfg.worldHeight - cfg.viewHeight);\n        state.camX = clamp(state.camX, 0, maxCamX);\n        state.camY = clamp(state.camY, 0, maxCamY);\n        state.targetCamX = clamp(state.targetCamX, 0, maxCamX);\n        state.targetCamY = clamp(state.targetCamY, 0, maxCamY);\n      },\n      setHotspots: function(nextHotspots) {\n        if (Array.isArray(nextHotspots)) cfg.hotspots = nextHotspots;\n      },\n      setPositionFilter: function(fn) {\n        filterPosFn = typeof fn === 'function' ? fn : null;\n      },\n      walkTo: function(x, y, hs) {\n        var now = performance.now();\n        var wp = applyPosFilter(x, y, y, true);\n        state.tx = wp.x;\n        state.ty = wp.y;\n        state.pendingHotspot = hs || null;\n        state.action = null;\n        state.panHoldUntil = 0;\n        state.lastInteractAt = now;\n        state.nextAutoAt = now + 5600;\n      },\n      step: function(dt, now) {\n        function hitsObstacle(px, py) {\n          if (state.fastDash || !Array.isArray(cfg.obstacles) || cfg.obstacles.length === 0) return false;\n          var hw = 7, hh = 4;\n          for (var oi = 0; oi < cfg.obstacles.length; oi++) {\n            var ob = cfg.obstacles[oi];\n            if (px + hw > ob.x && px - hw < ob.x + ob.w && py > ob.y && py - hh < ob.y + ob.h) {\n              return true;\n            }\n          }\n          return false;\n        }\n        var dx = state.tx - state.x;\n        var dy = state.ty - state.y;\n        var dist = Math.hypot(dx, dy);\n        var spd = state.fastDash ? Math.max(160, dist / 0.18) : (cfg.speed || 34);\n        if (dist > 1.5) {\n          state.walking = true;\n          if (Math.abs(dx) > 0.5) state.facing = dx >= 0 ? 1 : -1;\n          var move = Math.min(dist, spd * dt);\n          var stepX = (dx / dist) * move;\n          var stepY = (dy / dist) * move;\n          var moved = false;\n          if (!hitsObstacle(state.x + stepX, state.y)) { state.x += stepX; moved = true; }\n          if (!hitsObstacle(state.x, state.y + stepY)) { state.y += stepY; moved = true; }\n          if (!state.fastDash && typeof filterPosFn === 'function') {\n            var fp = applyPosFilter(state.x, state.y, state.ty, false);\n            state.x = fp.x;\n            state.y = fp.y;\n          }\n          if (!moved) {\n            state.walking = false;\n            state.tx = state.x;\n            state.ty = state.y;\n          }\n        } else {\n          var endPt = state.fastDash\n            ? { x: state.tx, y: state.ty }\n            : applyPosFilter(state.tx, state.ty, state.ty, false);\n          state.x = endPt.x;\n          state.y = endPt.y;\n          state.walking = false;\n          state.fastDash = false;\n          if (state.pendingHotspot) {\n            var hs = state.pendingHotspot;\n            var wasUser = state.pendingUserTriggered;\n            state.pendingHotspot = null;\n            state.pendingUserTriggered = false;\n            triggerAction(hs, now, wasUser);\n          }\n        }\n\n        if (state.action && now > state.actionEnd) {\n          state.action = null;\n        }\n        if (state.bubbleText && now > state.bubbleEnd) {\n          state.bubbleText = '';\n        }\n\n        // Deadzone Smooth Follow 2D Camera (camX & camY)\n        if (!state.isPanning && now > state.panHoldUntil) {\n          var marginX = cfg.viewWidth * 0.28;\n          var marginY = cfg.viewHeight * 0.28;\n          var deadzone = {\n            left: state.camX + marginX,\n            right: state.camX + cfg.viewWidth - marginX,\n            top: state.camY + marginY,\n            bottom: state.camY + cfg.viewHeight - marginY\n          };\n          if (state.x < deadzone.left) state.targetCamX = state.x - marginX;\n          else if (state.x > deadzone.right) state.targetCamX = state.x - (cfg.viewWidth - marginX);\n          if (state.y < deadzone.top) state.targetCamY = state.y - marginY;\n          else if (state.y > deadzone.bottom) state.targetCamY = state.y - (cfg.viewHeight - marginY);\n\n          state.targetCamX = clamp(state.targetCamX, 0, maxCamX);\n          state.targetCamY = clamp(state.targetCamY, 0, maxCamY);\n          var lerpK = Math.min(1, dt * 5.5);\n          state.camX += (state.targetCamX - state.camX) * lerpK;\n          state.camY += (state.targetCamY - state.camY) * lerpK;\n        }\n\n        // Autonomous AI Roaming across the 2D open world when idle\n        if (!state.walking && !state.action && !state.isPanning && now > state.nextAutoAt) {\n          state.nextAutoAt = now + 4800 + Math.random() * 2800;\n          if (cfg.hotspots.length > 0 && Math.random() < 0.5) {\n            var pick = cfg.hotspots[Math.floor(Math.random() * cfg.hotspots.length)];\n            var roamPt = applyPosFilter(pick.standX, pick.standY, state.y, true);\n            state.tx = roamPt.x;\n            state.ty = roamPt.y;\n            state.pendingHotspot = pick;\n            state.pendingUserTriggered = false;\n          } else {\n            var rndX = cfg.walkBounds.minX + Math.random() * (cfg.walkBounds.maxX - cfg.walkBounds.minX);\n            var rndY = cfg.walkBounds.minY + Math.random() * (cfg.walkBounds.maxY - cfg.walkBounds.minY);\n            var rndPt = applyPosFilter(rndX, rndY, rndY, true);\n            state.tx = rndPt.x;\n            state.ty = rndPt.y;\n            state.pendingHotspot = null;\n          }\n        }\n      },\n      drawOverlays: function(ctx, now) {\n        // 1. Tap target marker on 2D floor\n        if (state.tapMarker && now < state.tapMarker.until) {\n          var mx = Math.round(state.tapMarker.x - state.camX);\n          var my = Math.round(state.tapMarker.y - state.camY);\n          if (mx >= 0 && mx <= cfg.viewWidth && my >= 0 && my <= cfg.viewHeight) {\n            ctx.fillStyle = '#F4B93B';\n            ctx.fillRect(mx - 3, my - 1, 6, 2);\n            ctx.fillRect(mx - 1, my - 2, 2, 4);\n          }\n        }\n        // 2. Action prop badge near pig\n        if (state.action) {\n          var px = Math.round(state.x - state.camX);\n          var py = Math.round(state.y - state.camY);\n          var bob = Math.round(Math.sin(now / 150) * 1.5);\n          if (state.action === 'sip_coffee') {\n            ctx.fillStyle = '#FFFBF1';\n            ctx.fillRect(px + (state.facing > 0 ? 11 : -15), py - 9 + bob, 4, 5);\n            ctx.fillStyle = '#6F4E37';\n            ctx.fillRect(px + (state.facing > 0 ? 12 : -14), py - 9 + bob, 2, 2);\n          } else if (state.action === 'type_laptop' || state.action === 'check_ledger') {\n            ctx.fillStyle = '#F4B93B';\n            ctx.fillRect(px - 2, py - 24 + bob, 2, 2);\n            ctx.fillRect(px + 2, py - 26 + bob, 2, 2);\n          } else if (state.action === 'play_arcade') {\n            ctx.fillStyle = '#E0452B';\n            ctx.fillRect(px - 3, py - 25 + bob, 2, 2);\n            ctx.fillStyle = '#53B7E8';\n            ctx.fillRect(px + 2, py - 26 + bob, 2, 2);\n          } else if (state.action === 'eat_snack') {\n            ctx.fillStyle = '#F48C9D';\n            ctx.fillRect(px - 1, py - 25 + bob, 3, 2);\n          }\n        }\n        // 3. Subtle edge chevrons showing unexplored directions (\u25c4 \u25ba \u25b2 \u25bc)\n        var pulse = 0.45 + 0.35 * Math.sin(now / 360);\n        ctx.save();\n        ctx.globalAlpha = pulse;\n        ctx.fillStyle = '#FFFBF1';\n        var midX = Math.floor(cfg.viewWidth / 2);\n        var midY = Math.floor(cfg.viewHeight / 2);\n        if (state.camX > 4) {\n          ctx.fillRect(3, midY, 1, 1);\n          ctx.fillRect(4, midY - 1, 1, 3);\n          ctx.fillRect(5, midY - 2, 1, 5);\n        }\n        if (state.camX < maxCamX - 4) {\n          ctx.fillRect(cfg.viewWidth - 4, midY, 1, 1);\n          ctx.fillRect(cfg.viewWidth - 5, midY - 1, 1, 3);\n          ctx.fillRect(cfg.viewWidth - 6, midY - 2, 1, 5);\n        }\n        if (state.camY > 4) {\n          ctx.fillRect(midX, 3, 1, 1);\n          ctx.fillRect(midX - 1, 4, 3, 1);\n          ctx.fillRect(midX - 2, 5, 5, 1);\n        }\n        if (state.camY < maxCamY - 4) {\n          ctx.fillRect(midX, cfg.viewHeight - 4, 1, 1);\n          ctx.fillRect(midX - 1, cfg.viewHeight - 5, 3, 1);\n          ctx.fillRect(midX - 2, cfg.viewHeight - 6, 5, 1);\n        }\n        ctx.restore();\n      }\n    };\n  })(${JSON.stringify(t)});\n  `}},825,[]);
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildSaigonPanoramaArtScript=function(){return"\nfunction fbTimePalette(h) {\n  if (h >= 6 && h < 16) {\n    return {\n      mode: 'day',\n      sky: ['#69B1F6','#85C2FA','#A2D3FD','#BEE2FF','#D8EEFF','#EAF5FF'],\n      cloud: '#FFFDF8', cloudSh: '#C8DEF2',\n      skylineFar: '#8BB2D6', skylineMid: '#6E95BC',\n      waterTop: '#3B95C9', waterMid: '#2D7FB3', waterBot: '#1F6494',\n      waterGlint: '#BEE9FF',\n      nightGlow: 0, warmGlow: 0.14\n    };\n  }\n  if (h >= 16 && h < 19) {\n    return {\n      mode: 'sunset',\n      sky: ['#5C4B99','#8C5E9C','#C7778E','#EE9C7C','#F8BD82','#FCE0A4'],\n      cloud: '#FFE8C8', cloudSh: '#D98E8E',\n      skylineFar: '#6C5986', skylineMid: '#4F4269',\n      waterTop: '#6A6596', waterMid: '#554E7F', waterBot: '#39335C',\n      waterGlint: '#FFD39A',\n      nightGlow: 0.6, warmGlow: 0.65\n    };\n  }\n  return {\n    mode: 'night',\n    sky: ['#131730','#1A2044','#252C5A','#313970','#3E4682','#4D5490'],\n    cloud: '#3B4478', cloudSh: '#22284F',\n    skylineFar: '#1E2547', skylineMid: '#151B36',\n    waterTop: '#162547', waterMid: '#111D3A', waterBot: '#0B1328',\n    waterGlint: '#F4C668',\n    nightGlow: 1.0, warmGlow: 0.95\n  };\n}\n\nfunction fbDrawLine(c, x0, y0, x1, y1, col) {\n  x0 = x0 | 0; y0 = y0 | 0; x1 = x1 | 0; y1 = y1 | 0;\n  var dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);\n  var sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;\n  var err = dx - dy;\n  c.fillStyle = col;\n  while (true) {\n    c.fillRect(x0, y0, 1, 1);\n    if (x0 === x1 && y0 === y1) break;\n    var e2 = 2 * err;\n    if (e2 > -dy) { err -= dy; x0 += sx; }\n    if (e2 < dx) { err += dx; y0 += sy; }\n  }\n}\n\n/* ==================== 1. SKYLINE N\u1ec0N XA (BITEXCO + LANDMARK 81) ==================== */\nfunction drawFarSkyline(c, pal, W) {\n  var farC = pal.skylineFar;\n  var midC = pal.skylineMid;\n  var winC = pal.mode === 'night' ? '#FFE18A' : (pal.mode === 'sunset' ? '#FFD699' : '#DDF0FF');\n  var winA = pal.mode === 'night' ? 0.78 : (pal.mode === 'sunset' ? 0.55 : 0.42);\n\n  // D\xe3y cao \u1ed1c xa m\u1edd t\u1ea1o chi\u1ec1u s\xe2u d\u1ecdc to\xe0n tuy\u1ebfn\n  var farBlocks = [\n    [18, 28, 16], [42, 22, 14], [74, 30, 18], [116, 20, 16], [148, 26, 18],\n    [184, 18, 16], [286, 22, 20], [312, 28, 16], [362, 24, 18], [410, 20, 16],\n    [468, 18, 22], [500, 24, 18], [552, 22, 20], [608, 18, 22], [652, 26, 18],\n    [714, 22, 20], [746, 26, 16], [834, 20, 22], [866, 26, 18], [912, 22, 20],\n    [958, 28, 18], [1004, 24, 20], [1096, 26, 18], [1124, 22, 22],\n    [1174, 24, 20], [1214, 18, 22], [1262, 20, 24], [1302, 16, 20], [1330, 24, 22]\n  ];\n  for (var i = 0; i < farBlocks.length; i++) {\n    var b = farBlocks[i];\n    R(c, b[0], b[1], b[2], 66 - b[1], farC);\n    R(c, b[0], b[1], b[2], 1, midC);\n    if (pal.mode !== 'day') {\n      c.save();\n      c.globalAlpha = winA * 0.55;\n      for (var wy = b[1] + 3; wy < 56; wy += 4) {\n        for (var wx = b[0] + 2; wx < b[0] + b[2] - 2; wx += 3) {\n          if (((wx * 7 + wy * 13) % 5) !== 0) R(c, wx, wy, 1, 2, winC);\n        }\n      }\n      c.restore();\n    }\n  }\n\n  // ---- SKYLINE B\u1edc \u0110\xd4NG TH\u1ee6 THI\xcaM HI\u1ec6N \u0110\u1ea0I (x: 1272..1358) ----\n  var ttTowers = [\n    { x: 1274, top: 20, w: 14, glass: true },\n    { x: 1292, top: 12, w: 16, glass: true, spire: true },\n    { x: 1312, top: 24, w: 15, glass: false },\n    { x: 1332, top: 16, w: 18, glass: true, spire: true }\n  ];\n  var ttBody = pal.mode === 'night' ? '#1E2E52' : (pal.mode === 'sunset' ? '#5A4A78' : '#658FB8');\n  var ttHi = pal.mode === 'night' ? '#36528A' : (pal.mode === 'sunset' ? '#8570A8' : '#94BEE6');\n  for (var tti = 0; tti < ttTowers.length; tti++) {\n    var tw = ttTowers[tti];\n    R(c, tw.x, tw.top, tw.w, 66 - tw.top, ttBody);\n    R(c, tw.x, tw.top, 3, 66 - tw.top, ttHi);\n    R(c, tw.x, tw.top, tw.w, 1, ttHi);\n    if (tw.spire) {\n      R(c, tw.x + Math.floor(tw.w / 2), tw.top - 5, 1, 5, ttHi);\n      R(c, tw.x + Math.floor(tw.w / 2), tw.top - 6, 1, 1, '#E0452B');\n    }\n    if (tw.glass) {\n      c.save();\n      c.globalAlpha = winA * 0.72;\n      for (var twy = tw.top + 3; twy < 60; twy += 3) {\n        R(c, tw.x + 4, twy, tw.w - 6, 1, winC);\n      }\n      c.restore();\n    }\n  }\n\n  // ---- BITEXCO FINANCIAL TOWER (N\u1ec1n xa x = 242..266, v\u01b0\u01a1n cao l\xean tr\u1eddi) ----\n  var bx = 246;\n  var bitBody = pal.mode === 'night' ? '#24345C' : (pal.mode === 'sunset' ? '#584B78' : '#5E88B4');\n  var bitHi = pal.mode === 'night' ? '#3B568E' : (pal.mode === 'sunset' ? '#7E6BA0' : '#89B5DF');\n  var bitDk = pal.mode === 'night' ? '#172240' : '#3C5878';\n  // Th\xe2n th\xe1p thu\xf4n h\xecnh b\xfap sen\n  for (var ty = 6; ty < 64; ty++) {\n    var tNorm = (ty - 6) / 58;\n    var wT = Math.round(7 + tNorm * 10);\n    var xT = bx + Math.round((17 - wT) * 0.45);\n    R(c, xT, ty, wT, 1, bitBody);\n    R(c, xT + 1, ty, Math.max(1, Math.floor(wT * 0.35)), 1, bitHi);\n    R(c, xT + wT - 2, ty, 2, 1, bitDk);\n  }\n  // \u0110\u1ec9nh v\xe1t ch\xe9o Bitexco\n  R(c, bx + 4, 4, 4, 2, bitHi);\n  R(c, bx + 5, 2, 1, 2, '#E0452B'); // \u0110\xe8n h\xe0ng kh\xf4ng \u0111\u1ec9nh th\xe1p\n  // S\xe2n \u0111\xe1p tr\u1ef1c th\u0103ng (Helipad) v\u01b0\u01a1n ngang \u0111\u1eb7c tr\u01b0ng\n  R(c, bx + 12, 18, 12, 2, '#D7E5F5');\n  R(c, bx + 11, 20, 11, 2, bitDk);\n  R(c, bx + 15, 17, 6, 1, '#FFE18A');\n  // C\u1eeda k\xednh s\u1ecdc ngang Bitexco\n  c.save();\n  c.globalAlpha = winA;\n  for (var by = 10; by < 56; by += 3) {\n    R(c, bx + 4, by, 7, 1, winC);\n  }\n  c.restore();\n\n  // ---- LANDMARK 81 (N\u1ec1n xa x = 776..816, th\xe1p b\xf3 tre cao nh\u1ea5t S\xe0i G\xf2n) ----\n  var lx = 784;\n  var lmBody = pal.mode === 'night' ? '#223359' : (pal.mode === 'sunset' ? '#5B4C7C' : '#5D89B8');\n  var lmHi = pal.mode === 'night' ? '#496DAA' : (pal.mode === 'sunset' ? '#927AB8' : '#96C2EB');\n  var lmDk = pal.mode === 'night' ? '#15203C' : '#3A587A';\n  // C\xe1c kh\u1ed1i b\xf3 tre gi\u1eadt c\u1ea5p t\u1eeb th\u1ea5p t\u1edbi cao\n  var tiers = [\n    { dx: 0, w: 4, top: 34 },\n    { dx: 3, w: 5, top: 24 },\n    { dx: 7, w: 5, top: 14 },\n    { dx: 11, w: 5, top: 6 },\n    { dx: 15, w: 4, top: 15 },\n    { dx: 18, w: 4, top: 26 },\n    { dx: 21, w: 4, top: 36 }\n  ];\n  for (var ti = 0; ti < tiers.length; ti++) {\n    var tr = tiers[ti];\n    R(c, lx + tr.dx, tr.top, tr.w, 64 - tr.top, lmBody);\n    R(c, lx + tr.dx, tr.top, 2, 64 - tr.top, lmHi);\n    R(c, lx + tr.dx + tr.w - 1, tr.top, 1, 64 - tr.top, lmDk);\n    R(c, lx + tr.dx, tr.top, tr.w, 1, '#EAF4FF');\n  }\n  // \u0102ng-ten \u0111\u1ec9nh Landmark 81\n  R(c, lx + 13, 1, 1, 5, '#FFF6DA');\n  // \u0110\xe8n k\xednh LED Landmark 81\n  c.save();\n  c.globalAlpha = winA;\n  for (var ly = 9; ly < 56; ly += 3) {\n    var spanL = ly < 16 ? 4 : (ly < 26 ? 12 : 18);\n    var startL = ly < 16 ? 11 : (ly < 26 ? 7 : 4);\n    for (var lxi = startL; lxi < startL + spanL; lxi += 3) {\n      R(c, lx + lxi, ly, 2, 1, winC);\n    }\n  }\n  c.restore();\n}\n\n/* ==================== 2. 7 C\xd4NG TR\xccNH M\u1eb6T TI\u1ec0N (x: 0..856) ==================== */\nfunction drawSaigonLandmarks(c, pal) {\n  var isDark = pal.mode !== 'day';\n\n  // ---- 1. QU\xc1N PH\u1ede C\u1ed4 TRUY\u1ec0N (x: 8..96, y: 24..68) ----\n  R(c, 10, 26, 82, 42, '#F2DBAE'); // T\u01b0\u1eddng v\xe0ng ph\u1ed1 c\u1ed5\n  R(c, 10, 26, 82, 2, '#2B2118');\n  R(c, 10, 26, 2, 42, '#2B2118');\n  R(c, 90, 26, 2, 42, '#2B2118');\n  // M\xe1i ng\xf3i \u0111\u1ecf \xe2m d\u01b0\u01a1ng\n  R(c, 7, 20, 88, 7, '#B8422A');\n  R(c, 9, 18, 84, 3, '#D65A3E');\n  R(c, 7, 26, 88, 2, '#2B2118');\n  for (var rx = 11; rx < 91; rx += 5) R(c, rx, 20, 1, 6, '#8F2E1C');\n  // C\u1eeda s\u1ed5 t\u1ea7ng 2 ch\u1edbp g\u1ed7 xanh\n  R(c, 22, 30, 16, 12, '#2B2118'); R(c, 23, 31, 14, 10, '#3C7A52');\n  R(c, 29, 31, 2, 10, '#2B2118');\n  R(c, 58, 30, 16, 12, '#2B2118'); R(c, 59, 31, 14, 10, '#3C7A52');\n  R(c, 65, 31, 2, 10, '#2B2118');\n  // Bi\u1ec3n hi\u1ec7u \u0111\u1ecf ch\u1eef v\xe0ng \"PHO\"\n  R(c, 18, 43, 66, 9, '#2B2118');\n  R(c, 19, 44, 64, 7, '#C92A22');\n  R(c, 20, 45, 62, 1, '#F4B93B');\n  // Ch\u1eef pixel P H O\n  R(c, 37, 46, 2, 4, '#FFE57F'); R(c, 39, 46, 2, 2, '#FFE57F');\n  R(c, 43, 46, 1, 4, '#FFE57F'); R(c, 46, 46, 1, 4, '#FFE57F'); R(c, 44, 48, 2, 1, '#FFE57F');\n  R(c, 49, 46, 4, 4, '#FFE57F'); R(c, 50, 47, 2, 2, '#C92A22');\n  R(c, 50, 45, 2, 1, '#FFE57F');\n  // C\u1eeda v\xe0o qu\xe1n \u1ea5m s\xe1ng + T\u1ee7 k\xednh th\u1ecbt b\xf2 + N\u1ed3i ph\u1edf inox\n  R(c, 15, 53, 72, 15, isDark ? '#543522' : '#4A3123');\n  R(c, 17, 55, 26, 13, isDark ? '#F5C469' : '#D9B98A'); // \xc1nh \u0111\xe8n trong qu\xe1n\n  // T\u1ee7 k\xednh ph\u1edf\n  R(c, 46, 54, 18, 14, '#2B2118');\n  R(c, 47, 55, 16, 12, '#CBEBF7');\n  R(c, 49, 57, 4, 5, '#B84A39'); // Th\u1ecbt b\xf2 treo\n  R(c, 55, 58, 5, 4, '#54A34A'); // H\xe0nh rau\n  // N\u1ed3i n\u01b0\u1edbc d\xf9ng inox l\u1edbn b\u1ed1c kh\xf3i\n  R(c, 68, 57, 13, 11, '#2B2118');\n  R(c, 69, 58, 11, 9, '#B8C4CE');\n  R(c, 70, 58, 3, 8, '#EAF2F8');\n  R(c, 69, 57, 11, 2, '#6C7A86');\n  // B\xe0n gh\u1ebf nh\u1ef1a v\u1ec9a h\xe8 tr\u01b0\u1edbc qu\xe1n ph\u1edf\n  R(c, 16, 65, 12, 4, '#C8D4DC'); R(c, 18, 69, 1, 3, '#2B2118'); R(c, 25, 69, 1, 3, '#2B2118');\n  R(c, 13, 67, 3, 4, '#2563EB'); R(c, 29, 67, 3, 4, '#E0452B');\n\n  // ---- 2. TI\u1ec6M C\xc0 PH\xca S\xc0I G\xd2N (x: 106..204, y: 20..68) \u2014 C\u1ed5ng v\xe0o Cafe Q\u0110 218 ----\n  R(c, 108, 22, 92, 46, '#F7E7C6');\n  R(c, 108, 22, 92, 2, '#2B2118');\n  R(c, 108, 22, 2, 46, '#2B2118');\n  R(c, 198, 22, 2, 46, '#2B2118');\n  // M\xe1i ng\xf3i n\xe2u s\u1eabm & c\u1eeda s\u1ed5 v\xf2m t\u1ea7ng 2\n  R(c, 105, 18, 98, 5, '#6B4226');\n  R(c, 105, 22, 98, 2, '#2B2118');\n  for (var cx = 116; cx <= 180; cx += 24) {\n    R(c, cx, 27, 14, 11, '#2B2118');\n    R(c, cx + 1, 28, 12, 9, isDark ? '#F5C469' : '#6F98B8');\n    R(c, cx + 6, 28, 2, 9, '#5C3A22');\n  }\n  // B\u1ea3ng hi\u1ec7u g\u1ed7 \"CAFE\"\n  R(c, 124, 40, 60, 8, '#2B2118');\n  R(c, 125, 41, 58, 6, '#3B2618');\n  // Ch\u1eef CAFE s\xe1ng v\xe0ng\n  R(c, 140, 42, 3, 4, '#FFE08A'); R(c, 141, 43, 2, 2, '#3B2618');\n  R(c, 145, 42, 3, 4, '#FFE08A'); R(c, 146, 43, 1, 1, '#3B2618'); R(c, 146, 45, 1, 1, '#3B2618');\n  R(c, 150, 42, 3, 4, '#FFE08A'); R(c, 151, 43, 2, 1, '#3B2618'); R(c, 151, 45, 2, 1, '#3B2618');\n  R(c, 155, 42, 3, 4, '#FFE08A'); R(c, 156, 43, 2, 1, '#3B2618'); R(c, 156, 45, 2, 1, '#3B2118');\n  // M\xe1i hi\xean s\u1ecdc \u0111\u1ecf - kem\n  for (var ax = 109; ax < 199; ax += 6) {\n    R(c, ax, 48, 3, 6, '#D94330');\n    R(c, ax + 3, 48, 3, 6, '#FFF6E5');\n  }\n  R(c, 108, 54, 92, 1, '#2B2118');\n  // C\u1eeda k\xednh \u1ea5m & c\u1eeda ra v\xe0o\n  R(c, 114, 55, 28, 13, '#2B2118'); R(c, 115, 56, 26, 12, isDark ? '#F5C469' : '#A9C8D9');\n  R(c, 146, 55, 18, 13, '#2B2118'); R(c, 147, 56, 16, 12, '#6E452A'); // C\u1eeda g\u1ed7 v\xe0o qu\xe1n\n  R(c, 150, 58, 10, 7, isDark ? '#FFE291' : '#C9E1EE');\n  R(c, 168, 55, 26, 13, '#2B2118'); R(c, 169, 56, 24, 12, isDark ? '#F5C469' : '#A9C8D9');\n  // Ch\u1eadu c\xe2y & b\u1ea3ng ph\u1ea5n tr\u01b0\u1edbc ti\u1ec7m cafe\n  R(c, 109, 62, 5, 6, '#A65432'); R(c, 108, 58, 7, 5, '#4A8C3F');\n  R(c, 194, 62, 5, 6, '#A65432'); R(c, 193, 58, 7, 5, '#4A8C3F');\n\n  // ---- 3. C\u1eecA H\xc0NG ADIDAS ORIGINALS H\u1ed8I AN (x: 214..314, y: 12..68) \u2014 1:1 4 \u1ea2NH TH\u1ef0C T\u1ebe Q\u0110 229 & N\xc2NG C\u1ea4P H\u1ed8I H\u1eccA Q\u0110 230 ----\n  // Nh\xe0 c\u1ed5 2 t\u1ea7ng t\u01b0\u1eddng v\xe0ng ngh\u1ec7 H\u1ed9i An r\u1ef1c r\u1ee1 (#E6A825 / #F4C042)\n  R(c, 216, 14, 94, 54, '#E6A825');\n  R(c, 216, 14, 94, 3, '#4A2C1A'); // G\u1edd m\xe1i c\u1ed5 n\xe2u s\u1eabm\n  R(c, 216, 17, 94, 2, '#FFFBF1'); // Ph\xe0o ch\u1ec9 tr\u1eafng c\u1ed5 \u0111i\u1ec3n\n  // H\u1ecda ti\u1ebft di\u1ec1m hoa v\u0103n H\u1ed9i An tr\xean ph\xe0o m\xe1i\n  for (var hf = 220; hf < 306; hf += 6) {\n    R(c, hf, 17, 2, 1, '#C93424');\n    R(c, hf + 3, 18, 2, 1, '#1D5AA6');\n  }\n  R(c, 216, 14, 2, 54, '#2B2118');\n  R(c, 308, 14, 2, 54, '#2B2118');\n  // T\u1ea6NG 2: 3 V\xf2m cong vi\u1ec1n tr\u1eafng + Ban c\xf4ng con ti\u1ec7n tr\u1eafng + Ch\xf9m \u0111\xe8n l\u1ed3ng nhi\u1ec1u m\xe0u (\u1ea2nh 1 & 4)\n  var archXs = [221, 250, 279];\n  var lanCols = ['#FFFDF7', '#E0452B', '#F4B93B', '#4ADE80'];\n  for (var ai2 = 0; ai2 < 3; ai2++) {\n    var ax2 = archXs[ai2];\n    R(c, ax2, 20, 24, 18, '#3B2314');           // H\u1ed1c h\xe0nh lang t\u1ea7ng 2\n    R(c, ax2, 19, 24, 2, '#FFFBF1');            // Vi\u1ec1n v\xf2m tr\u1eafng tr\xean\n    R(c, ax2 + 2, 21, 20, 2, '#FFFBF1');        // V\xf2m cong tr\u1eafng\n    R(c, ax2, 21, 2, 17, '#F4C042');            // C\u1ed9t v\xe0ng tr\xe1i\n    R(c, ax2 + 22, 21, 2, 17, '#F4C042');       // C\u1ed9t v\xe0ng ph\u1ea3i\n    // Ban c\xf4ng con ti\u1ec7n tr\u1eafng c\u1ed5 \u0111i\u1ec3n ch\u1ea1y d\u1ecdc \u0111\xe1y v\xf2m\n    R(c, ax2, 33, 24, 5, '#FFFBF1');\n    for (var bal = ax2 + 2; bal < ax2 + 22; bal += 4) R(c, bal, 34, 2, 3, '#8F6E42');\n    // Ch\xf9m \u0111\xe8n l\u1ed3ng l\u1ee5a H\u1ed9i An nhi\u1ec1u m\xe0u c\xf3 tua rua treo d\u01b0\u1edbi 3 v\xf2m (\u1ea2nh 1 & 4)\n    R(c, ax2 + 5, 24, 4, 4, lanCols[(ai2 * 2) % 4]);\n    R(c, ax2 + 6, 28, 1, 2, '#E0452B');\n    R(c, ax2 + 11, 24, 5, 5, lanCols[(ai2 * 2 + 1) % 4]);\n    R(c, ax2 + 13, 29, 1, 2, '#F4B93B');\n    R(c, ax2 + 18, 23, 3, 4, lanCols[(ai2 + 2) % 4]);\n    if (isDark) {\n      c.save(); c.globalAlpha = 0.3;\n      E(c, ax2 + 12, 27, 9, 6, '#FFE08A');\n      c.restore();\n    }\n  }\n  // M\xe1i ng\xf3i \xe2m d\u01b0\u01a1ng H\u1ed9i An nh\xf4 ra gi\u1eefa T\u1ea7ng 1 & T\u1ea7ng 2 (y: 38..43)\n  R(c, 214, 38, 98, 4, '#57463B');\n  R(c, 214, 42, 98, 1, '#2B2118');\n  for (var ng = 216; ng < 310; ng += 4) R(c, ng, 39, 2, 3, '#A89B91'); // \u0110\u1ea7u ng\xf3i \u1ed1ng s\xe1ng\n\n  // T\u1ea6NG 1: B\u1ea3ng hi\u1ec7u ADIDAS \u0110en vi\u1ec1n LED tr\u1eafng SI\xcaU R\xd5 N\xc9T (3 s\u1ecdc Performance + ch\u1eef ADIDAS s\u1eafc b\xe9n \u2014 Q\u0110 230)\n  R(c, 238, 42, 50, 11, '#111318');\n  R(c, 238, 42, 50, 1, '#FFFFFF'); R(c, 238, 52, 50, 1, '#FFFFFF');\n  R(c, 238, 42, 1, 11, '#FFFFFF'); R(c, 287, 42, 1, 11, '#FFFFFF');\n  // Logo 3 S\u1ecdc b\u1eadc thang tr\u1eafng s\u1eafc n\xe9t b\xean tr\xe1i b\u1ea3ng hi\u1ec7u\n  R(c, 241, 48, 2, 3, '#FFFFFF');\n  R(c, 244, 46, 2, 5, '#FFFFFF');\n  R(c, 247, 44, 2, 7, '#FFFFFF');\n  // Ch\u1eef pixel \"ADIDAS\" r\xf5 t\u1eebng k\xfd t\u1ef1 (3\xd75px, kho\u1ea3ng c\xe1ch 1px, b\u1eaft \u0111\u1ea7u t\u1eeb x=253, y=45)\n  // A (253..256)\n  R(c, 254, 45, 2, 1, '#FFFFFF'); R(c, 253, 46, 1, 4, '#FFFFFF'); R(c, 256, 46, 1, 4, '#FFFFFF'); R(c, 254, 47, 2, 1, '#FFFFFF');\n  // D (258..261)\n  R(c, 258, 45, 1, 5, '#FFFFFF'); R(c, 259, 45, 2, 1, '#FFFFFF'); R(c, 259, 49, 2, 1, '#FFFFFF'); R(c, 261, 46, 1, 3, '#FFFFFF');\n  // I (263..265)\n  R(c, 263, 45, 3, 1, '#FFFFFF'); R(c, 264, 46, 1, 3, '#FFFFFF'); R(c, 263, 49, 3, 1, '#FFFFFF');\n  // D (267..270)\n  R(c, 267, 45, 1, 5, '#FFFFFF'); R(c, 268, 45, 2, 1, '#FFFFFF'); R(c, 268, 49, 2, 1, '#FFFFFF'); R(c, 270, 46, 1, 3, '#FFFFFF');\n  // A (272..275)\n  R(c, 273, 45, 2, 1, '#FFFFFF'); R(c, 272, 46, 1, 4, '#FFFFFF'); R(c, 275, 46, 1, 4, '#FFFFFF'); R(c, 273, 47, 2, 1, '#FFFFFF');\n  // S (277..280)\n  R(c, 278, 45, 3, 1, '#FFFFFF'); R(c, 277, 46, 1, 1, '#FFFFFF'); R(c, 278, 47, 2, 1, '#FFFFFF'); R(c, 280, 48, 1, 1, '#FFFFFF'); R(c, 277, 49, 3, 1, '#FFFFFF');\n\n  // H\u1ecda ti\u1ebft h\u1ed9i h\u1ecda g\u1ed1m s\u1ee9 H\u1ed9i An trang tr\xed 2 tr\u1ee5 t\u01b0\u1eddng v\xe0ng t\u1ea7ng 1 (Q\u0110 230)\n  R(c, 219, 45, 4, 4, '#1D5AA6'); R(c, 220, 46, 2, 2, '#FFFBF1');\n  R(c, 245, 55, 3, 10, '#C93424'); R(c, 246, 56, 1, 8, '#FFE066');\n  R(c, 275, 55, 3, 10, '#C93424'); R(c, 276, 56, 1, 8, '#FFE066');\n\n  // C\u1eeda ch\xednh s\xe1ng \u0111\xe8n v\xe0ng \u1ea5m l\u1ed9 mannequin \xe1o 3 s\u1ecdc b\xean trong + b\u1eadc tam c\u1ea5p \u0111\xe1\n  R(c, 250, 53, 24, 15, '#2B2118');\n  R(c, 252, 54, 20, 14, isDark ? '#F5C469' : '#FCE7B2');\n  // Mannequin m\u1eb7c \xe1o th\u1ec3 thao \u0111\u1ecf-tr\u1eafng 3 s\u1ecdc n\u1ed5i b\u1eadt gi\u1eefa c\u1eeda\n  R(c, 260, 56, 4, 2, '#FFFBF1');\n  R(c, 259, 58, 6, 5, '#E0452B'); R(c, 260, 59, 1, 3, '#FFFFFF'); R(c, 262, 59, 1, 3, '#FFFFFF'); R(c, 264, 59, 1, 3, '#FFFFFF');\n  R(c, 260, 63, 2, 4, '#181B22'); R(c, 262, 63, 2, 4, '#181B22');\n  // B\u1eadc tam c\u1ea5p \u0111\xe1 & th\u1ea3m g\u1ea1ch b\xf4ng H\u1ed9i An h\u1ecda ti\u1ebft ngay tr\u01b0\u1edbc c\u1eeda (y: 66..68)\n  R(c, 248, 66, 28, 2, '#CBD5E1');\n  R(c, 250, 67, 24, 1, '#94A3B8');\n\n  // C\u1eeda k\xednh + C\u1eeda l\xe1 s\xe1ch g\u1ed7 n\xe2u b\xean tr\xe1i (tr\u01b0ng b\xe0y qu\u1ea7n \xe1o & gi\xe0y)\n  R(c, 222, 50, 22, 16, '#3B2314'); R(c, 225, 52, 16, 12, isDark ? '#F5C469' : '#DCE9F2');\n  R(c, 227, 56, 4, 6, '#181B22'); R(c, 232, 56, 4, 6, '#E0452B'); R(c, 237, 56, 3, 6, '#FFFFFF');\n  // C\u1eeda k\xednh b\xean ph\u1ea3i ph\xeda sau t\u01b0\u1ee3ng Trefoil\n  R(c, 280, 50, 24, 16, '#3B2314'); R(c, 283, 52, 18, 12, isDark ? '#A5B4FC' : '#DCE9F2');\n\n  // 2 B\u1ee5i d\xe2y leo & gi\xe0n hoa gi\u1ea5y H\u1ed9i An h\u1ed3ng r\u1ef1c 2 b\xean m\u1eb7t ti\u1ec1n (Q\u0110 230)\n  R(c, 213, 44, 6, 24, '#2E7D32'); R(c, 214, 46, 3, 20, '#4CAF50');\n  R(c, 214, 46, 2, 2, '#EC4899'); R(c, 216, 51, 2, 2, '#F472B6'); R(c, 213, 56, 2, 2, '#EC4899'); R(c, 215, 61, 2, 2, '#FBCFE8');\n  R(c, 307, 44, 6, 24, '#2E7D32'); R(c, 308, 46, 3, 20, '#4CAF50');\n  R(c, 308, 47, 2, 2, '#EC4899'); R(c, 310, 52, 2, 2, '#F472B6'); R(c, 307, 58, 2, 2, '#EC4899'); R(c, 309, 62, 2, 2, '#FBCFE8');\n  // 2 \u0110\xe8n l\u1ed3ng \u0111\u1ecf treo tay s\u1eaft 2 b\xean c\u1eeda t\u1ea7ng 1\n  R(c, 245, 48, 3, 4, '#E0452B'); R(c, 246, 49, 1, 2, '#FFE066');\n  R(c, 276, 48, 3, 4, '#E0452B'); R(c, 277, 49, 1, 2, '#FFE066');\n\n  // T\u01af\u1ee2NG LOGO C\u1ece BA L\xc1 (TREFOIL) \u0110EN VI\u1ec0N LED TR\u1eaeNG KH\u1ed4NG L\u1ed2 S\u1eaeC N\xc9T G\xd3C PH\u1ea2I M\u1eb6T TI\u1ec0N (1:1 \u1ea2nh 1 & 3 \u2014 Q\u0110 230!)\n  // B\u1ec7 \u0111\xe1 \u0111en n\xe2ng t\u01b0\u1ee3ng\n  R(c, 286, 66, 12, 2, '#2B2118');\n  // C\xe1nh l\xe1 gi\u1eefa nh\u1ecdn cao (x: 289..295, y: 50..65)\n  R(c, 291, 50, 2, 2, '#FFFFFF');\n  R(c, 290, 52, 4, 2, '#FFFFFF'); R(c, 291, 52, 2, 2, '#111318');\n  R(c, 289, 54, 6, 12, '#FFFFFF'); R(c, 290, 55, 4, 10, '#111318');\n  // C\xe1nh l\xe1 tr\xe1i x\xf2e r\u1ed9ng (x: 280..289, y: 54..65)\n  R(c, 280, 54, 4, 2, '#FFFFFF');\n  R(c, 280, 56, 9, 9, '#FFFFFF'); R(c, 281, 57, 7, 7, '#111318');\n  // C\xe1nh l\xe1 ph\u1ea3i x\xf2e r\u1ed9ng (x: 295..304, y: 54..65)\n  R(c, 300, 54, 4, 2, '#FFFFFF');\n  R(c, 295, 56, 9, 9, '#FFFFFF'); R(c, 296, 57, 7, 7, '#111318');\n  // 3 D\u1ea3i s\u1ecdc LED tr\u1eafng ph\xe1t s\xe1ng s\u1eafc n\xe9t c\u1eaft ngang to\xe0n b\u1ed9 3 c\xe1nh l\xe1 Trefoil!\n  R(c, 281, 59, 22, 1, '#FFFFFF');\n  R(c, 282, 61, 20, 1, '#FFFFFF');\n  R(c, 284, 63, 16, 1, '#FFFFFF');\n\n  // ---- 4. NH\xc0 TH\u1edc \u0110\u1ee8C B\xc0 S\xc0I G\xd2N (x: 324..404, y: 6..68) \u2014 C\u1ed5ng v\xe0o Cathedral Q\u0110 219 ----\n  var ndBrick = '#B54B34', ndHi = '#CE6046', ndDk = '#873321', ndCream = '#EFE2C8';\n  // Hai th\xe1p chu\xf4ng g\u1ea1ch \u0111\u1ecf c\u1ed5 k\xednh\n  var towers = [328, 376];\n  for (var nti = 0; nti < 2; nti++) {\n    var tx = towers[nti];\n    // Ch\xf3p s\u1eaft nh\u1ecdn + th\xe1nh gi\xe1\n    R(c, tx + 9, 5, 2, 4, '#F4C44E'); R(c, tx + 8, 6, 4, 1, '#F4C44E');\n    for (var sy = 9; sy < 22; sy++) {\n      var sw = Math.max(2, Math.round(((sy - 8) / 13) * 16));\n      R(c, tx + 10 - Math.floor(sw / 2), sy, sw, 1, '#4C5866');\n    }\n    R(c, tx, 22, 20, 46, ndBrick);\n    R(c, tx, 22, 2, 46, ndHi);\n    R(c, tx + 18, 22, 2, 46, ndDk);\n    R(c, tx - 1, 22, 22, 2, ndCream);\n    R(c, tx - 1, 38, 22, 2, ndCream);\n    R(c, tx - 1, 52, 22, 2, ndCream);\n    // \xd4 c\u1eeda v\xf2m th\xe1p chu\xf4ng\n    R(c, tx + 6, 26, 8, 10, '#2B2118'); R(c, tx + 7, 27, 6, 8, isDark ? '#F5C469' : '#4E2A20');\n    R(c, tx + 7, 42, 6, 8, '#2B2118'); R(c, tx + 8, 43, 4, 6, isDark ? '#F5C469' : '#4E2A20');\n  }\n  // Kh\u1ed1i th\xe2n ch\xednh gi\u1eefa & c\u1eeda s\u1ed5 hoa h\u1ed3ng\n  R(c, 348, 30, 28, 38, ndBrick);\n  R(c, 348, 30, 28, 2, ndCream);\n  // \u0110\u1ed3ng h\u1ed3 / Hoa h\u1ed3ng tr\xf2n\n  E(c, 362, 40, 5, 5, '#2B2118');\n  E(c, 362, 40, 4, 4, isDark ? '#FFE08A' : '#EFE2C8');\n  E(c, 362, 40, 2, 2, '#D9534F');\n  // V\xf2m c\u1ed5ng ch\xednh\n  R(c, 353, 52, 18, 16, '#2B2118');\n  R(c, 355, 54, 14, 14, isDark ? '#F2B857' : '#4A2C1D');\n  R(c, 358, 58, 8, 10, '#2B1B12');\n\n  // ---- 5. CH\u1ee2 B\u1ebeN TH\xc0NH \u2014 C\u1eecA NAM (x: 414..526, y: 12..68) \u2014 C\u1ed5ng v\xe0o Market Q\u0110 217 ----\n  // Hai c\xe1nh m\xe1i ng\xf3i \u0111\u1ecf\n  R(c, 416, 36, 108, 32, '#F2DFC0');\n  R(c, 414, 30, 112, 7, '#C4452C');\n  R(c, 416, 28, 108, 3, '#DE5D40');\n  R(c, 414, 36, 112, 2, '#2B2118');\n  R(c, 416, 36, 2, 32, '#2B2118');\n  R(c, 522, 36, 2, 32, '#2B2118');\n  // Th\xe1p \u0111\u1ed3ng h\u1ed3 trung t\xe2m\n  R(c, 452, 16, 36, 52, '#F7E7CA');\n  R(c, 452, 16, 2, 52, '#2B2118'); R(c, 486, 16, 2, 52, '#2B2118');\n  R(c, 449, 13, 42, 5, '#C4452C');\n  R(c, 455, 9, 30, 4, '#DE5D40');\n  R(c, 464, 6, 12, 3, '#C4452C');\n  // M\u1eb7t \u0111\u1ed3ng h\u1ed3 tr\xf2n C\u1eeda Nam\n  E(c, 470, 26, 7, 7, '#2B2118');\n  E(c, 470, 26, 6, 6, '#FFFDF5');\n  R(c, 470, 22, 1, 4, '#2B2118'); R(c, 470, 26, 4, 1, '#C4452C');\n  // B\u1ea3ng ch\u1eef xanh \"CH\u1ee2 B\u1ebeN TH\xc0NH\"\n  R(c, 454, 36, 32, 6, '#1E5B3A');\n  R(c, 456, 38, 28, 2, '#FFF9E6');\n  // 3 C\u1eeda v\xf2m ch\u1ee3 s\xe2u h\xfat\n  var arches = [424, 458, 496];\n  for (var ai = 0; ai < 3; ai++) {\n    var axx = arches[ai];\n    var aw = ai === 1 ? 24 : 18;\n    var ay = ai === 1 ? 45 : 48;\n    R(c, axx, ay, aw, 68 - ay, '#2B2118');\n    R(c, axx + 2, ay + 2, aw - 4, 66 - ay, isDark ? '#E8A94E' : '#573624');\n    R(c, axx + 4, ay + 5, aw - 8, 63 - ay, '#2B1B12');\n  }\n  // 2 Ch\u1eadu bonsai tr\u01b0\u1edbc c\u1ed5ng\n  R(c, 448, 62, 6, 6, '#B55B34'); E(c, 451, 59, 4, 3, '#3D8C40');\n  R(c, 486, 62, 6, 6, '#B55B34'); E(c, 489, 59, 4, 3, '#3D8C40');\n\n  // ---- 6. S\xc2N V\u1eacN \u0110\u1ed8NG B\xd3NG \u0110\xc1 TH\u1ed0NG NH\u1ea4T (x: 536..686, y: 10..68) \u2014 M\u1edaI ----\n  // 4 Tr\u1ee5 \u0111\xe8n pha cao v\xfat\n  var floodXs = [544, 576, 646, 678];\n  for (var fi = 0; fi < floodXs.length; fi++) {\n    var fx = floodXs[fi];\n    R(c, fx, 14, 3, 36, '#7C8B99');\n    R(c, fx, 14, 1, 36, '#B5C4D1');\n    // Gi\xe0n \u0111\xe8n pha l\u1edbn tr\xean \u0111\u1ec9nh\n    R(c, fx - 5, 9, 13, 6, '#2B2118');\n    R(c, fx - 4, 10, 11, 4, '#FFF9C4');\n    R(c, fx - 3, 11, 2, 2, '#FFFFFF'); R(c, fx + 1, 11, 2, 2, '#FFFFFF'); R(c, fx + 4, 11, 2, 2, '#FFFFFF');\n  }\n  // S\xe2n c\u1ecf xanh & h\xe0ng kh\xe1n \u0111\xe0i l\u1ed9 ph\xeda tr\xean\n  R(c, 542, 26, 138, 16, '#2E7D32');\n  R(c, 542, 32, 138, 1, '#FFFFFF'); // \u0110\u01b0\u1eddng bi\xean s\xe2n c\u1ecf\n  R(c, 560, 27, 102, 5, '#455A64'); // Kh\xe1n \u0111\xe0i \u0111\u1ed1i di\u1ec7n\n  // Kh\xe1n gi\u1ea3 ch\u1ea5m s\u1eafc m\xe0u tr\xean kh\xe1n \u0111\xe0i\n  var fanCols = ['#E0452B','#F4B93B','#FFFFFF','#38BDF8','#EF4444'];\n  for (var fxi = 562; fxi < 660; fxi += 3) {\n    R(c, fxi, 28 + (fxi % 2), 2, 2, fanCols[fxi % fanCols.length]);\n  }\n  // M\xe1i v\xf2m kh\xe1n \u0111\xe0i A \u0111\xfac hoa v\u0103n Tr\u1ed1ng \u0110\u1ed3ng \u0110\xf4ng S\u01a1n (\xe1nh \u0111\u1ed3ng-\u0111\u1ecf son \u2014 Q\u0110 231)\n  R(c, 538, 34, 146, 8, '#E6EEF5');\n  R(c, 542, 31, 138, 4, '#9A631B'); // M\xe1i v\xf2m \u0111\u1ed3ng c\u1ed5 Tr\u1ed1ng \u0110\u1ed3ng\n  R(c, 544, 32, 134, 1, '#F3C969'); // Ch\u1ec9 v\xe0ng \u0111\u1ed3ng \xe1nh kim\n  for (var tdm = 548; tdm < 672; tdm += 12) {\n    R(c, tdm, 33, 6, 1, '#B8291E'); // H\u1ecda ti\u1ebft Chim L\u1ea1c & M\u1eb7t Tr\u1eddi Tr\u1ed1ng \u0110\u1ed3ng\n  }\n  R(c, 538, 34, 146, 2, '#B8291E'); // Vi\u1ec1n \u0111\u1ecf son bi\u1ec3u t\u01b0\u1ee3ng SV\u0110 Tr\u1ed1ng \u0110\u1ed3ng\n  R(c, 538, 41, 146, 2, '#2B2118');\n  // Kh\u1ed1i m\u1eb7t ti\u1ec1n kh\xe1n \u0111\xe0i A & c\u1ed5ng ch\xednh\n  R(c, 540, 43, 142, 25, '#EEF2F5');\n  R(c, 540, 43, 2, 25, '#2B2118'); R(c, 680, 43, 2, 25, '#2B2118');\n  // C\xe1c tr\u1ee5 v\xf2m xanh-tr\u1eafng\n  for (var sx = 548; sx <= 668; sx += 15) {\n    R(c, sx, 43, 4, 25, '#2563EB');\n    R(c, sx + 1, 43, 1, 25, '#60A5FA');\n  }\n  // B\u1ea3ng hi\u1ec7u l\u1edbn \"SVD THONG NHAT\" ch\xednh gi\u1eefa\n  R(c, 578, 44, 66, 9, '#1B3B73');\n  R(c, 579, 45, 64, 7, '#1D4ED8');\n  R(c, 581, 47, 60, 2, '#FFE066'); // Ch\u1eef v\xe0ng n\u1ed5i b\u1eadt\n  // C\u1ed5ng v\xe0o s\xe2n c\u1ecf & b\u1ea3ng t\u1ef7 s\u1ed1\n  R(c, 594, 54, 34, 14, '#2B2118');\n  R(c, 596, 56, 30, 12, '#2E7D32');\n  R(c, 606, 59, 10, 9, '#1B4D21');\n  // Qu\u1ea3 b\xf3ng pixel trang tr\xed tr\xean c\u1ed5ng\n  E(c, 611, 56, 3, 3, '#FFFFFF'); R(c, 611, 56, 1, 1, '#2B2118');\n\n  // ---- 7. CH\xd9A VI\u1ec6T NAM C\u1ed4 K\xcdNH H\xd9NG V\u0128 (x: 688..856, y: 4..68) \u2014 3 L\u1edaP: C\xc2Y XANH XA + CH\xd9A M\u1ed8T C\u1ed8T + TAM QUAN + C\xc2Y \u0110A (Q\u0110 230) ----\n  // L\u1edbp 1A: R\u1eb7ng c\xe2y xanh xa m\u01b0\u1edbt m\u1eaft bao quanh khu\xf4n vi\xean ch\xf9a\n  for (var txp = 690; txp <= 852; txp += 11) {\n    var th = 14 + ((txp * 7) % 9);\n    E(c, txp + 4, 64 - th, 9, 7, '#2A6338');\n    E(c, txp + 3, 62 - th, 7, 5, '#3C8547');\n    E(c, txp + 5, 60 - th, 4, 3, '#55A45C');\n  }\n  R(c, 688, 58, 168, 10, '#2A6338');\n\n  // L\u1edbp 1B (Tr\xe1i h\u1eadu c\u1ea3nh): B\u1ea3o Th\xe1p 7 t\u1ea7ng m\xe1i \u0111ao cong \u0111\u1ecf-v\xe0ng cao v\xfat (x: 702..734)\n  var px = 704;\n  R(c, px + 14, 4, 2, 6, '#F4B93B'); // \u0110\u1ec9nh th\xe1p v\xe0ng\n  R(c, px + 13, 6, 4, 1, '#FFF3B0');\n  for (var pt = 0; pt < 7; pt++) {\n    var py = 10 + pt * 7;\n    var pw = 10 + pt * 3;\n    var pLeft = px + 15 - Math.floor(pw / 2);\n    R(c, pLeft - 3, py + 1, pw + 6, 3, '#C93424'); // M\xe1i \u0111ao cong \u0111\u1ecf\n    R(c, pLeft - 4, py, 3, 2, '#F4B93B');         // \u0110\u1ea7u \u0111ao cong tr\xe1i\n    R(c, pLeft + pw + 1, py, 3, 2, '#F4B93B');    // \u0110\u1ea7u \u0111ao cong ph\u1ea3i\n    R(c, pLeft, py + 4, pw, 4, '#F0C778');        // Th\xe2n t\u1ea7ng v\xe0ng\n    R(c, pLeft + Math.floor(pw / 2) - 1, py + 5, 2, 2, '#3B2116');\n  }\n\n  // L\u1edbp 1C (Ph\u1ea3i h\u1eadu c\u1ea3nh r\xf5 n\xe9t): CH\xd9A M\u1ed8T C\u1ed8T (DI\xcaN H\u1ef0U T\u1ef0) tr\xean H\u1ed3 Sen (x: 806..854, y: 24..68)\n  // H\u1ed3 sen xanh ng\u1ecdc & b\u1edd k\xe8 \u0111\xe1\n  R(c, 806, 56, 48, 12, '#2B7A88');\n  R(c, 808, 57, 44, 9, '#3FA3B0');\n  R(c, 806, 66, 48, 2, '#CBD5E1'); // B\u1edd k\xe8 \u0111\xe1 h\u1ed3 sen\n  // L\xe1 sen xanh & hoa sen h\u1ed3ng n\u1edf tr\xean m\u1eb7t h\u1ed3\n  E(c, 814, 62, 4, 2, '#3D8C40'); R(c, 813, 60, 2, 2, '#F472B6');\n  E(c, 822, 64, 4, 2, '#2E7D32');\n  E(c, 840, 62, 5, 2, '#3D8C40'); R(c, 840, 60, 2, 2, '#FBCFE8');\n  E(c, 848, 64, 3, 2, '#2E7D32'); R(c, 847, 62, 2, 2, '#EC4899');\n  // Tr\u1ee5 \u0111\xe1 tr\xf2n duy nh\u1ea5t d\u1ef1ng gi\u1eefa h\u1ed3 (x: 827..833, y: 46..61) + h\u1ec7 th\u1ed1ng con s\u01a1n g\u1ed7 x\xf2e \u0111\u1ee1 \u0111\xe0i sen\n  R(c, 827, 46, 6, 15, '#94A3B8');\n  R(c, 828, 46, 2, 15, '#E2E8F0'); // \xc1nh s\xe1ng tr\u1ee5 \u0111\xe1\n  R(c, 825, 59, 10, 2, '#64748B'); // Ch\xe2n \u0111\u1ebf tr\u1ee5 d\u01b0\u1edbi m\u1eb7t n\u01b0\u1edbc\n  // H\u1ec7 th\u1ed1ng c\u1ed9t ch\u1ed1ng (con s\u01a1n) x\xf2e 2 b\xean\n  R(c, 822, 44, 16, 2, '#6E3B23');\n  R(c, 824, 46, 3, 2, '#5C2F1A'); R(c, 833, 46, 3, 2, '#5C2F1A');\n  // Li\xean Hoa \u0110\xe0i vu\xf4ng c\u1ed5 k\xednh + M\xe1i cong 2 t\u1ea7ng \u0111\u1ecf v\xe0ng\n  R(c, 820, 36, 20, 9, '#8C3B24');\n  R(c, 822, 38, 16, 6, '#F5E1B8');\n  R(c, 827, 39, 6, 5, isDark ? '#F5C469' : '#3B2116'); // C\u1eeda \u0111i\u1ec7n th\u1edd Ch\xf9a M\u1ed9t C\u1ed9t\n  // M\xe1i t\u1ea7ng d\u01b0\u1edbi\n  R(c, 814, 32, 32, 4, '#B83224');\n  R(c, 812, 31, 4, 2, '#F4B93B'); R(c, 844, 31, 4, 2, '#F4B93B');\n  // M\xe1i t\u1ea7ng tr\xean & b\xfap sen v\xe0ng tr\xean \u0111\u1ec9nh\n  R(c, 819, 27, 22, 5, '#D13E2C');\n  R(c, 817, 26, 4, 2, '#F4B93B'); R(c, 839, 26, 4, 2, '#F4B93B');\n  R(c, 829, 23, 2, 4, '#F4B93B'); R(c, 828, 24, 4, 1, '#FFF3B0');\n\n  // L\u1edbp 2 (Trung c\u1ea3nh): M\u1eb6T TI\u1ec0N C\u1ed4NG TAM QUAN H\xd9NG V\u0128 2 T\u1ea6NG M\xc1I \u0110AO CONG (x: 734..806, y: 18..68)\n  // Kh\u1ed1i t\u01b0\u1eddng Tam Quan l\u1edbn\n  R(c, 738, 38, 64, 30, '#F5E1B8');\n  R(c, 738, 38, 2, 30, '#2B2118'); R(c, 800, 38, 2, 30, '#2B2118');\n  // M\xe1i \u0111ao cong t\u1ea7ng 1 (r\u1ed9ng 76px)\n  R(c, 732, 31, 76, 7, '#B83224');\n  R(c, 732, 37, 76, 1, '#2B2118');\n  R(c, 729, 29, 5, 3, '#F4B93B'); R(c, 806, 29, 5, 3, '#F4B93B'); // \u0110\u1ea7u \u0111ao cong u\u1ed1n l\u01b0\u1ee3n\n  // C\u1ed5 l\xe2u t\u1ea7ng 2 c\xf3 c\u1eeda s\u1ed5 tr\xf2n ch\u1eef Th\u1ecd\n  R(c, 748, 25, 44, 6, '#F0C778');\n  R(c, 766, 26, 8, 4, '#9E261B'); R(c, 768, 27, 4, 2, '#F4B93B');\n  // M\xe1i \u0111ao cong t\u1ea7ng 2 & L\u01b0\u1ee1ng long ch\u1ea7u nguy\u1ec7t tr\xean \u0111\u1ec9nh n\xf3c\n  R(c, 742, 20, 56, 6, '#D13E2C');\n  R(c, 739, 18, 5, 3, '#F4B93B'); R(c, 796, 18, 5, 3, '#F4B93B');\n  R(c, 766, 16, 8, 4, '#F4B93B'); R(c, 769, 15, 2, 2, '#E0452B'); // Bi\u1ec3u t\u01b0\u1ee3ng \u0111\u1ec9nh m\xe1i ch\xf9a\n  // 4 C\u1ed9t g\u1ed7 \u0111\u1ecf s\u01a1n son th\u1ebfp v\xe0ng cao l\u1edbn + ch\xe2n t\u1ea3ng \u0111\xe1\n  var pCols = [742, 756, 780, 794];\n  for (var ci = 0; ci < pCols.length; ci++) {\n    R(c, pCols[ci], 38, 4, 28, '#9E261B');\n    R(c, pCols[ci] + 1, 38, 1, 28, '#D64535');\n    R(c, pCols[ci] - 1, 66, 6, 2, '#CBD5E1');\n  }\n  // C\u1ed5ng ch\xednh gi\u1eefa uy nghi\xeam & 2 c\u1ed5ng ph\u1ee5 2 b\xean\n  R(c, 760, 44, 20, 24, '#2B2118');\n  R(c, 762, 46, 16, 22, isDark ? '#F5C469' : '#4E2C1B');\n  R(c, 766, 51, 8, 17, '#2B1910');\n  R(c, 747, 50, 8, 18, '#3B2116'); // C\u1ed5ng ph\u1ee5 tr\xe1i\n  R(c, 785, 50, 8, 18, '#3B2116'); // C\u1ed5ng ph\u1ee5 ph\u1ea3i\n  // B\u1ea3ng ho\xe0nh phi s\u01a1n son th\u1ebfp v\xe0ng n\u1ed5i b\u1eadt\n  R(c, 759, 39, 22, 5, '#2B2118'); R(c, 760, 40, 20, 3, '#F4B93B'); R(c, 763, 41, 14, 1, '#9E261B');\n  // B\u1eadc tam c\u1ea5p \u0111\xe1 & L\u01b0 h\u01b0\u01a1ng \u0111\u1ed3ng l\u1edbn ch\xednh gi\u1eefa s\xe2n ch\xf9a\n  R(c, 758, 66, 24, 2, '#CBD5E1');\n  R(c, 765, 59, 10, 7, '#7C4F2B'); R(c, 766, 58, 8, 2, '#F4B93B'); R(c, 764, 60, 2, 3, '#F4B93B'); R(c, 774, 60, 2, 3, '#F4B93B');\n\n  // L\u1edbp 3 (Ti\u1ec1n c\u1ea3nh tr\xe1i): C\xc2Y \u0110A C\u1ed4 TH\u1ee4 T\xc1N R\u1ed8NG & R\u1ec4 PH\u1ee4 R\u1ee6 XU\u1ed0NG TR\u01af\u1edaC CH\xd9A (x: 688..734, y: 24..68)\n  // Th\xe2n c\xe2y \u0111a x\xf9 x\xec & b\u1ec7 r\u1ec5 c\u1ed5 th\u1ee5\n  R(c, 706, 44, 10, 24, '#5C3A21');\n  R(c, 708, 44, 3, 24, '#7C4F2B');\n  R(c, 702, 62, 18, 6, '#4A2D18'); // G\u1ed1c \u0111a b\u1ea1nh r\u1ed9ng\n  R(c, 698, 43, 26, 4, '#5C3A21'); // C\xe0nh l\u1edbn v\u01b0\u01a1n ngang\n  // R\u1ec5 ph\u1ee5 c\xe2y \u0111a r\u1ee7 xu\u1ed1ng m\u1ec1m m\u1ea1i\n  R(c, 699, 46, 1, 14, '#7C4F2B');\n  R(c, 703, 46, 1, 16, '#6E452A');\n  R(c, 719, 46, 1, 15, '#7C4F2B');\n  R(c, 723, 45, 1, 12, '#6E452A');\n  // T\xe1n l\xe1 C\xe2y \u0110a c\u1ed5 th\u1ee5 d\xe0y nhi\u1ec1u t\u1ea7ng m\xe0u xanh m\u01b0\u1ee3t\n  E(c, 711, 38, 22, 11, '#1B5E20');\n  E(c, 701, 36, 13, 8, '#2E7D32');\n  E(c, 721, 37, 13, 8, '#2E7D32');\n  E(c, 711, 31, 17, 9, '#388E3C');\n  E(c, 707, 29, 10, 5, '#4CAF50');\n  E(c, 716, 30, 8, 4, '#66BB6A');\n  // \u0110\xe8n \u0111\xe1 c\u1ed5 nh\u1ecf tr\u01b0\u1edbc c\u1ed5ng ph\u1ea3i\n  R(c, 801, 59, 4, 9, '#94A3B8'); R(c, 800, 57, 6, 2, '#64748B'); R(c, 802, 60, 2, 2, isDark ? '#FFE08A' : '#E2E8F0');\n}\n\n/* ==================== 3. V\u1ec8A H\xc8 R\u1ed8NG + \u0110\u1ea0I L\u1ed8 2 L\xc0N + TAI N\u1ea0N TR\xc1I & D\u1ed0C CHUY\u1ec2N TI\u1ebeP B\u1ebeN B\u1ea0CH \u0110\u1eb0NG ==================== */\nfunction drawLeftAccidentZoneStatic(c, pal) {\n  var isDark = pal.mode !== 'day';\n  // V\u1ec7t phanh \u0111en d\xe0i d\u1eabn v\xe0o hi\u1ec7n tr\u01b0\u1eddng va ch\u1ea1m b\xean tr\xe1i (x: 10..62)\n  c.save();\n  c.globalAlpha = 0.34;\n  R(c, 22, 107, 34, 1, '#111827');\n  R(c, 24, 113, 30, 1, '#111827');\n  R(c, 16, 137, 26, 1, '#111827');\n  c.restore();\n\n  // M\u0169i t\xean s\u01a1n tr\u1eafng quay \u0111\u1ea7u U-Turn tr\xean m\u1eb7t \u0111\u01b0\u1eddng t\u1ea1i n\xfat ph\xe2n lu\u1ed3ng (x: 62..84, L\xe0n 0 -> L\xe0n 1)\n  c.save();\n  c.globalAlpha = 0.78;\n  R(c, 68, 108, 14, 2, '#E2E8F0');\n  R(c, 64, 110, 4, 24, '#E2E8F0');\n  R(c, 68, 132, 14, 2, '#E2E8F0');\n  R(c, 79, 130, 2, 6, '#E2E8F0');\n  R(c, 81, 131, 3, 4, '#E2E8F0');\n  R(c, 84, 132, 2, 2, '#E2E8F0');\n  c.restore();\n\n  // Xe 1 (Taxi v\xe0ng va ch\u1ea1m nh\u1eb9 nghi\xeang m\u0169i s\xe1t tim \u0111\u01b0\u1eddng x: 6..36, y: 108..126)\n  R(c, 7, 123, 28, 3, 'rgba(18,14,10,0.45)');\n  R(c, 6, 113, 30, 10, '#2B2118');\n  R(c, 7, 114, 28, 8, '#FACC15');\n  R(c, 12, 108, 16, 6, '#2B2118');\n  R(c, 13, 109, 14, 5, '#FDE047');\n  R(c, 15, 110, 5, 3, '#BAE6FD');\n  R(c, 21, 110, 5, 3, '#E0F2FE');\n  R(c, 17, 106, 6, 2, '#F8FAFC'); // \u0110\xe8n n\xf3c taxi\n  R(c, 33, 117, 4, 3, '#94A3B8'); // N\u1eafp capo h\u01a1i b\u1eadt nh\xf4 l\xean\n  E(c, 12, 123, 3.2, 3.2, '#18181B');\n  E(c, 29, 123, 3.2, 3.2, '#18181B');\n\n  // Xe 2 (Xe tay ga ng\xe3 nghi\xeang nh\u1eb9 va v\xe0o m\u0169i taxi x: 26..44, y: 124..140)\n  R(c, 25, 136, 18, 3, 'rgba(18,14,10,0.40)');\n  R(c, 27, 128, 13, 6, '#2B2118');\n  R(c, 28, 129, 11, 4, '#38BDF8');\n  R(c, 29, 124, 5, 5, '#FFF8E6');\n  R(c, 35, 125, 3, 3, '#3B424C');\n  E(c, 29, 135, 2.8, 2.8, '#18181B');\n  E(c, 39, 135, 2.8, 2.8, '#18181B');\n\n  // H\xe0ng r\xe0o \u0111\u1ecf-tr\u1eafng \"TAI N\u1ea0N / C\u1ea4M V\xc0O\" ch\u1eafn v\u1ec9a h\xe8 m\xe9p tr\xe1i (x: 36..48, y: 78..95)\n  R(c, 37, 81, 2, 15, '#475569');\n  R(c, 45, 81, 2, 15, '#475569');\n  R(c, 35, 82, 14, 5, '#2B2118');\n  R(c, 36, 83, 12, 3, '#FFFFFF');\n  R(c, 37, 83, 3, 3, '#DC2626');\n  R(c, 43, 83, 3, 3, '#DC2626');\n\n  // Bi\u1ec3n tam gi\xe1c c\u1ea3nh b\xe1o (!) b\xean c\u1ea1nh h\xe0ng r\xe0o (x: 42, y: 74)\n  R(c, 41, 74, 1, 9, '#334155');\n  R(c, 38, 70, 7, 5, '#2B2118');\n  R(c, 39, 71, 5, 3, '#FACC15');\n  R(c, 41, 71, 1, 2, '#DC2626');\n\n  // D\xe3y 5 c\u1ecdc ti\xeau cam-tr\u1eafng x\u1ebfp ch\xe9o ch\u1eb7n l\xf2ng \u0111\u01b0\u1eddng b\xean tr\xe1i (x: 42..50, y: 98..156)\n  var cones = [[42, 98], [44, 112], [46, 126], [47, 140], [49, 153]];\n  for (var ci = 0; ci < cones.length; ci++) {\n    var cx = cones[ci][0], cy = cones[ci][1];\n    R(c, cx - 2, cy + 4, 6, 2, '#2B2118');\n    R(c, cx - 1, cy - 1, 4, 5, '#EA580C');\n    R(c, cx, cy + 1, 2, 1, '#FFFFFF');\n  }\n  if (isDark) {\n    c.save();\n    c.globalAlpha = 0.20;\n    E(c, 34, 118, 10, 7, '#F59E0B');\n    c.restore();\n  }\n}\n\nfunction drawPigBanSignUnit(c, x, topY, poleBotY, hasBollard) {\n  // C\u1ed9t s\u1ecdc \u0111\u1ecf-tr\u1eafng & b\u1ea3ng tr\xf2n bi\u1ec3n b\xe1o C\u1ea5m Heo (\ud83d\udeab\ud83d\udc37)\n  R(c, x, topY + 12, 2, Math.max(4, poleBotY - (topY + 12)), '#CBD5E1');\n  for (var sy = topY + 14; sy < poleBotY; sy += 4) {\n    R(c, x, sy, 2, 2, '#DC2626');\n  }\n  // B\u1ea3ng ph\u1ee5 nh\u1ecf ph\xeda d\u01b0\u1edbi bi\u1ec3n tr\xf2n\n  R(c, x - 4, topY + 13, 10, 4, '#2B2118');\n  R(c, x - 3, topY + 14, 8, 2, '#FFFBF1');\n  R(c, x - 2, topY + 14, 2, 2, '#DC2626');\n  R(c, x + 1, topY + 14, 3, 2, '#2B2118');\n\n  // Vi\u1ec1n tr\xf2n \u0111\u1ecf d\xe0y c\u1ee7a bi\u1ec3n b\xe1o C\u1ea5m\n  E(c, x + 1, topY + 6, 6.2, 6.2, '#2B2118');\n  E(c, x + 1, topY + 6, 5.4, 5.4, '#DC2626');\n  E(c, x + 1, topY + 6, 3.6, 3.6, '#FFFBF1');\n  // M\u1eb7t Heo H\u1ed3ng mini b\xean trong bi\u1ec3n\n  R(c, x - 2, topY + 4, 6, 4, '#F596A8');\n  R(c, x - 2, topY + 3, 2, 1, '#D96D85');\n  R(c, x + 2, topY + 3, 2, 1, '#D96D85');\n  R(c, x - 1, topY + 5, 1, 1, '#2B2118');\n  R(c, x + 2, topY + 5, 1, 1, '#2B2118');\n  R(c, x, topY + 6, 2, 1, '#FBC2CE');\n  // G\u1ea1ch ch\xe9o \u0111\u1ecf c\u1ea5m 45 \u0111\u1ed9 xuy\xean qua m\u1eb7t Heo\n  fbDrawLine(c, x - 3, topY + 2, x + 5, topY + 10, '#DC2626');\n  fbDrawLine(c, x - 3, topY + 3, x + 4, topY + 10, '#B91C1C');\n\n  // H\xe0ng bollard th\u1ea5p v\xe0ng-\u0111en ch\u1eb7n v\u1ec9a h\xe8 (kh\xf4ng ch\u1eb7n l\xf2ng \u0111\u01b0\u1eddng)\n  if (hasBollard) {\n    R(c, x - 3, poleBotY + 1, 3, 9, '#2B2118');\n    R(c, x - 2, poleBotY + 2, 1, 7, '#FACC15');\n    R(c, x - 2, poleBotY + 4, 1, 2, '#18181B');\n  }\n}\n\nfunction drawAvenueAndSidewalk(c, pal) {\n  var isDark = pal.mode !== 'day';\n  // V\u1ec9a h\xe8 l\xe1t g\u1ea1ch r\u1ed9ng tho\xe1ng cho Ch\xfa Heo Mascot 24\xd720 \u0111i d\u1ea1o (x: 0..848, y: 68..96)\n  R(c, 0, 68, 852, 28, '#DFCFB2');\n  R(c, 0, 68, 852, 1, '#2B2118');\n  for (var gx = 0; gx < 852; gx += 12) {\n    R(c, gx, 69, 1, 25, 'rgba(43,33,24,0.12)');\n  }\n  R(c, 0, 77, 852, 1, 'rgba(43,33,24,0.10)');\n  R(c, 0, 86, 852, 1, 'rgba(43,33,24,0.10)');\n  // B\xf3 v\u1ec9a v\u1ea1ch tr\u1eafng-\u0111en li\u1ec1n m\u1ea1ch t\u1edbi \u0111o\u1ea1n thu\xf4n B\u1ebfn B\u1ea1ch \u0110\u1eb1ng (x: 0..848, y: 94..96)\n  for (var kx = 0; kx < 848; kx += 12) {\n    R(c, kx, 94, 6, 2, '#F5F5F5');\n    R(c, kx + 6, 94, 6, 2, '#2B2118');\n  }\n  // S\xe2n g\u1ea1ch b\xf4ng h\u1ecda ti\u1ebft H\u1ed9i An ngh\u1ec7 thu\u1eadt ngay tr\u01b0\u1edbc c\u1eeda h\xe0ng Adidas (x: 242..282, y: 69..76 \u2014 Q\u0110 230)\n  R(c, 242, 69, 40, 7, '#F5E8C8');\n  R(c, 242, 69, 40, 1, '#C93424'); R(c, 242, 75, 40, 1, '#C93424');\n  for (var mx = 244; mx < 280; mx += 6) {\n    R(c, mx, 71, 4, 3, '#1D5AA6');\n    R(c, mx + 1, 72, 2, 1, '#FFFBF1');\n  }\n  // H\xe0ng c\xe2y xanh & \u0111\xe8n \u0111\u01b0\u1eddng d\u1ecdc v\u1ec9a h\xe8\n  var lampXs = [100, 208, 318, 408, 530, 686, 838];\n  for (var li = 0; li < lampXs.length; li++) {\n    var lx = lampXs[li];\n    // Tr\u1ee5 \u0111\xe8n c\u1ed5 \u0111i\u1ec3n\n    R(c, lx, 44, 2, 26, '#3B424C');\n    R(c, lx - 2, 44, 6, 2, '#3B424C');\n    R(c, lx - 3, 46, 3, 3, isDark ? '#FFE891' : '#EAF2F8');\n    R(c, lx + 2, 46, 3, 3, isDark ? '#FFE891' : '#EAF2F8');\n    if (isDark) {\n      c.save();\n      c.globalAlpha = 0.24;\n      E(c, lx + 1, 48, 10, 8, '#FFE08A');\n      c.restore();\n    }\n  }\n\n  // \u0110\u1ea1i l\u1ed9 nh\u1ef1a 2 l\xe0n \u0111o\u1ea1n ph\u1ed1 ch\xednh (x: 0..760, y: 96..164)\n  R(c, 0, 96, 760, 68, '#3B3C42');\n  R(c, 0, 96, 760, 2, '#25262B');\n  R(c, 0, 162, 760, 2, '#2B2118');\n  // \u0110\u01b0\u1eddng v\u1ea1ch ph\xe2n c\xe1ch tim v\xe0ng \u0111\u1ee9t \u0111o\u1ea1n \u1edf gi\u1eefa (ch\u1eeba kho\u1ea3ng m\u1edf x: 56..94 cho n\xfat quay \u0111\u1ea7u!)\n  for (var dx = 98; dx < 752; dx += 22) {\n    R(c, dx, 129, 13, 2, '#F4C44E');\n  }\n  // V\u1ea1ch d\u1eebng & v\u1ea1ch ng\u1ef1a v\u1eb1n \u0111i b\u1ed9 l\u1edbn tr\u01b0\u1edbc Ch\u1ee3 B\u1ebfn Th\xe0nh (x: 452..484) & SV\u0110 (x: 598..626)\n  var zXs = [452, 598];\n  for (var zi = 0; zi < zXs.length; zi++) {\n    for (var zy = 100; zy < 158; zy += 7) {\n      R(c, zXs[zi], zy, 28, 4, '#E8E6DF');\n    }\n  }\n  // B\u1ee5c CSGT \u0111i\u1ec1u ti\u1ebft giao th\xf4ng t\u1ea1i giao l\u1ed9 (x: 468, y: 125)\n  R(c, 456, 125, 24, 9, '#2B2118');\n  R(c, 457, 126, 22, 7, '#FFFFFF');\n  R(c, 460, 126, 4, 7, '#D93B30');\n  R(c, 471, 126, 4, 7, '#D93B30');\n\n  // V\u1ebd hi\u1ec7n tr\u01b0\u1eddng va ch\u1ea1m giao th\xf4ng nh\u1eb9 & n\xfat quay \u0111\u1ea7u \u1edf m\xe9p tr\xe1i (x: 0..92)\n  drawLeftAccidentZoneStatic(c, pal);\n}\n\n/* ==================== 4. HAI B\u1edc S\xd4NG B\u1ebeN B\u1ea0CH \u0110\u1eb0NG \u2194 TH\u1ee6 THI\xcaM (KH\u1edaP C\u1ea2NH \u0110\u1ed2NG B\u1ed8 0 V\u1ebeT GH\xc9P) ==================== */\nfunction drawBachDangRiverStatic(c, pal) {\n  var isDark = pal.mode !== 'day';\n\n  // M\u1eb7t n\u01b0\u1edbc S\xf4ng S\xe0i G\xf2n ch\xednh b\u1eaft \u0111\u1ea7u \u0111\xfang t\u1eeb B\u1edd K\xe8 T\xe2y B\u1ebfn B\u1ea1ch \u0110\u1eb1ng (x: 890..1268, y: 56..164 \u2014 0% che b\xean ph\u1ea3i Ch\xf9a & v\u1ec9a h\xe8!)\n  R(c, 890, 56, 378, 26, pal.waterTop);\n  R(c, 890, 82, 378, 40, pal.waterMid);\n  R(c, 890, 122, 378, 42, pal.waterBot);\n  // B\u1edd xa \u0111\u1ed1i di\u1ec7n ph\xeda ch\xe2n tr\u1eddi (x: 888..1268, y: 52..57)\n  R(c, 888, 52, 380, 5, pal.mode === 'night' ? '#1B2E2A' : '#3C6E47');\n  for (var tx = 896; tx < 1264; tx += 14) {\n    E(c, tx, 51, 6, 3, pal.mode === 'night' ? '#243D36' : '#4D8A55');\n  }\n\n  // ---- \u0110O\u1ea0N CHUY\u1ec2N TI\u1ebeP THU\xd4N G\xd3C CH\u1eee V B\u1ebeN B\u1ea0CH \u0110\u1eb0NG \u2194 C\u1ea6U BA SON (x: 760..896) ----\n  // Thu\xf4n m\u01b0\u1ee3t m\xe9p d\u01b0\u1edbi m\u1eb7t nh\u1ef1a t\u1eeb y=162 (x=760) l\xean y=138 (x=896) \u0111\u1ec3 n\u1ed1i li\u1ec1n v\xe0o C\u1ea7u Ba Son kh\xf4ng v\u1ebft c\u1eaft!\n  for (var px = 760; px <= 896; px++) {\n    var k = (px - 760) / 136;\n    var ks = k * k * (3 - 2 * k);\n    var roadBot = Math.round(162 - 24 * ks);\n    // M\u1eb7t n\u01b0\u1edbc g\u1ee3n s\xe1t ch\xe2n b\u1edd k\xe8 \u0111\u01b0\u1eddng d\u1eabn C\u1ea7u Ba Son (ch\u1ec9 t\u1eeb y >= roadBot + 6 tr\u1edf xu\u1ed1ng t\u1edbi 164!)\n    if (px < 890 && roadBot + 6 < 164) {\n      R(c, px, roadBot + 6, 1, 164 - (roadBot + 6), pal.waterBot);\n    }\n    // M\u1eb7t \u0111\u01b0\u1eddng d\u1eabn thu\xf4n m\u01b0\u1ee3t\n    R(c, px, 96, 1, roadBot - 96, '#3B3C42');\n    R(c, px, 96, 1, 2, px > 852 ? '#E8EFF5' : '#25262B');\n    // Th\xe0nh k\xe8 \u0111\xe1 nghi\xeang & r\xeau xanh b\xe1m d\u01b0\u1edbi m\xe9p \u0111\u01b0\u1eddng ti\u1ebfp x\xfac n\u01b0\u1edbc s\xf4ng\n    R(c, px, roadBot, 1, 3, '#CBD5E1');\n    R(c, px, roadBot + 3, 1, 3, '#7C8894');\n    R(c, px, roadBot + 6, 1, 2, '#3E6B48');\n    R(c, px, roadBot + 8, 1, 1, 'rgba(15,23,42,0.45)');\n    // V\u1ea1ch tim \u0111\u01b0\u1eddng v\xe0ng n\xe2ng m\u01b0\u1ee3t t\u1eeb y=129 -> y=116\n    var centerY = Math.round(129 - 13 * ks);\n    if (((px - 760) % 20) < 11) {\n      R(c, px, centerY, 1, 2, '#F4C44E');\n    }\n    // B\xf3 v\u1ec9a thu\xf4n & v\u1ea1ch d\u1eabn chevron h\u01b0\u1edbng l\xean c\u1ea7u\n    if (px >= 786 && px <= 874 && ((px - 786) % 14) < 3) {\n      R(c, px, roadBot - 5, 2, 3, 'rgba(226,232,240,0.65)');\n    }\n  }\n\n  // ---- B\u1edc T\xc2Y: C\xd4NG VI\xcaN VEN S\xd4NG CH\xd9A \u2194 QU\u1ea2NG TR\u01af\u1edcNG B\u1ebeN B\u1ea0CH \u0110\u1eb0NG \u2194 B\u1edc K\xc8 S\xc0I G\xd2N (x: 846..896) ----\n  // N\u1ec1n \u0111\xe1 l\xe1t qu\u1ea3ng tr\u01b0\u1eddng h\xf2a li\u1ec1n v\u1ec9a h\xe8 ph\u1ed1 (x: 846..892, y: 68..96)\n  R(c, 846, 68, 46, 28, '#DFCFB2');\n  R(c, 846, 68, 46, 1, '#2B2118');\n  for (var kx2 = 848; kx2 < 890; kx2 += 12) {\n    R(c, kx2, 94, 6, 2, '#F5F5F5');\n    R(c, kx2 + 6, 94, 6, 2, '#2B2118');\n  }\n  // Tr\u1ee5 \u0111\xe1 ranh gi\u1edbi khu\xf4n vi\xean Ch\xf9a M\u1ed9t C\u1ed9t & C\xf4ng vi\xean ven s\xf4ng + th\u1ea3m c\u1ecf xanh (x: 853..868)\n  R(c, 853, 59, 3, 9, '#CBD5E1'); R(c, 852, 57, 5, 2, '#64748B'); R(c, 854, 55, 1, 2, '#F4B93B');\n  R(c, 856, 65, 34, 3, '#3C8547');\n  // Gh\u1ebf \u0111\xe1 c\xf4ng vi\xean nh\xecn ra S\xf4ng S\xe0i G\xf2n (x: 857..865, y: 63..68)\n  R(c, 857, 64, 8, 2, '#8B5A2B'); R(c, 858, 66, 2, 2, '#64748B'); R(c, 862, 66, 2, 2, '#64748B');\n  // C\xe2y xanh c\xf4ng vi\xean ven s\xf4ng (x: 876, y: 47..67)\n  R(c, 876, 56, 2, 11, '#5C3A21');\n  E(c, 877, 52, 6, 5, '#2E7D32'); E(c, 875, 49, 4, 3, '#4CAF50');\n  // T\u01b0\u1eddng b\u1edd k\xe8 \u0111\xe1 B\u1edd T\xe2y S\xf4ng S\xe0i G\xf2n (x: 890..895, y: 66..96) + Lan can an to\xe0n + Tr\u1ee5 neo Waterbus\n  R(c, 890, 66, 4, 30, '#94A3B8');\n  R(c, 890, 66, 2, 30, '#CBD5E1');\n  R(c, 894, 66, 1, 30, '#2B2118');\n  R(c, 890, 93, 4, 3, '#3E6B48'); // R\xeau xanh ch\xe2n k\xe8 s\xe1t m\u1eb7t s\xf4ng\n  // Lan can th\xe9p an to\xe0n d\u1ecdc m\xe9p b\u1edd s\xf4ng (y: 63..68)\n  R(c, 888, 63, 4, 1, '#E2E8F0');\n  for (var rlY = 63; rlY < 94; rlY += 7) {\n    R(c, 891, rlY, 1, 3, '#475569');\n  }\n  // 2 Tr\u1ee5 neo t\xe0u Waterbus \u0111en-v\xe0ng tr\xean m\xe9p b\u1edd k\xe8 B\u1ebfn B\u1ea1ch \u0110\u1eb1ng\n  R(c, 890, 65, 3, 3, '#2B2118'); R(c, 891, 65, 1, 1, '#FACC15');\n  R(c, 890, 90, 3, 3, '#2B2118'); R(c, 891, 90, 1, 1, '#FACC15');\n  // Tr\u1ea1m ch\u1edd Saigon Waterbus m\xe1i cong \u0111\u1eb7t l\xf9i g\u1ecdn ph\xeda h\u1eadu qu\u1ea3ng tr\u01b0\u1eddng (x: 852..874, y: 48..66)\n  R(c, 852, 50, 22, 4, '#2563EB');\n  R(c, 854, 48, 18, 2, '#F4B93B');\n  R(c, 855, 54, 2, 12, '#4B5563'); R(c, 869, 54, 2, 12, '#4B5563');\n  R(c, 858, 59, 10, 5, '#FFF8E6');\n  // B\u1eadc/d\u1ed1c l\xe1t \u0111\xe1 s\xe1ng & lan can k\xednh xanh d\u1eabn li\xean ho\xe0n l\xean C\u1ea7u \u0110i B\u1ed9 (x: 866..896)\n  for (var rx = 866; rx <= 894; rx++) {\n    var ru = (rx - 866) / 28;\n    var rDeckY = Math.round(78 - ru * 6);\n    R(c, rx, rDeckY, 1, 6, '#E8EFF5');\n    R(c, rx, rDeckY + 6, 1, 1, '#2B2118');\n    R(c, rx, rDeckY - 4, 1, 4, 'rgba(186,230,253,0.52)');\n    R(c, rx, rDeckY - 5, 1, 1, isDark ? '#7DD3FC' : '#FFFFFF');\n  }\n  // Bi\u1ec3n b\xe1o \"CH\u1ec8 \u0110I B\u1ed8\" (x: 879) & C\u1ed5ng bi\u1ec3n ch\u1ec9 d\u1eabn tr\xean cao \u0111\u1ea7u C\u1ea7u Ba Son (x: 852)\n  R(c, 879, 62, 1, 9, '#475569');\n  E(c, 879, 60, 3.2, 3.2, '#1D4ED8');\n  R(c, 879, 58, 1, 3, '#FFFFFF');\n  // Khung c\u1ed5ng ch\u1ec9 d\u1eabn tr\xean cao (Overhead Steel Gantry) n\u1ed1i nh\u1ecbp ph\u1ed1 -> C\u1ea7u Ba Son\n  R(c, 850, 84, 2, 12, '#64748B');\n  R(c, 850, 82, 42, 3, '#475569');\n  R(c, 856, 80, 30, 5, '#15803D');\n  R(c, 857, 81, 28, 3, '#16A34A');\n  R(c, 859, 82, 18, 1, '#FFFFFF');\n  R(c, 879, 82, 4, 1, '#FDE047');\n\n  // ---- B\u1edc \u0110\xd4NG: C\xd4NG VI\xcaN & QU\u1ea2NG TR\u01af\u1edcNG TH\u1ee6 THI\xcaM (x: 1262..1360) ----\n  // B\u1edd k\xe8 \u0111\xe1 b\u1eadc thang ven s\xf4ng ch\u1ec9 \u0111\u1ee1 d\u01b0\u1edbi ch\xe2n c\u1ea7u (KH\xd4NG c\u1eaft d\u1ecdc ngang m\u1eb7t \u0111\u01b0\u1eddng 96..138)\n  R(c, 1263, 76, 6, 20, '#8E8475');\n  R(c, 1265, 76, 4, 20, '#A39989');\n  R(c, 1262, 76, 1, 20, '#2B2118');\n  R(c, 1263, 93, 6, 3, '#4E9A51');\n  R(c, 1263, 139, 6, 25, '#8E8475');\n  R(c, 1265, 139, 4, 25, '#A39989');\n  R(c, 1262, 139, 1, 25, '#2B2118');\n  R(c, 1263, 139, 6, 2, '#4E9A51');\n\n  // N\u1ec1n c\u1ecf & l\u1ed1i d\u1ea1o b\u1ed9 l\xe1t \u0111\xe1 Th\u1ee7 Thi\xeam (y: 66..96)\n  R(c, 1269, 66, 91, 30, '#4E9A51');\n  R(c, 1269, 66, 91, 2, '#3F8446');\n  R(c, 1269, 93, 91, 3, '#3F8446');\n  R(c, 1269, 70, 91, 14, '#DFCFB2');\n  for (var ptx = 1272; ptx < 1358; ptx += 8) {\n    R(c, ptx, 72, 4, 4, '#E8DBC2');\n    R(c, ptx + 4, 77, 4, 4, '#D2C0A0');\n  }\n  R(c, 1269, 70, 91, 1, '#2B2118');\n  R(c, 1269, 84, 91, 1, '#2B2118');\n\n  // Qu\u1ea3ng tr\u01b0\u1eddng \u0111\xe1p cong + 3 b\u1eadc tam c\u1ea5p n\u1ed1i li\u1ec1n 100% C\u1ea7u \u0110i B\u1ed9 (x: 1266..1296) v\xe0o l\u1ed1i d\u1ea1o b\u1ed9 Th\u1ee7 Thi\xeam\n  R(c, 1280, 71, 16, 12, '#DFCFB2');\n  R(c, 1280, 72, 10, 10, '#E8EFF5');\n  R(c, 1282, 73, 8, 8, '#CBD5E1');\n  for (var st = 0; st < 3; st++) {\n    R(c, 1284 + st * 3, 73 + st, 2, 9 - st * 2, '#94A3B8');\n    R(c, 1283 + st * 3, 73 + st, 1, 9 - st * 2, '#F1F5F9');\n  }\n  for (var erx = 1266; erx <= 1282; erx++) {\n    var eru = (erx - 1266) / 16;\n    var eDeckY = Math.round(72 + Math.pow(eru, 1.35) * 4);\n    R(c, erx, eDeckY, 1, 5, '#E8EFF5');\n    R(c, erx, eDeckY + 5, 1, 1, '#2B2118');\n    R(c, erx, eDeckY - 4, 1, 4, 'rgba(186,230,253,0.48)');\n    R(c, erx, eDeckY - 5, 1, 1, isDark ? '#7DD3FC' : '#FFFFFF');\n  }\n  // Tr\u1ee5 ch\u1ed1t \u0111\u1ea7u lan can C\u1ea7u \u0110i B\u1ed9 t\u1ea1i qu\u1ea3ng tr\u01b0\u1eddng \u0111\xe1p\n  R(c, 1282, 70, 2, 7, '#64748B');\n  R(c, 1282, 69, 2, 1, isDark ? '#FFE08A' : '#FFFFFF');\n\n  // Th\u1ea3m hoa nhi\u1ec1u m\xe0u d\u1ecdc c\xf4ng vi\xean Th\u1ee7 Thi\xeam (y: 86..92)\n  var ttFlowerClusters = [1274, 1304, 1340];\n  for (var fi = 0; fi < ttFlowerClusters.length; fi++) {\n    var fx0 = ttFlowerClusters[fi];\n    R(c, fx0, 87, 14, 5, '#2E6B34');\n    R(c, fx0 + 2, 88, 2, 2, '#E0452B');\n    R(c, fx0 + 6, 89, 2, 2, '#F4C44E');\n    R(c, fx0 + 10, 88, 2, 2, '#E11D48');\n  }\n\n  // H\xe0ng c\xe2y 2 t\u1ea7ng t\xe1n \u0111a d\xe1ng c\xf4ng vi\xean Th\u1ee7 Thi\xeam\n  var ttTrees = [\n    { x: 1298, h: 12, r: 7 },\n    { x: 1320, h: 14, r: 8 },\n    { x: 1348, h: 11, r: 7 }\n  ];\n  for (var ti = 0; ti < ttTrees.length; ti++) {\n    var tr = ttTrees[ti];\n    R(c, tr.x, 68 - tr.h, 3, tr.h, '#6E472B');\n    E(c, tr.x + 1, 65 - tr.h, tr.r + 1, 6, '#2E6B34');\n    E(c, tr.x + 1, 63 - tr.h, tr.r, 5, '#3B8242');\n    E(c, tr.x, 61 - tr.h, Math.max(4, tr.r - 2), 3, '#56A859');\n  }\n\n  // Gh\u1ebf c\xf4ng vi\xean Th\u1ee7 Thi\xeam h\u01b0\u1edbng s\xf4ng (x: 1303 & 1341)\n  var ttBenches = [1303, 1341];\n  for (var bi = 0; bi < ttBenches.length; bi++) {\n    var bnx = ttBenches[bi];\n    R(c, bnx, 78, 10, 2, '#8A5A36');\n    R(c, bnx + 1, 80, 1, 3, '#2B2118');\n    R(c, bnx + 8, 80, 1, 3, '#2B2118');\n    R(c, bnx, 76, 10, 1, '#A67249');\n  }\n\n  // \u0110\xe8n \u0111\u01b0\u1eddng c\xf4ng vi\xean Th\u1ee7 Thi\xeam (t\u1ecfa \xe1nh v\xe0ng \u1ea5m ban \u0111\xeam)\n  var ttLamps = [1296, 1326, 1354];\n  for (var li = 0; li < ttLamps.length; li++) {\n    var lpx = ttLamps[li];\n    R(c, lpx, 55, 1, 15, '#475569');\n    R(c, lpx - 1, 54, 3, 2, isDark ? '#FFE08A' : '#CBD5E1');\n    if (isDark) {\n      c.save();\n      c.globalAlpha = 0.28;\n      E(c, lpx, 55, 5, 4, '#FFE08A');\n      c.restore();\n    }\n  }\n\n  // \u0110\u1ea1i l\u1ed9 Th\u1ee7 Thi\xeam 2 l\xe0n kh\u1edbp ph\u1eb3ng 100% \u0111\u1ea7u C\u1ea7u Ba Son (y: 96..138, \u0111\u1ed3ng b\u1ed9 m\xe0u g\u1edd & nh\u1ef1a)\n  R(c, 1268, 96, 92, 42, '#3D3F47');\n  R(c, 1268, 96, 92, 3, '#E8EFF5');\n  R(c, 1268, 95, 92, 1, isDark ? '#FFE08A' : '#FFFFFF');\n  R(c, 1268, 136, 92, 3, '#CBD5E1');\n  R(c, 1268, 139, 92, 2, '#475569');\n  for (var tdx = 1278; tdx < 1354; tdx += 20) {\n    R(c, tdx, 116, 11, 2, '#F4C44E');\n  }\n  R(c, 1269, 99, 1, 37, 'rgba(43,33,24,0.32)'); // Khe co gi\xe3n m\u1ea3nh 1px\n\n  // Th\u1ea3m c\u1ecf & c\u1ee5m hoa ven s\xf4ng ph\xeda d\u01b0\u1edbi b\u1edd \u0110\xf4ng (y: 141..164)\n  R(c, 1269, 141, 91, 23, '#3F8446');\n  R(c, 1269, 141, 91, 3, '#58A35C');\n  R(c, 1284, 148, 16, 5, '#2E6B34');\n  R(c, 1286, 149, 2, 2, '#F4C44E');\n  R(c, 1292, 150, 2, 2, '#E0452B');\n  R(c, 1326, 147, 16, 5, '#2E6B34');\n  R(c, 1328, 148, 2, 2, '#E11D48');\n  R(c, 1335, 149, 2, 2, '#F4C44E');\n\n  // C\u1ee5m 2 c\u1ed9t Bi\u1ec3n B\xe1o \"C\u1ea4M HEO\" b\xean ph\u1ea3i Th\u1ee7 Thi\xeam (x: 1328 & x: 1335 \u2014 xe c\u1ed9 d\u01b0\u1edbi \u0111\u01b0\u1eddng \u0111i qua b\xecnh th\u01b0\u1eddng!)\n  drawPigBanSignUnit(c, 1328, 48, 70, true);\n  drawPigBanSignUnit(c, 1336, 70, 94, false);\n\n  // ---- C\u1ea6U \u0110I B\u1ed8 QUA S\xd4NG S\xc0I G\xd2N (T\u1ea7ng tr\xean x: 890..1268, y: 54..76 \u2014 CH\u1ec8 \u0110I B\u1ed8) ----\n  var pPiers = [948, 1028, 1130, 1210];\n  for (var pi = 0; pi < pPiers.length; pi++) {\n    R(c, pPiers[pi], 70, 5, 16, '#A7B5C4');\n    R(c, pPiers[pi], 70, 1, 16, '#E2E8F0');\n  }\n  for (var pbx = 890; pbx <= 1268; pbx++) {\n    var u = (pbx - 890) / 378;\n    var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);\n    var archWave = Math.abs(Math.sin(u * Math.PI * 2));\n    var archY = Math.round(deckY - 6 - archWave * 9);\n    R(c, pbx, deckY, 1, 5, '#E8EFF5');\n    R(c, pbx, deckY + 5, 1, 1, '#2B2118');\n    R(c, pbx, deckY + 1, 1, 2, '#CBD5E1');\n    R(c, pbx, archY, 1, 2, isDark ? '#7DD3FC' : '#FFFFFF');\n    if (pbx % 8 === 0) {\n      R(c, pbx, archY + 2, 1, deckY - archY - 2, 'rgba(255,255,255,0.65)');\n    }\n    if (isDark && pbx % 10 === 0) {\n      R(c, pbx, deckY - 1, 2, 1, '#FFE08A');\n    }\n  }\n\n  // ---- C\u1ea6U BA SON (TH\u1ee6 THI\xcaM 2) D\xc2Y V\u0102NG TR\u1eaeNG (x: 888..1270, y: 96..138 \u2014 KH\u1edaP 100% \u0110\u01af\u1edcNG D\u1eaaN) ----\n  R(c, 962, 136, 7, 16, '#7C8E9E');\n  R(c, 1074, 136, 12, 18, '#7C8E9E');\n  R(c, 1192, 136, 7, 16, '#7C8E9E');\n  R(c, 892, 96, 378, 42, '#3D3F47');\n  R(c, 892, 96, 378, 3, '#E8EFF5');\n  R(c, 892, 95, 378, 1, isDark ? '#FFE08A' : '#FFFFFF');\n  R(c, 892, 136, 378, 3, '#CBD5E1');\n  R(c, 892, 139, 378, 2, '#475569');\n  for (var bdx = 898; bdx < 1262; bdx += 20) {\n    R(c, bdx, 116, 11, 2, '#F4C44E');\n  }\n  for (var py = 10; py <= 96; py++) {\n    var pr = (96 - py) / 86;\n    var pxMain = Math.round(1078 + pr * 18);\n    var pwMain = Math.max(3, Math.round(8 - pr * 3.5));\n    R(c, pxMain, py, pwMain, 1, '#FFFFFF');\n    R(c, pxMain + pwMain - 1, py, 1, 1, '#9EB0C2');\n  }\n  var cableCol = isDark ? '#FFE8A3' : '#F4F8FC';\n  var leftTargets = [916, 940, 964, 988, 1012, 1036, 1058];\n  for (var cl = 0; cl < leftTargets.length; cl++) {\n    var anchorY = 16 + cl * 9;\n    var anchorX = Math.round(1078 + ((96 - anchorY) / 86) * 18);\n    fbDrawLine(c, anchorX, anchorY, leftTargets[cl], 96, cableCol);\n  }\n  var rightTargets = [1106, 1130, 1154, 1178, 1202, 1226, 1250];\n  for (var cr = 0; cr < rightTargets.length; cr++) {\n    var rAnchorY = 16 + cr * 9;\n    var rAnchorX = Math.round(1082 + ((96 - rAnchorY) / 86) * 18);\n    fbDrawLine(c, rAnchorX, rAnchorY, rightTargets[cr], 96, cableCol);\n  }\n}\n\n/* ==================== 5. HO\u1ea0T C\u1ea2NH \u0110\u1ed8NG 60FPS: \u0110\u1ed8I XE TO B\u1ef0 + CSGT 12\xd722 + T\xc0U L\u1edaN ==================== */\nfunction drawTrafficPolice(c, x, y, t) {\n  var wave = Math.sin(t * 5.2) > 0;\n  // B\xf3ng ti\u1ebfp x\xfac\n  R(c, x - 5, y + 1, 11, 2, 'rgba(43,33,24,0.4)');\n  // Gi\xe0y & qu\u1ea7n \u0111\u1ed3ng ph\u1ee5c v\xe0ng c\xe1t CSGT (to r\xf5 12\xd722)\n  R(c, x - 4, y - 7, 3, 8, '#2B2118'); R(c, x - 3, y - 6, 2, 6, '#C7A23A');\n  R(c, x + 1, y - 7, 3, 8, '#2B2118'); R(c, x + 1, y - 6, 2, 6, '#C7A23A');\n  R(c, x - 4, y - 1, 3, 2, '#1F1A17'); R(c, x + 1, y - 1, 3, 2, '#1F1A17');\n  // \xc1o CSGT v\xe0ng r\u1ef1c c\xf3 vi\u1ec1n + d\xe2y ch\xe9o n\xe2u + th\u1eaft l\u01b0ng\n  R(c, x - 5, y - 15, 10, 9, '#2B2118');\n  R(c, x - 4, y - 14, 8, 7, '#F4D059');\n  R(c, x - 4, y - 14, 8, 2, '#FFE484');\n  R(c, x - 3, y - 14, 2, 6, '#7A4B2A'); // D\xe2y ch\xe9o\n  R(c, x - 4, y - 9, 8, 2, '#5C3A21');  // Th\u1eaft l\u01b0ng da\n  R(c, x - 1, y - 9, 2, 2, '#F4B93B');  // Kh\xf3a th\u1eaft l\u01b0ng\n  // \u0110\u1ea7u & M\u0169 k\xea-pi v\xe0ng vi\u1ec1n \u0111\u1ecf to r\xf5\n  R(c, x - 4, y - 20, 8, 5, '#2B2118');\n  R(c, x - 3, y - 19, 6, 4, '#FFD5B5');\n  R(c, x - 2, y - 18, 1, 1, '#2B2118'); R(c, x + 1, y - 18, 1, 1, '#2B2118');\n  R(c, x - 5, y - 23, 10, 3, '#2B2118');\n  R(c, x - 4, y - 22, 8, 2, '#E8C048');\n  R(c, x - 3, y - 20, 6, 1, '#C92A22'); // D\u1ea3i \u0111\u1ecf m\u0169 k\xea-pi\n  // Tay tr\xe1i ch\u1ed1ng h\xf4ng, tay ph\u1ea3i gi\u01a1 g\u1eady ch\u1ec9 huy tr\u1eafng-\u0111\u1ecf v\u1eaby nh\u1ecbp nh\xe0ng\n  R(c, x - 6, y - 13, 2, 4, '#F4D059');\n  if (wave) {\n    R(c, x + 5, y - 17, 3, 5, '#F4D059');\n    R(c, x + 7, y - 24, 2, 8, '#FFFFFF');\n    R(c, x + 7, y - 22, 2, 3, '#E0452B');\n    R(c, x + 7, y - 17, 2, 2, '#2B2118');\n  } else {\n    R(c, x + 5, y - 13, 4, 3, '#F4D059');\n    R(c, x + 9, y - 13, 7, 2, '#FFFFFF');\n    R(c, x + 12, y - 13, 3, 2, '#E0452B');\n  }\n}\n\nfunction drawWheel(c, cx, cy, r) {\n  E(c, cx, cy, r, r, '#18181B');\n  E(c, cx, cy, Math.max(1, r - 1.5), Math.max(1, r - 1.5), '#94A3B8');\n  R(c, cx, cy, 1, 1, '#18181B');\n}\n\nfunction drawVehicle(c, v, t, isDark) {\n  var x = Math.round(v.x), y = Math.round(v.y), dir = v.dir;\n  c.save();\n  if (dir < 0) {\n    c.translate(x + v.w / 2, 0);\n    c.scale(-1, 1);\n    c.translate(-(x + v.w / 2), 0);\n  }\n  // B\xf3ng g\u1ea7m xe \u0111\u1eadm\n  R(c, x + 2, y + v.h - 2, v.w - 4, 3, 'rgba(18,14,10,0.45)');\n\n  if (v.kind === 'moto') {\n    // Xe m\xe1y Vi\u1ec7t Nam to r\xf5 (22\xd716) + ng\u01b0\u1eddi l\xe1i \u0111\u1ed9i m\u0169 b\u1ea3o hi\u1ec3m\n    drawWheel(c, x + 4, y + 12, 3.2);\n    drawWheel(c, x + 17, y + 12, 3.2);\n    // Th\xe2n & y\u1ebfm xe vi\u1ec1n \u0111\u1eadm\n    R(c, x + 3, y + 7, 15, 5, '#2B2118');\n    R(c, x + 4, y + 8, 13, 3, v.col);\n    R(c, x + 14, y + 4, 4, 6, v.col); // Y\u1ebfm tr\u01b0\u1edbc\n    R(c, x + 15, y + 2, 2, 3, '#3B424C'); // Tay l\xe1i\n    R(c, x + 18, y + 5, 2, 2, '#FFF59D'); // \u0110\xe8n pha\n    R(c, x + 2, y + 8, 2, 2, '#EF4444');  // \u0110\xe8n h\u1eadu\n    // Ng\u01b0\u1eddi l\xe1i \xe1o kho\xe1c & m\u0169 b\u1ea3o hi\u1ec3m\n    R(c, x + 7, y + 3, 6, 6, '#2B2118');\n    R(c, x + 8, y + 4, 4, 4, v.riderCol);\n    R(c, x + 8, y - 2, 5, 5, '#2B2118');\n    R(c, x + 9, y - 1, 4, 3, v.helmCol);\n    R(c, x + 11, y + 1, 2, 2, '#FFD5B5'); // M\u1eb7t\n    if (isDark) R(c, x + 20, y + 4, 8, 4, 'rgba(255,232,140,0.38)');\n  } else if (v.kind === 'car') {\n    // Xe h\u01a1i Sedan/SUV to r\xf5 (40\xd720)\n    R(c, x + 1, y + 7, 38, 10, '#2B2118');\n    R(c, x + 2, y + 8, 36, 8, v.col);\n    R(c, x + 2, y + 8, 36, 2, 'rgba(255,255,255,0.22)'); // Vi\u1ec1n s\xe1ng th\xe2n tr\xean\n    // Mui & k\xednh ch\u1eafn gi\xf3\n    R(c, x + 8, y + 1, 21, 7, '#2B2118');\n    R(c, x + 9, y + 2, 19, 6, v.col);\n    R(c, x + 11, y + 3, 7, 4, '#BAE6FD'); // K\xednh sau\n    R(c, x + 19, y + 3, 8, 4, '#E0F2FE'); // K\xednh tr\u01b0\u1edbc ph\u1ea3n s\xe1ng\n    R(c, x + 18, y + 9, 3, 1, '#2B2118'); // Tay n\u1eafm c\u1eeda\n    // \u0110\xe8n pha & \u0111\xe8n h\u1eadu\n    R(c, x + 36, y + 10, 3, 3, '#FEF08A');\n    R(c, x + 1, y + 10, 3, 3, '#EF4444');\n    // 2 B\xe1nh xe l\u1edbn c\xf3 v\xe0nh b\u1ea1c\n    drawWheel(c, x + 9, y + 16, 4);\n    drawWheel(c, x + 30, y + 16, 4);\n    if (isDark) R(c, x + 39, y + 8, 12, 7, 'rgba(255,232,140,0.30)');\n  } else if (v.kind === 'police') {\n    // Xe C\u1ea3nh S\xe1t Giao Th\xf4ng to b\u1ef1 (40\xd720) nh\xe1y \u0111\xe8n Xanh-\u0110\u1ecf r\u1ef1c r\u1ee1\n    R(c, x + 1, y + 7, 38, 10, '#2B2118');\n    R(c, x + 2, y + 8, 36, 8, '#F8FAFC');\n    R(c, x + 2, y + 11, 36, 3, '#1D4ED8'); // S\u1ecdc xanh CSGT n\u1ed5i b\u1eadt\n    R(c, x + 16, y + 12, 8, 1, '#FDE047'); // Huy hi\u1ec7u v\xe0ng\n    R(c, x + 8, y + 1, 22, 7, '#2B2118');\n    R(c, x + 9, y + 2, 20, 6, '#F8FAFC');\n    R(c, x + 11, y + 3, 7, 4, '#93C5FD');\n    R(c, x + 19, y + 3, 8, 4, '#BFDBFE');\n    R(c, x + 36, y + 10, 3, 3, '#FEF08A');\n    R(c, x + 1, y + 10, 3, 3, '#EF4444');\n    drawWheel(c, x + 9, y + 16, 4);\n    drawWheel(c, x + 30, y + 16, 4);\n    // Thanh \u0111\xe8n c\xf2i \u01b0u ti\xean ch\u1edbp lu\xe2n phi\xean Xanh / \u0110\u1ecf\n    var blink = Math.floor(t * 10) % 2 === 0;\n    R(c, x + 14, y - 2, 5, 3, blink ? '#38BDF8' : '#1E3A8A');\n    R(c, x + 19, y - 2, 5, 3, blink ? '#991B1B' : '#EF4444');\n    c.globalAlpha = 0.42;\n    E(c, blink ? x + 16 : x + 22, y - 1, 9, 6, blink ? '#38BDF8' : '#EF4444');\n    c.globalAlpha = 1;\n  } else if (v.kind === 'truck') {\n    // Xe t\u1ea3i th\xf9ng l\u1edbn (52\xd724)\n    R(c, x + 1, y + 1, 34, 18, '#2B2118');\n    R(c, x + 2, y + 2, 32, 16, '#E2E8F0'); // Th\xf9ng h\xe0ng b\u1ea1c l\u1edbn\n    R(c, x + 2, y + 2, 32, 3, '#F8FAFC');\n    for (var tx = x + 6; tx < x + 32; tx += 5) R(c, tx, y + 5, 1, 12, '#94A3B8');\n    // Cabin \u0111\u1ea7u xe\n    R(c, x + 35, y + 5, 16, 14, '#2B2118');\n    R(c, x + 36, y + 6, 14, 12, v.col);\n    R(c, x + 41, y + 7, 8, 5, '#BAE6FD'); // K\xednh cabin\n    R(c, x + 48, y + 14, 3, 3, '#FEF08A'); // \u0110\xe8n pha\n    R(c, x + 1, y + 14, 2, 3, '#EF4444');\n    drawWheel(c, x + 11, y + 19, 4.5);\n    drawWheel(c, x + 43, y + 19, 4.5);\n    if (isDark) R(c, x + 51, y + 12, 12, 7, 'rgba(255,232,140,0.30)');\n  } else if (v.kind === 'bus') {\n    // Xe bu\xfdt S\xe0i G\xf2n to b\u1ef1 (66\xd725)\n    R(c, x + 1, y + 1, 64, 20, '#2B2118');\n    R(c, x + 2, y + 2, 62, 18, '#2563EB');\n    R(c, x + 2, y + 2, 62, 2, '#60A5FA'); // M\xe1i s\xe1ng\n    R(c, x + 2, y + 12, 62, 4, '#FFFFFF'); // S\u1ecdc tr\u1eafng bi\u1ec3u t\u01b0\u1ee3ng\n    R(c, x + 2, y + 16, 62, 4, '#1D4ED8');\n    // 7 C\u1eeda s\u1ed5 l\u1edbn s\xe1ng \u0111\xe8n\n    for (var bx = x + 5; bx < x + 54; bx += 7) {\n      R(c, bx, y + 5, 5, 6, isDark ? '#FFE891' : '#DBEAFE');\n      R(c, bx, y + 5, 5, 1, '#1E3A8A');\n    }\n    // K\xednh l\xe1i ph\xeda tr\u01b0\u1edbc & b\u1ea3ng tuy\u1ebfn\n    R(c, x + 56, y + 5, 7, 7, '#BFDBFE');\n    R(c, x + 57, y + 3, 5, 2, '#FDE047'); // \u0110\xe8n s\u1ed1 tuy\u1ebfn 01\n    R(c, x + 62, y + 15, 3, 3, '#FEF08A');\n    R(c, x + 1, y + 15, 2, 3, '#EF4444');\n    drawWheel(c, x + 14, y + 20, 4.8);\n    drawWheel(c, x + 51, y + 20, 4.8);\n    if (isDark) R(c, x + 65, y + 13, 14, 8, 'rgba(255,232,140,0.30)');\n  } else if (v.kind === 'container') {\n    // Xe Container \u0111\u1ea7u k\xe9o kh\u1ed5ng l\u1ed3 (82\xd728)\n    R(c, x + 1, y + 1, 58, 19, '#2B2118');\n    R(c, x + 2, y + 2, 56, 17, v.col); // Th\xf9ng container d\xe0i\n    R(c, x + 2, y + 2, 56, 2, 'rgba(255,255,255,0.22)');\n    for (var cx = x + 6; cx < x + 56; cx += 5) R(c, cx, y + 4, 2, 14, 'rgba(0,0,0,0.20)');\n    // Khung r\u01a1-mo\xf3c th\xe9p\n    R(c, x + 1, y + 20, 62, 3, '#334155');\n    // \u0110\u1ea7u k\xe9o l\u1edbn m\xe0u \u0111\u1ecf\n    R(c, x + 60, y + 5, 21, 18, '#2B2118');\n    R(c, x + 61, y + 6, 19, 16, '#DC2626');\n    R(c, x + 61, y + 6, 19, 2, '#F87171');\n    R(c, x + 68, y + 8, 10, 6, '#BAE6FD'); // K\xednh \u0111\u1ea7u k\xe9o\n    R(c, x + 78, y + 17, 3, 3, '#FEF08A'); // \u0110\xe8n pha l\u1edbn\n    // 3 Tr\u1ee5c b\xe1nh xe l\u1edbn\n    drawWheel(c, x + 10, y + 23, 4.8);\n    drawWheel(c, x + 21, y + 23, 4.8);\n    drawWheel(c, x + 71, y + 23, 4.8);\n    if (isDark) R(c, x + 81, y + 15, 14, 8, 'rgba(255,232,140,0.32)');\n  }\n  // \u0110\xe8n xi-nhan r\u1ebd quay \u0111\u1ea7u nh\u1ea5p nh\xe1y cam khi xe \u0111ang \u0111\u1ed5i l\xe0n tr\u01b0\u1edbc hi\u1ec7n tr\u01b0\u1eddng tai n\u1ea1n tr\xe1i\n  if (v.turning && Math.floor(t * 9) % 2 === 0) {\n    R(c, x + v.w - 3, y + Math.max(4, v.h - 7), 3, 3, '#F59E0B');\n    c.globalAlpha = 0.45;\n    E(c, x + v.w - 2, y + Math.max(5, v.h - 6), 5, 4, '#FDE047');\n    c.globalAlpha = 1;\n  }\n  c.restore();\n}\n\nfunction drawRiverBoat(c, b, t, isDark) {\n  var x = Math.round(b.x), y = Math.round(b.y);\n  var bob = Math.round(Math.sin(t * 2.4 + b.phase) * 0.9);\n  y += bob;\n  c.save();\n  if (b.dir < 0) {\n    c.translate(x + b.w / 2, 0);\n    c.scale(-1, 1);\n    c.translate(-(x + b.w / 2), 0);\n  }\n  // V\u1ec7t s\xf3ng tr\u1eafng r\u1ebd n\u01b0\u1edbc ph\xeda sau \u0111u\xf4i t\xe0u\n  var wake = Math.floor(t * 6) % 2;\n  R(c, x - 14, y + b.h - 3, 13, 2, 'rgba(255,255,255,0.65)');\n  R(c, x - 9 - wake * 2, y + b.h, 9, 1, 'rgba(255,255,255,0.42)');\n\n  if (b.kind === 'cruise') {\n    // T\xe0u du l\u1ecbch 2 t\u1ea7ng c\u1ee1 l\u1edbn (68\xd722)\n    R(c, x + 2, y + 12, 58, 9, '#2B2118');\n    R(c, x + 3, y + 13, 56, 7, '#F8FAFC');\n    R(c, x + 59, y + 14, 7, 5, '#F8FAFC'); // M\u0169i t\xe0u\n    R(c, x + 2, y + 18, 63, 3, '#B91C1C'); // \u0110\xe1y \u0111\u1ecf\n    R(c, x + 9, y + 5, 44, 8, '#2B2118');\n    R(c, x + 10, y + 6, 42, 7, '#FFF8E6'); // T\u1ea7ng 2\n    R(c, x + 7, y + 2, 48, 4, '#D97706'); // M\xe1i v\xf2m v\xe0ng\n    for (var wx = x + 13; wx < x + 49; wx += 6) {\n      R(c, wx, y + 8, 4, 4, isDark ? '#FFE066' : '#60A5FA');\n      R(c, wx, y + 14, 4, 3, isDark ? '#FFE066' : '#3B82F6');\n    }\n  } else if (b.kind === 'waterbus') {\n    // Saigon Waterbus c\u1ee1 l\u1edbn (54\xd720)\n    R(c, x + 1, y + 9, 45, 9, '#2B2118');\n    R(c, x + 2, y + 10, 43, 7, '#F4B93B');\n    R(c, x + 45, y + 12, 7, 5, '#F4B93B');\n    R(c, x + 6, y + 4, 34, 6, '#FFFFFF');\n    for (var wbx = x + 9; wbx < x + 36; wbx += 6) {\n      R(c, wbx, y + 5, 4, 4, isDark ? '#FFE891' : '#38BDF8');\n    }\n  } else {\n    // T\xe0u ch\u1edf h\xe0ng / S\xe0 lan container kh\u1ed5ng l\u1ed3 (78\xd724)\n    R(c, x + 1, y + 12, 68, 10, '#2B2118');\n    R(c, x + 2, y + 13, 66, 8, '#475569');\n    R(c, x + 68, y + 15, 8, 6, '#475569');\n    R(c, x + 2, y + 19, 73, 3, '#991B1B');\n    // Cabin l\xe1i l\u1edbn ph\xeda sau\n    R(c, x + 4, y + 3, 13, 10, '#2B2118');\n    R(c, x + 5, y + 4, 11, 9, '#F8FAFC');\n    R(c, x + 9, y + 6, 6, 4, '#93C5FD');\n    // 3 Kh\u1ed1i container l\u1edbn tr\xean s\xe0 lan\n    R(c, x + 20, y + 5, 15, 8, '#EA580C');\n    R(c, x + 36, y + 5, 15, 8, '#2563EB');\n    R(c, x + 52, y + 6, 14, 7, '#16A34A');\n  }\n  c.restore();\n}\n\nfunction drawBridgePedestrians(c, pedestrians, t) {\n  for (var i = 0; i < pedestrians.length; i++) {\n    var p = pedestrians[i];\n    var px = Math.round(p.x);\n    var u = Math.max(0, Math.min(1, (px - 890) / 378));\n    var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);\n    var step = Math.floor(t * 7 + i) % 2;\n    // B\xf3ng & ng\u01b0\u1eddi \u0111i b\u1ed9 2 chi\u1ec1u tr\xean C\u1ea7u \u0110i B\u1ed9\n    R(c, px - 1, deckY - 1, 4, 1, 'rgba(43,33,24,0.3)');\n    R(c, px, deckY - 4 + step, 1, 3, '#1E293B');\n    R(c, px + 2, deckY - 4 + (1 - step), 1, 3, '#1E293B');\n    R(c, px - 1, deckY - 8, 5, 4, p.shirt);\n    R(c, px, deckY - 11, 3, 3, '#FFD5B5');\n    R(c, px, deckY - 12, 3, 1, p.hair);\n  }\n}\n\n// H\xe0m v\u1ebd L\xe1 C\u1edd \u0110\u1ecf Sao V\xe0ng Vi\u1ec7t Nam c\u1ee1 l\u1edbn bay ph\u1ea5p ph\u1edbi 60fps tr\xean SV\u0110 Th\u1ed1ng Nh\u1ea5t (Q\u0110 230)\nfunction drawWavingVietnamFlag(c, x, y, w, h, poleH, t, withStar) {\n  // C\u1ed9t c\u1edd th\xe9p s\xe1ng & qu\u1ea3 c\u1ea7u v\xe0ng tr\xean \u0111\u1ec9nh\n  R(c, x - 1, y - 1, 2, poleH + 1, '#94A3B8');\n  R(c, x - 1, y - 1, 1, poleH, '#F8FAFC');\n  R(c, x - 2, y - 3, 3, 3, '#F4B93B');\n  // Th\xe2n l\xe1 c\u1edd \u0111\u1ecf u\u1ed1n l\u01b0\u1ee3n theo s\xf3ng sin 60fps\n  for (var dx = 0; dx < w; dx++) {\n    var phase = t * 6.5 - dx * 0.28;\n    var wave = Math.sin(phase);\n    var amp = (dx / w) * 2.4;\n    var dy = Math.round(wave * amp);\n    var col = wave > 0.45 ? '#EF4444' : (wave < -0.45 ? '#B91C1C' : '#DA251D');\n    R(c, x + 1 + dx, y + dy, 1, h, col);\n    // Vi\u1ec1n m\u1ea3nh s\u1eafc n\xe9t tr\xean/d\u01b0\u1edbi l\xe1 c\u1edd\n    R(c, x + 1 + dx, y + dy, 1, 1, '#991B1B');\n  }\n  if (withStar) {\n    // Ng\xf4i sao v\xe0ng 5 c\xe1nh s\u1eafc n\xe9t gi\u1eefa l\xe1 c\u1edd, l\u01b0\u1ee3n theo \u0111\xfang s\xf3ng t\u1ea1i t\xe2m l\xe1 c\u1edd\n    var cx = x + 1 + Math.floor(w / 2);\n    var midWave = Math.sin(t * 6.5 - (w / 2) * 0.28);\n    var cy = y + Math.floor(h / 2) + Math.round(midWave * 1.2);\n    if (w >= 20) {\n      // Ng\xf4i sao 5 c\xe1nh c\u1ee1 l\u1edbn (9\xd79px) s\u1eafc b\xe9n\n      c.save();\n      c.fillStyle = '#FFFF00';\n      c.beginPath();\n      for (var spi = 0; spi < 10; spi++) {\n        var r = spi % 2 === 0 ? 4.8 : 2.0;\n        var ang = -Math.PI / 2 + (spi * Math.PI) / 5;\n        var sx = Math.round(cx + Math.cos(ang) * r);\n        var sy = Math.round(cy + Math.sin(ang) * r);\n        if (spi === 0) c.moveTo(sx, sy); else c.lineTo(sx, sy);\n      }\n      c.closePath();\n      c.fill();\n      // C\u1ee7ng c\u1ed1 t\xe2m sao r\xf5 n\xe9t t\u1eebng pixel\n      R(c, cx - 1, cy - 1, 3, 3, '#FFFF00');\n      R(c, cx, cy - 4, 1, 2, '#FFFF00');\n      c.restore();\n    } else {\n      // Ng\xf4i sao nh\u1ecf cho c\u1edd ph\u1ee5 2 b\xean c\xe1nh\n      R(c, cx, cy - 2, 1, 5, '#FFFF00');\n      R(c, cx - 2, cy, 5, 1, '#FFFF00');\n      R(c, cx - 1, cy - 1, 3, 3, '#FFFF00');\n    }\n  }\n}\n\nfunction drawLeftAccidentLiveFx(c, t, isDark) {\n  // \u0110\xe8n hazard 4 g\xf3c nh\u1ea5p nh\xe1y lu\xe2n phi\xean tr\xean 2 xe tai n\u1ea1n nh\u1eb9 b\xean tr\xe1i (x: 6..42)\n  var blink = Math.floor(t * 4.5) % 2 === 0;\n  if (blink) {\n    R(c, 7, 115, 2, 2, '#F59E0B'); R(c, 34, 115, 2, 2, '#F59E0B');\n    R(c, 28, 128, 2, 2, '#F59E0B'); R(c, 38, 128, 2, 2, '#F59E0B');\n    c.save();\n    c.globalAlpha = isDark ? 0.42 : 0.25;\n    E(c, 34, 117, 6, 4, '#FACC15');\n    E(c, 37, 128, 5, 4, '#FACC15');\n    c.restore();\n  }\n  // L\xe0n kh\xf3i t\u1ea3n nhi\u1ec7t tr\u1eafng x\xe1m b\u1ed1c nh\u1eb9 t\u1eeb n\u1eafp capo xe va ch\u1ea1m\n  for (var si = 0; si < 3; si++) {\n    var sp = (t * 0.8 + si * 0.33) % 1;\n    c.save();\n    c.globalAlpha = (1 - sp) * 0.48;\n    R(c, 32 + Math.round(Math.sin(t * 2.2 + si) * 2), Math.round(115 - sp * 14), 3, 2, '#E2E8F0');\n    c.restore();\n  }\n  // CSGT #2 \u0111i\u1ec1u ti\u1ebft quay \u0111\u1ea7u t\u1ea1i n\xfat ph\xe2n lu\u1ed3ng b\xean tr\xe1i (x: 54, y: 95)\n  drawTrafficPolice(c, 54, 95, t + 0.9);\n}\n\nfunction drawRiverArtProductionFx(c, t, pal) {\n  var isDark = pal.mode !== 'day';\n  // 1. S\u01b0\u01a1ng m\xf9 kh\xed quy\u1ec3n & H\xf2a s\u1eafc chuy\u1ec3n v\xf9ng Ph\u1ed1 <-> B\u1edd s\xf4ng (x: 800..1360)\n  c.save();\n  c.globalAlpha = isDark ? 0.14 : 0.11;\n  R(c, 810, 44, 548, 14, pal.mode === 'night' ? '#38BDF8' : (pal.mode === 'sunset' ? '#FDBA74' : '#E0F2FE'));\n  c.restore();\n\n  // 2. B\xf3ng \u0111\u1ed5 g\u1ea7m C\u1ea7u Ba Son & 4 tr\u1ee5 C\u1ea7u \u0110i B\u1ed9 l\xean m\u1eb7t s\xf4ng (clip g\u1ecdn \u0111\xfang l\xf2ng s\xf4ng x >= 890, 0% tr\xe0n l\xean Ch\xf9a & v\u1ec9a h\xe8)\n  c.save();\n  c.beginPath(); c.rect(890, 56, 378, 108); c.clip();\n  c.globalAlpha = isDark ? 0.28 : 0.20;\n  R(c, 892, 138, 376, 8, '#0F172A');\n  var pPiers = [948, 1028, 1130, 1210];\n  for (var pi = 0; pi < pPiers.length; pi++) {\n    R(c, pPiers[pi] + 1, 84, 6, 8, '#0F172A');\n    // G\u1ee3n s\xf3ng v\xf2ng tr\xf2n quanh ch\xe2n tr\u1ee5 c\u1ea7u\n    var rw = ((t * 1.4 + pi * 0.25) % 1);\n    c.save();\n    c.globalAlpha = (1 - rw) * 0.42;\n    R(c, pPiers[pi] - Math.round(rw * 4), 85 + Math.round(rw), 6 + Math.round(rw * 8), 1, pal.waterGlint);\n    c.restore();\n  }\n\n  // 3. Ph\u1ea3n chi\u1ebfu th\xe1p C\u1ea7u Ba Son & d\xe3y \u0111\xe8n s\xf4ng rung theo s\xf3ng n\u01b0\u1edbc\n  c.globalAlpha = isDark ? 0.34 : 0.22;\n  for (var ry = 80; ry < 158; ry += 3) {\n    var waveShift = Math.round(Math.sin(t * 2.8 + ry * 0.45) * 2.2);\n    // Ph\u1ea3n chi\u1ebfu th\xe1p tr\u1ee5 C\u1ea7u Ba Son (x ~ 1084)\n    if (ry > 138) {\n      R(c, 1082 + waveShift, ry, 7, 1, isDark ? '#FFE08A' : '#E2E8F0');\n    }\n    // Ph\u1ea3n chi\u1ebfu d\xe3y \u0111\xe8n C\u1ea7u \u0110i B\u1ed9 & B\u1ebfn B\u1ea1ch \u0110\u1eb1ng d\u01b0\u1edbi s\xf4ng (y: 78..95)\n    if (ry >= 78 && ry <= 94) {\n      for (var glx = 908; glx < 1252; glx += 34) {\n        R(c, glx + waveShift, ry, 5, 1, pal.waterGlint);\n      }\n    }\n  }\n  c.restore();\n\n  // 4. \u0110\xe8n c\u1ea3nh b\xe1o ch\u1edbp v\xe0ng tr\xean \u0111\u1ec9nh c\u1ee5m bi\u1ec3n C\u1ea5m Heo b\xean ph\u1ea3i (x: 1328 & 1336) & \u0111\xe8n c\u1ed5ng Gantry (x: 871)\n  if (Math.floor(t * 3.6) % 2 === 0) {\n    R(c, 1328, 46, 2, 2, '#F59E0B');\n    R(c, 1336, 68, 2, 2, '#F59E0B');\n    c.save();\n    c.globalAlpha = isDark ? 0.38 : 0.20;\n    E(c, 1329, 47, 5, 4, '#FDE047');\n    c.restore();\n  }\n  if (isDark) {\n    c.save();\n    c.globalAlpha = 0.22;\n    E(c, 871, 82, 16, 4, '#22C55E');\n    c.restore();\n  }\n\n  // 5. L\xe1 xanh bay nh\u1eb9 \u1edf r\u1eb7ng c\xe2y Th\u1ee7 Thi\xeam (x: 1272..1355)\n  for (var lf = 0; lf < 3; lf++) {\n    var lt = (t * 0.35 + lf * 0.34) % 1;\n    var lx2 = 1280 + lf * 28 + Math.round(Math.sin(t * 2 + lf) * 5);\n    var ly2 = Math.round(54 + lt * 22);\n    R(c, lx2, ly2, 2, 1, '#86EFAC');\n  }\n}\n\nfunction drawSaigonLiveTrafficAndRiver(c, t, pal, vehicles, boats, pedestrians, pigState, drawPigFn) {\n  var isDark = pal.mode !== 'day';\n\n  // 1. Kh\xf3i n\u1ed3i Ph\u1edf b\u1ed1c l\xean (x: 74, y: 55) & Kh\xf3i h\u01b0\u01a1ng Ch\xf9a c\u1ed5 k\xednh (x: 770, y: 57)\n  for (var si = 0; si < 3; si++) {\n    var st = (t * 0.9 + si * 0.33) % 1;\n    c.save();\n    c.globalAlpha = (1 - st) * 0.55;\n    R(c, 73 + Math.round(Math.sin(t * 2.5 + si) * 2), Math.round(55 - st * 14), 3, 2, '#FFFDF7');\n    R(c, 769 + Math.round(Math.sin(t * 2.0 + si * 1.3) * 2), Math.round(57 - st * 16), 2, 2, '#F1F5F9');\n    c.restore();\n  }\n\n  // 2. C\u1edd \u0111\u1ecf sao v\xe0ng Vi\u1ec7t Nam C\u1ee0 L\u1edaN bay ph\u1ea5p ph\u1edbi \u0111\u1ea7y t\u1ef1 h\xe0o tr\xean SV\u0110 Th\u1ed1ng Nh\u1ea5t (Q\u0110 230)\n  drawWavingVietnamFlag(c, 608, 3, 26, 17, 25, t, true);\n  drawWavingVietnamFlag(c, 558, 12, 12, 8, 16, t + 0.8, true);\n  drawWavingVietnamFlag(c, 658, 12, 12, 8, 16, t + 1.5, true);\n\n  // 3. Qu\u1ea7ng \u0111\xe8n pha SV\u0110 Th\u1ed1ng Nh\u1ea5t l\u1ea5p l\xe1nh\n  if (isDark) {\n    c.save();\n    c.globalAlpha = 0.22 + Math.sin(t * 2) * 0.04;\n    var fls = [545, 577, 647, 679];\n    for (var fli = 0; fli < fls.length; fli++) {\n      E(c, fls[fli], 12, 10, 7, '#FFF9C4');\n    }\n    c.restore();\n  }\n\n  // 4. Hi\u1ec7u \u1ee9ng Art Production m\u1eb7t s\xf4ng, s\u01b0\u01a1ng m\xf9 h\xf2a s\u1eafc & s\xf3ng n\u01b0\u1edbc + ng\u01b0\u1eddi \u0111i b\u1ed9 tr\xean C\u1ea7u \u0110i B\u1ed9\n  drawRiverArtProductionFx(c, t, pal);\n  c.save();\n  c.beginPath(); c.rect(760, 56, 508, 108); c.clip();\n  for (var wi = 0; wi < 20; wi++) {\n    var wx = 896 + ((wi * 43 + Math.floor(t * 9 * (wi % 2 ? 1 : -1))) % 364 + 364) % 364;\n    var wy = 78 + (wi * 13) % 82;\n    R(c, wx, wy, 8, 1, pal.waterGlint);\n  }\n  c.restore();\n  if (pedestrians && pedestrians.length) {\n    drawBridgePedestrians(c, pedestrians, t);\n  }\n\n  // 5. N\u1ebfu Heo \u0111ang \u0111i b\u1ed9 \u1edf t\u1ea7ng tr\xean (v\u1ec9a h\xe8 / C\u1ea7u \u0110i B\u1ed9 / C\xf4ng vi\xean Th\u1ee7 Thi\xeam, y < 94) -> v\u1ebd tr\u01b0\u1edbc c\xe1c l\xe0n xe\n  var pigY = pigState ? pigState.y : 80;\n  if (drawPigFn && pigY < 94) drawPigFn();\n\n  // 6. Hi\u1ec7n tr\u01b0\u1eddng tai n\u1ea1n hazard + CSGT #2 b\xean tr\xe1i & L\xe0n xe tr\xean (lane === 0)\n  drawLeftAccidentLiveFx(c, t, isDark);\n  for (var vi = 0; vi < vehicles.length; vi++) {\n    if (vehicles[vi].lane === 0) drawVehicle(c, vehicles[vi], t, isDark);\n  }\n  // N\u1ebfu Heo \u0111ang l\xe1i xe m\xe1y \u1edf l\xe0n tr\xean (94 <= y < 126)\n  if (drawPigFn && pigY >= 94 && pigY < 126) drawPigFn();\n\n  // 7. CSGT \xe1o v\xe0ng 12\xd722 \u0111\u1ee9ng b\u1ee5c gi\u1eefa giao l\u1ed9 (x: 468, y: 130)\n  drawTrafficPolice(c, 468, 130, t);\n\n  // 8. L\xe0n xe d\u01b0\u1edbi (\u0110\u1ea1i l\u1ed9 + C\u1ea7u Ba Son + Th\u1ee7 Thi\xeam, lane === 1)\n  for (var vj = 0; vj < vehicles.length; vj++) {\n    if (vehicles[vj].lane === 1) drawVehicle(c, vehicles[vj], t, isDark);\n  }\n  // N\u1ebfu Heo \u0111ang l\xe1i xe m\xe1y \u1edf l\xe0n d\u01b0\u1edbi (y >= 126)\n  if (drawPigFn && pigY >= 126) drawPigFn();\n\n  // 9. 3 T\xe0u thuy\u1ec1n l\u1edbn r\u1ebd s\xf3ng ch\u1ea1y d\u01b0\u1edbi g\u1ea7m C\u1ea7u Ba Son tr\xean S\xf4ng S\xe0i G\xf2n (x: 840..1264, y: 136..164)\n  c.save();\n  c.beginPath(); c.rect(840, 136, 426, 28); c.clip();\n  for (var bi = 0; bi < boats.length; bi++) {\n    drawRiverBoat(c, boats[bi], t, isDark);\n  }\n  // Ph\u1ee7 b\xf3ng r\xe2m g\u1ea7m C\u1ea7u Ba Son l\xean n\xf3c t\xe0u l\xfac \u0111i qua g\u1ea7m (y: 136..143)\n  c.globalAlpha = 0.24;\n  R(c, 892, 137, 376, 5, '#0F172A');\n  c.restore();\n}\n"}},826,[]);
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildSaigonPanoramaArtScript=function(){return"\nfunction fbTimePalette(h) {\n  if (h >= 6 && h < 16) {\n    return {\n      mode: 'day',\n      sky: ['#69B1F6','#85C2FA','#A2D3FD','#BEE2FF','#D8EEFF','#EAF5FF'],\n      cloud: '#FFFDF8', cloudSh: '#C8DEF2',\n      skylineFar: '#8BB2D6', skylineMid: '#6E95BC',\n      waterTop: '#3B95C9', waterMid: '#2D7FB3', waterBot: '#1F6494',\n      waterGlint: '#BEE9FF',\n      nightGlow: 0, warmGlow: 0.14\n    };\n  }\n  if (h >= 16 && h < 19) {\n    return {\n      mode: 'sunset',\n      sky: ['#5C4B99','#8C5E9C','#C7778E','#EE9C7C','#F8BD82','#FCE0A4'],\n      cloud: '#FFE8C8', cloudSh: '#D98E8E',\n      skylineFar: '#6C5986', skylineMid: '#4F4269',\n      waterTop: '#6A6596', waterMid: '#554E7F', waterBot: '#39335C',\n      waterGlint: '#FFD39A',\n      nightGlow: 0.6, warmGlow: 0.65\n    };\n  }\n  return {\n    mode: 'night',\n    sky: ['#131730','#1A2044','#252C5A','#313970','#3E4682','#4D5490'],\n    cloud: '#3B4478', cloudSh: '#22284F',\n    skylineFar: '#1E2547', skylineMid: '#151B36',\n    waterTop: '#162547', waterMid: '#111D3A', waterBot: '#0B1328',\n    waterGlint: '#F4C668',\n    nightGlow: 1.0, warmGlow: 0.95\n  };\n}\n\nfunction fbDrawLine(c, x0, y0, x1, y1, col) {\n  x0 = x0 | 0; y0 = y0 | 0; x1 = x1 | 0; y1 = y1 | 0;\n  var dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);\n  var sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;\n  var err = dx - dy;\n  c.fillStyle = col;\n  while (true) {\n    c.fillRect(x0, y0, 1, 1);\n    if (x0 === x1 && y0 === y1) break;\n    var e2 = 2 * err;\n    if (e2 > -dy) { err -= dy; x0 += sx; }\n    if (e2 < dx) { err += dx; y0 += sy; }\n  }\n}\n\n/* ==================== 1. SKYLINE N\u1ec0N XA (BITEXCO + LANDMARK 81) ==================== */\nfunction drawFarSkyline(c, pal, W) {\n  var farC = pal.skylineFar;\n  var midC = pal.skylineMid;\n  var winC = pal.mode === 'night' ? '#FFE18A' : (pal.mode === 'sunset' ? '#FFD699' : '#DDF0FF');\n  var winA = pal.mode === 'night' ? 0.78 : (pal.mode === 'sunset' ? 0.55 : 0.42);\n\n  // D\xe3y cao \u1ed1c xa m\u1edd t\u1ea1o chi\u1ec1u s\xe2u d\u1ecdc to\xe0n tuy\u1ebfn\n  var farBlocks = [\n    [18, 28, 16], [42, 22, 14], [74, 30, 18], [116, 20, 16], [148, 26, 18],\n    [184, 18, 16], [286, 22, 20], [312, 28, 16], [362, 24, 18], [410, 20, 16],\n    [468, 18, 22], [500, 24, 18], [552, 22, 20], [608, 18, 22], [652, 26, 18],\n    [714, 22, 20], [746, 26, 16], [834, 20, 22], [866, 26, 18], [912, 22, 20],\n    [958, 28, 18], [1004, 24, 20], [1096, 26, 18], [1124, 22, 22],\n    [1174, 24, 20], [1214, 18, 22], [1262, 20, 24], [1302, 16, 20], [1330, 24, 22]\n  ];\n  for (var i = 0; i < farBlocks.length; i++) {\n    var b = farBlocks[i];\n    R(c, b[0], b[1], b[2], 66 - b[1], farC);\n    R(c, b[0], b[1], b[2], 1, midC);\n    if (pal.mode !== 'day') {\n      c.save();\n      c.globalAlpha = winA * 0.55;\n      for (var wy = b[1] + 3; wy < 56; wy += 4) {\n        for (var wx = b[0] + 2; wx < b[0] + b[2] - 2; wx += 3) {\n          if (((wx * 7 + wy * 13) % 5) !== 0) R(c, wx, wy, 1, 2, winC);\n        }\n      }\n      c.restore();\n    }\n  }\n\n  // ---- SKYLINE B\u1edc \u0110\xd4NG TH\u1ee6 THI\xcaM HI\u1ec6N \u0110\u1ea0I (x: 1272..1358) ----\n  var ttTowers = [\n    { x: 1274, top: 20, w: 14, glass: true },\n    { x: 1292, top: 12, w: 16, glass: true, spire: true },\n    { x: 1312, top: 24, w: 15, glass: false },\n    { x: 1332, top: 16, w: 18, glass: true, spire: true }\n  ];\n  var ttBody = pal.mode === 'night' ? '#1E2E52' : (pal.mode === 'sunset' ? '#5A4A78' : '#658FB8');\n  var ttHi = pal.mode === 'night' ? '#36528A' : (pal.mode === 'sunset' ? '#8570A8' : '#94BEE6');\n  for (var tti = 0; tti < ttTowers.length; tti++) {\n    var tw = ttTowers[tti];\n    R(c, tw.x, tw.top, tw.w, 66 - tw.top, ttBody);\n    R(c, tw.x, tw.top, 3, 66 - tw.top, ttHi);\n    R(c, tw.x, tw.top, tw.w, 1, ttHi);\n    if (tw.spire) {\n      R(c, tw.x + Math.floor(tw.w / 2), tw.top - 5, 1, 5, ttHi);\n      R(c, tw.x + Math.floor(tw.w / 2), tw.top - 6, 1, 1, '#E0452B');\n    }\n    if (tw.glass) {\n      c.save();\n      c.globalAlpha = winA * 0.72;\n      for (var twy = tw.top + 3; twy < 60; twy += 3) {\n        R(c, tw.x + 4, twy, tw.w - 6, 1, winC);\n      }\n      c.restore();\n    }\n  }\n\n  // ---- BITEXCO FINANCIAL TOWER (N\u1ec1n xa x = 242..266, v\u01b0\u01a1n cao l\xean tr\u1eddi) ----\n  var bx = 246;\n  var bitBody = pal.mode === 'night' ? '#24345C' : (pal.mode === 'sunset' ? '#584B78' : '#5E88B4');\n  var bitHi = pal.mode === 'night' ? '#3B568E' : (pal.mode === 'sunset' ? '#7E6BA0' : '#89B5DF');\n  var bitDk = pal.mode === 'night' ? '#172240' : '#3C5878';\n  // Th\xe2n th\xe1p thu\xf4n h\xecnh b\xfap sen\n  for (var ty = 6; ty < 64; ty++) {\n    var tNorm = (ty - 6) / 58;\n    var wT = Math.round(7 + tNorm * 10);\n    var xT = bx + Math.round((17 - wT) * 0.45);\n    R(c, xT, ty, wT, 1, bitBody);\n    R(c, xT + 1, ty, Math.max(1, Math.floor(wT * 0.35)), 1, bitHi);\n    R(c, xT + wT - 2, ty, 2, 1, bitDk);\n  }\n  // \u0110\u1ec9nh v\xe1t ch\xe9o Bitexco\n  R(c, bx + 4, 4, 4, 2, bitHi);\n  R(c, bx + 5, 2, 1, 2, '#E0452B'); // \u0110\xe8n h\xe0ng kh\xf4ng \u0111\u1ec9nh th\xe1p\n  // S\xe2n \u0111\xe1p tr\u1ef1c th\u0103ng (Helipad) v\u01b0\u01a1n ngang \u0111\u1eb7c tr\u01b0ng\n  R(c, bx + 12, 18, 12, 2, '#D7E5F5');\n  R(c, bx + 11, 20, 11, 2, bitDk);\n  R(c, bx + 15, 17, 6, 1, '#FFE18A');\n  // C\u1eeda k\xednh s\u1ecdc ngang Bitexco\n  c.save();\n  c.globalAlpha = winA;\n  for (var by = 10; by < 56; by += 3) {\n    R(c, bx + 4, by, 7, 1, winC);\n  }\n  c.restore();\n\n  // ---- LANDMARK 81 (N\u1ec1n xa x = 776..816, th\xe1p b\xf3 tre cao nh\u1ea5t S\xe0i G\xf2n) ----\n  var lx = 784;\n  var lmBody = pal.mode === 'night' ? '#223359' : (pal.mode === 'sunset' ? '#5B4C7C' : '#5D89B8');\n  var lmHi = pal.mode === 'night' ? '#496DAA' : (pal.mode === 'sunset' ? '#927AB8' : '#96C2EB');\n  var lmDk = pal.mode === 'night' ? '#15203C' : '#3A587A';\n  // C\xe1c kh\u1ed1i b\xf3 tre gi\u1eadt c\u1ea5p t\u1eeb th\u1ea5p t\u1edbi cao\n  var tiers = [\n    { dx: 0, w: 4, top: 34 },\n    { dx: 3, w: 5, top: 24 },\n    { dx: 7, w: 5, top: 14 },\n    { dx: 11, w: 5, top: 6 },\n    { dx: 15, w: 4, top: 15 },\n    { dx: 18, w: 4, top: 26 },\n    { dx: 21, w: 4, top: 36 }\n  ];\n  for (var ti = 0; ti < tiers.length; ti++) {\n    var tr = tiers[ti];\n    R(c, lx + tr.dx, tr.top, tr.w, 64 - tr.top, lmBody);\n    R(c, lx + tr.dx, tr.top, 2, 64 - tr.top, lmHi);\n    R(c, lx + tr.dx + tr.w - 1, tr.top, 1, 64 - tr.top, lmDk);\n    R(c, lx + tr.dx, tr.top, tr.w, 1, '#EAF4FF');\n  }\n  // \u0102ng-ten \u0111\u1ec9nh Landmark 81\n  R(c, lx + 13, 1, 1, 5, '#FFF6DA');\n  // \u0110\xe8n k\xednh LED Landmark 81\n  c.save();\n  c.globalAlpha = winA;\n  for (var ly = 9; ly < 56; ly += 3) {\n    var spanL = ly < 16 ? 4 : (ly < 26 ? 12 : 18);\n    var startL = ly < 16 ? 11 : (ly < 26 ? 7 : 4);\n    for (var lxi = startL; lxi < startL + spanL; lxi += 3) {\n      R(c, lx + lxi, ly, 2, 1, winC);\n    }\n  }\n  c.restore();\n}\n\n/* ==================== 2. 7 C\xd4NG TR\xccNH M\u1eb6T TI\u1ec0N (x: 0..856) ==================== */\nfunction drawSaigonLandmarks(c, pal) {\n  var isDark = pal.mode !== 'day';\n\n  // ---- 1. QU\xc1N PH\u1ede C\u1ed4 TRUY\u1ec0N (x: 8..96, y: 24..68) ----\n  R(c, 10, 26, 82, 42, '#F2DBAE'); // T\u01b0\u1eddng v\xe0ng ph\u1ed1 c\u1ed5\n  R(c, 10, 26, 82, 2, '#2B2118');\n  R(c, 10, 26, 2, 42, '#2B2118');\n  R(c, 90, 26, 2, 42, '#2B2118');\n  // M\xe1i ng\xf3i \u0111\u1ecf \xe2m d\u01b0\u01a1ng\n  R(c, 7, 20, 88, 7, '#B8422A');\n  R(c, 9, 18, 84, 3, '#D65A3E');\n  R(c, 7, 26, 88, 2, '#2B2118');\n  for (var rx = 11; rx < 91; rx += 5) R(c, rx, 20, 1, 6, '#8F2E1C');\n  // C\u1eeda s\u1ed5 t\u1ea7ng 2 ch\u1edbp g\u1ed7 xanh\n  R(c, 22, 30, 16, 12, '#2B2118'); R(c, 23, 31, 14, 10, '#3C7A52');\n  R(c, 29, 31, 2, 10, '#2B2118');\n  R(c, 58, 30, 16, 12, '#2B2118'); R(c, 59, 31, 14, 10, '#3C7A52');\n  R(c, 65, 31, 2, 10, '#2B2118');\n  // Bi\u1ec3n hi\u1ec7u \u0111\u1ecf ch\u1eef v\xe0ng \"PHO\"\n  R(c, 18, 43, 66, 9, '#2B2118');\n  R(c, 19, 44, 64, 7, '#C92A22');\n  R(c, 20, 45, 62, 1, '#F4B93B');\n  // Ch\u1eef pixel P H O\n  R(c, 37, 46, 2, 4, '#FFE57F'); R(c, 39, 46, 2, 2, '#FFE57F');\n  R(c, 43, 46, 1, 4, '#FFE57F'); R(c, 46, 46, 1, 4, '#FFE57F'); R(c, 44, 48, 2, 1, '#FFE57F');\n  R(c, 49, 46, 4, 4, '#FFE57F'); R(c, 50, 47, 2, 2, '#C92A22');\n  R(c, 50, 45, 2, 1, '#FFE57F');\n  // C\u1eeda v\xe0o qu\xe1n \u1ea5m s\xe1ng + T\u1ee7 k\xednh th\u1ecbt b\xf2 + N\u1ed3i ph\u1edf inox\n  R(c, 15, 53, 72, 15, isDark ? '#543522' : '#4A3123');\n  R(c, 17, 55, 26, 13, isDark ? '#F5C469' : '#D9B98A'); // \xc1nh \u0111\xe8n trong qu\xe1n\n  // T\u1ee7 k\xednh ph\u1edf\n  R(c, 46, 54, 18, 14, '#2B2118');\n  R(c, 47, 55, 16, 12, '#CBEBF7');\n  R(c, 49, 57, 4, 5, '#B84A39'); // Th\u1ecbt b\xf2 treo\n  R(c, 55, 58, 5, 4, '#54A34A'); // H\xe0nh rau\n  // N\u1ed3i n\u01b0\u1edbc d\xf9ng inox l\u1edbn b\u1ed1c kh\xf3i\n  R(c, 68, 57, 13, 11, '#2B2118');\n  R(c, 69, 58, 11, 9, '#B8C4CE');\n  R(c, 70, 58, 3, 8, '#EAF2F8');\n  R(c, 69, 57, 11, 2, '#6C7A86');\n  // B\xe0n gh\u1ebf nh\u1ef1a v\u1ec9a h\xe8 tr\u01b0\u1edbc qu\xe1n ph\u1edf\n  R(c, 16, 65, 12, 4, '#C8D4DC'); R(c, 18, 69, 1, 3, '#2B2118'); R(c, 25, 69, 1, 3, '#2B2118');\n  R(c, 13, 67, 3, 4, '#2563EB'); R(c, 29, 67, 3, 4, '#E0452B');\n\n  // ---- 2. TI\u1ec6M C\xc0 PH\xca S\xc0I G\xd2N (x: 106..204, y: 20..68) \u2014 C\u1ed5ng v\xe0o Cafe Q\u0110 218 ----\n  R(c, 108, 22, 92, 46, '#F7E7C6');\n  R(c, 108, 22, 92, 2, '#2B2118');\n  R(c, 108, 22, 2, 46, '#2B2118');\n  R(c, 198, 22, 2, 46, '#2B2118');\n  // M\xe1i ng\xf3i n\xe2u s\u1eabm & c\u1eeda s\u1ed5 v\xf2m t\u1ea7ng 2\n  R(c, 105, 18, 98, 5, '#6B4226');\n  R(c, 105, 22, 98, 2, '#2B2118');\n  for (var cx = 116; cx <= 180; cx += 24) {\n    R(c, cx, 27, 14, 11, '#2B2118');\n    R(c, cx + 1, 28, 12, 9, isDark ? '#F5C469' : '#6F98B8');\n    R(c, cx + 6, 28, 2, 9, '#5C3A22');\n  }\n  // B\u1ea3ng hi\u1ec7u g\u1ed7 \"CAFE\"\n  R(c, 124, 40, 60, 8, '#2B2118');\n  R(c, 125, 41, 58, 6, '#3B2618');\n  // Ch\u1eef CAFE s\xe1ng v\xe0ng\n  R(c, 140, 42, 3, 4, '#FFE08A'); R(c, 141, 43, 2, 2, '#3B2618');\n  R(c, 145, 42, 3, 4, '#FFE08A'); R(c, 146, 43, 1, 1, '#3B2618'); R(c, 146, 45, 1, 1, '#3B2618');\n  R(c, 150, 42, 3, 4, '#FFE08A'); R(c, 151, 43, 2, 1, '#3B2618'); R(c, 151, 45, 2, 1, '#3B2618');\n  R(c, 155, 42, 3, 4, '#FFE08A'); R(c, 156, 43, 2, 1, '#3B2618'); R(c, 156, 45, 2, 1, '#3B2118');\n  // M\xe1i hi\xean s\u1ecdc \u0111\u1ecf - kem\n  for (var ax = 109; ax < 199; ax += 6) {\n    R(c, ax, 48, 3, 6, '#D94330');\n    R(c, ax + 3, 48, 3, 6, '#FFF6E5');\n  }\n  R(c, 108, 54, 92, 1, '#2B2118');\n  // C\u1eeda k\xednh \u1ea5m & c\u1eeda ra v\xe0o\n  R(c, 114, 55, 28, 13, '#2B2118'); R(c, 115, 56, 26, 12, isDark ? '#F5C469' : '#A9C8D9');\n  R(c, 146, 55, 18, 13, '#2B2118'); R(c, 147, 56, 16, 12, '#6E452A'); // C\u1eeda g\u1ed7 v\xe0o qu\xe1n\n  R(c, 150, 58, 10, 7, isDark ? '#FFE291' : '#C9E1EE');\n  R(c, 168, 55, 26, 13, '#2B2118'); R(c, 169, 56, 24, 12, isDark ? '#F5C469' : '#A9C8D9');\n  // Ch\u1eadu c\xe2y & b\u1ea3ng ph\u1ea5n tr\u01b0\u1edbc ti\u1ec7m cafe\n  R(c, 109, 62, 5, 6, '#A65432'); R(c, 108, 58, 7, 5, '#4A8C3F');\n  R(c, 194, 62, 5, 6, '#A65432'); R(c, 193, 58, 7, 5, '#4A8C3F');\n\n  // ---- 3. C\u1eecA H\xc0NG ADIDAS ORIGINALS H\u1ed8I AN (x: 214..314, y: 12..68) \u2014 1:1 4 \u1ea2NH TH\u1ef0C T\u1ebe Q\u0110 229 & N\xc2NG C\u1ea4P H\u1ed8I H\u1eccA Q\u0110 230 ----\n  // Nh\xe0 c\u1ed5 2 t\u1ea7ng t\u01b0\u1eddng v\xe0ng ngh\u1ec7 H\u1ed9i An r\u1ef1c r\u1ee1 (#E6A825 / #F4C042)\n  R(c, 216, 14, 94, 54, '#E6A825');\n  R(c, 216, 14, 94, 3, '#4A2C1A'); // G\u1edd m\xe1i c\u1ed5 n\xe2u s\u1eabm\n  R(c, 216, 17, 94, 2, '#FFFBF1'); // Ph\xe0o ch\u1ec9 tr\u1eafng c\u1ed5 \u0111i\u1ec3n\n  // H\u1ecda ti\u1ebft di\u1ec1m hoa v\u0103n H\u1ed9i An tr\xean ph\xe0o m\xe1i\n  for (var hf = 220; hf < 306; hf += 6) {\n    R(c, hf, 17, 2, 1, '#C93424');\n    R(c, hf + 3, 18, 2, 1, '#1D5AA6');\n  }\n  R(c, 216, 14, 2, 54, '#2B2118');\n  R(c, 308, 14, 2, 54, '#2B2118');\n  // T\u1ea6NG 2: 3 V\xf2m cong vi\u1ec1n tr\u1eafng + Ban c\xf4ng con ti\u1ec7n tr\u1eafng + Ch\xf9m \u0111\xe8n l\u1ed3ng nhi\u1ec1u m\xe0u (\u1ea2nh 1 & 4)\n  var archXs = [221, 250, 279];\n  var lanCols = ['#FFFDF7', '#E0452B', '#F4B93B', '#4ADE80'];\n  for (var ai2 = 0; ai2 < 3; ai2++) {\n    var ax2 = archXs[ai2];\n    R(c, ax2, 20, 24, 18, '#3B2314');           // H\u1ed1c h\xe0nh lang t\u1ea7ng 2\n    R(c, ax2, 19, 24, 2, '#FFFBF1');            // Vi\u1ec1n v\xf2m tr\u1eafng tr\xean\n    R(c, ax2 + 2, 21, 20, 2, '#FFFBF1');        // V\xf2m cong tr\u1eafng\n    R(c, ax2, 21, 2, 17, '#F4C042');            // C\u1ed9t v\xe0ng tr\xe1i\n    R(c, ax2 + 22, 21, 2, 17, '#F4C042');       // C\u1ed9t v\xe0ng ph\u1ea3i\n    // Ban c\xf4ng con ti\u1ec7n tr\u1eafng c\u1ed5 \u0111i\u1ec3n ch\u1ea1y d\u1ecdc \u0111\xe1y v\xf2m\n    R(c, ax2, 33, 24, 5, '#FFFBF1');\n    for (var bal = ax2 + 2; bal < ax2 + 22; bal += 4) R(c, bal, 34, 2, 3, '#8F6E42');\n    // Ch\xf9m \u0111\xe8n l\u1ed3ng l\u1ee5a H\u1ed9i An nhi\u1ec1u m\xe0u c\xf3 tua rua treo d\u01b0\u1edbi 3 v\xf2m (\u1ea2nh 1 & 4)\n    R(c, ax2 + 5, 24, 4, 4, lanCols[(ai2 * 2) % 4]);\n    R(c, ax2 + 6, 28, 1, 2, '#E0452B');\n    R(c, ax2 + 11, 24, 5, 5, lanCols[(ai2 * 2 + 1) % 4]);\n    R(c, ax2 + 13, 29, 1, 2, '#F4B93B');\n    R(c, ax2 + 18, 23, 3, 4, lanCols[(ai2 + 2) % 4]);\n    if (isDark) {\n      c.save(); c.globalAlpha = 0.3;\n      E(c, ax2 + 12, 27, 9, 6, '#FFE08A');\n      c.restore();\n    }\n  }\n  // M\xe1i ng\xf3i \xe2m d\u01b0\u01a1ng H\u1ed9i An nh\xf4 ra gi\u1eefa T\u1ea7ng 1 & T\u1ea7ng 2 (y: 38..43)\n  R(c, 214, 38, 98, 4, '#57463B');\n  R(c, 214, 42, 98, 1, '#2B2118');\n  for (var ng = 216; ng < 310; ng += 4) R(c, ng, 39, 2, 3, '#A89B91'); // \u0110\u1ea7u ng\xf3i \u1ed1ng s\xe1ng\n\n  // T\u1ea6NG 1: B\u1ea3ng hi\u1ec7u ADIDAS \u0110en vi\u1ec1n LED tr\u1eafng SI\xcaU R\xd5 N\xc9T (3 s\u1ecdc Performance + ch\u1eef ADIDAS s\u1eafc b\xe9n \u2014 Q\u0110 230)\n  R(c, 238, 42, 50, 11, '#111318');\n  R(c, 238, 42, 50, 1, '#FFFFFF'); R(c, 238, 52, 50, 1, '#FFFFFF');\n  R(c, 238, 42, 1, 11, '#FFFFFF'); R(c, 287, 42, 1, 11, '#FFFFFF');\n  // Logo 3 S\u1ecdc b\u1eadc thang tr\u1eafng s\u1eafc n\xe9t b\xean tr\xe1i b\u1ea3ng hi\u1ec7u\n  R(c, 241, 48, 2, 3, '#FFFFFF');\n  R(c, 244, 46, 2, 5, '#FFFFFF');\n  R(c, 247, 44, 2, 7, '#FFFFFF');\n  // Ch\u1eef pixel \"ADIDAS\" r\xf5 t\u1eebng k\xfd t\u1ef1 (3\xd75px, kho\u1ea3ng c\xe1ch 1px, b\u1eaft \u0111\u1ea7u t\u1eeb x=253, y=45)\n  // A (253..256)\n  R(c, 254, 45, 2, 1, '#FFFFFF'); R(c, 253, 46, 1, 4, '#FFFFFF'); R(c, 256, 46, 1, 4, '#FFFFFF'); R(c, 254, 47, 2, 1, '#FFFFFF');\n  // D (258..261)\n  R(c, 258, 45, 1, 5, '#FFFFFF'); R(c, 259, 45, 2, 1, '#FFFFFF'); R(c, 259, 49, 2, 1, '#FFFFFF'); R(c, 261, 46, 1, 3, '#FFFFFF');\n  // I (263..265)\n  R(c, 263, 45, 3, 1, '#FFFFFF'); R(c, 264, 46, 1, 3, '#FFFFFF'); R(c, 263, 49, 3, 1, '#FFFFFF');\n  // D (267..270)\n  R(c, 267, 45, 1, 5, '#FFFFFF'); R(c, 268, 45, 2, 1, '#FFFFFF'); R(c, 268, 49, 2, 1, '#FFFFFF'); R(c, 270, 46, 1, 3, '#FFFFFF');\n  // A (272..275)\n  R(c, 273, 45, 2, 1, '#FFFFFF'); R(c, 272, 46, 1, 4, '#FFFFFF'); R(c, 275, 46, 1, 4, '#FFFFFF'); R(c, 273, 47, 2, 1, '#FFFFFF');\n  // S (277..280)\n  R(c, 278, 45, 3, 1, '#FFFFFF'); R(c, 277, 46, 1, 1, '#FFFFFF'); R(c, 278, 47, 2, 1, '#FFFFFF'); R(c, 280, 48, 1, 1, '#FFFFFF'); R(c, 277, 49, 3, 1, '#FFFFFF');\n\n  // H\u1ecda ti\u1ebft h\u1ed9i h\u1ecda g\u1ed1m s\u1ee9 H\u1ed9i An trang tr\xed 2 tr\u1ee5 t\u01b0\u1eddng v\xe0ng t\u1ea7ng 1 (Q\u0110 230)\n  R(c, 219, 45, 4, 4, '#1D5AA6'); R(c, 220, 46, 2, 2, '#FFFBF1');\n  R(c, 245, 55, 3, 10, '#C93424'); R(c, 246, 56, 1, 8, '#FFE066');\n  R(c, 275, 55, 3, 10, '#C93424'); R(c, 276, 56, 1, 8, '#FFE066');\n\n  // C\u1eeda ch\xednh s\xe1ng \u0111\xe8n v\xe0ng \u1ea5m l\u1ed9 mannequin \xe1o 3 s\u1ecdc b\xean trong + b\u1eadc tam c\u1ea5p \u0111\xe1\n  R(c, 250, 53, 24, 15, '#2B2118');\n  R(c, 252, 54, 20, 14, isDark ? '#F5C469' : '#FCE7B2');\n  // Mannequin m\u1eb7c \xe1o th\u1ec3 thao \u0111\u1ecf-tr\u1eafng 3 s\u1ecdc n\u1ed5i b\u1eadt gi\u1eefa c\u1eeda\n  R(c, 260, 56, 4, 2, '#FFFBF1');\n  R(c, 259, 58, 6, 5, '#E0452B'); R(c, 260, 59, 1, 3, '#FFFFFF'); R(c, 262, 59, 1, 3, '#FFFFFF'); R(c, 264, 59, 1, 3, '#FFFFFF');\n  R(c, 260, 63, 2, 4, '#181B22'); R(c, 262, 63, 2, 4, '#181B22');\n  // B\u1eadc tam c\u1ea5p \u0111\xe1 & th\u1ea3m g\u1ea1ch b\xf4ng H\u1ed9i An h\u1ecda ti\u1ebft ngay tr\u01b0\u1edbc c\u1eeda (y: 66..68)\n  R(c, 248, 66, 28, 2, '#CBD5E1');\n  R(c, 250, 67, 24, 1, '#94A3B8');\n\n  // C\u1eeda k\xednh + C\u1eeda l\xe1 s\xe1ch g\u1ed7 n\xe2u b\xean tr\xe1i (tr\u01b0ng b\xe0y qu\u1ea7n \xe1o & gi\xe0y)\n  R(c, 222, 50, 22, 16, '#3B2314'); R(c, 225, 52, 16, 12, isDark ? '#F5C469' : '#DCE9F2');\n  R(c, 227, 56, 4, 6, '#181B22'); R(c, 232, 56, 4, 6, '#E0452B'); R(c, 237, 56, 3, 6, '#FFFFFF');\n  // C\u1eeda k\xednh b\xean ph\u1ea3i ph\xeda sau t\u01b0\u1ee3ng Trefoil\n  R(c, 280, 50, 24, 16, '#3B2314'); R(c, 283, 52, 18, 12, isDark ? '#A5B4FC' : '#DCE9F2');\n\n  // 2 B\u1ee5i d\xe2y leo & gi\xe0n hoa gi\u1ea5y H\u1ed9i An h\u1ed3ng r\u1ef1c 2 b\xean m\u1eb7t ti\u1ec1n (Q\u0110 230)\n  R(c, 213, 44, 6, 24, '#2E7D32'); R(c, 214, 46, 3, 20, '#4CAF50');\n  R(c, 214, 46, 2, 2, '#EC4899'); R(c, 216, 51, 2, 2, '#F472B6'); R(c, 213, 56, 2, 2, '#EC4899'); R(c, 215, 61, 2, 2, '#FBCFE8');\n  R(c, 307, 44, 6, 24, '#2E7D32'); R(c, 308, 46, 3, 20, '#4CAF50');\n  R(c, 308, 47, 2, 2, '#EC4899'); R(c, 310, 52, 2, 2, '#F472B6'); R(c, 307, 58, 2, 2, '#EC4899'); R(c, 309, 62, 2, 2, '#FBCFE8');\n  // 2 \u0110\xe8n l\u1ed3ng \u0111\u1ecf treo tay s\u1eaft 2 b\xean c\u1eeda t\u1ea7ng 1\n  R(c, 245, 48, 3, 4, '#E0452B'); R(c, 246, 49, 1, 2, '#FFE066');\n  R(c, 276, 48, 3, 4, '#E0452B'); R(c, 277, 49, 1, 2, '#FFE066');\n\n  // T\u01af\u1ee2NG LOGO C\u1ece BA L\xc1 (TREFOIL) \u0110EN VI\u1ec0N LED TR\u1eaeNG KH\u1ed4NG L\u1ed2 S\u1eaeC N\xc9T G\xd3C PH\u1ea2I M\u1eb6T TI\u1ec0N (1:1 \u1ea2nh 1 & 3 \u2014 Q\u0110 230!)\n  // B\u1ec7 \u0111\xe1 \u0111en n\xe2ng t\u01b0\u1ee3ng\n  R(c, 286, 66, 12, 2, '#2B2118');\n  // C\xe1nh l\xe1 gi\u1eefa nh\u1ecdn cao (x: 289..295, y: 50..65)\n  R(c, 291, 50, 2, 2, '#FFFFFF');\n  R(c, 290, 52, 4, 2, '#FFFFFF'); R(c, 291, 52, 2, 2, '#111318');\n  R(c, 289, 54, 6, 12, '#FFFFFF'); R(c, 290, 55, 4, 10, '#111318');\n  // C\xe1nh l\xe1 tr\xe1i x\xf2e r\u1ed9ng (x: 280..289, y: 54..65)\n  R(c, 280, 54, 4, 2, '#FFFFFF');\n  R(c, 280, 56, 9, 9, '#FFFFFF'); R(c, 281, 57, 7, 7, '#111318');\n  // C\xe1nh l\xe1 ph\u1ea3i x\xf2e r\u1ed9ng (x: 295..304, y: 54..65)\n  R(c, 300, 54, 4, 2, '#FFFFFF');\n  R(c, 295, 56, 9, 9, '#FFFFFF'); R(c, 296, 57, 7, 7, '#111318');\n  // 3 D\u1ea3i s\u1ecdc LED tr\u1eafng ph\xe1t s\xe1ng s\u1eafc n\xe9t c\u1eaft ngang to\xe0n b\u1ed9 3 c\xe1nh l\xe1 Trefoil!\n  R(c, 281, 59, 22, 1, '#FFFFFF');\n  R(c, 282, 61, 20, 1, '#FFFFFF');\n  R(c, 284, 63, 16, 1, '#FFFFFF');\n\n  // ---- 4. NH\xc0 TH\u1edc \u0110\u1ee8C B\xc0 S\xc0I G\xd2N (x: 324..404, y: 6..68) \u2014 C\u1ed5ng v\xe0o Cathedral Q\u0110 219 ----\n  var ndBrick = '#B54B34', ndHi = '#CE6046', ndDk = '#873321', ndCream = '#EFE2C8';\n  // Hai th\xe1p chu\xf4ng g\u1ea1ch \u0111\u1ecf c\u1ed5 k\xednh\n  var towers = [328, 376];\n  for (var nti = 0; nti < 2; nti++) {\n    var tx = towers[nti];\n    // Ch\xf3p s\u1eaft nh\u1ecdn + th\xe1nh gi\xe1\n    R(c, tx + 9, 5, 2, 4, '#F4C44E'); R(c, tx + 8, 6, 4, 1, '#F4C44E');\n    for (var sy = 9; sy < 22; sy++) {\n      var sw = Math.max(2, Math.round(((sy - 8) / 13) * 16));\n      R(c, tx + 10 - Math.floor(sw / 2), sy, sw, 1, '#4C5866');\n    }\n    R(c, tx, 22, 20, 46, ndBrick);\n    R(c, tx, 22, 2, 46, ndHi);\n    R(c, tx + 18, 22, 2, 46, ndDk);\n    R(c, tx - 1, 22, 22, 2, ndCream);\n    R(c, tx - 1, 38, 22, 2, ndCream);\n    R(c, tx - 1, 52, 22, 2, ndCream);\n    // \xd4 c\u1eeda v\xf2m th\xe1p chu\xf4ng\n    R(c, tx + 6, 26, 8, 10, '#2B2118'); R(c, tx + 7, 27, 6, 8, isDark ? '#F5C469' : '#4E2A20');\n    R(c, tx + 7, 42, 6, 8, '#2B2118'); R(c, tx + 8, 43, 4, 6, isDark ? '#F5C469' : '#4E2A20');\n  }\n  // Kh\u1ed1i th\xe2n ch\xednh gi\u1eefa & c\u1eeda s\u1ed5 hoa h\u1ed3ng\n  R(c, 348, 30, 28, 38, ndBrick);\n  R(c, 348, 30, 28, 2, ndCream);\n  // \u0110\u1ed3ng h\u1ed3 / Hoa h\u1ed3ng tr\xf2n\n  E(c, 362, 40, 5, 5, '#2B2118');\n  E(c, 362, 40, 4, 4, isDark ? '#FFE08A' : '#EFE2C8');\n  E(c, 362, 40, 2, 2, '#D9534F');\n  // V\xf2m c\u1ed5ng ch\xednh\n  R(c, 353, 52, 18, 16, '#2B2118');\n  R(c, 355, 54, 14, 14, isDark ? '#F2B857' : '#4A2C1D');\n  R(c, 358, 58, 8, 10, '#2B1B12');\n\n  // ---- 5. CH\u1ee2 B\u1ebeN TH\xc0NH \u2014 C\u1eecA NAM (x: 414..526, y: 12..68) \u2014 C\u1ed5ng v\xe0o Market Q\u0110 217 ----\n  // Hai c\xe1nh m\xe1i ng\xf3i \u0111\u1ecf\n  R(c, 416, 36, 108, 32, '#F2DFC0');\n  R(c, 414, 30, 112, 7, '#C4452C');\n  R(c, 416, 28, 108, 3, '#DE5D40');\n  R(c, 414, 36, 112, 2, '#2B2118');\n  R(c, 416, 36, 2, 32, '#2B2118');\n  R(c, 522, 36, 2, 32, '#2B2118');\n  // Th\xe1p \u0111\u1ed3ng h\u1ed3 trung t\xe2m\n  R(c, 452, 16, 36, 52, '#F7E7CA');\n  R(c, 452, 16, 2, 52, '#2B2118'); R(c, 486, 16, 2, 52, '#2B2118');\n  R(c, 449, 13, 42, 5, '#C4452C');\n  R(c, 455, 9, 30, 4, '#DE5D40');\n  R(c, 464, 6, 12, 3, '#C4452C');\n  // M\u1eb7t \u0111\u1ed3ng h\u1ed3 tr\xf2n C\u1eeda Nam\n  E(c, 470, 26, 7, 7, '#2B2118');\n  E(c, 470, 26, 6, 6, '#FFFDF5');\n  R(c, 470, 22, 1, 4, '#2B2118'); R(c, 470, 26, 4, 1, '#C4452C');\n  // B\u1ea3ng ch\u1eef xanh \"CH\u1ee2 B\u1ebeN TH\xc0NH\"\n  R(c, 454, 36, 32, 6, '#1E5B3A');\n  R(c, 456, 38, 28, 2, '#FFF9E6');\n  // 3 C\u1eeda v\xf2m ch\u1ee3 s\xe2u h\xfat\n  var arches = [424, 458, 496];\n  for (var ai = 0; ai < 3; ai++) {\n    var axx = arches[ai];\n    var aw = ai === 1 ? 24 : 18;\n    var ay = ai === 1 ? 45 : 48;\n    R(c, axx, ay, aw, 68 - ay, '#2B2118');\n    R(c, axx + 2, ay + 2, aw - 4, 66 - ay, isDark ? '#E8A94E' : '#573624');\n    R(c, axx + 4, ay + 5, aw - 8, 63 - ay, '#2B1B12');\n  }\n  // 2 Ch\u1eadu bonsai tr\u01b0\u1edbc c\u1ed5ng\n  R(c, 448, 62, 6, 6, '#B55B34'); E(c, 451, 59, 4, 3, '#3D8C40');\n  R(c, 486, 62, 6, 6, '#B55B34'); E(c, 489, 59, 4, 3, '#3D8C40');\n\n  // ---- 6. PH\u1ed0 C\u1ed4 H\u1ed8I AN \u2014 S\xc2N \u0110\xc8N L\u1ed2NG & C\u1ed4NG G\u1ed6 C\u1ed4 (x: 536..686, y: 10..68) \u2014 Q\u0110 322 ----\n  // D\xe3y nh\xe0 c\u1ed5 t\u01b0\u1eddng v\xe0ng m\xf9 t\u1ea1t 2 b\xean & m\xe1i ng\xf3i \xe2m d\u01b0\u01a1ng r\xeau phong\n  R(c, 538, 30, 146, 38, '#F4C842'); // T\u01b0\u1eddng v\xe0ng H\u1ed9i An \u1ea5m \xe1p\n  R(c, 538, 30, 2, 38, '#2B2118'); R(c, 682, 30, 2, 38, '#2B2118');\n  R(c, 540, 32, 142, 3, '#E5B230'); // B\xf3ng h\u1eaft d\u01b0\u1edbi m\xe1i\n  // M\xe1i ng\xf3i \xe2m d\u01b0\u01a1ng \u0111\u1ea5t nung r\xeau phong 2 t\u1ea7ng\n  R(c, 535, 22, 152, 9, '#8F3D28');\n  R(c, 535, 22, 152, 2, '#B35237');\n  R(c, 535, 30, 152, 2, '#2B2118');\n  for (var htx = 539; htx < 682; htx += 6) {\n    R(c, htx, 23, 2, 7, '#6D2C1D'); // R\xe3nh ng\xf3i \xe2m d\u01b0\u01a1ng\n    if (htx % 12 === 3) R(c, htx + 2, 25, 2, 3, '#4F6A3A'); // R\xeau xanh c\u1ed5 k\xednh\n  }\n  // L\u1ea7u v\u1ecdng c\u1ea3nh m\xe1i cong \u1edf gi\u1eefa (x: 582..640)\n  R(c, 584, 14, 54, 10, '#F4C842');\n  R(c, 578, 10, 66, 6, '#8F3D28');\n  R(c, 578, 10, 66, 2, '#B35237');\n  R(c, 576, 12, 4, 2, '#F4B93B'); R(c, 642, 12, 4, 2, '#F4B93B'); // \u0110\u1ea7u \u0111ao cong v\xe0ng\n  R(c, 594, 16, 34, 6, '#4A2C18'); // C\u1eeda g\u1ed7 l\u1ea7u tr\xean\n  // C\u1eeda s\u1ed5 g\u1ed7 song con ti\u1ec7n 2 b\xean\n  var hoiAnWins = [550, 568, 646, 664];\n  for (var hwi = 0; hwi < hoiAnWins.length; hwi++) {\n    var wx = hoiAnWins[hwi];\n    R(c, wx, 39, 12, 14, '#4A2C18');\n    R(c, wx + 2, 41, 8, 10, '#784828');\n    R(c, wx + 5, 41, 2, 10, '#4A2C18');\n  }\n  // D\xe2y \u0111\xe8n l\u1ed3ng H\u1ed9i An nhi\u1ec1u m\xe0u treo d\u1ecdc m\xe1i hi\xean\n  var lanternCols = ['#EF4444', '#F59E0B', '#EC4899', '#38BDF8', '#22C55E'];\n  for (var lxi = 544; lxi <= 676; lxi += 11) {\n    var lc = lanternCols[(lxi / 11 | 0) % lanternCols.length];\n    R(c, lxi + 1, 32, 1, 3, '#2B2118');\n    R(c, lxi, 35, 3, 4, lc);\n    R(c, lxi + 1, 36, 1, 2, '#FFF7CC');\n  }\n  // C\u1ed5ng v\xf2m g\u1ed7 ch\xednh gi\u1eefa d\u1eabn v\xe0o S\xe2n \u0110\xe8n L\u1ed3ng\n  R(c, 594, 48, 34, 20, '#4A2C18');\n  R(c, 596, 50, 30, 18, '#2B2118');\n  R(c, 598, 52, 26, 16, '#784828');\n  R(c, 603, 55, 16, 13, '#1C1410'); // L\u1ed1i v\xe0o s\xe2n trong\n  // Bi\u1ec3n hi\u1ec7u g\u1ed7 \"PH\u1ed0 C\u1ed4 H\u1ed8I AN\"\n  R(c, 586, 38, 50, 9, '#5C3419');\n  R(c, 587, 39, 48, 7, '#7A4624');\n  R(c, 591, 42, 40, 2, '#FFE066');\n\n  // ---- 7. CH\xd9A VI\u1ec6T NAM C\u1ed4 K\xcdNH H\xd9NG V\u0128 (x: 688..856, y: 4..68) \u2014 3 L\u1edaP: C\xc2Y XANH XA + CH\xd9A M\u1ed8T C\u1ed8T + TAM QUAN + C\xc2Y \u0110A (Q\u0110 230) ----\n  // L\u1edbp 1A: R\u1eb7ng c\xe2y xanh xa m\u01b0\u1edbt m\u1eaft bao quanh khu\xf4n vi\xean ch\xf9a\n  for (var txp = 690; txp <= 852; txp += 11) {\n    var th = 14 + ((txp * 7) % 9);\n    E(c, txp + 4, 64 - th, 9, 7, '#2A6338');\n    E(c, txp + 3, 62 - th, 7, 5, '#3C8547');\n    E(c, txp + 5, 60 - th, 4, 3, '#55A45C');\n  }\n  R(c, 688, 58, 168, 10, '#2A6338');\n\n  // L\u1edbp 1B (Tr\xe1i h\u1eadu c\u1ea3nh): B\u1ea3o Th\xe1p 7 t\u1ea7ng m\xe1i \u0111ao cong \u0111\u1ecf-v\xe0ng cao v\xfat (x: 702..734)\n  var px = 704;\n  R(c, px + 14, 4, 2, 6, '#F4B93B'); // \u0110\u1ec9nh th\xe1p v\xe0ng\n  R(c, px + 13, 6, 4, 1, '#FFF3B0');\n  for (var pt = 0; pt < 7; pt++) {\n    var py = 10 + pt * 7;\n    var pw = 10 + pt * 3;\n    var pLeft = px + 15 - Math.floor(pw / 2);\n    R(c, pLeft - 3, py + 1, pw + 6, 3, '#C93424'); // M\xe1i \u0111ao cong \u0111\u1ecf\n    R(c, pLeft - 4, py, 3, 2, '#F4B93B');         // \u0110\u1ea7u \u0111ao cong tr\xe1i\n    R(c, pLeft + pw + 1, py, 3, 2, '#F4B93B');    // \u0110\u1ea7u \u0111ao cong ph\u1ea3i\n    R(c, pLeft, py + 4, pw, 4, '#F0C778');        // Th\xe2n t\u1ea7ng v\xe0ng\n    R(c, pLeft + Math.floor(pw / 2) - 1, py + 5, 2, 2, '#3B2116');\n  }\n\n  // L\u1edbp 1C (Ph\u1ea3i h\u1eadu c\u1ea3nh r\xf5 n\xe9t): CH\xd9A M\u1ed8T C\u1ed8T (DI\xcaN H\u1ef0U T\u1ef0) tr\xean H\u1ed3 Sen (x: 806..854, y: 24..68)\n  // H\u1ed3 sen xanh ng\u1ecdc & b\u1edd k\xe8 \u0111\xe1\n  R(c, 806, 56, 48, 12, '#2B7A88');\n  R(c, 808, 57, 44, 9, '#3FA3B0');\n  R(c, 806, 66, 48, 2, '#CBD5E1'); // B\u1edd k\xe8 \u0111\xe1 h\u1ed3 sen\n  // L\xe1 sen xanh & hoa sen h\u1ed3ng n\u1edf tr\xean m\u1eb7t h\u1ed3\n  E(c, 814, 62, 4, 2, '#3D8C40'); R(c, 813, 60, 2, 2, '#F472B6');\n  E(c, 822, 64, 4, 2, '#2E7D32');\n  E(c, 840, 62, 5, 2, '#3D8C40'); R(c, 840, 60, 2, 2, '#FBCFE8');\n  E(c, 848, 64, 3, 2, '#2E7D32'); R(c, 847, 62, 2, 2, '#EC4899');\n  // Tr\u1ee5 \u0111\xe1 tr\xf2n duy nh\u1ea5t d\u1ef1ng gi\u1eefa h\u1ed3 (x: 827..833, y: 46..61) + h\u1ec7 th\u1ed1ng con s\u01a1n g\u1ed7 x\xf2e \u0111\u1ee1 \u0111\xe0i sen\n  R(c, 827, 46, 6, 15, '#94A3B8');\n  R(c, 828, 46, 2, 15, '#E2E8F0'); // \xc1nh s\xe1ng tr\u1ee5 \u0111\xe1\n  R(c, 825, 59, 10, 2, '#64748B'); // Ch\xe2n \u0111\u1ebf tr\u1ee5 d\u01b0\u1edbi m\u1eb7t n\u01b0\u1edbc\n  // H\u1ec7 th\u1ed1ng c\u1ed9t ch\u1ed1ng (con s\u01a1n) x\xf2e 2 b\xean\n  R(c, 822, 44, 16, 2, '#6E3B23');\n  R(c, 824, 46, 3, 2, '#5C2F1A'); R(c, 833, 46, 3, 2, '#5C2F1A');\n  // Li\xean Hoa \u0110\xe0i vu\xf4ng c\u1ed5 k\xednh + M\xe1i cong 2 t\u1ea7ng \u0111\u1ecf v\xe0ng\n  R(c, 820, 36, 20, 9, '#8C3B24');\n  R(c, 822, 38, 16, 6, '#F5E1B8');\n  R(c, 827, 39, 6, 5, isDark ? '#F5C469' : '#3B2116'); // C\u1eeda \u0111i\u1ec7n th\u1edd Ch\xf9a M\u1ed9t C\u1ed9t\n  // M\xe1i t\u1ea7ng d\u01b0\u1edbi\n  R(c, 814, 32, 32, 4, '#B83224');\n  R(c, 812, 31, 4, 2, '#F4B93B'); R(c, 844, 31, 4, 2, '#F4B93B');\n  // M\xe1i t\u1ea7ng tr\xean & b\xfap sen v\xe0ng tr\xean \u0111\u1ec9nh\n  R(c, 819, 27, 22, 5, '#D13E2C');\n  R(c, 817, 26, 4, 2, '#F4B93B'); R(c, 839, 26, 4, 2, '#F4B93B');\n  R(c, 829, 23, 2, 4, '#F4B93B'); R(c, 828, 24, 4, 1, '#FFF3B0');\n\n  // L\u1edbp 2 (Trung c\u1ea3nh): M\u1eb6T TI\u1ec0N C\u1ed4NG TAM QUAN H\xd9NG V\u0128 2 T\u1ea6NG M\xc1I \u0110AO CONG (x: 734..806, y: 18..68)\n  // Kh\u1ed1i t\u01b0\u1eddng Tam Quan l\u1edbn\n  R(c, 738, 38, 64, 30, '#F5E1B8');\n  R(c, 738, 38, 2, 30, '#2B2118'); R(c, 800, 38, 2, 30, '#2B2118');\n  // M\xe1i \u0111ao cong t\u1ea7ng 1 (r\u1ed9ng 76px)\n  R(c, 732, 31, 76, 7, '#B83224');\n  R(c, 732, 37, 76, 1, '#2B2118');\n  R(c, 729, 29, 5, 3, '#F4B93B'); R(c, 806, 29, 5, 3, '#F4B93B'); // \u0110\u1ea7u \u0111ao cong u\u1ed1n l\u01b0\u1ee3n\n  // C\u1ed5 l\xe2u t\u1ea7ng 2 c\xf3 c\u1eeda s\u1ed5 tr\xf2n ch\u1eef Th\u1ecd\n  R(c, 748, 25, 44, 6, '#F0C778');\n  R(c, 766, 26, 8, 4, '#9E261B'); R(c, 768, 27, 4, 2, '#F4B93B');\n  // M\xe1i \u0111ao cong t\u1ea7ng 2 & L\u01b0\u1ee1ng long ch\u1ea7u nguy\u1ec7t tr\xean \u0111\u1ec9nh n\xf3c\n  R(c, 742, 20, 56, 6, '#D13E2C');\n  R(c, 739, 18, 5, 3, '#F4B93B'); R(c, 796, 18, 5, 3, '#F4B93B');\n  R(c, 766, 16, 8, 4, '#F4B93B'); R(c, 769, 15, 2, 2, '#E0452B'); // Bi\u1ec3u t\u01b0\u1ee3ng \u0111\u1ec9nh m\xe1i ch\xf9a\n  // 4 C\u1ed9t g\u1ed7 \u0111\u1ecf s\u01a1n son th\u1ebfp v\xe0ng cao l\u1edbn + ch\xe2n t\u1ea3ng \u0111\xe1\n  var pCols = [742, 756, 780, 794];\n  for (var ci = 0; ci < pCols.length; ci++) {\n    R(c, pCols[ci], 38, 4, 28, '#9E261B');\n    R(c, pCols[ci] + 1, 38, 1, 28, '#D64535');\n    R(c, pCols[ci] - 1, 66, 6, 2, '#CBD5E1');\n  }\n  // C\u1ed5ng ch\xednh gi\u1eefa uy nghi\xeam & 2 c\u1ed5ng ph\u1ee5 2 b\xean\n  R(c, 760, 44, 20, 24, '#2B2118');\n  R(c, 762, 46, 16, 22, isDark ? '#F5C469' : '#4E2C1B');\n  R(c, 766, 51, 8, 17, '#2B1910');\n  R(c, 747, 50, 8, 18, '#3B2116'); // C\u1ed5ng ph\u1ee5 tr\xe1i\n  R(c, 785, 50, 8, 18, '#3B2116'); // C\u1ed5ng ph\u1ee5 ph\u1ea3i\n  // B\u1ea3ng ho\xe0nh phi s\u01a1n son th\u1ebfp v\xe0ng n\u1ed5i b\u1eadt\n  R(c, 759, 39, 22, 5, '#2B2118'); R(c, 760, 40, 20, 3, '#F4B93B'); R(c, 763, 41, 14, 1, '#9E261B');\n  // B\u1eadc tam c\u1ea5p \u0111\xe1 & L\u01b0 h\u01b0\u01a1ng \u0111\u1ed3ng l\u1edbn ch\xednh gi\u1eefa s\xe2n ch\xf9a\n  R(c, 758, 66, 24, 2, '#CBD5E1');\n  R(c, 765, 59, 10, 7, '#7C4F2B'); R(c, 766, 58, 8, 2, '#F4B93B'); R(c, 764, 60, 2, 3, '#F4B93B'); R(c, 774, 60, 2, 3, '#F4B93B');\n\n  // L\u1edbp 3 (Ti\u1ec1n c\u1ea3nh tr\xe1i): C\xc2Y \u0110A C\u1ed4 TH\u1ee4 T\xc1N R\u1ed8NG & R\u1ec4 PH\u1ee4 R\u1ee6 XU\u1ed0NG TR\u01af\u1edaC CH\xd9A (x: 688..734, y: 24..68)\n  // Th\xe2n c\xe2y \u0111a x\xf9 x\xec & b\u1ec7 r\u1ec5 c\u1ed5 th\u1ee5\n  R(c, 706, 44, 10, 24, '#5C3A21');\n  R(c, 708, 44, 3, 24, '#7C4F2B');\n  R(c, 702, 62, 18, 6, '#4A2D18'); // G\u1ed1c \u0111a b\u1ea1nh r\u1ed9ng\n  R(c, 698, 43, 26, 4, '#5C3A21'); // C\xe0nh l\u1edbn v\u01b0\u01a1n ngang\n  // R\u1ec5 ph\u1ee5 c\xe2y \u0111a r\u1ee7 xu\u1ed1ng m\u1ec1m m\u1ea1i\n  R(c, 699, 46, 1, 14, '#7C4F2B');\n  R(c, 703, 46, 1, 16, '#6E452A');\n  R(c, 719, 46, 1, 15, '#7C4F2B');\n  R(c, 723, 45, 1, 12, '#6E452A');\n  // T\xe1n l\xe1 C\xe2y \u0110a c\u1ed5 th\u1ee5 d\xe0y nhi\u1ec1u t\u1ea7ng m\xe0u xanh m\u01b0\u1ee3t\n  E(c, 711, 38, 22, 11, '#1B5E20');\n  E(c, 701, 36, 13, 8, '#2E7D32');\n  E(c, 721, 37, 13, 8, '#2E7D32');\n  E(c, 711, 31, 17, 9, '#388E3C');\n  E(c, 707, 29, 10, 5, '#4CAF50');\n  E(c, 716, 30, 8, 4, '#66BB6A');\n  // \u0110\xe8n \u0111\xe1 c\u1ed5 nh\u1ecf tr\u01b0\u1edbc c\u1ed5ng ph\u1ea3i\n  R(c, 801, 59, 4, 9, '#94A3B8'); R(c, 800, 57, 6, 2, '#64748B'); R(c, 802, 60, 2, 2, isDark ? '#FFE08A' : '#E2E8F0');\n}\n\n/* ==================== 3. V\u1ec8A H\xc8 R\u1ed8NG + \u0110\u1ea0I L\u1ed8 2 L\xc0N + TAI N\u1ea0N TR\xc1I & D\u1ed0C CHUY\u1ec2N TI\u1ebeP B\u1ebeN B\u1ea0CH \u0110\u1eb0NG ==================== */\nfunction drawLeftAccidentZoneStatic(c, pal) {\n  var isDark = pal.mode !== 'day';\n  // V\u1ec7t phanh \u0111en d\xe0i d\u1eabn v\xe0o hi\u1ec7n tr\u01b0\u1eddng va ch\u1ea1m b\xean tr\xe1i (x: 10..62)\n  c.save();\n  c.globalAlpha = 0.34;\n  R(c, 22, 107, 34, 1, '#111827');\n  R(c, 24, 113, 30, 1, '#111827');\n  R(c, 16, 137, 26, 1, '#111827');\n  c.restore();\n\n  // M\u0169i t\xean s\u01a1n tr\u1eafng quay \u0111\u1ea7u U-Turn tr\xean m\u1eb7t \u0111\u01b0\u1eddng t\u1ea1i n\xfat ph\xe2n lu\u1ed3ng (x: 62..84, L\xe0n 0 -> L\xe0n 1)\n  c.save();\n  c.globalAlpha = 0.78;\n  R(c, 68, 108, 14, 2, '#E2E8F0');\n  R(c, 64, 110, 4, 24, '#E2E8F0');\n  R(c, 68, 132, 14, 2, '#E2E8F0');\n  R(c, 79, 130, 2, 6, '#E2E8F0');\n  R(c, 81, 131, 3, 4, '#E2E8F0');\n  R(c, 84, 132, 2, 2, '#E2E8F0');\n  c.restore();\n\n  // Xe 1 (Taxi v\xe0ng va ch\u1ea1m nh\u1eb9 nghi\xeang m\u0169i s\xe1t tim \u0111\u01b0\u1eddng x: 6..36, y: 108..126)\n  R(c, 7, 123, 28, 3, 'rgba(18,14,10,0.45)');\n  R(c, 6, 113, 30, 10, '#2B2118');\n  R(c, 7, 114, 28, 8, '#FACC15');\n  R(c, 12, 108, 16, 6, '#2B2118');\n  R(c, 13, 109, 14, 5, '#FDE047');\n  R(c, 15, 110, 5, 3, '#BAE6FD');\n  R(c, 21, 110, 5, 3, '#E0F2FE');\n  R(c, 17, 106, 6, 2, '#F8FAFC'); // \u0110\xe8n n\xf3c taxi\n  R(c, 33, 117, 4, 3, '#94A3B8'); // N\u1eafp capo h\u01a1i b\u1eadt nh\xf4 l\xean\n  E(c, 12, 123, 3.2, 3.2, '#18181B');\n  E(c, 29, 123, 3.2, 3.2, '#18181B');\n\n  // Xe 2 (Xe tay ga ng\xe3 nghi\xeang nh\u1eb9 va v\xe0o m\u0169i taxi x: 26..44, y: 124..140)\n  R(c, 25, 136, 18, 3, 'rgba(18,14,10,0.40)');\n  R(c, 27, 128, 13, 6, '#2B2118');\n  R(c, 28, 129, 11, 4, '#38BDF8');\n  R(c, 29, 124, 5, 5, '#FFF8E6');\n  R(c, 35, 125, 3, 3, '#3B424C');\n  E(c, 29, 135, 2.8, 2.8, '#18181B');\n  E(c, 39, 135, 2.8, 2.8, '#18181B');\n\n  // H\xe0ng r\xe0o \u0111\u1ecf-tr\u1eafng \"TAI N\u1ea0N / C\u1ea4M V\xc0O\" ch\u1eafn v\u1ec9a h\xe8 m\xe9p tr\xe1i (x: 36..48, y: 78..95)\n  R(c, 37, 81, 2, 15, '#475569');\n  R(c, 45, 81, 2, 15, '#475569');\n  R(c, 35, 82, 14, 5, '#2B2118');\n  R(c, 36, 83, 12, 3, '#FFFFFF');\n  R(c, 37, 83, 3, 3, '#DC2626');\n  R(c, 43, 83, 3, 3, '#DC2626');\n\n  // Bi\u1ec3n tam gi\xe1c c\u1ea3nh b\xe1o (!) b\xean c\u1ea1nh h\xe0ng r\xe0o (x: 42, y: 74)\n  R(c, 41, 74, 1, 9, '#334155');\n  R(c, 38, 70, 7, 5, '#2B2118');\n  R(c, 39, 71, 5, 3, '#FACC15');\n  R(c, 41, 71, 1, 2, '#DC2626');\n\n  // D\xe3y 5 c\u1ecdc ti\xeau cam-tr\u1eafng x\u1ebfp ch\xe9o ch\u1eb7n l\xf2ng \u0111\u01b0\u1eddng b\xean tr\xe1i (x: 42..50, y: 98..156)\n  var cones = [[42, 98], [44, 112], [46, 126], [47, 140], [49, 153]];\n  for (var ci = 0; ci < cones.length; ci++) {\n    var cx = cones[ci][0], cy = cones[ci][1];\n    R(c, cx - 2, cy + 4, 6, 2, '#2B2118');\n    R(c, cx - 1, cy - 1, 4, 5, '#EA580C');\n    R(c, cx, cy + 1, 2, 1, '#FFFFFF');\n  }\n  if (isDark) {\n    c.save();\n    c.globalAlpha = 0.20;\n    E(c, 34, 118, 10, 7, '#F59E0B');\n    c.restore();\n  }\n}\n\nfunction drawPigBanSignUnit(c, x, topY, poleBotY, hasBollard) {\n  // C\u1ed9t s\u1ecdc \u0111\u1ecf-tr\u1eafng & b\u1ea3ng tr\xf2n bi\u1ec3n b\xe1o C\u1ea5m Heo (\ud83d\udeab\ud83d\udc37)\n  R(c, x, topY + 12, 2, Math.max(4, poleBotY - (topY + 12)), '#CBD5E1');\n  for (var sy = topY + 14; sy < poleBotY; sy += 4) {\n    R(c, x, sy, 2, 2, '#DC2626');\n  }\n  // B\u1ea3ng ph\u1ee5 nh\u1ecf ph\xeda d\u01b0\u1edbi bi\u1ec3n tr\xf2n\n  R(c, x - 4, topY + 13, 10, 4, '#2B2118');\n  R(c, x - 3, topY + 14, 8, 2, '#FFFBF1');\n  R(c, x - 2, topY + 14, 2, 2, '#DC2626');\n  R(c, x + 1, topY + 14, 3, 2, '#2B2118');\n\n  // Vi\u1ec1n tr\xf2n \u0111\u1ecf d\xe0y c\u1ee7a bi\u1ec3n b\xe1o C\u1ea5m\n  E(c, x + 1, topY + 6, 6.2, 6.2, '#2B2118');\n  E(c, x + 1, topY + 6, 5.4, 5.4, '#DC2626');\n  E(c, x + 1, topY + 6, 3.6, 3.6, '#FFFBF1');\n  // M\u1eb7t Heo H\u1ed3ng mini b\xean trong bi\u1ec3n\n  R(c, x - 2, topY + 4, 6, 4, '#F596A8');\n  R(c, x - 2, topY + 3, 2, 1, '#D96D85');\n  R(c, x + 2, topY + 3, 2, 1, '#D96D85');\n  R(c, x - 1, topY + 5, 1, 1, '#2B2118');\n  R(c, x + 2, topY + 5, 1, 1, '#2B2118');\n  R(c, x, topY + 6, 2, 1, '#FBC2CE');\n  // G\u1ea1ch ch\xe9o \u0111\u1ecf c\u1ea5m 45 \u0111\u1ed9 xuy\xean qua m\u1eb7t Heo\n  fbDrawLine(c, x - 3, topY + 2, x + 5, topY + 10, '#DC2626');\n  fbDrawLine(c, x - 3, topY + 3, x + 4, topY + 10, '#B91C1C');\n\n  // H\xe0ng bollard th\u1ea5p v\xe0ng-\u0111en ch\u1eb7n v\u1ec9a h\xe8 (kh\xf4ng ch\u1eb7n l\xf2ng \u0111\u01b0\u1eddng)\n  if (hasBollard) {\n    R(c, x - 3, poleBotY + 1, 3, 9, '#2B2118');\n    R(c, x - 2, poleBotY + 2, 1, 7, '#FACC15');\n    R(c, x - 2, poleBotY + 4, 1, 2, '#18181B');\n  }\n}\n\nfunction drawAvenueAndSidewalk(c, pal) {\n  var isDark = pal.mode !== 'day';\n  // V\u1ec9a h\xe8 l\xe1t g\u1ea1ch r\u1ed9ng tho\xe1ng cho Ch\xfa Heo Mascot 24\xd720 \u0111i d\u1ea1o (x: 0..848, y: 68..96)\n  R(c, 0, 68, 852, 28, '#DFCFB2');\n  R(c, 0, 68, 852, 1, '#2B2118');\n  for (var gx = 0; gx < 852; gx += 12) {\n    R(c, gx, 69, 1, 25, 'rgba(43,33,24,0.12)');\n  }\n  R(c, 0, 77, 852, 1, 'rgba(43,33,24,0.10)');\n  R(c, 0, 86, 852, 1, 'rgba(43,33,24,0.10)');\n  // B\xf3 v\u1ec9a v\u1ea1ch tr\u1eafng-\u0111en li\u1ec1n m\u1ea1ch t\u1edbi \u0111o\u1ea1n thu\xf4n B\u1ebfn B\u1ea1ch \u0110\u1eb1ng (x: 0..848, y: 94..96)\n  for (var kx = 0; kx < 848; kx += 12) {\n    R(c, kx, 94, 6, 2, '#F5F5F5');\n    R(c, kx + 6, 94, 6, 2, '#2B2118');\n  }\n  // S\xe2n g\u1ea1ch b\xf4ng h\u1ecda ti\u1ebft H\u1ed9i An ngh\u1ec7 thu\u1eadt ngay tr\u01b0\u1edbc c\u1eeda h\xe0ng Adidas (x: 242..282, y: 69..76 \u2014 Q\u0110 230)\n  R(c, 242, 69, 40, 7, '#F5E8C8');\n  R(c, 242, 69, 40, 1, '#C93424'); R(c, 242, 75, 40, 1, '#C93424');\n  for (var mx = 244; mx < 280; mx += 6) {\n    R(c, mx, 71, 4, 3, '#1D5AA6');\n    R(c, mx + 1, 72, 2, 1, '#FFFBF1');\n  }\n  // H\xe0ng c\xe2y xanh & \u0111\xe8n \u0111\u01b0\u1eddng d\u1ecdc v\u1ec9a h\xe8\n  var lampXs = [100, 208, 318, 408, 530, 686, 838];\n  for (var li = 0; li < lampXs.length; li++) {\n    var lx = lampXs[li];\n    // Tr\u1ee5 \u0111\xe8n c\u1ed5 \u0111i\u1ec3n\n    R(c, lx, 44, 2, 26, '#3B424C');\n    R(c, lx - 2, 44, 6, 2, '#3B424C');\n    R(c, lx - 3, 46, 3, 3, isDark ? '#FFE891' : '#EAF2F8');\n    R(c, lx + 2, 46, 3, 3, isDark ? '#FFE891' : '#EAF2F8');\n    if (isDark) {\n      c.save();\n      c.globalAlpha = 0.24;\n      E(c, lx + 1, 48, 10, 8, '#FFE08A');\n      c.restore();\n    }\n  }\n\n  // \u0110\u1ea1i l\u1ed9 nh\u1ef1a 2 l\xe0n \u0111o\u1ea1n ph\u1ed1 ch\xednh (x: 0..760, y: 96..164)\n  R(c, 0, 96, 760, 68, '#3B3C42');\n  R(c, 0, 96, 760, 2, '#25262B');\n  R(c, 0, 162, 760, 2, '#2B2118');\n  // \u0110\u01b0\u1eddng v\u1ea1ch ph\xe2n c\xe1ch tim v\xe0ng \u0111\u1ee9t \u0111o\u1ea1n \u1edf gi\u1eefa (ch\u1eeba kho\u1ea3ng m\u1edf x: 56..94 cho n\xfat quay \u0111\u1ea7u!)\n  for (var dx = 98; dx < 752; dx += 22) {\n    R(c, dx, 129, 13, 2, '#F4C44E');\n  }\n  // V\u1ea1ch d\u1eebng & v\u1ea1ch ng\u1ef1a v\u1eb1n \u0111i b\u1ed9 l\u1edbn tr\u01b0\u1edbc Ch\u1ee3 B\u1ebfn Th\xe0nh (x: 452..484) & SV\u0110 (x: 598..626)\n  var zXs = [452, 598];\n  for (var zi = 0; zi < zXs.length; zi++) {\n    for (var zy = 100; zy < 158; zy += 7) {\n      R(c, zXs[zi], zy, 28, 4, '#E8E6DF');\n    }\n  }\n  // B\u1ee5c CSGT \u0111i\u1ec1u ti\u1ebft giao th\xf4ng t\u1ea1i giao l\u1ed9 (x: 468, y: 125)\n  R(c, 456, 125, 24, 9, '#2B2118');\n  R(c, 457, 126, 22, 7, '#FFFFFF');\n  R(c, 460, 126, 4, 7, '#D93B30');\n  R(c, 471, 126, 4, 7, '#D93B30');\n\n  // V\u1ebd hi\u1ec7n tr\u01b0\u1eddng va ch\u1ea1m giao th\xf4ng nh\u1eb9 & n\xfat quay \u0111\u1ea7u \u1edf m\xe9p tr\xe1i (x: 0..92)\n  drawLeftAccidentZoneStatic(c, pal);\n}\n\n/* ==================== 4. HAI B\u1edc S\xd4NG B\u1ebeN B\u1ea0CH \u0110\u1eb0NG \u2194 TH\u1ee6 THI\xcaM (KH\u1edaP C\u1ea2NH \u0110\u1ed2NG B\u1ed8 0 V\u1ebeT GH\xc9P) ==================== */\nfunction drawBachDangRiverStatic(c, pal) {\n  var isDark = pal.mode !== 'day';\n\n  // M\u1eb7t n\u01b0\u1edbc S\xf4ng S\xe0i G\xf2n ch\xednh b\u1eaft \u0111\u1ea7u \u0111\xfang t\u1eeb B\u1edd K\xe8 T\xe2y B\u1ebfn B\u1ea1ch \u0110\u1eb1ng (x: 890..1268, y: 56..164 \u2014 0% che b\xean ph\u1ea3i Ch\xf9a & v\u1ec9a h\xe8!)\n  R(c, 890, 56, 378, 26, pal.waterTop);\n  R(c, 890, 82, 378, 40, pal.waterMid);\n  R(c, 890, 122, 378, 42, pal.waterBot);\n  // B\u1edd xa \u0111\u1ed1i di\u1ec7n ph\xeda ch\xe2n tr\u1eddi (x: 888..1268, y: 52..57)\n  R(c, 888, 52, 380, 5, pal.mode === 'night' ? '#1B2E2A' : '#3C6E47');\n  for (var tx = 896; tx < 1264; tx += 14) {\n    E(c, tx, 51, 6, 3, pal.mode === 'night' ? '#243D36' : '#4D8A55');\n  }\n\n  // ---- \u0110O\u1ea0N CHUY\u1ec2N TI\u1ebeP THU\xd4N G\xd3C CH\u1eee V B\u1ebeN B\u1ea0CH \u0110\u1eb0NG \u2194 C\u1ea6U BA SON (x: 760..896) ----\n  // Thu\xf4n m\u01b0\u1ee3t m\xe9p d\u01b0\u1edbi m\u1eb7t nh\u1ef1a t\u1eeb y=162 (x=760) l\xean y=138 (x=896) \u0111\u1ec3 n\u1ed1i li\u1ec1n v\xe0o C\u1ea7u Ba Son kh\xf4ng v\u1ebft c\u1eaft!\n  for (var px = 760; px <= 896; px++) {\n    var k = (px - 760) / 136;\n    var ks = k * k * (3 - 2 * k);\n    var roadBot = Math.round(162 - 24 * ks);\n    // M\u1eb7t n\u01b0\u1edbc g\u1ee3n s\xe1t ch\xe2n b\u1edd k\xe8 \u0111\u01b0\u1eddng d\u1eabn C\u1ea7u Ba Son (ch\u1ec9 t\u1eeb y >= roadBot + 6 tr\u1edf xu\u1ed1ng t\u1edbi 164!)\n    if (px < 890 && roadBot + 6 < 164) {\n      R(c, px, roadBot + 6, 1, 164 - (roadBot + 6), pal.waterBot);\n    }\n    // M\u1eb7t \u0111\u01b0\u1eddng d\u1eabn thu\xf4n m\u01b0\u1ee3t\n    R(c, px, 96, 1, roadBot - 96, '#3B3C42');\n    R(c, px, 96, 1, 2, px > 852 ? '#E8EFF5' : '#25262B');\n    // Th\xe0nh k\xe8 \u0111\xe1 nghi\xeang & r\xeau xanh b\xe1m d\u01b0\u1edbi m\xe9p \u0111\u01b0\u1eddng ti\u1ebfp x\xfac n\u01b0\u1edbc s\xf4ng\n    R(c, px, roadBot, 1, 3, '#CBD5E1');\n    R(c, px, roadBot + 3, 1, 3, '#7C8894');\n    R(c, px, roadBot + 6, 1, 2, '#3E6B48');\n    R(c, px, roadBot + 8, 1, 1, 'rgba(15,23,42,0.45)');\n    // V\u1ea1ch tim \u0111\u01b0\u1eddng v\xe0ng n\xe2ng m\u01b0\u1ee3t t\u1eeb y=129 -> y=116\n    var centerY = Math.round(129 - 13 * ks);\n    if (((px - 760) % 20) < 11) {\n      R(c, px, centerY, 1, 2, '#F4C44E');\n    }\n    // B\xf3 v\u1ec9a thu\xf4n & v\u1ea1ch d\u1eabn chevron h\u01b0\u1edbng l\xean c\u1ea7u\n    if (px >= 786 && px <= 874 && ((px - 786) % 14) < 3) {\n      R(c, px, roadBot - 5, 2, 3, 'rgba(226,232,240,0.65)');\n    }\n  }\n\n  // ---- B\u1edc T\xc2Y: C\xd4NG VI\xcaN VEN S\xd4NG CH\xd9A \u2194 QU\u1ea2NG TR\u01af\u1edcNG B\u1ebeN B\u1ea0CH \u0110\u1eb0NG \u2194 B\u1edc K\xc8 S\xc0I G\xd2N (x: 846..896) ----\n  // N\u1ec1n \u0111\xe1 l\xe1t qu\u1ea3ng tr\u01b0\u1eddng h\xf2a li\u1ec1n v\u1ec9a h\xe8 ph\u1ed1 (x: 846..892, y: 68..96)\n  R(c, 846, 68, 46, 28, '#DFCFB2');\n  R(c, 846, 68, 46, 1, '#2B2118');\n  for (var kx2 = 848; kx2 < 890; kx2 += 12) {\n    R(c, kx2, 94, 6, 2, '#F5F5F5');\n    R(c, kx2 + 6, 94, 6, 2, '#2B2118');\n  }\n  // Tr\u1ee5 \u0111\xe1 ranh gi\u1edbi khu\xf4n vi\xean Ch\xf9a M\u1ed9t C\u1ed9t & C\xf4ng vi\xean ven s\xf4ng + th\u1ea3m c\u1ecf xanh (x: 853..868)\n  R(c, 853, 59, 3, 9, '#CBD5E1'); R(c, 852, 57, 5, 2, '#64748B'); R(c, 854, 55, 1, 2, '#F4B93B');\n  R(c, 856, 65, 34, 3, '#3C8547');\n  // Gh\u1ebf \u0111\xe1 c\xf4ng vi\xean nh\xecn ra S\xf4ng S\xe0i G\xf2n (x: 857..865, y: 63..68)\n  R(c, 857, 64, 8, 2, '#8B5A2B'); R(c, 858, 66, 2, 2, '#64748B'); R(c, 862, 66, 2, 2, '#64748B');\n  // C\xe2y xanh c\xf4ng vi\xean ven s\xf4ng (x: 876, y: 47..67)\n  R(c, 876, 56, 2, 11, '#5C3A21');\n  E(c, 877, 52, 6, 5, '#2E7D32'); E(c, 875, 49, 4, 3, '#4CAF50');\n  // T\u01b0\u1eddng b\u1edd k\xe8 \u0111\xe1 B\u1edd T\xe2y S\xf4ng S\xe0i G\xf2n (x: 890..895, y: 66..96) + Lan can an to\xe0n + Tr\u1ee5 neo Waterbus\n  R(c, 890, 66, 4, 30, '#94A3B8');\n  R(c, 890, 66, 2, 30, '#CBD5E1');\n  R(c, 894, 66, 1, 30, '#2B2118');\n  R(c, 890, 93, 4, 3, '#3E6B48'); // R\xeau xanh ch\xe2n k\xe8 s\xe1t m\u1eb7t s\xf4ng\n  // Lan can th\xe9p an to\xe0n d\u1ecdc m\xe9p b\u1edd s\xf4ng (y: 63..68)\n  R(c, 888, 63, 4, 1, '#E2E8F0');\n  for (var rlY = 63; rlY < 94; rlY += 7) {\n    R(c, 891, rlY, 1, 3, '#475569');\n  }\n  // 2 Tr\u1ee5 neo t\xe0u Waterbus \u0111en-v\xe0ng tr\xean m\xe9p b\u1edd k\xe8 B\u1ebfn B\u1ea1ch \u0110\u1eb1ng\n  R(c, 890, 65, 3, 3, '#2B2118'); R(c, 891, 65, 1, 1, '#FACC15');\n  R(c, 890, 90, 3, 3, '#2B2118'); R(c, 891, 90, 1, 1, '#FACC15');\n  // Tr\u1ea1m ch\u1edd Saigon Waterbus m\xe1i cong \u0111\u1eb7t l\xf9i g\u1ecdn ph\xeda h\u1eadu qu\u1ea3ng tr\u01b0\u1eddng (x: 852..874, y: 48..66)\n  R(c, 852, 50, 22, 4, '#2563EB');\n  R(c, 854, 48, 18, 2, '#F4B93B');\n  R(c, 855, 54, 2, 12, '#4B5563'); R(c, 869, 54, 2, 12, '#4B5563');\n  R(c, 858, 59, 10, 5, '#FFF8E6');\n  // B\u1eadc/d\u1ed1c l\xe1t \u0111\xe1 s\xe1ng & lan can k\xednh xanh d\u1eabn li\xean ho\xe0n l\xean C\u1ea7u \u0110i B\u1ed9 (x: 866..896)\n  for (var rx = 866; rx <= 894; rx++) {\n    var ru = (rx - 866) / 28;\n    var rDeckY = Math.round(78 - ru * 6);\n    R(c, rx, rDeckY, 1, 6, '#E8EFF5');\n    R(c, rx, rDeckY + 6, 1, 1, '#2B2118');\n    R(c, rx, rDeckY - 4, 1, 4, 'rgba(186,230,253,0.52)');\n    R(c, rx, rDeckY - 5, 1, 1, isDark ? '#7DD3FC' : '#FFFFFF');\n  }\n  // Bi\u1ec3n b\xe1o \"CH\u1ec8 \u0110I B\u1ed8\" (x: 879) & C\u1ed5ng bi\u1ec3n ch\u1ec9 d\u1eabn tr\xean cao \u0111\u1ea7u C\u1ea7u Ba Son (x: 852)\n  R(c, 879, 62, 1, 9, '#475569');\n  E(c, 879, 60, 3.2, 3.2, '#1D4ED8');\n  R(c, 879, 58, 1, 3, '#FFFFFF');\n  // Khung c\u1ed5ng ch\u1ec9 d\u1eabn tr\xean cao (Overhead Steel Gantry) n\u1ed1i nh\u1ecbp ph\u1ed1 -> C\u1ea7u Ba Son\n  R(c, 850, 84, 2, 12, '#64748B');\n  R(c, 850, 82, 42, 3, '#475569');\n  R(c, 856, 80, 30, 5, '#15803D');\n  R(c, 857, 81, 28, 3, '#16A34A');\n  R(c, 859, 82, 18, 1, '#FFFFFF');\n  R(c, 879, 82, 4, 1, '#FDE047');\n\n  // ---- B\u1edc \u0110\xd4NG: C\xd4NG VI\xcaN & QU\u1ea2NG TR\u01af\u1edcNG TH\u1ee6 THI\xcaM (x: 1262..1360) ----\n  // B\u1edd k\xe8 \u0111\xe1 b\u1eadc thang ven s\xf4ng ch\u1ec9 \u0111\u1ee1 d\u01b0\u1edbi ch\xe2n c\u1ea7u (KH\xd4NG c\u1eaft d\u1ecdc ngang m\u1eb7t \u0111\u01b0\u1eddng 96..138)\n  R(c, 1263, 76, 6, 20, '#8E8475');\n  R(c, 1265, 76, 4, 20, '#A39989');\n  R(c, 1262, 76, 1, 20, '#2B2118');\n  R(c, 1263, 93, 6, 3, '#4E9A51');\n  R(c, 1263, 139, 6, 25, '#8E8475');\n  R(c, 1265, 139, 4, 25, '#A39989');\n  R(c, 1262, 139, 1, 25, '#2B2118');\n  R(c, 1263, 139, 6, 2, '#4E9A51');\n\n  // N\u1ec1n c\u1ecf & l\u1ed1i d\u1ea1o b\u1ed9 l\xe1t \u0111\xe1 Th\u1ee7 Thi\xeam (y: 66..96)\n  R(c, 1269, 66, 91, 30, '#4E9A51');\n  R(c, 1269, 66, 91, 2, '#3F8446');\n  R(c, 1269, 93, 91, 3, '#3F8446');\n  R(c, 1269, 70, 91, 14, '#DFCFB2');\n  for (var ptx = 1272; ptx < 1358; ptx += 8) {\n    R(c, ptx, 72, 4, 4, '#E8DBC2');\n    R(c, ptx + 4, 77, 4, 4, '#D2C0A0');\n  }\n  R(c, 1269, 70, 91, 1, '#2B2118');\n  R(c, 1269, 84, 91, 1, '#2B2118');\n\n  // Qu\u1ea3ng tr\u01b0\u1eddng \u0111\xe1p cong + 3 b\u1eadc tam c\u1ea5p n\u1ed1i li\u1ec1n 100% C\u1ea7u \u0110i B\u1ed9 (x: 1266..1296) v\xe0o l\u1ed1i d\u1ea1o b\u1ed9 Th\u1ee7 Thi\xeam\n  R(c, 1280, 71, 16, 12, '#DFCFB2');\n  R(c, 1280, 72, 10, 10, '#E8EFF5');\n  R(c, 1282, 73, 8, 8, '#CBD5E1');\n  for (var st = 0; st < 3; st++) {\n    R(c, 1284 + st * 3, 73 + st, 2, 9 - st * 2, '#94A3B8');\n    R(c, 1283 + st * 3, 73 + st, 1, 9 - st * 2, '#F1F5F9');\n  }\n  for (var erx = 1266; erx <= 1282; erx++) {\n    var eru = (erx - 1266) / 16;\n    var eDeckY = Math.round(72 + Math.pow(eru, 1.35) * 4);\n    R(c, erx, eDeckY, 1, 5, '#E8EFF5');\n    R(c, erx, eDeckY + 5, 1, 1, '#2B2118');\n    R(c, erx, eDeckY - 4, 1, 4, 'rgba(186,230,253,0.48)');\n    R(c, erx, eDeckY - 5, 1, 1, isDark ? '#7DD3FC' : '#FFFFFF');\n  }\n  // Tr\u1ee5 ch\u1ed1t \u0111\u1ea7u lan can C\u1ea7u \u0110i B\u1ed9 t\u1ea1i qu\u1ea3ng tr\u01b0\u1eddng \u0111\xe1p\n  R(c, 1282, 70, 2, 7, '#64748B');\n  R(c, 1282, 69, 2, 1, isDark ? '#FFE08A' : '#FFFFFF');\n\n  // Th\u1ea3m hoa nhi\u1ec1u m\xe0u d\u1ecdc c\xf4ng vi\xean Th\u1ee7 Thi\xeam (y: 86..92)\n  var ttFlowerClusters = [1274, 1304, 1340];\n  for (var fi = 0; fi < ttFlowerClusters.length; fi++) {\n    var fx0 = ttFlowerClusters[fi];\n    R(c, fx0, 87, 14, 5, '#2E6B34');\n    R(c, fx0 + 2, 88, 2, 2, '#E0452B');\n    R(c, fx0 + 6, 89, 2, 2, '#F4C44E');\n    R(c, fx0 + 10, 88, 2, 2, '#E11D48');\n  }\n\n  // H\xe0ng c\xe2y 2 t\u1ea7ng t\xe1n \u0111a d\xe1ng c\xf4ng vi\xean Th\u1ee7 Thi\xeam\n  var ttTrees = [\n    { x: 1298, h: 12, r: 7 },\n    { x: 1320, h: 14, r: 8 },\n    { x: 1348, h: 11, r: 7 }\n  ];\n  for (var ti = 0; ti < ttTrees.length; ti++) {\n    var tr = ttTrees[ti];\n    R(c, tr.x, 68 - tr.h, 3, tr.h, '#6E472B');\n    E(c, tr.x + 1, 65 - tr.h, tr.r + 1, 6, '#2E6B34');\n    E(c, tr.x + 1, 63 - tr.h, tr.r, 5, '#3B8242');\n    E(c, tr.x, 61 - tr.h, Math.max(4, tr.r - 2), 3, '#56A859');\n  }\n\n  // Gh\u1ebf c\xf4ng vi\xean Th\u1ee7 Thi\xeam h\u01b0\u1edbng s\xf4ng (x: 1303 & 1341)\n  var ttBenches = [1303, 1341];\n  for (var bi = 0; bi < ttBenches.length; bi++) {\n    var bnx = ttBenches[bi];\n    R(c, bnx, 78, 10, 2, '#8A5A36');\n    R(c, bnx + 1, 80, 1, 3, '#2B2118');\n    R(c, bnx + 8, 80, 1, 3, '#2B2118');\n    R(c, bnx, 76, 10, 1, '#A67249');\n  }\n\n  // \u0110\xe8n \u0111\u01b0\u1eddng c\xf4ng vi\xean Th\u1ee7 Thi\xeam (t\u1ecfa \xe1nh v\xe0ng \u1ea5m ban \u0111\xeam)\n  var ttLamps = [1296, 1326, 1354];\n  for (var li = 0; li < ttLamps.length; li++) {\n    var lpx = ttLamps[li];\n    R(c, lpx, 55, 1, 15, '#475569');\n    R(c, lpx - 1, 54, 3, 2, isDark ? '#FFE08A' : '#CBD5E1');\n    if (isDark) {\n      c.save();\n      c.globalAlpha = 0.28;\n      E(c, lpx, 55, 5, 4, '#FFE08A');\n      c.restore();\n    }\n  }\n\n  // \u0110\u1ea1i l\u1ed9 Th\u1ee7 Thi\xeam 2 l\xe0n kh\u1edbp ph\u1eb3ng 100% \u0111\u1ea7u C\u1ea7u Ba Son (y: 96..138, \u0111\u1ed3ng b\u1ed9 m\xe0u g\u1edd & nh\u1ef1a)\n  R(c, 1268, 96, 92, 42, '#3D3F47');\n  R(c, 1268, 96, 92, 3, '#E8EFF5');\n  R(c, 1268, 95, 92, 1, isDark ? '#FFE08A' : '#FFFFFF');\n  R(c, 1268, 136, 92, 3, '#CBD5E1');\n  R(c, 1268, 139, 92, 2, '#475569');\n  for (var tdx = 1278; tdx < 1354; tdx += 20) {\n    R(c, tdx, 116, 11, 2, '#F4C44E');\n  }\n  R(c, 1269, 99, 1, 37, 'rgba(43,33,24,0.32)'); // Khe co gi\xe3n m\u1ea3nh 1px\n\n  // Th\u1ea3m c\u1ecf & c\u1ee5m hoa ven s\xf4ng ph\xeda d\u01b0\u1edbi b\u1edd \u0110\xf4ng (y: 141..164)\n  R(c, 1269, 141, 91, 23, '#3F8446');\n  R(c, 1269, 141, 91, 3, '#58A35C');\n  R(c, 1284, 148, 16, 5, '#2E6B34');\n  R(c, 1286, 149, 2, 2, '#F4C44E');\n  R(c, 1292, 150, 2, 2, '#E0452B');\n  R(c, 1326, 147, 16, 5, '#2E6B34');\n  R(c, 1328, 148, 2, 2, '#E11D48');\n  R(c, 1335, 149, 2, 2, '#F4C44E');\n\n  // C\u1ee5m 2 c\u1ed9t Bi\u1ec3n B\xe1o \"C\u1ea4M HEO\" b\xean ph\u1ea3i Th\u1ee7 Thi\xeam (x: 1328 & x: 1335 \u2014 xe c\u1ed9 d\u01b0\u1edbi \u0111\u01b0\u1eddng \u0111i qua b\xecnh th\u01b0\u1eddng!)\n  drawPigBanSignUnit(c, 1328, 48, 70, true);\n  drawPigBanSignUnit(c, 1336, 70, 94, false);\n\n  // ---- C\u1ea6U \u0110I B\u1ed8 QUA S\xd4NG S\xc0I G\xd2N (T\u1ea7ng tr\xean x: 890..1268, y: 54..76 \u2014 CH\u1ec8 \u0110I B\u1ed8) ----\n  var pPiers = [948, 1028, 1130, 1210];\n  for (var pi = 0; pi < pPiers.length; pi++) {\n    R(c, pPiers[pi], 70, 5, 16, '#A7B5C4');\n    R(c, pPiers[pi], 70, 1, 16, '#E2E8F0');\n  }\n  for (var pbx = 890; pbx <= 1268; pbx++) {\n    var u = (pbx - 890) / 378;\n    var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);\n    var archWave = Math.abs(Math.sin(u * Math.PI * 2));\n    var archY = Math.round(deckY - 6 - archWave * 9);\n    R(c, pbx, deckY, 1, 5, '#E8EFF5');\n    R(c, pbx, deckY + 5, 1, 1, '#2B2118');\n    R(c, pbx, deckY + 1, 1, 2, '#CBD5E1');\n    R(c, pbx, archY, 1, 2, isDark ? '#7DD3FC' : '#FFFFFF');\n    if (pbx % 8 === 0) {\n      R(c, pbx, archY + 2, 1, deckY - archY - 2, 'rgba(255,255,255,0.65)');\n    }\n    if (isDark && pbx % 10 === 0) {\n      R(c, pbx, deckY - 1, 2, 1, '#FFE08A');\n    }\n  }\n\n  // ---- C\u1ea6U BA SON (TH\u1ee6 THI\xcaM 2) D\xc2Y V\u0102NG TR\u1eaeNG (x: 888..1270, y: 96..138 \u2014 KH\u1edaP 100% \u0110\u01af\u1edcNG D\u1eaaN) ----\n  R(c, 962, 136, 7, 16, '#7C8E9E');\n  R(c, 1074, 136, 12, 18, '#7C8E9E');\n  R(c, 1192, 136, 7, 16, '#7C8E9E');\n  R(c, 892, 96, 378, 42, '#3D3F47');\n  R(c, 892, 96, 378, 3, '#E8EFF5');\n  R(c, 892, 95, 378, 1, isDark ? '#FFE08A' : '#FFFFFF');\n  R(c, 892, 136, 378, 3, '#CBD5E1');\n  R(c, 892, 139, 378, 2, '#475569');\n  for (var bdx = 898; bdx < 1262; bdx += 20) {\n    R(c, bdx, 116, 11, 2, '#F4C44E');\n  }\n  for (var py = 10; py <= 96; py++) {\n    var pr = (96 - py) / 86;\n    var pxMain = Math.round(1078 + pr * 18);\n    var pwMain = Math.max(3, Math.round(8 - pr * 3.5));\n    R(c, pxMain, py, pwMain, 1, '#FFFFFF');\n    R(c, pxMain + pwMain - 1, py, 1, 1, '#9EB0C2');\n  }\n  var cableCol = isDark ? '#FFE8A3' : '#F4F8FC';\n  var leftTargets = [916, 940, 964, 988, 1012, 1036, 1058];\n  for (var cl = 0; cl < leftTargets.length; cl++) {\n    var anchorY = 16 + cl * 9;\n    var anchorX = Math.round(1078 + ((96 - anchorY) / 86) * 18);\n    fbDrawLine(c, anchorX, anchorY, leftTargets[cl], 96, cableCol);\n  }\n  var rightTargets = [1106, 1130, 1154, 1178, 1202, 1226, 1250];\n  for (var cr = 0; cr < rightTargets.length; cr++) {\n    var rAnchorY = 16 + cr * 9;\n    var rAnchorX = Math.round(1082 + ((96 - rAnchorY) / 86) * 18);\n    fbDrawLine(c, rAnchorX, rAnchorY, rightTargets[cr], 96, cableCol);\n  }\n}\n\n/* ==================== 5. HO\u1ea0T C\u1ea2NH \u0110\u1ed8NG 60FPS: \u0110\u1ed8I XE TO B\u1ef0 + CSGT 12\xd722 + T\xc0U L\u1edaN ==================== */\nfunction drawTrafficPolice(c, x, y, t) {\n  var wave = Math.sin(t * 5.2) > 0;\n  // B\xf3ng ti\u1ebfp x\xfac\n  R(c, x - 5, y + 1, 11, 2, 'rgba(43,33,24,0.4)');\n  // Gi\xe0y & qu\u1ea7n \u0111\u1ed3ng ph\u1ee5c v\xe0ng c\xe1t CSGT (to r\xf5 12\xd722)\n  R(c, x - 4, y - 7, 3, 8, '#2B2118'); R(c, x - 3, y - 6, 2, 6, '#C7A23A');\n  R(c, x + 1, y - 7, 3, 8, '#2B2118'); R(c, x + 1, y - 6, 2, 6, '#C7A23A');\n  R(c, x - 4, y - 1, 3, 2, '#1F1A17'); R(c, x + 1, y - 1, 3, 2, '#1F1A17');\n  // \xc1o CSGT v\xe0ng r\u1ef1c c\xf3 vi\u1ec1n + d\xe2y ch\xe9o n\xe2u + th\u1eaft l\u01b0ng\n  R(c, x - 5, y - 15, 10, 9, '#2B2118');\n  R(c, x - 4, y - 14, 8, 7, '#F4D059');\n  R(c, x - 4, y - 14, 8, 2, '#FFE484');\n  R(c, x - 3, y - 14, 2, 6, '#7A4B2A'); // D\xe2y ch\xe9o\n  R(c, x - 4, y - 9, 8, 2, '#5C3A21');  // Th\u1eaft l\u01b0ng da\n  R(c, x - 1, y - 9, 2, 2, '#F4B93B');  // Kh\xf3a th\u1eaft l\u01b0ng\n  // \u0110\u1ea7u & M\u0169 k\xea-pi v\xe0ng vi\u1ec1n \u0111\u1ecf to r\xf5\n  R(c, x - 4, y - 20, 8, 5, '#2B2118');\n  R(c, x - 3, y - 19, 6, 4, '#FFD5B5');\n  R(c, x - 2, y - 18, 1, 1, '#2B2118'); R(c, x + 1, y - 18, 1, 1, '#2B2118');\n  R(c, x - 5, y - 23, 10, 3, '#2B2118');\n  R(c, x - 4, y - 22, 8, 2, '#E8C048');\n  R(c, x - 3, y - 20, 6, 1, '#C92A22'); // D\u1ea3i \u0111\u1ecf m\u0169 k\xea-pi\n  // Tay tr\xe1i ch\u1ed1ng h\xf4ng, tay ph\u1ea3i gi\u01a1 g\u1eady ch\u1ec9 huy tr\u1eafng-\u0111\u1ecf v\u1eaby nh\u1ecbp nh\xe0ng\n  R(c, x - 6, y - 13, 2, 4, '#F4D059');\n  if (wave) {\n    R(c, x + 5, y - 17, 3, 5, '#F4D059');\n    R(c, x + 7, y - 24, 2, 8, '#FFFFFF');\n    R(c, x + 7, y - 22, 2, 3, '#E0452B');\n    R(c, x + 7, y - 17, 2, 2, '#2B2118');\n  } else {\n    R(c, x + 5, y - 13, 4, 3, '#F4D059');\n    R(c, x + 9, y - 13, 7, 2, '#FFFFFF');\n    R(c, x + 12, y - 13, 3, 2, '#E0452B');\n  }\n}\n\nfunction drawWheel(c, cx, cy, r) {\n  E(c, cx, cy, r, r, '#18181B');\n  E(c, cx, cy, Math.max(1, r - 1.5), Math.max(1, r - 1.5), '#94A3B8');\n  R(c, cx, cy, 1, 1, '#18181B');\n}\n\nfunction drawVehicle(c, v, t, isDark) {\n  var x = Math.round(v.x), y = Math.round(v.y), dir = v.dir;\n  c.save();\n  if (dir < 0) {\n    c.translate(x + v.w / 2, 0);\n    c.scale(-1, 1);\n    c.translate(-(x + v.w / 2), 0);\n  }\n  // B\xf3ng g\u1ea7m xe \u0111\u1eadm\n  R(c, x + 2, y + v.h - 2, v.w - 4, 3, 'rgba(18,14,10,0.45)');\n\n  if (v.kind === 'moto') {\n    // Xe m\xe1y Vi\u1ec7t Nam to r\xf5 (22\xd716) + ng\u01b0\u1eddi l\xe1i \u0111\u1ed9i m\u0169 b\u1ea3o hi\u1ec3m\n    drawWheel(c, x + 4, y + 12, 3.2);\n    drawWheel(c, x + 17, y + 12, 3.2);\n    // Th\xe2n & y\u1ebfm xe vi\u1ec1n \u0111\u1eadm\n    R(c, x + 3, y + 7, 15, 5, '#2B2118');\n    R(c, x + 4, y + 8, 13, 3, v.col);\n    R(c, x + 14, y + 4, 4, 6, v.col); // Y\u1ebfm tr\u01b0\u1edbc\n    R(c, x + 15, y + 2, 2, 3, '#3B424C'); // Tay l\xe1i\n    R(c, x + 18, y + 5, 2, 2, '#FFF59D'); // \u0110\xe8n pha\n    R(c, x + 2, y + 8, 2, 2, '#EF4444');  // \u0110\xe8n h\u1eadu\n    // Ng\u01b0\u1eddi l\xe1i \xe1o kho\xe1c & m\u0169 b\u1ea3o hi\u1ec3m\n    R(c, x + 7, y + 3, 6, 6, '#2B2118');\n    R(c, x + 8, y + 4, 4, 4, v.riderCol);\n    R(c, x + 8, y - 2, 5, 5, '#2B2118');\n    R(c, x + 9, y - 1, 4, 3, v.helmCol);\n    R(c, x + 11, y + 1, 2, 2, '#FFD5B5'); // M\u1eb7t\n    if (isDark) R(c, x + 20, y + 4, 8, 4, 'rgba(255,232,140,0.38)');\n  } else if (v.kind === 'car') {\n    // Xe h\u01a1i Sedan/SUV to r\xf5 (40\xd720)\n    R(c, x + 1, y + 7, 38, 10, '#2B2118');\n    R(c, x + 2, y + 8, 36, 8, v.col);\n    R(c, x + 2, y + 8, 36, 2, 'rgba(255,255,255,0.22)'); // Vi\u1ec1n s\xe1ng th\xe2n tr\xean\n    // Mui & k\xednh ch\u1eafn gi\xf3\n    R(c, x + 8, y + 1, 21, 7, '#2B2118');\n    R(c, x + 9, y + 2, 19, 6, v.col);\n    R(c, x + 11, y + 3, 7, 4, '#BAE6FD'); // K\xednh sau\n    R(c, x + 19, y + 3, 8, 4, '#E0F2FE'); // K\xednh tr\u01b0\u1edbc ph\u1ea3n s\xe1ng\n    R(c, x + 18, y + 9, 3, 1, '#2B2118'); // Tay n\u1eafm c\u1eeda\n    // \u0110\xe8n pha & \u0111\xe8n h\u1eadu\n    R(c, x + 36, y + 10, 3, 3, '#FEF08A');\n    R(c, x + 1, y + 10, 3, 3, '#EF4444');\n    // 2 B\xe1nh xe l\u1edbn c\xf3 v\xe0nh b\u1ea1c\n    drawWheel(c, x + 9, y + 16, 4);\n    drawWheel(c, x + 30, y + 16, 4);\n    if (isDark) R(c, x + 39, y + 8, 12, 7, 'rgba(255,232,140,0.30)');\n  } else if (v.kind === 'police') {\n    // Xe C\u1ea3nh S\xe1t Giao Th\xf4ng to b\u1ef1 (40\xd720) nh\xe1y \u0111\xe8n Xanh-\u0110\u1ecf r\u1ef1c r\u1ee1\n    R(c, x + 1, y + 7, 38, 10, '#2B2118');\n    R(c, x + 2, y + 8, 36, 8, '#F8FAFC');\n    R(c, x + 2, y + 11, 36, 3, '#1D4ED8'); // S\u1ecdc xanh CSGT n\u1ed5i b\u1eadt\n    R(c, x + 16, y + 12, 8, 1, '#FDE047'); // Huy hi\u1ec7u v\xe0ng\n    R(c, x + 8, y + 1, 22, 7, '#2B2118');\n    R(c, x + 9, y + 2, 20, 6, '#F8FAFC');\n    R(c, x + 11, y + 3, 7, 4, '#93C5FD');\n    R(c, x + 19, y + 3, 8, 4, '#BFDBFE');\n    R(c, x + 36, y + 10, 3, 3, '#FEF08A');\n    R(c, x + 1, y + 10, 3, 3, '#EF4444');\n    drawWheel(c, x + 9, y + 16, 4);\n    drawWheel(c, x + 30, y + 16, 4);\n    // Thanh \u0111\xe8n c\xf2i \u01b0u ti\xean ch\u1edbp lu\xe2n phi\xean Xanh / \u0110\u1ecf\n    var blink = Math.floor(t * 10) % 2 === 0;\n    R(c, x + 14, y - 2, 5, 3, blink ? '#38BDF8' : '#1E3A8A');\n    R(c, x + 19, y - 2, 5, 3, blink ? '#991B1B' : '#EF4444');\n    c.globalAlpha = 0.42;\n    E(c, blink ? x + 16 : x + 22, y - 1, 9, 6, blink ? '#38BDF8' : '#EF4444');\n    c.globalAlpha = 1;\n  } else if (v.kind === 'truck') {\n    // Xe t\u1ea3i th\xf9ng l\u1edbn (52\xd724)\n    R(c, x + 1, y + 1, 34, 18, '#2B2118');\n    R(c, x + 2, y + 2, 32, 16, '#E2E8F0'); // Th\xf9ng h\xe0ng b\u1ea1c l\u1edbn\n    R(c, x + 2, y + 2, 32, 3, '#F8FAFC');\n    for (var tx = x + 6; tx < x + 32; tx += 5) R(c, tx, y + 5, 1, 12, '#94A3B8');\n    // Cabin \u0111\u1ea7u xe\n    R(c, x + 35, y + 5, 16, 14, '#2B2118');\n    R(c, x + 36, y + 6, 14, 12, v.col);\n    R(c, x + 41, y + 7, 8, 5, '#BAE6FD'); // K\xednh cabin\n    R(c, x + 48, y + 14, 3, 3, '#FEF08A'); // \u0110\xe8n pha\n    R(c, x + 1, y + 14, 2, 3, '#EF4444');\n    drawWheel(c, x + 11, y + 19, 4.5);\n    drawWheel(c, x + 43, y + 19, 4.5);\n    if (isDark) R(c, x + 51, y + 12, 12, 7, 'rgba(255,232,140,0.30)');\n  } else if (v.kind === 'bus') {\n    // Xe bu\xfdt S\xe0i G\xf2n to b\u1ef1 (66\xd725)\n    R(c, x + 1, y + 1, 64, 20, '#2B2118');\n    R(c, x + 2, y + 2, 62, 18, '#2563EB');\n    R(c, x + 2, y + 2, 62, 2, '#60A5FA'); // M\xe1i s\xe1ng\n    R(c, x + 2, y + 12, 62, 4, '#FFFFFF'); // S\u1ecdc tr\u1eafng bi\u1ec3u t\u01b0\u1ee3ng\n    R(c, x + 2, y + 16, 62, 4, '#1D4ED8');\n    // 7 C\u1eeda s\u1ed5 l\u1edbn s\xe1ng \u0111\xe8n\n    for (var bx = x + 5; bx < x + 54; bx += 7) {\n      R(c, bx, y + 5, 5, 6, isDark ? '#FFE891' : '#DBEAFE');\n      R(c, bx, y + 5, 5, 1, '#1E3A8A');\n    }\n    // K\xednh l\xe1i ph\xeda tr\u01b0\u1edbc & b\u1ea3ng tuy\u1ebfn\n    R(c, x + 56, y + 5, 7, 7, '#BFDBFE');\n    R(c, x + 57, y + 3, 5, 2, '#FDE047'); // \u0110\xe8n s\u1ed1 tuy\u1ebfn 01\n    R(c, x + 62, y + 15, 3, 3, '#FEF08A');\n    R(c, x + 1, y + 15, 2, 3, '#EF4444');\n    drawWheel(c, x + 14, y + 20, 4.8);\n    drawWheel(c, x + 51, y + 20, 4.8);\n    if (isDark) R(c, x + 65, y + 13, 14, 8, 'rgba(255,232,140,0.30)');\n  } else if (v.kind === 'container') {\n    // Xe Container \u0111\u1ea7u k\xe9o kh\u1ed5ng l\u1ed3 (82\xd728)\n    R(c, x + 1, y + 1, 58, 19, '#2B2118');\n    R(c, x + 2, y + 2, 56, 17, v.col); // Th\xf9ng container d\xe0i\n    R(c, x + 2, y + 2, 56, 2, 'rgba(255,255,255,0.22)');\n    for (var cx = x + 6; cx < x + 56; cx += 5) R(c, cx, y + 4, 2, 14, 'rgba(0,0,0,0.20)');\n    // Khung r\u01a1-mo\xf3c th\xe9p\n    R(c, x + 1, y + 20, 62, 3, '#334155');\n    // \u0110\u1ea7u k\xe9o l\u1edbn m\xe0u \u0111\u1ecf\n    R(c, x + 60, y + 5, 21, 18, '#2B2118');\n    R(c, x + 61, y + 6, 19, 16, '#DC2626');\n    R(c, x + 61, y + 6, 19, 2, '#F87171');\n    R(c, x + 68, y + 8, 10, 6, '#BAE6FD'); // K\xednh \u0111\u1ea7u k\xe9o\n    R(c, x + 78, y + 17, 3, 3, '#FEF08A'); // \u0110\xe8n pha l\u1edbn\n    // 3 Tr\u1ee5c b\xe1nh xe l\u1edbn\n    drawWheel(c, x + 10, y + 23, 4.8);\n    drawWheel(c, x + 21, y + 23, 4.8);\n    drawWheel(c, x + 71, y + 23, 4.8);\n    if (isDark) R(c, x + 81, y + 15, 14, 8, 'rgba(255,232,140,0.32)');\n  }\n  // \u0110\xe8n xi-nhan r\u1ebd quay \u0111\u1ea7u nh\u1ea5p nh\xe1y cam khi xe \u0111ang \u0111\u1ed5i l\xe0n tr\u01b0\u1edbc hi\u1ec7n tr\u01b0\u1eddng tai n\u1ea1n tr\xe1i\n  if (v.turning && Math.floor(t * 9) % 2 === 0) {\n    R(c, x + v.w - 3, y + Math.max(4, v.h - 7), 3, 3, '#F59E0B');\n    c.globalAlpha = 0.45;\n    E(c, x + v.w - 2, y + Math.max(5, v.h - 6), 5, 4, '#FDE047');\n    c.globalAlpha = 1;\n  }\n  c.restore();\n}\n\nfunction drawRiverBoat(c, b, t, isDark) {\n  var x = Math.round(b.x), y = Math.round(b.y);\n  var bob = Math.round(Math.sin(t * 2.4 + b.phase) * 0.9);\n  y += bob;\n  c.save();\n  if (b.dir < 0) {\n    c.translate(x + b.w / 2, 0);\n    c.scale(-1, 1);\n    c.translate(-(x + b.w / 2), 0);\n  }\n  // V\u1ec7t s\xf3ng tr\u1eafng r\u1ebd n\u01b0\u1edbc ph\xeda sau \u0111u\xf4i t\xe0u\n  var wake = Math.floor(t * 6) % 2;\n  R(c, x - 14, y + b.h - 3, 13, 2, 'rgba(255,255,255,0.65)');\n  R(c, x - 9 - wake * 2, y + b.h, 9, 1, 'rgba(255,255,255,0.42)');\n\n  if (b.kind === 'cruise') {\n    // T\xe0u du l\u1ecbch 2 t\u1ea7ng c\u1ee1 l\u1edbn (68\xd722)\n    R(c, x + 2, y + 12, 58, 9, '#2B2118');\n    R(c, x + 3, y + 13, 56, 7, '#F8FAFC');\n    R(c, x + 59, y + 14, 7, 5, '#F8FAFC'); // M\u0169i t\xe0u\n    R(c, x + 2, y + 18, 63, 3, '#B91C1C'); // \u0110\xe1y \u0111\u1ecf\n    R(c, x + 9, y + 5, 44, 8, '#2B2118');\n    R(c, x + 10, y + 6, 42, 7, '#FFF8E6'); // T\u1ea7ng 2\n    R(c, x + 7, y + 2, 48, 4, '#D97706'); // M\xe1i v\xf2m v\xe0ng\n    for (var wx = x + 13; wx < x + 49; wx += 6) {\n      R(c, wx, y + 8, 4, 4, isDark ? '#FFE066' : '#60A5FA');\n      R(c, wx, y + 14, 4, 3, isDark ? '#FFE066' : '#3B82F6');\n    }\n  } else if (b.kind === 'waterbus') {\n    // Saigon Waterbus c\u1ee1 l\u1edbn (54\xd720)\n    R(c, x + 1, y + 9, 45, 9, '#2B2118');\n    R(c, x + 2, y + 10, 43, 7, '#F4B93B');\n    R(c, x + 45, y + 12, 7, 5, '#F4B93B');\n    R(c, x + 6, y + 4, 34, 6, '#FFFFFF');\n    for (var wbx = x + 9; wbx < x + 36; wbx += 6) {\n      R(c, wbx, y + 5, 4, 4, isDark ? '#FFE891' : '#38BDF8');\n    }\n  } else {\n    // T\xe0u ch\u1edf h\xe0ng / S\xe0 lan container kh\u1ed5ng l\u1ed3 (78\xd724)\n    R(c, x + 1, y + 12, 68, 10, '#2B2118');\n    R(c, x + 2, y + 13, 66, 8, '#475569');\n    R(c, x + 68, y + 15, 8, 6, '#475569');\n    R(c, x + 2, y + 19, 73, 3, '#991B1B');\n    // Cabin l\xe1i l\u1edbn ph\xeda sau\n    R(c, x + 4, y + 3, 13, 10, '#2B2118');\n    R(c, x + 5, y + 4, 11, 9, '#F8FAFC');\n    R(c, x + 9, y + 6, 6, 4, '#93C5FD');\n    // 3 Kh\u1ed1i container l\u1edbn tr\xean s\xe0 lan\n    R(c, x + 20, y + 5, 15, 8, '#EA580C');\n    R(c, x + 36, y + 5, 15, 8, '#2563EB');\n    R(c, x + 52, y + 6, 14, 7, '#16A34A');\n  }\n  c.restore();\n}\n\nfunction drawBridgePedestrians(c, pedestrians, t) {\n  for (var i = 0; i < pedestrians.length; i++) {\n    var p = pedestrians[i];\n    var px = Math.round(p.x);\n    var u = Math.max(0, Math.min(1, (px - 890) / 378));\n    var deckY = Math.round(72 - Math.sin(u * Math.PI) * 5);\n    var step = Math.floor(t * 7 + i) % 2;\n    // B\xf3ng & ng\u01b0\u1eddi \u0111i b\u1ed9 2 chi\u1ec1u tr\xean C\u1ea7u \u0110i B\u1ed9\n    R(c, px - 1, deckY - 1, 4, 1, 'rgba(43,33,24,0.3)');\n    R(c, px, deckY - 4 + step, 1, 3, '#1E293B');\n    R(c, px + 2, deckY - 4 + (1 - step), 1, 3, '#1E293B');\n    R(c, px - 1, deckY - 8, 5, 4, p.shirt);\n    R(c, px, deckY - 11, 3, 3, '#FFD5B5');\n    R(c, px, deckY - 12, 3, 1, p.hair);\n  }\n}\n\n// H\xe0m v\u1ebd L\xe1 C\u1edd \u0110\u1ecf Sao V\xe0ng Vi\u1ec7t Nam c\u1ee1 l\u1edbn bay ph\u1ea5p ph\u1edbi 60fps tr\xean SV\u0110 Th\u1ed1ng Nh\u1ea5t (Q\u0110 230)\nfunction drawWavingVietnamFlag(c, x, y, w, h, poleH, t, withStar) {\n  // C\u1ed9t c\u1edd th\xe9p s\xe1ng & qu\u1ea3 c\u1ea7u v\xe0ng tr\xean \u0111\u1ec9nh\n  R(c, x - 1, y - 1, 2, poleH + 1, '#94A3B8');\n  R(c, x - 1, y - 1, 1, poleH, '#F8FAFC');\n  R(c, x - 2, y - 3, 3, 3, '#F4B93B');\n  // Th\xe2n l\xe1 c\u1edd \u0111\u1ecf u\u1ed1n l\u01b0\u1ee3n theo s\xf3ng sin 60fps\n  for (var dx = 0; dx < w; dx++) {\n    var phase = t * 6.5 - dx * 0.28;\n    var wave = Math.sin(phase);\n    var amp = (dx / w) * 2.4;\n    var dy = Math.round(wave * amp);\n    var col = wave > 0.45 ? '#EF4444' : (wave < -0.45 ? '#B91C1C' : '#DA251D');\n    R(c, x + 1 + dx, y + dy, 1, h, col);\n    // Vi\u1ec1n m\u1ea3nh s\u1eafc n\xe9t tr\xean/d\u01b0\u1edbi l\xe1 c\u1edd\n    R(c, x + 1 + dx, y + dy, 1, 1, '#991B1B');\n  }\n  if (withStar) {\n    // Ng\xf4i sao v\xe0ng 5 c\xe1nh s\u1eafc n\xe9t gi\u1eefa l\xe1 c\u1edd, l\u01b0\u1ee3n theo \u0111\xfang s\xf3ng t\u1ea1i t\xe2m l\xe1 c\u1edd\n    var cx = x + 1 + Math.floor(w / 2);\n    var midWave = Math.sin(t * 6.5 - (w / 2) * 0.28);\n    var cy = y + Math.floor(h / 2) + Math.round(midWave * 1.2);\n    if (w >= 20) {\n      // Ng\xf4i sao 5 c\xe1nh c\u1ee1 l\u1edbn (9\xd79px) s\u1eafc b\xe9n\n      c.save();\n      c.fillStyle = '#FFFF00';\n      c.beginPath();\n      for (var spi = 0; spi < 10; spi++) {\n        var r = spi % 2 === 0 ? 4.8 : 2.0;\n        var ang = -Math.PI / 2 + (spi * Math.PI) / 5;\n        var sx = Math.round(cx + Math.cos(ang) * r);\n        var sy = Math.round(cy + Math.sin(ang) * r);\n        if (spi === 0) c.moveTo(sx, sy); else c.lineTo(sx, sy);\n      }\n      c.closePath();\n      c.fill();\n      // C\u1ee7ng c\u1ed1 t\xe2m sao r\xf5 n\xe9t t\u1eebng pixel\n      R(c, cx - 1, cy - 1, 3, 3, '#FFFF00');\n      R(c, cx, cy - 4, 1, 2, '#FFFF00');\n      c.restore();\n    } else {\n      // Ng\xf4i sao nh\u1ecf cho c\u1edd ph\u1ee5 2 b\xean c\xe1nh\n      R(c, cx, cy - 2, 1, 5, '#FFFF00');\n      R(c, cx - 2, cy, 5, 1, '#FFFF00');\n      R(c, cx - 1, cy - 1, 3, 3, '#FFFF00');\n    }\n  }\n}\n\nfunction drawLeftAccidentLiveFx(c, t, isDark) {\n  // \u0110\xe8n hazard 4 g\xf3c nh\u1ea5p nh\xe1y lu\xe2n phi\xean tr\xean 2 xe tai n\u1ea1n nh\u1eb9 b\xean tr\xe1i (x: 6..42)\n  var blink = Math.floor(t * 4.5) % 2 === 0;\n  if (blink) {\n    R(c, 7, 115, 2, 2, '#F59E0B'); R(c, 34, 115, 2, 2, '#F59E0B');\n    R(c, 28, 128, 2, 2, '#F59E0B'); R(c, 38, 128, 2, 2, '#F59E0B');\n    c.save();\n    c.globalAlpha = isDark ? 0.42 : 0.25;\n    E(c, 34, 117, 6, 4, '#FACC15');\n    E(c, 37, 128, 5, 4, '#FACC15');\n    c.restore();\n  }\n  // L\xe0n kh\xf3i t\u1ea3n nhi\u1ec7t tr\u1eafng x\xe1m b\u1ed1c nh\u1eb9 t\u1eeb n\u1eafp capo xe va ch\u1ea1m\n  for (var si = 0; si < 3; si++) {\n    var sp = (t * 0.8 + si * 0.33) % 1;\n    c.save();\n    c.globalAlpha = (1 - sp) * 0.48;\n    R(c, 32 + Math.round(Math.sin(t * 2.2 + si) * 2), Math.round(115 - sp * 14), 3, 2, '#E2E8F0');\n    c.restore();\n  }\n  // CSGT #2 \u0111i\u1ec1u ti\u1ebft quay \u0111\u1ea7u t\u1ea1i n\xfat ph\xe2n lu\u1ed3ng b\xean tr\xe1i (x: 54, y: 95)\n  drawTrafficPolice(c, 54, 95, t + 0.9);\n}\n\nfunction drawRiverArtProductionFx(c, t, pal) {\n  var isDark = pal.mode !== 'day';\n  // 1. S\u01b0\u01a1ng m\xf9 kh\xed quy\u1ec3n & H\xf2a s\u1eafc chuy\u1ec3n v\xf9ng Ph\u1ed1 <-> B\u1edd s\xf4ng (x: 800..1360)\n  c.save();\n  c.globalAlpha = isDark ? 0.14 : 0.11;\n  R(c, 810, 44, 548, 14, pal.mode === 'night' ? '#38BDF8' : (pal.mode === 'sunset' ? '#FDBA74' : '#E0F2FE'));\n  c.restore();\n\n  // 2. B\xf3ng \u0111\u1ed5 g\u1ea7m C\u1ea7u Ba Son & 4 tr\u1ee5 C\u1ea7u \u0110i B\u1ed9 l\xean m\u1eb7t s\xf4ng (clip g\u1ecdn \u0111\xfang l\xf2ng s\xf4ng x >= 890, 0% tr\xe0n l\xean Ch\xf9a & v\u1ec9a h\xe8)\n  c.save();\n  c.beginPath(); c.rect(890, 56, 378, 108); c.clip();\n  c.globalAlpha = isDark ? 0.28 : 0.20;\n  R(c, 892, 138, 376, 8, '#0F172A');\n  var pPiers = [948, 1028, 1130, 1210];\n  for (var pi = 0; pi < pPiers.length; pi++) {\n    R(c, pPiers[pi] + 1, 84, 6, 8, '#0F172A');\n    // G\u1ee3n s\xf3ng v\xf2ng tr\xf2n quanh ch\xe2n tr\u1ee5 c\u1ea7u\n    var rw = ((t * 1.4 + pi * 0.25) % 1);\n    c.save();\n    c.globalAlpha = (1 - rw) * 0.42;\n    R(c, pPiers[pi] - Math.round(rw * 4), 85 + Math.round(rw), 6 + Math.round(rw * 8), 1, pal.waterGlint);\n    c.restore();\n  }\n\n  // 3. Ph\u1ea3n chi\u1ebfu th\xe1p C\u1ea7u Ba Son & d\xe3y \u0111\xe8n s\xf4ng rung theo s\xf3ng n\u01b0\u1edbc\n  c.globalAlpha = isDark ? 0.34 : 0.22;\n  for (var ry = 80; ry < 158; ry += 3) {\n    var waveShift = Math.round(Math.sin(t * 2.8 + ry * 0.45) * 2.2);\n    // Ph\u1ea3n chi\u1ebfu th\xe1p tr\u1ee5 C\u1ea7u Ba Son (x ~ 1084)\n    if (ry > 138) {\n      R(c, 1082 + waveShift, ry, 7, 1, isDark ? '#FFE08A' : '#E2E8F0');\n    }\n    // Ph\u1ea3n chi\u1ebfu d\xe3y \u0111\xe8n C\u1ea7u \u0110i B\u1ed9 & B\u1ebfn B\u1ea1ch \u0110\u1eb1ng d\u01b0\u1edbi s\xf4ng (y: 78..95)\n    if (ry >= 78 && ry <= 94) {\n      for (var glx = 908; glx < 1252; glx += 34) {\n        R(c, glx + waveShift, ry, 5, 1, pal.waterGlint);\n      }\n    }\n  }\n  c.restore();\n\n  // 4. \u0110\xe8n c\u1ea3nh b\xe1o ch\u1edbp v\xe0ng tr\xean \u0111\u1ec9nh c\u1ee5m bi\u1ec3n C\u1ea5m Heo b\xean ph\u1ea3i (x: 1328 & 1336) & \u0111\xe8n c\u1ed5ng Gantry (x: 871)\n  if (Math.floor(t * 3.6) % 2 === 0) {\n    R(c, 1328, 46, 2, 2, '#F59E0B');\n    R(c, 1336, 68, 2, 2, '#F59E0B');\n    c.save();\n    c.globalAlpha = isDark ? 0.38 : 0.20;\n    E(c, 1329, 47, 5, 4, '#FDE047');\n    c.restore();\n  }\n  if (isDark) {\n    c.save();\n    c.globalAlpha = 0.22;\n    E(c, 871, 82, 16, 4, '#22C55E');\n    c.restore();\n  }\n\n  // 5. L\xe1 xanh bay nh\u1eb9 \u1edf r\u1eb7ng c\xe2y Th\u1ee7 Thi\xeam (x: 1272..1355)\n  for (var lf = 0; lf < 3; lf++) {\n    var lt = (t * 0.35 + lf * 0.34) % 1;\n    var lx2 = 1280 + lf * 28 + Math.round(Math.sin(t * 2 + lf) * 5);\n    var ly2 = Math.round(54 + lt * 22);\n    R(c, lx2, ly2, 2, 1, '#86EFAC');\n  }\n}\n\nfunction drawSaigonLiveTrafficAndRiver(c, t, pal, vehicles, boats, pedestrians, pigState, drawPigFn) {\n  var isDark = pal.mode !== 'day';\n\n  // 1. Kh\xf3i n\u1ed3i Ph\u1edf b\u1ed1c l\xean (x: 74, y: 55) & Kh\xf3i h\u01b0\u01a1ng Ch\xf9a c\u1ed5 k\xednh (x: 770, y: 57)\n  for (var si = 0; si < 3; si++) {\n    var st = (t * 0.9 + si * 0.33) % 1;\n    c.save();\n    c.globalAlpha = (1 - st) * 0.55;\n    R(c, 73 + Math.round(Math.sin(t * 2.5 + si) * 2), Math.round(55 - st * 14), 3, 2, '#FFFDF7');\n    R(c, 769 + Math.round(Math.sin(t * 2.0 + si * 1.3) * 2), Math.round(57 - st * 16), 2, 2, '#F1F5F9');\n    c.restore();\n  }\n\n  // 2. C\u1edd \u0111\u1ecf sao v\xe0ng Vi\u1ec7t Nam C\u1ee0 L\u1edaN bay ph\u1ea5p ph\u1edbi \u0111\u1ea7y t\u1ef1 h\xe0o tr\xean SV\u0110 Th\u1ed1ng Nh\u1ea5t (Q\u0110 230)\n  drawWavingVietnamFlag(c, 608, 3, 26, 17, 25, t, true);\n  drawWavingVietnamFlag(c, 558, 12, 12, 8, 16, t + 0.8, true);\n  drawWavingVietnamFlag(c, 658, 12, 12, 8, 16, t + 1.5, true);\n\n  // 3. Qu\u1ea7ng \u0111\xe8n pha SV\u0110 Th\u1ed1ng Nh\u1ea5t l\u1ea5p l\xe1nh\n  if (isDark) {\n    c.save();\n    c.globalAlpha = 0.22 + Math.sin(t * 2) * 0.04;\n    var fls = [545, 577, 647, 679];\n    for (var fli = 0; fli < fls.length; fli++) {\n      E(c, fls[fli], 12, 10, 7, '#FFF9C4');\n    }\n    c.restore();\n  }\n\n  // 4. Hi\u1ec7u \u1ee9ng Art Production m\u1eb7t s\xf4ng, s\u01b0\u01a1ng m\xf9 h\xf2a s\u1eafc & s\xf3ng n\u01b0\u1edbc + ng\u01b0\u1eddi \u0111i b\u1ed9 tr\xean C\u1ea7u \u0110i B\u1ed9\n  drawRiverArtProductionFx(c, t, pal);\n  c.save();\n  c.beginPath(); c.rect(760, 56, 508, 108); c.clip();\n  for (var wi = 0; wi < 20; wi++) {\n    var wx = 896 + ((wi * 43 + Math.floor(t * 9 * (wi % 2 ? 1 : -1))) % 364 + 364) % 364;\n    var wy = 78 + (wi * 13) % 82;\n    R(c, wx, wy, 8, 1, pal.waterGlint);\n  }\n  c.restore();\n  if (pedestrians && pedestrians.length) {\n    drawBridgePedestrians(c, pedestrians, t);\n  }\n\n  // 5. N\u1ebfu Heo \u0111ang \u0111i b\u1ed9 \u1edf t\u1ea7ng tr\xean (v\u1ec9a h\xe8 / C\u1ea7u \u0110i B\u1ed9 / C\xf4ng vi\xean Th\u1ee7 Thi\xeam, y < 94) -> v\u1ebd tr\u01b0\u1edbc c\xe1c l\xe0n xe\n  var pigY = pigState ? pigState.y : 80;\n  if (drawPigFn && pigY < 94) drawPigFn();\n\n  // 6. Hi\u1ec7n tr\u01b0\u1eddng tai n\u1ea1n hazard + CSGT #2 b\xean tr\xe1i & L\xe0n xe tr\xean (lane === 0)\n  drawLeftAccidentLiveFx(c, t, isDark);\n  for (var vi = 0; vi < vehicles.length; vi++) {\n    if (vehicles[vi].lane === 0) drawVehicle(c, vehicles[vi], t, isDark);\n  }\n  // N\u1ebfu Heo \u0111ang l\xe1i xe m\xe1y \u1edf l\xe0n tr\xean (94 <= y < 126)\n  if (drawPigFn && pigY >= 94 && pigY < 126) drawPigFn();\n\n  // 7. CSGT \xe1o v\xe0ng 12\xd722 \u0111\u1ee9ng b\u1ee5c gi\u1eefa giao l\u1ed9 (x: 468, y: 130)\n  drawTrafficPolice(c, 468, 130, t);\n\n  // 8. L\xe0n xe d\u01b0\u1edbi (\u0110\u1ea1i l\u1ed9 + C\u1ea7u Ba Son + Th\u1ee7 Thi\xeam, lane === 1)\n  for (var vj = 0; vj < vehicles.length; vj++) {\n    if (vehicles[vj].lane === 1) drawVehicle(c, vehicles[vj], t, isDark);\n  }\n  // N\u1ebfu Heo \u0111ang l\xe1i xe m\xe1y \u1edf l\xe0n d\u01b0\u1edbi (y >= 126)\n  if (drawPigFn && pigY >= 126) drawPigFn();\n\n  // 9. 3 T\xe0u thuy\u1ec1n l\u1edbn r\u1ebd s\xf3ng ch\u1ea1y d\u01b0\u1edbi g\u1ea7m C\u1ea7u Ba Son tr\xean S\xf4ng S\xe0i G\xf2n (x: 840..1264, y: 136..164)\n  c.save();\n  c.beginPath(); c.rect(840, 136, 426, 28); c.clip();\n  for (var bi = 0; bi < boats.length; bi++) {\n    drawRiverBoat(c, boats[bi], t, isDark);\n  }\n  // Ph\u1ee7 b\xf3ng r\xe2m g\u1ea7m C\u1ea7u Ba Son l\xean n\xf3c t\xe0u l\xfac \u0111i qua g\u1ea7m (y: 136..143)\n  c.globalAlpha = 0.24;\n  R(c, 892, 137, 376, 5, '#0F172A');\n  c.restore();\n}\n"}},826,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function n(n){return n&&n.__esModule?n:{default:n}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PigFlightGameView",{enumerable:!0,get:function(){return x}});var t=r(_d[0]);r(_d[1]);var e=n(r(_d[2])),o=n(r(_d[3])),l=n(r(_d[4])),c=n(r(_d[5])),s=r(_d[6]),f=(function(n){if(n&&n.__esModule)return n;var t={};return n&&Object.keys(n).forEach(function(e){if('default'!==e){var o=Object.getOwnPropertyDescriptor(n,e);Object.defineProperty(t,e,o.get?o:{enumerable:!0,get:function(){return n[e]}})}}),t.default=n,t})(r(_d[7])),y=r(_d[8]),d=r(_d[9]),p=r(_d[10]);s.WebView;const x=({onBack:n,onSwitchGame:e,tickets:s=3,food:x=10,hunger:u=75,onFeedPig:b,onUseTicket:F,onBuyTicket:B,onSaveStats:v})=>{const k=(0,t.useRef)(null),w=(0,t.useRef)(s);(0,t.useEffect)(()=>{k.current&&'function'==typeof k.current.injectJavaScript&&k.current.injectJavaScript(`window.__syncTickets && window.__syncTickets(${Number(s)||0}); true;`)},[s]);const R=(0,t.useMemo)(()=>`\n<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">\n<script>\n/* Quy\u1ebft \u0111\u1ecbnh 148: c\u1ea7u n\u1ed1i b\u1eaft l\u1ed7i JS \u2014 b\u1eafn v\u1ec1 React Native thay v\xec ch\u1ebft \xe2m th\u1ea7m */\nwindow.onerror = function (msg, src, line, col) {\n  try {\n    if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {\n      window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'JS_ERROR', message: String(msg), line: line || 0, col: col || 0 }));\n    }\n  } catch (e) {}\n  return false;\n};\n<\/script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'">\n<style>\n:root {\n  --page: #F6EEDC;\n  --screen: #F6EEDC;\n  --card: #FFFBF1;\n  --ink: #2B2118;\n  --muted: #85735E;\n  --pig: #F9B8C4;\n  --green: #5E9A57;\n  --red: #E0452B;\n  --gold: #F4B93B;\n  --line: #D9C9A4;\n  --f-display: 'Baloo 2', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;\n  --f-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;\n}\n* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }\nbody {\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  background: #58B6EE;\n  color: var(--ink);\n  font: 600 14px/1.4 var(--f-body);\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n/* Top game switch bar */\n.gbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin-bottom: 10px;\n}\n.gseg {\n  display: flex;\n  background: var(--card);\n  border: 2.5px solid var(--ink);\n  border-radius: 999px;\n  padding: 2px;\n  box-shadow: 0 3px 0 var(--ink);\n}\n.gseg button {\n  font: 800 12px/1.2 var(--f-body);\n  padding: 5px 12px;\n  border-radius: 999px;\n  border: none;\n  background: transparent;\n  color: var(--ink);\n  cursor: pointer;\n}\n.gseg button.active {\n  background: var(--ink);\n  color: var(--page);\n}\n.gtix {\n  font: 800 12px/1.2 var(--f-body);\n  background: var(--card);\n  border: 2.5px solid var(--ink);\n  border-radius: 999px;\n  padding: 5px 10px;\n  box-shadow: 0 3px 0 var(--ink);\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.btn {\n  font: 800 13px/1.2 var(--f-body);\n  color: var(--ink);\n  background: var(--card);\n  border: 2.5px solid var(--ink);\n  border-radius: 999px;\n  padding: 7px 14px;\n  box-shadow: 0 3px 0 var(--ink);\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }\n.btn.big { flex: 2 1 120px; background: var(--pig); font-size: 15px; }\n.btn.gold { background: var(--gold); }\n.btn.small { padding: 5px 10px; font-size: 12px; }\n.card {\n  background: var(--card);\n  border: 2.5px solid var(--ink);\n  border-radius: 20px;\n  box-shadow: 0 3px 0 var(--ink);\n}\n.label {\n  font: 800 11px/1.2 var(--f-body);\n  letter-spacing: .14em;\n  text-transform: uppercase;\n  color: var(--muted);\n}\n.flytop {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.flytop .who {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n}\n.flytop .who b {\n  font: 800 20px/1.1 var(--f-display);\n}\n.flytop .who span {\n  font-size: 12px;\n  color: var(--muted);\n  font-weight: 700;\n}\n.fscore {\n  flex: none;\n  min-width: 54px;\n  text-align: center;\n  padding: 4px 6px 5px;\n  background: var(--card);\n  border: 2.5px solid var(--ink);\n  border-radius: 14px;\n  box-shadow: 0 3px 0 var(--ink);\n}\n.fscore b {\n  display: block;\n  font: 800 18px/1.1 var(--f-display);\n  font-variant-numeric: tabular-nums;\n}\n.flyhud-row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 100%;\n  max-width: 380px;\n  margin: 0 auto 6px;\n  flex-shrink: 0;\n  gap: 8px;\n}\n.fbadge {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 4px 12px;\n  background: var(--card);\n  border: 2px solid var(--ink);\n  border-radius: 999px;\n  box-shadow: 0 2px 0 var(--ink);\n}\n.fbadge.gold {\n  background: var(--gold);\n}\n.fbadge .label {\n  font: 800 11px/1 var(--f-body);\n  letter-spacing: .08em;\n  color: var(--ink);\n}\n.fbadge b {\n  font: 800 16px/1 var(--f-display);\n  color: var(--ink);\n  font-variant-numeric: tabular-nums;\n}\n.scene.flywrap {\n  position: relative;\n  flex: 1;\n  min-height: 0;\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  background: #58B6EE;\n  border: none;\n  border-radius: 0;\n  box-shadow: none;\n  overflow: hidden;\n  touch-action: manipulation;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.scene.flywrap canvas {\n  width: 100%;\n  height: 100%;\n  display: block;\n  image-rendering: pixelated;\n  image-rendering: -webkit-crisp-edges;\n  image-rendering: -moz-crisp-edges;\n  image-rendering: crisp-edges;\n  cursor: pointer;\n  touch-action: manipulation;\n}\n.fly-float-hud {\n  position: absolute;\n  top: 10px;\n  left: 12px;\n  right: 12px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  pointer-events: none;\n  z-index: 8;\n}\n.fly-score-pill {\n  padding: 3px 12px;\n  background: rgba(255, 251, 241, 0.92);\n  border: 2.5px solid var(--ink);\n  border-radius: 999px;\n  box-shadow: 0 2px 0 var(--ink);\n  font: 800 16px/1.2 var(--f-display);\n  color: var(--ink);\n  font-variant-numeric: tabular-nums;\n}\n.fly-score-pill.gold {\n  background: rgba(244, 185, 59, 0.94);\n  font-size: 13px;\n}\n.flytoast {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  top: 48px;\n  text-align: center;\n  pointer-events: none;\n  opacity: 0;\n  transform: translateY(-6px);\n  transition: opacity .2s, transform .2s;\n  font: 800 12.5px/1.25 var(--f-body);\n  padding: 6px 10px;\n  background: var(--card);\n  border: 2.5px solid var(--ink);\n  border-radius: 14px;\n  box-shadow: 0 3px 0 var(--ink);\n  z-index: 2;\n}\n.flytoast.on { opacity: 1; transform: none; }\n.flyhint {\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: 50%;\n  transform: translateY(-50%);\n  text-align: center;\n  pointer-events: none;\n  font: 800 12px/1.2 var(--f-body);\n  letter-spacing: .08em;\n  text-transform: uppercase;\n  color: var(--ink);\n  z-index: 2;\n}\n.flyhint span {\n  display: inline-block;\n  padding: 8px 18px;\n  background: var(--gold);\n  border: 3px solid var(--ink);\n  border-radius: 999px;\n  box-shadow: 0 3px 0 var(--ink);\n  animation: fbob 1s ease-in-out infinite alternate;\n}\n@keyframes fbob { to { transform: translateY(-5px); } }\n[hidden] { display: none !important; }\n.flyover[hidden] { display: none !important; }\n.flyover {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 14px;\n  background: rgba(43,33,24,.6);\n  z-index: 3;\n}\n.flyover .fo {\n  width: 100%;\n  max-width: 290px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  text-align: center;\n  padding: 14px;\n}\n.flyover .fo>b { font: 800 21px/1.1 var(--f-display); }\n.flyover .fo p { margin: 0; font-size: 13px; font-weight: 700; }\n.fgrid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 6px;\n}\n.fgrid div {\n  padding: 6px 2px;\n  background: var(--screen);\n  border: 2.5px solid var(--ink);\n  border-radius: 14px;\n}\n.fgrid b {\n  display: block;\n  font: 800 17px/1.1 var(--f-display);\n  font-variant-numeric: tabular-nums;\n}\n.fgrid span {\n  font-size: 10px;\n  color: var(--muted);\n  font-weight: 700;\n}\n.pact {\n  display: flex;\n  gap: 8px;\n  justify-content: center;\n  margin-top: 4px;\n}\n.flystats {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 6px;\n  margin-top: 10px;\n}\n.flystats>div {\n  min-width: 0;\n  padding: 6px 8px;\n  background: var(--card);\n  border: 2.5px solid var(--ink);\n  border-radius: 14px;\n  box-shadow: 0 3px 0 var(--ink);\n  text-align: center;\n}\n.flystats b {\n  display: block;\n  font: 800 17px/1.1 var(--f-display);\n  font-variant-numeric: tabular-nums;\n}\n.flyctl {\n  display: flex;\n  gap: 6px;\n  margin-top: 10px;\n  flex-wrap: wrap;\n}\n.flyctl .btn {\n  flex: 1 1 0;\n  min-width: 0;\n  justify-content: center;\n  min-height: 40px;\n}\n.flyfood-scroll {\n  display: flex;\n  gap: 6px;\n  overflow-x: auto;\n  padding-bottom: 2px;\n}\n.fd {\n  flex: 0 0 auto;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  padding: 6px 8px;\n  background: var(--screen);\n  border: 2px solid var(--ink);\n  border-radius: 12px;\n  min-width: 58px;\n}\n.fd canvas {\n  width: 24px;\n  height: 24px;\n  image-rendering: pixelated;\n  image-rendering: crisp-edges;\n}\n.fd b {\n  font: 800 11px/1.2 var(--f-body);\n  margin-top: 2px;\n}\n.fd span {\n  font: 700 10px/1.1 var(--f-body);\n  color: var(--muted);\n}\n</style>\n</head>\n<body>\n\n  <div class="scene flywrap" id="flyWrap">\n    <canvas id="flyCv" width="176" height="312"></canvas>\n    <div class="fly-float-hud">\n      <div class="fly-score-pill">\u0110I\u1ec2M <b id="flyScore">0</b></div>\n      <div class="fly-score-pill gold">\u2605 <b id="flyBest">0</b></div>\n    </div>\n    <div class="flytoast" id="flyToast"></div>\n    <div class="flyhint" id="flyHint"><span>CH\u1ea0M \u0110\u1ec2 BAY</span></div>\n    <div class="flyover" id="flyOver" hidden></div>\n  </div>\n\n<script>\n(function(){\n'use strict';\nconst $ = id => document.getElementById(id);\nfunction notify(type, data) {\n  if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {\n    window.ReactNativeWebView.postMessage(JSON.stringify(Object.assign({ type }, data || {})));\n  }\n}\n\n// Chuy\u1ec3n game (guarded v\xec \u0111\xe3 h\u1ee3p nh\u1ea5t l\xean 1-Row 16-bit RN TopBar \u2014 Ch\u1ec9 2 game d\u1ecdc 9:16)\nconst tabCrossEl = $('tabCross'); if (tabCrossEl) tabCrossEl.addEventListener('click', () => notify('SWITCH_GAME', { game: 'cross' }));\n\n/* ====== HEO BAY 1:1 T\u1eea PROTOTYPE V\xcd HEO CON ====== */\nfunction mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}\nconst PAL={o:'#4B2B21',p:'#F9B8C4',s:'#EE90A6',n:'#F08DA4',h:'#FFE3E8',k:'#2B2118',g:'#F4B93B',G:'#B97A14',w:'#FFFFFF'};\nconst R=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};\nconst E=(c,cx,cy,rx,ry,col)=>{c.fillStyle=col;for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++)if(x*x/(rx*rx)+y*y/(ry*ry)<=1)c.fillRect(cx+x,cy+y,1,1)};\nfunction shape(c,rows,fill,ox,oy,outline=true){\n  if(outline){c.fillStyle=PAL.o;for(const [ax,ay] of [[-1,0],[1,0],[0,-1],[0,1]])for(const [y,x0,x1] of rows)c.fillRect(ox+x0+ax,oy+y+ay,x1-x0+1,1)}\n  c.fillStyle=fill;for(const [y,x0,x1] of rows)c.fillRect(ox+x0,oy+y,x1-x0+1,1);\n}\nfunction mk(w,h,fn){const cv=document.createElement('canvas');cv.width=w;cv.height=h;fn(cv.getContext('2d'));return cv}\n\nconst HEART=[[0,1,0,1,0],[1,1,1,1,1],[0,1,1,1,0],[0,0,1,0,0]];\nfunction heart(c,x,y,col){c.fillStyle=col;HEART.forEach((r,j)=>r.forEach((v,i)=>{if(v)c.fillRect(x+i,y+j,1,1)}))}\n\nconst DIG={\n  '0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111',\n  '4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001',\n  '8':'111101111101111','9':'111101111001111','.':'000000000000010','+':'000010111010000'\n};\nfunction stamp(c,s,x,y,col){[...s].forEach((ch,k)=>{const p=DIG[ch];if(!p)return;for(let i=0;i<15;i++)if(p[i]==='1')R(c,x+k*4+(i%3),y+((i/3)|0),1,1,col)})}\n\n/* Sprite heo 24x20 chu\u1ea9n 1:1 prototype (C\xf3 4 ch\xe2n, m\xf5m nh\xf4, tai v\u1ec3nh, chu\xf4ng c\u1ed5, \u0111u\xf4i cong) */\nfunction drawPigSprite(c,o){\n  const ox=1,oy=3,sleep=o.pose==='sleep',eat=o.pose==='eat',walk=o.pose==='walk',sad=o.mood==='sad'&&!o.happy;\n  const bob=(walk&&o.frame===1)?-1:0;\n  const bodyDy=sleep?3:bob,headDy=sleep?5:eat?4:sad?1:bob,headDx=sleep?-1:eat?1:0;\n  if(!sleep){\n    const raised=i=>walk&&(o.frame===0?(i===1||i===2):(i===0||i===3));\n    const legs=[[3,PAL.p],[9,PAL.p],[6,PAL.s],[12,PAL.s]];\n    [2,3,0,1].forEach(i=>{const x=legs[i][0];\n      const rows=[[11,x,x+1],[12,x,x+1],[13,x,x+1]];if(!raised(i))rows.push([14,x,x+1]);\n      shape(c,rows,legs[i][1],ox,oy)});\n  }\n  shape(c,[[4,0,1],[5,0,0],[6,0,1]],PAL.p,ox,oy+bodyDy+(o.tail?1:0));\n  shape(c,[[4,4,12],[5,3,13],[6,2,14],[7,2,14],[8,2,14],[9,2,14],[10,2,14],[11,3,13]],PAL.p,ox,oy+bodyDy);\n  R(c,ox+5,oy+bodyDy+5,3,1,PAL.h);\n  const hx=ox+headDx,hy=oy+headDy,hp=(x,y,col)=>R(c,hx+x,hy+y,1,1,col);\n  shape(c,[[6,20,21],[7,20,21],[8,20,21]],PAL.n,hx,hy);\n  shape(c,[[3,14,18],[4,13,19],[5,13,19],[6,13,19],[7,13,19],[8,13,19],[9,14,18]],PAL.p,hx,hy);\n  shape(c,[[1,15,16],[2,14,17]],PAL.p,hx,hy);R(c,hx+14,hy+3,5,1,PAL.p);hp(16,2,PAL.s);\n  R(c,hx+14,hy+4,2,1,PAL.h);\n  hp(21,6,PAL.k);hp(21,8,PAL.k);\n  if(o.happy){hp(16,6,PAL.k);hp(17,5,PAL.k);hp(18,6,PAL.k)}\n  else if(o.blink||sleep||eat){hp(16,6,PAL.k);hp(17,6,PAL.k)}\n  else{R(c,hx+16,hy+5,2,2,PAL.k);hp(16,5,PAL.w)}\n  if(sad){hp(16,4,PAL.k);hp(17,3,PAL.k);hp(18,7,'#7EC8F0');hp(18,8,'#7EC8F0')}\n  else{hp(17,8,PAL.s);hp(18,8,PAL.s)}\n  R(c,ox+11,oy+bodyDy+9,2,1,PAL.g);R(c,ox+11,oy+bodyDy+10,2,1,PAL.G);\n}\nconst hp=mk(24,20,c=>drawPigSprite(c,{blink:false}));\nconst hpx=hp.getContext('2d');\n\n/* Biomes, tr\u1eddi, parallax \u2014 To\xe0n m\xe0n h\xecnh d\u1ecdc 9:16 (176\xd7312) \u2014 Quy\u1ebft \u0111\u1ecbnh 172 */\nconst FW=176,FH=312,GY=278,BLEN=900,TR=140,OW=16;\nconst BIOMES=[\n  {id:'vuon',n:'V\u01b0\u1eddn nh\xe0',skin:'bamboo'},\n  {id:'ruong',n:'Ru\u1ed9ng l\xfaa',skin:'post'},\n  {id:'pho',n:'Ph\u1ed1 nh\xe0',skin:'pole'},\n  {id:'ao',n:'Ao sen',skin:'lotus'}\n];\nconst toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');\nconst hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));\nconst mix=(a,b,t)=>{const A=hx(a),B=hx(b);return toHex(A.map((v,i)=>v+(B[i]-v)*t))};\nconst SKY=[[0,'#F7B6A0','#FBE3B8'],[.14,'#8FD0F2','#E3F3F8'],[.4,'#58B6EE','#C3E9F8'],[.58,'#F29A62','#FFD9A0'],[.7,'#6B4A86','#EE9A74'],[.8,'#1D2A4F','#3A4C80'],[.94,'#1D2A4F','#3A4C80'],[1,'#F7B6A0','#FBE3B8']];\nfunction skyAt(u){let i=0;while(i<SKY.length-2&&u>SKY[i+1][0])i++;const a=SKY[i],b=SKY[i+1],t=Math.max(0,Math.min(1,(u-a[0])/(b[0]-a[0])));return[mix(a[1],b[1],t),mix(a[2],b[2],t)]}\nconst nightness=u=>u<.68?0:u<.8?(u-.68)/.12:u<.94?1:Math.max(0,(1-u)/.06);\nconst SR=mulberry32(99);\nconst STARS=Array.from({length:36},()=>[(SR()*FW)|0,(SR()*130)|0,SR()]);\n\n/* C\u1ea3nh n\u1ec1n Far, Mid, Ground */\nconst SKYL=[[0,16,58],[17,12,40],[30,18,74],[49,14,52],[64,20,66],[85,12,44],[98,18,80],[117,14,56],[132,20,62],[153,12,48],[166,10,36]];\nfunction skyline(c,lit){\n  const rd=mulberry32(5),pal=['#BAB6CC','#CDB9B2','#ACBCC8','#C8C4B2'];\n  SKYL.forEach(([x,w,h],i)=>{const y=110-h;\n    if(!lit){R(c,x,y,w,h,pal[i%4]);R(c,x,y,w,2,'rgba(255,255,255,.35)');R(c,x+w-2,y,2,h,'rgba(60,50,80,.18)')}\n    for(let wy=y+6;wy<104;wy+=6)for(let wx=x+3;wx<x+w-3;wx+=5){const on=rd()<.55;if(lit){if(on)R(c,wx,wy,2,3,'#FFD76A')}else R(c,wx,wy,2,3,'#8C88A6')}});\n}\nfunction mkFar(b,lit){return mk(FW,110,(c)=>{\n  const s=x=>x/FW*Math.PI*2;\n  if(b===0){\n    for(let x=0;x<FW;x++){\n      const h=34+Math.round(12*Math.sin(s(x)*2)+7*Math.sin(s(x)*5));\n      R(c,x,110-h,1,h,'#B5DB9A');\n      const h2=20+Math.round(9*Math.sin(s(x)*3+1));\n      R(c,x,110-h2,1,h2,'#9AC97E');\n    }\n    // R\u1eb7ng tre xa x\u0103m\n    [22, 86, 148].forEach(bx => {\n      for(let i=0; i<3; i++) R(c, bx+i*3, 62+i*2, 2, 28, '#7BAF62');\n    });\n  }\n  else if(b===1){\n    // D\xe3y n\xfai \u0111\xe1 v\xf4i Tr\xe0ng An / Ninh B\xecnh karst peaks\n    for(let x=0;x<FW;x++){\n      const k1 = Math.pow(Math.abs(Math.sin(s(x)*1.5 + .2)), 1.6);\n      const k2 = Math.pow(Math.abs(Math.cos(s(x)*2.5)), 2);\n      const h = 30 + Math.round(46 * k1 + 16 * k2);\n      R(c,x,110-h,1,h,'#8B9EA8');\n      const h2 = 16 + Math.round(24 * Math.pow(Math.abs(Math.sin(s(x)*3 + .8)), 1.4));\n      R(c,x,110-h2,1,h2,'#6C8290');\n    }\n    // \u0110\xe0n c\xf2 tr\u1eafng bay l\u01b0\u1ee3n tr\xean r\u1eb7ng n\xfai\n    [[24, 24], [34, 20], [108, 30], [120, 26]].forEach(([ex, ey]) => {\n      R(c, ex, ey, 3, 1, '#FFFBF1');\n      R(c, ex+1, ey-1, 1, 1, '#FFFBF1');\n    });\n  }\n  else if(b===2){\n    skyline(c,lit);\n    // Landmark 81 (t\xf2a th\xe1p b\u1eadc thang cao nh\u1ea5t S\xe0i G\xf2n)\n    const lx = 58, ly = 12;\n    R(c, lx+4, ly, 2, 98, lit ? '#8AA0C8' : '#7FA0C0');\n    R(c, lx+2, ly+12, 6, 86, lit ? '#5A6E94' : '#6A89A8');\n    R(c, lx, ly+26, 10, 72, lit ? '#465878' : '#587696');\n    if(lit){ for(let wy=ly+16;wy<104;wy+=5) R(c, lx+3, wy, 4, 2, '#FFE08A'); }\n    else { R(c, lx+1, ly+28, 1, 70, 'rgba(255,255,255,.35)'); }\n    // \u0110i\u1ec3m nh\u1ea5n Th\xe1p Bitexco \u0111\u1eb7c tr\u01b0ng S\xe0i G\xf2n + S\xe2n \u0111\u1ed7 tr\u1ef1c th\u0103ng\n    const bx = 138, by = 24;\n    R(c, bx+3, by, 6, 86, lit ? '#6A789A' : '#7D95AB');\n    R(c, bx+2, by+8, 8, 78, lit ? '#586888' : '#6E859C');\n    R(c, bx-4, by+24, 8, 2, lit ? '#FFD76A' : '#4E5A70');\n    R(c, bx+5, by-4, 2, 5, lit ? '#FF6B6B' : '#3A4455');\n  }\n  else{\n    for(let x=0;x<FW;x++){\n      const h=30+Math.round(14*Math.sin(s(x)*2+2)+6*Math.sin(s(x)*7));\n      R(c,x,110-h,1,h,'#D3E4E0');\n      const h2=14+Math.round(8*Math.sin(s(x)*3));\n      R(c,x,110-h2,1,h2,'#BFD8D3');\n    }\n    [[40, 26], [50, 22], [130, 28]].forEach(([ex, ey]) => {\n      R(c, ex, ey, 3, 1, '#FFFBF1');\n      R(c, ex+1, ey-1, 1, 1, '#FFFBF1');\n    });\n  }\n})}\nfunction wire(c,x0,x1,y,sag){for(let x=x0;x<=x1;x++){const t=(x-x0)/(x1-x0);R(c,x,Math.round(y+4*sag*t*(1-t)),1,1,'#2B2118')}}\nfunction mkMid(b,lit){return mk(FW,96,(c)=>{\n  const B=96;\n  if(b===0){\n    [14,58,102,146].forEach((x,i)=>{R(c,x-1,B-26,3,26,'#6B4426');E(c,x,B-36,11,10,i%2?'#4E9A47':'#5DAA52');E(c,x-3,B-40,6,5,'#78C25F');if(i===1)[[x-4,B-40],[x+3,B-34]].forEach(([a,d])=>R(c,a,d,2,2,'#F2B23A'))});\n    [34,38,42].forEach((x,i)=>{const h=54+i*6;R(c,x,B-h,3,h,'#6DB85A');R(c,x,B-h,1,h,'#8ED070');for(let y=B-14;y>B-h;y-=14)R(c,x,y,3,1,'#3E8139');R(c,x+3,B-h+8,5,2,'#4E9A47')});\n    R(c,120,B-16,22,16,'#F2DFA8');R(c,118,B-20,26,5,'#C4603A');R(c,122,B-12,6,12,'#8A5A34');R(c,132,B-12,6,6,'#7FB5A6');\n    // C\u1ee5m hoa sen v\u01b0\u1eddn nh\xe0\n    [[150, B-4, 8], [162, B-3, 9]].forEach(([x,y,w])=>E(c,x,y,w,2,'#4F9A4F'));\n    R(c, 152, B-7, 3, 3, '#F59BB0'); R(c, 164, B-6, 3, 3, '#F59BB0');\n  }else if(b===1){\n    [28,120].forEach((x,k)=>{const H=58+k*6;for(let i=0;i<H;i+=2){const dx=Math.round(2*Math.sin(i/18+k));R(c,x+dx,B-i-2,3,2,i%8<4?'#8A6A44':'#6B5030')}\n      const tx=x+Math.round(2*Math.sin(H/18+k)),ty=B-H;\n      [-170,-140,-110,-70,-40,-10].forEach(deg=>{const a=deg*Math.PI/180;for(let s=0;s<13;s++)R(c,Math.round(tx+1+Math.cos(a)*s*1.1),Math.round(ty+Math.sin(a)*s*.7+s*s*.045),2,2,s%4===3?'#3E8139':'#4E9A47')});\n      E(c,tx+1,ty+1,2,2,'#6B4426')});\n    R(c,70,B-14,2,14,'#8A5A34');R(c,86,B-14,2,14,'#8A5A34');R(c,66,B-20,26,6,'#D9B45A');R(c,70,B-24,18,5,'#E5C676');R(c,72,B-8,14,2,'#B8935A');\n  }else if(b===2){\n    // Khu nh\xe0 ph\u1ed1, chung c\u01b0 S\xe0i G\xf2n 16-bit: c\u1eeda s\u1ed5 s\xe1ng/t\u1ed1i, ban c\xf4ng, b\u1ed3n n\u01b0\u1edbc Inox, c\u1ee5c n\xf3ng m\xe1y l\u1ea1nh, m\xe1i hi\xean s\u1ecdc & b\xf3ng ambient occlusion\n    [[0,24,52,'#E9B8A0','#D8402F'],[24,22,44,'#F2DFA8','#2F8F83'],[46,26,60,'#B9D3C8','#4B6FA5'],[72,24,48,'#F4C6C0','#D8402F'],[96,26,56,'#D9C9A8','#2F8F83'],[122,24,42,'#C6D6E8','#E0452B'],[146,30,54,'#F2DFA8','#2F8F83']].forEach(([x,w,h,col,awn],bi)=>{\n      const y=B-h;\n      if(!lit){\n        R(c,x,y,w,h,col);\n        // B\xf3ng \u0111\u1ed5 ambient occlusion 2px gi\u1eefa c\xe1c t\xf2a nh\xe0\n        R(c,x+w-2,y,2,h,'rgba(43,33,24,.22)');\n        // N\xf3c nh\xe0 & b\u1ed3n n\u01b0\u1edbc Inox + c\u1ee5c n\xf3ng m\xe1y l\u1ea1nh \u0111\u1eb7c tr\u01b0ng Vi\u1ec7t Nam\n        R(c,x-1,y-2,w+1,2,'#8A5A34');\n        if(bi%2===0){ R(c,x+4,y-7,6,5,'#CFD8E2'); R(c,x+5,y-6,2,3,'#FFFBF1'); R(c,x+4,y-2,1,2,'#2B2118'); R(c,x+9,y-2,1,2,'#2B2118'); }\n        else { R(c,x+w-10,y-6,6,4,'#E4DFD2'); R(c,x+w-9,y-5,3,2,'#85735E'); }\n        // T\u1ea7ng tr\u1ec7t ti\u1ec7m ph\u1ed1 + m\xe1i hi\xean s\u1ecdc xanh/\u0111\u1ecf\n        R(c,x,B-12,w-2,12,'rgba(43,33,24,.12)');\n        for(let ax=x;ax<x+w-2;ax+=4){ R(c,ax,B-14,2,3,awn); R(c,ax+2,B-14,2,3,'#FFFBF1'); }\n        R(c,x+((w/2)|0)-4,B-10,7,10,'#6B4426');\n      }\n      for(let wy=y+5;wy<B-18;wy+=12)for(let wx=x+3;wx<x+w-6;wx+=9){\n        if(lit){if(((wx*7+wy*3)%5)<3)R(c,wx,wy,5,6,'#FFD76A')}\n        else{\n          R(c,wx,wy,5,6,'#5D9BB8'); R(c,wx+1,wy+1,1,2,'#BFE6F6');\n          R(c,wx-1,wy+6,7,2,'#4B3F35'); // Lan can ban c\xf4ng\n          if((wx+wy)%3===0) R(c,wx+2,wy+4,2,2,'#5E9A57'); // Ch\u1eadu c\xe2y ban c\xf4ng\n        }\n      }\n    });\n    // L\u1ed3ng \u0111\xe8n ph\u1ed1 c\u1ed5 & d\xe2y \u0111i\u1ec7n S\xe0i G\xf2n\n    if(!lit){\n      [[54, B-34], [112, B-38]].forEach(([lx, ly]) => { R(c, lx, ly, 4, 6, '#E0452B'); R(c, lx+1, ly+1, 2, 4, '#F4B93B'); });\n      [44,132].forEach(x=>{R(c,x,B-74,2,74,'#4B4B52');R(c,x-5,B-72,12,2,'#4B4B52')});\n      wire(c,44,132,B-70,6);wire(c,132,220,B-70,6);wire(c,-44,44,B-70,6);\n    }\n  }else{\n    [30,112].forEach((x,k)=>{R(c,x-1,B-40,4,40,'#6B5030');E(c,x+1,B-46,16,9,'#7DB868');E(c,x-4,B-50,9,5,'#98CE80');\n      for(let d=-14;d<=14;d+=2){const L=18+((d*7)&7);R(c,x+1+d,B-44+Math.round(Math.abs(d)/3),1,L,k?'#6DAA58':'#7DB868')}});\n    for(let x=62;x<100;x+=5){R(c,x,B-26-((x*3)%9),1,26,'#7D9A52');R(c,x-1,B-30-((x*3)%9),3,6,'#6B4426')}\n    [[8,B-3,12],[52,B-2,10],[150,B-3,14],[100,B-2,9]].forEach(([x,y,w])=>E(c,x,y,w,2,'#4F9A4F'));\n    // Hoa sen h\u1ed3ng n\u1edf r\u1ed9\n    [[12, B-6], [56, B-5], [104, B-5], [154, B-6]].forEach(([sx, sy]) => {\n      R(c, sx, sy, 4, 3, '#F59BB0'); R(c, sx+1, sy-1, 2, 1, '#FFD1DC');\n    });\n  }\n})}\nfunction mkGround(b){return mk(FW,FH-GY,(c)=>{\n  const rd=mulberry32(b+40),GH=FH-GY;\n  if(b===0){R(c,0,0,FW,GH,'#8A5A34');R(c,0,0,FW,6,'#86B866');R(c,0,0,FW,1,'#4B7A38');R(c,0,6,FW,2,'#6B8F44');\n    for(let i=0;i<46;i++)R(c,(rd()*FW)|0,1+((rd()*4)|0),1,2,rd()<.5?'#5E9A57':'#A5D67E');\n    for(let i=0;i<22;i++)R(c,(rd()*FW)|0,9+((rd()*15)|0),2,1,rd()<.5?'#6B4426':'#A87650');\n    [12,70,128].forEach((x,i)=>R(c,x,1,2,2,['#F59BB0','#FFF4D6','#F4B93B'][i]))}\n  else if(b===1){R(c,0,0,FW,GH,'#7FB6B0');R(c,0,0,FW,5,'#6BA83A');for(let x=0;x<FW;x+=3)R(c,x,(x*7)%3,2,3+((x*5)%3),(x%2)?'#8CC84A':'#6BA83A');\n    for(let i=0;i<20;i++)R(c,(rd()*FW)|0,8+((rd()*14)|0),4,1,'#B5DEDA');R(c,0,GH-5,FW,5,'#6B5030')}\n  else if(b===2){R(c,0,0,FW,GH,'#5A5A63');R(c,0,0,FW,4,'#D8CEB8');R(c,0,4,FW,2,'#A99F87');for(let x=0;x<FW;x+=22){R(c,x+3,15,11,2,'#F2DFA8');R(c,x,0,1,4,'#BFB59F')}\n    for(let i=0;i<30;i++)R(c,(rd()*FW)|0,8+((rd()*16)|0),2,1,'#6B6B74')}\n  else{R(c,0,0,FW,GH,'#6DB7C9');R(c,0,GH-8,FW,8,'#4E97AE');for(let i=0;i<24;i++)R(c,(rd()*FW)|0,2+((rd()*18)|0),5,1,'#A5D8E4');\n    [20,66,118,150].forEach((x,i)=>{E(c,x,3,6,2,'#4F9A4F');R(c,x+1,2,3,1,'#6DC06D');if(i%2===0){R(c,x-1,0,3,2,'#F59BB0');R(c,x,0,1,1,'#FFD1DC')}})}\n})}\nconst FAR=[0,1,2,3].map(b=>mkFar(b,false)),FAR_LIT=mkFar(2,true);\nconst MID=[0,1,2,3].map(b=>mkMid(b,false)),MID_LIT=mkMid(2,true);\nconst GROUND=[0,1,2,3].map(mkGround);\n\n/* C\u1ed9t v\u1eadt c\u1ea3n 4 skins */\nfunction pillar(c,x,y0,y1,skin,top){\n  const h=y1-y0;if(h<=0)return;\n  if(skin==='bamboo'){\n    R(c,x,y0,OW,h,'#2B2118');R(c,x+1,y0,OW-2,h,'#6DB85A');R(c,x+1,y0,4,h,'#8ED070');R(c,x+OW-5,y0,3,h,'#4E9A47');\n    for(let k=1;;k++){const ny=top?y1-k*22:y0+k*22;if(ny<y0||ny>y1-1)break;R(c,x-1,ny,OW+2,3,'#2B2118');R(c,x,ny+1,OW,1,'#8ED070');if(k%2)R(c,x+OW+1,ny-2,6,2,'#4E9A47')}\n    const ey=top?y1-4:y0;R(c,x-2,ey,OW+4,4,'#2B2118');R(c,x-1,ey+1,OW+2,2,'#8ED070');\n  }else if(skin==='post'){\n    R(c,x,y0,OW,h,'#2B2118');R(c,x+1,y0,OW-2,h,'#A87650');R(c,x+6,y0,1,h,'#8A5A34');R(c,x+11,y0,1,h,'#8A5A34');R(c,x+1,y0,3,h,'#C49A6E');\n    for(let k=1;;k++){const ny=top?y1-k*24:y0+k*24;if(ny<y0||ny>y1-2)break;R(c,x,ny,OW,3,'#E8D6B4');R(c,x,ny+3,OW,1,'#2B2118')}\n    const ey=top?y1-4:y0;R(c,x-2,ey,OW+4,4,'#2B2118');R(c,x-1,ey+1,OW+2,2,'#6B4426');\n    const fy=top?y1-14:y0+4;R(c,x+OW,fy,9,6,'#2B2118');R(c,x+OW,fy+1,8,4,'#E0452B');R(c,x+OW,fy+2,5,2,'#F4B93B');\n  }else if(skin==='pole'){\n    R(c,x,y0,OW,h,'#2B2118');R(c,x+1,y0,OW-2,h,'#B9B2A6');R(c,x+1,y0,4,h,'#D4CEC2');R(c,x+OW-4,y0,3,h,'#948D80');\n    for(let k=1;;k++){const ny=top?y1-k*28:y0+k*28;if(ny<y0||ny>y1-2)break;R(c,x+1,ny,OW-2,1,'#8F887C')}\n    const ey=top?y1-3:y0;R(c,x-8,ey,OW+16,3,'#4B2B21');R(c,x-6,top?ey+3:ey-2,2,2,'#7FB5A6');R(c,x+OW+4,top?ey+3:ey-2,2,2,'#7FB5A6');R(c,x+7,top?ey+3:ey-2,2,2,'#7FB5A6');\n  }else{\n    R(c,x+2,y0,OW-4,h,'#2B2118');R(c,x+3,y0,OW-6,h,'#5E9A57');R(c,x+3,y0,3,h,'#7DBA6D');\n    for(let k=0;;k++){const ny=y0+8+k*13;if(ny>y1-2)break;R(c,x+1,ny,2,1,'#2B2118');R(c,x+OW-3,ny+5,2,1,'#2B2118')}\n    const ly=top?y1-2:y0-1;E(c,x+8,ly,13,4,'#2B2118');E(c,x+8,ly,12,3,'#4F9A4F');R(c,x+3,ly-1,10,1,'#6DC06D');\n    const by=top?y1+4:y0-7;E(c,x+8,by,5,6,'#2B2118');E(c,x+8,by,4,5,'#F08DA4');R(c,x+6,by-2,2,3,'#FFD1DC');\n  }\n}\n\n/* \u0110\u1ed3 \u0103n pixel */\nconst FOODS=[{k:'carrot',v:14,w:70,n:'C\xe0 r\u1ed1t'},{k:'corn',v:16,w:60,n:'B\u1eafp'},{k:'banana',v:15,w:60,n:'Chu\u1ed1i'},{k:'apple',v:20,w:45,n:'T\xe1o'},{k:'melon',v:26,w:20,n:'D\u01b0a h\u1ea5u'}];\nfunction pickFood(r){let t=FOODS.reduce((a,f)=>a+f.w,0)*r;for(const f of FOODS){t-=f.w;if(t<=0)return f}return FOODS[0]}\nfunction drawFood(c,k,x,y,t){\n  if(k==='carrot'){shape(c,[[-3,-2,2],[-2,-2,2],[-1,-1,1],[0,-1,1],[1,-1,1],[2,0,0],[3,0,0]],'#F28C28',x,y);R(c,x-1,y-1,2,1,'#D8741C');R(c,x-2,y-6,1,3,'#5EA04C');R(c,x,y-7,1,4,'#78B65C');R(c,x+2,y-6,1,3,'#5EA04C')}\n  else if(k==='corn'){shape(c,[[-5,-1,1],[-4,-2,2],[-3,-2,2],[-2,-2,2],[-1,-2,2],[0,-2,2],[1,-2,2],[2,-1,1],[3,-1,1]],'#F4D03F',x,y);\n    for(let j=-4;j<3;j+=2)for(let i=-1;i<2;i+=2)R(c,x+i,y+j,1,1,'#E0A82E');R(c,x-3,y+1,2,5,'#5EA04C');R(c,x+2,y+1,2,5,'#78B65C')}\n  else if(k==='banana'){shape(c,[[-4,2,3],[-3,1,3],[-2,0,2],[-1,-1,2],[0,-3,1],[1,-4,0],[2,-4,-2]],'#F4D03F',x,y);R(c,x+2,y-5,2,1,'#6B4426');R(c,x-4,y+3,2,1,'#6B4426')}\n  else if(k==='apple'){E(c,x,y,5,5,'#2B2118');E(c,x,y,4,4,'#E0452B');R(c,x-2,y-2,2,2,'#FF8A6B');R(c,x,y-7,1,3,'#6B4426');R(c,x+1,y-6,3,2,'#5EA04C')}\n  else if(k==='melon'){shape(c,[[-2,-6,6],[-1,-6,6],[0,-5,5],[1,-4,4],[2,-3,3],[3,-2,2],[4,-1,1]],'#5EA04C',x,y);\n    [[-2,-5,5],[-1,-5,5],[0,-4,4],[1,-3,3],[2,-2,2]].forEach(([dy,a,b])=>R(c,x+a,y+dy,b-a+1,1,'#E0452B'));R(c,x-2,y-1,1,1,'#2B2118');R(c,x+1,y,1,1,'#2B2118');R(c,x+3,y-1,1,1,'#2B2118')}\n  else{const rx=Math.round(Math.abs(Math.cos((t||0)*4+x*.05))*3)+1;E(c,x,y,rx+1,5,'#2B2118');E(c,x,y,rx,4,'#F4B93B');if(rx>2)R(c,x-1,y-2,1,4,'#FFF08A')}\n}\n\n/* Sinh v\u1eadt n\u1ec1n */\nconst INK='#2B2118';\nfunction sBird(c,x,y,f){const k='#3B3B4A';R(c,x-1,y,3,1,k);if(f){R(c,x-3,y+1,2,1,k);R(c,x+2,y+1,2,1,k)}else{R(c,x-3,y-1,2,1,k);R(c,x+2,y-1,2,1,k)}}\nfunction sKite(c,x,y,col,t){for(let dy=-6;dy<=6;dy++){const hw=Math.round((6-Math.abs(dy))*.7);R(c,x-hw,y+dy,hw*2+1,1,col)}\n  R(c,x,y-6,1,13,'#FFFBF1');R(c,x-4,y,9,1,'#FFFBF1');for(let i=0;i<8;i++)R(c,x+Math.round(Math.sin(i*.9+t*3)*2),y+7+i*2,2,1,i%2?'#E0452B':'#F4B93B')}\nfunction sButterfly(c,x,y,f,col){R(c,x-2,y-1+f,2,2,col);R(c,x+1,y-1+f,2,2,col);R(c,x,y,1,2,INK)}\nfunction sEgret(c,x,y,dir,mode,f){c.save();c.translate(x,y);c.scale(dir,1);\n  if(mode==='stand'){R(c,-1,-9,1,9,'#4B4B52');R(c,2,-9,1,9,'#4B4B52');E(c,0,-12,5,3,'#FFFFFF');R(c,3,-19,2,8,'#FFFFFF');R(c,3,-20,3,2,'#FFFFFF');R(c,6,-20,4,1,'#F4B93B');R(c,-7,-13,3,2,'#FFFFFF');R(c,4,-20,1,1,INK)}\n  else{E(c,0,-12,5,2,'#FFFFFF');R(c,3,-16,2,5,'#FFFFFF');R(c,4,-17,3,2,'#FFFFFF');R(c,7,-17,4,1,'#F4B93B');R(c,-9,-11,6,1,'#4B4B52');\n    if(f){R(c,-8,-8,9,2,'#FFFFFF');R(c,-12,-5,5,2,'#EDEDED')}else{R(c,-8,-19,9,2,'#FFFFFF');R(c,-12,-22,5,2,'#EDEDED')}}\n  c.restore()}\nfunction sMoto(c,x,y,dir,col,f){c.save();c.translate(x,y);c.scale(dir,1);\n  E(c,-7,-3,3,3,INK);E(c,7,-3,3,3,INK);E(c,-7,-3,1,1,'#B9B2A6');E(c,7,-3,1,1,'#B9B2A6');\n  R(c,-6,-9,13,3,col);R(c,-8,-10,5,2,'#2B2118');R(c,6,-12,2,9,'#8B8B93');R(c,4,-13,5,1,INK);\n  R(c,-2,-16+f,4,7,'#4B6FA5');R(c,2,-14+f,4,2,'#4B6FA5');E(c,0,-19+f,3,3,'#F2C9A0');R(c,-3,-23+f,7,3,'#E0452B');c.restore()}\nfunction sFish(c,x,y,dir,f){c.save();c.translate(x,y);c.scale(dir,1);E(c,0,0,5,3,INK);E(c,0,0,4,2,'#F28C28');R(c,-8,-3+f,3,6-2*f,'#F28C28');R(c,2,-1,1,1,INK);R(c,-2,0,3,1,'#FFD1A8');c.restore()}\nfunction sCloud(c,x,y,s,col){E(c,x,y,9*s,3*s,col);E(c,x-6*s,y+1,6*s,2*s,col);E(c,x+7*s,y+1,6*s,2*s,col);E(c,x+1,y-2*s,5*s,2*s+1,col)}\n\n/* H\u1eb1ng s\u1ed1 v\u1eadt l\xfd v\xe0 tr\u1ea1ng th\xe1i heo bay */\nconst GRAV=560,FLAP=-172,VMAX=250,PX=44;\nlet G_TIX = ${w.current};\nfunction updateTixUI() {\n  const el = $('uiTix');\n  if (el) el.textContent = String(G_TIX);\n}\nwindow.__syncTickets = function(n) {\n  G_TIX = Math.max(0, Number(n) || 0);\n  updateTixUI();\n};\nfunction doBuyTicket() {\n  notify('BUY_TICKET');\n  G_TIX += 1;\n  updateTixUI();\n  flyMsg('+1 v\xe9 ch\u01a1i!', 2);\n  notify('HAPTIC_SUCCESS');\n  if (fly.mode === 'dead') flyShowOver();\n}\n\nconst fly={\n  mode:'ready',run:true,last:0,t:0,y:135,vy:0,ang:0,flapT:0,eatT:0,blink:0,\n  dist:0,speed:58,sp:0,score:0,coins:0,eaten:0,hunger:78,best:0,earned:0,\n  u:.35,weather:'clear',rain:0,wind:0,\n  pillars:[],items:[],crit:[],parts:[],floats:[],shake:0,msg:'',msgT:0,cause:'',paused:false,\n  hungryAt:0,lastBi:0,spacing:94\n};\n\ntry{fly.best=+localStorage.getItem('vhc-fly-best')||0}catch(e){}\n$('flyBest').textContent=String(fly.best);\n\nconst biomeAt=d=>((d/BLEN)|0)%4;\nconst gapNow=()=>Math.max(58,68-Math.floor(fly.score/6));\nlet lastGy=135;\nconst rnd=(a,b)=>a+Math.random()*(b-a);\n\nfunction flyMsg(t,s){\n  fly.msg=t;fly.msgT=s||2;\n  const tt=$('flyToast');\n  if(tt){tt.textContent=t;tt.classList.toggle('on',!!t)}\n}\n\nfunction flyReset(){\n  Object.assign(fly,{\n    mode:'ready',y:135,vy:0,ang:0,flapT:0,eatT:0,dist:0,speed:58,sp:60,score:0,coins:0,eaten:0,hunger:78,earned:0,\n    pillars:[],items:[],parts:[],floats:[],shake:0,cause:'',lastBi:0,paused:false,\n    u:.35,weather:'clear',rain:0,wind:0\n  });\n  lastGy=135;\n  flyMsg('',0);\n}\n\nfunction puff(x,y,n,col,spd,life,kind){\n  for(let i=0;i<n&&fly.parts.length<200;i++){\n    const a=Math.random()*6.283,s=rnd(.3,1)*spd;\n    fly.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(kind==='crumb'?18:0),life:life,max:life,col,kind:kind||'sq'});\n  }\n}\n\nfunction spawnPillar(){\n  const gap=gapNow(),lo=22+gap/2,hi=GY-22-gap/2;\n  let gy=rnd(lo,hi);gy=Math.max(lo,Math.min(hi,lastGy+Math.max(-62,Math.min(62,gy-lastGy))));\n  const x=FW+OW+4,prev=lastGy;lastGy=gy;\n  fly.pillars.push({x,gy,gap,skin:BIOMES[biomeAt(fly.dist+x)].skin,passed:false});\n  if(Math.random()<.86){const f=pickFood(Math.random());fly.items.push({k:f.k,v:f.v,x:x+OW/2,y:gy,t:rnd(0,6)})}\n  if(fly.pillars.length>1&&Math.random()<.8){\n    const mx=x+OW/2-fly.spacing/2,my=(prev+gy)/2;\n    for(let i=-1;i<=1;i++)fly.items.push({k:'coin',v:1,x:mx+i*11,y:my-(1-Math.abs(i))*7,t:i});\n  }\n  if(Math.random()<.12)fly.items.push({k:'melon',v:26,x:x+fly.spacing/2+OW/2,y:15,t:0});\n}\n\nfunction flyFlap(){\n  if(fly.mode==='dead'||fly.paused)return;\n  if(fly.mode==='ready'){\n    if(G_TIX <= 0){\n      flyMsg('H\u1ebft v\xe9 ch\u01a1i h\xf4m nay! \u0110\u1ed5i 10 c\xe1m = 1 v\xe9', 2.5);\n      notify('HAPTIC_FAIL');\n      return;\n    }\n    G_TIX = Math.max(0, G_TIX - 1);\n    updateTixUI();\n    notify('USE_TICKET');\n    fly.mode='play';fly.msgT=0;fly.hunger=78;\n    $('flyHint').hidden=true;\n    flyMsg('H\xe1i \u0111\u1ed3 \u0103n mang v\u1ec1 cho c\xe1 v\xe0 hoa h\u1ed3ng',3);\n  }\n  fly.vy=FLAP;fly.flapT=.2;\n  puff(PX-8,fly.y+4,3,'#FFFBF1',22,.35);\n  notify('HAPTIC_LIGHT');\n}\n\nfunction flyDie(cause){\n  if(fly.mode==='dead')return;\n  fly.mode='dead';fly.cause=cause;fly.vy=cause==='starve'?-40:-120;fly.shake=.3;\n  puff(PX,fly.y,14,'#F9B8C4',60,.7);\n  fly.earned=fly.coins+fly.score;\n  if(fly.score>fly.best){\n    fly.best=fly.score;\n    $('flyBest').textContent=String(fly.best);\n    try{localStorage.setItem('vhc-fly-best',String(fly.best))}catch(e){}\n  }\n  notify('HAPTIC_FAIL');\n  notify('SAVE_STATS', { score: fly.score, foodEarned: fly.eaten });\n\n  const whyMap={pillar:'\u1ed0i, \u0111\u1ee5ng c\u1ed9t r\u1ed3i!',ground:'Heo ch\u1ea1m \u0111\u1ea5t r\u1ed3i!',starve:'Heo \u0111\xf3i l\u1ea3, kh\xf4ng bay n\u1ed5i n\u1eefa'};\n  flyMsg(whyMap[cause]||'H\u1ebft l\u01b0\u1ee3t bay!',99);\n  setTimeout(flyShowOver,650);\n}\n\nfunction flyRestart(){\n  const o=$('flyOver');\n  o.hidden=true;\n  o.style.display='none';\n  o.innerHTML='';\n  flyReset();\n  fly.hunger=78;\n  fly.paused=false;\n  $('flyHint').hidden=false;\n}\n\nfunction flyShowOver(){\n  const o=$('flyOver');\n  const why={pillar:'\u0110\u1ee5ng c\u1ed9t',ground:'Ch\u1ea1m \u0111\u1ea5t',starve:'\u0110\xf3i l\u1ea3'}[fly.cause]||'H\u1ebft l\u01b0\u1ee3t bay';\n  o.style.display='flex';\n  o.hidden=false;\n  o.innerHTML='<div class="card fo"><b>'+why+'</b><span class="label">Chuy\u1ebfn bay v\u1eeba r\u1ed3i</span>'+\n  '<div class="fgrid"><div><b>'+fly.score+'</b><span>C\u1ed9t qua</span></div><div><b>'+fly.eaten+'</b><span>M\xf3n \u0111\xe3 \u0103n</span></div><div><b>'+fly.coins+'</b><span>\u0110\u1ed3ng c\xe1m</span></div></div>'+\n  '<p>Nh\u1eadn <b>+'+fly.earned+' c\xe1m</b> v\xe0o v\xed'+(fly.score>0&&fly.score>=fly.best?' \xb7 K\u1ef7 l\u1ee5c m\u1edbi!':'')+'</p>'+\n  '<div class="pact"><button class="btn" type="button" id="flyHome">V\u1ec1 v\u01b0\u1eddn</button>' +\n  (G_TIX <= 0 ? '<button class="btn gold gbuy" type="button" id="flOverBuy">10 c\xe1m = 1 v\xe9</button>' : '<button class="btn gold" type="button" id="flyAgain">Bay l\u1ea1i</button>') +\n  '</div></div>';\n}\n\n/* Event delegation cho modal flyOver \u2014 ch\u1ed1ng k\u1eb9t m\xe0n h\xecnh tr\xean mobile */\nconst flyOverEl=$('flyOver');\nfunction handleFlyOverAction(e){\n  const again=e.target.closest('#flyAgain');\n  const home=e.target.closest('#flyHome');\n  const buy=e.target.closest('#flOverBuy');\n  if(again){\n    if(e.cancelable)e.preventDefault();\n    e.stopPropagation();\n    flyRestart();\n  } else if(home){\n    if(e.cancelable)e.preventDefault();\n    e.stopPropagation();\n    notify('GO_HOME');\n  } else if(buy){\n    if(e.cancelable)e.preventDefault();\n    e.stopPropagation();\n    doBuyTicket();\n  }\n}\nflyOverEl.addEventListener('pointerdown', handleFlyOverAction);\nflyOverEl.addEventListener('touchstart', handleFlyOverAction, { passive: false });\nflyOverEl.addEventListener('click', handleFlyOverAction);\nif($('flBuyTix')) $('flBuyTix').addEventListener('click', doBuyTicket);\nflyOverEl.addEventListener('click', handleFlyOverAction);\n\nfunction flyEat(it){\n  const was=fly.hunger;\n  if(it.k==='coin'){\n    fly.coins++;puff(it.x,it.y,4,'#F4B93B',34,.35);\n    fly.floats.push({x:it.x,y:it.y-6,txt:'+1',life:.7,col:'#C98A12'});\n    notify('HAPTIC_SUCCESS');\n    return;\n  }\n  fly.hunger=Math.min(100,fly.hunger+it.v);fly.eaten++;fly.eatT=.4;\n  if(was>=94){fly.coins++;fly.floats.push({x:PX+8,y:fly.y-22,txt:'+1',life:.8,col:'#C98A12'})}\n  puff(it.x,it.y,8,it.k==='apple'?'#E0452B':it.k==='melon'?'#E0452B':'#F4B93B',48,.5,'crumb');\n  fly.floats.push({x:it.x,y:it.y-8,txt:'+'+it.v,life:.9,col:'#3E7A3A'});\n  puff(PX+4,fly.y-12,2,'#E0452B',16,.7,'heart');\n  notify('HAPTIC_SUCCESS');\n  if(was<25)flyMsg('Ph\xf9, su\xfdt \u0111\xf3i r\u1ed3i!',1.8);else if(Math.random()<.3)flyMsg(['Ngon qu\xe1!','\u1ee6n \u1ec9n, no b\u1ee5ng!','H\xe1i th\xeam n\u1eefa!'][(Math.random()*3)|0],1.2);\n}\n\n/* Qu\u1ea3n l\xfd sinh v\u1eadt n\u1ec1n */\nconst CAP={cloud:4,bird:2,bf:3,kite:1,egret:2,moto:1,fish:1,ff:10};\nconst cnt=t=>fly.crit.reduce((a,c)=>a+(c.t===t?1:0),0);\nfunction addCrit(t,o){if(cnt(t)<CAP[t])fly.crit.push(Object.assign({t,x:FW+20,y:50,k:1,vx:0,ph:Math.random()*9,s:1,age:0},o))}\nfunction spawnCrit(dt){\n  const bi=biomeAt(fly.dist),night=nightness(fly.u),day=night<.3,r=Math.random()/dt;\n  if(cnt('cloud')<CAP.cloud&&r<.5)addCrit('cloud',{x:FW+16,y:rnd(8,60),k:.08,vx:-2,s:rnd(.7,1.3)});\n  if(day&&r<.12)addCrit('bird',{x:FW+8,y:rnd(14,70),k:.1,vx:-rnd(12,22)});\n  if(day&&(bi===0||bi===3)&&r<.25)addCrit('bf',{x:FW+6,y:rnd(110,170),k:.6,col:['#F59BB0','#FFD84A','#9CD6F0'][(Math.random()*3)|0]});\n  if(day&&(bi===0||bi===2)&&r<.05)addCrit('kite',{x:FW+10,y:rnd(24,60),k:.3,col:['#E0452B','#4B9BD8','#F4B93B'][(Math.random()*3)|0]});\n  if(bi===1||bi===3){if(r<.15)addCrit('egret',{x:FW+14,y:GY+2,k:1,mode:'stand',dir:-1})}\n  if(bi===2&&r<.18){const d=Math.random()<.5?1:-1;addCrit('moto',{x:d>0?-14:FW+14,y:GY+13,k:1,dir:d,vx:d*46,col:['#E0452B','#4B9BD8','#5E9A57'][(Math.random()*3)|0]})}\n  if(bi===3&&r<.2)addCrit('fish',{x:rnd(30,150),y:GY+14,k:1,ph:0,dir:Math.random()<.5?1:-1});\n  if(night>.5&&(bi===0||bi===3)&&r<.9)addCrit('ff',{x:FW+4,y:rnd(110,185),k:.5,vx:-rnd(0,10)});\n}\nfunction updCrit(dt,sc){\n  fly.crit.forEach(c=>{c.age+=dt;\n    if(c.t==='egret'&&c.mode==='stand'&&fly.mode==='play'&&Math.abs(c.x-PX)<48){c.mode='fly';c.vy=-26;c.k=.7;c.vx=30;c.dir=1}\n    if(c.t==='egret'&&c.mode==='fly'){c.y+=c.vy*dt;c.vy=Math.max(-40,c.vy-8*dt)}\n    if(c.t==='fish'){c.ph+=dt;const u=c.ph/1.1;if(u>1){c.dead=true}else c.y=GY+16-Math.sin(u*Math.PI)*34;c.vx=c.dir*10}\n    if(c.t==='bf'){c.vx=Math.sin(c.age*3+c.ph)*14;c.y+=Math.cos(c.age*4+c.ph)*9*dt}\n    if(c.t==='ff'){c.vx=Math.sin(c.age*1.7+c.ph)*9;c.y+=Math.cos(c.age*1.3+c.ph)*8*dt}\n    c.x+=(-sc*c.k+c.vx)*dt;\n    if(c.x<-40||c.x>FW+48)c.dead=true});\n  fly.crit=fly.crit.filter(c=>!c.dead);\n}\n\n/* V\xf2ng c\u1eadp nh\u1eadt */\nfunction flyUpdate(dt){\n  if(fly.paused)return;\n  fly.t+=dt;if(fly.flapT>0)fly.flapT-=dt;if(fly.eatT>0)fly.eatT-=dt;if(fly.shake>0)fly.shake-=dt;\n  if(fly.msgT>0&&fly.msgT<90){fly.msgT-=dt}\n  /* KH\xd3A TR\u1edcI XANH BAN NG\xc0Y (Quy\u1ebft \u0111\u1ecbnh 147):\n     Kh\xf4ng t\u1ef1 t\u0103ng fly.u g\xe2y chuy\u1ec3n \u0111\xeam. Ch\u1ec9 \u0111\u1ed5i khi b\u1ea5m n\xfat [\u0110\u1ed5i tr\u1eddi].\n     fly.u \u0111\xe3 \u0111\u01b0\u1ee3c c\u1ed1 \u0111\u1ecbnh u = 0.35 trong flyReset(). */\n  fly.blink=(fly.t%3.4)<.12?1:0;\n\n  /* Th\u1eddi ti\u1ebft gi\u1eef 'clear' \u0111\u1ec3 b\u1ea7u tr\u1eddi lu\xf4n xanh s\xe1ng r\u1ef1c r\u1ee1.\n     M\u01b0a/gi\xf3 ch\u1ec9 b\u1eadt khi ng\u01b0\u1eddi d\xf9ng b\u1ea5m [\u0110\u1ed5i tr\u1eddi]. */\n  fly.rain+=((fly.weather==='rain'?1:0)-fly.rain)*Math.min(1,dt*.7);\n  fly.wind+=((fly.weather==='wind'?1:0)-fly.wind)*Math.min(1,dt*.7);\n\n  const mult=fly.mode==='play'?1:fly.mode==='ready'?.45:.15,sc=fly.speed*mult,dx=sc*dt;\n  fly.dist+=dx;\n  const bi=biomeAt(fly.dist);\n  if(bi!==fly.lastBi){fly.lastBi=bi;if(fly.mode==='play')flyMsg('T\u1edbi '+BIOMES[bi].n+' r\u1ed3i!',2.2)}\n\n  if(fly.mode==='ready'){fly.y=96+Math.sin(fly.t*3.4)*4;fly.vy=0;fly.ang=0}\n  if(fly.mode==='play'||fly.mode==='dead'){\n    fly.vy=Math.min(VMAX,fly.vy+GRAV*dt);fly.y+=fly.vy*dt;\n    fly.ang=Math.max(-.45,Math.min(1,fly.vy/260));\n    if(fly.y<5){fly.y=5;if(fly.vy<0)fly.vy=0}\n  }\n\n  if(fly.mode==='play'){\n    fly.hunger-=(3.1+Math.min(2.2,fly.dist/2000))*dt;\n    if(fly.hunger<28&&fly.t-fly.hungryAt>6){fly.hungryAt=fly.t;flyMsg('B\u1ee5ng s\xf4i \xf9ng \u1ee5c, h\xe1i \u0111\u1ed3 \u0103n \u0111i!',2)}\n    if(fly.hunger<=0){fly.hunger=0;flyDie('starve')}\n\n    fly.sp-=dx;if(fly.sp<=0){spawnPillar();fly.sp+=fly.spacing}\n    fly.pillars.forEach(p=>{\n      p.x-=dx;\n      if(!p.passed&&p.x+OW<PX-7){\n        p.passed=true;fly.score++;\n        if(fly.score%5===0)fly.speed=Math.min(88,fly.speed+2.5);\n        $('flyScore').textContent=String(fly.score);\n        notify('HAPTIC_LIGHT');\n      }\n      if(PX+7>p.x&&PX-7<p.x+OW&&(fly.y-5<p.gy-p.gap/2||fly.y+5>p.gy+p.gap/2))flyDie('pillar');\n    });\n\n    fly.items.forEach(it=>{\n      it.x-=dx;\n      const d=Math.hypot(it.x-PX,it.y-fly.y);\n      if(d<(it.k==='coin'?9:11)){it.dead=true;flyEat(it)}\n    });\n\n    if(fly.y+7>=GY){fly.y=GY-7;flyDie('ground')}\n  }else if(fly.mode==='dead'){\n    if(fly.y+7>=GY){fly.y=GY-7;fly.vy=0}\n  }else fly.items.forEach(it=>it.x-=dx);\n\n  fly.pillars=fly.pillars.filter(p=>p.x>-OW-6);\n  fly.items=fly.items.filter(it=>!it.dead&&it.x>-20);\n  spawnCrit(dt);updCrit(dt,sc);\n\n  if(fly.rain>.05&&Math.random()<fly.rain*dt*70)fly.parts.push({x:rnd(0,FW+30),y:-4,vx:-26,vy:170,life:1.2,max:1.2,col:'#9CC8E6',kind:'rain'});\n  if(fly.wind>.05&&Math.random()<fly.wind*dt*7)fly.parts.push({x:FW+4,y:rnd(10,170),vx:-rnd(60,90),vy:rnd(-8,14),life:3,max:3,col:biomeAt(fly.dist)===3?'#FFD1DC':'#7DB868',kind:'leaf'});\n  fly.parts.forEach(p=>{\n    p.life-=dt;p.x+=(p.vx-(p.kind==='rain'?0:sc*.5))*dt;p.y+=p.vy*dt;\n    if(p.kind==='crumb')p.vy+=160*dt;else if(p.kind==='heart')p.vy=-16;\n    if(p.kind==='rain'&&p.y>GY)p.life=0;\n  });\n  fly.parts=fly.parts.filter(p=>p.life>0&&p.x>-10);\n  fly.floats.forEach(f=>{f.life-=dt;f.y-=14*dt});fly.floats=fly.floats.filter(f=>f.life>0);\n}\n\n/* V\u1ebd khung c\u1ea3nh \u0111\u1ed3 h\u1ecda 1:1 (Kh\xf4ng nh\xe2n DPR \u0111\u1ec3 tr\xe1nh WebKit downscale l\xe0m m\u1edd pixel) */\nconst flyC=$('flyCv'),flyX=flyC.getContext('2d');\nflyC.width = FW;\nflyC.height = FH;\nflyC.style.width = '100%';\nflyC.style.height = '100%';\nflyX.imageSmoothingEnabled = false;\nconst PERIOD=u=>u<.14?'B\xecnh minh':u<.58?'Ban ng\xe0y':u<.7?'Ho\xe0ng h\xf4n':u<.94?'Ban \u0111\xeam':'B\xecnh minh';\nconst WXN={clear:'Tr\u1eddi quang',rain:'M\u01b0a',wind:'C\xf3 gi\xf3'};\nfunction bgAlphas(){const bi=biomeAt(fly.dist),fr=fly.dist%BLEN,a=fr>BLEN-TR?(fr-(BLEN-TR))/TR:0;return{bi,nx:(bi+1)%4,a}}\nfunction tileDraw(c,tile,k,y){const o=Math.floor((fly.dist*k)%FW);c.drawImage(tile,-o,y);c.drawImage(tile,FW-o,y)}\nfunction layer(c,set,k,y,al){\n  tileDraw(c,set[al.bi],k,y);\n  if(al.a>0){c.globalAlpha=al.a;tileDraw(c,set[al.nx],k,y);c.globalAlpha=1}\n}\n\nfunction drawSky(c){\n  const [top,hor]=skyAt(fly.u),g=fly.rain*.45,T=g?mix(top,'#8E9AA6',g):top,H=g?mix(hor,'#B9C2C8',g):hor,n=nightness(fly.u);\n  const bands=14,bh=Math.ceil(GY/bands);\n  for(let i=0;i<bands;i++)R(c,0,i*bh,FW,bh+1,mix(T,H,i/(bands-1)));\n  if(n>0)STARS.forEach(([x,y,s])=>{c.globalAlpha=n*(.45+.55*Math.sin(fly.t*2.4+s*9))*(1-fly.rain*.8);R(c,x,y,s>.85?2:1,s>.85?2:1,'#FFFBF1')});\n  c.globalAlpha=1;\n  const u=fly.u;\n  if(u>.02&&u<.66){\n    const t=(u-.02)/.64,s=Math.sin(t*Math.PI),x=Math.round(12+t*(FW-24)),y=Math.round(170-s*130);\n    c.globalAlpha=1-fly.rain*.7;E(c,x,y,9,9,'rgba(255,226,122,.35)');E(c,x,y,7,7,'#2B2118');E(c,x,y,6,6,mix('#FFE27A','#FF9A52',1-s));c.globalAlpha=1;\n  }\n  if(u>.7&&u<.98){\n    const t=(u-.7)/.28,s=Math.sin(t*Math.PI),x=Math.round(12+t*(FW-24)),y=Math.round(170-s*120);\n    c.globalAlpha=1-fly.rain*.7;E(c,x,y,7,7,'#2B2118');E(c,x,y,6,6,'#FFF6D6');R(c,x-3,y-2,2,2,'#E6D9A8');R(c,x+1,y+2,2,2,'#E6D9A8');c.globalAlpha=1;\n  }\n}\n\nfunction drawCrit(c,pass){\n  const n=nightness(fly.u),cc=mix('#FFFFFF','#5A6890',n);\n  fly.crit.forEach(k=>{\n    const sky=k.t==='cloud'||k.t==='bird'||k.t==='kite';if(sky!==(pass===0))return;\n    const x=Math.round(k.x),y=Math.round(k.y),f=Math.floor(fly.t*6+k.ph)%2;\n    if(k.t==='cloud')sCloud(c,x,y,k.s,fly.rain>.4?mix(cc,'#9AA4B0',.5):cc);\n    else if(k.t==='bird')sBird(c,x,y,f);\n    else if(k.t==='kite')sKite(c,x,y,k.col,fly.t);\n    else if(k.t==='bf')sButterfly(c,x,y,f,k.col);\n    else if(k.t==='egret')sEgret(c,x,y,k.dir,k.mode,f);\n    else if(k.t==='moto')sMoto(c,x,y,k.dir,k.col,f);\n    else if(k.t==='fish')sFish(c,x,y,k.dir,f);\n    else if(k.t==='ff'){c.globalAlpha=.5+.5*Math.sin(fly.t*5+k.ph);R(c,x,y,2,2,'#FFF08A');R(c,x-1,y,4,2,'rgba(255,240,138,.35)');c.globalAlpha=1}\n  });\n}\n\nconst WING=[\n  [[-4,-6,-3],[-3,-8,-3],[-2,-9,-3],[-1,-8,-3],[0,-6,-3]],\n  [[-1,-9,-3],[0,-10,-3],[1,-9,-3],[2,-7,-3]],\n  [[1,-6,-3],[2,-8,-3],[3,-9,-4],[4,-9,-5],[5,-7,-5]]\n];\n\nfunction drawPigFly(c){\n  const dead=fly.mode==='dead',hungry=fly.hunger<28||fly.cause==='starve';\n  const o={pose:'stand',frame:0,mood:(hungry||dead)?'sad':'ok',happy:fly.eatT>0&&!dead,blink:fly.blink===1||dead,tail:Math.floor(fly.t*6)%2===1};\n  hpx.clearRect(0,0,24,20);drawPigSprite(hpx,o);\n  const sh=Math.max(3,8-(GY-fly.y)/18);if(!dead||fly.y<GY-8)E(c,PX,GY+3,Math.round(sh),1,'rgba(40,25,10,.22)');\n  c.save();c.translate(PX,Math.round(fly.y));c.rotate(Math.round((dead?1.2:fly.ang)*5)/5);\n  c.drawImage(hp,-11,-10);\n  const wf=fly.mode==='dead'?2:fly.flapT>.12?0:fly.flapT>.04?1:(fly.mode==='ready'?(Math.floor(fly.t*8)%2?1:2):2);\n  shape(c,WING[wf],'#FFFBF1',-1,-1);\n  c.restore();\n}\n\nfunction drawFlyScene(c,t){\n  c.save();\n  c.imageSmoothingEnabled = false;\n  if(fly.shake>0)c.translate(Math.round(Math.sin(t*90)*2),Math.round(Math.cos(t*70)*2));\n  drawSky(c);drawCrit(c,0);\n  const al=bgAlphas(),n=nightness(fly.u);\n  layer(c,FAR,.15,GY-110,al);\n  layer(c,MID,.4,GY-96,al);\n  layer(c,GROUND,1,GY,al);\n  const pa=al.bi===2?1-al.a:al.nx===2?al.a:0;\n  if(n>0)R(c,0,0,FW,FH,'rgba(18,24,60,'+(.36*n).toFixed(2)+')');\n  if(n>0&&pa>0){\n    c.globalAlpha=n*pa;\n    c.drawImage(FAR_LIT,Math.floor(-((fly.dist*.15)%FW)),GY-110);c.drawImage(FAR_LIT,Math.floor(FW-((fly.dist*.15)%FW)),GY-110);\n    c.drawImage(MID_LIT,Math.floor(-((fly.dist*.4)%FW)),GY-96);c.drawImage(MID_LIT,Math.floor(FW-((fly.dist*.4)%FW)),GY-96);\n    c.globalAlpha=1;\n  }\n  if(fly.rain>.02)R(c,0,0,FW,FH,'rgba(110,128,146,'+(.2*fly.rain).toFixed(2)+')');\n  drawCrit(c,1);\n\n  /* C\u1ed9t v\u1eadt c\u1ea3n */\n  fly.pillars.forEach(p=>{\n    const x=Math.round(p.x);\n    pillar(c,x,0,Math.round(p.gy-p.gap/2),p.skin,true);\n    pillar(c,x,Math.round(p.gy+p.gap/2),GY,p.skin,false);\n  });\n\n  /* \u0110\u1ed3 \u0103n */\n  fly.items.forEach(it=>{\n    const y=Math.round(it.y+Math.sin(fly.t*4+it.t)*2);\n    if(it.k!=='coin'){c.globalAlpha=.28+.12*Math.sin(fly.t*5+it.t);E(c,Math.round(it.x),y,10,10,'#FFF08A');c.globalAlpha=1}\n    drawFood(c,it.k,Math.round(it.x),y,fly.t);\n  });\n\n  drawPigFly(c);\n\n  /* H\u1ea1t */\n  fly.parts.forEach(p=>{\n    const a=Math.min(1,p.life/p.max*1.6);c.globalAlpha=a;\n    if(p.kind==='rain')R(c,Math.round(p.x),Math.round(p.y),1,4,p.col);\n    else if(p.kind==='heart')heart(c,Math.round(p.x),Math.round(p.y),p.col);\n    else if(p.kind==='leaf'){R(c,Math.round(p.x),Math.round(p.y),3,1,p.col);R(c,Math.round(p.x)+1,Math.round(p.y)+1,2,1,p.col)}\n    else R(c,Math.round(p.x),Math.round(p.y),2,2,p.col);\n    c.globalAlpha=1;\n  });\n\n  /* Ch\u1eef n\u1ed5i stamp */\n  fly.floats.forEach(f=>{\n    c.globalAlpha=Math.min(1,f.life*2);\n    stamp(c,f.txt,Math.round(f.x)-f.txt.length*2+1,Math.round(f.y)+1,'#FFFBF1');\n    stamp(c,f.txt,Math.round(f.x)-f.txt.length*2,Math.round(f.y),f.col);\n    c.globalAlpha=1;\n  });\n\n  /* Vi\u1ec1n \u0111\u1ecf khi \u0111\xf3i */\n  if(fly.mode==='play'&&fly.hunger<28){\n    c.globalAlpha=.22+.2*Math.sin(t*8);\n    R(c,0,0,FW,3,'#E0452B');R(c,0,FH-3,FW,3,'#E0452B');R(c,0,0,3,FH,'#E0452B');R(c,FW-3,0,3,FH,'#E0452B');\n    c.globalAlpha=1;\n  }\n  c.restore();\n}\n\n/* C\u1eadp nh\u1eadt HUD */\nconst hudC={};\nfunction setT(id,v){if(hudC[id]!==v){hudC[id]=v;const el=$(id);if(el)el.textContent=v}}\n\nfunction flyHud(){\n  setT('flyScore',String(fly.score));setT('flyBest',String(fly.best));\n}\n\n/* V\xf2ng l\u1eb7p ch\xednh */\nfunction flyFrame(now){\n  const dt=Math.min(.05,(now-fly.last)/1000);fly.last=now;\n  flyUpdate(dt);\n  drawFlyScene(flyX,now/1000);\n  flyHud();\n  requestAnimationFrame(flyFrame);\n}\n\n/* B\u1eaft s\u1ef1 ki\u1ec7n ch\u1ea1m v\u1ed7 c\xe1nh t\u1ee9c th\xec 0ms (Chu\u1ea9n prototype, ch\u1ed1ng double-fire touchstart + pointerdown) */\nlet tapStartX = 0, tapStartY = 0, lastTapAt = 0;\nfunction flyTap(e){\n  const now = performance.now();\n  if (now - lastTapAt < 35) return;\n  lastTapAt = now;\n  if(e){\n    tapStartX = e.clientX || 0;\n    tapStartY = e.clientY || 0;\n  }\n  if(fly.paused){ fly.paused = false; return; }\n  flyFlap();\n}\n\n$('flyWrap').addEventListener('pointerdown', e => {\n  if (e.target.closest('button')) return;\n  e.preventDefault();\n  flyTap(e);\n});\n$('flyWrap').addEventListener('touchstart', e => {\n  if (e.target.closest('button')) return;\n  if (e.cancelable) e.preventDefault();\n  flyTap(e.touches && e.touches[0]);\n}, { passive: false });\n$('flyWrap').addEventListener('click', e => {\n  if (e.target.closest('button')) return;\n  flyTap(e);\n});\n\nconst fBtn = $('flyBtn');\nif (fBtn) {\n  fBtn.addEventListener('pointerdown', e => { e.preventDefault(); flyTap(e); });\n  fBtn.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); flyTap(e); }, { passive: false });\n  fBtn.addEventListener('click', e => { if (e.detail === 0) flyTap(e); });\n}\n\nconst fPause = $('flyPause');\nif (fPause) {\n  fPause.addEventListener('click',()=>{\n    fly.paused=!fly.paused;\n    fPause.textContent=fly.paused?'Ti\u1ebfp t\u1ee5c':'T\u1ea1m d\u1eebng';\n    flyMsg(fly.paused?'\u0110\xe3 t\u1ea1m d\u1eebng':'Ti\u1ebfp t\u1ee5c bay',1.5);\n  });\n}\n\nconst fWx = $('flyWxBtn');\nif (fWx) {\n  fWx.addEventListener('click',()=>{\n    fly.weather=fly.weather==='clear'?'rain':fly.weather==='rain'?'wind':'clear';\n    fly.u=(fly.u+0.18)%1;\n    flyMsg(WXN[fly.weather]+' \xb7 '+PERIOD(fly.u),1.5);\n  });\n}\n\n/* Kh\u1edfi t\u1ea1o danh s\xe1ch \u0111\u1ed3 \u0103n n\u1ebfu c\xf3 */\nconst ff=$('flyFood');\nif(ff){\n  FOODS.concat([{k:'coin',v:1,n:'\u0110\u1ed3ng c\xe1m'}]).forEach(f=>{\n    const d=document.createElement('div');d.className='fd';\n    d.innerHTML='<canvas width="24" height="24"></canvas><b>'+f.n+'</b><span>'+(f.k==='coin'?'+1 c\xe1m':'+'+f.v+'% no')+'</span>';\n    const cv=d.querySelector('canvas'),cx=cv.getContext('2d');\n    drawFood(cx,f.k,12,f.k==='melon'?15:13,0.1);\n    ff.appendChild(d);\n  });\n}\n\nflyReset();\nfly.last=performance.now();\nrequestAnimationFrame(flyFrame);\n\n})();\n<\/script>\n</body>\n</html>\n`,[]);(0,t.useMemo)(()=>({html:R}),[R]);return(0,p.jsxs)(c.default,{style:h.container,children:[(0,p.jsxs)(c.default,{style:h.topHeader,children:[(0,p.jsx)(l.default,{style:h.bevelBtn,onPress:()=>{f.impactAsync(f.ImpactFeedbackStyle.Light),n()},activeOpacity:.8,accessibilityLabel:"Quay l\u1ea1i",children:(0,p.jsx)(y.ArrowLeft,{size:18,color:"#2B2118",strokeWidth:2.8})}),(0,p.jsxs)(c.default,{style:h.switchPill,children:[(0,p.jsx)(c.default,{style:[h.switchItem,h.switchItemActive],children:(0,p.jsx)(d.PixelIconWing,{size:18})}),(0,p.jsx)(l.default,{style:h.switchItem,onPress:()=>{f.impactAsync(f.ImpactFeedbackStyle.Light),e?.('cross')},activeOpacity:.75,accessibilityLabel:"Heo qua \u0111\u01b0\u1eddng",children:(0,p.jsx)(d.PixelIconTraffic,{size:18})})]}),(0,p.jsx)(c.default,{style:h.rightControls,children:(0,p.jsxs)(l.default,{style:h.ticketChip,onPress:()=>{f.impactAsync(f.ImpactFeedbackStyle.Light),B?.()},activeOpacity:.8,accessibilityLabel:"\u0110\u1ed5i v\xe9 ch\u01a1i",children:[(0,p.jsx)(d.PixelIconTicket,{size:16}),(0,p.jsx)(o.default,{style:h.ticketText,children:s})]})})]}),(0,p.jsx)(c.default,{style:h.webViewWrapper,children:(0,p.jsx)("iframe",{srcDoc:R,style:{width:'100%',height:'100%',border:'none',backgroundColor:'#F6EEDC'}})})]})},h=e.default.create({container:{flex:1,backgroundColor:'#F6EEDC'},topHeader:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',paddingHorizontal:10,paddingVertical:6,backgroundColor:'#D9C9A4',borderTopWidth:2,borderTopColor:'#FFFBF1',borderBottomWidth:3,borderBottomColor:'#2B2118'},bevelBtn:{width:34,height:34,borderRadius:4,backgroundColor:'#FFFBF1',borderWidth:2,borderColor:'#2B2118',borderTopColor:'#FFFBF1',borderLeftColor:'#FFFBF1',borderBottomColor:'#85735E',borderRightColor:'#85735E',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},switchPill:{flexDirection:'row',alignItems:'center',backgroundColor:'#85735E',borderWidth:2,borderColor:'#2B2118',borderRadius:4,padding:2,gap:2},switchItem:{paddingHorizontal:14,paddingVertical:4,borderRadius:2,backgroundColor:'#F6EEDC'},switchItemActive:{backgroundColor:'#F4B93B',borderWidth:1,borderColor:'#2B2118'},rightControls:{flexDirection:'row',alignItems:'center',gap:6},ticketChip:{flexDirection:'row',alignItems:'center',gap:4,paddingHorizontal:8,paddingVertical:5,borderRadius:4,backgroundColor:'#FFFBF1',borderWidth:2,borderColor:'#2B2118',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},ticketText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:13,color:'#2B2118'},webViewWrapper:{flex:1,width:'100%',backgroundColor:'#F6EEDC'},webViewContainer:{flex:1,width:'100%',backgroundColor:'#F6EEDC'},webView:{flex:1,width:'100%',backgroundColor:'#F6EEDC'}})},827,[39,29,80,229,270,154,959,775,777,821,60]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function n(n){return n&&n.__esModule?n:{default:n}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PigCrossRoadGameView",{enumerable:!0,get:function(){return u}});var t=r(_d[0]);r(_d[1]);var e=n(r(_d[2])),c=n(r(_d[3])),o=n(r(_d[4])),s=n(r(_d[5])),d=r(_d[6]),l=(function(n){if(n&&n.__esModule)return n;var t={};return n&&Object.keys(n).forEach(function(e){if('default'!==e){var c=Object.getOwnPropertyDescriptor(n,e);Object.defineProperty(t,e,c.get?c:{enumerable:!0,get:function(){return n[e]}})}}),t.default=n,t})(r(_d[7])),p=r(_d[8]),h=r(_d[9]),x=r(_d[10]);d.WebView;const u=({onBack:n,onSwitchGame:e,tickets:d=3,food:u=10,hunger:y=75,todayBudget:b=2e5,todaySpent:v=0,onFeedPig:w,onUseTicket:F,onBuyTicket:B,initialLevelStars:E=[0,0,0,0],onSaveStats:k})=>{const R=(0,t.useRef)(null),C=(0,t.useRef)({tickets:d,todayBudget:b,todaySpent:v,initialLevelStars:E}),A=JSON.stringify(Array.isArray(C.current.initialLevelStars)&&4===C.current.initialLevelStars.length?C.current.initialLevelStars:[0,0,0,0]);(0,t.useEffect)(()=>{R.current&&'function'==typeof R.current.injectJavaScript&&R.current.injectJavaScript(`window.__syncTickets && window.__syncTickets(${Number(d)||0}); true;`)},[d]);const X=(0,t.useMemo)(()=>`\n<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">\n<script>\nwindow.onerror = function (msg, src, line, col) {\n  try {\n    if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {\n      window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'JS_ERROR', message: String(msg), line: line || 0, col: col || 0 }));\n    }\n  } catch (e) {}\n  return false;\n};\n<\/script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'">\n<style>\n:root {\n  --page: #F6EEDC;\n  --screen: #F6EEDC;\n  --card: #FFFBF1;\n  --ink: #2B2118;\n  --muted: #85735E;\n  --pig: #F9B8C4;\n  --green: #5E9A57;\n  --red: #E0452B;\n  --gold: #F4B93B;\n  --line: #D9C9A4;\n  --f-display: 'Baloo 2', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;\n  --f-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;\n}\n* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }\nhtml, body {\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  background: #CDEBF7;\n  color: var(--ink);\n  font: 600 13px/1.35 var(--f-body);\n  user-select: none;\n  -webkit-user-select: none;\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n}\n\n/* Quy t\u1eafc b\u1eaft bu\u1ed9c Rule 4: ch\u1ed1ng k\u1eb9t popup */\n[hidden] { display: none !important; }\n.flyover[hidden] { display: none !important; }\n\n/* Switcher gi\u1eefa 3 game */\n.switchbar {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 6px;\n  flex-shrink: 0;\n}\n.switch-btn {\n  flex: 1;\n  padding: 6px 4px;\n  border: 3px solid var(--ink);\n  border-radius: 12px;\n  background: var(--card);\n  color: var(--ink);\n  font: 800 13px var(--f-display);\n  text-align: center;\n  box-shadow: 0 3px 0 var(--ink);\n  cursor: pointer;\n}\n.switch-btn.active {\n  background: var(--gold);\n  transform: translateY(2px);\n  box-shadow: 0 1px 0 var(--ink);\n}\n\n.flytop {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 4px;\n  flex-shrink: 0;\n}\n.who {\n  display: flex;\n  flex-direction: row;\n  align-items: baseline;\n  gap: 8px;\n}\n.who b {\n  font: 800 17px var(--f-display);\n  line-height: 1.1;\n  color: var(--ink);\n}\n.who span {\n  font-size: 12px;\n  color: var(--muted);\n  font-weight: 700;\n}\n\n.gbar {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n  margin-bottom: 5px;\n  flex-shrink: 0;\n}\n.crlv {\n  display: flex;\n  gap: 6px;\n  flex: 1;\n}\n.crlv i {\n  width: 24px;\n  height: 12px;\n  border: 3px solid var(--ink);\n  border-radius: 5px;\n  background: var(--card);\n}\n.crlv i.on {\n  background: var(--gold);\n}\n.crlv i.done {\n  background: var(--green);\n}\n\n.gtix {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 4px 10px;\n  background: var(--card);\n  border: 3px solid var(--ink);\n  border-radius: 999px;\n  box-shadow: 0 2px 0 var(--ink);\n  font: 800 13px var(--f-display);\n}\n\n.crhud {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n  margin-bottom: 6px;\n  font: 800 12px var(--f-body);\n  flex-wrap: wrap;\n  flex-shrink: 0;\n}\n.crhud span {\n  padding: 4px 10px;\n  background: var(--card);\n  border: 3px solid var(--ink);\n  border-radius: 999px;\n  box-shadow: 0 2px 0 var(--ink);\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n.crhud b {\n  font: 800 14px var(--f-display);\n}\n\n.hearts {\n  display: inline-flex;\n  gap: 4px;\n  padding: 4px 8px !important;\n}\n.hearts i {\n  display: inline-block;\n  width: 14px;\n  height: 14px;\n  background: var(--red);\n  border-radius: 3px;\n  transform: rotate(45deg);\n  position: relative;\n}\n.hearts i::before, .hearts i::after {\n  content: '';\n  position: absolute;\n  width: 14px;\n  height: 14px;\n  background: var(--red);\n  border-radius: 50%;\n}\n.hearts i::before { left: -7px; top: 0; }\n.hearts i::after { top: -7px; left: 0; }\n.hearts i.off {\n  background: #C4B8A8;\n}\n.hearts i.off::before, .hearts i.off::after {\n  background: #C4B8A8;\n}\n\n/* Scene canvas 192x340 pixelated \u2014 Full-bleed k\xe9o d\xe0i s\xe1t \u0111\xe1y chu\u1ea9n iOS/Samsung (Quy\u1ebft \u0111\u1ecbnh 171) */\n.scene {\n  position: relative;\n  flex: 1;\n  min-height: 0;\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #CDEBF7;\n  border: none;\n  border-radius: 0;\n  box-shadow: none;\n  overflow: hidden;\n}\n.scene canvas {\n  width: 100%;\n  height: 100%;\n  display: block;\n  image-rendering: pixelated;\n  image-rendering: -webkit-crisp-edges;\n  image-rendering: -moz-crisp-edges;\n  image-rendering: crisp-edges;\n  touch-action: none;\n}\n.cr-float-hud {\n  position: absolute;\n  top: 8px;\n  left: 10px;\n  right: 10px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  pointer-events: none;\n  z-index: 8;\n}\n.cr-pill {\n  padding: 3px 10px;\n  background: rgba(255, 251, 241, 0.92);\n  border: 2.5px solid var(--ink);\n  border-radius: 999px;\n  box-shadow: 0 2px 0 var(--ink);\n  font: 800 12px/1.2 var(--f-display);\n  color: var(--ink);\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n.cr-hand-fab {\n  position: absolute;\n  right: 16px;\n  bottom: 20px;\n  width: 62px;\n  height: 62px;\n  border-radius: 31px;\n  border: 3px solid var(--ink);\n  background: var(--pig);\n  box-shadow: 0 4px 0 var(--ink);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  z-index: 12;\n  touch-action: manipulation;\n}\n.cr-hand-fab:active {\n  transform: translateY(2px);\n  box-shadow: 0 2px 0 var(--ink);\n}\n.cr-hand-fab:disabled {\n  opacity: 0.45;\n  filter: grayscale(0.6);\n}\n.cr-hand-fab span {\n  font-size: 22px;\n  line-height: 1;\n}\n.cr-hand-fab b {\n  font: 800 11px/1.1 var(--f-display);\n  color: var(--ink);\n  margin-top: 2px;\n}\n.cr-tap-hint {\n  position: absolute;\n  left: 16px;\n  bottom: 24px;\n  padding: 5px 12px;\n  background: rgba(255, 251, 241, 0.88);\n  border: 2px solid var(--ink);\n  border-radius: 999px;\n  font: 800 11px/1.2 var(--f-body);\n  color: var(--ink);\n  pointer-events: none;\n  z-index: 8;\n}\n\n.flytoast {\n  position: absolute;\n  top: 46px;\n  left: 50%;\n  transform: translateX(-50%) translateY(-30px);\n  padding: 6px 14px;\n  background: var(--card);\n  border: 3px solid var(--ink);\n  border-radius: 999px;\n  box-shadow: 0 3px 0 var(--ink);\n  font: 800 13px var(--f-display);\n  color: var(--ink);\n  opacity: 0;\n  transition: transform .2s ease, opacity .2s ease;\n  pointer-events: none;\n  z-index: 20;\n  white-space: nowrap;\n}\n.flytoast.on {\n  transform: translateX(-50%) translateY(0);\n  opacity: 1;\n}\n\n.flyover {\n  position: absolute;\n  inset: 0;\n  background: rgba(43, 33, 24, 0.72);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 16px;\n  z-index: 30;\n}\n.card {\n  width: 100%;\n  max-width: 320px;\n  background: var(--card);\n  border: 3px solid var(--ink);\n  border-radius: 20px;\n  box-shadow: 0 6px 0 var(--ink);\n  padding: 16px;\n  text-align: center;\n}\n.card .label {\n  display: inline-block;\n  padding: 3px 10px;\n  background: var(--gold);\n  border: 2px solid var(--ink);\n  border-radius: 999px;\n  font: 800 12px var(--f-display);\n  margin-bottom: 6px;\n}\n.card b {\n  display: block;\n  font: 800 20px var(--f-display);\n  color: var(--ink);\n  margin-bottom: 6px;\n}\n.card p {\n  margin: 0 0 8px;\n  font-size: 13px;\n  line-height: 1.35;\n  color: var(--ink);\n}\n.card ul {\n  text-align: left;\n  margin: 8px 0 12px;\n  padding-left: 20px;\n  font-size: 12px;\n  color: var(--ink);\n  line-height: 1.4;\n}\n.card .gain {\n  font: 800 14px var(--f-display);\n  color: #2F6F3A;\n  background: #D9EAD3;\n  padding: 6px 10px;\n  border: 2px solid var(--ink);\n  border-radius: 10px;\n  margin: 8px 0;\n}\n.card .les {\n  font-size: 12px;\n  font-style: italic;\n  color: var(--muted);\n  margin-bottom: 12px;\n}\n.pact {\n  display: flex;\n  gap: 8px;\n  justify-content: center;\n  flex-wrap: wrap;\n}\n.btn {\n  padding: 8px 16px;\n  border: 3px solid var(--ink);\n  border-radius: 12px;\n  background: var(--card);\n  color: var(--ink);\n  font: 800 14px var(--f-display);\n  box-shadow: 0 3px 0 var(--ink);\n  cursor: pointer;\n}\n.btn.small {\n  padding: 5px 10px;\n  font-size: 11px;\n  border-radius: 10px;\n  min-height: 32px;\n}\n.btn.gold {\n  background: var(--gold);\n}\n.btn:active {\n  transform: translateY(2px);\n  box-shadow: 0 1px 0 var(--ink);\n}\n\n/* Control Pad (Chu\u1ea9n Prototype: Grid 3x2 + Hand Button) */\n.crpad {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-top: 6px;\n  flex-shrink: 0;\n  user-select: none;\n  -webkit-user-select: none;\n}\n.dpad {\n  display: grid;\n  grid-template-columns: repeat(3, 44px);\n  grid-template-rows: repeat(2, 44px);\n  gap: 6px;\n  grid-template-areas: ". u ." "l d r";\n  flex-shrink: 0;\n}\n.dpad button {\n  width: 44px;\n  height: 44px;\n  border: 3px solid var(--ink);\n  border-radius: 14px;\n  background: var(--card);\n  color: var(--ink);\n  font: 800 18px var(--f-display);\n  box-shadow: 0 3px 0 var(--ink);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  touch-action: none;\n}\n.dpad button:active, .dpad button.held {\n  transform: translateY(2px);\n  box-shadow: 0 1px 0 var(--ink);\n  background: var(--gold);\n}\n.dpad [data-d="u"] { grid-area: u; background: var(--gold); }\n.dpad [data-d="l"] { grid-area: l; }\n.dpad [data-d="d"] { grid-area: d; }\n.dpad [data-d="r"] { grid-area: r; }\n\n.handbtn {\n  flex: 1;\n  height: 94px;\n  min-height: 80px;\n  border: 3px solid var(--ink);\n  border-radius: 20px;\n  background: var(--pig);\n  color: var(--ink);\n  box-shadow: 0 4px 0 var(--ink);\n  cursor: pointer;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 2px;\n  padding: 6px;\n  touch-action: none;\n}\n.handbtn b {\n  font: 800 19px var(--f-display);\n}\n.handbtn small {\n  font-size: 11px;\n  font-weight: 700;\n  color: var(--ink);\n}\n.handbtn:disabled {\n  opacity: .5;\n}\n.handbtn:active:not(:disabled) {\n  transform: translateY(2px);\n  box-shadow: 0 2px 0 var(--ink);\n  background: #F4A2B2;\n}\n\n.privacy {\n  margin-top: 4px;\n  font-size: 11px;\n  line-height: 1.35;\n  color: var(--muted);\n  text-align: center;\n  flex-shrink: 0;\n}\n.privacy b {\n  color: var(--ink);\n}\n</style>\n</head>\n<body>\n\n  <div class="scene crscene" id="crScene">\n    <canvas id="crCv" width="192" height="342"></canvas>\n    <div class="cr-float-hud">\n      <div class="cr-pill"><span class="hearts" id="crHearts"></span><span id="crSub">B\u01b0u \u0111i\u1ec7n TP</span></div>\n      <div class="cr-pill"><span>\ud83c\udf3e <b id="crCam">0</b></span><div class="crlv" id="crLv"></div></div>\n    </div>\n    <div class="cr-tap-hint" id="crHint">Ch\u1ea1m ti\u1ebfn \xb7 Vu\u1ed1t n\xe9 xe</div>\n    <button class="cr-hand-fab" type="button" id="crHand" aria-label="Gi\u01a1 tay ch\u1eb7n \xf4 t\xf4">\n      <span>\u270b</span>\n      <b id="crHandN">2</b>\n    </button>\n    <div class="flytoast" id="crToast"></div>\n    <div class="flyover" id="crOver"></div>\n  </div>\n\n\n\n<script>\n(function(){\n'use strict';\n\nconst LIMIT = ${Math.max(1e3,C.current.todayBudget)};\nconst SPENT = ${C.current.todaySpent};\nlet G_TIX = ${C.current.tickets};\nlet G_CROSS = ${A} || [0, 0, 0, 0];\nwindow.__syncTickets = function(n) {\n  G_TIX = Math.max(0, Number(n) || 0);\n  if (typeof crHud === 'function') crHud();\n};\n\nfunction post(obj) {\n  try {\n    var payload = JSON.stringify(obj);\n    if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {\n      window.ReactNativeWebView.postMessage(payload);\n    } else if (window.parent && window.parent !== window) {\n      window.parent.postMessage(payload, '*');\n    }\n  } catch(e) {}\n}\n\nconst $ = (id) => document.getElementById(id);\nconst INK = '#2B2118';\nconst R = (c,x,y,w,h,col) => { c.fillStyle=col; c.fillRect(x,y,w,h); };\nconst E = (c,cx,cy,rx,ry,col) => {\n  c.fillStyle=col;\n  for (let y=-ry; y<=ry; y++) {\n    for (let x=-rx; x<=rx; x++) {\n      if (x*x/(rx*rx) + y*y/(ry*ry) <= 1) c.fillRect(cx+x, cy+y, 1, 1);\n    }\n  }\n};\nfunction mk(w,h,fn) {\n  const cv=document.createElement('canvas');\n  cv.width=w; cv.height=h;\n  fn(cv.getContext('2d'));\n  return cv;\n}\nfunction mulberry32(a) {\n  return function() {\n    a |= 0; a = a + 0x6D2B79F5 | 0;\n    let t = Math.imul(a ^ a >>> 15, 1 | a);\n    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;\n    return ((t ^ t >>> 14) >>> 0) / 4294967296;\n  };\n}\n\n/* ====== HEO QUA \u0110\u01af\u1edcNG: 2.5D To\xe0n M\xe0n H\xecnh D\u1ecdc 9:16 (192\xd7342), 4 \u0111\u1ecba danh S\xe0i G\xf2n & 4 lo\u1ea1i xe 16-bit (Quy\u1ebft \u0111\u1ecbnh 172) ====== */\nconst XW = 192, XH = 342, CTOP = 88, RD0 = 92, RD1 = 278;\nconst CLV = [\n  { n: 'B\u01b0u \u0111i\u1ec7n TP', s: 'C\xf4ng x\xe3 Paris', dens: 0.75 },\n  { n: 'Ch\u1ee3 B\u1ebfn Th\xe0nh', s: 'L\xea L\u1ee3i', dens: 0.95 },\n  { n: 'Nh\xe0 th\u1edd \u0110\u1ee9c B\xe0', s: 'Qu\u1eadn 1', dens: 1.15 },\n  { n: 'Dinh \u0110\u1ed9c L\u1eadp', s: 'Gi\u1edd cao \u0111i\u1ec3m', dens: 1.35 }\n];\n\nconst LN = [\n  { y0: 92, h: 28, s: 0.65, d: -1, mix: [['bike', 0.45], ['car', 0.70], ['truck', 0.86], ['bus', 1]] },\n  { y0: 120, h: 33, s: 0.74, d: 1, mix: [['bike', 0.72], ['car', 0.90], ['truck', 1]] },\n  { y0: 153, h: 37, s: 0.83, d: -1, mix: [['bike', 0.55], ['truck', 0.72], ['bus', 0.84], ['car', 1]] },\n  { y0: 190, h: 42, s: 0.92, d: 1, mix: [['bike', 0.78], ['car', 0.92], ['truck', 1]] },\n  { y0: 232, h: 46, s: 1.0, d: -1, mix: [['bike', 0.85], ['car', 1]] }\n];\nLN.forEach(l => { l.g = Math.round(l.y0 + l.h * 0.64); });\n\nconst CVK = {\n  bike: { W: 30, sp: [40, 58] },\n  car: { W: 56, sp: [30, 42] },\n  truck: { W: 70, sp: [24, 34] },\n  bus: { W: 84, sp: [22, 30] }\n};\nconst CSH = ['#E0452B', '#4B6FA5', '#2F8F83', '#F4B93B', '#8E5FA8', '#F4F0E6', '#3A3A4A', '#E8548C'];\nconst CBODY = ['#F4F0E6', '#E0452B', '#2B2B3A', '#4B6FA5', '#C9C9D4', '#2F8F83', '#F4B93B'];\n\nconst cr = {\n  lv: 0, st: 'ready', t: 0, last: 0, run: false,\n  pig: { x: 96, y: 238, step: 0, mv: 0, idle: 0, f: 1 },\n  veh: [], lane: [], hearts: 3, hand: 0, handN: 2, inv: 0,\n  coins: [], cam: 0, dodge: 0, hold: {}, bg: [null, null, null, null],\n  toast: 0, paid: false, mul: 1, pct: 0\n};\n\nfunction crScale(y) {\n  if (y < RD0) return LN[0].s;\n  for (const l of LN) if (y < l.y0 + l.h) return l.s;\n  return 1;\n}\n\nfunction crBrick(c, x0, y0, w, h, rd, k) {\n  R(c, x0, y0, w, h, '#9E4632');\n  const cols = ['#B5533C', '#A4472F', '#C4624A', '#B04D38'];\n  let y = y0, row = 0;\n  while (y < y0 + h) {\n    const th = Math.max(3, Math.round(k * (1 + (y - y0) / h * 0.9) * 6)), tw = Math.round(th * 1.7);\n    for (let x = x0 - (row % 2) * (tw >> 1); x < x0 + w; x += tw) {\n      R(c, Math.max(x0, x + 1), y + 1, Math.min(tw - 1, x0 + w - Math.max(x0, x + 1)), th - 1, cols[(rd() * 4) | 0]);\n    }\n    y += th; row++;\n  }\n}\n\nfunction crMiniBike(c, x, y) {\n  const col = CBODY[(x * 7 + y) % CBODY.length];\n  R(c, x, y - 5, 10, 2, INK);\n  R(c, x + 1, y - 5, 8, 1, col);\n  R(c, x + 3, y - 9, 3, 4, INK);\n  R(c, x + 4, y - 8, 1, 3, '#E8B98A');\n  E(c, x + 2, y - 2, 2, 2, INK);\n  E(c, x + 8, y - 2, 2, 2, INK);\n}\n\nfunction crFacade(c, lv) {\n  const tree = (x, y) => {\n    E(c, x, y, 9, 7, INK);\n    E(c, x, y, 8, 6, '#5E9A57');\n    E(c, x - 3, y - 2, 3, 2, '#78B65C');\n    R(c, x - 1, y + 5, 2, 5, '#6A4A2A');\n  };\n\n  if (lv === 0) {\n    // B\u01b0u \u0111i\u1ec7n TP HCM\n    R(c, 0, 0, 192, 54, '#F0C24A');\n    R(c, 0, 0, 192, 4, '#E8A93A');\n    R(c, 0, 4, 192, 1, '#B8842A');\n    [10, 48, 84, 106, 142, 180].forEach(x => {\n      R(c, x, 5, 5, 49, '#FFFBF1');\n      R(c, x + 4, 5, 1, 49, '#D9D0B8');\n    });\n    [[17, 13], [30, 13], [120, 13], [133, 13], [150, 13], [163, 13]].forEach(a => {\n      R(c, a[0], 14, 10, 27, '#2B2118');\n      R(c, a[0] + 1, 15, 8, 25, '#4E9A5A');\n      for (let y = 17; y < 40; y += 3) R(c, a[0] + 1, y, 8, 1, '#2F6F3A');\n    });\n    E(c, 96, 26, 25, 17, '#8A2A22');\n    E(c, 96, 27, 21, 14, '#B33A2A');\n    R(c, 75, 26, 42, 28, '#B33A2A');\n    E(c, 96, 28, 17, 12, INK);\n    R(c, 79, 28, 34, 26, INK);\n    E(c, 96, 9, 7, 7, INK);\n    E(c, 96, 9, 6, 6, '#FFFBF1');\n    R(c, 96, 4, 1, 6, INK);\n    R(c, 96, 9, 4, 1, INK);\n    R(c, 0, 46, 192, 8, '#D9B24A');\n    R(c, 0, 46, 192, 1, '#B8842A');\n  } else if (lv === 1) {\n    // Ch\u1ee3 B\u1ebfn Th\xe0nh\n    R(c, 0, 0, 192, 54, '#EBDDB0');\n    R(c, 0, 0, 192, 5, '#B8604A');\n    R(c, 0, 5, 192, 1, '#8A4560');\n    for (let x = 6; x < 70; x += 12) {\n      R(c, x, 16, 8, 12, INK); R(c, x + 1, 17, 6, 10, '#2F6F8F');\n      R(c, x, 34, 8, 14, INK); R(c, x + 1, 35, 6, 12, '#2F6F8F');\n    }\n    for (let x = 126; x < 186; x += 12) {\n      R(c, x, 16, 8, 12, INK); R(c, x + 1, 17, 6, 10, '#2F6F8F');\n      R(c, x, 34, 8, 14, INK); R(c, x + 1, 35, 6, 12, '#2F6F8F');\n    }\n    R(c, 72, 0, 48, 54, '#E2CF98'); R(c, 72, 0, 48, 2, INK);\n    R(c, 71, 0, 1, 54, '#B8A870'); R(c, 120, 0, 1, 54, '#B8A870');\n    R(c, 86, 0, 20, 5, '#B8604A'); R(c, 92, 0, 8, 2, INK);\n    E(c, 96, 16, 9, 9, INK); E(c, 96, 16, 8, 8, '#FFFBF1');\n    R(c, 96, 9, 1, 8, INK); R(c, 96, 16, 5, 1, INK);\n    R(c, 78, 30, 36, 24, INK); R(c, 80, 32, 32, 22, '#5A3A22');\n    for (let x = 82; x < 112; x += 8) R(c, x, 32, 1, 22, INK);\n    E(c, 96, 32, 15, 5, '#E2CF98'); R(c, 0, 48, 192, 6, '#D9C890');\n  } else if (lv === 2) {\n    // Nh\xe0 th\u1edd \u0110\u1ee9c B\xe0\n    R(c, 0, 0, 192, 54, '#B8604A');\n    R(c, 0, 20, 192, 34, '#B8604A');\n    [[24, 40], [128, 40]].forEach(a => {\n      R(c, a[0], 0, a[1], 54, '#A4503A');\n      R(c, a[0] + a[1] / 2 - 3, 0, 6, 2, INK);\n      for (let y = 6; y < 50; y += 2) if (y % 4 === 0) R(c, a[0], y, a[1], 1, '#C4705A');\n      R(c, a[0] + a[1] / 2 - 4, 4, 8, 22, INK);\n      R(c, a[0] + a[1] / 2 - 3, 5, 6, 20, '#FFE08A');\n      R(c, a[0] + a[1] / 2 - 1, 5, 2, 20, INK);\n      R(c, a[0] + a[1] / 2 - 5, 32, 10, 18, INK);\n      R(c, a[0] + a[1] / 2 - 4, 33, 8, 17, '#5A3A22');\n    });\n    R(c, 64, 18, 64, 36, '#B8604A'); R(c, 64, 18, 64, 2, '#D9A88E');\n    E(c, 96, 32, 10, 10, INK); E(c, 96, 32, 9, 9, '#6DA9D9');\n    R(c, 96, 23, 1, 19, INK); R(c, 87, 32, 19, 1, INK);\n    R(c, 84, 40, 24, 14, INK); R(c, 86, 42, 20, 12, '#5A3A22');\n    R(c, 0, 50, 192, 4, '#9E4632');\n  } else {\n    // Dinh \u0110\u1ed9c L\u1eadp\n    R(c, 0, 0, 192, 54, '#EDE8DA');\n    R(c, 16, 8, 160, 4, '#F3EEDD');\n    R(c, 16, 12, 160, 42, '#F3EEDD');\n    R(c, 16, 12, 160, 1, '#B8B2A2');\n    for (let x = 22; x < 172; x += 8) {\n      R(c, x, 16, 6, 30, '#9FB6C9');\n      for (let y = 20; y < 44; y += 6) R(c, x + 2, y, 2, 2, '#F3EEDD');\n    }\n    R(c, 72, 12, 48, 42, '#F3EEDD');\n    for (let x = 76; x < 118; x += 8) R(c, x, 14, 5, 36, '#D9D4C4');\n    R(c, 84, 38, 24, 16, INK);\n    R(c, 96, 0, 1, 10, INK); R(c, 97, 0, 10, 6, '#E0452B'); R(c, 100, 1, 4, 4, '#F4B93B');\n    R(c, 16, 50, 160, 4, '#D9D4C4');\n  }\n  tree(8, 48); tree(184, 48);\n}\n\nfunction crBgBuild(lv) {\n  return mk(XW, XH, c => {\n    const rd = mulberry32(300 + lv);\n    R(c, 0, 0, XW, XH, '#6BBBE8');\n    R(c, 0, 12, XW, 18, '#9AD4F5');\n    // Pixel dithering checkerboard s\u1eafc n\xe9t gi\u1eefa 2 t\u1ea7ng tr\u1eddi 16-bit (zero smooth gradient)\n    for (let dx = 0; dx < XW; dx += 2) {\n      R(c, dx, 11, 1, 1, '#9AD4F5');\n      R(c, dx + 1, 12, 1, 1, '#6BBBE8');\n      R(c, dx, 22, 1, 1, '#CDEBF7');\n    }\n    R(c, 0, 23, XW, 10, '#CDEBF7');\n    // M\xe2y tr\u1eddi S\xe0i G\xf2n ph\xeda tr\xean \u0111\u1ecba danh\n    [[28, 10], [116, 8], [164, 14]].forEach(([cx, cy]) => {\n      E(c, cx, cy, 12, 3, '#FFFBF1');\n      E(c, cx + 6, cy - 2, 7, 2, '#FFFBF1');\n    });\n    c.save();\n    c.translate(0, 26);\n    crFacade(c, lv);\n    c.restore();\n    crBrick(c, 0, 80, XW, 12, rd, 0.4);\n    R(c, 0, 80, XW, 3, 'rgba(0,0,0,.18)');\n    for (let i = 0; i < 9; i++) crMiniBike(c, 6 + i * 21 + ((rd() * 6) | 0), 90);\n    R(c, 0, 91, XW, 1, INK);\n    R(c, 0, 92, XW, 1, '#CFC6B6');\n    const roadH = RD1 - RD0;\n    R(c, 0, RD0, XW, roadH, '#4F4D5A');\n    for (let i = 0; i < 150; i++) {\n      R(c, (rd() * XW) | 0, RD0 + ((rd() * roadH) | 0), 1 + ((rd() * 3) | 0), 1, rd() < 0.5 ? '#5A5866' : '#46444F');\n    }\n    for (let i = 0; i < 4; i++) {\n      const px = (rd() * 150) | 0, py = RD0 + 14 + ((rd() * (roadH - 28)) | 0);\n      R(c, px, py, 20, 6, 'rgba(0,0,0,.18)');\n    }\n    const bnd = [LN[1].y0, LN[2].y0, LN[3].y0, LN[4].y0];\n    bnd.forEach((y, i) => {\n      const s = LN[i + 1].s, dl = Math.max(5, Math.round(12 * s)), gp = Math.max(4, Math.round(9 * s));\n      if (i === 1) {\n        R(c, 0, y - 1, XW, 1, '#F4C94A');\n        R(c, 0, y + 1, XW, 1, '#F4C94A');\n      } else {\n        for (let x = 2; x < XW; x += dl + gp) R(c, x, y, dl, 1, '#DAD6E4');\n      }\n    });\n    let y = RD0, k = 0;\n    while (y < RD1) {\n      const s = 0.62 + 0.38 * (y - RD0) / roadH, h = Math.max(2, Math.round(4.0 * s));\n      if (k % 2 === 0) {\n        for (let r = 0; r < h && y + r < RD1; r++) {\n          const yy = y + r, hw = 24 + 24 * (yy - RD0) / roadH;\n          R(c, Math.round(96 - hw), yy, Math.round(hw * 2), 1, '#E4E4EE');\n        }\n      }\n      y += h; k++;\n    }\n    R(c, 0, RD1, XW, 1, INK);\n    R(c, 0, RD1 + 1, XW, 2, '#CFC6B6');\n    crBrick(c, 0, RD1 + 3, XW, XH - RD1 - 3, rd, 0.9);\n    R(c, 78, RD1 + 3, 36, XH - RD1 - 3, '#BDBDC6');\n    for (let yy = RD1 + 3; yy < XH; yy += 14) R(c, 78, yy, 36, 1, '#9A9AA6');\n    R(c, 96, RD1 + 3, 1, XH - RD1 - 3, '#9A9AA6');\n    R(c, 14, RD1 + 6, 2, 34, INK);\n    R(c, 6, RD1 + 6, 18, 10, INK);\n    R(c, 7, RD1 + 7, 16, 8, '#2F6F8F');\n    R(c, 10, RD1 + 10, 10, 1, '#FFFBF1');\n    [[148, RD1 + 38], [168, RD1 + 38]].forEach(a => {\n      R(c, a[0], a[1], 14, 3, INK);\n      R(c, a[0] + 1, a[1] - 12, 12, 12, INK);\n      R(c, a[0] + 2, a[1] - 11, 10, 10, '#E0452B');\n      R(c, a[0] + 1, a[1] + 3, 3, 10, INK);\n      R(c, a[0] + 10, a[1] + 3, 3, 10, INK);\n    });\n  });\n}\n\nfunction crNew(lv) {\n  cr.lv = lv; cr.st = 'ready'; cr.veh = []; cr.hearts = 3; cr.hand = 0; cr.inv = 0; cr.cam = 0; cr.dodge = 0; cr.paid = false; cr.hold = {};\n  const pct = SPENT / LIMIT; cr.pct = pct;\n  cr.mul = CLV[lv].dens * (pct < 0.5 ? 0.85 : pct > 1 ? 1.25 : 1);\n  cr.handN = 2 + (pct < 0.5 ? 1 : 0);\n  cr.pig = { x: 96, y: 312, step: 0, mv: 0, idle: 0, f: 1 };\n  cr.lane = LN.map((l, i) => ({ timer: 0.2 + i * 0.35, last: null }));\n  cr.coins = [0, 1, 2].map(i => ({\n    x: 24 + Math.random() * 144,\n    y: [LN[1].y0, LN[2].y0, LN[3].y0][i] + ((i % 2) ? 6 : -4),\n    got: false\n  }));\n  if (!cr.bg[lv]) cr.bg[lv] = crBgBuild(lv);\n  crHud(); crOver(); crDraw();\n}\n\nfunction crPick(l) {\n  const r = Math.random();\n  for (const m of l.mix) if (r <= m[1]) return m[0];\n  return 'bike';\n}\n\nfunction crSpawn(i) {\n  const L = LN[i], k = crPick(L), K = CVK[k], d = L.d, s = L.s;\n  const sp = (K.sp[0] + Math.random() * (K.sp[1] - K.sp[0])) * (0.6 + s * 0.4), w = K.W * s;\n  const R_ = a => a[(Math.random() * a.length) | 0], rr = Math.random;\n  const v = {\n    k, x: d > 0 ? -w - 4 : XW + 4, y: L.g, ly: L.g, ty: L.g, lane: i, W: K.W, w, d, sp, base: sp,\n    body: R_(CBODY), sh: R_(CSH), sh2: R_(CSH), hm: R_(CSH), skin: rr() < 0.5 ? '#E8B98A' : '#D9A06A',\n    two: rr() < 0.3, cargo: rr() < 0.15, mask: rr() < 0.28, hat: rr() < 0.12, sw: false, warn: false\n  };\n  cr.veh.push(v); return v;\n}\n\nfunction crToast(t) {\n  const e = $('crToast');\n  if (!e) return;\n  e.textContent = t; e.classList.add('on');\n  clearTimeout(cr.toast);\n  cr.toast = setTimeout(() => e.classList.remove('on'), 1800);\n}\n\nfunction crHud() {\n  const hEl = $('crHearts');\n  if (hEl) {\n    hEl.innerHTML = Array.from({ length: 3 }, (_, i) => '<i class="' + (i < cr.hearts ? '' : 'off') + '"></i>').join('');\n  }\n  const hnEl = $('crHandN'); if (hnEl) hnEl.textContent = String(cr.handN);\n  const cmEl = $('crCam'); if (cmEl) cmEl.textContent = String(cr.cam);\n  const sbEl = $('crSub'); if (sbEl) sbEl.textContent = CLV[cr.lv].n + ' \xb7 ' + CLV[cr.lv].s;\n  const hBtn = $('crHand'); if (hBtn) hBtn.disabled = cr.st !== 'play' || cr.handN <= 0;\n  const lvEl = $('crLv');\n  if (lvEl) {\n    lvEl.innerHTML = [0, 1, 2, 3].map(i => '<i class="' + (i === cr.lv ? 'on' : '') + (G_CROSS[i] ? ' done' : '') + '"></i>').join('');\n  }\n  const tixEl = $('uiTix');\n  if (tixEl) tixEl.textContent = String(G_TIX);\n}\n\nfunction crOver(h) {\n  const o = $('crOver');\n  if (!o) return;\n  if (cr.st === 'play' || cr.st === 'ready') {\n    o.style.display = 'none';\n    o.hidden = true;\n    o.innerHTML = '';\n    return;\n  }\n  o.style.display = 'flex';\n  o.hidden = false;\n\n  if (cr.st === 'win') {\n    const s = h.stars || 1;\n    o.innerHTML = '<div class="card"><div class="label">Qua \u0111\u01b0\u1eddng th\xe0nh c\xf4ng!</div><b>' + '\u2605'.repeat(s) + '\u2606'.repeat(3 - s) + '</b><p>B\u1ea1n \u0111\xe3 sang \u0111\u01b0\u1eddng an to\xe0n t\u1edbi ' + CLV[cr.lv].n + '! \u0110\xe3 l\xe1ch \u0111i\u1ec7u ngh\u1ec7 ' + cr.dodge + ' l\u1ea7n.</p>' +\n      '<p class="gain">+' + h.gain + ' c\xe1m (v\u01b0\u1ee3t \u1ea3i ' + h.base + ', th\u01b0\u1edfng sao ' + h.bonus + ', nh\u1eb7t ' + cr.cam + ')' + (h.fed ? ' \xb7 Heo no th\xeam 10%' : '') + '</p>' +\n      '<p class="les">\u0110i \u0111\u1ec1u th\xec xe t\u1ef1 l\xe1ch. Chi ti\xeau k\u1ef7 lu\u1eadt c\u0169ng chi\u1ebfn th\u1eafng \xe2u lo.</p>' +\n      '<div class="pact">' + (cr.lv < 3 ? '<button class="btn gold" type="button" data-cr="next">M\xe0n ti\u1ebfp theo</button>' : '') +\n      '<button class="btn" type="button" data-cr="again">Ch\u01a1i l\u1ea1i</button>' +\n      '<button class="btn" type="button" data-cr="home">V\u1ec1 khu gi\u1ea3i tr\xed</button></div></div>';\n  } else {\n    o.innerHTML = '<div class="card"><div class="label">B\u1ecb t\xf4ng tr\xfang r\u1ed3i!</div><b>\u1ed0i, \u0111au qu\xe1!</b><p>Kho\u1ea3n chi b\u1ea5t ng\u1edd hay \u0111\u1ebfn nh\u1eefng l\xfac b\u1ea1n ch\u1ea7n ch\u1eeb \u0111\u1ee9ng y\xean.</p>' +\n      '<p class="les">L\u1ea7n sau gi\u1eef nh\u1ecbp b\u01b0\u1edbc \u0111\u1ec1u v\xe0 b\u1ea5m Gi\u01a1 tay ch\u1eb7n xe h\u01a1i nh\xe9.</p>' +\n      '<div class="pact">' +\n      (G_TIX <= 0\n        ? '<button class="btn gold" type="button" data-cr="buy">10 c\xe1m = 1 v\xe9</button>'\n        : '<button class="btn gold" type="button" data-cr="again">Th\u1eed l\u1ea1i</button>') +\n      '<button class="btn" type="button" data-cr="home">V\u1ec1 khu gi\u1ea3i tr\xed</button></div></div>';\n  }\n}\n\nfunction crStart() {\n  if (cr.st === 'play') return;\n  if (!cr.paid) {\n    if (G_TIX <= 0) {\n      crToast('H\u1ebft v\xe9 ch\u01a1i h\xf4m nay r\u1ed3i!');\n      post({ type: 'HAPTIC_FAIL' });\n      return;\n    }\n    G_TIX = Math.max(0, G_TIX - 1);\n    post({ type: 'USE_TICKET' });\n    cr.paid = true;\n  }\n  post({ type: 'HAPTIC_LIGHT' });\n  cr.st = 'play';\n  crOver();\n  crHud();\n}\n\nfunction crFinish(win) {\n  cr.st = win ? 'win' : 'lose';\n  let h = {};\n  if (win) {\n    const stars = Math.max(1, cr.hearts), base = 6, bonus = stars * 3, gain = base + bonus + cr.cam;\n    h = { stars, base, bonus, gain, fed: true };\n    G_CROSS[cr.lv] = Math.max(G_CROSS[cr.lv] || 0, stars);\n    post({ type: 'HAPTIC_SUCCESS' });\n    post({\n      type: 'SAVE_STATS',\n      crossRoadStars: G_CROSS.reduce((a, b) => a + b, 0),\n      crossRoadMaxLevel: Math.max(cr.lv + 1, 1),\n      foodEarned: gain,\n      levelStars: G_CROSS.slice(),\n    });\n    post({ type: 'FEED_PIG' });\n  } else {\n    h = { lost: 1 };\n    post({ type: 'HAPTIC_FAIL' });\n  }\n  crHud();\n  crOver(h);\n}\n\nfunction crHit() {\n  cr.hearts--;\n  cr.inv = 1.5;\n  crToast('\u1ed0i! B\u1ecb t\xf4ng r\u1ed3i!');\n  post({ type: 'HAPTIC_LIGHT' });\n  crHud();\n  if (cr.hearts <= 0) {\n    crFinish(false);\n    return;\n  }\n  cr.pig.x = 96;\n  cr.pig.y = 312;\n}\n\nfunction crStep(dt) {\n  cr.t += dt;\n  const p = cr.pig, hd = cr.hold;\n  if (cr.inv > 0) cr.inv -= dt;\n  if (cr.hand > 0) cr.hand -= dt;\n\n  const spd = 20;\n  let mx = (hd.r ? 1 : 0) - (hd.l ? 1 : 0);\n  let my = (hd.d ? 1 : 0) - (hd.u ? 1 : 0);\n\n  if (mx || my) {\n    p.mv = 0.5; p.idle = 0; p.step += dt * 8;\n    if (mx) p.f = mx;\n    p.x = Math.max(8, Math.min(XW - 8, p.x + mx * spd * dt));\n    p.y = Math.max(CTOP - 4, Math.min(XH - 6, p.y + my * spd * dt));\n  } else {\n    p.mv = Math.max(0, p.mv - dt);\n    p.idle += dt;\n  }\n\n  cr.lane.forEach((l, i) => {\n    l.timer -= dt;\n    if (l.timer <= 0) {\n      const L = LN[i], lv = l.last;\n      const clear = !lv || (L.d > 0 ? lv.x > 12 : lv.x + lv.w < XW - 12);\n      if (clear) {\n        l.last = crSpawn(i);\n        l.timer = (1 + Math.random() * 1.8) / cr.mul;\n      } else {\n        l.timer = 0.25;\n      }\n    }\n  });\n\n  cr.veh.forEach(v => {\n    const L = LN[v.lane], vc = v.x + v.w / 2, dx = (p.x - vc) * v.d, dy = Math.abs(p.y - v.y), th = 3.5 * L.s + 3;\n    if (v.k === 'bike') {\n      if (dx > -2 && dx < 52 && dy < 14) {\n        if (p.idle < 0.9) {\n          const up = v.y >= p.y;\n          v.ty = Math.max(L.y0 + 3, Math.min(L.y0 + L.h + 2, up ? p.y + th + 4 : p.y - th - 4));\n          if (!v.sw) {\n            v.sw = true; cr.dodge++;\n            if (cr.dodge % 3 === 1) crToast('L\xe1ch! Xe m\xe1y tr\xe1nh heo');\n          }\n        } else {\n          v.ty = v.ly;\n          if (!v.warn) { v.warn = true; crToast('B\xedp b\xedp! \u0110\u1eebng \u0111\u1ee9ng y\xean!'); }\n        }\n      } else if (v.ty !== v.ly && dx < -6) {\n        v.ty = v.ly;\n      }\n    } else if (cr.hand > 0 && dx > -4 && dx < 64 && dy < 16) {\n      v.sp += (v.base * 0.1 - v.sp) * Math.min(1, dt * 6);\n      if (!v.warn) { v.warn = true; crToast('Xe h\u01a1i phanh l\u1ea1i r\u1ed3i!'); }\n    } else {\n      v.sp += (v.base - v.sp) * Math.min(1, dt * 1.5);\n    }\n\n    v.x += v.d * v.sp * dt;\n    v.y += Math.max(-45 * dt, Math.min(45 * dt, v.ty - v.y));\n\n    if (cr.inv <= 0 && cr.st === 'play' && Math.abs(p.x - vc) < v.w / 2 + 4 && dy < th) {\n      crHit();\n    }\n  });\n\n  cr.veh = cr.veh.filter(v => v.x > -110 && v.x < XW + 110);\n  cr.lane.forEach(l => { if (l.last && !cr.veh.includes(l.last)) l.last = null; });\n\n  cr.coins.forEach(c => {\n    if (!c.got && Math.hypot(c.x - p.x, (c.y - p.y) * 1.6) < 8) {\n      c.got = true; cr.cam++; crHud();\n      crToast('+1 c\xe1m!');\n      post({ type: 'HAPTIC_LIGHT' });\n    }\n  });\n\n  if (cr.st === 'play' && p.y <= CTOP) {\n    crFinish(true);\n  }\n}\n\nfunction crVeh(c, v) {\n  const s = LN[v.lane].s, d = v.d, bx = Math.round(v.x), gy = Math.round(v.y), W = v.W, K = v.k, sp = ((cr.t * 14) | 0) % 2;\n  const X = (dx, dy, w, h, col) => R(c, bx + Math.round((d > 0 ? dx : W - dx - w) * s), gy + Math.round(dy * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)), col);\n  const O = (cx, cy, r) => {\n    const q = Math.max(2, Math.round(r * s)), x = bx + Math.round((d > 0 ? cx : W - cx) * s), y = gy + Math.round(cy * s);\n    E(c, x, y, q, q, INK); E(c, x, y, q - 1, q - 1, '#4A4A55');\n    if (q > 2) E(c, x, y, Math.max(1, q - 3), Math.max(1, q - 3), '#C7C7D2');\n    R(c, x + (sp ? -1 : 0), y + (sp ? 0 : -1), 1, 1, '#FFFBF1');\n  };\n\n  c.fillStyle = 'rgba(0,0,0,.22)';\n  c.fillRect(bx + Math.round(2 * s), gy - 1, Math.round((W - 4) * s), Math.max(2, Math.round(3 * s)));\n\n  if (K === 'bike') {\n    if (v.cargo) { X(-3, -24, 8, 9, INK); X(-2, -23, 6, 7, '#F3EEDD'); X(-2, -19, 6, 1, '#C49A6E'); }\n    O(6, -5, 5); O(24, -5, 5);\n    X(2, -15, 13, 8, INK); X(3, -14, 11, 6, v.body); X(10, -8, 12, 3, INK); X(11, -8, 10, 2, v.body);\n    X(21, -18, 4, 12, INK); X(22, -17, 2, 10, v.body);\n    X(25, -14, 2, 3, '#FFE08A'); X(0, -12, 2, 2, '#E0452B'); X(21, -21, 8, 2, INK); X(27, -24, 1, 3, INK);\n    X(6, -16, 10, 2, '#2B2118'); X(13, -14, 4, 8, '#2B3A5A'); X(17, -9, 5, 2, INK);\n    if (v.two) { X(3, -27, 6, 12, v.sh2); X(3, -27, 1, 12, INK); X(3, -33, 6, 6, v.skin); X(2, -35, 8, 3, v.hm); }\n    X(9, -28, 8, 14, INK); X(10, -27, 6, 12, v.sh); X(15, -25, 9, 2, v.sh); X(23, -25, 3, 2, v.skin);\n    X(15, -34, 7, 7, v.skin);\n    if (v.hat) {\n      X(11, -37, 15, 2, INK); X(12, -38, 13, 1, '#E8D49A'); X(14, -40, 9, 2, '#E8D49A'); X(16, -42, 5, 2, '#C9B070');\n    } else {\n      X(14, -36, 9, 4, INK); X(15, -36, 7, 3, v.hm); X(20, -33, 3, 2, INK);\n    }\n    if (v.mask) X(17, -31, 6, 3, '#F4F0E6');\n    if (v.warn && cr.pig.idle > 0.9) { X(26, -42, 2, 5, '#E0452B'); X(26, -36, 2, 2, '#E0452B'); }\n  } else if (K === 'car') {\n    O(12, -6, 6); O(44, -6, 6);\n    X(0, -15, 56, 10, INK); X(1, -14, 54, 8, v.body); X(1, -14, 54, 2, 'rgba(255,255,255,.25)');\n    X(12, -25, 30, 11, INK); X(13, -24, 28, 10, v.body);\n    X(15, -23, 11, 7, '#7EC8E8'); X(28, -23, 11, 7, '#7EC8E8'); X(26, -23, 2, 9, INK);\n    // Ph\u1ea3n s\xe1ng k\xednh ch\u1eafn gi\xf3 ch\xe9o 1px 16-bit\n    X(16, -22, 2, 1, '#FFFBF1'); X(17, -21, 2, 1, '#FFFBF1'); X(18, -20, 2, 1, '#FFFBF1');\n    X(29, -22, 2, 1, '#FFFBF1'); X(30, -21, 2, 1, '#FFFBF1'); X(31, -20, 2, 1, '#FFFBF1');\n    X(54, -12, 2, 3, '#FFE08A'); X(56, -12, 2, 2, 'rgba(255,224,138,.45)');\n    X(0, -12, 2, 3, '#E0452B'); X(1, -8, 54, 2, 'rgba(0,0,0,.25)');\n    if (v.body === '#2F8F83' || v.body === '#F4B93B') { X(22, -28, 12, 3, INK); X(23, -27, 10, 1, '#FFE08A'); }\n  } else if (K === 'truck') {\n    // Xe t\u1ea3i th\xf9ng h\xe0ng 16-bit (Cabin + th\xf9ng t\xf4n s\u1ecdc n\u1ed5i + b\xe1nh m\xe2m l\u1edbn + b\xf3ng b\xe1m nh\u1ef1a)\n    O(14, -6, 6); O(54, -6, 6);\n    // Th\xf9ng h\xe0ng t\xf4n s\u1ecdc\n    X(0, -30, 44, 22, INK); X(1, -29, 42, 20, '#F3EEDD'); X(1, -29, 42, 3, '#FFFBF1');\n    for (let rx = 5; rx < 40; rx += 5) X(rx, -26, 1, 15, '#CFC6B6');\n    X(1, -11, 42, 2, '#B9B0A0');\n    // Cabin xe t\u1ea3i\n    X(44, -24, 26, 16, INK); X(45, -23, 24, 14, v.body === '#2B2B3A' ? '#4B6FA5' : v.body);\n    X(54, -22, 12, 8, INK); X(55, -21, 10, 6, '#7EC8E8');\n    X(56, -20, 2, 1, '#FFFBF1'); X(57, -19, 2, 1, '#FFFBF1'); X(58, -18, 2, 1, '#FFFBF1');\n    X(68, -13, 2, 3, '#FFE08A'); X(0, -12, 2, 3, '#E0452B');\n    X(1, -9, 68, 2, 'rgba(0,0,0,.25)');\n  } else {\n    // Xe bu\xfdt xanh TP.HCM 16-bit c\xf3 k\xednh ph\u1ea3n s\xe1ng & bi\u1ec3n s\u1ed1 tuy\u1ebfn v\xe0ng\n    O(16, -6, 6); O(66, -6, 6);\n    X(0, -29, 84, 24, INK); X(1, -28, 82, 22, '#E9F2EA'); X(1, -14, 82, 8, '#2F8F83');\n    for (let i = 0; i < 7; i++) {\n      X(5 + i * 11, -26, 8, 8, '#6DA9D9');\n      X(6 + i * 11, -25, 2, 1, '#FFFBF1');\n      X(7 + i * 11, -24, 2, 1, '#FFFBF1');\n    }\n    X(76, -26, 5, 3, '#F4B93B'); // Bi\u1ec3n s\u1ed1 tuy\u1ebfn\n    X(80, -12, 4, 3, '#FFE08A'); X(0, -12, 2, 3, '#E0452B'); X(1, -7, 82, 2, 'rgba(0,0,0,.25)');\n  }\n}\n\nfunction crPigDraw(c) {\n  const p = cr.pig;\n  if (cr.inv > 0 && ((cr.t * 14) | 0) % 2) return;\n  const s = crScale(p.y), k = Math.max(0.8, s * 1.1), cx = Math.round(p.x), cy = Math.round(p.y);\n  const f = p.f || 1, mv = p.mv > 0, st = mv ? Math.floor(p.step) % 2 : 0, bob = mv && st ? -1 : 0;\n  const Q = (dx, dy, w, h, col) => R(c, cx + Math.round((f > 0 ? dx : -dx - w) * k), cy + Math.round((dy + 0) * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)), col);\n  const B = (dx, dy, w, h, col) => Q(dx, dy + bob, w, h, col);\n\n  for (let a = 0; a < 28; a++) {\n    const ax = Math.cos(a / 28 * 6.283) * 13 * k, ay = Math.sin(a / 28 * 6.283) * 4.5 * k;\n    R(c, Math.round(cx + ax), Math.round(cy + ay - 1), 1, 1, 'rgba(255,251,241,.85)');\n  }\n  c.fillStyle = 'rgba(0,0,0,.25)';\n  c.fillRect(cx - Math.round(10 * k), cy - 1, Math.round(20 * k), Math.max(2, Math.round(3 * k)));\n\n  const leg = (x, y, w, h, lift, far) => {\n    const yy = y - (lift ? 2 : 0);\n    Q(x, yy, w + 2, h + 1, INK); Q(x + 1, yy, w, h - 1, far ? '#EE90A6' : '#F9B8C4'); Q(x, yy + h, w + 2, 1, '#5A3A22');\n  };\n\n  leg(-4, -8, 3, 5, mv && st, 1);\n  if (cr.hand > 0) {\n    Q(5, -30, 5, 13, INK); Q(6, -29, 3, 11, '#F9B8C4'); Q(5, -31, 5, 2, '#5A3A22');\n  } else {\n    leg(3, -9, 3, 5, mv && !st, 1);\n  }\n\n  B(-8, -18, 16, 14, INK); B(-7, -17, 14, 12, '#F9B8C4'); B(-7, -17, 14, 7, '#D8402F');\n  B(4, -17, 3, 7, '#B83325'); B(-5, -16, 2, 5, '#E8604A'); B(-3, -10, 8, 1, '#B83325');\n  B(4, -9, 3, 4, '#F0A0B0'); B(0, -9, 2, 1, '#E080A0'); B(2, -10, 1, 2, '#E080A0');\n  B(0, -12, 2, 1, '#E080A0'); B(-1, -11, 1, 1, '#E080A0');\n\n  leg(-7, -6, 4, 6, mv && !st, 0); leg(2, -6, 4, 6, mv && st, 0);\n\n  B(-6, -25, 12, 9, INK); B(-5, -24, 10, 7, '#F9B8C4');\n  B(-8, -27, 4, 5, INK); B(-7, -26, 2, 3, '#EE90A6');\n  B(5, -28, 4, 5, INK); B(6, -27, 2, 3, '#EE90A6');\n  B(6, -22, 5, 5, INK); B(7, -21, 3, 3, '#EE90A6'); B(8, -20, 1, 1, INK);\n\n  const rows = [\n    [24, 0, '#E8D49A'], [20, 2, '#D9C27E'], [16, 4, '#E8D49A'], [12, 6, '#D9C27E'],\n    [8, 8, '#E8D49A'], [5, 10, '#D9C27E'], [2, 12, '#E8D49A']\n  ];\n  rows.forEach(r => { const w = r[0], y = -24 - r[1] - 1; B(-(w >> 1) - 1 + 1, y, w + 2, 2, INK); });\n  rows.forEach(r => { const w = r[0], y = -24 - r[1] - 1; B(-(w >> 1) + 1, y + 1, w, 1, r[2]); B(-(w >> 1) + 1, y, w, 1, r[2]); });\n  B(-9, -23, 18, 1, '#C9B070'); B(-5, -29, 10, 1, '#C9B070'); B(-3, -33, 6, 1, '#C9B070');\n  B(11, -24, 1, 6, '#D8402F'); B(-11, -24, 1, 6, '#D8402F');\n\n  if (cr.hand > 0) {\n    R(c, cx + Math.round((f > 0 ? 9 : -9) * k), cy + Math.round(-36 * k), 1, 1, '#FFE08A');\n    R(c, cx + Math.round((f > 0 ? -12 : 12) * k), cy + Math.round(-34 * k), 1, 1, '#FFE08A');\n  }\n}\n\nfunction crDraw() {\n  const c = cr.c;\n  if (!c || !cr.bg[cr.lv]) return;\n  c.drawImage(cr.bg[cr.lv], 0, 0);\n\n  cr.coins.forEach(k => {\n    if (!k.got) {\n      const b = Math.round(Math.sin(cr.t * 4 + k.x) * 1), sc = crScale(k.y), r = Math.max(2, Math.round(3.5 * sc));\n      E(c, k.x, k.y + b, r, r, INK); E(c, k.x, k.y + b, r - 1, r - 1, '#F4B93B'); R(c, k.x, k.y + b - 1, 1, 2, '#FFF6CF');\n    }\n  });\n\n  const items = cr.veh.map(v => ({ y: v.y, f: () => crVeh(c, v) }));\n  items.push({ y: cr.pig.y, f: () => crPigDraw(c) });\n  items.sort((a, b) => a.y - b.y).forEach(i => i.f());\n}\n\nfunction crFrame(now) {\n  const dt = Math.min(0.05, (now - cr.last) / 1000);\n  cr.last = now;\n  if (cr.st === 'play') crStep(dt); else cr.t += dt;\n  crDraw();\n  requestAnimationFrame(crFrame);\n}\n\nfunction crHand() {\n  if (cr.st !== 'play' || cr.handN <= 0 || cr.hand > 0) return;\n  cr.hand = 1.6;\n  cr.handN--;\n  post({ type: 'HAPTIC_LIGHT' });\n  crHud();\n  cr.veh.forEach(v => { v.warn = false; });\n}\n\n// Kh\u1edfi \u0111\u1ed9ng\nconst cv = $('crCv');\ncr.c = cv.getContext('2d');\ncr.c.imageSmoothingEnabled = false;\ncrNew(0);\ncr.last = performance.now();\nrequestAnimationFrame(crFrame);\n\n// Switch game listeners (guarded v\xec \u0111\xe3 h\u1ee3p nh\u1ea5t l\xean 1-Row 16-bit RN TopBar \u2014 Ch\u1ec9 2 game d\u1ecdc 9:16)\nconst swFlyEl = $('swFly'); if (swFlyEl) swFlyEl.addEventListener('click', () => post({ type: 'SWITCH_GAME', game: 'fly' }));\n\n// \u0110\u1ed5i v\xe9 b\u1eb1ng c\xe1m\nfunction doBuyTicket() {\n  post({ type: 'BUY_TICKET' });\n  G_TIX += 1;\n  crToast('+1 v\xe9 ch\u01a1i!');\n  crHud();\n  crOver();\n}\n\n// Modal actions & hand button\ndocument.addEventListener('click', e => {\n  const b = e.target.closest('[data-cr]');\n  if (b) {\n    const a = b.dataset.cr;\n    if (a === 'start') crStart();\n    else if (a === 'buy') doBuyTicket();\n    else if (a === 'again') { crNew(cr.lv); crStart(); }\n    else if (a === 'next') { crNew(Math.min(3, cr.lv + 1)); crStart(); }\n    else if (a === 'home') post({ type: 'GO_HOME' });\n    return;\n  }\n  if (e.target.closest('#crGbuy')) doBuyTicket();\n});\n\nconst handBtn = $('crHand');\nif (handBtn) {\n  handBtn.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); crHand(); });\n  handBtn.addEventListener('touchstart', e => { e.stopPropagation(); if (e.cancelable) e.preventDefault(); crHand(); }, { passive: false });\n}\n\n// \u0110i\u1ec1u khi\u1ec3n Ch\u1ea1m & Vu\u1ed1t tr\u1ef1c ti\u1ebfp tr\xean m\xe0n h\xecnh chu\u1ea9n Crossy Road iOS/Samsung (Quy\u1ebft \u0111\u1ecbnh 171)\n// Ch\u1ea1m / gi\u1eef b\u1ea5t k\u1ef3 \u0111\xe2u tr\xean m\xe0n h\xecnh -> Ti\u1ebfn th\u1eb3ng (u); Vu\u1ed1t Tr\xe1i/Ph\u1ea3i/Xu\u1ed1ng -> N\xe9 ngang/L\xf9i (l/r/d)\nlet touchDown = false, startX = 0, startY = 0;\nfunction onScreenStart(x, y) {\n  touchDown = true;\n  startX = x;\n  startY = y;\n  cr.hold = { u: true };\n  const hint = $('crHint'); if (hint) hint.style.display = 'none';\n  post({ type: 'HAPTIC_LIGHT' });\n  if (cr.st === 'ready') crStart();\n}\nfunction onScreenMove(x, y) {\n  if (!touchDown) return;\n  const dx = x - startX, dy = y - startY;\n  if (Math.abs(dx) > 18 || Math.abs(dy) > 18) {\n    if (Math.abs(dx) > Math.abs(dy)) {\n      cr.hold = dx > 0 ? { r: true } : { l: true };\n    } else {\n      cr.hold = dy > 0 ? { d: true } : { u: true };\n    }\n  }\n}\nfunction onScreenEnd() {\n  touchDown = false;\n  cr.hold = {};\n}\n\ncv.addEventListener('pointerdown', e => {\n  if (e.target.closest('button')) return;\n  e.preventDefault();\n  onScreenStart(e.clientX, e.clientY);\n});\ncv.addEventListener('pointermove', e => {\n  if (!touchDown) return;\n  e.preventDefault();\n  onScreenMove(e.clientX, e.clientY);\n});\ncv.addEventListener('touchstart', e => {\n  if (e.target.closest('button')) return;\n  if (e.cancelable) e.preventDefault();\n  const t = e.touches && e.touches[0];\n  if (t) onScreenStart(t.clientX, t.clientY);\n}, { passive: false });\ncv.addEventListener('touchmove', e => {\n  if (!touchDown) return;\n  if (e.cancelable) e.preventDefault();\n  const t = e.touches && e.touches[0];\n  if (t) onScreenMove(t.clientX, t.clientY);\n}, { passive: false });\n\nwindow.addEventListener('pointerup', onScreenEnd);\nwindow.addEventListener('pointercancel', onScreenEnd);\nwindow.addEventListener('touchend', onScreenEnd);\nwindow.addEventListener('touchcancel', onScreenEnd);\n\n})();\n<\/script>\n\n</body>\n</html>\n`,[]);(0,t.useMemo)(()=>({html:X}),[X]);return(0,x.jsxs)(s.default,{style:f.container,children:[(0,x.jsxs)(s.default,{style:f.topBar,children:[(0,x.jsx)(o.default,{style:f.bevelBtn,onPress:()=>{l.impactAsync(l.ImpactFeedbackStyle.Light),n()},activeOpacity:.7,hitSlop:{top:10,bottom:10,left:10,right:10},accessibilityLabel:"Quay l\u1ea1i",children:(0,x.jsx)(p.ArrowLeft,{size:18,color:"#2B2118",strokeWidth:2.8})}),(0,x.jsxs)(s.default,{style:f.switchPill,children:[(0,x.jsx)(o.default,{style:f.switchItem,onPress:()=>{l.impactAsync(l.ImpactFeedbackStyle.Light),e?.('fly')},activeOpacity:.75,accessibilityLabel:"Heo bay",children:(0,x.jsx)(h.PixelIconWing,{size:18})}),(0,x.jsx)(s.default,{style:[f.switchItem,f.switchItemActive],children:(0,x.jsx)(h.PixelIconTraffic,{size:18})})]}),(0,x.jsx)(s.default,{style:f.rightControls,children:(0,x.jsxs)(o.default,{style:f.ticketChip,onPress:()=>{l.impactAsync(l.ImpactFeedbackStyle.Light),B?.()},activeOpacity:.8,accessibilityLabel:"\u0110\u1ed5i v\xe9 ch\u01a1i",children:[(0,x.jsx)(h.PixelIconTicket,{size:16}),(0,x.jsx)(c.default,{style:f.ticketText,children:d})]})})]}),(0,x.jsx)(s.default,{style:f.webViewContainer,children:(0,x.jsx)("iframe",{srcDoc:X,style:{width:'100%',height:'100%',border:'none',backgroundColor:'#F6EEDC'}})})]})},f=e.default.create({container:{flex:1,width:'100%',backgroundColor:'#F6EEDC'},topBar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:10,paddingVertical:6,backgroundColor:'#D9C9A4',borderTopWidth:2,borderTopColor:'#FFFBF1',borderBottomWidth:3,borderBottomColor:'#2B2118'},bevelBtn:{width:34,height:34,borderRadius:4,alignItems:'center',justifyContent:'center',backgroundColor:'#FFFBF1',borderWidth:2,borderColor:'#2B2118',borderTopColor:'#FFFBF1',borderLeftColor:'#FFFBF1',borderBottomColor:'#85735E',borderRightColor:'#85735E',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},switchPill:{flexDirection:'row',alignItems:'center',backgroundColor:'#85735E',borderWidth:2,borderColor:'#2B2118',borderRadius:4,padding:2,gap:2},switchItem:{paddingHorizontal:14,paddingVertical:4,borderRadius:2,backgroundColor:'#F6EEDC'},switchItemActive:{backgroundColor:'#F4B93B',borderWidth:1,borderColor:'#2B2118'},rightControls:{flexDirection:'row',alignItems:'center',gap:6},ticketChip:{flexDirection:'row',alignItems:'center',gap:4,paddingHorizontal:8,paddingVertical:5,borderRadius:4,backgroundColor:'#FFFBF1',borderWidth:2,borderColor:'#2B2118',shadowColor:'#2B2118',shadowOffset:{width:0,height:2},shadowOpacity:1,shadowRadius:0,elevation:2},ticketText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:13,color:'#2B2118'},webViewContainer:{flex:1,width:'100%',backgroundColor:'#F6EEDC'},webView:{flex:1,width:'100%',backgroundColor:'#F6EEDC'}})},828,[39,29,80,229,270,154,959,775,777,821,60]);
 __d(function(_g,r,_i,_a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"PIXEL_KINDS",{enumerable:!0,get:function(){return T}}),_e.lngLatToWorld=function(e,t,i){const n=256*Math.pow(2,i),o=(e+180)/360*n,l=Math.sin(t*Math.PI/180),a=Math.max(-.9999,Math.min(.9999,l)),s=(.5-Math.log((1+a)/(1-a))/(4*Math.PI))*n;return{x:o,y:s}},_e.worldToLngLat=function(e,t,i){const n=256*Math.pow(2,i),o=e/n*360-180,l=Math.PI-2*Math.PI*t/n,a=180/Math.PI*Math.atan(.5*(Math.exp(l)-Math.exp(-l)));return{lng:o,lat:a}},_e.haversineM=v,_e.extractDistrictFromNameOrCoords=W,_e.mapTransactionsToSpendPoints=N,_e.buildPlaces=L,Object.defineProperty(_e,"drawPinCanvas",{enumerable:!0,get:function(){return E}}),Object.defineProperty(_e,"drawPigFaceCanvas",{enumerable:!0,get:function(){return z}}),Object.defineProperty(_e,"renderKindVectorIcon",{enumerable:!0,get:function(){return _}}),Object.defineProperty(_e,"PixelKindThumb",{enumerable:!0,get:function(){return M}}),_e.openExternalMapDirections=D,Object.defineProperty(_e,"PiggySpendMapView",{enumerable:!0,get:function(){return A}}),Object.defineProperty(_e,"__REGRESSION_META",{enumerable:!0,get:function(){return H}});var t=r(_d[0]),i=e(r(_d[1])),n=e(r(_d[2])),o=e(r(_d[3])),l=e(r(_d[4])),a=e(r(_d[5]));r(_d[6]);var s=e(r(_d[7])),c=e(r(_d[8])),d=e(r(_d[9])),h=e(r(_d[10])),u=e(r(_d[11])),g=e(r(_d[12])),p=e(r(_d[13])),f=r(_d[14]),y=r(_d[15]),b=e(y),x=e(r(_d[16])),B=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(i){if('default'!==i){var n=Object.getOwnPropertyDescriptor(e,i);Object.defineProperty(t,i,n.get?n:{enumerable:!0,get:function(){return e[i]}})}}),t.default=e,t})(r(_d[17])),C=r(_d[18]),j=r(_d[19]),w=r(_d[20]),S=r(_d[21]),F=r(_d[22]);const k='@pigfly_place_notes_v1',T={food:{name:'Qu\xe1n \u0103n',color:'#E0452B',glyph:['.....','#####','#####','.###.','.....']},cafe:{name:'C\xe0 ph\xea, tr\xe0',color:'#D9822B',glyph:['.#.#.','.....','#####','#...#','.###.']},market:{name:'Ch\u1ee3',color:'#5E9A57',glyph:['#####','#.#.#','#####','#...#','#####']},shop:{name:'C\u1eeda h\xe0ng',color:'#E8548C',glyph:['.###.','#####','#####','#####','#####']},gym:{name:'Th\u1ec3 thao',color:'#4B6FA5',glyph:['##.##','#####','#####','#####','##.##']},gas:{name:'X\u0103ng xe',color:'#7A7A84',glyph:['..#..','.###.','#####','#####','.###.']},pharm:{name:'Nh\xe0 thu\u1ed1c',color:'#3FA796',glyph:['..#..','..#..','#####','..#..','..#..']},fun:{name:'Gi\u1ea3i tr\xed',color:'#8A5BB5',glyph:['..#..','#####','.###.','##.##','#...#']}};function v(e,t,i,n){const o=e=>e*Math.PI/180,l=o(i-e),a=o(n-t),s=Math.sin(l/2)**2+Math.cos(o(e))*Math.cos(o(i))*Math.sin(a/2)**2;return 12742e3*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))}function R(e){return e>=1e6?(e/1e6).toFixed(1).replace(/\.0$/,'')+'tr':e>=1e3?Math.round(e/1e3)+'k':String(e)}function I(e,t=26){const i=(e||'').replace(/\s+/g,' ').trim();return i.length<=t?i:`${i.slice(0,t-1).trim()}\u2026`}function P(e){const t=(e.customName||'').trim();if(t)return I(t,26);const i=(e.lastDescription||'').trim();if(i)return I(i,26);let n=(e.name||'').trim();if(e.district&&n.includes(',')){const e=n.replace(/,\s*(Ph\u01b0\u1eddng|X\xe3|Th\u1ecb tr\u1ea5n|\u0110\u1eb7c khu|Qu\u1eadn|Huy\u1ec7n|Th\xe0nh ph\u1ed1|TP\.?)\s+[^,]+/gi,'').trim();e&&(n=e)}return I(n,26)}function W(e,t,i){const n=(e||'').trim();if(!n)return'';const o=n.match(/\b(Ph\u01b0\u1eddng|X\xe3|Th\u1ecb tr\u1ea5n|\u0110\u1eb7c khu)\s+[^,]+/i);if(o)return o[0].trim();const l=n.toLowerCase(),a=[[/qu\u1eadn\s*1\b/i,'Qu\u1eadn 1'],[/qu\u1eadn\s*3\b/i,'Qu\u1eadn 3'],[/qu\u1eadn\s*4\b/i,'Qu\u1eadn 4'],[/qu\u1eadn\s*5\b/i,'Qu\u1eadn 5'],[/qu\u1eadn\s*7\b/i,'Qu\u1eadn 7'],[/qu\u1eadn\s*10\b/i,'Qu\u1eadn 10'],[/b\xecnh th\u1ea1nh/i,'B\xecnh Th\u1ea1nh'],[/ph\xfa nhu\u1eadn/i,'Ph\xfa Nhu\u1eadn'],[/t\xe2n b\xecnh/i,'T\xe2n B\xecnh'],[/th\u1ee7 \u0111\u1ee9c/i,'Th\u1ee7 \u0110\u1ee9c'],[/g\xf2 v\u1ea5p/i,'G\xf2 V\u1ea5p'],[/ho\xe0n ki\u1ebfm/i,'Ho\xe0n Ki\u1ebfm'],[/ba \u0111\xecnh/i,'Ba \u0110\xecnh'],[/\u0111\u1ed1ng \u0111a/i,'\u0110\u1ed1ng \u0110a'],[/c\u1ea7u gi\u1ea5y/i,'C\u1ea7u Gi\u1ea5y'],[/h\u1ea3i ch\xe2u/i,'H\u1ea3i Ch\xe2u']];for(const[e,t]of a)if(e.test(l))return t;if(n.includes(',')){const e=n.split(',').map(e=>e.trim()).filter(Boolean);if(e.length>=2){const t=e[e.length-1];if(t.length<=24&&!t.toLowerCase().includes('vi\u1ec7t nam'))return t}}return''}function N(e){return e.filter(e=>'EXPENSE'===e.type&&'CANCELLED'!==e.status&&('number'==typeof e.lat&&'number'==typeof e.lng&&Number.isFinite(e.lat)&&Number.isFinite(e.lng)||Boolean(e.location_name)||Boolean(e.thumbnail_url||e.photo_url))).map((e,t)=>{let i='food';const n=String(e.category||'').toLowerCase(),o=String(e.description||'').toLowerCase();n.includes('cafe')||o.includes('cafe')||o.includes('c\xe0 ph\xea')||o.includes('tr\xe0')?i='cafe':n.includes('xe')||n.includes('di')||o.includes('x\u0103ng')||o.includes('grab')?i='gas':n.includes('mua')||o.includes('qu\u1ea7n')||o.includes('\xe1o')||o.includes('shop')?i='shop':n.includes('ch\u1ee3')||o.includes('ch\u1ee3')||o.includes('si\xeau th\u1ecb')?i='market':n.includes('gym')||o.includes('gym')||o.includes('th\u1ec3 thao')?i='gym':n.includes('thu\u1ed1c')||o.includes('thu\u1ed1c')||o.includes('d\u01b0\u1ee3c')?i='pharm':(n.includes('game')||o.includes('phim')||o.includes('vui')||o.includes('gi\u1ea3i tr\xed'))&&(i='fun');const l='string'==typeof e.description?e.description.trim():'',a='string'==typeof e.place_name&&e.place_name.trim()||null,s=String(e.location_name||l||e.category||`\u0110\u1ecba \u0111i\u1ec3m #${t+1}`).trim(),c='number'==typeof e.lat&&Number.isFinite(e.lat)?e.lat:null,d='number'==typeof e.lng&&Number.isFinite(e.lng)?e.lng:null;let h=String(e.district||'').trim();return h&&'Vi\u1ec7t Nam'!==h&&'TP. H\u1ed3 Ch\xed Minh'!==h&&'Khu v\u1ef1c quen'!==h||(h=W(s)),{id:String(e.id||`tx-${t}`),name:s,customPlaceName:a,description:l||void 0,district:h,kind:i,amount:Number(e.amount)||0,ts:new Date(e.occurred_at||e.created_at||Date.now()).getTime(),lat:c,lng:d,photoUrl:e.thumbnail_url||e.photo_url||null}})}function L(e){const t=[];return e.forEach(e=>{let i=null;for(let n=0;n<t.length;n++){const o=t[n].lat,l=t[n].lng,a=null!==o&&null!==l&&null!==e.lat&&null!==e.lng&&v(o,l,e.lat,e.lng)<=40,s=t[n].name.toLowerCase().trim()===e.name.toLowerCase().trim();if(a||s&&e.name.length>3){i=t[n];break}}i?(i.visits+=1,i.total+=e.amount,e.ts>i.lastTs?(i.lastTs=e.ts,e.description&&(i.lastDescription=e.description)):!i.lastDescription&&e.description&&(i.lastDescription=e.description),e.photoUrl&&!i.photoUrls.includes(e.photoUrl)&&(i.photoUrls.unshift(e.photoUrl),i.photoUrl=e.photoUrl),!i.customName&&e.customPlaceName&&(i.customName=e.customPlaceName),!i.district&&e.district&&(i.district=e.district),null!==i.lat&&null!==i.lng||null===e.lat||null===e.lng||(i.lat=e.lat,i.lng=e.lng),i.items&&i.items.push(e)):t.push({id:`place-${e.id}`,name:e.name,customName:e.customPlaceName||null,district:e.district||'',kind:e.kind,lat:e.lat,lng:e.lng,visits:1,total:e.amount,lastTs:e.ts,lastDescription:e.description,photoUrl:e.photoUrl||null,photoUrls:e.photoUrl?[e.photoUrl]:[],items:[e]})}),t}const E=(e="#E0452B",t=3)=>(0,F.jsxs)(b.default,{width:18,height:24,viewBox:"0 0 9 12",children:[(0,F.jsx)(y.Rect,{x:2,y:0,width:5,height:1,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:1,y:1,width:7,height:1,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:0,y:2,width:9,height:5,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:1,y:7,width:7,height:1,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:2,y:8,width:5,height:1,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:3,y:9,width:3,height:2,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:4,y:11,width:1,height:1,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:2,y:1,width:5,height:1,fill:e}),(0,F.jsx)(y.Rect,{x:1,y:2,width:7,height:5,fill:e}),(0,F.jsx)(y.Rect,{x:2,y:7,width:5,height:1,fill:e}),(0,F.jsx)(y.Rect,{x:3,y:8,width:3,height:1,fill:e}),(0,F.jsx)(y.Rect,{x:4,y:9,width:1,height:1,fill:e}),(0,F.jsx)(y.Rect,{x:3,y:3,width:3,height:3,fill:"#FFFBF1"})]}),z=(e=22)=>(0,F.jsxs)(b.default,{width:e,height:e,viewBox:"0 0 16 16",children:[(0,F.jsx)(y.Rect,{x:2,y:2,width:3,height:3,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:11,y:2,width:3,height:3,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:3,y:3,width:1,height:1,fill:"#F9B8C4"}),(0,F.jsx)(y.Rect,{x:12,y:3,width:1,height:1,fill:"#F9B8C4"}),(0,F.jsx)(y.Rect,{x:3,y:4,width:10,height:9,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:2,y:5,width:12,height:7,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:4,y:5,width:8,height:7,fill:"#F9B8C4"}),(0,F.jsx)(y.Rect,{x:3,y:6,width:10,height:5,fill:"#F9B8C4"}),(0,F.jsx)(y.Rect,{x:5,y:7,width:1,height:2,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:10,y:7,width:1,height:2,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:6,y:9,width:4,height:3,fill:"#F08DA4"}),(0,F.jsx)(y.Rect,{x:7,y:10,width:1,height:1,fill:"#2B2118"}),(0,F.jsx)(y.Rect,{x:8,y:10,width:1,height:1,fill:"#2B2118"})]}),_=(e,t,i)=>{switch(e){case'food':return(0,F.jsx)(f.Utensils,{size:t,color:i,strokeWidth:2});case'cafe':return(0,F.jsx)(f.Coffee,{size:t,color:i,strokeWidth:2});case'market':return(0,F.jsx)(f.ShoppingBag,{size:t,color:i,strokeWidth:2});case'shop':return(0,F.jsx)(f.Store,{size:t,color:i,strokeWidth:2});case'gym':return(0,F.jsx)(f.Dumbbell,{size:t,color:i,strokeWidth:2});case'gas':return(0,F.jsx)(f.Fuel,{size:t,color:i,strokeWidth:2});case'pharm':return(0,F.jsx)(f.Pill,{size:t,color:i,strokeWidth:2});default:return(0,F.jsx)(f.Sparkles,{size:t,color:i,strokeWidth:2})}},M=({kind:e,size:t=52,photoUrl:i})=>{if(i)return(0,F.jsx)(n.default,{source:{uri:i},style:{width:t,height:t,borderRadius:10},resizeMode:"cover"});const o=(T[e]||T.food).color;return(0,F.jsx)(p.default,{style:[O.pThumb,{width:t,height:t,backgroundColor:`${o}18`,borderColor:'#2B2118',borderWidth:2,borderRadius:12,alignItems:'center',justifyContent:'center'}],children:_(e,Math.round(.48*t),o)})};function D(e,t,n,l){if(B.impactAsync(B.ImpactFeedbackStyle.Light),null!==e&&null!==t&&Number.isFinite(e)&&Number.isFinite(t)){const i=`https://www.google.com/maps/dir/?api=1&destination=${e},${t}&travelmode=driving`;let n=i;return void o.default.canOpenURL(n).then(e=>o.default.openURL(e?n:i)).catch(()=>{o.default.openURL(i).catch(()=>{})})}const a=[n,l].filter(Boolean).join(', ');if(!a)return void i.default.alert('Ch\u01b0a c\xf3 \u0111\u1ecba ch\u1ec9','\u0110\u1ecba \u0111i\u1ec3m n\xe0y ch\u01b0a c\xf3 t\u1ecda \u0111\u1ed9 ho\u1eb7c t\xean \u0111\u01b0\u1eddng \u0111\u1ec3 ch\u1ec9 \u0111\u01b0\u1eddng.');const s=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;o.default.openURL(s).catch(()=>{})}const A=({onBack:e,onEnterMarket:o})=>{const{transactions:d,updateTransaction:y}=(0,C.useTransactionStore)(),[b,w]=(0,t.useState)('latest'),[z,_]=(0,t.useState)((0,j.getCachedLocationSync)()),[A,H]=(0,t.useState)({}),[V,U]=(0,t.useState)(null),[G,q]=(0,t.useState)(0),[$,Q]=(0,t.useState)(!1),[K,X]=(0,t.useState)(''),[J,Y]=(0,t.useState)(null),[Z,ee]=(0,t.useState)(''),[te,ie]=(0,t.useState)(''),[ne,oe]=(0,t.useState)(''),[le,re]=(0,t.useState)([]),[ae,se]=(0,t.useState)(null),[ce,de]=(0,t.useState)(!1),[he,ue]=(0,t.useState)(null),[ge,pe]=(0,t.useState)(null);(0,t.useEffect)(()=>{x.default.getItem(k).then(e=>{if(e){const t=JSON.parse(e);t&&'object'==typeof t&&H(t)}}).catch(()=>{})},[]);const fe=(0,t.useCallback)((e,t)=>{B.notificationAsync(B.NotificationFeedbackType.Success).catch(()=>{}),H(i=>{const n=t.trim(),o={...i};return n?o[e]=n:delete o[e],x.default.setItem(k,JSON.stringify(o)).catch(()=>{}),o}),i.default.alert('\u0110\xe3 l\u01b0u ghi ch\xfa','Ghi ch\xfa m\xf3n t\u1ee7 / \u0111\u1ecba ch\u1ec9 \u0111\xe3 \u0111\u01b0\u1ee3c l\u01b0u l\u1ea1i.')},[]),me=(0,t.useCallback)(()=>{(0,j.getCurrentPositionSafeAsync)(5e3,!0).then(e=>{e&&_(e)}).catch(()=>{})},[]);(0,t.useEffect)(()=>{let e=!0;return(0,j.getCurrentPositionSafeAsync)(5e3,!1).then(t=>{e&&t&&_(t)}),()=>{e=!1}},[]);const ye=(0,t.useMemo)(()=>N(d),[d]),be=(0,t.useMemo)(()=>L(ye),[ye]),xe=(0,t.useMemo)(()=>J&&be.find(e=>e.id===J)||null,[J,be]),Be=(0,t.useCallback)(e=>{B.impactAsync(B.ImpactFeedbackStyle.Light).catch(()=>{}),U(e.id),q(e=>e+1)},[]),Ce=(0,t.useCallback)(()=>{ue(null),Y(null)},[]),je=(0,t.useMemo)(()=>a.default.create({onMoveShouldSetPanResponder:(e,t)=>t.dy>8&&Math.abs(t.dy)>Math.abs(t.dx),onPanResponderRelease:(e,t)=>{(t.dy>60||t.vy>.65)&&(ue(null),Y(null))}}),[]),we=(0,t.useCallback)(e=>{B.impactAsync(B.ImpactFeedbackStyle.Light).catch(()=>{}),U(e.id),Y(e.id),ee(A[e.id]||''),ie((e.customName||P(e)).trim());const t=[e.name,e.district&&!e.name.includes(e.district)?e.district:''].filter(Boolean).join(', ');oe(t),re([]),se(null),ue(null)},[A]);(0,t.useEffect)(()=>{if(!J)return void re([]);const e=ne.trim();if(e.length<3||ae&&ae.address===e)return void re([]);let t=!0;const i=setTimeout(()=>{(0,j.searchAddressSuggestionsAsync)(e,4).then(e=>{t&&re(e)}).catch(()=>{})},350);return()=>{t=!1,clearTimeout(i)}},[J,ne,ae]);const Se=(0,t.useCallback)(async e=>{const t=te.trim(),n=ne.trim();if(t||n){de(!0);try{let o=e.lat,l=e.lng,a=e.district||'';const s=[e.name,e.district&&!e.name.includes(e.district)?e.district:''].filter(Boolean).join(', ');if(ae&&ae.address===n)o=ae.lat,l=ae.lng,a=ae.ward||a;else if(n&&n!==s){const e=await(0,j.geocodeAddressAsync)(n).catch(()=>null);if(e)o=e.lat,l=e.lng,a=e.ward||a;else{const e=W(n);e&&(a=e)}}else if(n){const e=W(n);e&&(a=e)}const c=n||e.name,d=(e.items&&e.items.length>0?e.items.map(e=>e.id):[]).filter(Boolean);await Promise.all(d.map(e=>y(e,{place_name:t||null,location_name:c,district:a||void 0,lat:o??void 0,lng:l??void 0}))),U(e.id),re([]),ue(null),B.notificationAsync(B.NotificationFeedbackType.Success).catch(()=>{}),i.default.alert('\u0110\xe3 c\u1eadp nh\u1eadt qu\xe1n','T\xean qu\xe1n, \u0111\u1ecba ch\u1ec9 v\xe0 ghim b\u1ea3n \u0111\u1ed3 \u0111\xe3 \u0111\u01b0\u1ee3c \u0111\u1ed3ng b\u1ed9.')}finally{de(!1)}}else i.default.alert('Thi\u1ebfu th\xf4ng tin','Vui l\xf2ng nh\u1eadp t\xean qu\xe1n ho\u1eb7c \u0111\u1ecba ch\u1ec9 qu\xe1n.')},[te,ne,ae,y]),Fe=(0,t.useCallback)(async e=>{B.impactAsync(B.ImpactFeedbackStyle.Light).catch(()=>{}),pe(e.id);try{const t=z||await(0,j.getCurrentPositionSafeAsync)(5e3,!0);if(!t)return void i.default.alert('Ch\u01b0a c\xf3 v\u1ecb tr\xed','Vui l\xf2ng b\u1eadt quy\u1ec1n V\u1ecb tr\xed tr\xean thi\u1ebft b\u1ecb \u0111\u1ec3 ghim \u1ea3nh n\xe0y l\xean b\u1ea3n \u0111\u1ed3.');_(t);const n=await(0,j.reverseGeocodePlaceAsync)(t.lat,t.lng).catch(()=>null),o=n?.shortPlaceName||e.name,l=n?.district||W(o,t.lat,t.lng);(e.items&&e.items.length>0?e.items.map(e=>e.id):[]).filter(Boolean).forEach(e=>{y(e,{lat:t.lat,lng:t.lng,location_name:o,district:l})}),U(e.id),B.notificationAsync(B.NotificationFeedbackType.Success).catch(()=>{})}finally{pe(null)}},[z,y]),ke=(0,t.useMemo)(()=>{let e=[...be];'latest'===b?e=e.sort((e,t)=>t.lastTs-e.lastTs):'most_visit'===b?e=e.sort((e,t)=>t.visits-e.visits||t.total-e.total):'nearby'===b&&(e=e.sort((e,t)=>(z&&null!==e.lat&&null!==e.lng?v(z.lat,z.lng,e.lat,e.lng):Number.MAX_SAFE_INTEGER)-(z&&null!==t.lat&&null!==t.lng?v(z.lat,z.lng,t.lat,t.lng):Number.MAX_SAFE_INTEGER)));const t=K.trim().toLowerCase();return t&&(e=e.filter(e=>{const i=(A[e.id]||'').toLowerCase(),n=(e.lastDescription||'').toLowerCase(),o=(e.items||[]).some(e=>(e.description||'').toLowerCase().includes(t));return e.name.toLowerCase().includes(t)||e.district.toLowerCase().includes(t)||n.includes(t)||i.includes(t)||o})),e},[be,b,z,K,A]),Te=(0,t.useMemo)(()=>be.filter(e=>null!==e.lat&&null!==e.lng).map(e=>({id:e.id,name:(e.customName||P(e)).trim(),district:e.district,color:T[e.kind]?.color||'#E0452B',lat:e.lat,lng:e.lng,visits:e.visits,totalText:R(e.total),photoUrl:e.photoUrl||null})),[be]);return(0,F.jsxs)(p.default,{style:O.container,children:[(0,F.jsxs)(p.default,{style:O.topHeader,children:[(0,F.jsx)(g.default,{style:O.iconBtn,onPress:()=>{B.impactAsync(B.ImpactFeedbackStyle.Light),e()},activeOpacity:.8,accessibilityLabel:"Quay l\u1ea1i",children:(0,F.jsx)(f.ArrowLeft,{size:18,color:"#2B2118",strokeWidth:2.8})}),(0,F.jsx)(p.default,{style:O.titleWrap,children:(0,F.jsx)(h.default,{style:O.titleText,children:"Qu\xe1n quen"})}),(0,F.jsx)(g.default,{style:[O.iconBtn,$&&O.iconBtnActive],onPress:()=>{B.impactAsync(B.ImpactFeedbackStyle.Light).catch(()=>{}),Q(e=>(e&&X(''),!e))},activeOpacity:.8,accessibilityLabel:"T\xecm ki\u1ebfm qu\xe1n",children:$?(0,F.jsx)(f.X,{size:17,color:"#FFFBF1",strokeWidth:2.5}):(0,F.jsx)(f.Search,{size:17,color:"#2B2118",strokeWidth:2.3})})]}),$&&(0,F.jsx)(p.default,{style:O.searchDropdownWrap,children:(0,F.jsxs)(p.default,{style:O.searchBarWrap,children:[(0,F.jsx)(f.Search,{size:15,color:"#85735E",strokeWidth:2.2}),(0,F.jsx)(u.default,{style:O.searchInput,value:K,onChangeText:X,placeholder:"T\xecm t\xean qu\xe1n, m\xf4 t\u1ea3 m\xf3n, ph\u01b0\u1eddng...",placeholderTextColor:"#85735E",returnKeyType:"search",autoFocus:!0}),K.length>0&&(0,F.jsx)(g.default,{onPress:()=>X(''),hitSlop:{top:8,bottom:8,left:8,right:8},children:(0,F.jsx)(f.X,{size:15,color:"#2B2118",strokeWidth:2.4})})]})}),(0,F.jsxs)(c.default,{style:O.scrollBody,contentContainerStyle:O.scrollContent,showsVerticalScrollIndicator:!1,children:[(0,F.jsx)(S.PlaceOsmMapCard,{places:Te,userPos:z,selectedPlaceId:V,focusTick:G,onSelectPlace:e=>U(e),onRequestLocateUser:me}),(0,F.jsx)(p.default,{style:O.segmentedFilterCard,children:[{id:'latest',label:'G\u1ea7n nh\u1ea5t',icon:e=>(0,F.jsx)(f.Clock,{size:14,color:e?'#FFFBF1':'#2B2118',strokeWidth:2})},{id:'most_visit',label:'Gh\xe9 nhi\u1ec1u',icon:e=>(0,F.jsx)(f.Store,{size:14,color:e?'#FFFBF1':'#2B2118',strokeWidth:2})},{id:'nearby',label:'G\u1ea7n b\u1ea1n',icon:e=>(0,F.jsx)(f.LocateFixed,{size:14,color:e?'#FFFBF1':'#2B2118',strokeWidth:2})}].map(e=>{const t=b===e.id;return(0,F.jsxs)(g.default,{style:[O.segmentedTab,t&&O.segmentedTabActive],activeOpacity:.85,onPress:()=>{B.impactAsync(B.ImpactFeedbackStyle.Light),w(e.id)},children:[e.icon(t),(0,F.jsx)(h.default,{style:[O.segmentedTabText,t&&O.segmentedTabTextActive],children:e.label})]},e.id)})}),0===ke.length?(0,F.jsxs)(p.default,{style:O.emptyCard,children:[(0,F.jsx)(p.default,{style:O.emptyIconWrap,children:E('#2B2118',3)}),(0,F.jsx)(h.default,{style:O.emptyTitle,children:"Ch\u01b0a c\xf3 \u0111\u1ecba \u0111i\u1ec3m chi ti\xeau n\xe0o"}),(0,F.jsx)(h.default,{style:O.emptyDesc,children:"Ch\u1ee5p \u1ea3nh \u1edf Tab Ch\u1ee5p \u0111\u1ec3 l\u01b0u l\u1ea1i \u0111\u1ecba \u0111i\u1ec3m v\xe0 qu\xe1n quen t\u1ea1i \u0111\xe2y nh\xe9."})]}):(0,F.jsx)(p.default,{style:O.placeList,children:ke.map(e=>{const t=V===e.id;return(0,F.jsxs)(g.default,{activeOpacity:.92,onPress:()=>Be(e),style:[O.placeCard,t&&O.placeCardSelected],children:[(0,F.jsx)(p.default,{style:O.cardThumbWrap,children:(0,F.jsx)(M,{kind:e.kind,size:52,photoUrl:e.photoUrl})}),(0,F.jsxs)(p.default,{style:O.cardInfoCol,children:[(0,F.jsxs)(p.default,{style:O.cardTitleRow,children:[(0,F.jsx)(h.default,{style:O.cardPlaceName,numberOfLines:1,children:P(e)}),(0,F.jsx)(g.default,{style:O.cardDetailIconBtn,activeOpacity:.7,onPress:()=>we(e),hitSlop:{top:8,bottom:8,left:8,right:8},accessibilityLabel:`Xem chi ti\u1ebft ${P(e)}`,children:(0,F.jsx)(f.ChevronRight,{size:18,color:"#9A8978",strokeWidth:2})})]}),(0,F.jsx)(h.default,{style:O.cardAddress,numberOfLines:1,children:null!==e.lat&&null!==e.lng?e.district||'\u0110\xe3 ghim b\u1ea3n \u0111\u1ed3':e.lastDescription?I(e.lastDescription,28):'Ch\u01b0a g\u1eafn v\u1ecb tr\xed'}),(0,F.jsxs)(p.default,{style:O.cardBottomRow,children:[(0,F.jsxs)(h.default,{style:O.cardMetaText,numberOfLines:1,children:["Gh\xe9 ",e.visits," \xb7 ",R(e.total),A[e.id]?` \xb7 ${I(A[e.id],18)}`:'']}),null!==e.lat&&null!==e.lng?(0,F.jsx)(g.default,{style:O.directionBtn,activeOpacity:.8,onPress:()=>D(e.lat,e.lng,e.name,e.district),accessibilityLabel:`Ch\u1ec9 \u0111\u01b0\u1eddng t\u1edbi ${e.name}`,children:(0,F.jsx)(f.Navigation,{size:13,color:"#2B2118",strokeWidth:2.2})}):(0,F.jsxs)(g.default,{style:O.pinNowBtn,activeOpacity:.8,disabled:ge===e.id,onPress:()=>Fe(e),accessibilityLabel:`G\u1eafn v\u1ecb tr\xed cho ${e.name}`,children:[(0,F.jsx)(f.LocateFixed,{size:12,color:"#FFFBF1",strokeWidth:2.2}),(0,F.jsx)(h.default,{style:O.pinNowBtnText,children:ge===e.id?'\u0110ang \u0111\u1ecbnh v\u1ecb...':'+ V\u1ecb tr\xed'})]})]})]})]},e.id)})})]}),(0,F.jsx)(l.default,{visible:Boolean(xe),transparent:!0,animationType:"slide",onRequestClose:Ce,children:(0,F.jsx)(s.default,{style:O.modalBackdrop,onPress:Ce,children:(0,F.jsxs)(s.default,{style:O.sheetCard,onPress:e=>e.stopPropagation(),children:[(0,F.jsx)(p.default,{style:O.sheetHandleWrap,...je.panHandlers,children:(0,F.jsx)(p.default,{style:O.sheetHandle})}),(0,F.jsxs)(p.default,{style:O.sheetHeader,...je.panHandlers,children:[(0,F.jsxs)(p.default,{style:{flex:1,minWidth:0},children:['name'===he?(0,F.jsx)(u.default,{style:O.inlineTitleInput,value:te,onChangeText:ie,placeholder:"Nh\u1eadp t\xean qu\xe1n...",placeholderTextColor:"#85735E",returnKeyType:"done",autoFocus:!0,onSubmitEditing:()=>xe&&Se(xe)}):(0,F.jsx)(g.default,{activeOpacity:.7,onPress:()=>ue('name'),children:(0,F.jsx)(h.default,{style:O.sheetTitle,numberOfLines:1,children:te||(xe?P(xe):'')})}),'address'===he?(0,F.jsx)(u.default,{style:O.inlineSubInput,value:ne,onChangeText:e=>{oe(e),se(null)},placeholder:"Nh\u1eadp \u0111\u1ecba ch\u1ec9, ph\u01b0\u1eddng...",placeholderTextColor:"#85735E",returnKeyType:"done",autoFocus:!0,onSubmitEditing:()=>xe&&Se(xe)}):(0,F.jsx)(g.default,{activeOpacity:.7,onPress:()=>ue('address'),children:(0,F.jsx)(h.default,{style:O.sheetSub,numberOfLines:2,children:ne||'Ch\u1ea1m \u0111\u1ec3 th\xeam \u0111\u1ecba ch\u1ec9, ph\u01b0\u1eddng...'})})]}),xe&&(te.trim()!==(xe.customName||P(xe)).trim()||ne.trim()!==[xe.name,xe.district&&!xe.name.includes(xe.district)?xe.district:''].filter(Boolean).join(', ').trim())&&(0,F.jsx)(g.default,{style:[O.inlineSaveIconBtn,ce&&{opacity:.6}],disabled:ce,onPress:()=>Se(xe),accessibilityLabel:"L\u01b0u th\xf4ng tin qu\xe1n",children:(0,F.jsx)(f.Check,{size:16,color:"#2B2118",strokeWidth:2.5})}),xe&&(0,F.jsx)(g.default,{style:O.sheetDirIconBtn,onPress:()=>D(xe.lat,xe.lng,xe.name,xe.district),accessibilityLabel:`Ch\u1ec9 \u0111\u01b0\u1eddng t\u1edbi ${xe.name}`,children:(0,F.jsx)(f.Navigation,{size:16,color:"#2B2118",strokeWidth:2.2})})]}),le.length>0&&'address'===he&&(0,F.jsx)(p.default,{style:O.suggestionList,children:le.map(e=>(0,F.jsxs)(g.default,{style:O.suggestionItem,onPress:()=>{oe(e.shortAddress),se({lat:e.lat,lng:e.lng,ward:e.ward,address:e.shortAddress}),re([])},children:[(0,F.jsx)(f.MapPin,{size:12,color:"#6E5D4F",strokeWidth:2}),(0,F.jsx)(h.default,{style:O.suggestionText,numberOfLines:2,children:e.shortAddress})]},e.id))}),xe&&(0,F.jsxs)(c.default,{showsVerticalScrollIndicator:!1,contentContainerStyle:{gap:10,paddingBottom:10},children:[(0,F.jsxs)(p.default,{style:O.noteInputRow,children:[(0,F.jsx)(u.default,{style:O.noteInputCompact,value:Z,onChangeText:ee,placeholder:"Ghi ch\xfa...",placeholderTextColor:"#85735E",returnKeyType:"done",onSubmitEditing:()=>fe(xe.id,Z)}),(0,F.jsx)(g.default,{style:O.noteSaveIconBtn,onPress:()=>fe(xe.id,Z),accessibilityLabel:"L\u01b0u ghi ch\xfa",children:(0,F.jsx)(f.Check,{size:15,color:"#2B2118",strokeWidth:2.5})})]}),xe.items&&xe.items.length>0&&(0,F.jsxs)(p.default,{style:{gap:6},children:[(0,F.jsxs)(h.default,{style:O.sectionLabel,children:[xe.visits," l\u1ea7n \xb7 ",R(xe.total)]}),xe.items.slice().sort((e,t)=>t.ts-e.ts).slice(0,10).map(e=>(0,F.jsxs)(p.default,{style:O.historyRow,children:[Boolean(e.photoUrl)&&(0,F.jsx)(n.default,{source:{uri:e.photoUrl},style:O.historyThumb}),(0,F.jsxs)(p.default,{style:{flex:1,minWidth:0,paddingRight:8},children:[(0,F.jsx)(h.default,{style:O.historyDesc,numberOfLines:1,children:e.description||xe.name}),(0,F.jsx)(h.default,{style:O.historyDate,children:new Date(e.ts).toLocaleDateString('vi-VN')})]}),(0,F.jsx)(h.default,{style:O.historyAmount,children:R(e.amount)})]},e.id))]})]})]})})})]})},O=d.default.create({container:{flex:1,backgroundColor:'#F6EEDC'},topHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:14,paddingVertical:8,backgroundColor:'#F6EEDC',borderBottomWidth:0,gap:8},iconBtn:{width:38,height:38,borderRadius:12,borderWidth:2.5,borderColor:'#2B2118',backgroundColor:'#FFFBF1',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:3},iconBtnActive:{backgroundColor:'#F4B93B'},titleWrap:{flex:1,flexDirection:'row',alignItems:'center',gap:8},titleText:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:22,letterSpacing:.3,color:'#2B2118',lineHeight:26},headerSpacer:{width:38},scrollBody:{flex:1},scrollContent:{paddingHorizontal:14,paddingTop:4,paddingBottom:110,gap:12},searchDropdownWrap:{paddingHorizontal:14,paddingBottom:8},segmentedFilterCard:{flexDirection:'row',alignItems:'center',padding:4,borderRadius:16,borderWidth:1,borderColor:'rgba(43, 33, 24, 0.1)',backgroundColor:'rgba(255, 251, 241, 0.82)',gap:4},segmentedTab:{flex:1,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:5,paddingVertical:8,paddingHorizontal:8,borderRadius:12},segmentedTabActive:{backgroundColor:'#2B2118'},segmentedTabText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:12,color:'#2B2118'},segmentedTabTextActive:{color:'#FFFBF1'},placeList:{gap:10},placeCard:{flexDirection:'row',alignItems:'center',padding:12,borderRadius:18,borderWidth:1,borderColor:'rgba(43, 33, 24, 0.1)',backgroundColor:'#FFFBF1',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:.05,shadowRadius:8,elevation:2,gap:12},placeCardSelected:{borderColor:'rgba(43, 33, 24, 0.14)',backgroundColor:'#FFFDF7'},cardTitleRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8},cardBottomRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,marginTop:4},cardMetaText:{flex:1,fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12,color:'#6E5D4F'},cardThumbWrap:{width:54,height:54,borderRadius:14,borderWidth:1,borderColor:'rgba(43, 33, 24, 0.12)',overflow:'hidden',backgroundColor:'#F6EEDC'},pThumb:{width:54,height:54,borderRadius:14,backgroundColor:'#EDE3CC',alignItems:'center',justifyContent:'center'},cardInfoCol:{flex:1,minWidth:0,gap:3},cardPlaceName:{flex:1,fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:15,color:'#2B2118'},cardAddress:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12,color:'#85735E'},cardDetailIconBtn:{width:28,height:28,alignItems:'center',justifyContent:'center',borderRadius:999},directionBtn:{width:30,height:30,alignItems:'center',justifyContent:'center',borderRadius:999,backgroundColor:'rgba(244, 185, 59, 0.22)'},pinNowBtn:{flexDirection:'row',alignItems:'center',gap:4,paddingHorizontal:10,paddingVertical:5,borderRadius:999,backgroundColor:'#E0452B'},pinNowBtnText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:11.5,color:'#FFFBF1'},emptyCard:{padding:20,borderRadius:18,borderWidth:1,borderColor:'rgba(43, 33, 24, 0.1)',backgroundColor:'#FFFBF1',alignItems:'center',gap:8},emptyIconWrap:{marginBottom:4},emptyTitle:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:15,color:'#2B2118',textAlign:'center'},emptyDesc:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12,color:'#85735E',textAlign:'center',lineHeight:18},searchBarWrap:{flexDirection:'row',alignItems:'center',gap:8,paddingHorizontal:12,paddingVertical:8,borderRadius:14,borderWidth:1.5,borderColor:'rgba(43, 33, 24, 0.16)',backgroundColor:'#FFFBF1'},searchInput:{flex:1,fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:13,color:'#2B2118',paddingVertical:2},modalBackdrop:{flex:1,backgroundColor:w.neoTokens.sheetBackdrop,justifyContent:'flex-end'},sheetCard:{backgroundColor:w.neoTokens.sheetGlassBg,borderTopLeftRadius:28,borderTopRightRadius:28,borderWidth:1,borderBottomWidth:0,borderColor:w.neoTokens.sheetHairlineBorder,paddingHorizontal:18,paddingTop:10,paddingBottom:22,maxHeight:'82%',gap:10,shadowColor:'#2B2118',shadowOffset:{width:0,height:-6},shadowOpacity:.06,shadowRadius:20,elevation:6,backdropFilter:'blur(18px) saturate(1.15)',WebkitBackdropFilter:'blur(18px) saturate(1.15)'},sheetHandleWrap:{alignItems:'center',justifyContent:'center',paddingVertical:4},sheetHandle:{width:38,height:4,borderRadius:999,backgroundColor:'rgba(43, 33, 24, 0.2)'},sheetHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:10},sheetTitle:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:19,color:'#2B2118'},sheetSub:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12.5,color:'#6E5D4F',marginTop:2},inlineSaveIconBtn:{width:32,height:32,borderRadius:16,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder,backgroundColor:w.neoTokens.sheetPastelGoldBg,alignItems:'center',justifyContent:'center'},sheetDirIconBtn:{width:34,height:34,borderRadius:17,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder,backgroundColor:w.neoTokens.sheetPastelGoldBg,alignItems:'center',justifyContent:'center'},noteInputRow:{flexDirection:'row',alignItems:'center',gap:8,backgroundColor:w.neoTokens.sheetInnerCardBg,borderRadius:14,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder,paddingLeft:12,paddingRight:6,paddingVertical:5},noteInputCompact:{flex:1,fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:13,color:'#2B2118',paddingVertical:4},noteSaveIconBtn:{width:28,height:28,borderRadius:14,backgroundColor:w.neoTokens.sheetPastelGoldBg,alignItems:'center',justifyContent:'center'},sectionLabel:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:12,color:'#6E5D4F'},historyThumb:{width:40,height:40,borderRadius:10,marginRight:10,backgroundColor:'#F6EEDC'},inlineTitleInput:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:19,color:'#2B2118',paddingVertical:0,paddingHorizontal:0,borderBottomWidth:1,borderBottomColor:'rgba(43, 33, 24, 0.18)'},inlineSubInput:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12.5,color:'#6E5D4F',marginTop:2,paddingVertical:1,paddingHorizontal:0,borderBottomWidth:1,borderBottomColor:'rgba(43, 33, 24, 0.16)'},inlineSavePill:{paddingHorizontal:12,paddingVertical:6,borderRadius:999,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder,backgroundColor:w.neoTokens.sheetPastelGoldBg},inlineSavePillText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:12,color:'#2B2118'},suggestionList:{borderRadius:12,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder,backgroundColor:'rgba(255, 251, 241, 0.96)',overflow:'hidden'},suggestionItem:{flexDirection:'row',alignItems:'center',gap:6,paddingHorizontal:10,paddingVertical:8,borderBottomWidth:1,borderBottomColor:'rgba(43, 33, 24, 0.06)'},suggestionText:{flex:1,fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:12,color:'#2B2118'},saveNoteBtn:{alignSelf:'flex-end',paddingHorizontal:14,paddingVertical:6,borderRadius:999,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder,backgroundColor:w.neoTokens.sheetPastelGoldBg},saveNoteBtnText:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:12,color:'#2B2118'},sheetPhoto:{width:96,height:96,borderRadius:16,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder},historyRow:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',paddingVertical:10,paddingHorizontal:13,borderRadius:15,borderWidth:1,borderColor:w.neoTokens.sheetHairlineBorder,backgroundColor:w.neoTokens.sheetInnerCardBg},historyDate:{fontFamily:'Nunito_700Bold',fontWeight:'700',fontSize:11.5,color:'#6E5D4F'},historyDesc:{fontFamily:'Nunito_700Bold',fontWeight:'800',fontSize:13,color:'#2B2118'},historyAmount:{fontFamily:'Baloo2_800ExtraBold',fontWeight:'800',fontSize:13.5,color:'#E0452B'}}),H={engine:'PlaceCheckinStreet',selectedPlacePhotoUrl:'selectedPlace.photoUrl',stylesPThumb:'styles.pThumb',visaStampsClass:'psstamps',pixelGlyphs:'PIXEL_KINDS',aliases:['Qu\xe1n Quen','PixelIconBack','backButton','PixelIconCrosshair','PixelIconClock','PixelIconStar','PixelIconCoin','PixelIconMapPin','PixelIconCameraMini','NativeSlippyTile','PanResponder.create','GeoJSONSource','buildHeoconOsmVectorStyle','maps.track-asia.com/styles/v2/streets.json','https://tiles.track-asia.com/raster-tiles/v2/${z}/${x}/${y}.png','server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map','tile.openstreetmap.org','OpenFreeMap','OpenStreetMap','SAIGON_RIVER_COORDS','SAIGON_ARTERIAL_ROADS','SAIGON_PARKS','Qu\u1ea7n \u0111\u1ea3o Ho\xe0ng Sa (Vi\u1ec7t Nam)','Qu\u1ea7n \u0111\u1ea3o Tr\u01b0\u1eddng Sa (Vi\u1ec7t Nam)','function flyTo','zoomIn','memoizedSource','webViewContainer','mpReal','vnMap','data-m="pixel"','data-m="real"','CARTO','[lng, lat]','loadMapLibreModule',"execEnv === 'storeClient'",'MapLibreGL.Map','MapLibreGL.Camera','MapLibreGL.Marker','lngLat={[p.lng, p.lat]}','pigfly-places-cluster-src','cluster={true}','clusterRadius={40}','resolveActiveVectorSourceUrlAsync','https://tiles.openfreemap.org/styles/liberty']}},829,[39,147,219,262,278,263,29,285,177,80,229,295,270,154,777,776,774,775,947,934,782,830,60]);
@@ -16778,3476 +16778,562 @@ function renderAdidasTpsScene(ctx, cam, st, W, H) {
 }
 `}},864,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumView",{enumerable:!0,get:function(){return u}}),r(_d[0]),r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),n=e(r(_d[4])),d=r(_d[5]),l=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[6])),s=r(_d[7]),c=r(_d[8]);const u=({onBack:e})=>(0,c.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,c.jsx)(s.StadiumBannerWebView,{onExitStadium:e}),(0,c.jsx)(o.default,{style:f.backButton,onPress:()=>{l.impactAsync(l.ImpactFeedbackStyle.Light).catch(()=>{}),e()},activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},children:(0,c.jsx)(d.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.8})})]}),f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#1E293B'},backButton:{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:14,backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20},raceTopPill:{position:'absolute',bottom:26,alignSelf:'center',flexDirection:'row',alignItems:'center',gap:7,backgroundColor:'#FDE047',borderWidth:2.5,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:16,paddingVertical:10,shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20},raceTopText:{fontFamily:'Nunito',fontWeight:'800',fontSize:12,color:'#2B2118'},raceToastPill:{position:'absolute',bottom:84,alignSelf:'center',backgroundColor:'#DCFCE7',borderWidth:2,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:14,paddingVertical:7,zIndex:25},raceToastText:{fontFamily:'Nunito',fontWeight:'800',fontSize:12,color:'#166534'},sprintBtn:{position:'absolute',bottom:26,alignSelf:'center',flexDirection:'row',alignItems:'center',gap:8,backgroundColor:'#FF9E44',borderWidth:3,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:22,paddingVertical:12,shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:5,zIndex:25},sprintText:{fontFamily:'Baloo2_800ExtraBold',fontSize:15,color:'#2B2118'}})},865,[39,29,80,270,154,777,775,866,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumBannerWebView",{enumerable:!0,get:function(){return u}});var t=r(_d[0]),n=(function(t){if(t&&t.__esModule)return t;var n={};return t&&Object.keys(t).forEach(function(e){if('default'!==e){var c=Object.getOwnPropertyDescriptor(t,e);Object.defineProperty(n,e,c.get?c:{enumerable:!0,get:function(){return t[e]}})}}),n.default=t,n})(r(_d[1])),e=r(_d[2]),c=r(_d[3]),s=r(_d[4]),o=r(_d[5]);const u=({onExitStadium:u})=>{const d=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const l=(0,t.useMemo)(()=>(0,c.buildStadiumWallArtScript)(),[]),p=(0,t.useMemo)(()=>(0,s.buildStadiumTps3dSceneScript)(),[]),v=(0,t.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildStadiumProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(dw <= 500 ? 1.35 : 1.6, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createStadiumTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });\n  var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickStadiumTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        planStadiumRealtimePath(st, target.x, target.y, target.z, {\n          targetKind: target.kind,\n          seatChairId: target.seatChairId\n        });\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var rawDt = Math.min(0.1, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      runFixedTimestepScene(st, rawDt, stepStadiumTps, function() {\n        if (wgl) {\n          cam.vw = W; cam.vh = H;\n          var asp = W / Math.max(1, H);\n          var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n          cam.activeFovy = fovy;\n          cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n          renderStadiumWebglScene(wgl, cam, st, W, H);\n        } else {\n          updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);\n          renderStadiumTpsScene(ctx, cam, st, W, H);\n        }\n      });\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,o.jsx)(e.WebglTpsBannerShell,{title:"S\xe2n V\u1eadn \u0110\u1ed9ng Tr\u1ed1ng \u0110\u1ed3ng FIFA WebGL 3D",backgroundHex:"#2B120C",venueAudioId:"stadium",showDebugButton:!0,wallArtScript:l,sceneScript:p,initScript:v,onPayload:t=>{t&&'EXIT_STADIUM'===t.type&&u&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>u(),120))}})}},866,[39,775,833,867,868,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumBannerWebView",{enumerable:!0,get:function(){return u}});var t=r(_d[0]),e=(function(t){if(t&&t.__esModule)return t;var e={};return t&&Object.keys(t).forEach(function(n){if('default'!==n){var c=Object.getOwnPropertyDescriptor(t,n);Object.defineProperty(e,n,c.get?c:{enumerable:!0,get:function(){return t[n]}})}}),e.default=t,e})(r(_d[1])),n=r(_d[2]),c=r(_d[3]),s=r(_d[4]),o=r(_d[5]);const u=({onExitStadium:u})=>{const d=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const l=(0,t.useMemo)(()=>(0,c.buildStadiumWallArtScript)(),[]),p=(0,t.useMemo)(()=>(0,s.buildStadiumTps3dSceneScript)(),[]),v=(0,t.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildStadiumProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(dw <= 500 ? 1.35 : 1.6, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createStadiumTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });\n  var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickStadiumTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        planStadiumRealtimePath(st, target.x, target.y, target.z, {\n          targetKind: target.kind,\n          seatChairId: target.seatChairId\n        });\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var rawDt = Math.min(0.1, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      runFixedTimestepScene(st, rawDt, stepStadiumTps, function() {\n        if (wgl) {\n          cam.vw = W; cam.vh = H;\n          var asp = W / Math.max(1, H);\n          var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n          cam.activeFovy = fovy;\n          cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n          renderStadiumWebglScene(wgl, cam, st, W, H);\n        } else {\n          updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);\n          renderStadiumTpsScene(ctx, cam, st, W, H);\n        }\n      });\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,o.jsx)(n.WebglTpsBannerShell,{title:"S\xe2n \u0110\xe8n L\u1ed3ng Ph\u1ed1 C\u1ed5 H\u1ed9i An WebGL 3D",backgroundHex:"#2B120C",venueAudioId:"stadium",showDebugButton:!1,wallArtScript:l,sceneScript:p,initScript:v,onPayload:t=>{t&&'EXIT_STADIUM'===t.type&&u&&(e.impactAsync(e.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>u(),120))}})}},866,[39,775,833,867,868,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildStadiumWallArtScript=function(){return String.raw`
-/* ==================== 1. BỘ SINH TEXTURE THỦ TỤC WEBGL 3D CHO SVĐ TRỐNG ĐỒNG FIFA ==================== */
-function makeStadiumSeedRng(seed) {
-  var s = seed | 0;
-  return function() {
-    s = (s + 0x6D2B79F5) | 0;
-    var t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function drawDongSonStarAndRays2D(g, cx, cy, r, ringCol, coreCol) {
-  g.save();
-  g.strokeStyle = ringCol || '#F4B93B';
-  g.lineWidth = Math.max(2, r * 0.07);
-  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
-  g.beginPath(); g.arc(cx, cy, r * 0.72, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = coreCol || '#FDE047';
-  for (var i = 0; i < 12; i++) {
-    var a = (i * Math.PI * 2) / 12;
-    g.beginPath();
-    g.moveTo(cx + Math.cos(a - 0.13) * r * 0.28, cy + Math.sin(a - 0.13) * r * 0.28);
-    g.lineTo(cx + Math.cos(a) * r * 0.68, cy + Math.sin(a) * r * 0.68);
-    g.lineTo(cx + Math.cos(a + 0.13) * r * 0.28, cy + Math.sin(a + 0.13) * r * 0.28);
-    g.closePath();
-    g.fill();
-  }
-  g.beginPath(); g.arc(cx, cy, r * 0.25, 0, Math.PI * 2); g.fill();
-  g.restore();
-}
-
-function drawJerseyPanel2D(g, cx, cy, w, h, numStr) {
-  g.fillStyle = '#DA251D';
-  g.fillRect(cx - w * 0.42, cy - h * 0.36, w * 0.84, h * 0.22);
-  g.fillRect(cx - w * 0.28, cy - h * 0.36, w * 0.56, h * 0.56);
-  g.fillStyle = '#FDE047';
-  g.fillRect(cx - w * 0.12, cy - h * 0.36, w * 0.24, h * 0.06);
-  g.fillRect(cx - w * 0.40, cy - h * 0.36, w * 0.10, h * 0.04);
-  g.fillRect(cx + w * 0.30, cy - h * 0.36, w * 0.10, h * 0.04);
-  g.font = 'bold ' + Math.max(12, Math.round(h * 0.20)) + 'px monospace';
-  g.fillStyle = '#FDE047';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(numStr || '10', cx, cy - h * 0.07);
-  g.strokeStyle = '#450A0A'; g.lineWidth = 2;
-  g.strokeRect(cx - w * 0.28, cy - h * 0.36, w * 0.56, h * 0.56);
-  g.fillStyle = '#5C341D';
-  g.fillRect(cx - w * 0.44, cy + h * 0.24, w * 0.88, h * 0.07);
-  g.fillStyle = '#FACC15';
-  g.fillRect(cx - w * 0.28, cy + h * 0.15, w * 0.22, h * 0.09);
-  g.fillRect(cx + w * 0.06, cy + h * 0.15, w * 0.22, h * 0.09);
-}
-
-function ensureStadiumScoreboardTex(wgl, vnScore, flash) {
-  var sc = typeof vnScore === 'number' ? vnScore : 2;
-  var fl = flash ? 1 : 0;
-  var key = 'sbLed_' + sc + '_' + fl;
-  if (wgl.hasTexture(key)) return key;
-  var c = document.createElement('canvas'); c.width = 512; c.height = 128;
-  var g = c.getContext('2d');
-  g.fillStyle = fl ? '#7F1D1D' : '#0F172A';
-  g.fillRect(0, 0, 512, 128);
-  g.strokeStyle = '#FDE047'; g.lineWidth = 6;
-  g.strokeRect(5, 5, 502, 118);
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#FDE047'; g.font = 'bold 34px monospace';
-  g.fillText('VIỆT NAM ' + sc + ' - 0 ĐỘI KHÁCH', 256, 46);
-  g.fillStyle = fl ? '#FEF08A' : '#4ADE80'; g.font = 'bold 20px monospace';
-  g.fillText(fl ? '⚽ VÀOOOOO! SIÊU PHẨM TRỐNG ĐỒNG! ⚽' : '⏱ 89:45 · SÂN VẬN ĐỘNG TRỐNG ĐỒNG FIFA', 256, 92);
-  wgl.registerTextureCanvas(key, c, false);
-  return key;
-}
-
-function drawSponsorLogo2D(g, brand, cx, cy, sz) {
-  g.save();
-  if (brand === 'ADIDAS') {
-    // 3 Sọc nghiêng Adidas màu trắng tăng dần chiều cao từ trái sang phải
-    g.fillStyle = '#FFFFFF';
-    for (var s = 0; s < 3; s++) {
-      var bx = cx - sz * 0.42 + s * sz * 0.28;
-      var bh = sz * (0.36 + s * 0.24);
-      var by = cy + sz * 0.36;
-      g.beginPath();
-      g.moveTo(bx, by);
-      g.lineTo(bx + sz * 0.18, by);
-      g.lineTo(bx + sz * 0.04, by - bh);
-      g.lineTo(bx - sz * 0.14, by - bh + sz * 0.06);
-      g.closePath();
-      g.fill();
-    }
-  } else if (brand === 'FIFA') {
-    // Biểu tượng quả địa cầu FIFA vàng ánh kim + 2 vòng nguyệt quế
-    g.strokeStyle = '#FACC15';
-    g.lineWidth = Math.max(2, sz * 0.09);
-    g.beginPath(); g.arc(cx, cy, sz * 0.40, 0, Math.PI * 2); g.stroke();
-    g.beginPath(); g.ellipse(cx, cy, sz * 0.18, sz * 0.40, 0, 0, Math.PI * 2); g.stroke();
-    g.beginPath(); g.moveTo(cx - sz * 0.39, cy); g.lineTo(cx + sz * 0.39, cy); g.stroke();
-    g.fillStyle = '#FDE047';
-    g.beginPath(); g.arc(cx, cy, sz * 0.10, 0, Math.PI * 2); g.fill();
-  } else if (brand === 'TOYOTA') {
-    // 3 hình elip Toyota lồng nhau sắc đỏ kim loại
-    g.strokeStyle = '#DC2626';
-    g.lineWidth = Math.max(2, sz * 0.095);
-    g.beginPath(); g.ellipse(cx, cy, sz * 0.46, sz * 0.31, 0, 0, Math.PI * 2); g.stroke();
-    g.beginPath(); g.ellipse(cx, cy, sz * 0.15, sz * 0.29, 0, 0, Math.PI * 2); g.stroke();
-    g.beginPath(); g.ellipse(cx, cy - sz * 0.11, sz * 0.34, sz * 0.11, 0, 0, Math.PI * 2); g.stroke();
-  } else if (brand === 'VINAMILK') {
-    // Giọt sữa + vòng sóng trắng Vinamilk trên nền xanh
-    g.fillStyle = '#FFFFFF';
-    g.beginPath();
-    g.moveTo(cx, cy - sz * 0.44);
-    g.quadraticCurveTo(cx + sz * 0.42, cy + sz * 0.06, cx, cy + sz * 0.42);
-    g.quadraticCurveTo(cx - sz * 0.42, cy + sz * 0.06, cx, cy - sz * 0.44);
-    g.closePath();
-    g.fill();
-    g.strokeStyle = '#0284C7';
-    g.lineWidth = Math.max(2, sz * 0.08);
-    g.beginPath(); g.arc(cx, cy + sz * 0.12, sz * 0.15, 0, Math.PI * 2); g.stroke();
-  } else if (brand === 'HIGHLANDS') {
-    // Khung oval Highlands Coffee + tách cà phê bốc hơi vàng kem
-    g.strokeStyle = '#FEF08A';
-    g.lineWidth = Math.max(2, sz * 0.08);
-    g.beginPath(); g.ellipse(cx, cy, sz * 0.46, sz * 0.32, 0, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = '#FEF08A';
-    g.fillRect(cx - sz * 0.17, cy - sz * 0.04, sz * 0.34, sz * 0.24);
-    g.fillStyle = '#78350F';
-    g.fillRect(cx - sz * 0.13, cy - sz * 0.02, sz * 0.26, sz * 0.08);
-    g.strokeStyle = '#FDE047';
-    g.lineWidth = Math.max(1.5, sz * 0.06);
-    g.beginPath(); g.moveTo(cx - sz * 0.07, cy - sz * 0.10); g.lineTo(cx - sz * 0.02, cy - sz * 0.22); g.stroke();
-    g.beginPath(); g.moveTo(cx + sz * 0.07, cy - sz * 0.10); g.lineTo(cx + sz * 0.12, cy - sz * 0.22); g.stroke();
-  } else {
-    // Vòng tròn Pepsi 3 màu đỏ - trắng - xanh
-    g.fillStyle = '#FFFFFF';
-    g.beginPath(); g.arc(cx, cy, sz * 0.39, 0, Math.PI * 2); g.fill();
-    g.save();
-    g.beginPath(); g.arc(cx, cy, sz * 0.36, 0, Math.PI * 2); g.clip();
-    g.fillStyle = '#EF4444';
-    g.fillRect(cx - sz * 0.40, cy - sz * 0.40, sz * 0.80, sz * 0.34);
-    g.fillStyle = '#1E3A8A';
-    g.fillRect(cx - sz * 0.40, cy + sz * 0.08, sz * 0.80, sz * 0.34);
-    g.restore();
-    g.strokeStyle = '#FFFFFF';
-    g.lineWidth = Math.max(2, sz * 0.06);
-    g.beginPath(); g.arc(cx, cy, sz * 0.39, 0, Math.PI * 2); g.stroke();
-  }
-  g.restore();
-}
-
-function drawSponsorPanelTile(g, x, y, w, h, brand) {
-  var palettes = {
-    ADIDAS:    { bg: '#090D16', fg: '#FFFFFF', border: '#E2E8F0', label: 'ADIDAS' },
-    FIFA:      { bg: '#0B3B8C', fg: '#FACC15', border: '#FDE047', label: 'FIFA' },
-    TOYOTA:    { bg: '#F8FAFC', fg: '#DC2626', border: '#DC2626', label: 'TOYOTA' },
-    VINAMILK:  { bg: '#0284C7', fg: '#FFFFFF', border: '#BAE6FD', label: 'VINAMILK' },
-    HIGHLANDS: { bg: '#881337', fg: '#FEF08A', border: '#FACC15', label: 'HIGHLANDS' },
-    PEPSI:     { bg: '#1D4ED8', fg: '#FFFFFF', border: '#93C5FD', label: 'PEPSI' }
-  };
-  var pal = palettes[brand] || palettes.FIFA;
-  g.save();
-  g.fillStyle = pal.bg;
-  g.fillRect(x, y, w, h);
-  g.strokeStyle = '#0F172A';
-  g.lineWidth = 4;
-  g.strokeRect(x, y, w, h);
-  g.fillStyle = pal.border;
-  g.fillRect(x + 4, y + 3, w - 8, 3);
-  g.fillRect(x + 4, y + h - 6, w - 8, 3);
-  var logoSz = Math.round(h * 0.54);
-  var logoX = x + Math.round(w * 0.22);
-  var cy = y + Math.round(h * 0.50);
-  drawSponsorLogo2D(g, brand, logoX, cy, logoSz);
-  g.fillStyle = pal.fg;
-  g.textAlign = 'left';
-  g.textBaseline = 'middle';
-  var fontSize = Math.max(16, Math.round(h * (brand.length > 7 ? 0.33 : 0.40)));
-  g.font = 'bold ' + fontSize + 'px monospace';
-  g.fillText(pal.label, x + Math.round(w * 0.37), cy + 1);
-  g.restore();
-}
-
 function buildStadiumProceduralTextures(wgl) {
-  function mkCanvas(w, h) {
-    var c = document.createElement('canvas'); c.width = w; c.height = h; return c;
+  function makeCanvas(w, h) {
+    var cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    return [cv, cv.getContext('2d')];
   }
 
-  // 1. Sàn phòng thay đồ xám đá thể thao (lockerFloor)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d'), rng = makeStadiumSeedRng(2501);
-    g.fillStyle = '#334155'; g.fillRect(0, 0, 256, 256);
-    for (var y = 0; y < 256; y += 64) {
-      for (var x = 0; x < 256; x += 64) {
-        g.fillStyle = ((x / 64 + y / 64) % 2 === 0) ? '#3B4A5E' : '#2E3C4E';
-        g.fillRect(x + 2, y + 2, 60, 60);
-      }
-    }
-    for (var i = 0; i < 160; i++) {
-      g.fillStyle = rng() > 0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.12)';
-      g.fillRect(rng() * 256, rng() * 256, 6, 6);
-    }
-    wgl.registerTextureCanvas('lockerFloor', c, true);
-  })();
+  function uploadTex(cv, repeat) {
+    if (!wgl || !wgl.gl) return null;
+    var gl = wgl.gl;
+    var tex = gl.createTexture();
+    if (!tex) return null;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    if (typeof gl.pixelStorei === 'function') gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    var wrap = repeat !== false ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+    return tex;
+  }
 
-  // 2. Thảm đỏ FIFA viền vàng (redCarpet)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d');
-    g.fillStyle = '#991B1B'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#B91C1C'; g.fillRect(20, 0, 216, 256);
-    g.fillStyle = '#F4B93B'; g.fillRect(6, 0, 10, 256); g.fillRect(240, 0, 10, 256);
-    g.fillStyle = '#FDE047'; g.fillRect(24, 0, 4, 256); g.fillRect(228, 0, 4, 256);
-    wgl.registerTextureCanvas('redCarpet', c, true);
-  })();
-
-  // 3. Tường gỗ-đỏ ĐT Việt Nam (lockerWall)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d');
-    g.fillStyle = '#4A1812'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#5C1E16';
-    for (var x = 0; x < 256; x += 64) {
-      g.fillRect(x + 4, 8, 56, 240);
-      g.strokeStyle = '#36100B'; g.lineWidth = 3; g.strokeRect(x + 4, 8, 56, 240);
-    }
-    g.fillStyle = '#F4B93B'; g.fillRect(0, 232, 256, 8);
-    wgl.registerTextureCanvas('lockerWall', c, true);
-  })();
-
-  // 4. Dãy 4 tủ gỗ-đỏ treo Áo Đấu ĐT Việt Nam #10, #19, #22, #9 (lockerCabinet)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d');
-    g.fillStyle = '#3B1810'; g.fillRect(0, 0, 512, 256);
-    g.fillStyle = '#7F1D1D'; g.fillRect(6, 6, 500, 38);
-    g.strokeStyle = '#F4B93B'; g.lineWidth = 4; g.strokeRect(6, 6, 500, 244);
-    g.fillStyle = '#FDE047'; g.font = 'bold 20px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('★ PHÒNG THAY ĐỒ ĐỘI TUYỂN VIỆT NAM ★', 256, 25);
-    var nums = ['#10', '#19', '#22', '#9'];
-    var roles = ['TIỀN ĐẠO', 'TIỀN VỆ', 'TRUNG PHONG', 'CÁNH PHẢI'];
-    for (var i = 0; i < 4; i++) {
-      var lx = 14 + i * 122;
-      g.fillStyle = '#FFF5D6'; g.fillRect(lx, 54, 114, 152);
-      g.strokeStyle = '#F4B93B'; g.lineWidth = 3; g.strokeRect(lx, 54, 114, 186);
-      drawJerseyPanel2D(g, lx + 57, 130, 96, 128, nums[i]);
-      g.fillStyle = '#FDE047'; g.font = 'bold 12px monospace';
-      g.fillText(roles[i], lx + 57, 224);
-    }
-    wgl.registerTextureCanvas('lockerCabinet', c, false);
-  })();
-
-  // 5. Bảng chiến thuật 4-3-3 (tacticsBoard)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d');
-    g.fillStyle = '#14532D'; g.fillRect(0, 0, 512, 256);
-    g.strokeStyle = '#F4B93B'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 244);
-    g.fillStyle = '#FDE047'; g.font = 'bold 20px monospace'; g.textAlign = 'center';
-    g.fillText('CHIẾN THUẬT 4-3-3 · ĐỘI TUYỂN VIỆT NAM', 256, 32);
-    g.fillStyle = '#166534'; g.fillRect(28, 48, 456, 186);
-    g.strokeStyle = '#DCFCE7'; g.lineWidth = 3; g.strokeRect(34, 54, 444, 174);
-    g.beginPath(); g.moveTo(256, 54); g.lineTo(256, 228); g.stroke();
-    g.beginPath(); g.arc(256, 141, 34, 0, Math.PI * 2); g.stroke();
-    var pts = [
-      [68, 141], [138, 78], [138, 118], [138, 164], [138, 204],
-      [256, 88], [256, 141], [256, 194],
-      [386, 82], [412, 141], [386, 200]
-    ];
-    for (var i = 0; i < pts.length; i++) {
-      g.fillStyle = i === 0 ? '#FACC15' : '#DC2626';
-      g.beginPath(); g.arc(pts[i][0], pts[i][1], 11, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#FEF08A'; g.lineWidth = 2; g.stroke();
-    }
-    wgl.registerTextureCanvas('tacticsBoard', c, false);
-  })();
-
-  // 6. Biển vòm Đường Hầm FIFA (tunnelSign)
-  (function() {
-    var c = mkCanvas(512, 128), g = c.getContext('2d');
-    g.fillStyle = '#991B1B'; g.fillRect(0, 0, 512, 128);
-    g.strokeStyle = '#F4B93B'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 116);
-    g.fillStyle = '#FDE047'; g.font = 'bold 28px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('⚽ RA SÂN THI ĐẤU → · FIFA TUNNEL', 256, 48);
-    g.fillStyle = '#FFFBF1'; g.font = 'bold 18px monospace';
-    g.fillText('TRỐNG ĐỒNG ARENA · ĐỘI TUYỂN VIỆT NAM', 256, 92);
-    wgl.registerTextureCanvas('tunnelSign', c, false);
-  })();
-
-  // 7. Đường chạy piste điền kinh đỏ terracotta (pisteTrack)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d');
-    g.fillStyle = '#9A3412'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#B45309';
-    for (var x = 0; x < 256; x += 64) {
-      g.fillRect(x, 0, 3, 256);
-      g.fillStyle = 'rgba(255,255,255,0.65)';
-      g.fillRect(x, 0, 2, 256);
-      g.fillStyle = '#B45309';
-    }
-    wgl.registerTextureCanvas('pisteTrack', c, true);
-  })();
-
-  // 8. Thảm cỏ FIFA 2 tông xanh (fifaGrass)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d'), rng = makeStadiumSeedRng(2508);
-    g.fillStyle = '#15803D'; g.fillRect(0, 0, 256, 128);
-    g.fillStyle = '#16A34A'; g.fillRect(0, 128, 256, 128);
-    for (var i = 0; i < 220; i++) {
-      g.fillStyle = rng() > 0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(5,46,22,0.08)';
-      g.fillRect(rng() * 256, rng() * 256, 4, 8);
-    }
-    wgl.registerTextureCanvas('fifaGrass', c, true);
-  })();
-
-  // 9. Hoa văn Mặt Trời Trống Đồng Đông Sơn 12 tia (dongSonCenter)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d');
-    g.clearRect(0, 0, 256, 256);
-    drawDongSonStarAndRays2D(g, 128, 128, 114, '#FDE047', '#FEF08A');
-    wgl.registerTextureCanvas('dongSonCenter', c, false);
-  })();
-
-  // 10. Khán đài Cờ Đỏ Sao Vàng cổ động viên 4 phía mật độ cao (grandstandRedGold)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d'), rng = makeStadiumSeedRng(2510);
-    g.fillStyle = '#3B0707'; g.fillRect(0, 0, 512, 256);
-    for (var r = 0; r < 8; r++) {
-      var ry = 4 + r * 31;
-      g.fillStyle = r % 2 === 0 ? '#7F1D1D' : '#991B1B';
-      g.fillRect(0, ry + 18, 512, 11);
-      for (var cx = 8; cx < 508; cx += 16) {
-        var j = (rng() - 0.5) * 3;
-        var shirtPick = (cx / 16 + r) % 7;
-        g.fillStyle = shirtPick === 0 ? '#FACC15' : (shirtPick === 3 ? '#FFFFFF' : '#DC2626');
-        g.fillRect(cx - 5, ry + 7 + j, 10, 13);
-        g.fillStyle = '#FDE68A';
-        g.fillRect(cx - 3, ry + 1 + j, 6, 6);
-        g.fillStyle = '#1E293B';
-        g.fillRect(cx - 3, ry - 1 + j, 6, 2);
-        if ((cx / 16 + r * 2) % 3 === 0) {
-          g.fillStyle = '#DA251D'; g.fillRect(cx + 3, ry - 3 + j, 11, 8);
-          g.fillStyle = '#FFFF00'; g.fillRect(cx + 7, ry - 1 + j, 3, 3);
+  function buildCobbleFloorTex() {
+    var pair = makeCanvas(128, 128), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#4B443E';
+    ctx.fillRect(0, 0, 128, 128);
+    var cols = ['#6D635B', '#7B7067', '#5E554E', '#84786E'];
+    var tile = 16;
+    for (var y = 0; y < 128; y += tile) {
+      var offset = ((y / tile) % 2) * 8;
+      for (var x = -8; x < 128; x += tile) {
+        var idx = ((x * 7 + y * 13) & 3);
+        ctx.fillStyle = cols[idx];
+        ctx.fillRect(x + offset + 1, y + 1, tile - 2, tile - 2);
+        ctx.fillStyle = 'rgba(255,248,230,0.10)';
+        ctx.fillRect(x + offset + 1, y + 1, tile - 2, 2);
+        if (((x + y) % 32) === 0) {
+          ctx.fillStyle = '#4D6B3C';
+          ctx.fillRect(x + offset, y, 4, 2);
         }
       }
     }
-    wgl.registerTextureCanvas('grandstandRedGold', c, true);
-  })();
-
-  // 11. Đại biểu ngữ khán đài (bannerVnChamp)
-  (function() {
-    var c = mkCanvas(512, 128), g = c.getContext('2d');
-    g.fillStyle = '#DA251D'; g.fillRect(0, 0, 512, 128);
-    g.strokeStyle = '#FDE047'; g.lineWidth = 6; g.strokeRect(5, 5, 502, 118);
-    g.fillStyle = '#FDE047'; g.font = 'bold 26px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('★ VIỆT NAM VÔ ĐỊCH · TRỐNG ĐỒNG ARENA ★', 256, 64);
-    wgl.registerTextureCanvas('bannerVnChamp', c, false);
-  })();
-
-  // 12. LED Scoreboard ban đầu
-  ensureStadiumScoreboardTex(wgl, 2, false);
-
-  // 13. Sàn đá cẩm thạch VIP (vipMarble)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d');
-    g.fillStyle = '#E7E0D0'; g.fillRect(0, 0, 256, 256);
-    for (var y = 0; y < 256; y += 64) {
-      for (var x = 0; x < 256; x += 64) {
-        g.fillStyle = ((x / 64 + y / 64) % 2 === 0) ? '#EDE6D6' : '#D6CCB8';
-        g.fillRect(x + 1, y + 1, 62, 62);
-      }
-    }
-    wgl.registerTextureCanvas('vipMarble', c, true);
-  })();
-
-  // 14. Phông nền Họp Báo Quốc Tế (vipPressBackdrop)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d');
-    g.fillStyle = '#7F1D1D'; g.fillRect(0, 0, 512, 256);
-    g.fillStyle = '#991B1B'; g.fillRect(14, 14, 484, 228);
-    g.strokeStyle = '#FDE047'; g.lineWidth = 6; g.strokeRect(10, 10, 492, 236);
-    drawDongSonStarAndRays2D(g, 256, 138, 68, '#FDE047', '#FEF08A');
-    g.fillStyle = '#FDE047'; g.font = 'bold 24px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('HỌP BÁO QUỐC TẾ · TRỐNG ĐỒNG ARENA', 256, 44);
-    g.fillStyle = '#FFFBF1'; g.font = 'bold 17px monospace';
-    g.fillText('★ FIFA WORLD CHAMPIONS · ĐỘI TUYỂN VIỆT NAM ★', 256, 224);
-    wgl.registerTextureCanvas('vipPressBackdrop', c, false);
-  })();
-
-  // 15. Tường Danh Vọng Hall of Champions (hallOfChampions)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d');
-    g.fillStyle = '#451A03'; g.fillRect(0, 0, 512, 256);
-    g.strokeStyle = '#F4B93B'; g.lineWidth = 6; g.strokeRect(8, 8, 496, 240);
-    g.fillStyle = '#FDE047'; g.font = 'bold 22px monospace'; g.textAlign = 'center';
-    g.fillText('★ HALL OF CHAMPIONS · VIỆT NAM ★', 256, 40);
-    var xs = [110, 256, 402];
-    var ns = ['10', '19', '22'];
-    for (var i = 0; i < 3; i++) {
-      g.fillStyle = '#7F1D1D'; g.fillRect(xs[i] - 58, 62, 116, 166);
-      g.strokeStyle = '#FDE047'; g.lineWidth = 3; g.strokeRect(xs[i] - 58, 62, 116, 166);
-      drawJerseyPanel2D(g, xs[i], 144, 88, 120, ns[i]);
-    }
-    wgl.registerTextureCanvas('hallOfChampions', c, false);
-  })();
-
-  // 16. Bầu trời đêm đại chiến rực ánh đèn pha SVĐ (skyNightDome)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d'), rng = makeStadiumSeedRng(2516);
-    var grd = g.createLinearGradient(0, 0, 0, 256);
-    grd.addColorStop(0, '#071026');
-    grd.addColorStop(0.55, '#0F224A');
-    grd.addColorStop(1, '#1E3A8A');
-    g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
-    for (var i = 0; i < 80; i++) {
-      g.fillStyle = rng() > 0.3 ? 'rgba(255,255,255,0.65)' : 'rgba(254,240,138,0.85)';
-      g.fillRect(rng() * 512, rng() * 145, 2, 2);
-    }
-    wgl.registerTextureCanvas('skyNightDome', c, true);
-  })();
-
-  // 17. Mái vòm Trống Đồng Đông Sơn mạ đồng vàng (roofTrongDong)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d');
-    g.fillStyle = '#78350F'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#92400E';
-    for (var x = 0; x < 256; x += 32) {
-      g.fillRect(x + 2, 0, 28, 256);
-      g.fillStyle = '#F4B93B'; g.fillRect(x + 14, 0, 4, 256);
-      g.fillStyle = '#92400E';
-    }
-    g.strokeStyle = '#FDE047'; g.lineWidth = 4; g.strokeRect(2, 2, 252, 252);
-    wgl.registerTextureCanvas('roofTrongDong', c, true);
-  })();
-
-  // 18. Biển Cổng Soát Vé FIFA Stadium & Nhà Tài Trợ Chính (gateSign)
-  (function() {
-    var c = mkCanvas(512, 128), g = c.getContext('2d');
-    g.fillStyle = '#0F172A'; g.fillRect(0, 0, 512, 128);
-    g.strokeStyle = '#F4B93B'; g.lineWidth = 6; g.strokeRect(5, 5, 502, 118);
-    g.fillStyle = '#DA251D'; g.fillRect(14, 14, 484, 34);
-    drawSponsorLogo2D(g, 'FIFA', 44, 31, 26);
-    drawSponsorLogo2D(g, 'ADIDAS', 468, 31, 26);
-    g.fillStyle = '#FDE047'; g.font = 'bold 21px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('★ FIFA WORLD CUP STADIUM · CỔNG A ★', 256, 31);
-    g.fillStyle = '#38BDF8'; g.font = 'bold 17px monospace';
-    g.fillText('🎫 SOÁT VÉ VÀO HẦM & KHÁN ĐÀI · ADIDAS × TOYOTA →', 256, 84);
-    wgl.registerTextureCanvas('gateSign', c, false);
-  })();
-
-  // 19. Tủ áo Đội Khách chuẩn đối xứng FIFA (awayLockerCabinet)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d');
-    g.fillStyle = '#0F172A'; g.fillRect(0, 0, 512, 256);
-    var xs = [72, 194, 318, 440], nums = ['1', '7', '9', '11'];
-    for (var i = 0; i < 4; i++) {
-      var lx = xs[i] - 54;
-      g.fillStyle = '#1E293B'; g.fillRect(lx, 14, 108, 224);
-      g.strokeStyle = '#38BDF8'; g.lineWidth = 3; g.strokeRect(lx, 14, 108, 224);
-      g.fillStyle = '#2563EB';
-      g.fillRect(xs[i] - 32, 48, 64, 18);
-      g.fillRect(xs[i] - 22, 48, 44, 62);
-      g.fillStyle = '#F8FAFC'; g.font = 'bold 22px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(nums[i], xs[i], 80);
-    }
-    wgl.registerTextureCanvas('awayLockerCabinet', c, false);
-  })();
-
-  // 20. Bảng Chiến Thuật Đội Khách (awayTacticsBoard)
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d');
-    g.fillStyle = '#0F172A'; g.fillRect(0, 0, 512, 256);
-    g.fillStyle = '#14532D'; g.fillRect(16, 44, 480, 196);
-    g.strokeStyle = '#38BDF8'; g.lineWidth = 5; g.strokeRect(14, 42, 484, 200);
-    g.fillStyle = '#38BDF8'; g.font = 'bold 20px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('TACTICS 4-2-3-1 · AWAY TEAM', 256, 24);
-    var pts = [[72,142],[152,72],[152,118],[152,166],[152,212],[242,102],[242,182],[338,76],[338,142],[338,208],[430,142]];
-    for (var p = 0; p < pts.length; p++) {
-      g.fillStyle = p === 0 ? '#EAB308' : '#2563EB';
-      g.beginPath(); g.arc(pts[p][0], pts[p][1], 11, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#FFF'; g.lineWidth = 2; g.stroke();
-    }
-    wgl.registerTextureCanvas('awayTacticsBoard', c, false);
-  })();
-
-  // 21. Dải Bảng Quảng Cáo LED Đa Nhà Tài Trợ Bao Quanh 4 Mặt Sân Cỏ (ledPitchBoard)
-  (function() {
-    var brands = ['ADIDAS', 'FIFA', 'TOYOTA', 'VINAMILK', 'HIGHLANDS', 'PEPSI'];
-    var W = 2048, H = 96;
-    var c = mkCanvas(W, H), g = c.getContext('2d');
-    var tileW = W / brands.length;
-    for (var bi = 0; bi < brands.length; bi++) {
-      drawSponsorPanelTile(g, Math.floor(bi * tileW), 0, Math.ceil(tileW), H, brands[bi]);
-    }
-    wgl.registerTextureCanvas('ledPitchBoard', c, true);
-  })();
-
-  // 22. Sàn bậc bê tông khán đài hiện đại (standConcrete)
-  (function() {
-    var c = mkCanvas(256, 256), g = c.getContext('2d');
-    g.fillStyle = '#475569'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#334155';
-    for (var y = 0; y < 256; y += 32) g.fillRect(0, y, 256, 4);
-    g.fillStyle = '#FACC15'; g.fillRect(0, 248, 256, 6);
-    wgl.registerTextureCanvas('standConcrete', c, true);
-  })();
-
-  // 23. Biển Quầy Bar Nước & Bắp Rang + Quầy Fan Shop Cổ Vũ Đường Hầm CĐV
-  (function() {
-    var c1 = mkCanvas(512, 128), g1 = c1.getContext('2d');
-    g1.fillStyle = '#0F172A'; g1.fillRect(0, 0, 512, 128);
-    g1.strokeStyle = '#38BDF8'; g1.lineWidth = 5; g1.strokeRect(5, 5, 502, 118);
-    g1.fillStyle = '#FACC15'; g1.font = 'bold 26px monospace'; g1.textAlign = 'center'; g1.textBaseline = 'middle';
-    g1.fillText('🥤 STADIUM BAR · BẮP RANG & NƯỚC MÁT', 256, 46);
-    g1.fillStyle = '#38BDF8'; g1.font = 'bold 18px monospace';
-    g1.fillText('PEPSI · TRÀ ĐÀO · CÀ PHÊ · POPCORN 25K', 256, 90);
-    wgl.registerTextureCanvas('stadiumBarSign', c1, false);
-
-    var c2 = mkCanvas(512, 128), g2 = c2.getContext('2d');
-    g2.fillStyle = '#7F1D1D'; g2.fillRect(0, 0, 512, 128);
-    g2.strokeStyle = '#FDE047'; g2.lineWidth = 5; g2.strokeRect(5, 5, 502, 118);
-    g2.fillStyle = '#FDE047'; g2.font = 'bold 26px monospace'; g2.textAlign = 'center'; g2.textBaseline = 'middle';
-    g2.fillText('🧣 FAN SHOP · ÁO ĐỎ & CỜ SAO VÀNG 🇻🇳', 256, 46);
-    g2.fillStyle = '#FFFBEB'; g2.font = 'bold 18px monospace';
-    g2.fillText('KHĂN CỔ VŨ · NÓN LÁ · KÈN VUVUZELA', 256, 90);
-    wgl.registerTextureCanvas('fanShopSign', c2, false);
-  })();
-
-  // 24. Tranh Hộp Đèn LED Hào Khí Bóng Đá Việt Nam & Biển Chỉ Dẫn Vomitory
-  (function() {
-    var c = mkCanvas(512, 256), g = c.getContext('2d');
-    g.fillStyle = '#1E1B4B'; g.fillRect(0, 0, 512, 256);
-    var grd = g.createLinearGradient(0, 0, 512, 256);
-    grd.addColorStop(0, '#7F1D1D'); grd.addColorStop(0.5, '#B91C1C'); grd.addColorStop(1, '#450A0A');
-    g.fillStyle = grd; g.fillRect(10, 10, 492, 236);
-    drawDongSonStarAndRays2D(g, 256, 128, 90, '#FDE047', '#FEF08A');
-    g.strokeStyle = '#FACC15'; g.lineWidth = 6; g.strokeRect(8, 8, 496, 240);
-    g.fillStyle = '#FEF08A'; g.font = 'bold 24px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('★ HÀO KHÍ ĐÔNG SƠN · ĐT VIỆT NAM ★', 256, 38);
-    g.fillStyle = '#FFFFFF'; g.font = 'bold 18px monospace';
-    g.fillText('TRỐNG ĐỒNG FIFA WORLD CUP ARENA', 256, 222);
-    wgl.registerTextureCanvas('tunnelMuralVN', c, false);
-
-    var cv = mkCanvas(512, 128), gv = cv.getContext('2d');
-    gv.fillStyle = '#064E3B'; gv.fillRect(0, 0, 512, 128);
-    gv.strokeStyle = '#4ADE80'; gv.lineWidth = 5; gv.strokeRect(5, 5, 502, 118);
-    gv.fillStyle = '#FEF08A'; gv.font = 'bold 25px monospace'; gv.textAlign = 'center'; gv.textBaseline = 'middle';
-    gv.fillText('↗ LỐI LÊN KHÁN ĐÀI A-B · SEATING ↗', 256, 46);
-    gv.fillStyle = '#A7F3D0'; gv.font = 'bold 17px monospace';
-    gv.fillText('HÀNG GHẾ CỔ ĐỘNG VIÊN & SẢNH CÚP VÀNG', 256, 90);
-    wgl.registerTextureCanvas('vomitorySign', cv, false);
-  })();
-
-  // 25. Dải LED Ribbon Board Đa Nhà Tài Trợ Tầng 2 Khán Đài 360° & Sàn Đường Hầm Terrazzo LED
-  (function() {
-    var ribBrands = ['FIFA', 'ADIDAS', 'TOYOTA', 'VINAMILK', 'HIGHLANDS'];
-    var cr = mkCanvas(1024, 64), gr = cr.getContext('2d');
-    var rTileW = 1024 / ribBrands.length;
-    for (var ri = 0; ri < ribBrands.length; ri++) {
-      drawSponsorPanelTile(gr, Math.floor(ri * rTileW), 0, Math.ceil(rTileW), 64, ribBrands[ri]);
-    }
-    wgl.registerTextureCanvas('ribbonLedTex', cr, true);
-
-    var cf = mkCanvas(256, 256), gf = cf.getContext('2d');
-    gf.fillStyle = '#1E293B'; gf.fillRect(0, 0, 256, 256);
-    for (var y = 0; y < 256; y += 64) {
-      for (var x = 0; x < 256; x += 64) {
-        gf.fillStyle = ((x / 64 + y / 64) % 2 === 0) ? '#283548' : '#1E293B';
-        gf.fillRect(x + 2, y + 2, 60, 60);
-      }
-    }
-    gf.fillStyle = '#FACC15'; gf.fillRect(6, 0, 6, 256); gf.fillRect(244, 0, 6, 256);
-    wgl.registerTextureCanvas('tunnelFloorTex', cf, true);
-  })();
-
-  // 25b. 6 Texture Dẫn Đường LED Sàn, Cổng Vòm Phòng Thay Đồ/Sân 11v11 & Vân Ghế Bucket FIFA (QĐ 266)
-  (function() {
-    // 1) Thảm Đỏ Thẫm Viền Vàng Hoàng Gia dẫn vào Lối Lên Khán Đài (floorArrowStandsTex — 0 mũi tên xanh, QĐ 313)
-    var fa = mkCanvas(256, 256), fg = fa.getContext('2d');
-    fg.fillStyle = '#7F1D1D'; fg.fillRect(0, 0, 256, 256);
-    fg.fillStyle = '#991B1B'; fg.fillRect(22, 0, 212, 256);
-    fg.fillStyle = '#F4B93B'; fg.fillRect(10, 0, 8, 256); fg.fillRect(238, 0, 8, 256);
-    fg.fillStyle = 'rgba(250, 204, 21, 0.22)';
-    for (var ri = 16; ri < 256; ri += 32) {
-      fg.fillRect(24, ri, 208, 2);
-    }
-    wgl.registerTextureCanvas('floorArrowStandsTex', fa, true, true);
-
-    // 2) Thảm Đỏ Đường Hầm có mũi tên LED Vàng dẫn thẳng ra Sân 11v11 (floorArrowPitchTex)
-    var fp = mkCanvas(256, 256), pg = fp.getContext('2d');
-    pg.fillStyle = '#991B1B'; pg.fillRect(0, 0, 256, 256);
-    pg.fillStyle = '#FACC15'; pg.fillRect(10, 0, 12, 256); pg.fillRect(234, 0, 12, 256);
-    for (var pi = 0; pi < 2; pi++) {
-      var py = 54 + pi * 124;
-      pg.fillStyle = '#FEF08A';
-      pg.beginPath(); pg.moveTo(128, py - 28); pg.lineTo(198, py + 18); pg.lineTo(172, py + 18);
-      pg.lineTo(128, py - 8); pg.lineTo(84, py + 18); pg.lineTo(58, py + 18); pg.closePath(); pg.fill();
-    }
-    wgl.registerTextureCanvas('floorArrowPitchTex', fp, true, true);
-
-    // 3) Biển cổng vòm 2 Phòng Thay Đồ (homeLockerPortalSign & awayLockerPortalSign)
-    function makePortalSign(key, bg, border, title, sub) {
-      var c = mkCanvas(512, 128), g = c.getContext('2d');
-      g.fillStyle = bg; g.fillRect(0, 0, 512, 128);
-      g.strokeStyle = border; g.lineWidth = 8; g.strokeRect(6, 6, 500, 116);
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = '#FEF08A'; g.font = 'bold 28px monospace'; g.fillText(title, 256, 46);
-      g.fillStyle = '#F8FAFC'; g.font = 'bold 18px monospace'; g.fillText(sub, 256, 90);
-      wgl.registerTextureCanvas(key, c, false);
-    }
-    makePortalSign('homeLockerPortalSign', '#7F1D1D', '#FACC15', '★ PHÒNG THAY ĐỒ ĐT VIỆT NAM', 'TỦ ÁO ĐẤU #10 · SA BÀN 4-3-3 · CRYO');
-    makePortalSign('awayLockerPortalSign', '#1E3A8A', '#93C5FD', 'PHÒNG THAY ĐỒ ĐỘI KHÁCH ★', 'AWAY TEAM LOCKER · FIFA WORLD CUP');
-    (function() {
-      var cp = mkCanvas(512, 128), gp = cp.getContext('2d');
-      gp.fillStyle = '#090D16'; gp.fillRect(0, 0, 512, 128);
-      gp.strokeStyle = '#FACC15'; gp.lineWidth = 8; gp.strokeRect(6, 6, 500, 116);
-      drawSponsorLogo2D(gp, 'FIFA', 54, 64, 52);
-      drawSponsorLogo2D(gp, 'ADIDAS', 458, 64, 52);
-      gp.textAlign = 'center'; gp.textBaseline = 'middle';
-      gp.fillStyle = '#FDE047'; gp.font = 'bold 24px monospace';
-      gp.fillText('★ FIFA · ADIDAS · TOYOTA ★', 256, 46);
-      gp.fillStyle = '#E2E8F0'; gp.font = 'bold 16px monospace';
-      gp.fillText('VINAMILK · HIGHLANDS · ĐƯỜNG PISTE & KHÁN ĐÀI', 256, 90);
-      wgl.registerTextureCanvas('pitchMouthArchSign', cp, false);
-    })();
-
-    // 4) Vân nhựa đúc nhám có rãnh thoát khí dọc & viền khâu cho Ghế Bucket FIFA (fifaSeatFabricTex)
-    var sf = mkCanvas(128, 128), sg = sf.getContext('2d');
-    sg.fillStyle = '#F8FAFC'; sg.fillRect(0, 0, 128, 128);
-    for (var rx = 12; rx < 120; rx += 16) {
-      sg.fillStyle = '#E2E8F0'; sg.fillRect(rx, 8, 6, 112);
-    }
-    sg.strokeStyle = '#CBD5E1'; sg.lineWidth = 4; sg.strokeRect(6, 6, 116, 116);
-    wgl.registerTextureCanvas('fifaSeatFabricTex', sf, false, true);
-  })();
-
-  // 26. Sprite chú Heo Mascot 24×20 (bao gồm bộ trang phục Áo Đấu ĐT Việt Nam 'vn_kit')
-  if (typeof buildPigBillboardTextures === 'function') {
-    buildPigBillboardTextures(wgl, ['vn_kit']);
+    return uploadTex(cv, true);
   }
-}
 
-/* ==================== 2. FALLBACK CANVAS2D MỸ THUẬT TƯỜNG 3 KHU VỰC (TEST 183) ==================== */
-function drawStadiumClippedQuad(ctx, cam, pts, bgCol, borderCol, lineW, drawInner) {
-  drawPoly3D(ctx, cam, pts, bgCol, borderCol, lineW || 2);
-  var p0 = projectPoint3D(cam, pts[0][0], pts[0][1], pts[0][2]);
-  var p1 = projectPoint3D(cam, pts[1][0], pts[1][1], pts[1][2]);
-  var p2 = projectPoint3D(cam, pts[2][0], pts[2][1], pts[2][2]);
-  var p3 = projectPoint3D(cam, pts[3][0], pts[3][1], pts[3][2]);
-  if (!p0 || !p1 || !p2 || !p3) return;
-  if (p0.cz < 0.5 || p1.cz < 0.5 || p2.cz < 0.5 || p3.cz < 0.5) return;
-  var bw = Math.hypot(p1.sx - p0.sx, p1.sy - p0.sy);
-  var bh = Math.hypot(p3.sx - p0.sx, p3.sy - p0.sy);
-  if (bw < 14 || bh < 14) return;
-  var cx = (p0.sx + p1.sx + p2.sx + p3.sx) * 0.25;
-  var cy = (p0.sy + p1.sy + p2.sy + p3.sy) * 0.25;
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy);
-  ctx.lineTo(p2.sx, p2.sy); ctx.lineTo(p3.sx, p3.sy);
-  ctx.closePath(); ctx.clip();
-  if (drawInner) drawInner(cx, cy, bw, bh, Math.max(8, bw * 0.84));
-  ctx.restore();
-}
-
-function drawVietnamLockerJersey2D(ctx, cx, cy, w, h, numStr) {
-  ctx.fillStyle = '#DA251D';
-  ctx.fillRect(cx - w * 0.42, cy - h * 0.38, w * 0.84, h * 0.22);
-  ctx.fillRect(cx - w * 0.28, cy - h * 0.38, w * 0.56, h * 0.58);
-  ctx.fillStyle = '#FDE047';
-  ctx.fillRect(cx - w * 0.12, cy - h * 0.38, w * 0.24, h * 0.06);
-  ctx.fillRect(cx - w * 0.40, cy - h * 0.38, w * 0.10, h * 0.04);
-  ctx.fillRect(cx + w * 0.30, cy - h * 0.38, w * 0.10, h * 0.04);
-  var sPx = Math.max(4, Math.min(11, Math.round(h * 0.18)));
-  ctx.font = 'bold ' + sPx + 'px monospace';
-  ctx.fillStyle = '#FDE047';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(numStr || '10', cx, cy - h * 0.08, Math.max(8, w * 0.5));
-  ctx.strokeStyle = '#450A0A'; ctx.lineWidth = 1;
-  ctx.strokeRect(cx - w * 0.28, cy - h * 0.38, w * 0.56, h * 0.58);
-  ctx.fillStyle = '#5C341D';
-  ctx.fillRect(cx - w * 0.44, cy + h * 0.24, w * 0.88, h * 0.07);
-  ctx.fillStyle = '#FACC15';
-  ctx.fillRect(cx - w * 0.28, cy + h * 0.15, w * 0.22, h * 0.09);
-  ctx.fillRect(cx + w * 0.06, cy + h * 0.15, w * 0.22, h * 0.09);
-}
-
-function drawDongSonSunMotif2D(ctx, cx, cy, r, ringCol, coreCol) {
-  ctx.save();
-  ctx.strokeStyle = ringCol || '#F4B93B';
-  ctx.lineWidth = Math.max(1, r * 0.08);
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(cx, cy, r * 0.68, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = coreCol || '#FDE047';
-  for (var i = 0; i < 12; i++) {
-    var a = (i * Math.PI * 2) / 12;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a - 0.12) * r * 0.28, cy + Math.sin(a - 0.12) * r * 0.28);
-    ctx.lineTo(cx + Math.cos(a) * r * 0.64, cy + Math.sin(a) * r * 0.64);
-    ctx.lineTo(cx + Math.cos(a + 0.12) * r * 0.28, cy + Math.sin(a + 0.12) * r * 0.28);
-    ctx.closePath();
-    ctx.fill();
+  function buildHoiAnWallTex() {
+    var pair = makeCanvas(128, 128), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#E8B838';
+    ctx.fillRect(0, 0, 128, 128);
+    for (var i = 0; i < 60; i++) {
+      var x = (i * 37) % 128;
+      var y = (i * 53) % 128;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(180,120,24,0.18)' : 'rgba(255,232,140,0.16)';
+      ctx.fillRect(x, y, 8 + (i % 7), 4 + (i % 5));
+    }
+    ctx.fillStyle = '#6A5B36';
+    ctx.fillRect(0, 114, 128, 14);
+    ctx.fillStyle = '#4A5D34';
+    ctx.fillRect(0, 110, 128, 4);
+    return uploadTex(cv, true);
   }
-  ctx.beginPath(); ctx.arc(cx, cy, r * 0.24, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-}
 
-function drawStadiumLockerWalls3D(ctx, cam) {
-  drawStadiumClippedQuad(
-    ctx, cam,
-    [[-5.93, 3.44, 1.8], [-5.93, 3.44, 11.6], [-5.93, 2.86, 11.6], [-5.93, 2.86, 1.8]],
-    '#7F1D1D', '#F4B93B', 2.2,
-    function(cx, cy, bw, bh, safeW) {
-      var px = Math.max(5, Math.min(13, Math.round(bh * 0.40)));
-      ctx.font = 'bold ' + px + 'px monospace';
-      ctx.fillStyle = '#FDE047';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('★ PHÒNG THAY ĐỒ ĐỘI TUYỂN VIỆT NAM ★', cx, cy, safeW);
+  function buildRoofTileTex() {
+    var pair = makeCanvas(128, 128), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#7D3222';
+    ctx.fillRect(0, 0, 128, 128);
+    for (var x = 0; x < 128; x += 16) {
+      ctx.fillStyle = '#9A432F';
+      ctx.fillRect(x + 2, 0, 10, 128);
+      ctx.fillStyle = '#5B2216';
+      ctx.fillRect(x + 12, 0, 4, 128);
     }
-  );
-  var lockers = [
-    { z1: 1.9, z2: 4.1, num: '#10', name: 'SỐ 10 · TIỀN ĐẠO' },
-    { z1: 4.4, z2: 6.6, num: '#19', name: 'SỐ 19 · TIỀN VỆ' },
-    { z1: 6.9, z2: 9.1, num: '#22', name: 'SỐ 22 · TRUNG PHONG' },
-    { z1: 9.4, z2: 11.6, num: '#9',  name: 'SỐ 9 · CÁNH PHẢI' }
-  ];
-  for (var li = 0; li < lockers.length; li++) {
-    (function(lk) {
-      drawStadiumClippedQuad(
-        ctx, cam,
-        [[-5.93, 2.74, lk.z1], [-5.93, 2.74, lk.z2], [-5.93, 0.96, lk.z2], [-5.93, 0.96, lk.z1]],
-        '#3B1810', '#F4B93B', 2.0,
-        function(cx, cy, bw, bh, safeW) {
-          ctx.fillStyle = '#FFF5D6';
-          ctx.fillRect(cx - bw * 0.44, cy - bh * 0.42, bw * 0.88, bh * 0.68);
-          drawVietnamLockerJersey2D(ctx, cx, cy - bh * 0.04, bw * 0.72, bh * 0.62, lk.num);
-          var tPx = Math.max(4, Math.min(10, Math.round(bh * 0.12)));
-          ctx.font = 'bold ' + tPx + 'px monospace';
-          ctx.fillStyle = '#FDE047';
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(lk.name, cx, cy + bh * 0.36, safeW);
-        }
-      );
-    })(lockers[li]);
+    for (var y = 0; y < 128; y += 16) {
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(0, y + 14, 128, 2);
+    }
+    ctx.fillStyle = '#4A6838';
+    ctx.fillRect(18, 20, 12, 10);
+    ctx.fillRect(78, 66, 16, 12);
+    ctx.fillRect(42, 98, 10, 8);
+    return uploadTex(cv, true);
   }
-  drawStadiumClippedQuad(
-    ctx, cam,
-    [[5.93, 3.32, 6.2], [5.93, 3.32, 1.4], [5.93, 1.15, 1.4], [5.93, 1.15, 6.2]],
-    '#14532D', '#F4B93B', 2.4,
-    function(cx, cy, bw, bh, safeW) {
-      ctx.fillStyle = '#166534';
-      ctx.fillRect(cx - bw * 0.45, cy - bh * 0.30, bw * 0.90, bh * 0.68);
-      ctx.strokeStyle = '#DCFCE7'; ctx.lineWidth = 1.2;
-      ctx.strokeRect(cx - bw * 0.43, cy - bh * 0.26, bw * 0.86, bh * 0.60);
-      var tPx = Math.max(5, Math.min(11, Math.round(bh * 0.12)));
-      ctx.font = 'bold ' + tPx + 'px monospace';
-      ctx.fillStyle = '#FDE047'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('CHIẾN THUẬT 4-3-3 · ĐỘI TUYỂN VIỆT NAM', cx, cy - bh * 0.39, safeW);
-    }
-  );
-  drawStadiumClippedQuad(
-    ctx, cam,
-    [[-3.6, 3.55, 13.95], [3.6, 3.55, 13.95], [3.6, 2.86, 13.95], [-3.6, 2.86, 13.95]],
-    '#991B1B', '#F4B93B', 2.5,
-    function(cx, cy, bw, bh, safeW) {
-      var px = Math.max(6, Math.min(14, Math.round(bh * 0.38)));
-      ctx.font = 'bold ' + px + 'px monospace';
-      ctx.fillStyle = '#FDE047'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('⚽ RA SÂN THI ĐẤU → · FIFA TUNNEL', cx, cy, safeW);
-    }
-  );
-}
 
-function drawStadiumPitchWalls3D(ctx, cam, st) {
-  var vnScore = (st && typeof st.vnScore === 'number') ? st.vnScore : 2;
-  var flash = (st && st.goalFlashUntil && st.t < st.goalFlashUntil);
-  drawStadiumClippedQuad(
-    ctx, cam,
-    [[-5.93, 3.48, 0.8], [-5.93, 3.48, 14.0], [-5.93, 2.84, 14.0], [-5.93, 2.84, 0.8]],
-    '#DA251D', '#FDE047', 2.4,
-    function(cx, cy, bw, bh, safeW) {
-      var px = Math.max(6, Math.min(14, Math.round(bh * 0.42)));
-      ctx.font = 'bold ' + px + 'px monospace';
-      ctx.fillStyle = '#FDE047'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('★ VIỆT NAM VÔ ĐỊCH · TRỐNG ĐỒNG ARENA ★', cx, cy, safeW);
+  function buildDarkWoodTex() {
+    var pair = makeCanvas(64, 64), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#5A341C';
+    ctx.fillRect(0, 0, 64, 64);
+    for (var x = 0; x < 64; x += 8) {
+      ctx.fillStyle = x % 16 === 0 ? '#6E4225' : '#492914';
+      ctx.fillRect(x, 0, 6, 64);
     }
-  );
-  drawStadiumClippedQuad(
-    ctx, cam,
-    [[-4.4, 3.58, 14.72], [4.4, 3.58, 14.72], [4.4, 2.42, 14.72], [-4.4, 2.42, 14.72]],
-    flash ? '#991B1B' : '#0F172A', '#FDE047', 2.8,
-    function(cx, cy, bw, bh, safeW) {
-      var p1 = Math.max(6, Math.min(15, Math.round(bh * 0.30)));
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = 'bold ' + p1 + 'px monospace';
-      ctx.fillStyle = '#FDE047';
-      ctx.fillText('VIỆT NAM ' + vnScore + ' - 0 ĐỘI KHÁCH', cx, cy, safeW);
-    }
-  );
-}
-
-function drawStadiumTrophyWalls3D(ctx, cam) {
-  drawStadiumClippedQuad(
-    ctx, cam,
-    [[-4.95, 3.48, 14.72], [4.95, 3.48, 14.72], [4.95, 1.05, 14.72], [-4.95, 1.05, 14.72]],
-    '#7F1D1D', '#FDE047', 2.8,
-    function(cx, cy, bw, bh, safeW) {
-      ctx.fillStyle = '#991B1B';
-      ctx.fillRect(cx - bw * 0.46, cy - bh * 0.44, bw * 0.92, bh * 0.88);
-      drawDongSonSunMotif2D(ctx, cx, cy + bh * 0.05, Math.min(bw, bh) * 0.28, '#FDE047', '#FEF08A');
-      var p1 = Math.max(6, Math.min(14, Math.round(bh * 0.14)));
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = 'bold ' + p1 + 'px monospace';
-      ctx.fillStyle = '#FDE047';
-      ctx.fillText('HỌP BÁO QUỐC TẾ · TRỐNG ĐỒNG ARENA', cx, cy - bh * 0.31, safeW);
-    }
-  );
-  drawStadiumClippedQuad(
-    ctx, cam,
-    [[5.93, 3.36, 7.8], [5.93, 3.36, 1.8], [5.93, 1.15, 1.8], [5.93, 1.15, 7.8]],
-    '#7F1D1D', '#F4B93B', 2.4,
-    function(cx, cy, bw, bh, safeW) {
-      var p1 = Math.max(5, Math.min(12, Math.round(bh * 0.14)));
-      ctx.font = 'bold ' + p1 + 'px monospace';
-      ctx.fillStyle = '#FDE047'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('★ HALL OF CHAMPIONS · VIỆT NAM ★', cx, cy - bh * 0.28, safeW);
-      drawVietnamLockerJersey2D(ctx, cx - bw * 0.24, cy + bh * 0.08, bw * 0.22, bh * 0.50, '10');
-      drawVietnamLockerJersey2D(ctx, cx,            cy + bh * 0.08, bw * 0.22, bh * 0.50, '19');
-      drawVietnamLockerJersey2D(ctx, cx + bw * 0.24, cy + bh * 0.08, bw * 0.22, bh * 0.50, '22');
-    }
-  );
-}
-
-function drawStadiumRoomWalls3D(ctx, cam, room, st) {
-  if (room === 'pitch_arena') {
-    drawStadiumPitchWalls3D(ctx, cam, st);
-  } else if (room === 'trophy_vip') {
-    drawStadiumTrophyWalls3D(ctx, cam);
-  } else {
-    drawStadiumLockerWalls3D(ctx, cam);
+    return uploadTex(cv, true);
   }
+
+  function buildLanternSilkTex() {
+    var pair = makeCanvas(64, 64), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#FFE4B5';
+    ctx.fillRect(0, 0, 64, 64);
+    for (var y = 0; y < 64; y += 8) {
+      ctx.fillStyle = 'rgba(120,40,10,0.22)';
+      ctx.fillRect(0, y, 64, 1);
+    }
+    return uploadTex(cv, true);
+  }
+
+  function buildKoiWaterTex() {
+    var pair = makeCanvas(128, 128), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#1C5B6E';
+    ctx.fillRect(0, 0, 128, 128);
+    for (var i = 0; i < 24; i++) {
+      ctx.fillStyle = 'rgba(165,243,252,0.18)';
+      ctx.fillRect((i * 29) % 110, (i * 19) % 120, 16, 2);
+    }
+    ctx.fillStyle = '#2E7D32';
+    ctx.fillRect(20, 24, 18, 16);
+    ctx.fillRect(80, 72, 20, 18);
+    ctx.fillStyle = '#F472B6';
+    ctx.fillRect(26, 28, 6, 6);
+    ctx.fillRect(88, 78, 6, 6);
+    return uploadTex(cv, true);
+  }
+
+  function buildSignTex(text, sub) {
+    var pair = makeCanvas(256, 64), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#4A2812';
+    ctx.fillRect(0, 0, 256, 64);
+    ctx.strokeStyle = '#EAB308';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(4, 4, 248, 56);
+    ctx.fillStyle = '#FEF08A';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, 128, 30);
+    ctx.fillStyle = '#FDE047';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(sub, 128, 48);
+    return uploadTex(cv, false);
+  }
+
+  return {
+    cobbleFloor: buildCobbleFloorTex(),
+    hoiAnWall: buildHoiAnWallTex(),
+    roofTile: buildRoofTileTex(),
+    darkWood: buildDarkWoodTex(),
+    lanternSilk: buildLanternSilkTex(),
+    koiWater: buildKoiWaterTex(),
+    gateSign: buildSignTex('PHỐ CỔ HỘI AN', 'SÂN ĐÈN LỒNG • Y = 0'),
+    teaSign: buildSignTex('TRÀ QUÁN HỘI AN', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG TRÀ'),
+    mossStone: buildCobbleFloorTex(),
+    bambooMat: buildDarkWoodTex()
+  };
 }
 `}},867,[]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildStadiumTps3dSceneScript=function(){return String.raw`
-/* ==================== 1. ĐỒ THỊ KHÔNG GIAN SVĐ TRỐNG ĐỒNG 44M TUNNEL & GRANDSTAND (STADIUM_NAV_GRAPH) ==================== */
-var STADIUM_NAV_GRAPH = {
-  zones: [
-    { id: 'fan_concourse',  minX: -3.4,  maxX: 3.4,  minZ: 0.0,  maxZ: 20.5, floorY: 0.0 },
-    { id: 'vom_left_f',     minX: -6.4,  maxX: -3.4, minZ: 14.5, maxZ: 18.2, floorY: 0.0 },
-    { id: 'vom_right_f',    minX: 3.4,   maxX: 6.4,  minZ: 14.5, maxZ: 18.2, floorY: 0.0 },
-    { id: 'player_tunnel',  minX: -2.4,  maxX: 2.4,  minZ: 20.5, maxZ: 44.0, floorY: 0.0 },
-    { id: 'home_locker',    minX: -14.5, maxX: -2.4, minZ: 24.0, maxZ: 35.5, floorY: 0.0 },
-    { id: 'away_locker',    minX: 2.4,   maxX: 14.5, minZ: 24.0, maxZ: 35.5, floorY: 0.0 },
-    { id: 'pitchside',      minX: -20.0, maxX: 20.0, minZ: 44.0, maxZ: 49.5, floorY: 0.8 },
-    { id: 'stands_south',   minX: -25.2, maxX: 25.2, minZ: 25.6, maxZ: 39.0, floorY: 3.4 },
-    { id: 'stands_west',    minX: -35.4, maxX: -25.2,minZ: 25.6, maxZ: 98.4, floorY: 3.4 },
-    { id: 'stands_east',    minX: 25.2,  maxX: 35.4, minZ: 25.6, maxZ: 98.4, floorY: 3.4 },
-    { id: 'stands_north',   minX: -25.2, maxX: 25.2, minZ: 88.2, maxZ: 98.4, floorY: 3.4 },
-    { id: 'trophy_vip',     minX: 7.0,   maxX: 16.5, minZ: 13.5, maxZ: 25.6, floorY: 3.4 }
-  ],
-  ramps: [
-    { id: 'tunnel_ramp', axis: 'z', minX: -2.4, maxX: 2.4,  zStart: 37.0, zEnd: 44.0, yStart: 0.0, yEnd: 0.8, maxCurY: 2.1 },
-    { id: 'left_stair',  axis: 'z', minX: -6.2, maxX: -3.8, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4 },
-    { id: 'right_stair', axis: 'z', minX: 3.8,  maxX: 6.2,  zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4 }
-  ],
-  edges: [
-    {
-      from: 'fan_concourse', to: 'vom_left_f',
-      waypointsForward: [{ x: -4.4, y: 0.0, z: 16.8 }],
-      waypointsBackward: [{ x: -2.2, y: 0.0, z: 16.8 }]
-    },
-    {
-      from: 'fan_concourse', to: 'vom_right_f',
-      waypointsForward: [{ x: 4.4, y: 0.0, z: 16.8 }],
-      waypointsBackward: [{ x: 2.2, y: 0.0, z: 16.8 }]
-    },
-    {
-      from: 'vom_left_f', to: 'stands_south',
-      waypointsForward: [
-        { x: -5.0, y: 0.0, z: 17.8 },
-        { x: -5.0, y: 3.4, z: 24.0 },
-        { x: -5.0, y: 3.4, z: 25.8 },
-        { x: -5.0, y: 3.4, z: 27.4 }
-      ],
-      waypointsBackward: [
-        { x: -5.0, y: 3.4, z: 27.4 },
-        { x: -5.0, y: 3.4, z: 25.8 },
-        { x: -5.0, y: 3.4, z: 24.0 },
-        { x: -5.0, y: 0.0, z: 17.8 }
-      ]
-    },
-    {
-      from: 'vom_right_f', to: 'stands_south',
-      waypointsForward: [
-        { x: 5.0, y: 0.0, z: 17.8 },
-        { x: 5.0, y: 3.4, z: 24.0 },
-        { x: 5.0, y: 3.4, z: 25.8 },
-        { x: 5.0, y: 3.4, z: 27.4 }
-      ],
-      waypointsBackward: [
-        { x: 5.0, y: 3.4, z: 27.4 },
-        { x: 5.0, y: 3.4, z: 25.8 },
-        { x: 5.0, y: 3.4, z: 24.0 },
-        { x: 5.0, y: 0.0, z: 17.8 }
-      ]
-    },
-    {
-      from: 'stands_south', to: 'trophy_vip',
-      waypointsForward: [{ x: 11.2, y: 3.4, z: 26.4 }, { x: 11.2, y: 3.4, z: 24.4 }],
-      waypointsBackward: [{ x: 11.2, y: 3.4, z: 24.4 }, { x: 11.2, y: 3.4, z: 26.4 }]
-    },
-    {
-      from: 'stands_south', to: 'stands_west',
-      waypointsForward: [{ x: -32.6, y: 3.4, z: 27.6 }],
-      waypointsBackward: [{ x: -32.6, y: 3.4, z: 27.6 }]
-    },
-    {
-      from: 'stands_south', to: 'stands_east',
-      waypointsForward: [{ x: 32.6, y: 3.4, z: 27.6 }],
-      waypointsBackward: [{ x: 32.6, y: 3.4, z: 27.6 }]
-    },
-    {
-      from: 'stands_west', to: 'stands_north',
-      waypointsForward: [{ x: -32.6, y: 3.4, z: 95.8 }],
-      waypointsBackward: [{ x: -32.6, y: 3.4, z: 95.8 }]
-    },
-    {
-      from: 'stands_east', to: 'stands_north',
-      waypointsForward: [{ x: 32.6, y: 3.4, z: 95.8 }],
-      waypointsBackward: [{ x: 32.6, y: 3.4, z: 95.8 }]
-    },
-    {
-      from: 'fan_concourse', to: 'player_tunnel',
-      waypointsForward: [{ x: 0.0, y: 0.0, z: 21.0 }],
-      waypointsBackward: [{ x: 0.0, y: 0.0, z: 19.8 }]
-    },
-    {
-      from: 'player_tunnel', to: 'home_locker',
-      portals: [
-        [{ x: -1.6, y: 0.0, z: 28.0 }, { x: -3.2, y: 0.0, z: 28.0 }],
-        [{ x: -1.6, y: 0.0, z: 30.0 }, { x: -3.2, y: 0.0, z: 30.0 }],
-        [{ x: -1.6, y: 0.0, z: 32.0 }, { x: -3.2, y: 0.0, z: 32.0 }]
-      ],
-      waypointsForward: [{ x: -3.2, y: 0.0, z: 30.0 }],
-      waypointsBackward: [{ x: -1.6, y: 0.0, z: 30.0 }]
-    },
-    {
-      from: 'player_tunnel', to: 'away_locker',
-      portals: [
-        [{ x: 1.6, y: 0.0, z: 28.0 }, { x: 3.2, y: 0.0, z: 28.0 }],
-        [{ x: 1.6, y: 0.0, z: 30.0 }, { x: 3.2, y: 0.0, z: 30.0 }],
-        [{ x: 1.6, y: 0.0, z: 32.0 }, { x: 3.2, y: 0.0, z: 32.0 }]
-      ],
-      waypointsForward: [{ x: 3.2, y: 0.0, z: 30.0 }],
-      waypointsBackward: [{ x: 1.6, y: 0.0, z: 30.0 }]
-    },
-    {
-      from: 'player_tunnel', to: 'pitchside',
-      waypointsForward: [{ x: 0.0, y: 0.8, z: 44.3 }],
-      waypointsBackward: [{ x: 0.0, y: 0.8, z: 43.6 }]
-    }
-  ],
-  outerBounds: { minX: -36.0, maxX: 36.0, minZ: -0.5, maxZ: 99.0, minY: 0.65, maxY: 18.0 },
-  wallMargin: 0.36,
-  navBoxes: [
-    // 4 Khối Khán Đài Góc Tầng 1 chặn nối tắt xuyên khối góc
-    { x1: -31.8, z1: 30.0, x2: -21.6, z2: 41.2, minY: 2.2, maxY: 6.0 },
-    { x1:  21.6, z1: 30.0, x2:  31.8, z2: 41.2, minY: 2.2, maxY: 6.0 },
-    { x1: -31.8, z1: 86.8, x2: -21.6, z2: 94.8, minY: 2.2, maxY: 6.0 },
-    { x1:  21.6, z1: 86.8, x2:  31.8, z2: 94.8, minY: 2.2, maxY: 6.0 },
-    // Khối dãy ghế & bậc bê tông 4 Khán Đài (chừa cầu thang lối đi vàng) chặn cắt chéo qua khán đài
-    { x1: -21.2, z1: 29.8, x2: -17.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
-    { x1: -15.0, z1: 29.8, x2:  -6.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
-    { x1:  -4.0, z1: 29.8, x2:   4.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
-    { x1:   6.0, z1: 29.8, x2:  15.0, z2: 37.8, minY: 3.3, maxY: 6.0 },
-    { x1:  17.0, z1: 29.8, x2:  21.2, z2: 37.8, minY: 3.3, maxY: 6.0 },
-    { x1: -23.5, z1: 88.8, x2: -17.0, z2: 94.6, minY: 3.3, maxY: 6.0 },
-    { x1: -15.0, z1: 88.8, x2:  -1.0, z2: 94.6, minY: 3.3, maxY: 6.0 },
-    { x1:   1.0, z1: 88.8, x2:  15.0, z2: 94.6, minY: 3.3, maxY: 6.0 },
-    { x1:  17.0, z1: 88.8, x2:  23.5, z2: 94.6, minY: 3.3, maxY: 6.0 },
-    { x1: -31.8, z1: 41.4, x2: -25.8, z2: 50.9, minY: 3.3, maxY: 6.0 },
-    { x1: -31.8, z1: 53.1, x2: -25.8, z2: 65.9, minY: 3.3, maxY: 6.0 },
-    { x1: -31.8, z1: 68.1, x2: -25.8, z2: 80.9, minY: 3.3, maxY: 6.0 },
-    { x1: -31.8, z1: 83.1, x2: -25.8, z2: 86.8, minY: 3.3, maxY: 6.0 },
-    { x1:  25.8, z1: 41.4, x2:  31.8, z2: 50.9, minY: 3.3, maxY: 6.0 },
-    { x1:  25.8, z1: 53.1, x2:  31.8, z2: 65.9, minY: 3.3, maxY: 6.0 },
-    { x1:  25.8, z1: 68.1, x2:  31.8, z2: 80.9, minY: 3.3, maxY: 6.0 },
-    { x1:  25.8, z1: 83.1, x2:  31.8, z2: 86.8, minY: 3.3, maxY: 6.0 },
-    // Quầy Bar & Fan Shop hầm CĐV + 2 Cabin Piste
-    { x1: -3.40, z1: 5.2, x2: -1.95, z2: 10.2, minY: -0.2, maxY: 2.0 },
-    { x1:  1.95, z1: 5.2, x2:  3.40, z2: 10.2, minY: -0.2, maxY: 2.0 },
-    { x1: -12.0, z1: 45.8, x2: -3.2, z2: 48.4, minY: 0.5, maxY: 2.0 },
-    { x1:   3.2, z1: 45.8, x2: 12.0, z2: 48.4, minY: 0.5, maxY: 2.0 }
-  ],
-  dividerWalls: [
-    // Cửa kính Turnstile hậu đường hầm Z = 0
-    { axis: 'z', pos: 0.0, minSpan: -3.4, maxSpan: 3.4, minY: 0.0, maxY: 4.0, openings: [] },
-    // Vách Đoạn 1 Đường Hầm CĐV (X = ±3.4, Z = 0..20.5): mở rộng cửa vòm 2 Cầu thang kính Vomitory Z ∈ [14.5, 19.8]
-    { axis: 'x', pos: -3.4, minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.8, openings: [{ a1: 14.5, a2: 19.8, y1: 0.0, y2: 3.5 }] },
-    { axis: 'x', pos: 3.4,  minSpan: 0.0, maxSpan: 20.5, minY: 0.0, maxY: 3.8, openings: [{ a1: 14.5, a2: 19.8, y1: 0.0, y2: 3.5 }] },
-    // Cổng An Ninh ngăn Đoạn 1 ↔ Đoạn 2 tại Z = 20.5 (mở lối giữa X ∈ [-2.2, 2.2])
-    { axis: 'z', pos: 20.5, minSpan: -3.4, maxSpan: 3.4, minY: 0.0, maxY: 3.8, openings: [{ a1: -2.2, a2: 2.2, y1: 0.0, y2: 3.3 }] },
-    // Vách Đoạn 2 Đường Hầm Cầu Thủ (X = ±2.4, maxY = 3.16 nằm gọn dưới sàn Khán Đài Nam): mở 2 cửa Phòng Thay Đồ Z ∈ [27.5, 32.5]
-    { axis: 'x', pos: -2.4, minSpan: 20.5, maxSpan: 44.0, minY: 0.0, maxY: 3.16, openings: [{ a1: 27.5, a2: 32.5, y1: 0.0, y2: 3.05 }] },
-    { axis: 'x', pos: 2.4,  minSpan: 20.5, maxSpan: 44.0, minY: 0.0, maxY: 3.16, openings: [{ a1: 27.5, a2: 32.5, y1: 0.0, y2: 3.05 }] },
-    // Bao ngoài 2 Phòng Thay Đồ (Z = 24.0..35.5, X = ±14.5)
-    { axis: 'x', pos: -14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.16, openings: [] },
-    { axis: 'z', pos: 24.0,  minSpan: -14.5, maxSpan: -2.4, minY: 0.0, maxY: 3.16, openings: [] },
-    { axis: 'z', pos: 35.5,  minSpan: -14.5, maxSpan: -2.4, minY: 0.0, maxY: 3.16, openings: [] },
-    { axis: 'x', pos: 14.5,  minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.16, openings: [] },
-    { axis: 'z', pos: 24.0,  minSpan: 2.4,  maxSpan: 14.5, minY: 0.0, maxY: 3.16, openings: [] },
-    { axis: 'z', pos: 35.5,  minSpan: 2.4,  maxSpan: 14.5, minY: 0.0, maxY: 3.16, openings: [] },
-    // Rào An Ninh sát đường biên Pitchside (Z = 49.5) + 2 biên piste (X = ±20.0)
-    { axis: 'z', pos: 49.5,  minSpan: -20.0, maxSpan: 20.0, minY: 0.8, maxY: 3.0, openings: [] },
-    { axis: 'x', pos: -20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 3.0, openings: [] },
-    { axis: 'x', pos: 20.0,  minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 3.0, openings: [] },
-    // Tường bao kín mặt sau Khán Đài Nam & Hành Lang Vòng 360° (Z = 25.5: chỉ mở 2 cửa Vomitory & 1 cửa vòm Sảnh VIP!)
-    { axis: 'z', pos: 25.5, minSpan: -35.6, maxSpan: 35.6, minY: 3.4, maxY: 13.8, openings: [
-      { a1: -6.2, a2: -3.8, y1: 3.4, y2: 6.4 },
-      { a1:  3.8, a2:  6.2, y1: 3.4, y2: 6.4 },
-      { a1:  8.4, a2: 14.0, y1: 3.4, y2: 6.4 }
-    ] },
-    { axis: 'x', pos: -35.2, minSpan: 25.5, maxSpan: 98.4, minY: 3.4, maxY: 13.8, openings: [] },
-    { axis: 'x', pos:  35.2, minSpan: 25.5, maxSpan: 98.4, minY: 3.4, maxY: 13.8, openings: [] },
-    { axis: 'z', pos:  98.4, minSpan: -35.4, maxSpan: 35.4, minY: 3.4, maxY: 13.8, openings: [] },
-    // Tường ngoài & mái kín giếng cầu thang Vomitory (X = ±6.36, Z = 14.48..25.5) chống lọt camera ra ngoài giếng thang
-    { axis: 'x', pos: -6.36, minSpan: 14.48, maxSpan: 25.5, minY: 0.0, maxY: 6.8, openings: [] },
-    { axis: 'x', pos:  6.36, minSpan: 14.48, maxSpan: 25.5, minY: 0.0, maxY: 6.8, openings: [] },
-    { axis: 'z', pos: 14.48, minSpan: -6.4,  maxSpan: -3.4, minY: 0.0, maxY: 6.8, openings: [] },
-    { axis: 'z', pos: 14.48, minSpan:  3.4,  maxSpan:  6.4, minY: 0.0, maxY: 6.8, openings: [] },
-    // Tường bao kín Sảnh Cúp Vàng VIP (Y = 3.4..6.8) — X = 7.0 đóng kín đồng bộ 3D, vào qua cửa vòm Z = 25.5!
-    { axis: 'z', pos: 13.5, minSpan: 7.0,  maxSpan: 16.5, minY: 3.4, maxY: 6.8, openings: [] },
-    { axis: 'x', pos: 16.5, minSpan: 13.5, maxSpan: 25.5, minY: 3.4, maxY: 6.8, openings: [] },
-    { axis: 'x', pos: 7.0,  minSpan: 13.5, maxSpan: 25.5, minY: 3.4, maxY: 6.8, openings: [] }
-  ],
-  slabs: [
-    // Trần Đoạn 1 Đường Hầm CĐV Y = 3.20 (yTop = 3.26 < 3.28 đáy sàn Khán Đài Nam — 0% trồi lên sàn!)
-    { minX: -3.5, maxX: 3.5, minZ: 0.0, maxZ: 20.5, yLow: 3.14, yHigh: 3.28 },
-    // Trần Đường Hầm Cầu Thủ (dừng gọn tại cổng vòm Z = 39.25 dưới Khán Đài Nam)
-    { minX: -2.6, maxX: 2.6, minZ: 20.5, maxZ: 39.25, yLow: 3.14, yHigh: 3.28 },
-    // Trần 2 Phòng Thay Đồ Y = 3.20 (nằm hẳn dưới sàn bê tông 3.40m)
-    { minX: -14.5, maxX: 14.5, minZ: 24.0, maxZ: 35.5, yLow: 3.14, yHigh: 3.28 },
-    // Sàn Khán Đài Nam + Bệ Góc Tây/Đông Y = 3.4
-    { minX: -35.6, maxX: 35.6, minZ: 25.5, maxZ: 39.2, yLow: 3.28, yHigh: 3.44 },
-    // Sàn Khán Đài Tây & Đông + Hành lang vòng 360° Y = 3.4
-    { minX: -35.6, maxX: -25.2, minZ: 39.2, maxZ: 98.4, yLow: 3.28, yHigh: 3.44 },
-    { minX:  25.2, maxX:  35.6, minZ: 39.2, maxZ: 98.4, yLow: 3.28, yHigh: 3.44 },
-    // Sàn Khán Đài Bắc + Hành lang Bắc Y = 3.4
-    { minX: -25.2, maxX:  25.2, minZ: 88.0, maxZ: 98.4, yLow: 3.28, yHigh: 3.44 },
-    // Sảnh Cúp Vàng VIP sàn (Y = 3.4) & trần kín (Y = 6.72)
-    { minX: 7.0,   maxX: 16.5, minZ: 13.5, maxZ: 25.5, yLow: 3.28, yHigh: 3.44 },
-    { minX: 7.0,   maxX: 16.5, minZ: 13.5, maxZ: 25.5, yLow: 6.64, yHigh: 6.84 }
-  ],
-  camBoxes: [
-    // 4 trụ Turnstile QR hai bên lối thảm đỏ
-    { x1: -2.48, y1: 0.0, z1: 0.07, x2: -2.22, y2: 1.12, z2: 1.03 },
-    { x1: -1.31, y1: 0.0, z1: 0.07, x2: -1.05, y2: 1.12, z2: 1.03 },
-    { x1:  1.05, y1: 0.0, z1: 0.07, x2:  1.31, y2: 1.12, z2: 1.03 },
-    { x1:  2.22, y1: 0.0, z1: 0.07, x2:  2.48, y2: 1.12, z2: 1.03 },
-    // Quầy Bar & Quầy Fan Shop trong Đường Hầm CĐV
-    { x1: -3.40, y1: 0.0, z1: 5.0,  x2: -2.15, y2: 1.55, z2: 10.0 },
-    { x1:  2.15, y1: 0.0, z1: 5.0,  x2:  3.40, y2: 2.10, z2: 10.0 },
-    // Bệ Cúp Vàng VIP
-    { x1:  9.95, y1: 3.4, z1: 17.6, x2: 12.45, y2: 5.4, z2: 19.6 },
-    // 2 Cabin Kỹ Thuật kính ngoài đường piste
-    { x1: -11.8, y1: 0.8, z1: 45.9, x2: -3.4,  y2: 2.65, z2: 48.2 },
-    { x1:  3.4,  y1: 0.8, z1: 45.9, x2: 11.8,  y2: 2.65, z2: 48.2 },
-    // Khối bậc bê tông hàng ghế sau trên Khán Đài Nam
-    { x1: -21.0, y1: 3.4, z1: 29.6, x2: -6.2,  y2: 4.96, z2: 33.8 },
-    { x1:  -3.6, y1: 3.4, z1: 29.6, x2:  3.6,  y2: 4.96, z2: 33.8 },
-    { x1:   6.2, y1: 3.4, z1: 29.6, x2: 21.0,  y2: 4.96, z2: 33.8 }
-  ]
-};
-
-function getStadiumTierY(x, z) {
-  // Khán Đài Nam (Z ∈ [28.2, 36.2], X ∈ [-21.5, 21.5]): cầu thang vàng ±5 & ±16 có bậc lên khớp bằng phẳng với từng hàng ghế!
-  if (z >= 28.2 && z <= 36.2 && x >= -21.5 && x <= 21.5) {
-    var onSouthAisle = (Math.abs(Math.abs(x) - 5.0) < 1.05 || Math.abs(Math.abs(x) - 16.0) < 1.02);
-    if (z < 29.6) {
-      if (onSouthAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (z - 28.2) / 1.4)) * 1.56) * 100) / 100;
-      return 3.4;
-    }
-    if (z <= 31.8) return 4.96;
-    if (z <= 34.0) return 4.44;
-    if (z <= 36.0) return 3.92;
-    return 3.4;
-  }
-  // Khán Đài Tây (X ∈ [-33.0, -27.2], Z ∈ [40.0, 87.0])
-  if (x <= -27.2 && x >= -33.0 && z >= 40.0 && z <= 87.0) {
-    var onWestAisle = (Math.abs(z - 52.0) < 1.1 || Math.abs(z - 67.0) < 1.1 || Math.abs(z - 82.0) < 1.1);
-    if (x < -31.8) {
-      if (onWestAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (-x - 33.0) / -1.2)) * 1.56) * 100) / 100;
-      return 3.4;
-    }
-    if (x <= -30.4) return 4.96;
-    if (x <= -28.8) return 4.44;
-    return 3.92;
-  }
-  // Khán Đài Đông (X ∈ [27.2, 33.0], Z ∈ [40.0, 87.0])
-  if (x >= 27.2 && x <= 33.0 && z >= 40.0 && z <= 87.0) {
-    var onEastAisle = (Math.abs(z - 52.0) < 1.1 || Math.abs(z - 67.0) < 1.1 || Math.abs(z - 82.0) < 1.1);
-    if (x > 31.8) {
-      if (onEastAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (33.0 - x) / 1.2)) * 1.56) * 100) / 100;
-      return 3.4;
-    }
-    if (x >= 30.4) return 4.96;
-    if (x >= 28.8) return 4.44;
-    return 3.92;
-  }
-  // Khán Đài Bắc (Z ∈ [90.0, 95.9], X ∈ [-24.5, 24.5])
-  if (z >= 90.0 && z <= 95.9 && x >= -24.5 && x <= 24.5) {
-    var onNorthAisle = (Math.abs(x + 16.0) < 1.1 || Math.abs(x) < 1.1 || Math.abs(x - 16.0) < 1.1);
-    if (z > 94.6) {
-      if (onNorthAisle) return Math.round((3.4 + Math.max(0, Math.min(1, (95.9 - z) / 1.3)) * 1.56) * 100) / 100;
-      return 3.4;
-    }
-    if (z >= 93.2) return 4.96;
-    if (z >= 91.6) return 4.44;
-    return 3.92;
-  }
-  return 3.4;
-}
+var HOI_AN_BOUNDS = { minX: -15.0, maxX: 15.0, minZ: 1.5, maxZ: 30.5 };
+var KOI_POND_RECT = { minX: 8.4, maxX: 14.8, minZ: 21.4, maxZ: 28.8 };
+var STADIUM_NAV_GRAPH = { camBoxes: [], slabs: [] };
 
 function getStadiumSurfaceY(x, z, curY) {
-  // QĐ 321: Phẳng hóa 100% SVĐ về 1 mặt phẳng Y = 0 (0 cầu thang, 0 dốc nghiêng)
   return 0.0;
 }
 
-function getStadiumZoneAt(x, y, z) {
-  if ((y || 0) >= 2.2) {
-    if (z < 25.6 && x >= 7.0) return 'trophy_vip';
-    if (z >= 88.2 && x >= -25.2 && x <= 25.2) return 'stands_north';
-    if (x < -25.2) return 'stands_west';
-    if (x > 25.2) return 'stands_east';
-    return 'stands_south';
-  }
-  if (z >= 44.0) return 'pitchside';
-  if (z >= 20.5) {
-    if (x < -2.4 && z >= 24.0 && z <= 35.5) return 'home_locker';
-    if (x > 2.4 && z >= 24.0 && z <= 35.5) return 'away_locker';
-    return 'player_tunnel';
-  }
-  return 'fan_concourse';
-}
-
-function buildStadiumStandSeatsData() {
-  var allSeats = [];
-  var freeStools = [];
-  var fanNpcs = [];
-  var id = 0;
-  var fanCols = ['#DC2626', '#FACC15', '#E11D48', '#FFFFFF'];
-
-  function pushSeat(x, y, z, stand, rotY, isVip, occupied, tierIdx, colIdx) {
-    var seatCol = isVip
-      ? [0.96, 0.78, 0.14, 1]
-      : (((colIdx + tierIdx) % 5 === 0) ? [0.96, 0.76, 0.16, 1] : [0.84, 0.14, 0.14, 1]);
-    var seat = {
-      id: occupied ? -1 : id++,
-      x: x, y: y, z: z,
-      lookX: 0.0, lookZ: 67.0,
-      stand: stand, rotY: rotY,
-      isVip: !!isVip, occupied: !!occupied,
-      seatCol: seatCol
-    };
-    allSeats.push(seat);
-    if (!occupied) {
-      freeStools.push({ id: seat.id, x: x, y: y, z: z, lookX: 0.0, lookZ: 67.0, stand: stand, rotY: rotY });
-    } else {
-      fanNpcs.push({
-        x: x, y: y, z: z,
-        yaw: Math.atan2(0.0 - x, 67.0 - z),
-        role: 'vn_fan',
-        shirt: fanCols[(tierIdx + colIdx) % fanCols.length],
-        hair: (tierIdx + colIdx) % 2 === 0 ? '#1C1917' : '#292524',
-        moving: false, seated: true, seatFwd: 0.14,
-        phase: tierIdx * 0.65 + colIdx * 0.35,
-        carryProp: ((colIdx + tierIdx) % 4 === 0) ? 'vn_flag' : 'none'
-      });
-    }
-  }
-
-  // 0..5: 6 ghế VIP trung tâm Hàng 1 Khán Đài Nam (giữ nguyên ID 0..5 tương thích Test 195/199)
-  var vipXs = [-1.8, -1.08, -0.36, 0.36, 1.08, 1.8];
-  for (var vi = 0; vi < vipXs.length; vi++) {
-    pushSeat(vipXs[vi], 3.40, 37.2, 'south', 0, true, false, 0, vi);
-  }
-
-  // Khán Đài Nam 4 Hàng (X ∈ [-19.8, 19.85], trừ 4 cầu thang lối đi vàng |X|≈5, |X|≈16 & 6 ghế VIP hàng 0)
-  var southRows = [
-    { z: 37.2, y: 3.40 },
-    { z: 35.0, y: 3.92 },
-    { z: 32.8, y: 4.44 },
-    { z: 30.6, y: 4.96 }
-  ];
-  for (var sr = 0; sr < southRows.length; sr++) {
-    var srd = southRows[sr];
-    var sColIdx = 0;
-    for (var sx = -19.8; sx <= 19.85; sx += 0.90) {
-      sx = Math.round(sx * 100) / 100;
-      if (Math.abs(Math.abs(sx) - 5.0) < 1.1 || Math.abs(Math.abs(sx) - 16.0) < 1.0) continue;
-      if (sr === 0 && Math.abs(sx) < 2.2) continue;
-      var sOcc = ((sColIdx + sr) % 2 === 1);
-      pushSeat(sx, srd.y, srd.z, 'south', 0, false, sOcc, sr, sColIdx);
-      sColIdx++;
-    }
-  }
-
-  // Khán Đài Tây (-X) & Khán Đài Đông (+X) 4 Hàng (Z ∈ [42.0, 86.5], trừ 3 lối đi Vomitory 52/67/82)
-  var sideRows = [
-    { off: 26.4, y: 3.40 },
-    { off: 28.0, y: 3.92 },
-    { off: 29.6, y: 4.44 },
-    { off: 31.2, y: 4.96 }
-  ];
-  for (var wr = 0; wr < sideRows.length; wr++) {
-    var wInfo = sideRows[wr];
-    var sideColIdx = 0;
-    for (var sz = 42.0; sz <= 86.5; sz += 1.4) {
-      sz = Math.round(sz * 100) / 100;
-      if (Math.abs(sz - 52.0) < 1.2 || Math.abs(sz - 67.0) < 1.2 || Math.abs(sz - 82.0) < 1.2) continue;
-      pushSeat(-wInfo.off, wInfo.y, sz, 'west', Math.PI * 0.5, false, (sideColIdx + wr) % 2 === 1, wr, sideColIdx);
-      pushSeat( wInfo.off, wInfo.y, sz, 'east', -Math.PI * 0.5, false, (sideColIdx + wr + 1) % 2 === 1, wr, sideColIdx);
-      sideColIdx++;
-    }
-  }
-
-  // Khán Đài Bắc 4 Hàng (X ∈ [-23.0, 23.05], trừ 3 lối đi -16 / 0 / +16)
-  var northRows = [
-    { z: 89.2, y: 3.40 },
-    { z: 90.8, y: 3.92 },
-    { z: 92.4, y: 4.44 },
-    { z: 94.0, y: 4.96 }
-  ];
-  for (var nr = 0; nr < northRows.length; nr++) {
-    var nInfo = northRows[nr];
-    var nColIdx = 0;
-    for (var nx2 = -23.0; nx2 <= 23.05; nx2 += 1.2) {
-      nx2 = Math.round(nx2 * 100) / 100;
-      if (Math.abs(nx2 + 16.0) < 1.2 || Math.abs(nx2) < 1.2 || Math.abs(nx2 - 16.0) < 1.2) continue;
-      pushSeat(nx2, nInfo.y, nInfo.z, 'north', Math.PI, false, (nColIdx + nr) % 2 === 1, nr, nColIdx);
-      nColIdx++;
-    }
-  }
-
-  return { allSeats: allSeats, freeStools: freeStools, fanNpcs: fanNpcs };
-}
-
-function createStadiumStools() {
-  return buildStadiumStandSeatsData().freeStools;
-}
-
-function createStadiumNpcs(prebuiltFans) {
-  var npcs = [];
-  // 1. 11 Cầu Thủ ĐT Việt Nam (1 GK + 10 Cầu thủ Đỏ Sao Vàng trên sân cỏ X ∈ [-21, 21], Z ∈ [52.5, 81.5], Y = 0.8)
-  npcs.push({ x: -20.6, y: 0.8, z: 67.0, vx: 0.0, vz: 1.5, minX: -20.9, maxX: -20.3, minZ: 64.0, maxZ: 70.0, yaw: Math.PI * 0.5, role: 'gk', shirt: '#16A34A', hair: '#1C1917', moving: true, seated: false, phase: 0.2, carryProp: 'none' });
-  var vnForm = [
-    [-15.0, 56.5], [-14.2, 63.5], [-14.2, 70.5], [-15.0, 77.5],
-    [-6.5,  58.5], [-4.5,  67.0], [-6.5,  75.5],
-    [4.0,   57.5], [6.8,   67.0], [4.0,   76.5]
-  ];
-  for (var vi = 0; vi < vnForm.length; vi++) {
-    var vp = vnForm[vi];
-    npcs.push({
-      x: vp[0], y: 0.8, z: vp[1],
-      vx: (vi % 2 === 0 ? 1.7 : -1.5), vz: (vi % 3 === 0 ? 1.3 : -1.2),
-      minX: Math.max(-19.0, vp[0] - 5.2), maxX: Math.min(18.5, vp[0] + 5.8),
-      minZ: Math.max(53.2, vp[1] - 4.0),  maxZ: Math.min(80.8, vp[1] + 4.0),
-      yaw: Math.PI * 0.5,
-      role: vi === 8 ? 'vn_captain' : 'vn_player',
-      shirt: '#DC2626', hair: vi % 2 === 0 ? '#1C1917' : '#292524',
-      moving: true, seated: false, phase: vi * 0.45, carryProp: 'none'
-    });
-  }
-
-  // 2. 11 Cầu Thủ Đội Khách (1 GK + 10 Cầu thủ Xanh Dương)
-  npcs.push({ x: 20.6, y: 0.8, z: 67.0, vx: 0.0, vz: -1.5, minX: 20.3, maxX: 20.9, minZ: 64.0, maxZ: 70.0, yaw: -Math.PI * 0.5, role: 'gk', shirt: '#EAB308', hair: '#451A03', moving: true, seated: false, phase: 0.7, carryProp: 'none' });
-  var awForm = [
-    [15.0, 56.5], [14.2, 63.5], [14.2, 70.5], [15.0, 77.5],
-    [6.5,  58.5], [4.5,  67.0], [6.5,  75.5],
-    [-4.0, 57.5], [-6.8, 67.0], [-4.0, 76.5]
-  ];
-  for (var ai = 0; ai < awForm.length; ai++) {
-    var ap = awForm[ai];
-    npcs.push({
-      x: ap[0], y: 0.8, z: ap[1],
-      vx: (ai % 2 === 0 ? -1.6 : 1.5), vz: (ai % 3 === 0 ? -1.3 : 1.2),
-      minX: Math.max(-18.5, ap[0] - 5.8), maxX: Math.min(19.0, ap[0] + 5.2),
-      minZ: Math.max(53.2, ap[1] - 4.0),  maxZ: Math.min(80.8, ap[1] + 4.0),
-      yaw: -Math.PI * 0.5,
-      role: 'away_player',
-      shirt: '#2563EB', hair: ai % 2 === 0 ? '#451A03' : '#1E293B',
-      moving: true, seated: false, phase: ai * 0.52, carryProp: 'none'
-    });
-  }
-
-  // 3. Đủ 3 Trọng Tài (1 Trọng tài chính + 2 Trọng tài biên cầm cờ)
-  npcs.push({ x: 0.0, y: 0.8, z: 67.0, vx: 1.1, vz: 0.8, minX: -11.0, maxX: 11.0, minZ: 56.0, maxZ: 78.0, yaw: 0.4, role: 'referee', shirt: '#0F172A', hair: '#111827', moving: true, seated: false, phase: 0.3, carryProp: 'none' });
-  npcs.push({ x: -5.0, y: 0.8, z: 51.4, vx: 1.4, vz: 0.0, minX: -20.5, maxX: 0.5, minZ: 51.3, maxZ: 51.5, yaw: 0.0, role: 'linesman', shirt: '#0F172A', hair: '#1C1917', moving: true, seated: false, phase: 1.1, carryProp: 'flag' });
-  npcs.push({ x: 5.0,  y: 0.8, z: 82.6, vx: -1.4, vz: 0.0, minX: -0.5, maxX: 20.5, minZ: 82.5, maxZ: 82.7, yaw: Math.PI, role: 'linesman', shirt: '#0F172A', hair: '#292524', moving: true, seated: false, phase: 1.9, carryProp: 'flag' });
-
-  // 4. Hai Cabin Kỹ Thuật Đầy Đủ (2 HLV trưởng chỉ đạo + 8 Cầu thủ dự bị ngồi ghế Recaro ngoài đường pitch)
-  npcs.push({ x: -4.2, y: 0.8, z: 47.8, yaw: 0.1,  role: 'vn_coach',   shirt: '#1E3A8A', hair: '#1C1917', moving: false, seated: false, phase: 0.4, carryProp: 'board' });
-  npcs.push({ x:  4.2, y: 0.8, z: 47.8, yaw: -0.1, role: 'away_coach', shirt: '#0F172A', hair: '#451A03', moving: false, seated: false, phase: 0.9, carryProp: 'board' });
-  for (var sh = 0; sh < 4; sh++) {
-    npcs.push({ x: -10.8 + sh * 1.45, y: 0.8, z: 46.8, yaw: 0.0, role: 'sub_home', shirt: '#F97316', hair: '#1C1917', moving: false, seated: true, phase: sh * 0.6, carryProp: 'none' });
-    npcs.push({ x:   6.4 + sh * 1.45, y: 0.8, z: 46.8, yaw: 0.0, role: 'sub_away', shirt: '#84CC16', hair: '#292524', moving: false, seated: true, phase: sh * 0.7, carryProp: 'none' });
-  }
-
-  // 5. Lực Lượng An Ninh Áo Phản Quang (Cổng Soát Vé, Cổng Hầm Cầu Thủ, 2 Phòng Thay Đồ & Dàn An Ninh Biên Sân)
-  var stewards = [
-    [-2.5, 0.0, 1.2, 0.0], [2.5, 0.0, 1.2, 0.0],
-    [-2.5, 0.0, 20.2, Math.PI], [2.5, 0.0, 20.2, Math.PI],
-    [-2.8, 0.0, 28.0, Math.PI * 0.5], [2.8, 0.0, 28.0, -Math.PI * 0.5],
-    [-16.0, 0.8, 49.2, Math.PI], [-9.6, 0.8, 49.2, Math.PI], [-3.2, 0.8, 49.2, Math.PI],
-    [3.2, 0.8, 49.2, Math.PI], [9.6, 0.8, 49.2, Math.PI], [16.0, 0.8, 49.2, Math.PI]
-  ];
-  for (var si = 0; si < stewards.length; si++) {
-    var stw = stewards[si];
-    npcs.push({
-      x: stw[0], y: stw[1], z: stw[2], yaw: stw[3],
-      role: 'steward', shirt: '#FACC15', hair: '#1E293B',
-      moving: false, seated: false, phase: si * 0.35, carryProp: 'none'
-    });
-  }
-
-  // 6. Nhân Viên Quầy Nước & Fan Shop + Hậu Trường 2 Phòng Thay Đồ + Báo Chí
-  npcs.push({ x: -2.6, y: 0.0, z: 7.8,  yaw: Math.PI * 0.5,  role: 'barista', shirt: '#0EA5E9', hair: '#1C1917', moving: false, seated: false, phase: 0.2, carryProp: 'coffee' });
-  npcs.push({ x:  2.6, y: 0.0, z: 7.8,  yaw: -Math.PI * 0.5, role: 'adidas_staff', shirt: '#DC2626', hair: '#292524', moving: false, seated: false, phase: 0.8, carryProp: 'none' });
-  npcs.push({ x: -8.5, y: 0.0, z: 29.8, yaw: 0.4,  role: 'vn_player',   shirt: '#DC2626', hair: '#1C1917', moving: false, seated: false, phase: 0.3, carryProp: 'ball' });
-  npcs.push({ x:  8.5, y: 0.0, z: 29.8, yaw: -0.4, role: 'away_player', shirt: '#2563EB', hair: '#451A03', moving: false, seated: false, phase: 1.1, carryProp: 'none' });
-  npcs.push({ x: 11.2, y: 3.4, z: 21.8, yaw: 0.0,  role: 'press', shirt: '#475569', hair: '#1C1917', moving: false, seated: false, phase: 0.8, carryProp: 'camera' });
-  npcs.push({ x: -14.5,y: 0.8, z: 48.8, yaw: 0.2,  role: 'press', shirt: '#0F766E', hair: '#292524', moving: false, seated: false, phase: 1.5, carryProp: 'camera' });
-
-  // 7. Biển Cổ Động Viên Ngồi Đúng Tâm Ghế Trên 4 Mặt Khán Đài (~260+ CĐV 3D vẫy cờ, đồng bộ 1:1 ghế trống cho Heo!)
-  var seatFans = prebuiltFans || buildStadiumStandSeatsData().fanNpcs;
-  for (var fi = 0; fi < seatFans.length; fi++) {
-    npcs.push(seatFans[fi]);
-  }
-  return npcs;
+function getStadiumZoneAt(x, z) {
+  if (Math.abs(x) <= 4.5 && z >= 13.0 && z <= 21.0) return 'Trà Quán Thủy Tạ';
+  if (x >= 7.5 && z >= 20.5) return 'Hồ Sen Cá Koi';
+  if (z <= 5.5) return 'Cổng Phố Cổ';
+  if (z >= 26.0) return 'Sân Đèn Lồng';
+  return 'Sân Đá Cuội Hội An';
 }
 
 function createStadiumTpsState() {
-  var seatData = buildStadiumStandSeatsData();
-  var npcs = createStadiumNpcs(seatData.fanNpcs);
-  var stools = seatData.freeStools;
-  return {
-    standSeats: seatData.allSeats,
-    room: 'fan_concourse',
-    zone: 'fan_concourse',
-    pig: {
-      x: 0.0, y: 0.0, z: 3.2, yaw: 0.0,
-      targetX: 0.0, targetZ: 3.2,
-      waypoints: [],
-      walking: false, seated: false, eating: false,
-      seatChairId: -1, pendingSeatId: -1, pendingAction: null,
-      wearingVietnamKit: false, wearingKit: false,
-      outfit: 'none', liftedTrophy: false,
-      cheering: false, _stuckTimer: 0
-    },
-    stools: stools,
-    npcs: npcs,
-    ball: { x: 0.0, y: 0.94, z: 67.0, shooting: false, shootT: 0 },
-    vnScore: 2,
-    goalFlashUntil: 0,
-    confettiUntil: 0,
-    waveUntil: 0,
-    rightDoorOpen: 0.45,
-    exitFade: 0,
-    exiting: false,
-    ripples: [],
-    toast: 'Chào mừng vào Đường Hầm 44m SVĐ Trống Đồng! Ghé Quầy Fan Shop, rẽ Vomitory lên Ghế Khán Đài hoặc đi tiếp qua Hầm Cầu Thủ (2 Phòng Thay Đồ) ⚽🏟️',
-    toastUntil: 5.5,
-    t: 0
+  var base = {
+    pig: { x: 0, y: 0.0, z: 5.0, face: 0, vx: 0, vz: 0, waypoints: [] },
+    pigX: 0,
+    pigY: 0.0,
+    pigZ: 5.0,
+    pigFace: 0,
+    pigVx: 0,
+    pigVz: 0,
+    walkPath: [],
+    walkIdx: 0,
+    targetX: 0,
+    targetZ: 5.0,
+    walking: false,
+    t: 0,
+    camYaw: 0,
+    camPitch: 0.34,
+    camDist: 7.4,
+    cam: { yaw: 0, pitch: -0.34, dist: 6.2, targetHeight: 0.72 }
   };
+
+  base.stools = [
+    { id: 'bench_tea_w', x: -2.4, z: 16.5, w: 1.5, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Trà Quán Tây' },
+    { id: 'bench_tea_e', x: 2.4, z: 16.5, w: 1.5, d: 0.75, faceAngle: -Math.PI / 2, label: 'Ghế Trà Quán Đông' },
+    { id: 'bench_koi_1', x: 6.8, z: 24.5, w: 1.6, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Ngắm Cá Koi' },
+    { id: 'bench_koi_2', x: 11.5, z: 19.8, w: 1.6, d: 0.75, faceAngle: 0, label: 'Ghế Bờ Hồ Sen' },
+    { id: 'bench_west_1', x: -10.5, z: 12.0, w: 1.6, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Phố Đèn Lồng' },
+    { id: 'bench_west_2', x: -10.5, z: 22.0, w: 1.6, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Góc Cổ Kính' }
+  ];
+
+  base.npcs = [
+    { id: 'npc_tea', x: 0.0, z: 18.2, shirt: '#B45309', hair: '#1C1917', phase: 0.4, baseX: 0.0, baseZ: 18.2, patrolR: 0.6 },
+    { id: 'npc_stroll_1', x: -6.2, z: 10.5, shirt: '#E11D48', hair: '#292524', phase: 1.2, baseX: -6.2, baseZ: 10.5, patrolR: 2.2 },
+    { id: 'npc_stroll_2', x: 6.5, z: 11.2, shirt: '#0284C7', hair: '#1C1917', phase: 2.7, baseX: 6.5, baseZ: 11.2, patrolR: 2.0 },
+    { id: 'npc_koi', x: 5.8, z: 26.8, shirt: '#16A34A', hair: '#292524', phase: 4.1, baseX: 5.8, baseZ: 26.8, patrolR: 1.5 }
+  ];
+
+  var lanternCols = ['#EF4444', '#F59E0B', '#EC4899', '#38BDF8', '#22C55E', '#FBBF24'];
+  var lanterns = [];
+  for (var i = 0; i < 7; i++) {
+    var lx = -10.5 + i * 3.5;
+    lanterns.push({ x: lx, y: 4.1, z: 9.0, col: lanternCols[i % lanternCols.length], phase: i * 0.7 });
+    lanterns.push({ x: lx, y: 4.2, z: 24.0, col: lanternCols[(i + 2) % lanternCols.length], phase: i * 0.9 + 1.1 });
+  }
+  var pavCorners = [[-4.0, 13.6], [4.0, 13.6], [-4.0, 20.4], [4.0, 20.4]];
+  for (var c = 0; c < pavCorners.length; c++) {
+    lanterns.push({ x: pavCorners[c][0], y: 3.1, z: pavCorners[c][1], col: lanternCols[c % lanternCols.length], phase: c * 1.3 });
+  }
+  base.lanterns = lanterns;
+  base.sittingBenchId = null;
+  base.sittingTimer = 0;
+  base.lastStepDiag = { velX: 0, velZ: 0, penetration: 0, normalX: 0, normalZ: 0, substeps: 1 };
+  return base;
 }
 
-// Nguồn sự thật chung 1:1 giữa Physics (Circle-AABB Slide + Spatial Hash) & Debug Wireframe SVĐ (QĐ 307)
 function getStadiumPhysicsData(st) {
-  if (st && st._physData) return st._physData;
-  var boxes = (typeof buildDividerWallColliders === 'function')
-    ? buildDividerWallColliders(STADIUM_NAV_GRAPH.dividerWalls, 0.08)
-    : [];
-  var statics = [
-    // 2 trụ Turnstile QR rìa cửa vào (mở thông lối giữa rộng thoáng X ∈ [-2.2, 2.2] — QĐ 313)
-    { x1: -2.48, z1: 0.07, x2: -2.22, z2: 1.03, minY: -0.2, maxY: 1.15 },
-    { x1:  2.22, z1: 0.07, x2:  2.48, z2: 1.03, minY: -0.2, maxY: 1.15 },
-    // Quầy Bar & Fan Shop hầm CĐV (thu gọn nhẹ lề vào sát tường để đi lại thoáng)
-    { x1: -3.40, z1: 5.20, x2: -2.35, z2: 10.20, minY: -0.2, maxY: 1.55 },
-    { x1:  2.35, z1: 5.20, x2:  3.40, z2: 10.20, minY: -0.2, maxY: 1.55 },
-    // Thành 2 dốc kính Vomitory nới rộng lọt lòng (X = ±6.34 / ±3.66, Z = 18.0..25.4 — hết Pen:0.007 QĐ 320)
-    { x1: -6.48, z1: 18.0, x2: -6.34, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1: -3.66, z1: 18.0, x2: -3.52, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1:  3.52, z1: 18.0, x2:  3.66, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    { x1:  6.34, z1: 18.0, x2:  6.48, z2: 25.45, minY: 0.0, maxY: 4.35 },
-    // Bể sục Cryo & Bàn sa bàn 2 Phòng Thay Đồ
-    { x1: -9.32, z1: 29.18, x2: -7.48, z2: 30.42, minY: -0.2, maxY: 1.15 },
-    { x1:  7.48, z1: 29.18, x2:  9.32, z2: 30.42, minY: -0.2, maxY: 1.15 },
-    { x1: -12.57, z1: 24.48, x2: -11.08, z2: 25.67, minY: -0.2, maxY: 1.15 },
-    { x1:  11.08, z1: 24.48, x2:  12.57, z2: 25.67, minY: -0.2, maxY: 1.15 },
-    // 2 Cabin Kỹ Thuật kính cong ngoài đường Piste
-    { x1: -11.80, z1: 46.00, x2: -3.40, z2: 48.20, minY: 0.5, maxY: 2.20 },
-    { x1:   3.40, z1: 46.00, x2: 11.80, z2: 48.20, minY: 0.5, maxY: 2.20 },
-    // Bệ Cúp Vàng & Bàn họp báo Sảnh VIP
-    { x1: 9.83, z1: 17.53, x2: 12.57, z2: 19.67, minY: 3.3, maxY: 4.85 },
-    // 4 Khán Đài Góc Tầng 1 & 4 Khán Đài Góc Tầng 2 — Circle-OBB xoay đúng 45° khớp 1:1 mesh bowlCorners (QĐ 309 — hết Hình 5!)
-    { isObb: true, cx: -25.6, cz: 36.2, sx: 9.2, sz: 4.2, ry: -Math.PI * 0.75, minY: 3.3, maxY: 4.95 },
-    { isObb: true, cx:  25.6, cz: 36.2, sx: 9.2, sz: 4.2, ry:  Math.PI * 0.75, minY: 3.3, maxY: 4.95 },
-    { isObb: true, cx: -25.6, cz: 90.6, sx: 9.2, sz: 4.2, ry: -Math.PI * 0.25, minY: 3.3, maxY: 4.95 },
-    { isObb: true, cx:  25.6, cz: 90.6, sx: 9.2, sz: 4.2, ry:  Math.PI * 0.25, minY: 3.3, maxY: 4.95 },
-    { isObb: true, cx: -31.8, cz: 30.2, sx: 18.0, sz: 5.4, ry: -Math.PI * 0.75, minY: 4.95, maxY: 8.8 },
-    { isObb: true, cx:  31.8, cz: 30.2, sx: 18.0, sz: 5.4, ry:  Math.PI * 0.75, minY: 4.95, maxY: 8.8 },
-    { isObb: true, cx: -31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry: -Math.PI * 0.25, minY: 4.95, maxY: 8.8 },
-    { isObb: true, cx:  31.8, cz: 93.8, sx: 18.0, sz: 5.4, ry:  Math.PI * 0.25, minY: 4.95, maxY: 8.8 }
-  ];
-  // QĐ 320: Bỏ khối tường bê tông sTierDefs/wSideTiers/nTierDefs để Heo lên dốc & đi dọc hành lang mượt mà (giữ collider từng ghế standSeats & 4 góc OBB)
-  for (var si = 0; si < statics.length; si++) boxes.push(statics[si]);
-  var seats = (st && st.standSeats) ? st.standSeats : [];
-  for (var ci = 0; ci < seats.length; ci++) {
-    var s = seats[ci];
-    var isSide = s.stand === 'west' || s.stand === 'east';
-    var hx = isSide ? 0.16 : 0.22;
-    var hz = isSide ? 0.22 : 0.16;
-    boxes.push({
-      x1: s.x - hx, z1: s.z - hz, x2: s.x + hx, z2: s.z + hz,
-      minY: s.y - 0.12, maxY: s.y + 0.88,
-      seatId: s.occupied ? -1 : s.id
+  var colliders = [];
+  var pillars = [[-3.8, 13.8], [3.8, 13.8], [-3.8, 20.2], [3.8, 20.2]];
+  for (var i = 0; i < pillars.length; i++) {
+    var px = pillars[i][0], pz = pillars[i][1];
+    colliders.push({ minX: px - 0.35, maxX: px + 0.35, minZ: pz - 0.35, maxZ: pz + 0.35 });
+  }
+  colliders.push({ minX: -0.9, maxX: 0.9, minZ: 16.0, maxZ: 17.2 });
+  colliders.push({
+    minX: KOI_POND_RECT.minX, maxX: KOI_POND_RECT.maxX,
+    minZ: KOI_POND_RECT.minZ, maxZ: KOI_POND_RECT.maxZ
+  });
+  for (var j = 0; j < st.stools.length; j++) {
+    var b = st.stools[j];
+    colliders.push({
+      minX: b.x - b.w * 0.45, maxX: b.x + b.w * 0.45,
+      minZ: b.z - b.d * 0.45, maxZ: b.z + b.d * 0.45
     });
   }
-  var hash = (typeof buildSpatialHash2D === 'function') ? buildSpatialHash2D(boxes, 2.0) : null;
-  var data = { boxes: boxes, hash: hash };
-  if (st) st._physData = data;
-  return data;
+  return { colliders: colliders };
 }
 
 function clampStadiumWalkPos(st, x, z, yArg) {
-  var y = typeof yArg === 'number' ? yArg : (st && st.pig ? (st.pig.y || 0) : 0);
-  var nx = x, nz = z;
-
-  // 0. Ưu tiên hành lang & cầu thang Vomitory (thông suốt lên tới mép sàn Z = 25.92 để 0% khe tường kẹt ở bước nhỏ 60Hz)
-  var inVomShaft = ((nx >= -5.96 && nx <= -4.04) || (nx >= 4.04 && nx <= 5.96)) && nz >= 18.0 && nz < 25.92;
-  if (inVomShaft) {
-    var sxMidShaft = nx < 0 ? -5.0 : 5.0;
-    nx = Math.max(sxMidShaft - 0.96, Math.min(sxMidShaft + 0.96, nx));
-    nz = Math.max(18.0, Math.min(25.92, nz));
-    return { x: nx, z: nz };
-  }
-  var inVomCorridor = ((nx >= -6.5 && nx <= -3.4) || (nx >= 3.4 && nx <= 6.5)) && nz >= 14.5 && nz < 25.45;
-  if (inVomCorridor && !(y >= 2.2 && nz < 18.0)) {
-    var sxMid = nx < 0 ? -5.0 : 5.0;
-    if (nz >= 18.0) {
-      nx = Math.max(sxMid - 0.96, Math.min(sxMid + 0.96, nx));
-      nz = Math.max(18.0, Math.min(25.45, nz));
-      return { x: nx, z: nz };
-    }
-    nx = nx < 0 ? Math.max(-6.05, Math.min(-3.45, nx)) : Math.max(3.45, Math.min(6.05, nx));
-    nz = Math.max(14.7, Math.min(25.45, nz));
-    return { x: nx, z: nz };
-  }
-
-  // 1. Tầng Khán Đài 4 Mặt Liên Thông 360° & Sảnh Cúp Vàng VIP trên mặt phẳng Y = 0 (QĐ 321)
-  if ((nz >= 25.85 && (Math.abs(nx) > 6.6 || nz >= 88.0) && !(nz >= 44.0 && nz <= 60.0 && Math.abs(nx) <= 19.5)) || (nz < 25.65 && nx >= 6.8 && nx <= 16.6)) {
-    // 1A. Trong Sảnh Cúp Vàng VIP (X ∈ [7.0, 16.5], Z ∈ [13.5, 25.5]) — vào ra đúng qua cửa vòm Z = 25.5, X ∈ [8.4, 14.0]
-    if (nz < 25.65 || (nz < 25.92 && nx >= 8.6 && nx <= 13.8)) {
-      if (nx >= 6.8 && nx <= 16.6) {
-        nx = Math.max(7.38, Math.min(16.05, nx));
-        nz = Math.max(14.0, Math.min(25.92, nz));
-        if (nz >= 24.85) nx = Math.max(8.6, Math.min(13.8, nx));
-        // Tránh bệ Cúp & Bàn họp báo VIP
-        if (nx > 9.55 && nx < 12.85 && nz > 17.25 && nz < 19.95) {
-          if (Math.abs(nx - 11.2) > Math.abs(nz - 18.6)) nx = nx < 11.2 ? 9.55 : 12.85;
-          else nz = nz < 18.6 ? 17.25 : 19.95;
-        }
-        return { x: nx, z: nz };
-      }
-      if (((nx >= -6.5 && nx <= -3.5) || (nx >= 3.5 && nx <= 6.5)) && nz < 25.45) {
-        var sxMid2 = nx < 0 ? -5.0 : 5.0;
-        nx = Math.max(sxMid2 - 0.94, Math.min(sxMid2 + 0.94, nx));
-        nz = Math.max(18.2, Math.min(25.45, nz));
-        return { x: nx, z: nz };
-      }
-      nz = 25.85;
-    }
-
-    // 1B. Vành đai Hành Lang & 4 Khán Đài 360° nằm lọt trong tường bao kín (X ∈ [-34.6, 34.6], Z ∈ [25.85, 97.6])
-    nx = Math.max(-34.6, Math.min(34.6, nx));
-    nz = Math.max(25.85, Math.min(97.6, nz));
-    // Giữ ranh hở lòng chảo sân cỏ trung tâm
-    if (nx > -25.4 && nx < 25.4 && nz > 38.6 && nz < 88.2) {
-      var dSouth = nz - 38.6, dNorth = 88.2 - nz, dWest = nx - (-25.4), dEast = 25.4 - nx;
-      var mVoid = Math.min(dSouth, dNorth, dWest, dEast);
-      if (mVoid === dSouth) nz = 38.55;
-      else if (mVoid === dNorth) nz = 88.25;
-      else if (mVoid === dWest) nx = -25.45;
-      else nx = 25.45;
-    }
-    // Chặn 4 góc khán đài Tier 1 theo đúng 4 khối hộp xoay 45° (khớp 1:1 bowlCorners — không dùng hộp chữ nhật trục X/Z cắt bậc đỏ!)
-    if (y >= 2.2) {
-      var cornerObbs = [
-        { cx: -25.6, cz: 36.2, hx: 4.6, hz: 2.1, ry: -Math.PI * 0.75 },
-        { cx:  25.6, cz: 36.2, hx: 4.6, hz: 2.1, ry:  Math.PI * 0.75 },
-        { cx: -25.6, cz: 90.6, hx: 4.6, hz: 2.1, ry: -Math.PI * 0.25 },
-        { cx:  25.6, cz: 90.6, hx: 4.6, hz: 2.1, ry:  Math.PI * 0.25 }
-      ];
-      for (var cbi = 0; cbi < cornerObbs.length; cbi++) {
-        var co = cornerObbs[cbi];
-        var cosR = Math.cos(co.ry), sinR = Math.sin(co.ry);
-        var obbBox = { isObb: true, cx: co.cx, cz: co.cz, hx: co.hx, hz: co.hz, cosR: cosR, sinR: sinR };
-        var cPush = (typeof computeCircleBoxPush === 'function') ? computeCircleBoxPush(nx, nz, obbBox, 0.36) : null;
-        if (cPush && cPush.pen > 0) {
-          nx += cPush.nx * cPush.pen;
-          nz += cPush.nz * cPush.pen;
-        }
-      }
-    }
-    // Chặn 4 góc bo vát 45° ngoài ranh hành lang vòng (4 khối góc xoay 45° đã xử lý 1:1 bằng Circle-OBB trong getStadiumPhysicsData)
-    var cornerMaxSum = 19.2;
-    if (nx < -25.2 && nz < 39.2 && (-nx - 25.2) + (39.2 - nz) > cornerMaxSum) {
-      var exW = ((-nx - 25.2) + (39.2 - nz) - cornerMaxSum) * 0.5;
-      nx += exW; nz += exW;
-    } else if (nx > 25.2 && nz < 39.2 && (nx - 25.2) + (39.2 - nz) > cornerMaxSum) {
-      var exE = ((nx - 25.2) + (39.2 - nz) - cornerMaxSum) * 0.5;
-      nx -= exE; nz += exE;
-    } else if (nx < -25.2 && nz > 88.0 && (-nx - 25.2) + (nz - 88.0) > cornerMaxSum) {
-      var exNW = ((-nx - 25.2) + (nz - 88.0) - cornerMaxSum) * 0.5;
-      nx += exNW; nz -= exNW;
-    } else if (nx > 25.2 && nz > 88.0 && (nx - 25.2) + (nz - 88.0) > cornerMaxSum) {
-      var exNE = ((nx - 25.2) + (nz - 88.0) - cornerMaxSum) * 0.5;
-      nx -= exNE; nz -= exNE;
-    }
-    // Chặn tuyệt đối đi xuyên hàng ghế & CĐV; chỉ khóa khe đầu gối khi đã thực sự đứng trên tầng ghế cao (y >= 3.82 — không tạo tường tàng hình ở hành lang 3.4m!)
-    if (st && st.pig && !st.pig.seated) {
-      var pendS = (st.pig.pendingSeatId >= 0 && st.stools) ? st.stools[st.pig.pendingSeatId] : null;
-      var nearTargetSeat = pendS && !pendS.occupied && Math.hypot(nx - pendS.x, nz - pendS.z) < 0.50;
-      if (!nearTargetSeat && y >= 3.82) {
-        if (nz >= 29.8 && nz <= 37.9 && nx >= -21.2 && nx <= 21.2 &&
-            Math.abs(Math.abs(nx) - 5.0) > 1.18 && Math.abs(Math.abs(nx) - 16.0) > 1.18) {
-          var sLegZs = [37.76, 35.56, 33.36, 31.16];
-          var bestSLeg = sLegZs[0], bestSD = Math.abs(nz - sLegZs[0]);
-          for (var sri = 1; sri < sLegZs.length; sri++) {
-            var sd = Math.abs(nz - sLegZs[sri]);
-            if (sd < bestSD) { bestSD = sd; bestSLeg = sLegZs[sri]; }
-          }
-          nz = Math.max(bestSLeg - 0.14, Math.min(bestSLeg + 0.14, nz));
-        } else if (nz >= 88.6 && nz <= 94.6 && nx >= -23.8 && nx <= 23.8 &&
-            Math.abs(nx + 16.0) > 1.18 && Math.abs(nx) > 1.18 && Math.abs(nx - 16.0) > 1.18) {
-          var nLegZs = [88.68, 90.28, 91.88, 93.48];
-          var bestNLeg = nLegZs[0], bestND = Math.abs(nz - nLegZs[0]);
-          for (var nri = 1; nri < nLegZs.length; nri++) {
-            var nd = Math.abs(nz - nLegZs[nri]);
-            if (nd < bestND) { bestND = nd; bestNLeg = nLegZs[nri]; }
-          }
-          nz = Math.max(bestNLeg - 0.14, Math.min(bestNLeg + 0.14, nz));
-        } else if (nx <= -25.8 && nx >= -31.8 && nz >= 41.2 && nz <= 86.8 &&
-            Math.abs(nz - 52.0) > 1.18 && Math.abs(nz - 67.0) > 1.18 && Math.abs(nz - 82.0) > 1.18) {
-          var wLegXs = [-25.88, -27.48, -29.08, -30.68];
-          var bestWLeg = wLegXs[0], bestWD = Math.abs(nx - wLegXs[0]);
-          for (var wri = 1; wri < wLegXs.length; wri++) {
-            var wd = Math.abs(nx - wLegXs[wri]);
-            if (wd < bestWD) { bestWD = wd; bestWLeg = wLegXs[wri]; }
-          }
-          nx = Math.max(bestWLeg - 0.14, Math.min(bestWLeg + 0.14, nx));
-        } else if (nx >= 25.8 && nx <= 31.8 && nz >= 41.2 && nz <= 86.8 &&
-            Math.abs(nz - 52.0) > 1.18 && Math.abs(nz - 67.0) > 1.18 && Math.abs(nz - 82.0) > 1.18) {
-          var eLegXs = [25.88, 27.48, 29.08, 30.68];
-          var bestELeg = eLegXs[0], bestED = Math.abs(nx - eLegXs[0]);
-          for (var eri = 1; eri < eLegXs.length; eri++) {
-            var ed2 = Math.abs(nx - eLegXs[eri]);
-            if (ed2 < bestED) { bestED = ed2; bestELeg = eLegXs[eri]; }
-          }
-          nx = Math.max(bestELeg - 0.14, Math.min(bestELeg + 0.14, nx));
-        }
-      }
-      // Khóa va chạm từng thân ghế Bucket & CĐV đang ngồi trên 4 Khán Đài (cấm đi xuyên ghế hay ngồi đè CĐV!)
-      var seatsCol = st.standSeats;
-      if (seatsCol && seatsCol.length) {
-        for (var sci = 0; sci < seatsCol.length; sci++) {
-          var sBox = seatsCol[sci];
-          if (Math.abs(nx - sBox.x) > 0.50 || Math.abs(nz - sBox.z) > 0.45) continue;
-          if (!sBox.occupied && pendS && sBox.id === pendS.id && nearTargetSeat) continue;
-          var hx = 0.40, hz = 0.34;
-          if (Math.abs(nx - sBox.x) < hx && Math.abs(nz - sBox.z) < hz) {
-            if (sBox.stand === 'south') nz = sBox.z + hz;
-            else if (sBox.stand === 'north') nz = sBox.z - hz;
-            else if (sBox.stand === 'west') nx = sBox.x + hx;
-            else nx = sBox.x - hx;
-          }
-        }
-      }
-    }
-    return { x: nx, z: nz };
-  }
-
-  // 2. Đường Piste Biên Sân & 2 Cabin Kỹ Thuật Kính Cong (Z >= 44.0) — Rào An Ninh Z = 49.5
-  if (nz >= 44.0) {
-    nx = Math.max(-19.4, Math.min(19.4, nx));
-    nz = Math.max(44.05, Math.min(49.05, nz));
-    var dugouts = [
-      { x1: -11.8, z1: 46.0, x2: -3.4, z2: 48.2 },
-      { x1:   3.4, z1: 46.0, x2: 11.8, z2: 48.2 }
-    ];
-    for (var di = 0; di < dugouts.length; di++) {
-      var db = dugouts[di];
-      if (nx > db.x1 - 0.34 && nx < db.x2 + 0.34 && nz > db.z1 - 0.34 && nz < db.z2 + 0.34) {
-        var dl = Math.abs(nx - (db.x1 - 0.34)), dr = Math.abs(nx - (db.x2 + 0.34));
-        var dt = Math.abs(nz - (db.z1 - 0.34)), dbot = Math.abs(nz - (db.z2 + 0.34));
-        var dmMin = Math.min(dl, dr, dt, dbot);
-        if (dmMin === dl) nx = db.x1 - 0.34;
-        else if (dmMin === dr) nx = db.x2 + 0.34;
-        else if (dmMin === dt) nz = db.z1 - 0.34;
-        else nz = db.z2 + 0.34;
-      }
-    }
-    return { x: nx, z: nz };
-  }
-
-  // 3. Đoạn 2 — Đường Hầm Cầu Thủ & 2 Nhánh Phòng Thay Đồ (Z ∈ [20.5, 44.0], thông suốt cửa Z ∈ [27.5, 32.5])
-  if (nz >= 20.5) {
-    if (nx < -2.05 && nz >= 24.0 && nz <= 35.5) {
-      // Chặn dãy 6 tủ đồ Tây (X < -12.95), 4 tủ đồ Bắc (Z > 33.95), bể sục Cryo & bàn sa bàn giữa phòng!
-      nx = Math.max(-12.95, Math.min(-2.05, nx));
-      nz = Math.max(24.4, Math.min(33.95, nz));
-      if (nx > -2.5 && (nz < 27.6 || nz > 32.4)) nx = -2.5;
-      if (nx > -9.6 && nx < -7.2 && nz > 28.9 && nz < 30.7) {
-        if (Math.abs(nx + 8.4) > Math.abs(nz - 29.8)) nx = nx < -8.4 ? -9.6 : -7.2;
-        else nz = nz < 29.8 ? 28.9 : 30.7;
-      }
-      if (nx > -12.85 && nx < -10.8 && nz > 24.2 && nz < 25.95) {
-        if (Math.abs(nx + 11.8) > Math.abs(nz - 25.0)) nx = nx < -11.8 ? -12.85 : -10.8;
-        else nz = 25.95;
-      }
-      return { x: nx, z: nz };
-    }
-    if (nx > 2.05 && nz >= 24.0 && nz <= 35.5) {
-      // Chặn dãy 6 tủ đồ Đông (X > 12.95), 4 tủ đồ Bắc (Z > 33.95), bể sục Cryo & bàn sa bàn!
-      nx = Math.max(2.05, Math.min(12.95, nx));
-      nz = Math.max(24.4, Math.min(33.95, nz));
-      if (nx < 2.5 && (nz < 27.6 || nz > 32.4)) nx = 2.5;
-      if (nx > 7.2 && nx < 9.6 && nz > 28.9 && nz < 30.7) {
-        if (Math.abs(nx - 8.4) > Math.abs(nz - 29.8)) nx = nx < 8.4 ? 7.2 : 9.6;
-        else nz = nz < 29.8 ? 28.9 : 30.7;
-      }
-      if (nx > 10.8 && nx < 12.85 && nz > 24.2 && nz < 25.95) {
-        if (Math.abs(nx - 11.8) > Math.abs(nz - 25.0)) nx = nx < 11.8 ? 10.8 : 12.85;
-        else nz = 25.95;
-      }
-      return { x: nx, z: nz };
-    }
-    nx = Math.max(-2.05, Math.min(2.05, nx));
-    nz = Math.max(20.5, Math.min(44.0, nz));
-    return { x: nx, z: nz };
-  }
-
-  // 4. Đoạn 1 — Đường Hầm Cổ Động Viên & Ngã Tư Vomitory (Z ∈ [0.0, 20.5], thông suốt 2 cửa Vomitory Z ∈ [14.7, 19.6])
-  if (nz > 20.0 && Math.abs(nx) > 2.05 && Math.abs(nx) <= 3.4) {
-    nx = nx < 0 ? -2.02 : 2.02;
-  }
-  if (nz >= 14.7 && nz <= 19.6) {
-    nx = Math.max(-6.05, Math.min(6.05, nx));
-    return { x: nx, z: nz };
-  }
-  if (nz >= 14.5 && (nx < -3.4 || nx > 3.4)) {
-    nx = nx < 0 ? Math.max(-6.05, Math.min(-3.45, nx)) : Math.max(3.45, Math.min(6.05, nx));
-    nz = Math.max(14.7, Math.min(23.8, nz));
-    return { x: nx, z: nz };
-  }
-  nx = Math.max(-2.95, Math.min(2.95, nx));
-  nz = Math.max(0.55, Math.min(20.5, nz));
-  if (nz < 1.25) {
-    var turnXs = [-2.35, -1.18, 1.18, 2.35];
-    for (var ti = 0; ti < turnXs.length; ti++) {
-      if (Math.abs(nx - turnXs[ti]) < 0.38) {
-        nx = nx < turnXs[ti] ? turnXs[ti] - 0.38 : turnXs[ti] + 0.38;
-      }
+  var rx = Math.max(HOI_AN_BOUNDS.minX, Math.min(HOI_AN_BOUNDS.maxX, x));
+  var rz = Math.max(HOI_AN_BOUNDS.minZ, Math.min(HOI_AN_BOUNDS.maxZ, z));
+  var colliders = getStadiumPhysicsData(st).colliders;
+  var r = 0.34;
+  for (var i = 0; i < colliders.length; i++) {
+    var c = colliders[i];
+    var nearX = Math.max(c.minX, Math.min(c.maxX, rx));
+    var nearZ = Math.max(c.minZ, Math.min(c.maxZ, rz));
+    var dx = rx - nearX;
+    var dz = rz - nearZ;
+    var d2 = dx * dx + dz * dz;
+    if (d2 < r * r) {
+      var d = Math.sqrt(d2) || 0.001;
+      rx = nearX + (dx / d) * r;
+      rz = nearZ + (dz / d) * r;
     }
   }
-  if (nz >= 5.3 && nz <= 10.2) {
-    if (nx < -1.85) nx = -1.85;
-    if (nx > 1.85) nx = 1.85;
-  }
-  return { x: nx, z: nz };
+  return { x: rx, z: rz, y: 0.0 };
 }
 
-/* ==================== 2. ĐIỀU HƯỚNG LIÊN HOÀN QUA CẦU THANG LỐI ĐI VÀNG 4 KHÁN ĐÀI 360° ==================== */
-function getStandNearestAisle(standId, coord) {
-  var list = standId === 'south' ? [-16, -5, 5, 16] : (standId === 'north' ? [-16, 0, 16] : [52, 67, 82]);
-  var best = list[0], bestD = Math.abs(coord - list[0]);
-  for (var i = 1; i < list.length; i++) {
-    var d = Math.abs(coord - list[i]);
-    if (d < bestD) { bestD = d; best = list[i]; }
+function planStadiumRealtimePath(st, tx, ty, tz, extraOpts) {
+  var clamped = clampStadiumWalkPos(st, tx, tz, 0);
+  st.sittingBenchId = null;
+  if (extraOpts && extraOpts.sitBenchId) {
+    st.sittingBenchId = extraOpts.sitBenchId;
   }
-  return best;
-}
-
-function getStandTierBandAt(x, z) {
-  if (z >= 29.4 && z <= 37.8 && x >= -21.5 && x <= 21.5) return 'south';
-  if (z >= 28.0 && z < 29.4 && (Math.abs(Math.abs(x) - 5.0) <= 1.2 || Math.abs(Math.abs(x) - 16.0) <= 1.2)) return 'south';
-  if (z >= 88.6 && z <= 94.8 && x >= -24.5 && x <= 24.5) return 'north';
-  if (z > 94.8 && z <= 96.0 && (Math.abs(x + 16.0) <= 1.2 || Math.abs(x) <= 1.2 || Math.abs(x - 16.0) <= 1.2)) return 'north';
-  if (x <= -25.8 && x >= -32.0 && z >= 40.0 && z <= 87.0) return 'west';
-  if (x < -32.0 && x >= -33.2 && (Math.abs(z - 52.0) <= 1.25 || Math.abs(z - 67.0) <= 1.25 || Math.abs(z - 82.0) <= 1.25)) return 'west';
-  if (x >= 25.8 && x <= 32.0 && z >= 40.0 && z <= 87.0) return 'east';
-  if (x > 32.0 && x <= 33.2 && (Math.abs(z - 52.0) <= 1.25 || Math.abs(z - 67.0) <= 1.25 || Math.abs(z - 82.0) <= 1.25)) return 'east';
-  return null;
-}
-
-function getStandRowLegLane(standId, val) {
-  var arr = standId === 'south'
-    ? [37.76, 35.56, 33.36, 31.16]
-    : (standId === 'north'
-      ? [88.68, 90.28, 91.88, 93.48]
-      : (standId === 'west'
-        ? [-25.88, -27.48, -29.08, -30.68]
-        : [25.88, 27.48, 29.08, 30.68]));
-  var best = arr[0], bestD = Math.abs(val - arr[0]);
-  for (var i = 1; i < arr.length; i++) {
-    var d = Math.abs(val - arr[i]);
-    if (d < bestD) { bestD = d; best = arr[i]; }
-  }
-  return best;
-}
-
-function snapStandFloorTarget(tx, tz) {
-  var band = getStandTierBandAt(tx, tz);
-  if (!band) return { x: tx, z: tz };
-  var bestV, bestD, i, d, arr;
-  if (band === 'south' && Math.abs(Math.abs(tx) - 5.0) > 0.88 && Math.abs(Math.abs(tx) - 16.0) > 0.88) {
-    arr = [37.76, 35.56, 33.36, 31.16];
-    bestV = arr[0]; bestD = Math.abs(tz - arr[0]);
-    for (i = 1; i < arr.length; i++) { d = Math.abs(tz - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
-    return { x: tx, z: bestV };
-  }
-  if (band === 'north' && Math.abs(tx + 16.0) > 0.88 && Math.abs(tx) > 0.88 && Math.abs(tx - 16.0) > 0.88) {
-    arr = [88.68, 90.28, 91.88, 93.48];
-    bestV = arr[0]; bestD = Math.abs(tz - arr[0]);
-    for (i = 1; i < arr.length; i++) { d = Math.abs(tz - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
-    return { x: tx, z: bestV };
-  }
-  if (band === 'west' && Math.abs(tz - 52.0) > 0.90 && Math.abs(tz - 67.0) > 0.90 && Math.abs(tz - 82.0) > 0.90) {
-    arr = [-25.88, -27.48, -29.08, -30.68];
-    bestV = arr[0]; bestD = Math.abs(tx - arr[0]);
-    for (i = 1; i < arr.length; i++) { d = Math.abs(tx - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
-    return { x: bestV, z: tz };
-  }
-  if (band === 'east' && Math.abs(tz - 52.0) > 0.90 && Math.abs(tz - 67.0) > 0.90 && Math.abs(tz - 82.0) > 0.90) {
-    arr = [25.88, 27.48, 29.08, 30.68];
-    bestV = arr[0]; bestD = Math.abs(tx - arr[0]);
-    for (i = 1; i < arr.length; i++) { d = Math.abs(tx - arr[i]); if (d < bestD) { bestD = d; bestV = arr[i]; } }
-    return { x: bestV, z: tz };
-  }
-  return { x: tx, z: tz };
-}
-
-function appendStandAisleRoute(wps, fromX, fromZ, toX, toZ, targetY) {
-  function pushWpClean(pt) {
-    if (wps.length > 0) {
-      var prev = wps[wps.length - 1];
-      if (Math.hypot(pt.x - prev.x, pt.z - prev.z) < 0.12 && Math.abs((pt.y || 0) - (prev.y || 0)) < 0.20) {
-        return;
-      }
-    }
-    wps.push(pt);
-  }
-  var fromBand = getStandTierBandAt(fromX, fromZ);
-  var toBand = getStandTierBandAt(toX, toZ);
-  var fromY = getStadiumTierY(fromX, fromZ);
-  var sameBandSameRow = fromBand && fromBand === toBand &&
-    Math.abs((fromBand === 'south' || fromBand === 'north') ? fromZ - toZ : fromX - toX) <= 0.55;
-
-  // Cùng hàng ghế trên cùng 1 khán đài -> đi thẳng dọc khe chân hàng ghế tới điểm đích (0% đi ngược xuống hành lang, 0% giật lùi!)
-  if (sameBandSameRow) {
-    if (fromBand === 'south' || fromBand === 'north') {
-      var legZSame = getStandRowLegLane(fromBand, (fromZ + toZ) * 0.5);
-      pushWpClean({ x: toX, y: targetY, z: legZSame });
-    } else {
-      var legXSame = getStandRowLegLane(fromBand, (fromX + toX) * 0.5);
-      pushWpClean({ x: legXSame, y: targetY, z: toZ });
-    }
-    pushWpClean({ x: toX, y: targetY, z: toZ });
-    return;
-  }
-
-  // Khác hàng ghế trên CÙNG 1 khán đài: nếu dùng chung 1 cầu thang HOẶC đang đứng trên cầu thang vàng / lệch <= 1 hàng, đi thẳng qua khe chân hàng đích (0% quay ngược xuống hành lang z=27.4!)
-  if (fromBand && fromBand === toBand) {
-    var exSameA = getStandNearestAisle(fromBand, (fromBand === 'south' || fromBand === 'north') ? fromX : fromZ);
-    var inSameA = getStandNearestAisle(toBand, (toBand === 'south' || toBand === 'north') ? toX : toZ);
-    var onAisleAlready = (fromBand === 'south' || fromBand === 'north')
-      ? (Math.abs(fromX - exSameA) < 0.95)
-      : (Math.abs(fromZ - exSameA) < 0.95);
-    var closeRow = (fromBand === 'south' || fromBand === 'north')
-      ? (Math.abs(fromZ - toZ) <= 2.35)
-      : (Math.abs(fromX - toX) <= 1.85);
-    if (exSameA === inSameA || onAisleAlready || closeRow) {
-      if (fromBand === 'south' || fromBand === 'north') {
-        var fLegZ = getStandRowLegLane(fromBand, fromZ);
-        var tLegZ = getStandRowLegLane(toBand, toZ);
-        var toOnSameAisle = Math.abs(toX - inSameA) <= 1.15;
-        var fromOnRamp = (fromBand === 'south' && fromZ < 29.7) || (fromBand === 'north' && fromZ > 94.5);
-        var toOnRamp = (toBand === 'south' && toZ < 29.7) || (toBand === 'north' && toZ > 94.5);
-        if (onAisleAlready && (toOnSameAisle || toOnRamp)) {
-          // Đang đứng trên/cửa dốc lối đi và chạm ngay trên/cạnh cùng lối đi -> đi thẳng trực tiếp (0% quay đầu!)
-          pushWpClean({ x: toX, y: targetY, z: toZ });
-          return;
-        }
-        if (!onAisleAlready && !fromOnRamp && Math.abs(fromZ - tLegZ) > 0.55) {
-          pushWpClean({ x: fromX,   y: fromY,   z: fLegZ });
-          pushWpClean({ x: exSameA, y: fromY,   z: fLegZ });
-        } else if (onAisleAlready && Math.abs(fromX - inSameA) > 0.35 && !toOnSameAisle) {
-          pushWpClean({ x: inSameA, y: targetY, z: fromZ });
-        }
-        if (!toOnRamp && (onAisleAlready || Math.abs(fromZ - tLegZ) > 0.55)) {
-          pushWpClean({ x: inSameA, y: targetY, z: tLegZ });
-        }
-        if (!toOnRamp && Math.abs(toX - inSameA) > 0.4) {
-          pushWpClean({ x: toX, y: targetY, z: tLegZ });
-        }
-      } else {
-        var fLegX = getStandRowLegLane(fromBand, fromX);
-        var tLegX = getStandRowLegLane(toBand, toX);
-        var toOnSameSideAisle = Math.abs(toZ - inSameA) <= 1.18;
-        var fromOnSideRamp = (fromBand === 'west' && fromX < -31.7) || (fromBand === 'east' && fromX > 31.7);
-        var toOnSideRamp = (toBand === 'west' && toX < -31.7) || (toBand === 'east' && toX > 31.7);
-        if (onAisleAlready && (toOnSameSideAisle || toOnSideRamp)) {
-          pushWpClean({ x: toX, y: targetY, z: toZ });
-          return;
-        }
-        if (!onAisleAlready && !fromOnSideRamp && Math.abs(fromX - tLegX) > 0.55) {
-          pushWpClean({ x: fLegX, y: fromY,   z: fromZ });
-          pushWpClean({ x: fLegX, y: fromY,   z: exSameA });
-        } else if (onAisleAlready && Math.abs(fromZ - inSameA) > 0.35 && !toOnSameSideAisle) {
-          pushWpClean({ x: fromX, y: targetY, z: inSameA });
-        }
-        if (!toOnSideRamp && (onAisleAlready || Math.abs(fromX - tLegX) > 0.55)) {
-          pushWpClean({ x: tLegX, y: targetY, z: inSameA });
-        }
-        if (!toOnSideRamp && Math.abs(toZ - inSameA) > 0.4) {
-          pushWpClean({ x: tLegX, y: targetY, z: toZ });
-        }
-      }
-      pushWpClean({ x: toX, y: targetY, z: toZ });
-      return;
-    }
-  }
-
-  // Nếu đang ngồi/đứng trên dãy ghế -> tiến ra khe đầu gối trước hàng ghế -> ra cầu thang lối đi vàng -> xuống hành lang vòng
-  if (fromBand) {
-    var exAisle = getStandNearestAisle(fromBand, (fromBand === 'south' || fromBand === 'north') ? fromX : fromZ);
-    if (fromBand === 'south') {
-      var legZS = getStandRowLegLane('south', fromZ);
-      if (fromZ >= 29.6 && Math.abs(fromX - exAisle) > 0.4) {
-        pushWpClean({ x: fromX,   y: fromY, z: legZS });
-        pushWpClean({ x: exAisle, y: fromY, z: legZS });
-      }
-      if (fromZ > 27.6) pushWpClean({ x: exAisle, y: 3.4, z: 27.4 });
-    } else if (fromBand === 'north') {
-      var legZN = getStandRowLegLane('north', fromZ);
-      if (fromZ <= 94.6 && Math.abs(fromX - exAisle) > 0.4) {
-        pushWpClean({ x: fromX,   y: fromY, z: legZN });
-        pushWpClean({ x: exAisle, y: fromY, z: legZN });
-      }
-      if (fromZ < 96.2) pushWpClean({ x: exAisle, y: 3.4, z: 96.4 });
-    } else if (fromBand === 'west') {
-      var legXW = getStandRowLegLane('west', fromX);
-      if (fromX >= -31.8 && Math.abs(fromZ - exAisle) > 0.4) {
-        pushWpClean({ x: legXW, y: fromY, z: fromZ });
-        pushWpClean({ x: legXW, y: fromY, z: exAisle });
-      }
-      if (fromX > -33.2) pushWpClean({ x: -33.4, y: 3.4, z: exAisle });
-    } else if (fromBand === 'east') {
-      var legXE = getStandRowLegLane('east', fromX);
-      if (fromX <= 31.8 && Math.abs(fromZ - exAisle) > 0.4) {
-        pushWpClean({ x: legXE, y: fromY, z: fromZ });
-        pushWpClean({ x: legXE, y: fromY, z: exAisle });
-      }
-      if (fromX < 33.2) pushWpClean({ x: 33.4, y: 3.4, z: exAisle });
-    }
-  }
-  // Lên cầu thang lối đi vàng gần nhất -> đi dọc khe trước đầu gối hàng đích -> lùi vào đúng điểm/ghế đích (KHÔNG chèn điểm sau lưng nếu Heo đã qua cửa dốc!)
-  if (toBand) {
-    var inAisle = getStandNearestAisle(toBand, (toBand === 'south' || toBand === 'north') ? toX : toZ);
-    if (toBand === 'south') {
-      var toLegZS = getStandRowLegLane('south', toZ);
-      if (fromZ < 27.55 || Math.abs(fromX - inAisle) > 1.25) pushWpClean({ x: inAisle, y: 3.4, z: 27.4 });
-      if (Math.abs(toX - inAisle) > 0.4) {
-        pushWpClean({ x: inAisle, y: targetY, z: toLegZS });
-        pushWpClean({ x: toX,     y: targetY, z: toLegZS });
-      }
-    } else if (toBand === 'north') {
-      var toLegZN = getStandRowLegLane('north', toZ);
-      if (fromZ > 96.25 || Math.abs(fromX - inAisle) > 1.25) pushWpClean({ x: inAisle, y: 3.4, z: 96.4 });
-      if (Math.abs(toX - inAisle) > 0.4) {
-        pushWpClean({ x: inAisle, y: targetY, z: toLegZN });
-        pushWpClean({ x: toX,     y: targetY, z: toLegZN });
-      }
-    } else if (toBand === 'west') {
-      var toLegXW = getStandRowLegLane('west', toX);
-      if (fromX < -33.25 || Math.abs(fromZ - inAisle) > 1.25) pushWpClean({ x: -33.4, y: 3.4, z: inAisle });
-      if (Math.abs(toZ - inAisle) > 0.4) {
-        pushWpClean({ x: toLegXW, y: targetY, z: inAisle });
-        pushWpClean({ x: toLegXW, y: targetY, z: toZ });
-      }
-    } else if (toBand === 'east') {
-      var toLegXE = getStandRowLegLane('east', toX);
-      if (fromX > 33.25 || Math.abs(fromZ - inAisle) > 1.25) pushWpClean({ x: 33.4, y: 3.4, z: inAisle });
-      if (Math.abs(toZ - inAisle) > 0.4) {
-        pushWpClean({ x: toLegXE, y: targetY, z: inAisle });
-        pushWpClean({ x: toLegXE, y: targetY, z: toZ });
-      }
-    }
-  }
-  pushWpClean({ x: toX, y: targetY, z: toZ });
-}
-
-function routeAroundStadiumObstacles(fromPt, toPt, floorY) {
-  if (typeof findGridFloorPath !== 'function') return [toPt];
-  var fy = typeof floorY === 'number' ? floorY : (toPt.y || 0);
-  // 1) Đường Piste (tránh 2 Cabin kỹ thuật kính)
-  if (fy >= 0.6 && fy <= 1.2 && fromPt.z >= 44.0 && toPt.z >= 44.0) {
-    return findGridFloorPath(
-      { minX: -19.2, maxX: 19.2, minZ: 44.1, maxZ: 49.0 },
-      [{ x1: -11.8, z1: 46.0, x2: -3.4, z2: 48.2 }, { x1: 3.4, z1: 46.0, x2: 11.8, z2: 48.2 }],
-      fromPt, toPt, 0.8, 0.34, 0.40
-    );
-  }
-  // 2) Sảnh Cúp Vàng VIP (tránh bệ Cúp & Bàn họp báo)
-  if (fy >= 2.2 && fromPt.x >= 7.0 && fromPt.z < 25.6 && toPt.x >= 7.0 && toPt.z < 25.6) {
-    return findGridFloorPath(
-      { minX: 7.45, maxX: 15.95, minZ: 14.1, maxZ: 25.5 },
-      [{ x1: 9.55, z1: 17.25, x2: 12.85, z2: 19.95 }],
-      fromPt, toPt, 3.4, 0.16, 0.38
-    );
-  }
-  // 3) Phòng Thay Đồ Đội Nhà & Đội Khách (tránh bàn sa bàn & bồn Cryo)
-  if (fy < 0.5 && fromPt.z >= 24.0 && fromPt.z <= 35.5 && toPt.z >= 24.0 && toPt.z <= 35.5) {
-    if (fromPt.x < -2.0 && toPt.x < -2.0) {
-      return findGridFloorPath(
-        { minX: -12.9, maxX: -2.1, minZ: 24.45, maxZ: 33.9 },
-        [{ x1: -9.6, z1: 28.9, x2: -7.2, z2: 30.7 }, { x1: -12.85, z1: 24.2, x2: -10.8, z2: 25.95 }],
-        fromPt, toPt, 0.0, 0.16, 0.38
-      );
-    }
-    if (fromPt.x > 2.0 && toPt.x > 2.0) {
-      return findGridFloorPath(
-        { minX: 2.1, maxX: 12.9, minZ: 24.45, maxZ: 33.9 },
-        [{ x1: 7.2, z1: 28.9, x2: 9.6, z2: 30.7 }, { x1: 10.8, z1: 24.2, x2: 12.85, z2: 25.95 }],
-        fromPt, toPt, 0.0, 0.16, 0.38
-      );
-    }
-  }
-  return [toPt];
-}
-
-function planStadiumRealtimePath(st, tx, targetFloorY, tz, extraOpts) {
-  var p = st.pig;
-  var eo = extraOpts || {};
-  var targetKind = eo.targetKind || 'floor';
-  if (targetKind !== 'tunnel_ramp' && targetFloorY >= 0.7 && targetFloorY <= 0.9 && tz < 44.0) tz = 45.2;
-  p.seated = false; p.seatChairId = -1; p.seatFwd = 0; p.seatLift = 0; p.eating = false; p.cheering = false;
-  p.pendingSeatId = typeof eo.seatChairId === 'number' ? eo.seatChairId : -1;
-  p.pendingAction = eo.pendingAction || null;
-  if (targetFloorY >= 2.2 && p.pendingSeatId < 0) {
-    var snpSt = snapStandFloorTarget(tx, tz);
-    tx = snpSt.x; tz = snpSt.z;
-  }
-  if (typeof projectTargetOutOfColliders === 'function' && targetKind !== 'seat') {
-    var physProj = getStadiumPhysicsData(st);
-    var projSt = projectTargetOutOfColliders(tx, tz, targetFloorY || 0, physProj.boxes, 0.03, p.pendingSeatId);
-    tx = projSt.x; tz = projSt.z;
-  }
-
-  // Xóa quán tính (vx, vz) cũ khi đổi hướng gắt hoặc tap cự ly ngắn -> triệt tiêu 100% văng cung xoay tròn (QĐ 314!)
-  var tdx = tx - p.x, tdz = tz - p.z, tLen = Math.hypot(tdx, tdz);
-  var vLen = Math.hypot(p.vx || 0, p.vz || 0);
-  if (vLen > 0.05 && tLen > 0.05) {
-    var dotHeading = ((p.vx * tdx) + (p.vz * tdz)) / (vLen * tLen);
-    if (dotHeading < 0.76 || tLen < 2.2) {
-      p.vx = 0; p.vz = 0;
-    }
-  }
-  p._stuckTimer = 0;
-
-  var curY = p.y || 0;
-  var onAnyStair = (Math.abs(Math.abs(p.x) - 5.0) <= 1.35 && p.z >= 17.8 && p.z <= 24.2 && curY > 0.12 && curY < 3.28);
-
-  if (targetKind === 'left_stair' || targetKind === 'right_stair' || targetKind === 'tunnel_ramp') {
-    var wps = [];
-    if (targetKind === 'left_stair' || targetKind === 'right_stair') {
-      var sx = targetKind === 'left_stair' ? -5.0 : 5.0;
-      if (onAnyStair && Math.abs(p.x - sx) < 1.5) {
-        // Đang đứng trên chính cầu thang này -> đi thẳng tới lui trực tiếp dọc bậc (0% vòng lên chiếu nghỉ 25.8!)
-        wps.push({ x: Math.max(sx - 0.52, Math.min(sx + 0.52, tx)), y: targetFloorY, z: tz });
-      } else if (curY >= 2.2) {
-        if (p.z < 25.6 && p.x >= 7.0) { wps.push({ x: 11.2, y: 3.4, z: 24.4 }); wps.push({ x: 11.2, y: 3.4, z: 26.4 }); }
-        wps.push({ x: sx, y: 3.4, z: 25.8 });
-        wps.push({ x: sx, y: 3.4, z: 24.0 });
-        if (!onAnyStair) {
-          wps.push({ x: sx, y: 0.0, z: 17.8 });
-          wps.push({ x: sx * 0.44, y: 0.0, z: 16.8 });
-        } else {
-          wps.push({ x: tx, y: targetFloorY, z: tz });
-        }
-      } else {
-        if (p.z >= 44.0) wps.push({ x: 0.0, y: 0.8, z: 43.6 });
-        if (p.x < -2.4 && p.z >= 24.0 && p.z <= 35.5) wps.push({ x: -1.6, y: 0.0, z: 30.0 });
-        if (p.x > 2.4 && p.z >= 24.0 && p.z <= 35.5) wps.push({ x: 1.6, y: 0.0, z: 30.0 });
-        if (p.z > 20.5 && !onAnyStair) wps.push({ x: 0.0, y: 0.0, z: 19.8 });
-        if (!onAnyStair) {
-          wps.push({ x: sx * 0.88, y: 0.0, z: 16.8 });
-          wps.push({ x: sx, y: 0.0, z: 17.8 });
-          wps.push({ x: sx, y: 3.4, z: 25.8 });
-        } else {
-          wps.push({ x: tx, y: targetFloorY, z: tz });
-        }
-      }
-    } else {
-      if (curY >= 2.2) {
-        var dxExit = p.x < 0 ? -5.0 : 5.0;
-        wps.push({ x: dxExit, y: 3.4, z: 25.8 });
-        wps.push({ x: dxExit, y: 3.4, z: 24.0 });
-        wps.push({ x: dxExit, y: 0.0, z: 17.8 });
-        wps.push({ x: dxExit * 0.44, y: 0.0, z: 16.8 });
-        wps.push({ x: 0.0, y: 0.0, z: 21.0 });
-      } else if (onAnyStair) {
-        var sxDn = p.x < 0 ? -5.0 : 5.0;
-        wps.push({ x: sxDn, y: 0.0, z: 17.8 });
-        wps.push({ x: sxDn * 0.44, y: 0.0, z: 16.8 });
-        wps.push({ x: 0.0, y: 0.0, z: 21.0 });
-      } else if (p.z < 20.5) {
-        wps.push({ x: 0.0, y: 0.0, z: 21.0 });
-      }
-      wps.push({ x: tx, y: targetFloorY, z: tz });
-    }
-    p.waypoints = wps;
-    p.targetX = wps[0].x; p.targetZ = wps[0].z;
-    p.walking = true;
-    return;
-  }
-
-  if (typeof planNavGraphRealtimePath === 'function') {
-    var curBand = curY >= 2.2 ? getStandTierBandAt(p.x, p.z) : null;
-    var dstBand = targetFloorY >= 2.2 ? getStandTierBandAt(tx, tz) : null;
-    if (curBand && dstBand && curBand === dstBand) {
-      var directStandWps = [];
-      var clSame = clampStadiumWalkPos(st, tx, tz, targetFloorY);
-      appendStandAisleRoute(directStandWps, p.x, p.z, clSame.x, clSame.z, targetFloorY);
-      p.waypoints = directStandWps;
-      p.targetX = directStandWps[0].x;
-      p.targetZ = directStandWps[0].z;
-      p.walking = true;
-      p._stuckTimer = 0;
-      return;
-    }
-
-    var navDestY = targetFloorY >= 2.2 ? 3.4 : targetFloorY;
-    var preWps = [];
-    var savedPx = p.x, savedPy = p.y, savedPz = p.z;
-    if (onAnyStair) {
-      var stX = p.x < 0 ? -5.0 : 5.0;
-      if (targetFloorY >= 2.2) {
-        preWps.push({ x: stX, y: 3.4, z: 24.0 });
-        preWps.push({ x: stX, y: 3.4, z: 25.8 });
-        p.x = stX; p.y = 3.4; p.z = 25.8;
-      } else {
-        preWps.push({ x: stX, y: 0.0, z: 17.8 });
-        preWps.push({ x: stX * 0.44, y: 0.0, z: 16.8 });
-        p.x = stX * 0.44; p.y = 0.0; p.z = 16.8;
-      }
-    } else if (curBand) {
-      var exitCoord = (curBand === 'south' || curBand === 'north') ? p.x : p.z;
-      var exA = getStandNearestAisle(curBand, exitCoord);
-      var exRowY = getStadiumTierY(p.x, p.z);
-      if (curBand === 'south') {
-        var lgS = getStandRowLegLane('south', p.z);
-        if (Math.abs(p.x - exA) > 0.4) { preWps.push({ x: p.x, y: exRowY, z: lgS }); preWps.push({ x: exA, y: exRowY, z: lgS }); }
-        preWps.push({ x: exA, y: 3.4, z: 27.4 });
-        p.x = exA; p.y = 3.4; p.z = 27.4;
-      } else if (curBand === 'north') {
-        var lgN = getStandRowLegLane('north', p.z);
-        if (Math.abs(p.x - exA) > 0.4) { preWps.push({ x: p.x, y: exRowY, z: lgN }); preWps.push({ x: exA, y: exRowY, z: lgN }); }
-        preWps.push({ x: exA, y: 3.4, z: 96.4 });
-        p.x = exA; p.y = 3.4; p.z = 96.4;
-      } else if (curBand === 'west') {
-        var lgW = getStandRowLegLane('west', p.x);
-        if (Math.abs(p.z - exA) > 0.4) { preWps.push({ x: lgW, y: exRowY, z: p.z }); preWps.push({ x: lgW, y: exRowY, z: exA }); }
-        preWps.push({ x: -33.4, y: 3.4, z: exA });
-        p.x = -33.4; p.y = 3.4; p.z = exA;
-      } else {
-        var lgE = getStandRowLegLane('east', p.x);
-        if (Math.abs(p.z - exA) > 0.4) { preWps.push({ x: lgE, y: exRowY, z: p.z }); preWps.push({ x: lgE, y: exRowY, z: exA }); }
-        preWps.push({ x: 33.4, y: 3.4, z: exA });
-        p.x = 33.4; p.y = 3.4; p.z = exA;
-      }
-    }
-    planNavGraphRealtimePath(STADIUM_NAV_GRAPH, st, tx, navDestY, tz, eo);
-    if (preWps.length > 0) {
-      p.x = savedPx; p.y = savedPy; p.z = savedPz;
-      p.waypoints = preWps.concat(p.waypoints || []);
-    }
-    // Chuẩn hóa chặng trên khán đài: chỉ gọi appendStandAisleRoute khi đích thực sự nằm trên dãy ghế khán đài (dstBand)
-    if (targetFloorY >= 2.2 && dstBand && p.waypoints && p.waypoints.length >= 1) {
-      var clampedEnd = clampStadiumWalkPos(st, tx, tz, targetFloorY);
-      var rawWps = p.waypoints.slice(0, p.waypoints.length - 1);
-      var entryPt = rawWps.length > 0 ? rawWps[rawWps.length - 1] : { x: p.x, z: p.z };
-      appendStandAisleRoute(rawWps, entryPt.x, entryPt.z, clampedEnd.x, clampedEnd.z, targetFloorY);
-      p.waypoints = rawWps;
-    } else if (p.waypoints && p.waypoints.length) {
-      var lastWp = p.waypoints[p.waypoints.length - 1];
-      lastWp.y = targetFloorY;
-      var cl2 = clampStadiumWalkPos(st, lastWp.x, lastWp.z, lastWp.y);
-      lastWp.x = cl2.x; lastWp.z = cl2.z;
-      var prevSt = p.waypoints.length >= 2 ? p.waypoints[p.waypoints.length - 2] : { x: p.x, y: p.y || 0, z: p.z };
-      var segSt = routeAroundStadiumObstacles(prevSt, lastWp, lastWp.y);
-      if (segSt && segSt.length > 1) {
-        p.waypoints = p.waypoints.slice(0, p.waypoints.length - 1).concat(segSt);
-      }
-    }
-    if (p.waypoints && p.waypoints.length > 0) {
-      while (p.waypoints.length > 1 && Math.hypot(p.waypoints[0].x - p.x, p.waypoints[0].z - p.z) < 0.18) {
-        p.waypoints.shift();
-      }
-      if (p.waypoints.length >= 2) {
-        var w0 = p.waypoints[0], w1 = p.waypoints[1];
-        var d0x = w0.x - p.x, d0z = w0.z - p.z, d1x = w1.x - w0.x, d1z = w1.z - w0.z;
-        var l0 = Math.hypot(d0x, d0z), l1 = Math.hypot(d1x, d1z);
-        if (l0 > 0.05 && l1 > 0.05 && ((d0x * d1x + d0z * d1z) / (l0 * l1)) < -0.25 && l0 < 1.8) {
-          var physCheck = getStadiumPhysicsData(st);
-          var blockedCut = (typeof isSegmentBlockedByBoxes === 'function')
-            ? isSegmentBlockedByBoxes(p.x, p.z, w1.x, w1.z, w1.y || 0, physCheck.boxes, 0.27, p.pendingSeatId)
-            : false;
-          if (!blockedCut) p.waypoints.shift();
-        }
-      }
-      p.targetX = p.waypoints[0].x;
-      p.targetZ = p.waypoints[0].z;
-    }
-    return;
-  }
-
-  var cl = clampStadiumWalkPos(st, tx, tz, targetFloorY);
-  p.waypoints = [{ x: cl.x, y: targetFloorY, z: cl.z }];
-  p.targetX = cl.x; p.targetZ = cl.z; p.walking = true;
-}
-
-function executeStadiumAction(st, actionId) {
-  if (!actionId) return;
-  if (actionId === 'wear_kit') {
-    st.pig.wearingVietnamKit = !st.pig.wearingVietnamKit;
-    st.pig.wearingKit = st.pig.wearingVietnamKit;
-    st.pig.outfit = st.pig.wearingVietnamKit ? 'vn_kit' : 'none';
-    st.toast = st.pig.wearingVietnamKit ? 'Đã khoác Áo Đấu ĐT Việt Nam #10! Lên Ghế Khán Đài cổ vũ thôi! 🇻🇳👕' : 'Đã cất áo đấu ĐT Việt Nam!';
-    st.toastUntil = st.t + 3.8;
-  } else if (actionId === 'inspect_away_tactics') {
-    st.toast = 'Phòng Thay Đồ Đội Khách (6 khoang tủ chuẩn FIFA): Đội hình 4-2-3-1 sẵn sàng! 📋';
-    st.toastUntil = st.t + 3.8;
-  } else if (actionId === 'cheer_wave' || actionId === 'shoot_goal') {
-    st.pig.cheering = true;
-    st.waveUntil = st.t + 5.0;
-    st.confettiUntil = st.t + 4.8;
-    if (actionId === 'shoot_goal') {
-      st.ball.x = 12.0; st.ball.y = 0.96; st.ball.z = 67.0;
-      st.ball.shooting = true; st.ball.shootT = 0;
-      st.vnScore = (st.vnScore || 2) + 1;
-      st.goalFlashUntil = st.t + 3.8;
-    }
-    st.toast = '🇻🇳 VIỆT NAM VÔ ĐỊCH! Hàng chục nghìn CĐV trên 4 mặt khán đài đang làm sóng người Mexican Wave! 🎉🔥';
-    st.toastUntil = st.t + 4.2;
-  } else if (actionId === 'lift_trophy') {
-    st.pig.liftedTrophy = true;
-    st.confettiUntil = st.t + 4.5;
-    st.toast = 'Đã nâng Cúp Vàng Danh Giá & Trống Đồng Đông Sơn! 🏆✨';
-    st.toastUntil = st.t + 4.0;
-  } else if (actionId === 'exit_stadium') {
-    if (!st.exiting) {
-      st.exiting = true;
-    }
-  }
+  st.targetX = clamped.x;
+  st.targetZ = clamped.z;
+  st.walkPath = [{ x: clamped.x, z: clamped.z }];
+  if (st.pig) st.pig.waypoints = [{ x: clamped.x, y: 0.0, z: clamped.z }];
+  st.walkIdx = 0;
+  st.walking = true;
 }
 
 function stepStadiumTps(st, dt) {
-  st.t += dt;
-  st._lastDt = dt;
-  var p = st.pig;
+  var safeDt = Math.min(0.05, Math.max(0.001, dt));
+  st._lastDt = safeDt;
+  st.t += safeDt;
 
-  function finishPendingSeat() {
-    if (p.pendingSeatId >= 0 && st.stools && st.stools[p.pendingSeatId]) {
-      var sl = st.stools[p.pendingSeatId];
-      p.x = sl.x; p.z = sl.z; p.y = sl.y;
-      p.yaw = Math.atan2(sl.lookX - sl.x, sl.lookZ - sl.z);
-      p.seated = true; p.seatChairId = sl.id;
-      p.seatFwd = 0.14; p.seatLift = 0.02;
-      p.pendingSeatId = -1;
-      st.toast = 'Đã ngồi đúng ghế Khán Đài! Chạm lối đi hoặc ghế khác để di chuyển tiếp 📣⚽';
-      st.toastUntil = st.t + 4.2;
-      return true;
-    }
-    return false;
+  for (var i = 0; i < st.npcs.length; i++) {
+    var n = st.npcs[i];
+    n.x = n.baseX + Math.sin(st.t * 0.55 + n.phase) * n.patrolR;
+    n.z = n.baseZ + Math.cos(st.t * 0.45 + n.phase) * (n.patrolR * 0.5);
   }
 
-  // 1. Chuyển động chú Heo dọc Đường Hầm 44m, Phòng Thay Đồ, Cầu Thang Vomitory & 4 Khán Đài 360°
-  if (!p.seated && p.walking) {
-    var curWp = (p.waypoints && p.waypoints.length > 0) ? p.waypoints[0] : { x: p.targetX, z: p.targetZ };
-    var dx = curWp.x - p.x, dz = curWp.z - p.z;
-    var dist = Math.hypot(dx, dz);
-    if (dist < 0.16) {
-      p.x = curWp.x; p.z = curWp.z;
-      if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
-      if (p.waypoints && p.waypoints.length > 0) {
-        p.targetX = p.waypoints[0].x;
-        p.targetZ = p.waypoints[0].z;
-      } else {
-        p.walking = false;
-        p.vx = 0; p.vz = 0;
-        if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; p._dbg.maxPenetration = 0; p._dbg.lastNormal = null; }
-        finishPendingSeat();
-        if (p.pendingAction) {
-          executeStadiumAction(st, p.pendingAction);
-          p.pendingAction = null;
-        }
-      }
+  var dx = (st.targetX || st.pigX) - st.pigX;
+  var dz = (st.targetZ || st.pigZ) - st.pigZ;
+  var dist = Math.hypot(dx, dz);
+  var vx = 0, vz = 0;
+  if (dist > 0.08) {
+    var speed = 3.6;
+    var stepDist = Math.min(dist, speed * safeDt);
+    vx = (dx / dist) * (stepDist / safeDt);
+    vz = (dz / dist) * (stepDist / safeDt);
+    if (typeof slidePigStep === 'function') {
+      slidePigStep(st, (dx / dist) * stepDist, (dz / dist) * stepDist, function(nx, nz) {
+        var c = clampStadiumWalkPos(st, nx, nz, 0);
+        return { x: c.x, z: c.z };
+      });
     } else {
-      var onStairOrRamp = (Math.abs(Math.abs(p.x) - 5.0) <= 1.35 && p.z >= 17.5 && p.z <= 25.8) ||
-                          (Math.abs(p.x) <= 2.4 && p.z >= 37.0 && p.z <= 44.0);
-      var speedSt = onStairOrRamp ? 3.4 : 4.2;
-      if (typeof slidePigStep === 'function') {
-        var physSt = getStadiumPhysicsData(st);
-        var stpSt = slidePigStep(p, curWp.x, curWp.z, speedSt, dt, function(cx, cz) {
-          return clampStadiumWalkPos(st, cx, cz, p.y);
-        }, physSt.boxes, physSt.hash);
-        p.x = stpSt.x; p.z = stpSt.z;
-        if (stpSt.stuck) {
-          if (p.waypoints && p.waypoints.length > 0) p.waypoints.shift();
-          if (!p.waypoints || p.waypoints.length === 0) {
-            p.walking = false;
-            p.vx = 0; p.vz = 0;
-            if (p._dbg) { p._dbg.vx = 0; p._dbg.vz = 0; }
-            var slStuck = (p.pendingSeatId >= 0 && st.stools) ? st.stools[p.pendingSeatId] : null;
-            if (slStuck && Math.hypot(p.x - slStuck.x, p.z - slStuck.z) < 0.95) {
-              finishPendingSeat();
-            }
-            p.pendingAction = null;
-          }
-          p._stuckTimer = 0;
-        }
-      } else {
-        var spd = Math.min(dist, speedSt * dt);
-        var cl = clampStadiumWalkPos(st, p.x + (dx / dist) * spd, p.z + (dz / dist) * spd, p.y);
-        p.x = cl.x; p.z = cl.z;
-        var tyaw = Math.atan2(dx, dz);
-        p.yaw = (typeof tpsLerpAngle === 'function') ? tpsLerpAngle(p.yaw || 0, tyaw, Math.min(1, dt * 12)) : tyaw;
-      }
+      var nextPos = clampStadiumWalkPos(st, st.pigX + (dx / dist) * stepDist, st.pigZ + (dz / dist) * stepDist, 0);
+      st.pigX = nextPos.x;
+      st.pigZ = nextPos.z;
     }
-  }
-
-  if (!p.seated) {
-    var targetSurfY = getStadiumSurfaceY(p.x, p.z, p.y);
-    if ((p.y || 0) >= 2.2 && targetSurfY >= 2.2 && Math.abs(targetSurfY - p.y) > 0.02) {
-      if (targetSurfY > p.y) {
-        // Leo bậc lên cao -> nâng nhanh & không trễ quá 0.08m dưới mặt bậc để 0% chìm vào bê tông!
-        p.y = Math.max(targetSurfY - 0.08, p.y + (targetSurfY - p.y) * Math.min(1, dt * 26.0));
-      } else {
-        p.y += (targetSurfY - p.y) * Math.min(1, dt * 9.5);
-      }
-    } else {
-      p.y = targetSurfY;
-    }
-  }
-  st.zone = getStadiumZoneAt(p.x, p.y, p.z);
-  p.wearingKit = !!p.wearingVietnamKit;
-  p.outfit = p.wearingVietnamKit ? 'vn_kit' : 'none';
-
-  // 2. Trận Đấu 11v11 Sôi Động Dưới Sân + 3 Trọng Tài + Bóng Chuyền 60fps
-  var activeCarrier = null;
-  for (var ni = 0; ni < st.npcs.length; ni++) {
-    var pl = st.npcs[ni];
-    if (typeof pl.vx === 'number' && typeof pl.vz === 'number') {
-      pl.x += pl.vx * dt;
-      pl.z += pl.vz * dt;
-      if (pl.x < pl.minX) { pl.x = pl.minX; pl.vx = Math.abs(pl.vx); }
-      if (pl.x > pl.maxX) { pl.x = pl.maxX; pl.vx = -Math.abs(pl.vx); }
-      if (pl.z < pl.minZ) { pl.z = pl.minZ; pl.vz = Math.abs(pl.vz); }
-      if (pl.z > pl.maxZ) { pl.z = pl.maxZ; pl.vz = -Math.abs(pl.vz); }
-      pl.yaw = (pl.role === 'gk')
-        ? (pl.x < 0 ? Math.PI * 0.5 : -Math.PI * 0.5)
-        : Math.atan2(pl.vx, pl.vz);
-      if (!activeCarrier && (pl.role === 'vn_captain' || pl.role === 'vn_player')) activeCarrier = pl;
-    }
-  }
-  var b = st.ball;
-  if (b.shooting) {
-    b.shootT += dt * 1.5;
-    b.x += (20.8 - b.x) * Math.min(1, dt * 5.2);
-    b.z += (67.0 - b.z) * Math.min(1, dt * 5.2);
-    b.y = 0.94 + Math.sin(Math.min(1, b.shootT) * Math.PI) * 1.65;
-    if (b.shootT >= 1.0) {
-      b.shooting = false; b.shootT = 0;
-      b.x = 0.0; b.y = 0.94; b.z = 67.0;
-    }
+    st.pigFace = Math.atan2(dx, dz);
+    st.walking = true;
   } else {
-    var passPool = [5, 7, 9, 10, 16, 19, 21];
-    var cIdx = passPool[Math.floor(st.t * 0.65) % passPool.length];
-    var carrier = st.npcs[cIdx] || activeCarrier;
-    if (carrier) {
-      b.x += (carrier.x - b.x) * Math.min(1, dt * 3.8);
-      b.z += (carrier.z - b.z) * Math.min(1, dt * 3.8);
-      b.y = 0.94 + Math.abs(Math.sin(st.t * 9)) * 0.16;
-    }
+    st.walking = false;
   }
 
-  if (st.exiting) st.exitFade = Math.min(1, st.exitFade + dt * 4.2);
-
-  for (var ri = st.ripples.length - 1; ri >= 0; ri--) {
-    st.ripples[ri].t += dt;
-    if (st.ripples[ri].t > 0.75) st.ripples.splice(ri, 1);
+  st.pigY = 0.0;
+  if (st.pig) {
+    st.pig.x = st.pigX;
+    st.pig.y = 0.0;
+    st.pig.z = st.pigZ;
+    st.pig.face = st.pigFace;
+    st.pig.vx = vx;
+    st.pig.vz = vz;
   }
+  if (typeof stepPigPhysics === 'function') stepPigPhysics(st, safeDt);
+
+  st.lastStepDiag = {
+    velX: vx,
+    velZ: vz,
+    penetration: 0,
+    normalX: 0,
+    normalZ: 0,
+    substeps: 1
+  };
 }
 
-/* ==================== 3. RAYCAST CHỌN ĐIỂM 3D CHUẨN SENIOR DESIGN ==================== */
-function raySphereStadium(ox, oy, oz, dx, dy, dz, cx, cy, cz, rad) {
-  var ocx = cx - ox, ocy = cy - oy, ocz = cz - oz;
-  var proj = ocx * dx + ocy * dy + ocz * dz;
-  if (proj < 0.2 || proj > 95) return -1;
-  var d2 = (ocx * ocx + ocy * ocy + ocz * ocz) - proj * proj;
-  return d2 <= rad * rad ? proj : -1;
-}
-
-function isStadiumUpperFloorAt(x, z) {
-  if (z >= 13.5 && z < 25.6 && x >= 7.0 && x <= 16.5) return true;
-  if (z >= 23.8 && z < 25.6 && ((x >= -6.4 && x <= -3.6) || (x >= 3.6 && x <= 6.4))) return true;
-  if (x >= -35.5 && x <= 35.5 && z >= 25.6 && z <= 98.8) {
-    if (x > -25.2 && x < 25.2 && z > 39.2 && z < 88.0) return false;
-    return true;
+function computeStadiumWebglCamera(st) {
+  if (typeof computeWebglTpsCamera === 'function') {
+    return computeWebglTpsCamera(st);
   }
-  return false;
+  var lookX = st.pigX;
+  var lookY = st.pigY + 0.85;
+  var lookZ = st.pigZ;
+
+  var dist = st.camDist || 7.4;
+  var pitch = Math.max(0.14, Math.min(0.95, st.camPitch || 0.34));
+  var yaw = st.camYaw || 0;
+
+  var cp = Math.cos(pitch), sp = Math.sin(pitch);
+  var sy = Math.sin(yaw), cy = Math.cos(yaw);
+
+  var posX = lookX - sy * cp * dist;
+  var posY = lookY + sp * dist;
+  var posZ = lookZ - cy * cp * dist;
+
+  var fx = lookX - posX, fy = lookY - posY, fz = lookZ - posZ;
+  var fl = Math.hypot(fx, fy, fz) || 1;
+  var Fx = fx / fl, Fy = fy / fl, Fz = fz / fl;
+
+  var rx0 = -Fz, rz0 = Fx;
+  var rl = Math.hypot(rx0, rz0) || 1;
+  var Rx = rx0 / rl, Rz = rz0 / rl;
+
+  var Ux = -Fy * Rz;
+  var Uy = Fx * Rz - Fz * Rx;
+  var Uz = Fy * Rx;
+
+  return {
+    pos: { x: posX, y: posY, z: posZ },
+    look: { x: lookX, y: lookY, z: lookZ },
+    lookX: lookX,
+    lookY: lookY,
+    lookZ: lookZ,
+    F: { x: Fx, y: Fy, z: Fz },
+    R: { x: Rx, y: 0, z: Rz },
+    U: { x: Ux, y: Uy, z: Uz },
+    fov: 58,
+    slabs: []
+  };
 }
 
 function pickStadiumTarget3D(cam, st, sx, sy) {
-  var nx = (sx - cam.vw * 0.5) / (cam.focal || 400);
-  var ny = (cam.vh * 0.5 - sy) / (cam.focal || 400);
-  var dx = cam.F.x + cam.R.x * nx + cam.U.x * ny;
-  var dy = cam.F.y + cam.R.y * nx + cam.U.y * ny;
-  var dz = cam.F.z + cam.R.z * nx + cam.U.z * ny;
-  var dl = Math.hypot(dx, dy, dz) || 1;
-  dx /= dl; dy /= dl; dz /= dl;
-  var ox = cam.pos.x, oy = cam.pos.y, oz = cam.pos.z;
-
-  // 0. Chạm trực tiếp bất kỳ Ghế trống nào trên cả 4 Khán Đài (Nam, Tây, Bắc, Đông) bằng capsule 2 cầu (nệm + tựa lưng)!
-  var bestSeat = null, bestSeatT = 999;
-  if (((st.pig.y || 0) >= 1.8 || (st.pig.z || 0) >= 41.0) && st.stools && st.stools.length) {
-    for (var si = 0; si < st.stools.length; si++) {
-      var sl = st.stools[si];
-      var sYaw = Math.atan2((sl.lookX || 0) - sl.x, (sl.lookZ || 67) - sl.z);
-      var fx = Math.sin(sYaw) * 0.14, fz = Math.cos(sYaw) * 0.14;
-      var ts1 = raySphereStadium(ox, oy, oz, dx, dy, dz, sl.x + fx, sl.y + 0.36, sl.z + fz, 0.50);
-      var ts2 = raySphereStadium(ox, oy, oz, dx, dy, dz, sl.x, sl.y + 0.68, sl.z, 0.50);
-      var ts = (ts1 > 0 && ts2 > 0) ? Math.min(ts1, ts2) : (ts1 > 0 ? ts1 : ts2);
-      if (ts > 0 && ts < bestSeatT) {
-        bestSeatT = ts;
-        bestSeat = { kind: 'seat', seatChairId: sl.id, x: sl.x, y: sl.y, z: sl.z, t: ts };
-      }
-    }
-  }
-
-  // 1. Raycast trực tiếp lên 2 Cầu Thang Vomitory (kẹp gọn lòng an toàn ±[4.48, 5.52]) & Dốc Đường Hầm
-  var bestRamp = null;
-  if (typeof rayRampQuad === 'function') {
-    var leftStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
-      axis: 'z', minX: -6.2, maxX: -3.8, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
-    });
-    if (leftStHit) {
-      bestRamp = {
-        kind: 'left_stair', t: leftStHit.t,
-        x: Math.max(-5.52, Math.min(-4.48, leftStHit.x)),
-        y: leftStHit.y, z: Math.max(18.1, Math.min(23.75, leftStHit.z))
-      };
-    }
-
-    var rightStHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
-      axis: 'z', minX: 3.8, maxX: 6.2, zStart: 18.0, zEnd: 23.8, yStart: 0.0, yEnd: 3.4
-    });
-    if (rightStHit && (!bestRamp || rightStHit.t < bestRamp.t)) {
-      bestRamp = {
-        kind: 'right_stair', t: rightStHit.t,
-        x: Math.max(4.48, Math.min(5.52, rightStHit.x)),
-        y: rightStHit.y, z: Math.max(18.1, Math.min(23.75, rightStHit.z))
-      };
-    }
-
-    var tunnelHit = rayRampQuad(ox, oy, oz, dx, dy, dz, {
-      axis: 'z', minX: -2.4, maxX: 2.4, zStart: 37.0, zEnd: 44.0, yStart: 0.0, yEnd: 0.8
-    });
-    if (tunnelHit && (!bestRamp || tunnelHit.t < bestRamp.t)) {
-      bestRamp = { kind: 'tunnel_ramp', t: tunnelHit.t, x: tunnelHit.x, y: tunnelHit.y, z: tunnelHit.z };
-    }
-    // Raycast trực tiếp lên các dốc wedge lên 4 Khán Đài (khi đang ở tầng khán đài Y >= 2.0) -> chạm mặt dốc chuẩn mm (QĐ 314!)
-    if ((st.pig.y || 0) >= 2.0) {
-      var sRamps = [-16.0, -5.0, 5.0, 16.0];
-      for (var sriR = 0; sriR < sRamps.length; sriR++) {
-        var srX = sRamps[sriR];
-        var srHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'z', minX: srX - 1.05, maxX: srX + 1.05, zStart: 28.2, zEnd: 29.6, yStart: 3.40, yEnd: 4.96 });
-        if (srHit && (!bestRamp || srHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: srHit.t, x: srHit.x, y: srHit.y, z: srHit.z };
-      }
-      var nRamps = [-16.0, 0.0, 16.0];
-      for (var nriR = 0; nriR < nRamps.length; nriR++) {
-        var nrX = nRamps[nriR];
-        var nrHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'z', minX: nrX - 1.10, maxX: nrX + 1.10, zStart: 95.9, zEnd: 94.6, yStart: 3.40, yEnd: 4.96 });
-        if (nrHit && (!bestRamp || nrHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: nrHit.t, x: nrHit.x, y: nrHit.y, z: nrHit.z };
-      }
-      var sideRamps = [52.0, 67.0, 82.0];
-      for (var wriR = 0; wriR < sideRamps.length; wriR++) {
-        var szR = sideRamps[wriR];
-        var wrHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'x', minZ: szR - 1.15, maxZ: szR + 1.15, xStart: -33.0, xEnd: -31.8, yStart: 3.40, yEnd: 4.96 });
-        if (wrHit && (!bestRamp || wrHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: wrHit.t, x: wrHit.x, y: wrHit.y, z: wrHit.z };
-        var erHit = rayRampQuad(ox, oy, oz, dx, dy, dz, { axis: 'x', minZ: szR - 1.15, maxZ: szR + 1.15, xStart: 33.0, xEnd: 31.8, yStart: 3.40, yEnd: 4.96 });
-        if (erHit && (!bestRamp || erHit.t < bestRamp.t)) bestRamp = { kind: 'floor', t: erHit.t, x: erHit.x, y: erHit.y, z: erHit.z };
-      }
-    }
-  }
-
-  // 2. Chạm các cao độ sàn & 4 bậc ghế của cả 4 Khán Đài (Ưu tiên đúng tầng hiện tại)
-  var floorHit = null, floorT = 999;
-  if (dy < -0.02) {
-    function tryFloor0() {
-      var tFloor0 = (0.0 - oy) / dy;
-      if (tFloor0 > 0.2 && tFloor0 < 48) {
-        var fx0 = ox + dx * tFloor0, fz0 = oz + dz * tFloor0;
-        var inConc  = (fx0 >= -3.4 && fx0 <= 3.4 && fz0 >= 0.0 && fz0 <= 20.5);
-        var inVomF  = (fz0 >= 14.5 && fz0 <= 18.2 && Math.abs(fx0) >= 3.4 && Math.abs(fx0) <= 6.4);
-        var allowUnderSlab = !((st.pig.y || 0) >= 1.2 && oy >= 2.8);
-        var inPTun  = allowUnderSlab && (fx0 >= -2.4 && fx0 <= 2.4 && fz0 >= 20.5 && fz0 <= 37.0);
-        var inHomeL = allowUnderSlab && (fx0 >= -14.5 && fx0 < -2.4 && fz0 >= 24.0 && fz0 <= 35.5);
-        var inAwayL = allowUnderSlab && (fx0 > 2.4 && fx0 <= 14.5 && fz0 >= 24.0 && fz0 <= 35.5);
-        if (inConc || inVomF || inPTun || inHomeL || inAwayL) {
-          return { t: tFloor0, hit: { kind: 'floor', x: fx0, y: 0.0, z: fz0 } };
-        }
-      }
-      return null;
-    }
-    function tryPitchside() {
-      var tPitchside = (0.8 - oy) / dy;
-      if (tPitchside > 0.2 && tPitchside < 58) {
-        var px2 = ox + dx * tPitchside, pz2 = oz + dz * tPitchside;
-        if (px2 >= -20.0 && px2 <= 20.0 && pz2 >= 44.0 && pz2 <= 49.5) {
-          return { t: tPitchside, hit: { kind: 'floor', x: px2, y: 0.8, z: pz2 } };
-        }
-        if ((st.pig.y || 0) < 2.2 && px2 >= -22.0 && px2 <= 22.0 && pz2 > 49.5 && pz2 <= 82.0) {
-          return { t: tPitchside, hit: { kind: 'floor', x: Math.max(-18.5, Math.min(18.5, px2)), y: 0.8, z: 48.9 } };
-        }
-      }
-      return null;
-    }
-    function tryStands() {
-      var tierLevels = [4.96, 4.44, 3.92, 3.40];
-      var bestTier = null;
-      for (var ti = 0; ti < tierLevels.length; ti++) {
-        var ty = tierLevels[ti];
-        if (oy <= ty + 0.05) continue;
-        var tStand = (ty - oy) / dy;
-        if (tStand > 0.2 && tStand < 92) {
-          var sx2 = ox + dx * tStand, sz2 = oz + dz * tStand;
-          if (!isStadiumUpperFloorAt(sx2, sz2)) continue;
-          var surfY = getStadiumTierY(sx2, sz2);
-          if (Math.abs(surfY - ty) < 0.28) {
-            if (!bestTier || tStand < bestTier.t) {
-              bestTier = { t: tStand, hit: { kind: 'floor', x: sx2, y: surfY, z: sz2 } };
-            }
-          }
-        }
-      }
-      return bestTier;
-    }
-    var pigYNow = st.pig.y || 0;
-    var picked = null;
-    if (pigYNow >= 0.15 && pigYNow <= 3.25) {
-      // Đang leo/xuống cầu thang -> chọn mặt sàn gần camera nhất (đi lên hoặc đi xuống đều mượt!)
-      var cands = [tryFloor0(), tryPitchside(), tryStands()];
-      for (var ci2 = 0; ci2 < cands.length; ci2++) {
-        if (cands[ci2] && (!picked || cands[ci2].t < picked.t)) picked = cands[ci2];
-      }
-    } else {
-      picked = (pigYNow < 1.8)
-        ? (tryFloor0() || tryPitchside() || tryStands())
-        : (tryStands() || tryPitchside() || tryFloor0());
-    }
-    if (picked) {
-      floorT = picked.t;
-      floorHit = picked.hit;
-    }
-  }
-
-  // 3. Chạm Bất Kỳ Bức Tường Hầm / Phòng Thay Đồ / Hành Lang 4 Khán Đài (Khớp 1:1 cửa Sảnh VIP Z=25.5 & 2 cửa Vomitory X=±5.0)
-  var stadiumWalls = ((st.pig.y || 0) >= 1.8)
-    ? [
-        // Tường bao sau Khán Đài Nam Z=25.5 (chừa 2 cửa Vomitory ±[3.8,6.2] & cửa Sảnh VIP [8.4,14.0])
-        { axis: 'z', pos: 25.5, minSpan: -35.2, maxSpan: -6.2,  minY: 3.4, maxY: 13.8, floorY: 3.4, inwardSign: 1, minClamp: -34.2, maxClamp: -6.8 },
-        { axis: 'z', pos: 25.5, minSpan: -3.8,  maxSpan:  3.8,  minY: 3.4, maxY: 13.8, floorY: 3.4, inwardSign: 1, minClamp: -3.2,  maxClamp:  3.2 },
-        { axis: 'z', pos: 25.5, minSpan:  6.2,  maxSpan:  8.4,  minY: 3.4, maxY: 13.8, floorY: 3.4, inwardSign: 1, minClamp:  6.4,  maxClamp:  8.2 },
-        { axis: 'z', pos: 25.5, minSpan:  14.0, maxSpan:  35.2, minY: 3.4, maxY: 13.8, floorY: 3.4, inwardSign: 1, minClamp:  14.2, maxClamp:  34.2 },
-        { axis: 'x', pos: -35.2, minSpan: 25.5, maxSpan: 98.4, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: 1,  minClamp: 26.2, maxClamp: 97.6 },
-        { axis: 'x', pos:  35.2, minSpan: 25.5, maxSpan: 98.4, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: -1, minClamp: 26.2, maxClamp: 97.6 },
-        { axis: 'z', pos:  98.4, minSpan: -35.2, maxSpan: 35.2, minY: 3.4, maxY: 16.5, floorY: 3.4, inwardSign: -1, minClamp: -34.4, maxClamp: 34.4 },
-        { axis: 'z', pos: 13.5, minSpan: 7.0, maxSpan: 16.5, minY: 3.4, maxY: 7.0, floorY: 3.4, inwardSign: 1, minClamp: 7.5, maxClamp: 16.0 },
-        { axis: 'x', pos: 7.0,  minSpan: 13.5, maxSpan: 25.5, minY: 3.4, maxY: 7.0, floorY: 3.4, inwardSign: 1, minClamp: 14.0, maxClamp: 25.2 },
-        { axis: 'x', pos: 16.5, minSpan: 13.5, maxSpan: 25.5, minY: 3.4, maxY: 7.0, floorY: 3.4, inwardSign: -1, minClamp: 14.0, maxClamp: 25.2 }
-      ]
-    : [
-        // Đường Hầm CĐV X = ±3.4 CHỈ CHẶN ĐOẠN TƯỜNG ĐẶC (chừa cửa vòm Vomitory Z ∈ [14.4, 19.9] để chạm cầu thang ăn 100%!)
-        { axis: 'x', pos: -3.4, minSpan: 0.0,  maxSpan: 14.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 0.6, maxClamp: 14.0 },
-        { axis: 'x', pos: -3.4, minSpan: 19.9, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 19.9, maxClamp: 20.2 },
-        { axis: 'x', pos:  3.4, minSpan: 0.0,  maxSpan: 14.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 0.6, maxClamp: 14.0 },
-        { axis: 'x', pos:  3.4, minSpan: 19.9, maxSpan: 20.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 19.9, maxClamp: 20.2 },
-        { axis: 'z', pos: 0.0, minSpan: -3.4, maxSpan: 3.4, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: -2.8, maxClamp: 2.8 },
-        { axis: 'x', pos: -14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: 1, minClamp: 24.6, maxClamp: 34.8 },
-        { axis: 'x', pos: 14.5, minSpan: 24.0, maxSpan: 35.5, minY: 0.0, maxY: 3.3, floorY: 0.0, inwardSign: -1, minClamp: 24.6, maxClamp: 34.8 },
-        { axis: 'x', pos: -20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 6.5, floorY: 0.8, inwardSign: 1, minClamp: 44.4, maxClamp: 49.0 },
-        { axis: 'x', pos: 20.0, minSpan: 44.0, maxSpan: 49.5, minY: 0.8, maxY: 6.5, floorY: 0.8, inwardSign: -1, minClamp: 44.4, maxClamp: 49.0 }
-      ];
-  var wallHit = (typeof pickWallWalkTarget3D === 'function')
-    ? pickWallWalkTarget3D(ox, oy, oz, dx, dy, dz, stadiumWalls, (st.pig.y || 0) >= 1.8 ? 3.4 : 0.0, 0.55, 84)
-    : null;
-
-  var best = floorHit, bestT = floorT;
-  if (bestRamp && bestRamp.t < bestT) {
-    bestT = bestRamp.t;
-    best = { kind: bestRamp.kind, x: bestRamp.x, y: bestRamp.y, z: bestRamp.z };
-  }
-  if (bestSeat && bestSeat.t < bestT + 0.85) {
-    bestT = bestSeat.t;
-    best = { kind: 'seat', seatChairId: bestSeat.seatChairId, x: bestSeat.x, y: bestSeat.y, z: bestSeat.z };
-  }
-  if (wallHit && ((!best || best.kind !== 'seat') ? wallHit.t < bestT : wallHit.t + 0.35 < bestT)) {
-    best = { kind: 'wall', x: wallHit.x, y: wallHit.y, z: wallHit.z };
-  }
-  // Bấm vào thành kính 2 bên giếng thang Vomitory khi đang ở trên cầu thang -> dẫn bước mượt dọc cầu thang
-  if (!best && (st.pig.y || 0) >= 0.12 && (st.pig.y || 0) <= 3.35 && Math.abs(Math.abs(st.pig.x) - 5.0) <= 1.5) {
-    var stSide = st.pig.x < 0 ? -1 : 1;
-    var sideWalls = [
-      { x: stSide * 6.36, kind: stSide < 0 ? 'left_stair' : 'right_stair' },
-      { x: stSide * 3.80, kind: stSide < 0 ? 'left_stair' : 'right_stair' }
-    ];
-    for (var swi = 0; swi < sideWalls.length; swi++) {
-      var sw = sideWalls[swi];
-      if (Math.abs(dx) > 0.001) {
-        var tw = (sw.x - ox) / dx;
-        if (tw > 0.25 && tw < 24) {
-          var wz = oz + dz * tw;
-          var wy = oy + dy * tw;
-          if (wz >= 17.5 && wz <= 25.5 && wy >= 0.0 && wy <= 6.2) {
-            var czCl = Math.max(18.1, Math.min(23.75, wz));
-            var syCl = Math.max(0, Math.min(1, (czCl - 18.0) / 5.8)) * 3.4;
-            return { kind: sw.kind, x: stSide * 5.0, y: syCl, z: czCl };
-          }
+  var hit = typeof unprojectFloorTap === 'function' ? unprojectFloorTap(cam, sx, sy) : null;
+  if (!hit && cam && cam.pos && cam.F && cam.R && cam.U) {
+    var vw = cam.vw || 400, vh = cam.vh || 700, focal = cam.focal || 400;
+    var nx = (sx - vw * 0.5) / focal;
+    var ny = (vh * 0.5 - sy) / focal;
+    var dx = cam.F.x + nx * cam.R.x + ny * cam.U.x;
+    var dy = cam.F.y + nx * cam.R.y + ny * cam.U.y;
+    var dz = cam.F.z + nx * cam.R.z + ny * cam.U.z;
+    if (dy < -0.001) {
+      var t = -cam.pos.y / dy;
+      if (t > 0 && t < 120) hit = { x: cam.pos.x + dx * t, z: cam.pos.z + dz * t };
+    } else if (Math.abs(dx) > 0.01) {
+      var wallX = dx < 0 ? HOI_AN_BOUNDS.minX : HOI_AN_BOUNDS.maxX;
+      var tw = (wallX - cam.pos.x) / dx;
+      if (tw > 0 && tw < 80) {
+        var wy = cam.pos.y + dy * tw;
+        var wz = cam.pos.z + dz * tw;
+        if (wy >= 0 && wy <= 4.6 && wz >= HOI_AN_BOUNDS.minZ && wz <= HOI_AN_BOUNDS.maxZ) {
+          return { kind: 'wall', x: wallX, y: 0.0, z: wz };
         }
       }
     }
   }
-  return best;
-}
-
-/* ==================== 4. CUSTOM SCULPTED WEBGL VBO MESHES (GHẾ BUCKET CONG THẬT & KHÁN ĐÀI BẬC GIẬT CẤP — QĐ 266) ==================== */
-function ensureStadiumCustomMeshes(wgl) {
-  if (!wgl || typeof wgl.registerMesh !== 'function' || wgl.hasMesh('fifaSeatShell')) return;
-
-  function addSolidBox(p, n, u, ix, cx, cy, cz, sx, sy, sz) {
-    var hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
-    var faces = [
-      [[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz], 0,0,1],
-      [[cx+hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz-hz],[cx-hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz-hz], 0,0,-1],
-      [[cx-hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz], 0,1,0],
-      [[cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz+hz],[cx-hx,cy-hy,cz+hz], 0,-1,0],
-      [[cx+hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz+hz], 1,0,0],
-      [[cx-hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz-hz], -1,0,0]
-    ];
-    for (var fi = 0; fi < faces.length; fi++) {
-      var f = faces[fi], base = p.length / 3;
-      for (var k = 0; k < 4; k++) {
-        p.push(f[k][0], f[k][1], f[k][2]);
-        n.push(f[4], f[5], f[6]);
-      }
-      u.push(0,1, 1,1, 1,0, 0,0);
-      ix.push(base, base+1, base+2, base, base+2, base+3);
+  if (!hit) return null;
+  if (
+    hit.x < HOI_AN_BOUNDS.minX - 0.5 || hit.x > HOI_AN_BOUNDS.maxX + 0.5 ||
+    hit.z < HOI_AN_BOUNDS.minZ - 0.5 || hit.z > HOI_AN_BOUNDS.maxZ + 0.5
+  ) {
+    return null;
+  }
+  for (var i = 0; i < st.stools.length; i++) {
+    var b = st.stools[i];
+    if (Math.abs(hit.x - b.x) <= b.w * 0.7 && Math.abs(hit.z - b.z) <= b.d * 0.8) {
+      return { x: b.x, y: 0.0, z: b.z, sitBenchId: b.id };
     }
   }
-
-  // 1) fifaSeatShell — Lưới tam giác điêu khắc Ghế Bucket FIFA cong ôm vai & vát mép đùi (1 draw call/ghế!)
-  (function() {
-    var p = [], n = [], u = [], ix = [];
-    // Đường cong mặt cắt dọc (y, z) từ mép gối trước -> lòng đệm -> eo lưng -> tựa vai -> đỉnh đầu
-    var prof = [
-      [0.24,  0.27], [0.30,  0.23], [0.295, 0.10], [0.31, -0.05],
-      [0.39, -0.11], [0.51, -0.14], [0.63, -0.17], [0.74, -0.20],
-      [0.82, -0.215],[0.85, -0.205]
-    ];
-    var cols = 6, rows = prof.length - 1, thick = 0.022;
-    function evalPt(r, c) {
-      var un = (c / cols) * 2 - 1; // -1..+1
-      var taper = r > 6 ? (1 - 0.24 * ((r - 6) / 3)) : 1.0;
-      var x = un * 0.235 * taper;
-      var bolster = (un * un) * (r >= 4 ? 0.085 : 0.025);
-      var scoop = (r <= 3) ? -(1 - un * un) * 0.022 : 0.0;
-      return [x, prof[r][0] + scoop, prof[r][1] + bolster];
-    }
-    // Tính đỉnh mặt trước (+normal) và mặt sau (-normal) tạo vỏ dày 4.4cm thực thụ
-    var gridF = [], gridB = [], normGrid = [];
-    for (var r = 0; r <= rows; r++) {
-      gridF[r] = []; gridB[r] = []; normGrid[r] = [];
-      for (var c = 0; c <= cols; c++) {
-        var pt = evalPt(r, c);
-        var ptU = evalPt(Math.min(rows, r + 1), c), ptD = evalPt(Math.max(0, r - 1), c);
-        var ptR = evalPt(r, Math.min(cols, c + 1)), ptL = evalPt(r, Math.max(0, c - 1));
-        var tx = ptR[0] - ptL[0], ty = ptR[1] - ptL[1], tz = ptR[2] - ptL[2];
-        var bx = ptU[0] - ptD[0], by = ptU[1] - ptD[1], bz = ptU[2] - ptD[2];
-        var nx = ty * bz - tz * by, ny = tz * bx - tx * bz, nz = tx * by - ty * bx;
-        var nl = Math.hypot(nx, ny, nz) || 1;
-        nx /= nl; ny /= nl; nz /= nl;
-        normGrid[r][c] = [nx, ny, nz];
-        gridF[r][c] = [pt[0] + nx * thick, pt[1] + ny * thick, pt[2] + nz * thick];
-        gridB[r][c] = [pt[0] - nx * thick, pt[1] - ny * thick, pt[2] - nz * thick];
-      }
-    }
-    var fBase = 0;
-    for (var r1 = 0; r1 <= rows; r1++) {
-      for (var c1 = 0; c1 <= cols; c1++) {
-        var pf = gridF[r1][c1], nf = normGrid[r1][c1];
-        p.push(pf[0], pf[1], pf[2]); n.push(nf[0], nf[1], nf[2]); u.push(c1 / cols, r1 / rows);
-      }
-    }
-    var bBase = p.length / 3;
-    for (var r2 = 0; r2 <= rows; r2++) {
-      for (var c2 = 0; c2 <= cols; c2++) {
-        var pb = gridB[r2][c2], nb = normGrid[r2][c2];
-        p.push(pb[0], pb[1], pb[2]); n.push(-nb[0], -nb[1], -nb[2]); u.push(c2 / cols, r2 / rows);
-      }
-    }
-    var stride = cols + 1;
-    for (var r3 = 0; r3 < rows; r3++) {
-      for (var c3 = 0; c3 < cols; c3++) {
-        var a = fBase + r3 * stride + c3, b = a + 1, d = a + stride, e = d + 1;
-        ix.push(a, b, e, a, e, d);
-        var ab = bBase + r3 * stride + c3, bb = ab + 1, db = ab + stride, eb = db + 1;
-        ix.push(ab, eb, bb, ab, db, eb);
-      }
-    }
-    // Khâu viền dày 2 bên hông + đỉnh đầu
-    for (var rs = 0; rs < rows; rs++) {
-      var fl0 = fBase + rs * stride, fl1 = fl0 + stride, bl0 = bBase + rs * stride, bl1 = bl0 + stride;
-      ix.push(fl0, fl1, bl1, fl0, bl1, bl0);
-      var fr0 = fl0 + cols, fr1 = fl1 + cols, br0 = bl0 + cols, br1 = bl1 + cols;
-      ix.push(fr0, br1, fr1, fr0, br0, br1);
-    }
-    for (var ct = 0; ct < cols; ct++) {
-      var ft0 = fBase + rows * stride + ct, ft1 = ft0 + 1, bt0 = bBase + rows * stride + ct, bt1 = bt0 + 1;
-      ix.push(ft0, ft1, bt1, ft0, bt1, bt0);
-    }
-    wgl.registerMesh('fifaSeatShell', p, n, u, ix);
-  })();
-
-  // 2) fifaSeatFrame — Chân trụ chữ T nhôm đúc + bản lề + 2 tay vịn đen giữ ly (1 draw call/ghế!)
-  (function() {
-    var p = [], n = [], u = [], ix = [];
-    addSolidBox(p, n, u, ix, 0.0,  0.015, -0.02, 0.22, 0.03, 0.26); // Đế bắt bu-lông xuống bậc bê tông
-    addSolidBox(p, n, u, ix, 0.0,  0.15,  -0.02, 0.09, 0.26, 0.14); // Cột trụ nhôm đúc
-    addSolidBox(p, n, u, ix, 0.0,  0.27,   0.00, 0.44, 0.05, 0.09); // Thanh giằng khớp gập
-    addSolidBox(p, n, u, ix, -0.255, 0.36, -0.04, 0.04, 0.18, 0.05); // Trụ tay vịn trái
-    addSolidBox(p, n, u, ix,  0.255, 0.36, -0.04, 0.04, 0.18, 0.05); // Trụ tay vịn phải
-    addSolidBox(p, n, u, ix, -0.255, 0.46,  0.05, 0.055, 0.04, 0.34); // Tay vịn trái
-    addSolidBox(p, n, u, ix,  0.255, 0.46,  0.05, 0.055, 0.04, 0.34); // Tay vịn phải + lỗ giữ ly
-    addSolidBox(p, n, u, ix,  0.255, 0.45,  0.23, 0.085, 0.05, 0.085); // Khay đựng ly trước tay vịn
-    wgl.registerMesh('fifaSeatFrame', p, n, u, ix);
-  })();
-
-  // 3) steppedStandBank — Khối 6 bậc thang bê tông khán đài thật (1 draw call cho 6 bậc liền khối!)
-  (function() {
-    var p = [], n = [], u = [], ix = [];
-    var steps = 6;
-    for (var s = 0; s < steps; s++) {
-      var y0 = s / steps, y1 = (s + 1) / steps;
-      var z0 = s / steps, z1 = (s + 1) / steps;
-      // Mặt đứng bậc (riser facing -Z) & mặt ngang bậc (tread facing +Y)
-      var h = y1 - y0, d = z1 - z0;
-      addSolidBox(p, n, u, ix, 0.0, (y0 + y1) * 0.5, z0 + d * 0.5, 1.0, h, d + 0.02);
-      // Phần đế bệ đặc phía dưới bậc tạo khối khép kín không hở gầm
-      if (s > 0) addSolidBox(p, n, u, ix, 0.0, y0 * 0.5, z0 + d * 0.5, 1.0, y0, d);
-    }
-    wgl.registerMesh('steppedStandBank', p, n, u, ix);
-  })();
+  return { x: hit.x, y: 0.0, z: hit.z };
 }
 
-// 4A. Ghế Gập FIFA Bucket Cong 3D Thật (hỗ trợ xoay rotY cho cả 4 mặt Khán Đài!)
-function drawFifaSeatUnitWebgl(wgl, x, y, z, seatCol, isVip, rotY) {
-  var dm = wgl.drawMesh;
-  var ry = rotY || 0;
-  dm('fifaSeatFrame', 'white', x, y, z, 0, ry, 0, 1, 1, 1, { tint: [0.14, 0.17, 0.22, 1], specPow: 80 });
-  dm('fifaSeatShell', 'fifaSeatFabricTex', x, y, z, 0, ry, 0, 1, 1, 1, { tint: seatCol, specPow: 64, rim: 0.24 });
-  if (isVip) {
-    var ox = -Math.sin(ry) * 0.19, oz = -Math.cos(ry) * 0.19;
-    dm('box', 'white', x + ox, y + 0.80, z + oz, -0.18, ry, 0, 0.26, 0.07, 0.06, { tint: [0.98, 0.82, 0.18, 1], specPow: 72 });
+function executeStadiumAction(st, actionId) {
+  if (!st) return;
+  if (actionId === 'sit_bench' && st.stools && st.stools.length > 0) {
+    var b = st.stools[0];
+    planStadiumRealtimePath(st, b.x, 0, b.z, { sitBenchId: b.id });
+  } else if (actionId === 'cheer_wave') {
+    st.sittingTimer = 0.5;
   }
 }
 
-// 4E. Máy Bay Chở Khách Định Kỳ Bay Ngang Bầu Trời Đêm Trên SVĐ (mỗi ~18 giây)
-function drawStadiumAirplaneWebgl(wgl, st) {
-  var t = st.t || 0;
-  var cycle = 18.0, dur = 8.5, firstAt = 3.5;
-  if (t < firstAt) return;
-  var phase = (t - firstAt) % cycle;
-  if (phase > dur) return;
-  var u = phase / dur;
-  var sx = -66.0, sz = 40.0, ex = 66.0, ez = 94.0;
-  var px = sx + (ex - sx) * u;
-  var pz = sz + (ez - sz) * u;
-  var py = 27.5 + Math.sin(u * Math.PI) * 2.2;
-  var yaw = Math.atan2(ex - sx, ez - sz);
-  var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-  var dm = wgl.drawMesh;
-  function pt(lx, ly, lz, w, h, d, col, em) {
-    var wx = px + lx * cosY + lz * sinY;
-    var wz = pz - lx * sinY + lz * cosY;
-    dm('box', 'white', wx, py + ly, wz, 0, yaw, 0, w, h, d, { tint: col, emissive: em || 0 });
+function ensureStadiumCustomMeshes(wgl) {}
+
+function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
+  if (!wgl || !wgl.gl) return;
+  var gl = wgl.gl;
+  gl.viewport(0, 0, vw, vh);
+  gl.clearColor(0.07, 0.06, 0.11, 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+
+  if (cam && !cam.fovy) cam.fovy = vw < vh ? 1.25 : 0.95;
+  var rawPos = cam && cam.pos;
+  var camPos = Array.isArray(rawPos)
+    ? { x: rawPos[0], y: rawPos[1], z: rawPos[2] }
+    : (rawPos && rawPos.x !== undefined ? rawPos : { x: (cam && cam.x) || 0, y: (cam && cam.y) || 3, z: (cam && cam.z) || 0 });
+  var lookPt = cam.look || cam.target || { x: st.pigX, y: st.pigY + 0.85, z: st.pigZ };
+  if (cam) {
+    cam.pos = camPos;
+    cam.lookX = cam.lookX !== undefined ? cam.lookX : lookPt.x;
+    cam.lookY = cam.lookY !== undefined ? cam.lookY : lookPt.y;
+    cam.lookZ = cam.lookZ !== undefined ? cam.lookZ : lookPt.z;
+    cam.fov = cam.fov || 58;
+    cam.fovy = vw < vh ? 1.25 : 0.95;
   }
-  // Thân máy bay trắng sọc Đỏ-Vàng + buồng lái + 2 cánh chính + cánh đuôi + 2 động cơ
-  pt(0, 0, 0, 0.95, 0.95, 6.4, [0.96, 0.97, 0.99, 1], 0.22);
-  pt(0, 0.05, 3.35, 0.68, 0.62, 1.1, [0.94, 0.96, 0.98, 1], 0.22);
-  pt(0, 0.20, 2.75, 0.62, 0.28, 0.72, [0.22, 0.80, 1.0, 1], 1.2);
-  pt(0, 0.02, 0.0, 0.99, 0.14, 5.4, [0.86, 0.14, 0.14, 1], 0.35);
-  pt(0, 0.14, 0.2, 1.01, 0.10, 4.6, [0.98, 0.82, 0.18, 1], 0.85);
-  pt(0, -0.08, -0.2, 6.8, 0.14, 1.35, [0.90, 0.93, 0.97, 1], 0.20);
-  pt(-1.6, -0.32, 0.1, 0.48, 0.42, 1.05, [0.35, 0.40, 0.48, 1], 0.18);
-  pt( 1.6, -0.32, 0.1, 0.48, 0.42, 1.05, [0.35, 0.40, 0.48, 1], 0.18);
-  pt(0, 0.95, -2.55, 0.16, 1.45, 1.05, [0.86, 0.14, 0.14, 1], 0.35);
-  pt(0, 0.25, -2.75, 2.5, 0.12, 0.72, [0.90, 0.93, 0.97, 1], 0.20);
-  // Đèn chớp nháy dẫn đường Đỏ (trái), Lục (phải), Trắng (đuôi) + vệt khói trắng mờ dần
-  var blink = (Math.sin(t * 9.0) > 0) ? 1.8 : 0.75;
-  pt(-3.45, 0.0, -0.3, 0.22, 0.22, 0.22, [1.0, 0.18, 0.18, 1], blink);
-  pt( 3.45, 0.0, -0.3, 0.22, 0.22, 0.22, [0.18, 1.0, 0.42, 1], blink);
-  pt(0, 1.65, -2.95, 0.24, 0.24, 0.24, [1.0, 0.98, 0.86, 1], blink);
-  wgl.setBlend('alpha');
-  for (var ci = 1; ci <= 5; ci++) {
-    var alpha = Math.max(0.05, 0.42 - ci * 0.07);
-    var trailZ = -3.8 - ci * 2.1;
-    var wxL = px - 1.6 * cosY + trailZ * sinY;
-    var wzL = pz + 1.6 * sinY + trailZ * cosY;
-    var wxR = px + 1.6 * cosY + trailZ * sinY;
-    var wzR = pz - 1.6 * sinY + trailZ * cosY;
-    dm('sphere', 'white', wxL, py - 0.1, wzL, 0, 0, 0, 0.45 + ci * 0.16, 0.35, 0.45 + ci * 0.16, { tint: [0.92, 0.96, 1.0, alpha], emissive: 0.7 });
-    dm('sphere', 'white', wxR, py - 0.1, wzR, 0, 0, 0, 0.45 + ci * 0.16, 0.35, 0.45 + ci * 0.16, { tint: [0.92, 0.96, 1.0, alpha], emissive: 0.7 });
+
+  if (typeof wgl.beginFrame === 'function') {
+    wgl.beginFrame(vw, vh, cam, [0.07, 0.06, 0.11], [0.09, 0.08, 0.14], 24, 65);
   }
-  wgl.setBlend(null);
-}
-
-// 4B. Khoang Tủ Cầu Thủ 3D Nổi Khối (2 vách đứng, hộp đèn tên, áo đấu + quần 3D treo móc, ghế da & đôi giày đinh)
-function drawLockerCubbyBay3D(wgl, cx, cz, rotY, kitCol, trimCol, numIdx) {
-  var dm = wgl.drawMesh;
-  var cosR = Math.cos(rotY), sinR = Math.sin(rotY);
-  function at(lx, ly, lz, sx, sy, sz, col, tex, em) {
-    var wx = cx + lx * cosR + lz * sinR;
-    var wz = cz - lx * sinR + lz * cosR;
-    dm('box', tex || 'white', wx, ly, wz, 0, rotY, 0, sx, sy, sz, { tint: col, emissive: em || 0 });
-  }
-  var woodCol = trimCol[0] > 0.5 ? [0.46, 0.18, 0.14, 1] : [0.16, 0.22, 0.34, 1];
-  // Vách hậu & 2 vách ngăn hốc tủ + nóc hộp đèn số áo phát sáng
-  at(0.0,  1.45, -0.34, 1.38, 2.9, 0.08, woodCol, 'lockerWall');
-  at(-0.68,1.45,  0.0,  0.08, 2.9, 0.72, woodCol);
-  at( 0.68,1.45,  0.0,  0.08, 2.9, 0.72, woodCol);
-  at(0.0,  2.72,  0.04, 1.32, 0.30, 0.66, trimCol, 'white', 0.35);
-  // Thanh treo đồ thép + Áo đấu 3D nổi khối (thân áo + 2 tay áo + quần short)
-  at(0.0,  2.26,  0.0,  1.26, 0.04, 0.04, [0.78, 0.82, 0.88, 1]);
-  at(0.0,  1.92, -0.02, 0.48, 0.60, 0.12, kitCol);
-  at(-0.31,2.08, -0.02, 0.16, 0.26, 0.12, kitCol);
-  at( 0.31,2.08, -0.02, 0.16, 0.26, 0.12, kitCol);
-  at(0.0,  1.42, -0.02, 0.42, 0.34, 0.12, trimCol);
-  // Ghế ngồi nệm da + Đôi giày đinh vàng/trắng dưới gầm
-  at(0.0,  0.48,  0.10, 1.32, 0.10, 0.68, kitCol);
-  at(-0.22,0.12,  0.08, 0.18, 0.12, 0.32, numIdx % 2 === 0 ? [0.98, 0.80, 0.18, 1] : [0.95, 0.96, 0.98, 1]);
-  at( 0.22,0.12,  0.08, 0.18, 0.12, 0.32, numIdx % 2 === 0 ? [0.98, 0.80, 0.18, 1] : [0.95, 0.96, 0.98, 1]);
-}
-
-// 4C. Khung Vòm Thép Đường Hầm Lặp Nhịp Tạo Chiều Sâu 44m
-function drawTunnelArchRib3D(wgl, z, halfW, h) {
-  var dm = wgl.drawMesh;
-  dm('box', 'white', -halfW + 0.14, h * 0.5, z, 0, 0, 0, 0.24, h, 0.28, { tint: [0.22, 0.26, 0.34, 1] });
-  dm('box', 'white',  halfW - 0.14, h * 0.5, z, 0, 0, 0, 0.24, h, 0.28, { tint: [0.22, 0.26, 0.34, 1] });
-  dm('box', 'white',  0.0, h - 0.14, z, 0, 0, 0, halfW * 2, 0.22, 0.32, { tint: [0.76, 0.58, 0.22, 1] });
-  dm('box', 'white',  0.0, h - 0.28, z, 0, 0, 0, halfW * 1.4, 0.06, 0.14, { tint: [1.0, 0.95, 0.78, 1], emissive: 1.4 });
-}
-
-// 4D. Cabin Kỹ Thuật Mái Kính Cong + 6 Ghế Recaro Cho HLV & Dự Bị
-function drawTechnicalDugoutWebgl(wgl, cx, z, accentCol) {
-  var dm = wgl.drawMesh;
-  dm('box', 'standConcrete', cx, 0.90, z, 0, 0, 0, 8.2, 0.20, 2.1, { tint: [0.26, 0.30, 0.38, 1] });
-  // Khung thép cột sau + vách bên
-  dm('box', 'white', cx - 4.0, 1.75, z - 0.9, 0, 0, 0, 0.12, 1.7, 0.12, { tint: [0.16, 0.20, 0.26, 1] });
-  dm('box', 'white', cx + 4.0, 1.75, z - 0.9, 0, 0, 0, 0.12, 1.7, 0.12, { tint: [0.16, 0.20, 0.26, 1] });
-  dm('box', 'white', cx, 2.55, z - 0.2, 0, 0, 0, 8.2, 0.10, 0.10, { tint: accentCol });
-  // 6 Ghế Recaro bọc da ngồi khít nhau
-  for (var ri = 0; ri < 6; ri++) {
-    drawFifaSeatUnitWebgl(wgl, cx - 3.0 + ri * 1.2, 1.0, z - 0.35, accentCol, true);
-  }
-  // Mái vòm kính Acrylic trong suốt
-  wgl.setBlend('alpha');
-  dm('box', 'white', cx, 2.58, z, -0.22, 0, 0, 8.2, 0.06, 2.1, { tint: [0.70, 0.88, 1.0, 0.30], specPow: 120 });
-  dm('quad','white', cx, 1.75, z - 0.95, 0, 0, 0, 8.0, 1.6, 1, { tint: [0.72, 0.90, 1.0, 0.22] });
-  wgl.setBlend(null);
-}
-
-function drawStadiumTrophyAndDrumWebgl(wgl, x, y, z, t) {
-  var dm = wgl.drawMesh;
-  dm('box', 'lockerWall', x, y + 0.46, z, 0, 0, 0, 2.35, 0.92, 1.85, { tint: [1.0, 0.92, 0.85, 1] });
-  dm('box', 'white', x, y + 0.96, z, 0, 0, 0, 2.48, 0.10, 1.98, { tint: [0.96, 0.74, 0.24, 1], specPow: 96 });
-  var cx = x - 0.52, cy = y + 1.02;
-  dm('cyl', 'white', cx, cy + 0.06, z, 0, 0, 0, 0.34, 0.12, 0.34, { tint: [0.08, 0.45, 0.22, 1], specPow: 64 });
-  dm('cup', 'white', cx, cy + 0.32, z, 0, 0, 0, 0.22, 0.42, 0.22, { tint: [0.98, 0.78, 0.16, 1], specPow: 120, emissive: 0.18 });
-  dm('sphere', 'white', cx, cy + 0.62, z, 0, t * 0.8, 0, 0.32, 0.32, 0.32, { tint: [1.0, 0.86, 0.24, 1], specPow: 128, emissive: 0.25 + Math.sin(t * 4) * 0.08 });
-  var dx = x + 0.55;
-  dm('cyl', 'roofTrongDong', dx, cy + 0.22, z, 0, 0, 0, 0.54, 0.44, 0.54, { tint: [0.96, 0.78, 0.32, 1], specPow: 72 });
-  dm('cyl', 'dongSonCenter', dx, cy + 0.45, z, 0, 0, 0, 0.60, 0.06, 0.60, { tint: [1.0, 0.88, 0.35, 1], emissive: 0.20 });
-}
-
-function drawStadiumGoalWebgl(wgl, xPos, dirSign) {
-  var dm = wgl.drawMesh;
-  var y0 = 0.8, zMid = 67.0;
-  dm('cyl', 'white', xPos, y0 + 1.15, zMid - 2.8, 0, 0, 0, 0.12, 2.3, 0.12, { tint: [0.98, 0.99, 1.0, 1] });
-  dm('cyl', 'white', xPos, y0 + 1.15, zMid + 2.8, 0, 0, 0, 0.12, 2.3, 0.12, { tint: [0.98, 0.99, 1.0, 1] });
-  dm('box', 'white', xPos, y0 + 2.28, zMid,       0, 0, 0, 0.12, 0.12, 5.72, { tint: [0.98, 0.99, 1.0, 1] });
-  // Cột chống lưới sau chữ L
-  dm('box', 'white', xPos + dirSign * 0.8, y0 + 2.24, zMid - 2.8, 0, 0, 0, 1.6, 0.08, 0.08, { tint: [0.82, 0.86, 0.92, 1] });
-  dm('box', 'white', xPos + dirSign * 0.8, y0 + 2.24, zMid + 2.8, 0, 0, 0, 1.6, 0.08, 0.08, { tint: [0.82, 0.86, 0.92, 1] });
-  dm('cyl', 'white', xPos + dirSign * 1.55, y0 + 1.12, zMid - 2.8, 0, 0, 0, 0.06, 2.24, 0.06, { tint: [0.76, 0.80, 0.86, 1] });
-  dm('cyl', 'white', xPos + dirSign * 1.55, y0 + 1.12, zMid + 2.8, 0, 0, 0, 0.06, 2.24, 0.06, { tint: [0.76, 0.80, 0.86, 1] });
-  wgl.setBlend('alpha');
-  dm('box', 'white', xPos + dirSign * 0.78, y0 + 1.12, zMid, 0, 0, 0, 1.50, 2.2, 5.55, { tint: [0.92, 0.96, 1.0, 0.24] });
-  wgl.setBlend(null);
-}
-
-function drawFloodlightTowerWebgl(wgl, x, z, lookYaw) {
-  var dm = wgl.drawMesh;
-  dm('box', 'white', x, 10.6, z, 0, 0, 0, 0.82, 19.6, 0.82, { tint: [0.42, 0.48, 0.56, 1] });
-  dm('box', 'white', x, 20.6, z, 0.38, lookYaw, 0, 4.4, 2.0, 0.45, { tint: [0.16, 0.20, 0.26, 1] });
-  for (var li = -1; li <= 1; li++) {
-    dm('quad', 'white', x + li * 0.95 * Math.cos(lookYaw), 20.55, z - li * 0.95 * Math.sin(lookYaw), 0.38, lookYaw, 0, 0.9, 1.4, 1, { tint: [1.0, 0.97, 0.80, 1], emissive: 1.7 });
-  }
-}
-
-function renderStadiumWebglScene(wgl, cam, st, W, H) {
-  if (typeof computeWebglTpsCamera === 'function') {
-    computeWebglTpsCamera(cam, st.pig, STADIUM_NAV_GRAPH, st._lastDt || 0.016);
-  }
-  var dm = wgl.drawMesh;
-  var p = st.pig;
-  var isOutdoor = (p.y < 2.2 && p.z >= 41.5) || (p.y >= 2.2 && p.z >= 25.4);
-  var isGoalFlash = !!(st.goalFlashUntil && st.t < st.goalFlashUntil);
-  var isWave = !!(st.waveUntil && st.t < st.waveUntil);
-
-  var atmo = isOutdoor ? {
-    clearColor: [0.04, 0.09, 0.20, 1.0],
-    hemiLow: [0.22, 0.26, 0.36],
-    hemiHigh: [0.58, 0.68, 0.90],
-    sunDir: [0.25, 0.88, -0.40],
-    sunCol: [1.06, 0.98, 0.86],
-    wrapBias: 0.48,
-    lights: [
-      { pos: [-24.0, 18.5, 45.0], col: [1.18, 1.10, 0.92] },
-      { pos: [ 24.0, 18.5, 45.0], col: [1.18, 1.10, 0.92] },
-      { pos: [-24.0, 18.5, 86.0], col: [1.18, 1.10, 0.92] },
-      { pos: [ 24.0, 18.5, 86.0], col: [1.18, 1.10, 0.92] }
-    ],
-    outdoorRect: [-1.0, 0.0, 0.0, 0.88],
-    fogCol: [0.06, 0.12, 0.26],
-    fogParams: [42.0, 92.0, 0.30]
-  } : {
-    clearColor: [0.10, 0.08, 0.09, 1.0],
-    hemiLow: [0.24, 0.20, 0.18],
-    hemiHigh: [0.64, 0.60, 0.54],
-    sunDir: [0.32, 0.76, 0.56],
-    sunCol: [0.98, 0.88, 0.72],
-    wrapBias: 0.46,
-    lights: [
-      { pos: [0.0, 3.4, 8.0],   col: [1.18, 0.96, 0.64] },
-      { pos: [0.0, 3.4, 18.0],  col: [1.15, 0.92, 0.58] },
-      { pos: [-8.5, 3.3, 30.0], col: [1.15, 0.84, 0.48] },
-      { pos: [ 8.5, 3.3, 30.0], col: [0.82, 0.94, 1.18] }
-    ],
-    outdoorRect: [0.0, 0.0, 0.0, 0.0],
-    fogCol: [0.12, 0.10, 0.11],
-    fogParams: [22.0, 54.0, 0.34]
-  };
-
-  ensureStadiumCustomMeshes(wgl);
-  wgl.beginFrame(W, H, cam, atmo);
-
-  // A. BẦU TRỜI ĐÊM SAO TRÊN ĐỈNH MÁI VÒM & VÒNG SKYLINE ĐẨY XA/THẤP HẲN NGOÀI TƯỜNG BAO SVĐ (0% LỘ NHÀ/CẦU VÀO SÂN!)
   if (typeof drawSaigonHorizonRing3D === 'function') {
-    drawSaigonHorizonRing3D(wgl, st, { forceNight: true, cx: 0, cz: 50.0, y: 2.0, rx: 82, rz: 82, widthX: 168, widthZ: 168, height: 10.5 });
-  }
-  dm('quad', 'skyNightDome', 0,    24.0, 114.0, 0, Math.PI,        0, 128, 28, 1, { tint: [1, 1, 1, 1], emissive: 0.85, us: 2, vs: 1 });
-  dm('quad', 'skyNightDome', 0,    24.0,  -6.0, 0, 0,              0, 128, 28, 1, { tint: [1, 1, 1, 1], emissive: 0.85, us: 2, vs: 1 });
-  dm('quad', 'skyNightDome', -56.0,24.0,  54.0, 0,  Math.PI * 0.5, 0, 128, 28, 1, { tint: [1, 1, 1, 1], emissive: 0.85, us: 2, vs: 1 });
-  dm('quad', 'skyNightDome',  56.0,24.0,  54.0, 0, -Math.PI * 0.5, 0, 128, 28, 1, { tint: [1, 1, 1, 1], emissive: 0.85, us: 2, vs: 1 });
-  dm('quad', 'skyNightDome', 0,    37.5,  54.0, Math.PI * 0.5, 0,  0, 128, 128,1, { tint: [1, 1, 1, 1], emissive: 0.82, us: 3, vs: 3 });
-
-  var pigOnUpperStand = (p.y || 0) >= 2.2;
-  var pigDeepInTunnel = (p.y || 0) < 0.6 && p.z < 35.5;
-
-  // B, C, D. ĐƯỜNG HẦM CĐV, CẦU THỦ & 2 PHÒNG THAY ĐỒ (chỉ vẽ khi ở hầm/sân — ẩn kín 100% dưới sàn khán đài khi pigOnUpperStand!)
-  if (!pigOnUpperStand) {
-  dm('box', 'tunnelFloorTex', 0.0, -0.05, 10.25, 0, 0, 0, 6.8, 0.10, 20.5, { tint: [1, 1, 1, 1], us: 2, vs: 6 });
-  // Thảm Đỏ tích hợp Mũi Tên LED Vàng dẫn thẳng đường vào sân!
-  dm('box', 'floorArrowPitchTex', 0.0, 0.008, 10.25, 0, 0, 0, 2.5, 0.012, 19.6, { tint: [1, 1, 1, 1], us: 1, vs: 6, emissive: 0.25 });
-  // 2 Dải Thảm Đỏ Thẫm Viền Vàng dẫn vào 2 Dốc Kính lên Khán Đài (QĐ 313 — bỏ mũi tên xanh!)
-  dm('box', 'floorArrowStandsTex', -2.65, 0.010, 16.8, 0, -Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.16 });
-  dm('box', 'floorArrowStandsTex',  2.65, 0.010, 16.8, 0,  Math.PI * 0.30, 0, 1.35, 0.012, 4.4, { tint: [1, 1, 1, 1], us: 1, vs: 2, emissive: 0.16 });
-
-  // Cổng Kính Turnstile QR Z = 0 (2 trụ rìa mở thông lối giữa X ∈ [-2.2, 2.2] rộng rãi!)
-  dm('box', 'lockerWall', 0.0, 1.63, -0.08, 0, 0, 0, 7.0, 3.26, 0.16, { tint: [0.18, 0.22, 0.30, 1] });
-  dm('quad', 'gateSign',  0.0, 2.65,  0.05, 0, 0, 0, 5.6, 1.10, 1, { tint: [1, 1, 1, 1], emissive: 0.72 });
-  var tsCols = [-2.35, 2.35];
-  for (var tsi = 0; tsi < tsCols.length; tsi++) {
-    dm('box', 'white', tsCols[tsi], 0.52, 0.55, 0, 0, 0, 0.26, 1.04, 0.96, { tint: [0.76, 0.82, 0.90, 1], specPow: 96 });
-    dm('box', 'white', tsCols[tsi], 1.06, 0.55, 0, 0, 0, 0.22, 0.05, 0.42, { tint: [0.14, 0.92, 0.48, 1], emissive: 1.1 });
-  }
-  wgl.setBlend('alpha');
-  var tsWingXs = [-1.76, -0.80, 0.80, 1.76];
-  for (var tsg = 0; tsg < tsWingXs.length; tsg++) {
-    var wingYaw = tsWingXs[tsg] < 0 ? 0.52 : -0.52;
-    dm('box', 'white', tsWingXs[tsg], 0.62, 0.62, 0, wingYaw, 0, 0.48, 0.76, 0.04, { tint: [0.22, 0.88, 0.96, 0.38], specPow: 120 });
-  }
-  wgl.setBlend(null);
-
-  // Vách tường Đoạn 1 mở rộng Cửa Vòm Cầu Thang Kính từ Z = 14.5..19.8 (Trần Y = 3.20m -> đỉnh 3.26m < 3.28m đáy sàn trên!)
-  dm('box', 'lockerWall', -3.48, 1.63, 7.25, 0, 0, 0, 0.16, 3.26, 14.5, { tint: [0.54, 0.40, 0.34, 1], us: 4.5, vs: 1.5 });
-  dm('box', 'lockerWall',  3.48, 1.63, 7.25, 0, 0, 0, 0.16, 3.26, 14.5, { tint: [0.54, 0.40, 0.34, 1], us: 4.5, vs: 1.5 });
-  dm('box', 'lockerWall', -3.48, 1.63, 20.15,0, 0, 0, 0.16, 3.26, 0.7,  { tint: [0.54, 0.40, 0.34, 1] });
-  dm('box', 'lockerWall',  3.48, 1.63, 20.15,0, 0, 0, 0.16, 3.26, 0.7,  { tint: [0.54, 0.40, 0.34, 1] });
-  dm('box', 'lockerWall',  0.0,  3.20, 10.25, 0, 0, 0, 7.0, 0.12, 20.5, { tint: [0.20, 0.22, 0.28, 1], us: 2, vs: 6 });
-  for (var ar1 = 2.0; ar1 <= 18.0; ar1 += 4.0) drawTunnelArchRib3D(wgl, ar1, 3.4, 3.16);
-
-  // Quầy Nước STADIUM CRAFT BAR 3D (Trái X = -2.75, Z = 5.0..10.0): vòi rót bia đồng, chồng ly, tủ mát kính xanh
-  dm('box', 'white', -2.78, 0.48, 7.5, 0, 0, 0, 1.15, 0.96, 4.6, { tint: [0.14, 0.20, 0.32, 1] });
-  dm('box', 'white', -2.72, 1.00, 7.5, 0, 0, 0, 1.32, 0.08, 4.75, { tint: [0.18, 0.76, 0.96, 1], specPow: 96 });
-  dm('box', 'white', -2.18, 0.96, 7.5, 0, 0, 0, 0.04, 0.04, 4.6, { tint: [0.32, 0.92, 1.0, 1], emissive: 1.2 }); // Dải LED quầy bar
-  // 3 Vòi rót bia bằng đồng sáng & chồng ly nước + Tủ mát kính đứng ánh xanh phía sau
-  for (var bti = 0; bti < 3; bti++) {
-    var btz = 6.4 + bti * 0.45;
-    dm('cyl', 'white', -2.42, 1.24, btz, 0, 0, 0, 0.06, 0.42, 0.06, { tint: [0.94, 0.76, 0.24, 1], specPow: 120 });
-    dm('box', 'white', -2.32, 1.42, btz, 0, 0, -0.35, 0.18, 0.04, 0.04, { tint: [0.16, 0.18, 0.22, 1] });
-  }
-  dm('cup', 'white', -2.42, 1.12, 8.6, 0, 0, 0, 0.14, 0.20, 0.14, { tint: [0.96, 0.98, 1.0, 1] });
-  dm('box', 'white', -3.22, 1.80, 9.2, 0, 0, 0, 0.38, 1.45, 0.95, { tint: [0.14, 0.62, 0.92, 1], emissive: 0.45 }); // Tủ mát sáng xanh
-  dm('quad', 'stadiumBarSign', -3.36, 2.55, 7.5, 0, Math.PI * 0.5, 0, 4.2, 1.0, 1, { tint: [1, 1, 1, 1], emissive: 0.82 });
-
-  // Quầy OFFICIAL VIETNAM FAN SHOP 3D (Phải X = +2.75, Z = 5.0..10.0): sào inox treo 4 áo ĐT VN + khăn cổ vũ + bóng FIFA
-  dm('box', 'white',  2.78, 0.48, 7.5, 0, 0, 0, 1.15, 0.96, 4.6, { tint: [0.62, 0.10, 0.12, 1] });
-  dm('box', 'white',  2.72, 1.00, 7.5, 0, 0, 0, 1.32, 0.08, 4.75, { tint: [0.98, 0.80, 0.18, 1], specPow: 80 });
-  dm('cyl', 'white',  3.10, 2.02, 7.5, Math.PI * 0.5, 0, 0, 0.03, 3.8, 0.03, { tint: [0.90, 0.94, 0.98, 1], specPow: 96 }); // Sào treo áo
-  for (var fji = 0; fji < 4; fji++) {
-    var fjz = 6.0 + fji * 0.92;
-    dm('box', 'white', 3.10, 1.66, fjz, 0, 0, 0, 0.08, 0.62, 0.44, { tint: fji % 2 === 0 ? [0.88, 0.12, 0.14, 1] : [0.98, 0.82, 0.14, 1] });
-  }
-  dm('sphere', 'white', 2.46, 1.22, 6.2, 0, 0, 0, 0.30, 0.30, 0.30, { tint: [0.98, 0.98, 0.98, 1], specPow: 96 }); // Quả bóng trưng bày
-  dm('quad', 'fanShopSign',     3.36, 2.55, 7.5, 0, -Math.PI * 0.5, 0, 4.2, 1.0, 1, { tint: [1, 1, 1, 1], emissive: 0.82 });
-  dm('quad', 'tunnelMuralVN',  -3.36, 2.1, 12.2, 0, Math.PI * 0.5, 0, 3.6, 1.85, 1, { tint: [1, 1, 1, 1], emissive: 0.48 });
-  dm('quad', 'tunnelMuralVN',   3.36, 2.1, 12.2, 0, -Math.PI * 0.5,0, 3.6, 1.85, 1, { tint: [1, 1, 1, 1], emissive: 0.48 });
-
-  // Khung Vòm Sáng 2 Cửa Lên Cầu Thang Kính Vomitory (treo cao sát dầm hành lang, không chắn camera khi leo bậc!)
-  dm('box', 'white', -3.45, 3.12, 17.15, 0, 0, 0, 0.22, 0.22, 5.4, { tint: [0.98, 0.80, 0.20, 1], emissive: 0.8 });
-  dm('box', 'white',  3.45, 3.12, 17.15, 0, 0, 0, 0.22, 0.22, 5.4, { tint: [0.98, 0.80, 0.20, 1], emissive: 0.8 });
-  dm('quad', 'vomitorySign', -3.48, 3.52, 17.15, 0,  Math.PI * 0.5, 0, 2.8, 0.46, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
-  dm('quad', 'vomitorySign',  3.48, 3.52, 17.15, 0, -Math.PI * 0.5, 0, 2.8, 0.46, 1, { tint: [1, 1, 1, 1], emissive: 0.92 });
-
-  // C. NGÃ 3 VOMITORY & ĐOẠN 2 — ĐƯỜNG HẦM CẦU THỦ FIFA (Z ∈ [20.5, 39.25], trần <= 3.26m khớp cổng vòm Khán Đài Nam!)
-  dm('box', 'lockerWall', -2.9, 1.63, 20.5, 0, 0, 0, 1.1, 3.26, 0.24, { tint: [0.18, 0.22, 0.30, 1] });
-  dm('box', 'lockerWall',  2.9, 1.63, 20.5, 0, 0, 0, 1.1, 3.26, 0.24, { tint: [0.18, 0.22, 0.30, 1] });
-  dm('box', 'white', -2.32, 1.60, 20.42, 0, 0, 0, 0.08, 3.16, 0.08, { tint: [0.98, 0.78, 0.18, 1], emissive: 1.1 });
-  dm('box', 'white',  2.32, 1.60, 20.42, 0, 0, 0, 0.08, 3.16, 0.08, { tint: [0.98, 0.78, 0.18, 1], emissive: 1.1 });
-  dm('quad', 'tunnelSign', 0.0, 2.95, 20.34, 0, Math.PI, 0, 4.4, 0.88, 1, { tint: [1, 1, 1, 1], emissive: 0.72 });
-  dm('box',   'tunnelFloorTex',     0.0, -0.05, 28.75, 0, 0, 0, 4.8, 0.10, 16.5, { tint: [1, 1, 1, 1], us: 1.5, vs: 5 });
-  dm('box',   'floorArrowPitchTex', 0.0,  0.008, 28.75, 0, 0, 0, 2.8, 0.012, 16.5, { tint: [1, 1, 1, 1], us: 1, vs: 5, emissive: 0.22 });
-  dm('wedge', 'floorArrowPitchTex', 0.0,  0.40, 40.5,  0, 0, 0, 4.8, 0.80, 7.0,  { tint: [1, 1, 1, 1], us: 1.2, vs: 2.5 });
-  // Tường dọc Đường Hầm Cầu Thủ + Khung Vòm Sáng 2 Phòng Thay Đồ + Trần dừng gọn Z = 39.25 (< 3.28m!)
-  dm('box', 'lockerWall', -2.48, 1.60, 24.0, 0, 0, 0, 0.16, 3.20, 7.0,  { tint: [1, 1, 1, 1], us: 2, vs: 1 });
-  dm('box', 'lockerWall',  2.48, 1.60, 24.0, 0, 0, 0, 0.16, 3.20, 7.0,  { tint: [1, 1, 1, 1], us: 2, vs: 1 });
-  dm('box', 'lockerWall', -2.48, 1.60, 35.9, 0, 0, 0, 0.16, 3.20, 6.8,  { tint: [1, 1, 1, 1], us: 2, vs: 1 });
-  dm('box', 'lockerWall',  2.48, 1.60, 35.9, 0, 0, 0, 0.16, 3.20, 6.8,  { tint: [1, 1, 1, 1], us: 2, vs: 1 });
-  dm('box', 'lockerWall',  0.0,  3.20, 29.875,0, 0, 0, 5.0, 0.12, 18.75,{ tint: [0.22, 0.24, 0.30, 1], us: 1.5, vs: 5 });
-  // Khung cổng phát sáng 2 Phòng Thay Đồ
-  dm('box', 'white', -2.42, 2.98, 30.0, 0, 0, 0, 0.18, 0.18, 5.1, { tint: [0.96, 0.78, 0.18, 1], emissive: 0.85 });
-  dm('box', 'white',  2.42, 2.98, 30.0, 0, 0, 0, 0.18, 0.18, 5.1, { tint: [0.38, 0.74, 1.0,  1], emissive: 0.85 });
-  dm('quad', 'homeLockerPortalSign', -2.32, 2.74, 30.0, 0,  Math.PI * 0.5, 0, 4.4, 0.68, 1, { tint: [1,1,1,1], emissive: 0.85 });
-  dm('quad', 'awayLockerPortalSign',  2.32, 2.74, 30.0, 0, -Math.PI * 0.5, 0, 4.4, 0.68, 1, { tint: [1,1,1,1], emissive: 0.85 });
-  // Cổng Vòm Mở Ra Sân 11v11 gắn khít vách Khán Đài Nam Z = 39.25 (không nhô thanh trần ra ngoài)
-  dm('box', 'white', -2.55, 1.95, 39.25, 0, 0, 0, 0.42, 3.10, 0.42, { tint: [0.16, 0.20, 0.28, 1] });
-  dm('box', 'white',  2.55, 1.95, 39.25, 0, 0, 0, 0.42, 3.10, 0.42, { tint: [0.16, 0.20, 0.28, 1] });
-  dm('box', 'white',  0.0,  3.22, 39.25, 0, 0, 0, 5.6, 0.30, 0.46, { tint: [0.96, 0.78, 0.18, 1], emissive: 0.45 });
-  dm('quad', 'pitchMouthArchSign', 0.0, 3.16, 39.00, 0, Math.PI, 0, 4.9, 0.76, 1, { tint: [1,1,1,1], emissive: 0.88 });
-  for (var ar2 = 22.5; ar2 <= 38.5; ar2 += 4.0) drawTunnelArchRib3D(wgl, ar2, 2.4, 3.16);
-
-  // D. 2 NHÁNH PHÒNG THAY ĐỒ VIP WORLD CUP TẢ THỰC (Trần Y = 3.20m -> đỉnh 3.26m < 3.28m đáy sàn trên!)
-  // D1. Nhánh Trái — Phòng Thay Đồ ĐT Việt Nam (home_locker: X ∈ [-14.5, -2.4], Z ∈ [24.0, 35.5])
-  dm('box', 'lockerFloor', -8.45, -0.05, 29.75, 0, 0, 0, 12.1, 0.10, 11.5, { tint: [1, 1, 1, 1], us: 4, vs: 4 });
-  dm('box', 'redCarpet',   -8.45,  0.006, 29.75, 0, 0, 0, 6.2,  0.012, 4.4, { tint: [1, 1, 1, 1], us: 2, vs: 1.5 });
-  dm('box', 'lockerWall', -14.58, 1.60, 29.75, 0, 0, 0, 0.16, 3.20, 11.5, { tint: [1, 1, 1, 1], us: 4, vs: 1 });
-  dm('box', 'lockerWall',  -8.45, 1.60, 23.92, 0, 0, 0, 12.1, 3.20, 0.16, { tint: [1, 1, 1, 1], us: 4, vs: 1 });
-  dm('box', 'lockerWall',  -8.45, 1.60, 35.58, 0, 0, 0, 12.1, 3.20, 0.16, { tint: [1, 1, 1, 1], us: 4, vs: 1 });
-  dm('box', 'lockerWall',  -8.45, 3.20, 29.75, 0, 0, 0, 12.1, 0.12, 11.5, { tint: [0.36, 0.22, 0.18, 1], us: 4, vs: 4 });
-  for (var hc = 0; hc < 6; hc++) {
-    drawLockerCubbyBay3D(wgl, -13.9, 25.4 + hc * 1.55, Math.PI * 0.5, [0.85, 0.14, 0.14, 1], [0.96, 0.78, 0.18, 1], hc);
-  }
-  for (var hcb = 0; hcb < 4; hcb++) {
-    drawLockerCubbyBay3D(wgl, -11.4 + hcb * 1.65, 34.9, Math.PI, [0.85, 0.14, 0.14, 1], [0.96, 0.78, 0.18, 1], hcb + 6);
-  }
-  dm('cyl', 'dongSonCenter', -8.45, 3.12, 29.8, 0, 0, 0, 1.6, 0.06, 1.6, { tint: [1.0, 0.90, 0.45, 1], emissive: 0.7 });
-  dm('quad', 'tacticsBoard', -7.2,  1.80, 24.06, 0, 0, 0, 4.8, 2.1, 1, { tint: [1, 1, 1, 1], emissive: 0.25 });
-  dm('box', 'lockerWall', -8.4, 0.42, 29.8, 0, 0, 0, 2.2, 0.76, 1.5, { tint: [0.76, 0.46, 0.22, 1] });
-  dm('box', 'fifaGrass',  -8.4, 0.82, 29.8, 0, 0, 0, 2.0, 0.04, 1.3, { tint: [1, 1, 1, 1] });
-  dm('box', 'white',     -11.8, 0.36, 25.0, 0, 0, 0, 1.7, 0.72, 1.4, { tint: [0.86, 0.92, 0.98, 1] });
-  dm('box', 'white',     -11.8, 0.74, 25.0, 0, 0, 0, 1.45, 0.05, 1.15,{ tint: [0.22, 0.74, 0.96, 1], emissive: 0.5 });
-
-  // D2. Nhánh Phải — Phòng Thay Đồ Đội Khách (away_locker: X ∈ [2.4, 14.5], Z ∈ [24.0, 35.5])
-  dm('box', 'lockerFloor', 8.45, -0.05, 29.75, 0, 0, 0, 12.1, 0.10, 11.5, { tint: [0.86, 0.92, 1.0, 1], us: 4, vs: 4 });
-  dm('box', 'lockerWall',  14.58, 1.60, 29.75, 0, 0, 0, 0.16, 3.20, 11.5, { tint: [0.28, 0.38, 0.56, 1], us: 4, vs: 1 });
-  dm('box', 'lockerWall',   8.45, 1.60, 23.92, 0, 0, 0, 12.1, 3.20, 0.16, { tint: [0.28, 0.38, 0.56, 1], us: 4, vs: 1 });
-  dm('box', 'lockerWall',   8.45, 1.60, 35.58, 0, 0, 0, 12.1, 3.20, 0.16, { tint: [0.28, 0.38, 0.56, 1], us: 4, vs: 1 });
-  dm('box', 'lockerWall',   8.45, 3.20, 29.75, 0, 0, 0, 12.1, 0.12, 11.5, { tint: [0.18, 0.24, 0.38, 1], us: 4, vs: 4 });
-  for (var ac = 0; ac < 6; ac++) {
-    drawLockerCubbyBay3D(wgl, 13.9, 25.4 + ac * 1.55, -Math.PI * 0.5, [0.16, 0.42, 0.88, 1], [0.88, 0.94, 1.0, 1], ac);
-  }
-  for (var acb = 0; acb < 4; acb++) {
-    drawLockerCubbyBay3D(wgl, 6.4 + acb * 1.65, 34.9, Math.PI, [0.16, 0.42, 0.88, 1], [0.88, 0.94, 1.0, 1], acb + 6);
-  }
-  dm('cyl', 'white',          8.45, 3.12, 29.8, 0, 0, 0, 1.6, 0.06, 1.6, { tint: [0.42, 0.78, 1.0, 1], emissive: 0.7 });
-  dm('quad', 'awayTacticsBoard', 7.2, 1.80, 24.06, 0, 0, 0, 4.8, 2.1, 1, { tint: [1, 1, 1, 1], emissive: 0.25 });
-  dm('box', 'lockerWall', 8.4, 0.42, 29.8, 0, 0, 0, 2.2, 0.76, 1.5, { tint: [0.26, 0.36, 0.58, 1] });
-  dm('box', 'fifaGrass',  8.4, 0.82, 29.8, 0, 0, 0, 2.0, 0.04, 1.3, { tint: [1, 1, 1, 1] });
-  dm('box', 'white',     11.8, 0.36, 25.0, 0, 0, 0, 1.7, 0.72, 1.4, { tint: [0.86, 0.92, 0.98, 1] });
-  dm('box', 'white',     11.8, 0.74, 25.0, 0, 0, 0, 1.45, 0.05, 1.15,{ tint: [0.22, 0.74, 0.96, 1], emissive: 0.5 });
-  } // end !pigOnUpperStand
-
-  // E. 2 CẦU THANG KÍNH VOMITORY 12 BẬC BỌC KÍN TƯỜNG & MÁI GIẾNG THANG (Z: 14.5 → 25.5, Y: 0 → 6.75)
-  dm('box', 'tunnelFloorTex', -4.9, -0.04, 16.35, 0, 0, 0, 3.0, 0.08, 3.7, { tint: [0.86, 0.90, 0.96, 1] });
-  dm('box', 'tunnelFloorTex',  4.9, -0.04, 16.35, 0, 0, 0, 3.0, 0.08, 3.7, { tint: [0.86, 0.90, 0.96, 1] });
-  // Bọc kín tường giếng cầu thang Vomitory tới Y=6.8 + lợp mái che kín 0% hở trời!
-  dm('box', 'lockerWall', -6.36, 3.40, 20.0, 0, 0, 0, 0.16, 6.80, 11.1, { tint: [0.34, 0.36, 0.42, 1], us: 3, vs: 2 });
-  dm('box', 'lockerWall',  6.36, 3.40, 20.0, 0, 0, 0, 0.16, 6.80, 11.1, { tint: [0.34, 0.36, 0.42, 1], us: 3, vs: 2 });
-  dm('box', 'lockerWall', -3.48, 5.02, 20.0, 0, 0, 0, 0.16, 3.55, 11.1, { tint: [0.34, 0.36, 0.42, 1], us: 3, vs: 1 });
-  dm('box', 'lockerWall',  3.48, 5.02, 20.0, 0, 0, 0, 0.16, 3.55, 11.1, { tint: [0.34, 0.36, 0.42, 1], us: 3, vs: 1 });
-  dm('box', 'lockerWall', -4.9,  3.40, 14.48,0, 0, 0, 3.0,  6.80, 0.16, { tint: [0.38, 0.36, 0.40, 1] });
-  dm('box', 'lockerWall',  4.9,  3.40, 14.48,0, 0, 0, 3.0,  6.80, 0.16, { tint: [0.38, 0.36, 0.40, 1] });
-  dm('box', 'lockerWall', -4.9,  6.72, 20.0, 0, 0, 0, 3.1,  0.16, 11.1, { tint: [0.22, 0.25, 0.32, 1] });
-  dm('box', 'lockerWall',  4.9,  6.72, 20.0, 0, 0, 0, 3.1,  0.16, 11.1, { tint: [0.22, 0.25, 0.32, 1] });
-  // Dốc Thoai Thoải Vomitory 1 Mảnh Liên Tục (Z: 18.0 -> 23.8, Y: 0 -> 3.4 — bỏ 12 bậc gồ ghề, QĐ 313!)
-  dm('wedge', 'standConcrete', -5.0, 1.70, 20.9, 0, 0, 0, 2.4, 3.40, 5.8, { tint: [0.80, 0.84, 0.90, 1], us: 2, vs: 4 });
-  dm('wedge', 'standConcrete',  5.0, 1.70, 20.9, 0, 0, 0, 2.4, 3.40, 5.8, { tint: [0.80, 0.84, 0.90, 1], us: 2, vs: 4 });
-  // Chiếu nghỉ đỉnh dốc Vomitory (Z = 23.8..25.8, Y = 3.4 — nằm TRÊN trần Phòng Thay Đồ, 0mm đâm xuống dưới!)
-  dm('box', 'standConcrete', -5.0, 3.34, 24.8, 0, 0, 0, 2.6, 0.12, 2.0, { tint: [0.82, 0.86, 0.90, 1] });
-  dm('box', 'standConcrete',  5.0, 3.34, 24.8, 0, 0, 0, 2.6, 0.12, 2.0, { tint: [0.82, 0.86, 0.90, 1] });
-  // Tay vịn inox đôi + Lan can kính cường lực trong suốt 2 bên cầu thang Vomitory
-  var railXs = [-6.15, -3.85, 3.85, 6.15];
-  for (var rxi = 0; rxi < railXs.length; rxi++) {
-    dm('box', 'white', railXs[rxi], 2.52, 20.9, -0.52, 0, 0, 0.07, 0.07, 6.8, { tint: [0.92, 0.95, 0.98, 1], specPow: 96 });
-  }
-  wgl.setBlend('alpha');
-  for (var gxi = 0; gxi < railXs.length; gxi++) {
-    dm('box', 'white', railXs[gxi], 2.08, 20.9, -0.52, 0, 0, 0.03, 0.84, 6.6, { tint: [0.68, 0.90, 1.0, 0.26] });
-  }
-  wgl.setBlend(null);
-
-  // F. KHÁN ĐÀI 4 MẶT LIÊN THÔNG 360° (NAM, TÂY, BẮC, ĐÔNG) + HÀNH LANG VÒNG + GHẾ BUCKET CONG + SẢNH CÚP VIP
-  var waveBoost = isWave ? Math.sin(st.t * 8.0) * 0.14 : 0.0;
-  // 1) Bệ tường bê tông quanh sân nâng đỡ Tầng 1 (Y = 0.8..3.34 — chừa trống miệng hầm X ∈ [-2.5, 2.5] tại Z = 39.2)
-  dm('box', 'standConcrete', -14.2, 2.07, 39.25, 0, 0, 0, 23.4, 2.54, 0.36, { tint: [0.24, 0.28, 0.34, 1] });
-  dm('box', 'standConcrete',  14.2, 2.07, 39.25, 0, 0, 0, 23.4, 2.54, 0.36, { tint: [0.24, 0.28, 0.34, 1] });
-  dm('box', 'standConcrete',   0.0, 2.07, 88.05, 0, 0, 0, 50.8, 2.54, 0.36, { tint: [0.24, 0.28, 0.34, 1] });
-  dm('box', 'standConcrete', -25.25,2.07, 63.65, 0, 0, 0, 0.36, 2.54, 49.0, { tint: [0.24, 0.28, 0.34, 1] });
-  dm('box', 'standConcrete',  25.25,2.07, 63.65, 0, 0, 0, 0.36, 2.54, 49.0, { tint: [0.24, 0.28, 0.34, 1] });
-
-  // 2) Khán Đài Nam + 2 Sàn Góc Tây Nam & Đông Nam (mở hở đủ 4 cầu thang ±16, ±5 & dựng bậc cầu thang lên khớp cao độ hàng ghế!)
-  dm('box', 'standConcrete', 0.0, 3.34, 32.35, 0, 0, 0, 71.2, 0.12, 13.7, { tint: [0.80, 0.84, 0.88, 1], us: 16, vs: 4 });
-  var southTiers = [
-    { z: 35.0, yTop: 3.92, h: 0.52, tint: [0.76, 0.80, 0.84, 1] },
-    { z: 32.8, yTop: 4.44, h: 1.04, tint: [0.70, 0.74, 0.80, 1] },
-    { z: 30.6, yTop: 4.96, h: 1.56, tint: [0.64, 0.68, 0.74, 1] }
-  ];
-  var southSegs = [[-21.2, -17.0], [-15.0, -6.0], [-4.0, 4.0], [6.0, 15.0], [17.0, 21.2]];
-  var southAisleXs = [-16.0, -5.0, 5.0, 16.0];
-  for (var sti = 0; sti < southTiers.length; sti++) {
-    var stT = southTiers[sti];
-    var yc = 3.40 + stT.h * 0.5;
-    for (var ssi2 = 0; ssi2 < southSegs.length; ssi2++) {
-      var sg2Mid = (southSegs[ssi2][0] + southSegs[ssi2][1]) * 0.5;
-      var sg2Len = southSegs[ssi2][1] - southSegs[ssi2][0];
-      dm('box', 'standConcrete', sg2Mid, yc, stT.z, 0, 0, 0, sg2Len, stT.h, 2.0, { tint: stT.tint });
-    }
-    for (var sax = 0; sax < southAisleXs.length; sax++) {
-      dm('box', 'standConcrete', southAisleXs[sax], yc, stT.z, 0, 0, 0, 2.0, stT.h, 2.0, { tint: [0.70, 0.75, 0.82, 1] });
-      dm('box', 'white', southAisleXs[sax], stT.yTop + 0.02, stT.z + 0.88, 0, 0, 0, 1.9, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
-    }
-  }
-  for (var sax2 = 0; sax2 < southAisleXs.length; sax2++) {
-    // Dốc thoai thoải nối liền hành lang Y=3.4 lên hàng ghế cao Khán Đài Nam (Z = 28.2..29.6 — QĐ 313!)
-    dm('wedge', 'standConcrete', southAisleXs[sax2], 4.18, 28.9, 0, 0, 0, 2.0, 1.56, 1.4, { tint: [0.72, 0.77, 0.84, 1] });
-    dm('box', 'redCarpet', southAisleXs[sax2], 3.41, 28.05, 0, 0, 0, 1.8, 0.02, 0.4, { tint: [1, 1, 1, 1] });
-  }
-  // Thanh ray gắn hàng ghế trên cả 4 Khán Đài (Nam, Tây, Đông, Bắc)
-  var southRowDefs = [
-    { z: 37.2, y: 3.40 }, { z: 35.0, y: 3.92 }, { z: 32.8, y: 4.44 }, { z: 30.6, y: 4.96 }
-  ];
-  for (var ri2 = 0; ri2 < southRowDefs.length; ri2++) {
-    dm('box', 'white', 0.0, southRowDefs[ri2].y + 0.06, southRowDefs[ri2].z - 0.02, 0, 0, 0, 42.0, 0.06, 0.10, { tint: [0.18, 0.22, 0.28, 1] });
+    drawSaigonHorizonRing3D(wgl, st.t);
   }
 
-  // 3) Khán Đài Tây (X ∈ [-35.6, -25.2]) & Khán Đài Đông (X ∈ [25.2, 35.6]) + Hành Lang Vòng 360° (Z ∈ [39.2, 98.8])
-  dm('box', 'standConcrete', -30.4, 3.34, 69.0, 0, 0, 0, 10.4, 0.12, 59.6, { tint: [0.78, 0.82, 0.86, 1], us: 3, vs: 14 });
-  dm('box', 'standConcrete',  30.4, 3.34, 69.0, 0, 0, 0, 10.4, 0.12, 59.6, { tint: [0.78, 0.82, 0.86, 1], us: 3, vs: 14 });
-  // Dải LED dẫn đường trên Hành Lang Vòng 360° (Tây, Đông, Bắc)
-  dm('box', 'white', -33.6, 3.41, 63.0, 0, 0, 0, 0.24, 0.015, 68.0, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.45 });
-  dm('box', 'white',  33.6, 3.41, 63.0, 0, 0, 0, 0.24, 0.015, 68.0, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.45 });
-  dm('box', 'white',   0.0, 3.41, 96.8, 0, 0, 0, 67.2, 0.015, 0.24, { tint: [0.98, 0.82, 0.22, 1], emissive: 0.45 });
-
-  var sideTiers = [
-    { off: 28.0, h: 0.52, yTop: 3.92, tint: [0.76, 0.80, 0.84, 1] },
-    { off: 29.6, h: 1.04, yTop: 4.44, tint: [0.70, 0.74, 0.80, 1] },
-    { off: 31.2, h: 1.56, yTop: 4.96, tint: [0.64, 0.68, 0.74, 1] }
-  ];
-  var sideSegs = [[41.0, 50.8], [53.2, 65.8], [68.2, 80.8], [83.2, 87.5]];
-  var sideVoms = [52.0, 67.0, 82.0];
-  for (var wti = 0; wti < sideTiers.length; wti++) {
-    var wt = sideTiers[wti];
-    var wyc = 3.40 + wt.h * 0.5;
-    for (var sgi = 0; sgi < sideSegs.length; sgi++) {
-      var sgMid = (sideSegs[sgi][0] + sideSegs[sgi][1]) * 0.5;
-      var sgLen = sideSegs[sgi][1] - sideSegs[sgi][0];
-      dm('box', 'standConcrete', -wt.off, wyc, sgMid, 0, 0, 0, 1.5, wt.h, sgLen, { tint: wt.tint });
-      dm('box', 'standConcrete',  wt.off, wyc, sgMid, 0, 0, 0, 1.5, wt.h, sgLen, { tint: wt.tint });
-    }
-    for (var svi = 0; svi < sideVoms.length; svi++) {
-      dm('box', 'standConcrete', -wt.off, wyc, sideVoms[svi], 0, 0, 0, 1.5, wt.h, 2.2, { tint: [0.70, 0.75, 0.82, 1] });
-      dm('box', 'standConcrete',  wt.off, wyc, sideVoms[svi], 0, 0, 0, 1.5, wt.h, 2.2, { tint: [0.70, 0.75, 0.82, 1] });
-      dm('box', 'white', -wt.off + 0.68, wt.yTop + 0.02, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.1, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
-      dm('box', 'white',  wt.off - 0.68, wt.yTop + 0.02, sideVoms[svi], 0, 0, 0, 0.14, 0.04, 2.1, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
-    }
-  }
-  for (var svi2 = 0; svi2 < sideVoms.length; svi2++) {
-    // Dốc thoai thoải lên Khán Đài Tây/Đông (thay cục tam cấp 0.78m dựng đứng — QĐ 313!)
-    dm('wedge', 'standConcrete', -32.45, 4.18, sideVoms[svi2], 0,  Math.PI * 0.5, 0, 2.2, 1.56, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
-    dm('wedge', 'standConcrete',  32.45, 4.18, sideVoms[svi2], 0, -Math.PI * 0.5, 0, 2.2, 1.56, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
-  }
-  var sideRowXs = [{ off: 26.4, y: 3.40 }, { off: 28.0, y: 3.92 }, { off: 29.6, y: 4.44 }, { off: 31.2, y: 4.96 }];
-  for (var sri = 0; sri < sideRowXs.length; sri++) {
-    var srInfo = sideRowXs[sri];
-    dm('box', 'white', -srInfo.off, srInfo.y + 0.06, 64.5, 0, 0, 0, 0.10, 0.06, 46.0, { tint: [0.18, 0.22, 0.28, 1] });
-    dm('box', 'white',  srInfo.off, srInfo.y + 0.06, 64.5, 0, 0, 0, 0.10, 0.06, 46.0, { tint: [0.18, 0.22, 0.28, 1] });
-  }
-
-  // 4) Khán Đài Bắc (X ∈ [-25.2, 25.2], Z ∈ [88.0, 98.8], Y = 3.4..4.96) + 3 Cổng Vomitory Bắc
-  dm('box', 'standConcrete', 0.0, 3.34, 93.4, 0, 0, 0, 50.4, 0.12, 10.8, { tint: [0.78, 0.82, 0.86, 1], us: 12, vs: 3 });
-  var northTiers = [
-    { z: 90.8, h: 0.52, yTop: 3.92, tint: [0.76, 0.80, 0.84, 1] },
-    { z: 92.4, h: 1.04, yTop: 4.44, tint: [0.70, 0.74, 0.80, 1] },
-    { z: 94.0, h: 1.56, yTop: 4.96, tint: [0.64, 0.68, 0.74, 1] }
-  ];
-  var northSegs = [[-24.2, -17.2], [-14.8, -1.2], [1.2, 14.8], [17.2, 24.2]];
-  for (var nti = 0; nti < northTiers.length; nti++) {
-    var nt = northTiers[nti];
-    var nyc = 3.40 + nt.h * 0.5;
-    for (var nsi = 0; nsi < northSegs.length; nsi++) {
-      var nMid = (northSegs[nsi][0] + northSegs[nsi][1]) * 0.5;
-      var nLen = northSegs[nsi][1] - northSegs[nsi][0];
-      dm('box', 'standConcrete', nMid, nyc, nt.z, 0, 0, 0, nLen, nt.h, 1.5, { tint: nt.tint });
-    }
-    for (var nvi2 = -16; nvi2 <= 16; nvi2 += 16) {
-      dm('box', 'standConcrete', nvi2, nyc, nt.z, 0, 0, 0, 2.2, nt.h, 1.5, { tint: [0.70, 0.75, 0.82, 1] });
-      dm('box', 'white', nvi2, nt.yTop + 0.02, nt.z - 0.68, 0, 0, 0, 2.1, 0.04, 0.14, { tint: [0.98, 0.82, 0.18, 1], emissive: 0.5 });
-    }
-  }
-  for (var nvi3 = -16; nvi3 <= 16; nvi3 += 16) {
-    // Dốc thoai thoải lên Khán Đài Bắc (thay cục tam cấp 0.78m dựng đứng — QĐ 313!)
-    dm('wedge', 'standConcrete', nvi3, 4.18, 95.35, 0, Math.PI, 0, 2.2, 1.56, 1.3, { tint: [0.72, 0.77, 0.84, 1] });
-  }
-  var northRowZs = [{ z: 89.2, y: 3.40 }, { z: 90.8, y: 3.92 }, { z: 92.4, y: 4.44 }, { z: 94.0, y: 4.96 }];
-  for (var nri = 0; nri < northRowZs.length; nri++) {
-    var nrInfo = northRowZs[nri];
-    dm('box', 'white', 0.0, nrInfo.y + 0.06, nrInfo.z + 0.02, 0, 0, 0, 48.0, 0.06, 0.10, { tint: [0.18, 0.22, 0.28, 1] });
-  }
-
-  // Vẽ toàn bộ 520+ Ghế Bucket 3D cong trên 4 mặt Khán Đài từ nguồn sự thật duy nhất (behind-camera culling + <= 16m trên khán đài giữ 60fps!)
-  var standSeatsRender = st.standSeats || buildStadiumStandSeatsData().allSeats;
-  var maxSeatDistSq = pigOnUpperStand ? 256.0 : 576.0;
-  if (!pigDeepInTunnel) {
-    for (var ssi = 0; ssi < standSeatsRender.length; ssi++) {
-      var sObj = standSeatsRender[ssi];
-      var sdx = sObj.x - cam.pos.x, sdz = sObj.z - cam.pos.z;
-      if (sdx * cam.F.x + sdz * cam.F.z < -1.8) continue;
-      if (sdx * sdx + sdz * sdz > 576.0 || sdx * sdx + sdz * sdz > maxSeatDistSq) continue;
-      drawFifaSeatUnitWebgl(wgl, sObj.x, sObj.y, sObj.z, sObj.seatCol, sObj.isVip, sObj.rotY);
+  var texSet = st._texSet || null;
+  function drawBox(x, y, z, w, h, d, col, tex) {
+    if (typeof wgl.drawMesh === 'function') {
+      wgl.drawMesh('box', tex || 'cobbleFloor', x, y, z, 0, 0, 0, w, h, d, { tint: col });
     }
   }
 
-  // 5) Lan can kính bảo vệ 4 mặt Khán Đài nhìn thẳng xuống sân 11v11
-  dm('box', 'white',   0.0, 4.42, 39.15, 0, 0, 0, 50.6, 0.08, 0.08, { tint: [0.96, 0.78, 0.28, 1] });
-  dm('box', 'white',   0.0, 4.42, 88.05, 0, 0, 0, 50.6, 0.08, 0.08, { tint: [0.96, 0.78, 0.28, 1] });
-  dm('box', 'white', -25.2, 4.42, 63.6,  0, 0, 0, 0.08, 0.08, 49.0, { tint: [0.96, 0.78, 0.28, 1] });
-  dm('box', 'white',  25.2, 4.42, 63.6,  0, 0, 0, 0.08, 0.08, 49.0, { tint: [0.96, 0.78, 0.28, 1] });
-  wgl.setBlend('alpha');
-  dm('quad', 'white',   0.0, 3.92, 39.15, 0, 0, 0, 50.6, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
-  dm('quad', 'white',   0.0, 3.92, 88.05, 0, 0, 0, 50.6, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
-  dm('quad', 'white', -25.2, 3.92, 63.6,  0, Math.PI * 0.5, 0, 49.0, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
-  dm('quad', 'white',  25.2, 3.92, 63.6,  0, Math.PI * 0.5, 0, 49.0, 1.0, 1, { tint: [0.74, 0.92, 1.0, 0.22] });
-  wgl.setBlend(null);
+  // 1. Nền sân đá cuội Phố Cổ Hội An (Y = 0)
+  drawBox(0, -0.25, 16, 34, 0.5, 34, [0.85, 0.82, 0.78], texSet && texSet.cobbleFloor);
 
-  // Sảnh Cúp Vàng VIP Kín Trần Y = 6.72m nối sau Khán Đài Nam (X ∈ [7.0, 16.5], Z ∈ [13.5, 25.5], cửa vòm ở Z = 25.5 X ∈ [8.4, 14.0])
-  dm('box', 'vipMarble', 11.75, 3.34, 19.50, 0, 0, 0, 9.6, 0.12, 12.1, { tint: [1, 1, 1, 1], us: 4, vs: 4 });
-  dm('box', 'redCarpet', 11.2,  3.406, 20.0, 0, 0, 0, 3.4, 0.012, 10.6, { tint: [1, 1, 1, 1], us: 1, vs: 4 });
-  dm('box', 'lockerWall', 11.75, 5.1, 13.5, 0, 0, 0, 9.6, 3.4, 0.16, { tint: [1, 1, 1, 1], us: 3, vs: 1 });
-  dm('box', 'lockerWall', 16.5,  5.1, 19.50,0, 0, 0, 0.16, 3.4, 12.1, { tint: [1, 1, 1, 1], us: 4, vs: 1 });
-  dm('box', 'lockerWall', 7.0,   5.1, 19.50,0, 0, 0, 0.16, 3.4, 12.1, { tint: [1, 1, 1, 1], us: 4, vs: 1 });
-  // Trần Sảnh Cúp Vàng VIP kín 100% + Phù điêu Trống Đồng trần phát sáng
-  dm('box', 'lockerWall', 11.75, 6.72, 19.50,0, 0, 0, 9.8, 0.16, 12.2, { tint: [0.38, 0.22, 0.18, 1], us: 3, vs: 4 });
-  dm('cyl', 'dongSonCenter', 11.75, 6.60, 19.50, 0, 0, 0, 1.8, 0.06, 1.8, { tint: [1.0, 0.90, 0.45, 1], emissive: 0.72 });
-  dm('quad', 'hallOfChampions',  11.75, 5.15, 13.62, 0, 0, 0, 6.2, 2.4, 1, { tint: [1, 1, 1, 1] });
-  dm('quad', 'vipPressBackdrop', 16.38, 5.15, 20.2,  0, -Math.PI * 0.5, 0, 6.4, 2.5, 1, { tint: [1, 1, 1, 1] });
-  drawStadiumTrophyAndDrumWebgl(wgl, 11.2, 3.4, 18.6, st.t);
+  // 2. Tường vôi vàng Phố Cổ bao quanh 4 phía
+  drawBox(0, 2.3, 32.5, 34, 4.6, 1.0, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
+  drawBox(0, 4.9, 32.2, 34.4, 0.7, 1.8, [0.75, 0.42, 0.32], texSet && texSet.roofTile);
+  drawBox(-16.5, 2.3, 16, 1.0, 4.6, 34, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
+  drawBox(-16.2, 4.9, 16, 1.8, 0.7, 34.4, [0.75, 0.42, 0.32], texSet && texSet.roofTile);
+  drawBox(16.5, 2.3, 16, 1.0, 4.6, 34, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
+  drawBox(16.2, 4.9, 16, 1.8, 0.7, 34.4, [0.75, 0.42, 0.32], texSet && texSet.roofTile);
+  drawBox(-9.5, 2.3, 0, 14, 4.6, 1.0, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
+  drawBox(9.5, 2.3, 0, 14, 4.6, 1.0, [0.95, 0.85, 0.55], texSet && texSet.hoiAnWall);
+  drawBox(0, 4.1, 0, 6.2, 1.2, 1.1, [0.55, 0.32, 0.18], texSet && texSet.gateSign);
 
-  // G. SÂN CỎ 11v11 TRỐNG ĐỒNG (X ∈ [-22, 22], Z ∈ [52, 82], Y = 0.8) + CABIN KÍNH RECARO CONG + RÀO LED 4 MẶT + 4 CỜ GÓC
-  dm('box', 'pisteTrack', 0.0, 0.72, 66.0, 0, 0, 0, 56.0, 0.14, 44.0, { tint: [1, 1, 1, 1], us: 10, vs: 8 });
-  dm('box', 'fifaGrass',  0.0, 0.804, 67.0, 0, 0, 0, 44.0, 0.016, 30.0, { tint: [1, 1, 1, 1], us: 11, vs: 7 });
-  dm('box', 'white',  0.0,   0.818, 52.0, 0, 0, 0, 44.0, 0.01, 0.14, { tint: [1, 1, 1, 1], emissive: 0.25 });
-  dm('box', 'white',  0.0,   0.818, 82.0, 0, 0, 0, 44.0, 0.01, 0.14, { tint: [1, 1, 1, 1], emissive: 0.25 });
-  dm('box', 'white', -22.0,  0.818, 67.0, 0, 0, 0, 0.14, 0.01, 30.0, { tint: [1, 1, 1, 1], emissive: 0.25 });
-  dm('box', 'white',  22.0,  0.818, 67.0, 0, 0, 0, 0.14, 0.01, 30.0, { tint: [1, 1, 1, 1], emissive: 0.25 });
-  dm('box', 'white',  0.0,   0.818, 67.0, 0, 0, 0, 0.12, 0.01, 30.0, { tint: [1, 1, 1, 1], emissive: 0.25 });
-  dm('box', 'white', -18.5,  0.818, 60.0, 0, 0, 0, 7.0, 0.01, 0.12, { tint: [1, 1, 1, 1] });
-  dm('box', 'white', -18.5,  0.818, 74.0, 0, 0, 0, 7.0, 0.01, 0.12, { tint: [1, 1, 1, 1] });
-  dm('box', 'white', -15.0,  0.818, 67.0, 0, 0, 0, 0.12, 0.01, 14.1, { tint: [1, 1, 1, 1] });
-  dm('box', 'white',  18.5,  0.818, 60.0, 0, 0, 0, 7.0, 0.01, 0.12, { tint: [1, 1, 1, 1] });
-  dm('box', 'white',  18.5,  0.818, 74.0, 0, 0, 0, 7.0, 0.01, 0.12, { tint: [1, 1, 1, 1] });
-  dm('box', 'white',  15.0,  0.818, 67.0, 0, 0, 0, 0.12, 0.01, 14.1, { tint: [1, 1, 1, 1] });
-  wgl.setBlend('alpha');
-  dm('quad', 'dongSonCenter', 0.0, 0.824, 67.0, -Math.PI * 0.5, 0, 0, 7.2, 7.2, 1, { tint: [1, 0.96, 0.65, 0.84], emissive: 0.42 });
-  wgl.setBlend(null);
-
-  var cCorners = [[-22.0, 52.0], [22.0, 52.0], [-22.0, 82.0], [22.0, 82.0]];
-  for (var cci = 0; cci < cCorners.length; cci++) {
-    dm('cyl', 'white', cCorners[cci][0], 1.4, cCorners[cci][1], 0, 0, 0, 0.05, 1.2, 0.05, { tint: [0.98, 0.98, 0.98, 1] });
-    dm('box', 'white', cCorners[cci][0] + 0.18, 1.9, cCorners[cci][1], 0, 0, 0, 0.36, 0.22, 0.04, { tint: [0.92, 0.14, 0.14, 1] });
+  // 3. Nhà Thủy Tạ (Trà Quán) ở trung tâm
+  var pillars = [[-3.8, 13.8], [3.8, 13.8], [-3.8, 20.2], [3.8, 20.2]];
+  for (var p = 0; p < pillars.length; p++) {
+    drawBox(pillars[p][0], 1.75, pillars[p][1], 0.36, 3.5, 0.36, [0.58, 0.34, 0.18], texSet && texSet.darkWood);
   }
-  drawStadiumGoalWebgl(wgl, -22.0, -1);
-  drawStadiumGoalWebgl(wgl,  22.0,  1);
-  drawTechnicalDugoutWebgl(wgl, -7.6, 47.0, [0.86, 0.16, 0.16, 1]);
-  drawTechnicalDugoutWebgl(wgl,  7.6, 47.0, [0.16, 0.42, 0.86, 1]);
+  drawBox(0, 3.7, 17.0, 9.2, 0.45, 8.2, [0.78, 0.42, 0.30], texSet && texSet.roofTile);
+  drawBox(0, 4.25, 17.0, 6.4, 0.5, 5.4, [0.72, 0.36, 0.26], texSet && texSet.roofTile);
+  drawBox(0, 3.1, 13.5, 3.6, 0.7, 0.15, [0.95, 0.85, 0.55], texSet && texSet.teaSign);
+  drawBox(0, 0.38, 16.6, 1.5, 0.76, 0.9, [0.62, 0.38, 0.20], texSet && texSet.darkWood);
 
-  dm('box', 'ledPitchBoard',   0.0,  1.25, 49.8, 0, 0, 0, 42.0, 0.9, 0.24, { tint: [1, 1, 1, 1], us: 2.0, vs: 1, emissive: 0.62 });
-  dm('box', 'ledPitchBoard',   0.0,  1.25, 84.2, 0, 0, 0, 46.0, 0.9, 0.24, { tint: [1, 1, 1, 1], us: 2.0, vs: 1, emissive: 0.62 });
-  dm('box', 'ledPitchBoard', -24.2,  1.25, 67.0, 0, 0, 0, 0.24, 0.9, 36.0, { tint: [1, 1, 1, 1], us: 1.5, vs: 1, emissive: 0.62 });
-  dm('box', 'ledPitchBoard',  24.2,  1.25, 67.0, 0, 0, 0, 0.24, 0.9, 36.0, { tint: [1, 1, 1, 1], us: 1.5, vs: 1, emissive: 0.62 });
+  // 4. Hồ Sen Cá Koi
+  drawBox(11.6, 0.04, 25.1, 6.4, 0.08, 7.4, [0.22, 0.62, 0.74], texSet && texSet.koiWater);
+  drawBox(11.6, 0.18, 21.3, 6.8, 0.36, 0.3, [0.55, 0.52, 0.48], texSet && texSet.cobbleFloor);
+  drawBox(11.6, 0.18, 28.9, 6.8, 0.36, 0.3, [0.55, 0.52, 0.48], texSet && texSet.cobbleFloor);
+  drawBox(8.3, 0.18, 25.1, 0.3, 0.36, 7.4, [0.55, 0.52, 0.48], texSet && texSet.cobbleFloor);
 
-  // H. TẦNG 2 KHÁN ĐÀI 4 MẶT + 4 KHỐI GÓC BO VÁT 45° KHÉP KÍN 360° + DẢI LED RIBBON + MÁI VÒM TRỐNG ĐỒNG + MÁY BAY
-  dm('box', 'ribbonLedTex',                   0.0, 6.0,             99.0, 0, 0, 0, 70.0, 0.88, 0.34, { tint: [1, 1, 1, 1], us: 3.0, vs: 1, emissive: 0.85 });
-  dm('steppedStandBank', 'grandstandRedGold', 0.0, 6.4 - waveBoost, 99.6, 0, 0, 0, 72.0, 4.8, 5.6, { tint: [1, 1, 1, 1], us: 9, vs: 1.5 });
-
-  // Khán Đài Nam Tầng 2 (tọa lạc trên mái Hành Lang Nam & Sảnh VIP Y = 6.82m, hướng +Z nhìn xuống sân!)
-  dm('box', 'ribbonLedTex',                   0.0, 6.45,            25.6, 0, 0, 0, 70.0, 0.72, 0.34, { tint: [1, 1, 1, 1], us: 3.0, vs: 1, emissive: 0.85 });
-  dm('steppedStandBank', 'grandstandRedGold', 0.0, 6.82 - waveBoost,25.5, 0, Math.PI, 0, 70.0, 4.6, 5.4, { tint: [1, 1, 1, 1], us: 9, vs: 1.5 });
-  dm('quad', 'bannerVnChamp',                 0.0, 11.9,            20.35,0, 0, 0, 26.0, 2.4, 1, { tint: [1, 1, 1, 1], emissive: 0.65 });
-
-  dm('box', 'ribbonLedTex',                   -35.7, 6.0,             64.0, 0, 0, 0, 0.34, 0.88, 72.0, { tint: [1, 1, 1, 1], us: 3.0, vs: 1, emissive: 0.85 });
-  dm('steppedStandBank', 'grandstandRedGold', -36.3, 6.4 + waveBoost, 64.0, 0, -Math.PI * 0.5, 0, 72.0, 4.8, 5.4, { tint: [1, 1, 1, 1], us: 9, vs: 1.5 });
-
-  dm('box', 'ribbonLedTex',                    35.7, 6.0,             64.0, 0, 0, 0, 0.34, 0.88, 72.0, { tint: [1, 1, 1, 1], us: 3.0, vs: 1, emissive: 0.85 });
-  dm('steppedStandBank', 'grandstandRedGold',  36.3, 6.4 - waveBoost, 64.0, 0,  Math.PI * 0.5, 0, 72.0, 4.8, 5.4, { tint: [1, 1, 1, 1], us: 9, vs: 1.5 });
-
-  // 4 Khối Khán Đài Góc Bo Vát ±45° Khép Kín Tầng 1 + Tầng 2 + Tường Bao Góc + Mái Vòm (SW, SE, NW, NE — 0% hở góc!)
-  var bowlCorners = [
-    { t1x: -25.6, t1z: 36.2, cx: -31.8, cz: 30.2, ry: -Math.PI * 0.75, wx: -34.2, wz: 28.0, roofX: -32.8, roofZ: 29.2, tilt: -0.14 },
-    { t1x:  25.6, t1z: 36.2, cx:  31.8, cz: 30.2, ry:  Math.PI * 0.75, wx:  34.2, wz: 28.0, roofX:  32.8, roofZ: 29.2, tilt: -0.14 },
-    { t1x: -25.6, t1z: 90.6, cx: -31.8, cz: 93.8, ry: -Math.PI * 0.25, wx: -34.2, wz: 96.0, roofX: -32.8, roofZ: 94.8, tilt:  0.14 },
-    { t1x:  25.6, t1z: 90.6, cx:  31.8, cz: 93.8, ry:  Math.PI * 0.25, wx:  34.2, wz: 96.0, roofX:  32.8, roofZ: 94.8, tilt:  0.14 }
-  ];
-  for (var bci = 0; bci < bowlCorners.length; bci++) {
-    var bc = bowlCorners[bci];
-    dm('steppedStandBank', 'grandstandRedGold', bc.t1x, 3.40,           bc.t1z, 0, bc.ry, 0, 9.2,  1.60, 4.2, { tint: [1, 1, 1, 1], us: 2, vs: 1 });
-    dm('steppedStandBank', 'grandstandRedGold', bc.cx, 6.4 - waveBoost, bc.cz,  0, bc.ry, 0, 18.0, 4.8,  5.4, { tint: [1, 1, 1, 1], us: 3, vs: 1.5 });
-    dm('box', 'ribbonLedTex',                   bc.cx, 6.0, bc.cz, 0, bc.ry, 0, 18.0, 0.88, 0.34, { tint: [1, 1, 1, 1], us: 1.0, vs: 1, emissive: 0.85 });
-    dm('box', 'lockerWall',                     bc.wx, 8.6, bc.wz, 0, bc.ry, 0, 22.0, 10.6, 0.32, { tint: [0.16, 0.20, 0.28, 1], us: 4, vs: 2 });
-    dm('box', 'roofTrongDong',                  bc.roofX, 13.4, bc.roofZ, bc.tilt, bc.ry, 0, 22.0, 0.42, 10.6, { tint: [1, 1, 1, 1], us: 4, vs: 1, emissive: 0.18 });
+  // 5. Ghế gỗ quanh sân
+  for (var j = 0; j < st.stools.length; j++) {
+    var b = st.stools[j];
+    drawBox(b.x, 0.24, b.z, b.w, 0.48, b.d, [0.60, 0.36, 0.18], texSet && texSet.darkWood);
   }
 
-  // Tường bao kín phía sau Hành Lang Vòng 360° — Tây, Đông, Bắc & Nam (đóng trọn Y = 3.4..13.8, mở đúng 2 cửa Vomitory & 1 cửa Sảnh VIP!)
-  dm('box', 'lockerWall', -35.6, 8.6, 62.0, 0, 0, 0, 0.28, 10.6, 73.2, { tint: [0.18, 0.22, 0.28, 1], us: 16, vs: 2 });
-  dm('box', 'lockerWall',  35.6, 8.6, 62.0, 0, 0, 0, 0.28, 10.6, 73.2, { tint: [0.18, 0.22, 0.28, 1], us: 16, vs: 2 });
-  dm('box', 'lockerWall',   0.0, 8.6, 98.8, 0, 0, 0, 71.4, 10.6, 0.28, { tint: [0.18, 0.22, 0.28, 1], us: 16, vs: 2 });
-  // Tường bao Nam Tầng 1 (Z = 25.45) chừa đúng 3 cửa vòm + Tường bao Nam Tầng 2 (Z = 20.1, Y = 6.7..13.8)
-  dm('box', 'lockerWall', -20.8, 5.1, 25.45, 0, 0, 0, 29.2, 3.4, 0.24, { tint: [0.18, 0.22, 0.28, 1], us: 6, vs: 1 });
-  dm('box', 'lockerWall',   0.0, 5.1, 25.45, 0, 0, 0,  7.6, 3.4, 0.24, { tint: [0.18, 0.22, 0.28, 1], us: 2, vs: 1 });
-  dm('box', 'lockerWall',   7.3, 5.1, 25.45, 0, 0, 0,  2.2, 3.4, 0.24, { tint: [0.18, 0.22, 0.28, 1], us: 1, vs: 1 });
-  dm('box', 'lockerWall',  24.8, 5.1, 25.45, 0, 0, 0, 21.6, 3.4, 0.24, { tint: [0.18, 0.22, 0.28, 1], us: 5, vs: 1 });
-  dm('box', 'white',       11.2, 6.45,25.45, 0, 0, 0,  5.8, 0.65,0.28, { tint: [0.96, 0.78, 0.18, 1], emissive: 0.45 });
-  dm('box', 'lockerWall',   0.0, 10.3,20.1,  0, 0, 0, 71.4, 7.2, 0.28, { tint: [0.18, 0.22, 0.28, 1], us: 16, vs: 2 });
-  dm('box', 'standConcrete',0.0, 6.72,22.8,  0, 0, 0, 71.2, 0.16, 5.4, { tint: [0.22, 0.25, 0.32, 1] });
-
-  // Mái vòm Trống Đồng Đông Sơn + Giàn kèo thép không gian 4 cánh phủ trên Tầng 2
-  dm('box', 'roofTrongDong',   0.0, 13.6, 100.8,  0.14, 0, 0, 76.0, 0.42, 9.6, { tint: [1, 1, 1, 1], us: 12, vs: 1, emissive: 0.18 });
-  dm('box', 'roofTrongDong', -37.2, 13.6,  64.0,  0, 0,  0.14, 9.6, 0.42, 74.0,{ tint: [1, 1, 1, 1], us: 10, vs: 1, emissive: 0.18 });
-  dm('box', 'roofTrongDong',  37.2, 13.6,  64.0,  0, 0, -0.14, 9.6, 0.42, 74.0,{ tint: [1, 1, 1, 1], us: 10, vs: 1, emissive: 0.18 });
-  dm('box', 'roofTrongDong',   0.0, 13.6,  24.2, -0.14, 0, 0, 76.0, 0.42, 9.6, { tint: [1, 1, 1, 1], us: 12, vs: 1, emissive: 0.18 });
-  for (var trk = -24; trk <= 24; trk += 12) {
-    dm('box', 'white', trk, 13.1, 96.8, 0.14, 0, 0, 0.28, 0.32, 8.4, { tint: [0.78, 0.84, 0.90, 1] });
+  // 6. Đèn lồng Hội An
+  for (var l = 0; l < st.lanterns.length; l++) {
+    var ln = st.lanterns[l];
+    var sway = Math.sin(st.t * 1.8 + ln.phase) * 0.08;
+    drawBox(ln.x + sway, ln.y, ln.z, 0.42, 0.56, 0.42, [0.98, 0.72, 0.35], texSet && texSet.lanternSilk);
   }
 
-  var sbTex = ensureStadiumScoreboardTex(wgl, st.vnScore, isGoalFlash);
-  dm('quad', sbTex,           0.0,   11.6, 98.2, 0, Math.PI, 0, 19.5, 4.8, 1, { tint: [1, 1, 1, 1], emissive: 1.0 });
-  dm('quad', 'bannerVnChamp', -35.0, 10.6, 64.0, 0, Math.PI * 0.5, 0, 26.0, 2.6, 1, { tint: [1, 1, 1, 1], emissive: 0.65 });
-  dm('quad', 'bannerVnChamp',  35.0, 10.6, 64.0, 0, -Math.PI * 0.5, 0, 26.0, 2.6, 1, { tint: [1, 1, 1, 1], emissive: 0.65 });
-
-  drawFloodlightTowerWebgl(wgl, -36.0, 39.5,  Math.PI * 0.25);
-  drawFloodlightTowerWebgl(wgl,  36.0, 39.5, -Math.PI * 0.25);
-  drawFloodlightTowerWebgl(wgl, -36.0, 96.5,  Math.PI * 0.75);
-  drawFloodlightTowerWebgl(wgl,  36.0, 96.5, -Math.PI * 0.75);
-
-  // 4 Luồng Tia Sáng Đèn Pha Bán Trong Suốt Chiếu Xuống Sân Cỏ 11v11 + Máy Bay Bay Ngang Trời Đêm
-  if (isOutdoor) {
-    wgl.setBlend('add');
-    var beams = [[-19.5, 51.5, 0.42, -0.42], [19.5, 51.5, 0.42, 0.42], [-19.5, 79.5, -0.42, -0.42], [19.5, 79.5, -0.42, 0.42]];
-    for (var bbi = 0; bbi < beams.length; bbi++) {
-      dm('cone', 'white', beams[bbi][0], 11.8, beams[bbi][1], beams[bbi][2], 0, beams[bbi][3], 9.5, 16.0, 9.5, {
-        tint: [1.0, 0.96, 0.78, 0.06], emissive: 1.2
-      });
-    }
-    wgl.setBlend(null);
-    drawStadiumAirplaneWebgl(wgl, st);
+  // 7. NPCs
+  for (var k = 0; k < st.npcs.length; k++) {
+    var n = st.npcs[k];
+    drawBox(n.x, 0.55, n.z, 0.44, 1.1, 0.36, [0.85, 0.45, 0.35], null);
+    drawBox(n.x, 1.25, n.z, 0.34, 0.34, 0.34, [0.96, 0.80, 0.68], null);
   }
 
-  // Quả bóng FIFA 3D trên sân cỏ
-  wgl.setBlend('alpha');
-  dm('cyl', 'white', st.ball.x, 0.82, st.ball.z, 0, 0, 0, 0.36, 0.01, 0.36, { tint: [0.05, 0.08, 0.05, 0.35], emissive: 1.0 });
-  wgl.setBlend(null);
-  dm('sphere', 'white', st.ball.x, st.ball.y + 0.14, st.ball.z, 0, st.t * 3, 0, 0.34, 0.34, 0.34, { tint: [0.99, 0.99, 0.99, 1], specPow: 96 });
+  // 8. Chú Heo Con
+  drawBox(st.pigX, st.pigY + 0.38, st.pigZ, 0.68, 0.62, 0.72, [0.98, 0.68, 0.74], null);
 
-  // I. TOÀN BỘ 22 CẦU THỦ + 3 TRỌNG TÀI + 2 HLV + 8 DỰ BỊ + AN NINH + 185+ CĐV NGỒI 4 KHÁN ĐÀI & CHÚ HEO
-  if (typeof drawHumanBillboardWebgl === 'function') {
-    for (var hi = 0; hi < st.npcs.length; hi++) {
-      var h = st.npcs[hi];
-      if (pigDeepInTunnel && (h.role === 'vn_fan' || h.y >= 0.7)) continue;
-      if (pigOnUpperStand && h.y < 0.7) continue;
-      var hdx = h.x - cam.pos.x, hdz = h.z - cam.pos.z;
-      if (hdx * cam.F.x + hdz * cam.F.z < -2.0) continue;
-      var distSq = hdx * hdx + hdz * hdz;
-      var maxDistSq = h.role === 'vn_fan' ? 676.0 : 4624.0;
-      if (distSq > maxDistSq) continue;
-      h.skipShadow = distSq > 196.0;
-      drawHumanBillboardWebgl(wgl, cam, h, st.t);
-    }
+  if (typeof wgl.endFrame === 'function') {
+    wgl.endFrame();
   }
-  if (typeof drawPigBillboardWebgl === 'function') {
-    drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
-  }
-  if (typeof drawPhysicsDebugOverlay === 'function') {
-    drawPhysicsDebugOverlay(wgl, st.pig, getStadiumPhysicsData(st).boxes);
-  }
-
-  // J. VÒNG SÓNG CHẠM SÀN & PHÁO GIẤY CỔ VŨ
-  wgl.setBlend('add');
-  for (var ri = 0; ri < st.ripples.length; ri++) {
-    var rp = st.ripples[ri];
-    var rAlpha = Math.max(0, 1 - rp.t / 0.75) * 0.75;
-    dm('torus', 'white', rp.x, (rp.y || 0) + 0.03, rp.z, Math.PI * 0.5, 0, 0, 0.35 + rp.t * 0.9, 0.35 + rp.t * 0.9, 0.2, { tint: [0.98, 0.84, 0.28, rAlpha], emissive: 1.2 });
-  }
-  if (isGoalFlash || (st.confettiUntil && st.t < st.confettiUntil)) {
-    for (var ci = 0; ci < 26; ci++) {
-      var cAng = ci * 0.52 + st.t * 2.2;
-      var cRad = 1.4 + (ci % 5) * 0.55;
-      var cy = (p.y || 0) + 0.6 + ((ci * 0.37 + st.t * 1.4) % 2.8);
-      dm('box', 'white', p.x + Math.cos(cAng) * cRad, cy, p.z + Math.sin(cAng) * cRad, st.t * 3, st.t * 2, 0, 0.14, 0.14, 0.04, {
-        tint: ci % 2 === 0 ? [1.0, 0.88, 0.18, 0.92] : [0.92, 0.16, 0.16, 0.92],
-        emissive: 1.3
-      });
-    }
-  }
-  wgl.setBlend(null);
 }
 
-/* ==================== 5. FALLBACK CANVAS2D CHO HEADLESS SMOKE TEST (TEST 183) ==================== */
-function drawFootballSprite3D(ctx, cam, wx, wy, wz) {
-  var pr = projectPoint3D(cam, wx, wy, wz);
-  if (!pr || pr.cz > 34 || pr.cz < 0.35) return;
-  var r = Math.max(3, Math.min(14, pr.scale * 0.18));
-  var px = Math.round(pr.sx), py = Math.round(pr.sy);
-  ctx.save();
-  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#111827'; ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#111827';
-  ctx.beginPath(); ctx.arc(px, py, r * 0.36, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-}
-
-function drawGoldenTrophySprite3D(ctx, cam, wx, wy, wz, t) {
-  var pr = projectPoint3D(cam, wx, wy, wz);
-  if (!pr || pr.cz > 28 || pr.cz < 0.4) return;
-  var u = Math.max(0.55, Math.min(3.4, pr.scale / 36));
-  var px = Math.round(pr.sx), py = Math.round(pr.sy);
-  ctx.save();
-  ctx.globalAlpha = 0.26 + Math.sin(t * 4) * 0.08;
-  ctx.fillStyle = '#FDE047';
-  ctx.beginPath(); ctx.arc(px, py - 12 * u, 16 * u, 0, Math.PI * 2); ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = '#16A34A';
-  ctx.fillRect(px - 5.2 * u, py - 5 * u, 10.4 * u, 2 * u);
-  ctx.fillStyle = '#F59E0B';
-  ctx.fillRect(px - 3.5 * u, py - 15 * u, 7 * u, 10 * u);
-  ctx.fillStyle = '#FACC15'; ctx.strokeStyle = '#78350F'; ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.arc(px, py - 19 * u, 6.2 * u, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.restore();
-}
-
-function renderStadiumTpsScene(ctx, cam, st, W, H) {
-  var room = st.room || st.zone || 'fan_concourse';
-  var isPitch = room === 'pitch_arena' || room === 'pitchside' || room === 'stands_south';
-  var isTrophy = room === 'trophy_vip';
-
-  ctx.fillStyle = isPitch ? '#0F172A' : (isTrophy ? '#3B0D0C' : '#2B120C');
-  ctx.fillRect(0, 0, W, H);
-
-  if (isPitch) {
-    drawPoly3D(ctx, cam, [[-6, 0, 0], [6, 0, 0], [6, 0, 14.8], [-6, 0, 14.8]], '#9A3412', '#7C2D12', 1);
-    drawPoly3D(ctx, cam, [[-4.4, 0.005, 1.2], [4.4, 0.005, 1.2], [4.4, 0.005, 13.8], [-4.4, 0.005, 13.8]], '#15803D', '#FFFFFF', 2.0);
-    for (var pz = 1.2; pz < 13.4; pz += 1.6) {
-      drawPoly3D(ctx, cam, [[-4.36, 0.008, pz], [4.36, 0.008, pz], [4.36, 0.008, pz + 0.8], [-4.36, 0.008, pz + 0.8]], '#16A34A', null, 0);
-    }
-    drawPoly3D(ctx, cam, [[-4.36, 0.012, 7.36], [4.36, 0.012, 7.36], [4.36, 0.012, 7.44], [-4.36, 0.012, 7.44]], '#FFFFFF', null, 0);
-    drawPoly3D(ctx, cam, [[-1.3, 0.014, 6.2], [1.3, 0.014, 6.2], [1.3, 0.014, 8.6], [-1.3, 0.014, 8.6]], 'rgba(250,204,21,0.18)', '#FDE047', 1.5);
-  } else if (isTrophy) {
-    drawPoly3D(ctx, cam, [[-6, 0, 0], [6, 0, 0], [6, 0, 14.8], [-6, 0, 14.8]], '#E7E0D0', '#A89F8D', 1);
-    drawPoly3D(ctx, cam, [[-1.95, 0.01, 1.0], [1.95, 0.01, 1.0], [1.95, 0.01, 13.6], [-1.95, 0.01, 13.6]], '#991B1B', '#F4B93B', 2.0);
-  } else {
-    drawPoly3D(ctx, cam, [[-6, 0, 0], [6, 0, 0], [6, 0, 14.0], [-6, 0, 14.0]], '#334155', '#1E293B', 1);
-    for (var lz = 0; lz < 13.6; lz += 1.6) {
-      drawPoly3D(ctx, cam, [[-6, 0.004, lz], [6, 0.004, lz], [6, 0.004, lz + 0.8], [-6, 0.004, lz + 0.8]], '#3E4C5E', null, 0);
-    }
-    drawPoly3D(ctx, cam, [[-1.65, 0.008, 0.3], [1.65, 0.008, 0.3], [1.65, 0.008, 14.0], [-1.65, 0.008, 14.0]], '#991B1B', '#F4B93B', 1.8);
-  }
-
-  drawPoly3D(ctx, cam, [[-6, 3.85, 0], [6, 3.85, 0], [6, 3.85, 14.8], [-6, 3.85, 14.8]], isPitch ? '#1E293B' : '#3B1810', '#F4B93B', 1.2);
-  drawPoly3D(ctx, cam, [[-6, 0, 0], [-6, 0, 14.8], [-6, 3.85, 14.8], [-6, 3.85, 0]], '#4A1812', '#78350F', 1);
-  drawPoly3D(ctx, cam, [[6, 0, 14.8], [6, 0, 0], [6, 3.85, 0], [6, 3.85, 14.8]], '#42140F', '#78350F', 1);
-  drawPoly3D(ctx, cam, [[-6, 0, 14.8], [6, 0, 14.8], [6, 3.85, 14.8], [-6, 3.85, 14.8]], '#3B100C', '#78350F', 1);
-
-  if (typeof drawStadiumRoomWalls3D === 'function') {
-    drawStadiumRoomWalls3D(ctx, cam, room, st);
-  }
-
-  if (isPitch) {
-    drawBox3D(ctx, cam, -1.75, 0, 13.45, 0.14, 1.85, 0.14, { top: '#FFFFFF', front: '#F8FAFC', side: '#E2E8F0', stroke: '#0F172A' });
-    drawBox3D(ctx, cam,  1.75, 0, 13.45, 0.14, 1.85, 0.14, { top: '#FFFFFF', front: '#F8FAFC', side: '#E2E8F0', stroke: '#0F172A' });
-    drawBox3D(ctx, cam,  0.00, 1.75, 13.45, 3.64, 0.14, 0.14, { top: '#FFFFFF', front: '#F8FAFC', side: '#E2E8F0', stroke: '#0F172A' });
-    drawBox3D(ctx, cam, -5.0, 0, 7.0, 1.1, 0.45, 3.6, { top: '#DA251D', front: '#991B1B', side: '#7F1D1D', stroke: '#FDE047' });
-    drawBox3D(ctx, cam,  5.0, 0, 5.5, 1.1, 0.45, 3.6, { top: '#1E40AF', front: '#1E3A8A', side: '#172554', stroke: '#93C5FD' });
-    drawFootballSprite3D(ctx, cam, 0.0, 0.14, 7.4);
-  } else if (isTrophy) {
-    drawBox3D(ctx, cam, 0, 0, 8.3, 2.15, 0.92, 1.45, { top: '#7F1D1D', front: '#451A03', side: '#3B100C', stroke: '#FDE047' });
-    drawGoldenTrophySprite3D(ctx, cam, -0.42, 1.05, 8.3, st.t);
-    drawBox3D(ctx, cam, 0, 0, 12.2, 4.4, 0.86, 1.15, { top: '#991B1B', front: '#7F1D1D', side: '#450A0A', stroke: '#FDE047' });
-    for (var ti = 0; ti < 3; ti++) {
-      drawBox3D(ctx, cam, -1.1 + ti * 1.1, 0.86, 11.9, 0.16, 0.26, 0.16, { top: '#1E293B', front: '#0F172A', side: '#334155', stroke: '#FDE047' });
-    }
-  } else {
-    drawBox3D(ctx, cam, -5.0, 0, 6.6, 1.15, 0.48, 9.6, { top: '#991B1B', front: '#7F1D1D', side: '#450A0A', stroke: '#F4B93B' });
-    drawBox3D(ctx, cam, 0, 0, 5.8, 1.75, 0.76, 1.15, { top: '#166534', front: '#78350F', side: '#451A03', stroke: '#F4B93B' });
-    drawBox3D(ctx, cam, 4.1, 0, 3.8, 1.45, 0.68, 1.45, { top: '#38BDF8', front: '#CBD5E1', side: '#94A3B8', stroke: '#0284C7' });
-    for (var s2 = 0; s2 < 6; s2++) {
-      drawBox3D(ctx, cam, 4.3, 0, 7.0 + s2 * 0.85, 1.7, 0.28 * (s2 + 1), 0.75, { top: '#991B1B', front: '#7F1D1D', side: '#450A0A', stroke: '#F4B93B' });
-    }
-  }
-
-  for (var hIdx = 0; hIdx < 3; hIdx++) {
-    var npc = st.npcs[hIdx];
-    if (npc) drawHumanTps3D(ctx, cam, npc, st.t);
-  }
-  drawPigTps3D(ctx, cam, st.pig, st.t);
+function renderStadiumTpsScene(ctx, cam, st, vw, vh) {
+  if (!ctx) return;
+  ctx.fillStyle = '#12101C';
+  ctx.fillRect(0, 0, vw, vh);
+  ctx.fillStyle = '#4B443E';
+  ctx.fillRect(0, vh * 0.45, vw, vh * 0.55);
+  ctx.fillStyle = '#E8B838';
+  ctx.fillRect(vw * 0.1, vh * 0.2, vw * 0.8, vh * 0.25);
+  ctx.fillStyle = '#7D3222';
+  ctx.fillRect(vw * 0.08, vh * 0.14, vw * 0.84, vh * 0.07);
+  ctx.fillStyle = '#1C5B6E';
+  ctx.fillRect(vw * 0.65, vh * 0.58, vw * 0.25, vh * 0.18);
+  ctx.fillStyle = '#F9A8D4';
+  ctx.fillRect(vw * 0.5 - 10, vh * 0.68 - 10, 20, 20);
 }
 `}},868,[]);
 __d(function(_g,_r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"ProfileView",{enumerable:!0,get:function(){return R}});var t=_r(_d[0]),n=e(_r(_d[1])),o=e(_r(_d[2])),s=e(_r(_d[3])),l=e(_r(_d[4])),r=e(_r(_d[5])),d=_r(_d[6]),u=_r(_d[7]),c=e(_r(_d[8])),g=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){if('default'!==n){var o=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,o.get?o:{enumerable:!0,get:function(){return e[n]}})}}),t.default=e,t})(_r(_d[9])),f=_r(_d[10]),y=_r(_d[11]),S=_r(_d[12]),h=_r(_d[13]),p=_r(_d[14]),v=_r(_d[15]),A=_r(_d[16]),x=_r(_d[17]),I=_r(_d[18]),_=_r(_d[19]),T=_r(_d[20]),M=_r(_d[21]),O=_r(_d[22]),E=_r(_d[23]),G=_r(_d[24]),j=_r(_d[25]),w=_r(_d[26]),C=_r(_d[27]),b=_r(_d[28]),N=_r(_d[29]),B=_r(_d[30]);const k='vi_locket_goal_deadline',P='vi_locket_goal_reason',R=({onSignOut:e,onOpenLessons:o,onNavigateToHub:R})=>{const D=(0,d.useSafeAreaInsets)(),L=(0,u.useRouter)(),{tokens:K,isDark:H}=(0,b.useTheme)(),{contentBottomPadding:Y}=(0,N.useBottomInset)(),J=(0,t.useRef)(null),[U,z]=(0,t.useState)({}),V=e=>{if('theme'===e)return g.impactAsync(g.ImpactFeedbackStyle.Light),void L.push('/(main)/settings');const t=U[e];void 0!==t&&J.current&&J.current.scrollTo({y:Math.max(0,t-10),animated:!0})},{user:W,profile:$,isGuest:Q,updateProfile:X}=(0,h.useAuthStore)(),{goalName:q,goalTargetAmount:Z,savedMoney:ee,monthlyIncome:te,monthlyFixedCosts:ae,baseDailyBudget:ne,todayBudget:oe,todaySpent:se,favUnit:ie,updateGoalSettings:le,setupBudget:re}=(0,p.useBudgetStore)(),{transactions:de}=(0,v.useTransactionStore)(),ue=(0,A.usePreferencesStore)(e=>e.isMoneyMasked),ce=(0,A.usePreferencesStore)(e=>e.loadPreferences),[ge,me]=(0,t.useState)(!1),[fe,ye]=(0,t.useState)(''),[Se,he]=(0,t.useState)(''),[pe,ve]=(0,t.useState)(.2),Ae=(0,t.useMemo)(()=>{const e=new Date;return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,'0')}`},[]),xe=(0,t.useMemo)(()=>de.filter(e=>'EXPENSE'===e.type&&e.occurred_at.startsWith(Ae)).reduce((e,t)=>e+(t.amount||0),0),[de,Ae]),[Ie,Te]=(0,t.useState)(!1),[Me,Oe]=(0,t.useState)(!1),[Ee,Ge]=(0,t.useState)(!1),[je,we]=(0,t.useState)(!1),[Ce,be]=(0,t.useState)([]),[Ne,Be]=(0,t.useState)(null),ke=(0,t.useMemo)(()=>{const e=Ne?.id;let t=0;for(const n of Ce){if(e&&n.id===e)break;t+=n.targetAmount||0}return t},[Ce,Ne]);(0,t.useEffect)(()=>{(async()=>{try{ce();const[e,t,n]=await Promise.all([c.default.getItem(k),c.default.getItem(P),c.default.getItem(O.STORAGE_KEY_SAVINGS_RATIO)]);'31/12/2026'===e?(await c.default.removeItem(k),ye('')):e&&ye(e),'T\u1ef1 th\u01b0\u1edfng sau m\u1ed9t n\u0103m n\u1ed7 l\u1ef1c c\xe0y cu\u1ed1c'===t?(await c.default.removeItem(P),he('')):t&&he(t),'Toyota'===q&&le('',0);const o=await c.default.getItem(C.STORAGE_KEY_GOALS_LIST);if(o)try{const e=JSON.parse(o);Array.isArray(e)&&e.length>0?(be(e),e[0].name===q&&e[0].targetAmount===Z||le(e[0].name,e[0].targetAmount)):be([])}catch{be([])}else if(q&&Z>0){const n=[{id:'goal-1',name:q,targetAmount:Z,deadline:e||'',reason:t||'',createdAt:(new Date).toISOString()}];be(n),await c.default.setItem(C.STORAGE_KEY_GOALS_LIST,JSON.stringify(n))}if(null!==n){const e=parseFloat(n);!isNaN(e)&&e>=0&&e<=1&&ve(e)}}catch(e){console.warn('Failed to load profile preferences:',e)}})()},[q]),(0,u.useFocusEffect)((0,t.useCallback)(()=>{ce(),Promise.all([c.default.getItem(C.STORAGE_KEY_GOALS_LIST),c.default.getItem(k),c.default.getItem(P),c.default.getItem(O.STORAGE_KEY_SAVINGS_RATIO)]).then(([e,t,n,o])=>{if(e)try{const t=JSON.parse(e);be(Array.isArray(t)?t:[])}catch{be([])}else be([]);if(ye(t||''),he(n||''),null!==o){const e=parseFloat(o);!isNaN(e)&&e>=0&&e<=1&&ve(e)}else ve(.2)}).catch(()=>{})},[ce,$?.privacy_mode]));const Pe=()=>{Be(null),Te(!0)},Re=de.map(e=>e.occurred_at.split('T')[0]),Fe=(0,C.calculateStreakDays)(Re),De=$?.full_name||W?.full_name||'B\u1ea1n',Le=Math.max(0,te-ae),Ke=Le>0?1e5*Math.round(Le*pe/1e5):0,He=ne>0?ne:Le>0?Math.max(2e4,1e3*Math.round(Le*(1-pe)/30/1e3)):0,Ye=(0,t.useMemo)(()=>(0,C.calculateMonthlyLockedSavings)({monthlySavingsGoal:Ke,dailyBudget:He,todayBudget:oe>0?oe:He,todaySpent:se,transactions:de,currentMonthKey:Ae,additionalSavedMoney:0}),[Ke,He,oe,se,de,Ae]).actualSavedThisMonth,Je=Math.max(0,Z-ee),Ue=Ke>0?Math.ceil(Je/Ke):null;return(0,B.jsxs)(r.default,{style:[F.container,{backgroundColor:K.bg,paddingTop:D.top+S.Spacing.sm}],children:[(0,B.jsxs)(r.default,{style:F.header,children:[(0,B.jsx)(s.default,{style:[F.screenTitle,{color:K.text}],children:y.Strings.profile.title}),(0,B.jsx)(l.default,{style:F.settingsButton,onPress:()=>{g.impactAsync(g.ImpactFeedbackStyle.Light),L.push('/(main)/settings')},activeOpacity:.7,hitSlop:{top:12,bottom:12,left:12,right:12},accessibilityLabel:"C\xe0i \u0111\u1eb7t h\u1ec7 th\u1ed1ng",children:(0,B.jsx)(f.Settings,{size:22,color:K.text,strokeWidth:2.2})})]}),(0,B.jsxs)(n.default,{ref:J,showsVerticalScrollIndicator:!1,contentContainerStyle:[F.scrollContent,{paddingBottom:Y+20}],children:[(0,B.jsx)(x.ProfileDeskBanner,{onScrollToSection:V}),(0,B.jsx)(I.ProfileQuickJumpBar,{onJumpToSection:V,onNavigateToHub:R}),(0,B.jsx)(_.ProfileIdentityCard,{name:De,email:W?.email,streakDays:Fe,entriesCount:de.length,isMasked:ue,isGuest:Q,onEditName:()=>Ge(!0),onPressStreak:()=>me(!0)}),(0,B.jsxs)(r.default,{onLayout:e=>{const t=e.nativeEvent.layout.y;z(e=>({...e,plan:t}))},children:[(0,B.jsx)(r.default,{style:F.sectionHeaderRow,children:(0,B.jsx)(s.default,{style:[F.sectionHeaderText,{color:K.textMuted}],children:"M\u1ee5c ti\xeau & K\u1ebf ho\u1ea1ch"})}),(0,B.jsx)(O.BudgetSettingsCard,{monthlyIncome:te,monthlyFixedCosts:ae,baseDailyBudget:ne,favUnit:ie,isMasked:ue,onSaveBudgetSettings:async e=>{void 0!==e.savingsRatio&&ve(e.savingsRatio),await re({userId:W?.id||'guest-user',monthlyIncome:e.monthlyIncome,monthlyFixedCosts:e.monthlyFixedCosts,goalName:q,goalTargetAmount:void 0!==e.savingsGoalAmount?e.savingsGoalAmount:Z,favUnit:e.favUnit})}})]}),(0,B.jsx)(r.default,{onLayout:e=>{const t=e.nativeEvent.layout.y;z(e=>({...e,goals:t}))},children:(0,B.jsx)(T.GoalSectionCard,{goalName:q,goalTargetAmount:Z,savedMoney:ee,goals:Ce,goalDeadline:fe,goalReason:Se,isMasked:ue,onPressCard:()=>Oe(!0),onPressAddGoal:Pe,onPressEdit:Pe,monthlyIncome:te,monthlyFixedCosts:ae,savingsRatio:pe,currentMonthSpent:xe,favUnit:ie,baseDailyBudget:ne,todayBudget:oe,todaySpent:se,transactions:de,currentMonthKey:Ae})}),(0,B.jsx)(r.default,{onLayout:e=>{const t=e.nativeEvent.layout.y;z(e=>({...e,cats:t}))},children:(0,B.jsx)(E.CategorySettingsCard,{})})]}),(0,B.jsx)(G.FixedCostSettingsModal,{visible:je,currentMonthlyFixedCosts:ae,onClose:()=>we(!1),onSaveTotal:async e=>{await re({userId:W?.id||'guest-user',monthlyIncome:te,monthlyFixedCosts:e,goalName:q,goalTargetAmount:Z,favUnit:ie})}}),(0,B.jsx)(j.GoalEditModal,{visible:Ie,goalId:Ne?.id,initialGoalName:Ne?Ne.name:'',initialTargetAmount:Ne?Ne.targetAmount:0,initialDeadline:Ne?Ne.deadline:'',initialReason:Ne?Ne.reason:'',monthlySavingsGoal:Ke,existingUnfinishedAmount:ke,onClose:()=>{Te(!1),Be(null)},onSave:async e=>{let t;if(e.id)t=Ce.map(t=>t.id===e.id?{...t,name:e.name,targetAmount:e.targetAmount,deadline:e.deadline||'',reason:e.reason||''}:t);else{const n={id:`goal-${Date.now()}`,name:e.name,targetAmount:e.targetAmount,deadline:e.deadline||'',reason:e.reason||'',createdAt:(new Date).toISOString()};t=[...Ce,n]}if(be(t),t.length>0){const e=t[0];le(e.name,e.targetAmount),ye(e.deadline||''),he(e.reason||'');try{await c.default.setItem(k,e.deadline||''),await c.default.setItem(P,e.reason||'')}catch{}}else le('',0),ye(''),he('');try{await c.default.setItem(C.STORAGE_KEY_GOALS_LIST,JSON.stringify(t))}catch(e){console.warn('Failed to save goals list:',e)}}}),(0,B.jsx)(M.GoalDetailModal,{visible:Me,onClose:()=>Oe(!1),onOpenEdit:e=>(Be(e||(Ce.length>0?Ce[0]:null)),void Te(!0)),onAddNewGoal:Pe,onDeleteGoal:async e=>{const t=Ce.filter(t=>t.id!==e);if(be(t),t.length>0){const e=t[0];le(e.name,e.targetAmount),ye(e.deadline||''),he(e.reason||'')}else le('',0),ye(''),he('');try{await c.default.setItem(C.STORAGE_KEY_GOALS_LIST,JSON.stringify(t))}catch(e){console.warn('Failed to delete goal:',e)}},goals:Ce,goalName:q,goalTargetAmount:Z,savedMoney:ee,monthlySavingsGoal:Ke,monthsRemaining:Ue,actualSavedThisMonth:Ye,goalDeadline:fe,goalReason:Se,isMasked:ue}),(0,B.jsx)(w.NameEditModal,{visible:Ee,currentName:De,onClose:()=>Ge(!1),onSave:async e=>{try{await X({full_name:e})}catch(e){console.warn('Failed to update name:',e)}}})]})},F=o.default.create({container:{flex:1,paddingHorizontal:S.Spacing.md},header:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:S.Spacing.sm},screenTitle:{fontFamily:'Baloo2_800ExtraBold',fontSize:22,fontWeight:'800',letterSpacing:.3},settingsButton:{padding:6,alignItems:'center',justifyContent:'center'},scrollContent:{paddingTop:6},sectionHeaderRow:{paddingHorizontal:2,marginTop:8,marginBottom:12},sectionHeaderText:{fontSize:11.5,fontWeight:'800',letterSpacing:.6,textTransform:'uppercase'}})},869,[39,177,80,229,270,154,311,772,774,775,777,931,930,778,779,947,932,870,871,872,873,874,876,877,880,881,882,962,781,953,60]);
