@@ -2487,3 +2487,13 @@
 ### Quyết định 325: Sửa Lỗi Màn Hình Nâu Tối (Chính Xác Tham Số `computeWebglTpsCamera`, `beginFrame`, Texture Keys & `st.ripples`)
 - **Nguyên nhân:** `computeStadiumWebglCamera(st)` gọi `computeWebglTpsCamera(st)` thiếu tham số `pig` (engine yêu cầu `(cam, pig, navConfig, dt)`), gây `TypeError` ngay frame đầu tiên nên WebGL chỉ hiện màu clear nâu tối. Ngoài ra, `wgl.beginFrame` cần object `atmosphere`, `st.ripples` cần khởi tạo `[]`, và 5 texture trong `stadiumWallArt.ts` cần đúng tên riêng thay vì `'cobbleFloor'`.
 - **Giải pháp:** Truyền đúng `computeWebglTpsCamera(c, st.pig, HOI_AN_CAM_NAV, st._lastDt || 0.016)`, truyền `atmosphere` object vào `wgl.beginFrame`, khởi tạo `ripples: []` trong `createStadiumTpsState()`, và khôi phục đúng tên từng texture trong `stadiumWallArt.ts`.
+
+
+---
+
+### Quyết định 326: Nâng Cấp AAA Phòng Lễ Hội Đèn Lồng & Múa Lân Hội An 3D (`drawPigBillboardWebgl`, `drawHumanBillboardWebgl`, Đèn Lồng & Đầu Lân 3D, Ánh Sáng Ấm Rực Rỡ)
+- **Nguyên nhân thô sơ & tối:** `stadiumTps3dScene.ts` gọi nhầm `drawTpsPigWebgl` / `drawPixelHumanWebgl` thay vì `drawPigBillboardWebgl(wgl, cam, pig, t, false)` & `drawHumanBillboardWebgl(wgl, cam, h, t)` của `pixelTpsBillboards.ts`, khiến Heo Con và 26 NPCs rơi về `drawBox` khối hộp; đồ vật chỉ dùng `box` và ánh sáng `hemiLow` thấp.
+- **Nâng cấp AAA:**
+  1. **Heo Con & 26 NPCs 1:1:** Dùng `drawPigBillboardWebgl` (đồng bộ `pig.yaw`, `walking`, `seated`, `blink`) và `drawHumanBillboardWebgl` (`yaw`, `moving`, `shirt`, `pants`, `hair`) cho toàn bộ 26 NPCs.
+  2. **Đồ họa 3D đa hình khối (`sphere`, `cyl`, `cone`, `wedge`):** Đèn lồng Hội An tròn phát sáng + nắp gỗ + tua rua; Đầu Lân Sư Rồng 3D + thân 4 đốt uốn lượn + Trống Hội trụ tròn; Cây Mai Vàng & Đào Hồng 4 góc; 4 gian hàng cột tròn + mái ngói + ấm trà/thư pháp/tò he; ghế gỗ 4 chân có tựa lưng.
+  3. **Ánh sáng ấm rực rỡ:** `hemiLow: [0.68, 0.52, 0.38]`, `hemiHigh: [1.0, 0.92, 0.78]`, `sunCol: [1.05, 0.95, 0.80]`, cùng 4 đèn điểm `lights` vàng ấm chiếu sáng khắp phòng.

@@ -13465,7 +13465,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec254.includes('Quyết định 323'), 'docs/DECISIONS.md must record Quyết định 323');
   assert.ok(!stScene254.includes('drawSaigonHorizonRing3D'), 'Enclosed festival room must NOT render outdoor skyline/high-rise buildings');
   assert.ok(stScene254.includes('woodCeiling') && stWall254.includes('buildWoodCeilingTex'), 'Enclosed festival room must have wood ceiling');
-  assert.ok(stScene254.includes('drawTpsPigWebgl') && stScene254.includes('drawPixelHumanWebgl'), 'Festival room must render TPS 3D Pig & animated NPCs');
+  assert.ok(stScene254.includes('drawPigBillboardWebgl') && stScene254.includes('drawHumanBillboardWebgl'), 'Festival room must render 1:1 TPS 3D Pig & animated NPCs via pixelTpsBillboards');
+  assert.ok(stScene254.includes("dm('sphere'") && stScene254.includes("dm('cyl'") && stScene254.includes("dm('cone'"), 'Festival room must use 3D spheres, cylinders & cones (no primitive box-only room)');
+  assert.ok(stScene254.includes('lights:') && stScene254.includes('hemiLow: [0.68'), 'Festival room must use bright warm festival lighting');
   assert.ok(stScene254.includes('lion_dance') && stScene254.includes('drummer') && stScene254.includes('clap_'), 'Festival room must include Lion Dance, Drummer & clapping crowd');
   assert.ok(stScene254.includes('computeWebglTpsCamera(targetCam, st.pig'), 'computeStadiumWebglCamera must pass (cam, st.pig, navConfig, dt) to computeWebglTpsCamera');
   assert.ok(stScene254.includes('ripples: []'), 'createStadiumTpsState must initialize ripples array');
