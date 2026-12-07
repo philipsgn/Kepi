@@ -1436,7 +1436,7 @@ requestAnimationFrame(hFrame);
 
   if (Platform.OS === 'web') {
     return (
-      <View style={[styles.container, { width: boxWidth, height: boxHeight, backgroundColor: tokens.bg }, style]}>
+      <View style={[styles.container, { flex: 1, width: '100%', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }, style]}>
         <iframe
           ref={iframeRef}
           onLoad={() => {
@@ -1444,7 +1444,7 @@ requestAnimationFrame(hFrame);
             syncDataToWebView();
           }}
           srcDoc={initialHtml}
-          style={{ width: '100%', height: '100%', border: 'none', backgroundColor: tokens.bg }}
+          style={{ width: '100%', height: '100%', border: 'none', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }}
           title="Pixel House"
         />
       </View>
@@ -1452,7 +1452,7 @@ requestAnimationFrame(hFrame);
   }
 
   return (
-    <View style={[styles.container, { width: boxWidth, height: boxHeight, backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }, style]}>
+    <View style={[styles.container, { flex: 1, width: '100%', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }, style]}>
       {hasError ? (
         <View style={[styles.errorContainer, { backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }]}>
           <Text style={{ fontSize: 36, marginBottom: 12 }}>🏠</Text>
@@ -1481,8 +1481,8 @@ requestAnimationFrame(hFrame);
             ref={webViewRef}
             source={memoizedSource}
             originWhitelist={['*']}
-            containerStyle={{ width: boxWidth, height: boxHeight, flex: 0, backgroundColor: '#FFF0F3' }}
-            style={{ width: boxWidth, height: boxHeight, flex: 0, backgroundColor: '#FFF0F3' }}
+            containerStyle={{ flex: 1, width: '100%', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }}
+            style={{ flex: 1, width: '100%', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }}
             scrollEnabled={true}
             bounces={true}
             showsVerticalScrollIndicator={false}

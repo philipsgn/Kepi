@@ -13777,9 +13777,20 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     !house264.includes('>Tham quan</button>') &&
       !house264.includes('id="roomChips"') &&
       !house264.includes('id="roomTag"') &&
-      !house264.includes('Mở Hồ sơ'),
-    'PixelHouseWebView must remove Tham quan, roomChips (Sảnh/Bếp), roomTag and Mở Hồ sơ'
+      !house264.includes('Mở Hồ sơ') &&
+      !house264.includes('flex: 0') &&
+      !stats264.includes('flex: 0'),
+    'PixelHouseWebView must remove Tham quan, roomChips, roomTag, Mở Hồ sơ and NEVER use flex: 0 (Rule 4)'
   );
+  // Syntax-verify inline <script> inside PixelHouseWebView HTML template
+  const scriptMatch264 = house264.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch264 && scriptMatch264[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript264 = scriptMatch264[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript264);
   assert.ok(
     audit264.includes('Phân tích (') &&
       audit264.includes('Ảnh theo tháng (') &&

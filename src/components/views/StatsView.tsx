@@ -508,13 +508,9 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
             </View>
           )}
 
-          {/* 1. CHẾ ĐỘ XEM CHÍNH: NHÀ DESIGN ART + MINIMALIST THIN (QĐ 337) */}
+          {/* 1. CHẾ ĐỘ XEM CHÍNH: NHÀ DESIGN ART + MINIMALIST THIN (QĐ 337 — NATURAL FLEXBOX RULE 4) */}
           {viewMode === 'HOUSE' ? (
-            <ScrollView
-              style={{ flex: 1 }}
-              contentContainerStyle={{ paddingBottom: contentBottomPadding + 16 }}
-              showsVerticalScrollIndicator={false}
-            >
+            <View style={{ flex: 1, paddingBottom: contentBottomPadding + 6 }}>
               {/* Bộ chọn tháng hiện tại + lùi về các tháng trước */}
               <View style={styles.monthSelectorRow}>
                 <View style={[styles.monthSelectorPill, { borderColor: tokens.border || 'rgba(43, 33, 24, 0.14)', backgroundColor: tokens.surface }]}>
@@ -541,40 +537,42 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                 </View>
               </View>
 
-              {/* Ngôi nhà Pixel-Art Thuần Nghệ Thuật (Chạm trực tiếp vào từng phòng) */}
-              <PixelHouseWebView
-                currentMonth={selectedMonth}
-                totalSpent={currentMonthSpent}
-                monthlyIncome={monthlyIncome}
-                dailyLimit={dailyLimit}
-                categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent }}
-                savedAmount={savedMoney}
-                streak={streakDays}
-                photos={photoTransactions}
-                isMasked={isMasked}
-                isActive={isActive}
-                viewportWidth={winWidth}
-                viewportHeight={Math.min(435, Math.round(winWidth * 1.16))}
-                onSelectRoom={(r) => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                  setSelectedHouseRoom(r);
-                }}
-                onExitToGarden={onNavigateHome}
-                onOpenCamera={onNavigateToCamera}
-                onPortal={(target) => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                  onNavigatePortal?.(target);
-                }}
-                onOpenMagazine={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                  setShowQuickAudit(true);
-                }}
-                onToggleMask={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                  toggleMaskMoney();
-                }}
-                style={{ flex: 0, height: Math.min(435, Math.round(winWidth * 1.16)) }}
-              />
+              {/* Ngôi nhà Pixel-Art 2D Thuần Nghệ Thuật (Natural flex: 1 — Chạm trực tiếp vào từng phòng) */}
+              <View style={{ flex: 1, minHeight: 300 }}>
+                <PixelHouseWebView
+                  currentMonth={selectedMonth}
+                  totalSpent={currentMonthSpent}
+                  monthlyIncome={monthlyIncome}
+                  dailyLimit={dailyLimit}
+                  categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent }}
+                  savedAmount={savedMoney}
+                  streak={streakDays}
+                  photos={photoTransactions}
+                  isMasked={isMasked}
+                  isActive={isActive}
+                  viewportWidth={winWidth}
+                  viewportHeight={Math.max(320, houseHeight - 170)}
+                  onSelectRoom={(r) => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setSelectedHouseRoom(r);
+                  }}
+                  onExitToGarden={onNavigateHome}
+                  onOpenCamera={onNavigateToCamera}
+                  onPortal={(target) => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                    onNavigatePortal?.(target);
+                  }}
+                  onOpenMagazine={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setShowQuickAudit(true);
+                  }}
+                  onToggleMask={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    toggleMaskMoney();
+                  }}
+                  style={{ flex: 1 }}
+                />
+              </View>
 
               {/* Thẻ chi tiết phòng đang chạm — viền mảnh 1px siêu gọn */}
               <View style={[styles.roomSummaryCard, { backgroundColor: tokens.surface, borderColor: tokens.border || 'rgba(43, 33, 24, 0.14)' }]}>
@@ -594,7 +592,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                     Chưa có ghi chép trong tháng {selectedMonth}/{selectedYear}.
                   </Text>
                 ) : (
-                  selectedRoomSummary.recent.map((tx, idx) => {
+                  selectedRoomSummary.recent.slice(0, 2).map((tx, idx) => {
                     const isMem = tx.category === 'ky_niem' || (tx.type === 'EXPENSE' && tx.amount <= 0);
                     const isInc = tx.type === 'INCOME';
                     return (
@@ -604,7 +602,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                         onPress={() => handleOpenItemDetail(tx)}
                         style={[
                           styles.roomTxRow,
-                          idx < selectedRoomSummary.recent.length - 1 && {
+                          idx < Math.min(2, selectedRoomSummary.recent.length) - 1 && {
                             borderBottomWidth: 1,
                             borderBottomColor: tokens.border || 'rgba(43, 33, 24, 0.10)',
                           },
@@ -626,7 +624,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   })
                 )}
               </View>
-            </ScrollView>
+            </View>
           ) : viewMode === 'ALBUM' ? (
         /* CHẾ ĐỘ CUỐN ALBUM ẢNH */
         <View style={{ flex: 1 }}>
