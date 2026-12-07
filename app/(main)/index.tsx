@@ -2038,86 +2038,90 @@ export default function MainAppScreen() {
 
               {/* CỤM ĐIỀU KHIỂN CHI TIÊU & NÚT HÀNH ĐỘNG DƯỚI KHUNG ẢNH */}
               <View style={[styles.camBelowCluster, styles.camControlsSection]}>
-                {/* HÀNG 1: VÙNG CHẠM TRÁI (GIẢM) / SỐ TIỀN GIỮA (MỞ BÀN PHÍM) / VÙNG CHẠM PHẢI (TĂNG) — QĐ 318 */}
-                <View style={styles.camBelowAmountRow}>
-                  <TouchableOpacity
-                    style={styles.camAmountSideTapZone}
-                    onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? -500000 : -5000)}
-                    activeOpacity={0.6}
-                    accessibilityLabel="Giảm số tiền"
-                  />
-
-                  <TouchableOpacity
-                    style={styles.camAmountDisplayFlat}
-                    onPress={() => setShowKeyboardModal(true)}
-                    activeOpacity={0.85}
-                  >
-                    <Text style={[styles.camAmountNumberTextFlat, { color: tokens.text || '#2B2118' }]}>
-                      {inFrameAmount > 0 ? formatVND(inFrameAmount).replace(/ đ$/, '') : '0'}
-                    </Text>
-                    <DongMark size={22} color={tokens.text || '#2B2118'} />
-                  </TouchableOpacity>
-
-                  <TouchableOpacity
-                    style={styles.camAmountSideTapZone}
-                    onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? 500000 : 5000)}
-                    activeOpacity={0.6}
-                    accessibilityLabel="Tăng số tiền"
-                  />
-                </View>
-
-                {/* HÀNG 2: DẢI TAG DANH MỤC 1 HÀNG TRƯỢT NGANG CHỮ TO */}
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.camTagsScrollRow}
-                  style={styles.camTagsScrollView}
-                >
-                  {activeCameraCategories.map((cat) => {
-                    const isSelected = inFrameCategory === cat.id;
-                    const chipBg = isSelected ? tokens.primary : (tokens.surface || '#FFFBF1');
-                    const chipFg = isSelected ? (tokens.textOnPrimary || '#2B2118') : (tokens.text || '#2B2118');
-
-                    return (
+                {capturedPhotoUri ? (
+                  <>
+                    {/* HÀNG 1: VÙNG CHẠM TRÁI (GIẢM) / SỐ TIỀN GIỮA (MỞ BÀN PHÍM) / VÙNG CHẠM PHẢI (TĂNG) — QĐ 318 */}
+                    <View style={styles.camBelowAmountRow}>
                       <TouchableOpacity
-                        key={cat.id}
-                        style={[
-                          styles.camCatChipLarge,
-                          isSelected
-                            ? getTactileGlass3DStyle(tokens, 'primary', 2.5)
-                            : getTactileGlass3DStyle(tokens, 'key', 2.5),
-                          { backgroundColor: chipBg },
-                        ]}
-                        onPress={() => {
-                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                          setInFrameCategory(cat.id);
-                        }}
-                        activeOpacity={0.8}
+                        style={styles.camAmountSideTapZone}
+                        onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? -500000 : -5000)}
+                        activeOpacity={0.6}
+                        accessibilityLabel="Giảm số tiền"
+                      />
+
+                      <TouchableOpacity
+                        style={styles.camAmountDisplayFlat}
+                        onPress={() => setShowKeyboardModal(true)}
+                        activeOpacity={0.85}
                       >
-                        {renderCategoryMonochromeIcon({
-                          categoryId: cat.id,
-                          size: 15,
-                          color: chipFg,
-                          strokeWidth: 2.6,
-                        })}
-                        <Text
-                          style={[
-                            styles.camCatChipTextLarge,
-                            {
-                              color: chipFg,
-                              fontWeight: isSelected ? '900' : '800',
-                            },
-                          ]}
-                        >
-                          {cat.name}
+                        <Text style={[styles.camAmountNumberTextFlat, { color: tokens.text || '#2B2118' }]}>
+                          {inFrameAmount > 0 ? formatVND(inFrameAmount).replace(/ đ$/, '') : '0'}
                         </Text>
+                        <DongMark size={22} color={tokens.text || '#2B2118'} />
                       </TouchableOpacity>
-                    );
-                  })}
-                </ScrollView>
+
+                      <TouchableOpacity
+                        style={styles.camAmountSideTapZone}
+                        onPress={() => handleStepInFrameAmount(inFrameType === 'INCOME' ? 500000 : 5000)}
+                        activeOpacity={0.6}
+                        accessibilityLabel="Tăng số tiền"
+                      />
+                    </View>
+
+                    {/* HÀNG 2: DẢI TAG DANH MỤC 1 HÀNG TRƯỢT NGANG CHỮ TO */}
+                    <ScrollView
+                      horizontal
+                      showsHorizontalScrollIndicator={false}
+                      contentContainerStyle={styles.camTagsScrollRow}
+                      style={styles.camTagsScrollView}
+                    >
+                      {activeCameraCategories.map((cat) => {
+                        const isSelected = inFrameCategory === cat.id;
+                        const chipBg = isSelected ? tokens.primary : (tokens.surface || '#FFFBF1');
+                        const chipFg = isSelected ? (tokens.textOnPrimary || '#2B2118') : (tokens.text || '#2B2118');
+
+                        return (
+                          <TouchableOpacity
+                            key={cat.id}
+                            style={[
+                              styles.camCatChipLarge,
+                              isSelected
+                                ? getTactileGlass3DStyle(tokens, 'primary', 2.5)
+                                : getTactileGlass3DStyle(tokens, 'key', 2.5),
+                              { backgroundColor: chipBg },
+                            ]}
+                            onPress={() => {
+                              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                              setInFrameCategory(cat.id);
+                            }}
+                            activeOpacity={0.8}
+                          >
+                            {renderCategoryMonochromeIcon({
+                              categoryId: cat.id,
+                              size: 15,
+                              color: chipFg,
+                              strokeWidth: 2.6,
+                            })}
+                            <Text
+                              style={[
+                                styles.camCatChipTextLarge,
+                                {
+                                  color: chipFg,
+                                  fontWeight: isSelected ? '900' : '800',
+                                },
+                              ]}
+                            >
+                              {cat.name}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </ScrollView>
+                  </>
+                ) : null}
 
                 {/* HÀNG 3: VÙNG ACTION BAR - SHUTTER HOẶC 2 NÚT [ ↺ ] & [ ✓ ] */}
-                <View style={styles.camShutterWrapper}>
+                <View style={[styles.camShutterWrapper, !capturedPhotoUri && { marginTop: 18 }]}>
                   {!capturedPhotoUri ? (
                     /* TRƯỚC KHI CHỤP: SHUTTER 84x84 + NÚT UPLOAD & LẬT CAM */
                     <View style={styles.camShutterRow}>

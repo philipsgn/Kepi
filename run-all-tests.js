@@ -13623,4 +13623,25 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log(`✅ Test 257 Passed: Lễ Hội 54 Dân Tộc 6 Gian Hàng (${st257.npcs.length} NPCs, ${kidCount} trẻ em, ${outfitSet.size} cổ phục) QĐ 329 verified cleanly!`);
 }
 
-console.log('\n🎉 ALL 257 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (257/257)!');
+// ---------------------------------------------------------------------------
+// Test 258: QĐ 330 — Tab Camera Tối Giản (Chỉ Hiện Nhập Tiền & Tag Danh Mục Sau Khi Chụp Ảnh)
+// ---------------------------------------------------------------------------
+{
+  const dec258 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const idx258 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+  assert.ok(dec258.includes('Quyết định 330'), 'docs/DECISIONS.md must record Quyết định 330');
+
+  const clusterStart = idx258.indexOf('CỤM ĐIỀU KHIỂN CHI TIÊU');
+  const shutterStart = idx258.indexOf('HÀNG 3: VÙNG ACTION BAR');
+  assert.ok(clusterStart !== -1 && shutterStart > clusterStart, 'Camera controls block must exist');
+  const block258 = idx258.slice(clusterStart, shutterStart);
+  assert.ok(
+    block258.includes('{capturedPhotoUri ? (') &&
+      block258.includes('camBelowAmountRow') &&
+      block258.includes('camTagsScrollView'),
+    'Amount row and category tags must only render after capturedPhotoUri is present'
+  );
+  console.log('✅ Test 258 Passed: Tab Camera Tối Giản (Progressive Disclosure QĐ 330) verified cleanly!');
+}
+
+console.log('\n🎉 ALL 258 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (258/258)!');

@@ -2532,3 +2532,7 @@
   - 4 nghệ sĩ biểu diễn + 4 nhạc công + 16 khán giả ngồi vòng tròn ăn uống + 6 nghệ nhân trực gian hàng + 40 người lớn & trẻ em mặc đa dạng cổ phục tụ tập từng nhóm quanh cả 6 gian hàng.
   - Sửa lỗi truyền `shirtCol` -> `shirt` trong `stadiumTps3dScene.ts` để màu áo/váy đa sắc hiển thị đúng thay vì mặc định xanh dương.
 - **Không thêm UI overlay:** Theo yêu cầu người dùng, không hiện thẻ/chip/bong bóng chữ; giữ màn hình 3D thoáng sạch tuyệt đối.
+
+### Quyết định 330: Tab Camera Tối Giản (Progressive Disclosure — Chỉ Hiện Nhập Tiền & Tag Danh Mục Sau Khi Chụp Ảnh)
+- **Trước khi chụp (`!capturedPhotoUri`):** Ẩn hoàn toàn hàng nhập tiền (`camBelowAmountRow`) và dải tag danh mục (`camTagsScrollView`), chỉ giữ khung ngắm camera cùng 3 nút hành động tối giản (`ImagePlus`, `ShutterButton`, `RotateCcw`) để giao diện chụp ảnh Locket gọn sạch tối đa.
+- **Sau khi chụp / chọn ảnh (`!!capturedPhotoUri`):** Mới hiển thị hàng nhập tiền (`0 đ`, vùng chạm tăng/giảm hai bên, chạm số mở bàn phím) và dải tag danh mục trượt ngang phía trên 3 nút `[ ↺ ]`, `[ ✓ ]`, `[ ↓ ]`.
