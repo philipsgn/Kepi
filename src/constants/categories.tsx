@@ -9,6 +9,7 @@ import {
   HeartPulse,
   Sparkles,
   TrendingUp,
+  Camera,
 } from 'lucide-react-native';
 
 export interface ExpenseCategoryItem {
@@ -129,6 +130,9 @@ export function renderCategoryMonochromeIcon({
 }) {
   if (isIncome) {
     return <TrendingUp size={size} color={color} strokeWidth={strokeWidth} />;
+  }
+  if (categoryId === 'ky_niem' || categoryId === 'memory') {
+    return <Camera size={size} color={color} strokeWidth={strokeWidth} />;
   }
 
   // 1. Kiểm tra trong store danh mục tùy biến mới nếu có

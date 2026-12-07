@@ -3438,7 +3438,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
 
   // 2. Cute UndoToastBar (1.8s Auto-Dismiss & Neo-Brutalist Pink/Cream)
   assert.ok(toastCode.includes('durationMs = 1800') || indexCode.includes('durationMs={1800}'), 'UndoToastBar must auto-dismiss after 1.8s');
-  assert.ok(toastCode.includes('#F9B8C4'), 'UndoToastBar must use cute Neo-Brutalist pink button #F9B8C4');
+  assert.ok(toastCode.includes('GlassBlurFill') || toastCode.includes('#F9B8C4'), 'UndoToastBar must render minimalist frosted glass or themed undo pill');
 
   // 3. 100vh Full Screen Snap Paging for History
   assert.ok(indexCode.includes('historySnapPage') && indexCode.includes('historyCardCentering'), 'History moments must each occupy a 100vh snap page');
@@ -13694,4 +13694,21 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 260 Passed: Nút Sau Khi Chụp Không Viền Nền Trơn & Lưu Local Photos QĐ 333 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 260 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (260/260)!');
+// ---------------------------------------------------------------------------
+// Test 261: QĐ 334 — Toast "Đã lưu" Kính Mờ Viền Mỏng & Icon Memories (Camera) Thay Ngôi Sao
+// ---------------------------------------------------------------------------
+{
+  const dec261 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const toast261 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'common', 'UndoToastBar.tsx'), 'utf8');
+  const cat261 = fs.readFileSync(path.join(__dirname, 'src', 'constants', 'categories.tsx'), 'utf8');
+  const idx261 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+
+  assert.ok(dec261.includes('Quyết định 334'), 'docs/DECISIONS.md must record Quyết định 334');
+  assert.ok(toast261.includes('GlassBlurFill') && toast261.includes('borderWidth: 1') && !toast261.includes('borderWidth: 2.5'), 'UndoToastBar must use thin 1px frosted glass pill');
+  assert.ok(cat261.includes("categoryId === 'ky_niem'") && cat261.includes('<Camera'), 'Memories category ky_niem must render Camera icon instead of Sparkles star');
+  assert.ok(idx261.includes("setUndoToastMessage('Đã lưu')") && idx261.includes("setUndoToastMessage('Đã lưu ảnh')"), 'Camera save toast must be minimal ("Đã lưu" / "Đã lưu ảnh")');
+
+  console.log('✅ Test 261 Passed: Toast Kính Mờ Viền Mỏng "Đã lưu" & Icon Memories Camera QĐ 334 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 261 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (261/261)!');

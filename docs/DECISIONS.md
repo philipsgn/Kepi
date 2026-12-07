@@ -2557,3 +2557,10 @@
   - Cài `expo-media-library` và khai báo `NSPhotoLibraryAddUsageDescription` trong `app.json`.
   - Trên iOS/Android: xin quyền và gọi `MediaLibrary.saveToLibraryAsync(capturedPhotoUri)` để lưu thẳng vào Thư viện ảnh máy (Local Photos) + hiện toast `'Đã lưu ảnh vào Thư viện!'` (fallback `Sharing.shareAsync` nếu thiếu quyền).
   - Trên Web PWA: tải trực tiếp ảnh về máy qua `<a download>` + hiện toast `'Đã lưu ảnh vào Thư viện!'`.
+
+### Quyết định 334: Toast "Đã lưu" Kính Mờ Viền Mỏng Minimalist & Icon Memories (`Camera`) Thay Ngôi Sao
+- **Tối giản thông báo & Toast (`UndoToastBar.tsx` + `app/(main)/index.tsx`):**
+  - Rút gọn chữ thông báo sau khi tích lưu ảnh còn **`"Đã lưu"`** (và **`"Đã lưu ảnh"`** khi tải về Thư viện).
+  - Chuyển `UndoToastBar` từ viền đen dày 2.5px sang **khung kính mờ trong suốt viền mỏng 1px nhẹ nhàng** (`tokens.glassSurface`, `tokens.glassBorder`, `GlassBlurFill`), nút `Hoàn tác` viền mảnh 1px không bóng cứng.
+- **Icon Lịch sử cho Memories (`src/constants/categories.tsx`):**
+  - Map `categoryId === 'ky_niem'` sang icon `Camera` từ `lucide-react-native` trong `renderCategoryMonochromeIcon`, loại bỏ hoàn toàn fallback ngôi sao `Sparkles` cho ảnh kỷ niệm.

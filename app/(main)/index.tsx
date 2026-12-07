@@ -411,7 +411,7 @@ export default function MainAppScreen() {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setUndoToastMessage('Đã lưu ảnh vào Thư viện!');
+        setUndoToastMessage('Đã lưu ảnh');
         setUndoToastVisible(true);
         return;
       }
@@ -419,7 +419,7 @@ export default function MainAppScreen() {
       const perm = await MediaLibrary.requestPermissionsAsync();
       if (perm.granted) {
         await MediaLibrary.saveToLibraryAsync(capturedPhotoUri);
-        setUndoToastMessage('Đã lưu ảnh vào Thư viện!');
+        setUndoToastMessage('Đã lưu ảnh');
         setUndoToastVisible(true);
       } else if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(capturedPhotoUri, {
@@ -971,7 +971,7 @@ export default function MainAppScreen() {
     }
 
     setLastSavedOrDeletedTx({ action: 'ADD', tx });
-    setUndoToastMessage(`Đã lưu khoảnh khắc: ${formatVND(finalAmount)}`);
+    setUndoToastMessage('Đã lưu');
     setUndoToastVisible(true);
 
     // 4. Mở thẻ Polaroid Xác Nhận ngay bên dưới (1:1 prototype)
@@ -1290,7 +1290,7 @@ export default function MainAppScreen() {
       }
 
       setLastSavedOrDeletedTx({ action: 'ADD', tx });
-      setUndoToastMessage('Đã lưu ảnh kỷ niệm Locket!');
+      setUndoToastMessage('Đã lưu');
       setUndoToastVisible(true);
       setIsPhotoSavedSuccess(true);
       optimizedPhotoRef.current = null;
@@ -1399,7 +1399,7 @@ export default function MainAppScreen() {
     }
     setActiveBankSnapshotEvent(null);
     setLastSavedOrDeletedTx({ action: 'ADD', tx });
-    setUndoToastMessage(`Đã lưu khoảnh khắc: ${formatVND(finalAmount)}`);
+    setUndoToastMessage('Đã lưu');
     setUndoToastVisible(true);
     setIsPhotoSavedSuccess(true);
     // Reset tức thì về live camera để ngắm chụp tiếp
