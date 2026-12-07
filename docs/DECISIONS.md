@@ -2480,3 +2480,10 @@
 ### Quyết định 324: Sửa Lỗi Màn Hình Vàng Phòng Lễ Hội Hội An 3D (Camera Trong Phòng & `registerTextureCanvas`)
 - **Nguyên nhân:** (1) Heo Con spawn ở `pigZ = 4.5` với `camDist = 6.2` đẩy camera ra `Z ≈ -1.4m` (sau bức tường vàng Nam `Z = 0.5`); (2) `stadiumWallArt.ts` chưa gọi `wgl.registerTextureCanvas(name, cv)` để `wgl.drawMesh` map texture.
 - **Giải pháp:** Spawn Heo Con tại `pigZ = 9.0`, clamp `cam.pos` trong `[X ∈ [-13.4, 13.4], Z ∈ [1.4, 26.0], Y ∈ [0.8, 4.8]]`, và đăng ký toàn bộ 11 texture qua `wgl.registerTextureCanvas(name, cv)` + truyền chuỗi tên texture vào `drawMesh`.
+
+
+---
+
+### Quyết định 325: Sửa Lỗi Màn Hình Nâu Tối (Chính Xác Tham Số `computeWebglTpsCamera`, `beginFrame`, Texture Keys & `st.ripples`)
+- **Nguyên nhân:** `computeStadiumWebglCamera(st)` gọi `computeWebglTpsCamera(st)` thiếu tham số `pig` (engine yêu cầu `(cam, pig, navConfig, dt)`), gây `TypeError` ngay frame đầu tiên nên WebGL chỉ hiện màu clear nâu tối. Ngoài ra, `wgl.beginFrame` cần object `atmosphere`, `st.ripples` cần khởi tạo `[]`, và 5 texture trong `stadiumWallArt.ts` cần đúng tên riêng thay vì `'cobbleFloor'`.
+- **Giải pháp:** Truyền đúng `computeWebglTpsCamera(c, st.pig, HOI_AN_CAM_NAV, st._lastDt || 0.016)`, truyền `atmosphere` object vào `wgl.beginFrame`, khởi tạo `ripples: []` trong `createStadiumTpsState()`, và khôi phục đúng tên từng texture trong `stadiumWallArt.ts`.

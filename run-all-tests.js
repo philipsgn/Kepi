@@ -13467,6 +13467,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(stScene254.includes('woodCeiling') && stWall254.includes('buildWoodCeilingTex'), 'Enclosed festival room must have wood ceiling');
   assert.ok(stScene254.includes('drawTpsPigWebgl') && stScene254.includes('drawPixelHumanWebgl'), 'Festival room must render TPS 3D Pig & animated NPCs');
   assert.ok(stScene254.includes('lion_dance') && stScene254.includes('drummer') && stScene254.includes('clap_'), 'Festival room must include Lion Dance, Drummer & clapping crowd');
+  assert.ok(stScene254.includes('computeWebglTpsCamera(targetCam, st.pig'), 'computeStadiumWebglCamera must pass (cam, st.pig, navConfig, dt) to computeWebglTpsCamera');
+  assert.ok(stScene254.includes('ripples: []'), 'createStadiumTpsState must initialize ripples array');
+  assert.ok(stWall254.includes("uploadTex('hoiAnWall'") && stWall254.includes("uploadTex('woodCeiling'"), 'stadiumWallArt must register distinct texture keys');
 
   console.log('✅ Test 254 Passed: Phòng Lễ Hội Đèn Lồng & Múa Lân Phố Cổ Hội An 3D Khép Kín (0 Nhà Cao Tầng, Heo Con TPS 3D & 26 NPCs) QĐ 323 verified cleanly!');
 }

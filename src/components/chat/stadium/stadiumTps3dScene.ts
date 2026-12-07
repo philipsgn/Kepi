@@ -47,7 +47,8 @@ function createStadiumTpsState() {
     camYaw: 0,
     camPitch: 0.32,
     camDist: 6.8,
-    cam: { yaw: 0, pitch: -0.32, dist: 6.2, targetHeight: 0.72 }
+    ripples: [],
+    cam: { yaw: 0, pitch: -0.32, dist: 5.5, targetHeight: 0.72 }
   };
 
   base.stools = [
@@ -260,9 +261,30 @@ function stepStadiumTps(st, dt) {
   };
 }
 
-function computeStadiumWebglCamera(st) {
-  if (typeof computeWebglTpsCamera === 'function') {
-    return computeWebglTpsCamera(st);
+var HOI_AN_CAM_NAV = {
+  outerBounds: { minX: -14.0, maxX: 14.0, minZ: 1.0, maxZ: 27.0, minY: 0.45, maxY: 4.9 },
+  wallMargin: 0.45,
+  camBoxes: [],
+  slabs: []
+};
+
+function computeStadiumWebglCamera(st, camOpt) {
+  if (typeof computeWebglTpsCamera === 'function' && st && st.pig) {
+    var targetCam = camOpt || st.cam || { yaw: st.camYaw || 0, pitch: -0.32, dist: st.camDist || 5.5, targetHeight: 0.72 };
+    computeWebglTpsCamera(targetCam, st.pig, HOI_AN_CAM_NAV, st._lastDt || 0.016);
+    if (!targetCam.F) {
+      var fx = (targetCam.lookX || 0) - targetCam.pos.x;
+      var fy = (targetCam.lookY || 0.72) - targetCam.pos.y;
+      var fz = (targetCam.lookZ || 0) - targetCam.pos.z;
+      var fl = Math.hypot(fx, fy, fz) || 1;
+      var Fx = fx / fl, Fy = fy / fl, Fz = fz / fl;
+      var rx0 = -Fz, rz0 = Fx, rl = Math.hypot(rx0, rz0) || 1;
+      var Rx = rx0 / rl, Rz = rz0 / rl;
+      targetCam.F = { x: Fx, y: Fy, z: Fz };
+      targetCam.R = { x: Rx, y: 0, z: Rz };
+      targetCam.U = { x: -Fy * Rz, y: Fx * Rz - Fz * Rx, z: Fy * Rx };
+    }
+    return targetCam;
   }
   var lookX = st.pigX;
   var lookY = st.pigY + 0.85;
@@ -373,7 +395,16 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
   }
 
   if (typeof wgl.beginFrame === 'function') {
-    wgl.beginFrame(vw, vh, cam, [0.11, 0.07, 0.05], [0.14, 0.09, 0.06], 22, 48);
+    wgl.beginFrame(vw, vh, cam, {
+      clearColor: [0.13, 0.08, 0.05, 1.0],
+      hemiLow: [0.42, 0.28, 0.18],
+      hemiHigh: [0.98, 0.84, 0.62],
+      sunDir: [0.25, 0.88, 0.35],
+      sunCol: [1.0, 0.88, 0.65],
+      wrapBias: 0.45,
+      fogCol: [0.16, 0.10, 0.07],
+      fogParams: [22, 48, 0.015]
+    });
   }
 
   var texSet = st._texSet || null;

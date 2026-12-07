@@ -77,18 +77,7 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
     if (window.__isActive !== false) {
       runFixedTimestepScene(st, rawDt, stepStadiumTps, function() {
         if (wgl) {
-          st.camYaw = cam.yaw || 0;
-          st.camPitch = Math.max(0.14, Math.min(0.95, Math.abs(cam.pitch || 0.32)));
-          st.camDist = Math.max(2.2, Math.min(7.5, cam.dist || 6.2));
-          var cCam = computeStadiumWebglCamera(st);
-          cam.pos = cCam.pos;
-          cam.lookX = cCam.lookX; cam.lookY = cCam.lookY; cam.lookZ = cCam.lookZ;
-          cam.F = cCam.F; cam.R = cCam.R; cam.U = cCam.U;
-          cam.vw = W; cam.vh = H;
-          var asp = W / Math.max(1, H);
-          var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;
-          cam.activeFovy = fovy;
-          cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);
+          computeStadiumWebglCamera(st, cam);
           renderStadiumWebglScene(wgl, cam, st, W, H);
         } else {
           updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);
