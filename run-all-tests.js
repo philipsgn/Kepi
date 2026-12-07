@@ -13711,4 +13711,19 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 261 Passed: Toast Kính Mờ Viền Mỏng "Đã lưu" & Icon Memories Camera QĐ 334 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 261 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (261/261)!');
+// ---------------------------------------------------------------------------
+// Test 262: QĐ 335 — Khung Ảnh Lịch Sử Dạng Con Tem Thư Cổ Điển (Scalloped Stamp Dual Theme)
+// ---------------------------------------------------------------------------
+{
+  const dec262 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const card262 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'LocketMomentCard.tsx'), 'utf8');
+
+  assert.ok(dec262.includes('Quyết định 335'), 'docs/DECISIONS.md must record Quyết định 335');
+  assert.ok(card262.includes('buildStampPerforationPath') && card262.includes("from 'react-native-svg'"), 'LocketMomentCard must render SVG scalloped postage stamp perforations');
+  assert.ok(card262.includes('postmarkOverlay') && card262.includes('formatStampPostmarkDate'), 'LocketMomentCard must render circular postmark seal');
+  assert.ok(card262.includes('isDark ?') && card262.includes('#FFFBF1'), 'Stamp card must support both Light and Dark themes');
+
+  console.log('✅ Test 262 Passed: Khung Ảnh Lịch Sử Dạng Con Tem Thư Cổ Điển (Dual Theme) QĐ 335 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 262 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (262/262)!');

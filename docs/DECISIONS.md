@@ -2564,3 +2564,11 @@
   - Chuyển `UndoToastBar` từ viền đen dày 2.5px sang **khung kính mờ trong suốt viền mỏng 1px nhẹ nhàng** (`tokens.glassSurface`, `tokens.glassBorder`, `GlassBlurFill`), nút `Hoàn tác` viền mảnh 1px không bóng cứng.
 - **Icon Lịch sử cho Memories (`src/constants/categories.tsx`):**
   - Map `categoryId === 'ky_niem'` sang icon `Camera` từ `lucide-react-native` trong `renderCategoryMonochromeIcon`, loại bỏ hoàn toàn fallback ngôi sao `Sparkles` cho ảnh kỷ niệm.
+
+### Quyết định 335: Khung Ảnh Lịch Sử Dạng Con Tem Thư Cổ Điển (Scalloped Postage Stamp — Dual Theme)
+- **Đồ họa SVG tem thư sắc nét (`LocketMomentCard.tsx` + `react-native-svg`):**
+  - Tạo hàm `buildStampPerforationPath(w, h)` vẽ đường viền răng cưa bán nguyệt thật đều 4 cạnh (`A r r 0 0 0` lõm vào) cùng khung chỉ mảnh bên trong và dấu mộc bưu điện tròn (`Circle` + sóng bưu chính + ngày) ở góc trên trái.
+  - Khung ảnh bên trong vuốt góc vuông nhẹ (`borderRadius: 6`) tạo cảm giác tem thư sưu tầm.
+- **Tương thích cả 2 Theme (Sáng & Tối):**
+  - Theme Sáng: giấy tem kem ấm `#FFFBF1`, viền răng cưa nâu ấm dịu, dấu mộc bưu điện nâu trầm.
+  - Theme Tối: giấy tem `tokens.surface`, viền răng cưa vàng ấm/kem nhạt, dấu mộc vàng thu dịu mắt.

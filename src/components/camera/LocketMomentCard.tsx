@@ -13,6 +13,7 @@ import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
 import * as Sharing from 'expo-sharing';
 import { Download, MapPin, ShieldCheck, Trash2 } from 'lucide-react-native';
+import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 import { useTheme } from '../../theme/ThemeContext';
 import { radii, spacing } from '../../theme/tokens';
 import { GlassBlurFill, getTactileGlass3DStyle } from './GlassCameraPrimitives';
@@ -22,7 +23,77 @@ import { renderCategoryMonochromeIcon } from '../../constants/categories';
 import { formatCategoryName } from '../../constants/categoryDefaults';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const PHOTO_WIDTH = SCREEN_WIDTH - 44;
+const STAMP_CARD_WIDTH = Math.min(SCREEN_WIDTH - 24, 388);
+const PHOTO_WIDTH = STAMP_CARD_WIDTH - 28;
+
+/**
+ * Tạo đường SVG viền răng cưa bán nguyệt (scalloped postage stamp perforations)
+ * lõm vào đều đặn trên cả 4 cạnh.
+ */
+function buildStampPerforationPath(w: number, h: number, toothPitch = 16, toothRadius = 4.6): string {
+  const inset = 2;
+  const x0 = inset;
+  const y0 = inset;
+  const x1 = Math.max(inset + 20, w - inset);
+  const y1 = Math.max(inset + 20, h - inset);
+  const spanW = x1 - x0;
+  const spanH = y1 - y0;
+
+  const countX = Math.max(6, Math.floor(spanW / toothPitch));
+  const stepX = spanW / countX;
+  const countY = Math.max(6, Math.floor(spanH / toothPitch));
+  const stepY = spanH / countY;
+  const r = Math.min(toothRadius, stepX * 0.34, stepY * 0.34);
+
+  const cmds: string[] = [`M ${x0.toFixed(1)} ${y0.toFixed(1)}`];
+
+  // Cạnh trên (trái -> phải)
+  for (let i = 0; i < countX; i++) {
+    const segStart = x0 + i * stepX;
+    const mid = segStart + stepX * 0.5;
+    const n1 = mid - r;
+    const n2 = mid + r;
+    cmds.push(`L ${n1.toFixed(1)} ${y0.toFixed(1)}`);
+    cmds.push(`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${n2.toFixed(1)} ${y0.toFixed(1)}`);
+    cmds.push(`L ${(segStart + stepX).toFixed(1)} ${y0.toFixed(1)}`);
+  }
+
+  // Cạnh phải (trên -> dưới)
+  for (let i = 0; i < countY; i++) {
+    const segStart = y0 + i * stepY;
+    const mid = segStart + stepY * 0.5;
+    const n1 = mid - r;
+    const n2 = mid + r;
+    cmds.push(`L ${x1.toFixed(1)} ${n1.toFixed(1)}`);
+    cmds.push(`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${x1.toFixed(1)} ${n2.toFixed(1)}`);
+    cmds.push(`L ${x1.toFixed(1)} ${(segStart + stepY).toFixed(1)}`);
+  }
+
+  // Cạnh dưới (phải -> trái)
+  for (let i = 0; i < countX; i++) {
+    const segStart = x1 - i * stepX;
+    const mid = segStart - stepX * 0.5;
+    const n1 = mid + r;
+    const n2 = mid - r;
+    cmds.push(`L ${n1.toFixed(1)} ${y1.toFixed(1)}`);
+    cmds.push(`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${n2.toFixed(1)} ${y1.toFixed(1)}`);
+    cmds.push(`L ${(segStart - stepX).toFixed(1)} ${y1.toFixed(1)}`);
+  }
+
+  // Cạnh trái (dưới -> trên)
+  for (let i = 0; i < countY; i++) {
+    const segStart = y1 - i * stepY;
+    const mid = segStart - stepY * 0.5;
+    const n1 = mid + r;
+    const n2 = mid - r;
+    cmds.push(`L ${x0.toFixed(1)} ${n1.toFixed(1)}`);
+    cmds.push(`A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${x0.toFixed(1)} ${n2.toFixed(1)}`);
+    cmds.push(`L ${x0.toFixed(1)} ${(segStart - stepY).toFixed(1)}`);
+  }
+
+  cmds.push('Z');
+  return cmds.join(' ');
+}
 
 interface LocketMomentCardProps {
   item: Transaction;
@@ -43,8 +114,9 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
   onPress,
   onDelete,
 }) => {
-  const { tokens } = useTheme();
+  const { tokens, isDark } = useTheme();
   const [showMemoryOverlay, setShowMemoryOverlay] = useState(false);
+  const [cardSize, setCardSize] = useState({ width: STAMP_CARD_WIDTH, height: STAMP_CARD_WIDTH + 34 });
   const scaleAnim = useRef(new Animated.Value(1)).current;
   const hasPhoto = Boolean(item.photo_url || item.thumbnail_url);
   const photoSourceUri = item.photo_url || item.thumbnail_url;
@@ -119,26 +191,57 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
     }
   };
 
+  const formatStampPostmarkDate = (isoString?: string) => {
+    try {
+      const d = isoString ? new Date(isoString) : new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      return `${dd}.${mm}`;
+    } catch {
+      return '07.12';
+    }
+  };
+
+  const stampPaperFill = isDark ? (tokens.surface || '#2A211B') : '#FFFBF1';
+  const stampEdgeStroke = isDark ? 'rgba(244, 185, 59, 0.34)' : 'rgba(130, 102, 74, 0.38)';
+  const postmarkColor = isDark ? 'rgba(244, 185, 59, 0.36)' : 'rgba(122, 86, 62, 0.32)';
+  const stampPath = buildStampPerforationPath(cardSize.width, cardSize.height);
+
   return (
     <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
       <Pressable
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={handlePress}
-        style={[
-          styles.polaroidFrame,
-          getTactileGlass3DStyle(tokens, 'surface', 2),
-          { backgroundColor: tokens.glassSurface || '#FFFBF1' },
-        ]}
+        onLayout={(e) => {
+          const { width, height } = e.nativeEvent.layout;
+          if (width > 40 && height > 40 && (Math.abs(width - cardSize.width) > 2 || Math.abs(height - cardSize.height) > 2)) {
+            setCardSize({ width, height });
+          }
+        }}
+        style={styles.polaroidFrame}
       >
-      <GlassBlurFill intensity={26} />
-      {/* 1. MIẾNG BĂNG KEO WASHI TAPE KÍNH MỜ DÁN GÓC TRÊN */}
-      <View style={styles.washiTapeWrapper} pointerEvents="none">
-        <View style={[styles.washiTape, { backgroundColor: tokens.accentSoft }]} />
+      {/* 0. KHUNG TEM THƯ RĂNG CƯA SVG (SCALLOPED POSTAGE STAMP — QĐ 335) */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Svg width={cardSize.width} height={cardSize.height}>
+          <Path d={stampPath} fill={stampPaperFill} stroke={stampEdgeStroke} strokeWidth={1.25} />
+          <Path
+            d={`M 9 9 H ${(cardSize.width - 9).toFixed(1)} V ${(cardSize.height - 9).toFixed(1)} H 9 Z`}
+            fill="none"
+            stroke={stampEdgeStroke}
+            strokeWidth={0.75}
+            strokeOpacity={0.55}
+          />
+        </Svg>
       </View>
 
-      {/* 2. KHU VỰC BỨC ẢNH CHỤP (PHOTO APERTURE — KHÔNG VIỀN LỒNG NHAU) */}
-      <View style={[styles.photoContainer, { backgroundColor: tokens.glassFallbackBg }]}>
+      {/* 1. NỘI DUNG BÊN TRONG TEM THƯ (Washi hinge + Photo aperture + Postmark seal) */}
+      <View style={styles.washiTapeWrapper} pointerEvents="none">
+        <View style={[styles.washiTape, { backgroundColor: 'transparent' }]} />
+      </View>
+
+      {/* 2. KHU VỰC BỨC ẢNH CHỤP (PHOTO APERTURE) */}
+      <View style={[styles.photoContainer, { backgroundColor: tokens.glassFallbackBg, borderColor: stampEdgeStroke }]}>
         {hasPhoto ? (
           <Image
             source={{ uri: (item.photo_url || item.thumbnail_url) ?? undefined }}
@@ -190,6 +293,27 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
             </Text>
           </View>
         )}
+        {/* DẤU MỘC BƯU ĐIỆN TRÒN CỔ ĐIỂN GÓC TRÊN TRÁI (POSTMARK SEAL - QĐ 335) */}
+        <View style={styles.postmarkOverlay} pointerEvents="none">
+          <Svg width={64} height={48} viewBox="0 0 64 48">
+            <Circle cx={24} cy={24} r={19} fill="none" stroke={postmarkColor} strokeWidth={1.3} strokeDasharray="3,2" />
+            <Circle cx={24} cy={24} r={13} fill="none" stroke={postmarkColor} strokeWidth={1} />
+            <Line x1={38} y1={18} x2={60} y2={16} stroke={postmarkColor} strokeWidth={1.1} />
+            <Line x1={40} y1={24} x2={62} y2={22} stroke={postmarkColor} strokeWidth={1.1} />
+            <Line x1={38} y1={30} x2={60} y2={28} stroke={postmarkColor} strokeWidth={1.1} />
+            <SvgText
+              x={24}
+              y={27}
+              textAnchor="middle"
+              fontSize={7.5}
+              fontWeight="700"
+              fill={postmarkColor}
+            >
+              {formatStampPostmarkDate(item.created_at)}
+            </SvgText>
+          </Svg>
+        </View>
+
         {/* LỚP KÍNH MỜ TƯƠNG TÁC KHI CHẠM KHUNG KỶ NIỆM (TAP-TO-FLIP MEMORY OVERLAY - QĐ 319) */}
         {showMemoryOverlay && (
           <View style={[styles.memoryOverlay, { backgroundColor: tokens.glassSurfaceStrong }]}>
@@ -268,33 +392,46 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
 
 const styles = StyleSheet.create({
   polaroidFrame: {
-    width: SCREEN_WIDTH - 24,
-    borderRadius: 18,
+    width: STAMP_CARD_WIDTH,
     paddingTop: 7,
-    paddingHorizontal: 7,
-    paddingBottom: 8,
+    paddingHorizontal: 14,
+    paddingBottom: 14,
     alignSelf: 'center',
     marginVertical: 10,
     position: 'relative',
+    shadowColor: '#2B2118',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    elevation: 4,
   },
   washiTapeWrapper: {
     position: 'absolute',
-    top: -8,
+    top: 0,
     left: '42%',
     zIndex: 10,
-    transform: [{ rotate: '-3deg' }],
+    height: 7,
   },
   washiTape: {
-    width: 60,
-    height: 14,
-    borderRadius: 4,
+    width: 48,
+    height: 4,
+    borderRadius: 2,
   },
   photoContainer: {
     width: '100%',
+    marginTop: 7,
     aspectRatio: 1,
-    borderRadius: 14,
+    borderRadius: 6,
+    borderWidth: 0.75,
     overflow: 'hidden',
     position: 'relative',
+  },
+  postmarkOverlay: {
+    position: 'absolute',
+    top: 6,
+    left: 6,
+    zIndex: 6,
+    transform: [{ rotate: '-10deg' }],
   },
   imageBackground: {
     width: '100%',
