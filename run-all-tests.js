@@ -13653,12 +13653,18 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   const card259 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'LocketMomentCard.tsx'), 'utf8');
 
   assert.ok(dec259.includes('Quyết định 331'), 'docs/DECISIONS.md must record Quyết định 331');
+  assert.ok(dec259.includes('Quyết định 332'), 'docs/DECISIONS.md must record Quyết định 332');
   assert.ok(idx259.includes("useState<'EXPENSE' | 'INCOME' | 'MEMORY'>('EXPENSE')"), 'Default mode must be EXPENSE with MEMORY toggle support');
-  assert.ok(idx259.includes("prev === 'EXPENSE' ? 'MEMORY' : 'EXPENSE'") && idx259.includes('opacity: 0.45'), 'Tapping Chi again must toggle dimmed MEMORY mode');
+  assert.ok(
+    idx259.includes("prev === 'EXPENSE' ? 'MEMORY' : 'EXPENSE'") &&
+      idx259.includes("prev === 'INCOME' ? 'MEMORY' : 'INCOME'") &&
+      !idx259.includes('opacity: 0.45'),
+    'Both Chi and Thu must toggle MEMORY mode and return to normal cream surface (no dimmed opacity)'
+  );
   assert.ok(idx259.includes("if (inFrameType === 'MEMORY')") && idx259.includes("category: 'ky_niem'") && idx259.includes('amount: 0'), 'MEMORY mode must save photo with amount 0 and category ky_niem');
   assert.ok(card259.includes('isMemoryOnly') && card259.includes('{!isMemoryOnly && ('), 'LocketMomentCard must hide 0đ label for memory-only photos');
 
-  console.log('✅ Test 259 Passed: Chế Độ Kỷ Niệm Locket (MEMORY) & Ẩn 0đ Trên Polaroid QĐ 331 verified cleanly!');
+  console.log('✅ Test 259 Passed: Chế Độ Kỷ Niệm Locket (Chi & Thu -> MEMORY Màu Kem Mặc Định) & Ẩn 0đ QĐ 331+332 verified cleanly!');
 }
 
 console.log('\n🎉 ALL 259 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (259/259)!');

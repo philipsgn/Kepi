@@ -2546,3 +2546,7 @@
   - Bấm `[ ✓ ]` lưu thẳng ảnh kỷ niệm với `amount: 0`, `type: 'EXPENSE'`, `category: 'ky_niem'` (không ảnh hưởng số dư/ngân sách, không bật bàn phím).
 - **Hiển thị trên `LocketMomentCard`:**
   - Với khoảnh khắc `amount <= 0 || category === 'ky_niem'`, ẩn hoàn toàn nhãn `0 đ` ở lề đáy Polaroid để ảnh kỷ niệm sạch đẹp như Locket thuần túy.
+
+### Quyết định 332: Cả "Chi" & "Thu" Đều Toggle Về Chế Độ Kỷ Niệm (`MEMORY`) Với Màu Kem Mặc Định
+- Cả nút `Chi` và nút `Thu` đều hỗ trợ bấm lại lần thứ 2 khi đang active để tắt về `MEMORY` (`prev === 'EXPENSE' ? 'MEMORY' : 'EXPENSE'`, `prev === 'INCOME' ? 'MEMORY' : 'INCOME'`).
+- Khi ở `MEMORY`, cả hai nút trả về **màu kem mặc định bình thường** (`getTactileGlass3DStyle(tokens, 'surface', 3)` + chữ `tokens.text || '#2B2118'`), không dùng màu trong suốt mờ nhạt (`opacity: 0.45`).

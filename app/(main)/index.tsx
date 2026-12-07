@@ -1780,7 +1780,7 @@ export default function MainAppScreen() {
                 Platform.OS === 'web' ? ({ scrollSnapAlign: 'start', scrollSnapStop: 'always' } as any) : null,
               ]}
             >
-              {/* TOP HEADER CONTROLS: 2 NÚT [ CHI ] (BẤM LẠI ĐỂ TỐI ĐÈN -> CHẾ ĐỘ KỶ NIỆM LOCKET) VÀ [ THU ] */}
+              {/* TOP HEADER CONTROLS: 2 NÚT [ CHI ] VÀ [ THU ] — BẤM LẠI LẦN 2 TRẢ VỀ MÀU KEM MẶC ĐỊNH -> CHẾ ĐỘ KỶ NIỆM LOCKET (QĐ 332) */}
               <View style={styles.camCeilingSegWrap}>
                 <TouchableOpacity
                   style={[
@@ -1790,30 +1790,18 @@ export default function MainAppScreen() {
                       backgroundColor: tokens.danger || '#E0452B',
                       borderBottomColor: 'rgba(160, 35, 20, 0.38)',
                     },
-                    inFrameType === 'MEMORY' && {
-                      backgroundColor: 'rgba(43, 33, 24, 0.14)',
-                      borderBottomColor: 'rgba(43, 33, 24, 0.12)',
-                      opacity: 0.45,
-                    },
                   ]}
                   onPress={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                     setInFrameType((prev) => (prev === 'EXPENSE' ? 'MEMORY' : 'EXPENSE'));
                   }}
                   activeOpacity={0.85}
-                  accessibilityLabel={inFrameType === 'MEMORY' ? 'Bật lại Chi tiêu' : 'Chọn Chi tiêu hoặc bấm lại để chụp kỷ niệm'}
+                  accessibilityLabel={inFrameType === 'EXPENSE' ? 'Tắt Chi tiêu để chụp kỷ niệm' : 'Chọn Chi tiêu'}
                 >
                   <Text
                     style={[
                       styles.camCeilingSegText,
-                      {
-                        color:
-                          inFrameType === 'EXPENSE'
-                            ? '#FFFBF1'
-                            : inFrameType === 'MEMORY'
-                            ? (tokens.textMuted || '#8C7A68')
-                            : (tokens.text || '#2B2118'),
-                      },
+                      { color: inFrameType === 'EXPENSE' ? '#FFFBF1' : (tokens.text || '#2B2118') },
                     ]}
                   >
                     Chi
@@ -1831,10 +1819,10 @@ export default function MainAppScreen() {
                   ]}
                   onPress={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                    setInFrameType('INCOME');
+                    setInFrameType((prev) => (prev === 'INCOME' ? 'MEMORY' : 'INCOME'));
                   }}
                   activeOpacity={0.85}
-                  accessibilityLabel="Chọn Thu nhập"
+                  accessibilityLabel={inFrameType === 'INCOME' ? 'Tắt Thu nhập để chụp kỷ niệm' : 'Chọn Thu nhập'}
                 >
                   <Text
                     style={[
