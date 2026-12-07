@@ -13487,7 +13487,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   const ent255 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'EntertainmentBannerWebView.tsx'), 'utf8');
 
   assert.ok(dec255.includes('Quyết định 327'), 'docs/DECISIONS.md must record Quyết định 327');
-  assert.ok(stBanner255.includes('initPigBillboardTextures(wgl)'), 'StadiumBannerWebView must pre-warm pig billboard textures to prevent white box');
+  assert.ok(stBanner255.includes('buildPigBillboardTextures(wgl)') && stWall255.includes('buildPigBillboardTextures(wgl)'), 'Stadium must call real buildPigBillboardTextures(wgl) to prevent white box');
   assert.ok(!stScene255.includes('if (!targetCam.F)'), 'computeStadiumWebglCamera must recompute cam.F/R/U every frame for accurate tap walking');
   assert.ok(stScene255.includes('audience_eat') && stScene255.includes('ringTables') && stScene255.includes("dm('torus'"), 'North VN Folk Festival must render instruments, performers & circular audience');
   assert.ok(!stWall255.includes('Hội An') && !stBanner255.includes('Hội An'), 'UI & signs must remove Hoi An proper name');
@@ -13496,4 +13496,94 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 255 Passed: Chiếu Hội Dân Ca Bắc Bộ 3D, Sửa Lỗi Chú Heo & Xóa Tên Riêng Địa Danh QĐ 327 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 255 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (255/255)!');
+// ---------------------------------------------------------------------------
+// Test 256: QĐ 328 — Runtime Verification: Heo Con Di Chuyển Thật (Không Chạy Tại Chỗ) & Texture Heo Không Trắng
+// ---------------------------------------------------------------------------
+{
+  const vm256 = require('vm');
+  const dec256 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  assert.ok(dec256.includes('Quyết định 328'), 'docs/DECISIONS.md must record Quyết định 328');
+
+  const navSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelNavGraph3d.ts'), 'utf8');
+  const bbSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTpsBillboards.ts'), 'utf8');
+  const stadSrc = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+
+  const extractStringRaw = (src) => {
+    const idx = src.indexOf('String.raw`');
+    assert.ok(idx !== -1, 'Expected String.raw` in scene/helper');
+    const start = idx + 'String.raw`'.length;
+    const end = src.lastIndexOf('`');
+    return src.slice(start, end);
+  };
+
+  const sandbox256 = {
+    Math,
+    console,
+    document: {
+      createElement: () => ({
+        width: 0,
+        height: 0,
+        getContext: () => ({
+          imageSmoothingEnabled: false,
+          fillStyle: '#000',
+          strokeStyle: '#000',
+          lineWidth: 1,
+          fillRect: () => {},
+          clearRect: () => {},
+          beginPath: () => {},
+          arc: () => {},
+          fill: () => {},
+          strokeRect: () => {},
+          fillText: () => {},
+          save: () => {},
+          restore: () => {},
+          translate: () => {},
+          scale: () => {},
+        }),
+      }),
+    },
+  };
+  vm256.createContext(sandbox256);
+  vm256.runInContext(extractStringRaw(navSrc), sandbox256);
+  vm256.runInContext(extractStringRaw(bbSrc), sandbox256);
+  vm256.runInContext(extractStringRaw(stadSrc), sandbox256);
+
+  // 1. Verify pig movement actually updates st.pig.x and st.pig.z (not running in place)
+  const st256 = sandbox256.createStadiumTpsState();
+  const startX = st256.pig.x;
+  const startZ = st256.pig.z;
+  sandbox256.planStadiumRealtimePath(st256, 4.0, 0, 11.0, {});
+  for (let i = 0; i < 60; i++) {
+    sandbox256.stepStadiumTps(st256, 0.05);
+  }
+  assert.ok(Math.abs(st256.pig.x - 4.0) < 0.25 && Math.abs(st256.pig.z - 11.0) < 0.25, `Pig must actually move to (4.0, 11.0), got (${st256.pig.x}, ${st256.pig.z})`);
+  assert.ok(Math.hypot(st256.pig.x - startX, st256.pig.z - startZ) > 4.0, 'Pig must travel away from spawn');
+
+  // Verify tapping x = 0 works (not ignored by 0 || pigX)
+  sandbox256.planStadiumRealtimePath(st256, 0, 0, 8.0, {});
+  for (let i = 0; i < 50; i++) {
+    sandbox256.stepStadiumTps(st256, 0.05);
+  }
+  assert.ok(Math.abs(st256.pig.x) < 0.2 && Math.abs(st256.pig.z - 8.0) < 0.2, `Pig must move cleanly to x=0 target, got (${st256.pig.x}, ${st256.pig.z})`);
+
+  // 2. Verify buildPigBillboardTextures registers pig_* textures and drawPigBillboardWebgl uses them (never 'white' for quad)
+  const regKeys = new Set();
+  const drawnQuads = [];
+  const mockWgl = {
+    registerTextureCanvas: (k) => { regKeys.add(k); },
+    hasTexture: (k) => regKeys.has(k),
+    setBlend: () => {},
+    drawMesh: (kind, tex) => {
+      if (kind === 'quad') drawnQuads.push(tex);
+    },
+  };
+  sandbox256.buildPigBillboardTextures(mockWgl);
+  assert.ok(regKeys.has('pig_back_0') && regKeys.has('pig_front_0'), 'buildPigBillboardTextures must register pig_back_0 and pig_front_0');
+  const cam256 = sandbox256.computeStadiumWebglCamera(st256);
+  sandbox256.drawPigBillboardWebgl(mockWgl, cam256, st256.pig, st256.t, false);
+  assert.ok(drawnQuads.length === 1 && drawnQuads[0].startsWith('pig_') && regKeys.has(drawnQuads[0]), `Pig quad must draw registered pig_* texture (got ${drawnQuads[0]})`);
+
+  console.log('✅ Test 256 Passed: Runtime Heo Con Di Chuyển Thật & Texture Heo Không Trắng QĐ 328 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 256 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (256/256)!');

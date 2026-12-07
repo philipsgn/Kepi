@@ -158,6 +158,10 @@ function buildStadiumProceduralTextures(wgl) {
     return uploadTex(name, cv, false);
   }
 
+  if (typeof buildPigBillboardTextures === 'function') {
+    buildPigBillboardTextures(wgl);
+  }
+
   return {
     cobbleFloor: buildCobbleFloorTex(),
     hoiAnWall: buildHoiAnWallTex(),

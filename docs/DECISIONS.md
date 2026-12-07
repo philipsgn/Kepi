@@ -2507,3 +2507,12 @@
   2. Luôn tính lại `cam.F`, `cam.R`, `cam.U` mỗi frame trong `computeStadiumWebglCamera(st, camOpt)` để `unprojectFloorTap` & `pickStadiumTarget3D` raycast chính xác xuống sàn `Y = 0`, giúp Heo Con đi bộ mượt khi chạm.
 - **Chiếu Hội Dân Ca Bắc Bộ 3D (bỏ "Hội An"):** Sân khấu chiếu hoa trung tâm với Đàn Nguyệt, Đàn Nhị, Đàn Tranh, Trống Cái/Trống Đế, Thanh La, Sáo Trúc; 4 nghệ sĩ ưu tú ca múa nhảy + 4 nhạc công; 16 khán giả ngồi quây quần vòng tròn ăn uống (mâm cỗ, trà sen, bánh trái) thưởng thức nhạc nghệ.
 - **Xóa tên riêng địa danh trên UI các Banner:** Chỉ dùng tên chung (`Chợ`, `Quán Phở`, `Quán Cà Phê`, `Cửa Hàng Thể Thao`, `Nhà Thờ`, `Ngôi Chùa`, `Lễ Hội Dân Ca`).
+
+### Quyết định 328: Sửa Dứt Điểm Chú Heo Chạy Tại Chỗ & Khung Vuông Trắng Ở Chiếu Hội Dân Ca (1:1 Quán Phở / Ngôi Chùa)
+- **Nguyên nhân gốc rễ:**
+  1. **Khung vuông trắng:** `StadiumBannerWebView.tsx` gọi nhầm hàm không tồn tại `initPigBillboardTextures(wgl)` thay vì `buildPigBillboardTextures(wgl)` (định nghĩa trong `pixelTpsBillboards.ts`). Do đó `pig_back_0`, `pig_front_0`, ... chưa từng được đăng ký vào `wgl.textures` khiến `drawMesh` fallback về texture `white`.
+  2. **Chạy yên một chỗ:** `stepStadiumTps` truyền nhầm `(st, dxStep, dzStep, clampFn)` vào `slidePigStep` thay vì `(st.pig, tx, tz, speed, safeDt, clampFn, physColliders)` và không gán lại `st.pig.x = stpStad.x; st.pig.z = stpStad.z; st.pigX = stpStad.x; st.pigZ = stpStad.z;` giống `phoTps3dScene.ts`. Ngoài ra `(st.targetX || st.pigX)` bỏ sót trường hợp chạm đúng `x = 0`.
+- **Khắc phục 1:1 theo Quán Phở / Ngôi Chùa:**
+  - Gọi `buildPigBillboardTextures(wgl)` cả trong `initStadiumWebglTextures(wgl)` (`stadiumWallArt.ts`) và `StadiumBannerWebView.tsx`.
+  - Sửa `stepStadiumTps` trong `stadiumTps3dScene.ts` dùng đúng chữ ký `slidePigStep(st.pig, tx, tz, 3.6, safeDt, clampFn, physColliders)` và cập nhật `st.pig.x/z`, `st.pigX/Z`, `st.pigFace`, `st.ripples`.
+  - Bổ sung kiểm thử runtime trong `run-all-tests.js` xác thực `st.pig.x/z` thực sự di chuyển tới đích và `drawPigBillboardWebgl` vẽ `quad` bằng texture `pig_*` (không phải `white`).

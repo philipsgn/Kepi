@@ -210,30 +210,57 @@ function stepStadiumTps(st, dt) {
     }
   }
 
-  var dx = (st.targetX || st.pigX) - st.pigX;
-  var dz = (st.targetZ || st.pigZ) - st.pigZ;
+  var tx = (typeof st.targetX === 'number') ? st.targetX : st.pigX;
+  var tz = (typeof st.targetZ === 'number') ? st.targetZ : st.pigZ;
+  var dx = tx - st.pigX;
+  var dz = tz - st.pigZ;
   var dist = Math.hypot(dx, dz);
   var vx = 0, vz = 0;
-  if (dist > 0.08) {
+  if (dist > 0.12) {
     var speed = 3.6;
-    var stepDist = Math.min(dist, speed * safeDt);
-    vx = (dx / dist) * (stepDist / safeDt);
-    vz = (dz / dist) * (stepDist / safeDt);
-    if (typeof slidePigStep === 'function') {
-      slidePigStep(st, (dx / dist) * stepDist, (dz / dist) * stepDist, function(nx, nz) {
+    if (typeof slidePigStep === 'function' && st.pig) {
+      var prevX = st.pig.x;
+      var prevZ = st.pig.z;
+      var physColliders = getStadiumPhysicsData(st).colliders;
+      var stpStad = slidePigStep(st.pig, tx, tz, speed, safeDt, function(nx, nz) {
         var c = clampStadiumWalkPos(st, nx, nz, 0);
         return { x: c.x, z: c.z };
-      });
+      }, physColliders);
+      st.pig.x = stpStad.x;
+      st.pig.z = stpStad.z;
+      st.pigX = stpStad.x;
+      st.pigZ = stpStad.z;
+      vx = (st.pig.x - prevX) / safeDt;
+      vz = (st.pig.z - prevZ) / safeDt;
+      if (stpStad.stuck) {
+        st.walking = false;
+      } else {
+        st.walking = true;
+      }
+      st.pigFace = (typeof st.pig.yaw === 'number') ? st.pig.yaw : Math.atan2(dx, dz);
     } else {
+      var stepDist = Math.min(dist, speed * safeDt);
+      vx = (dx / dist) * (stepDist / safeDt);
+      vz = (dz / dist) * (stepDist / safeDt);
       var nextPos = clampStadiumWalkPos(st, st.pigX + (dx / dist) * stepDist, st.pigZ + (dz / dist) * stepDist, 0);
       st.pigX = nextPos.x;
       st.pigZ = nextPos.z;
+      st.pigFace = Math.atan2(dx, dz);
+      st.walking = true;
     }
-    st.pigFace = Math.atan2(dx, dz);
-    st.walking = true;
   } else {
+    st.pigX = tx;
+    st.pigZ = tz;
+    if (st.pig) { st.pig.x = tx; st.pig.z = tz; }
     st.walking = false;
     if (st.sittingBenchId && st.pig) st.pig.seated = true;
+  }
+
+  if (st.ripples && st.ripples.length) {
+    for (var ri = st.ripples.length - 1; ri >= 0; ri--) {
+      st.ripples[ri].t += safeDt;
+      if (st.ripples[ri].t > 0.75) st.ripples.splice(ri, 1);
+    }
   }
 
   st.pigY = 0.0;
@@ -562,6 +589,19 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   } else {
     dm('sphere', 'lanternSilk', st.pigX, st.pigY + 0.38, st.pigZ, 0, 0, 0, 0.68, 0.62, 0.72, [0.98, 0.68, 0.74, 1]);
+  }
+
+  // 12. Vòng sóng chạm sàn phản hồi ngay khi chạm đi bộ
+  if (st.ripples && st.ripples.length) {
+    wgl.setBlend('add');
+    for (var ri = 0; ri < st.ripples.length; ri++) {
+      var rp = st.ripples[ri];
+      var rProg = Math.min(1, rp.t / 0.75);
+      var rRad = 0.25 + rProg * 0.75;
+      var rAlpha = Math.max(0, 0.75 * (1 - rProg));
+      dm('torus', 'white', rp.x, (rp.y || 0) + 0.03, rp.z, Math.PI * 0.5, 0, 0, rRad, rRad, 0.14, { tint: [1.0, 0.85, 0.35, rAlpha], emissive: 1.0 });
+    }
+    wgl.setBlend(null);
   }
 
   if (typeof wgl.endFrame === 'function') {

@@ -34,7 +34,7 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
   var ctx = wgl ? null : cv.getContext('2d');
   if (wgl) {
     buildStadiumProceduralTextures(wgl);
-    if (typeof initPigBillboardTextures === 'function') initPigBillboardTextures(wgl);
+    if (typeof buildPigBillboardTextures === 'function') buildPigBillboardTextures(wgl);
   }
 
   var W = 400, H = 720;
