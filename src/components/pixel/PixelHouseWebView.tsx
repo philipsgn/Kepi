@@ -74,6 +74,7 @@ export const PixelHouseWebView = forwardRef<
   const { tokens, mode } = useTheme();
   const isPink = mode === 'pink';
   const webViewRef = useRef<any>(null);
+  const iframeRef = useRef<any>(null);
   const [hasMountedOnce, setHasMountedOnce] = useState(Boolean(isActive));
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -92,8 +93,7 @@ export const PixelHouseWebView = forwardRef<
 
   // Đồng bộ số liệu và trạng thái ẩn tiền mượt mà không reload WebView
   const syncDataToWebView = () => {
-    if (!webViewRef.current) return;
-    const payload = JSON.stringify({
+    const dataObj = {
       currentMonth,
       totalSpent,
       monthlyIncome,
@@ -103,7 +103,15 @@ export const PixelHouseWebView = forwardRef<
       streak,
       photos,
       isMasked,
-    });
+    };
+    if (Platform.OS === 'web') {
+      try {
+        iframeRef.current?.contentWindow?.syncData?.(dataObj);
+      } catch {}
+      return;
+    }
+    if (!webViewRef.current) return;
+    const payload = JSON.stringify(dataObj);
     const code = `if (window.syncData) { window.syncData(${payload}); }`;
     webViewRef.current.injectJavaScript(code);
   };
@@ -119,7 +127,14 @@ export const PixelHouseWebView = forwardRef<
     const handleWebMsg = (e: any) => {
       try {
         const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-        if (data?.type === 'OPEN_CAMERA' && onOpenCamera) {
+        if (data?.type === 'ROOM_SELECTED' && data.room && onSelectRoom) {
+          onSelectRoom({
+            id: data.room.id,
+            name: data.room.name,
+            category: data.room.id === 'bep' ? 'an_uong' : data.room.id === 'khach' ? 'mua_sam' : data.room.id === 'lamviec' ? 'di_chuyen' : 'all',
+            subtitle: data.room.subtitle,
+          });
+        } else if (data?.type === 'OPEN_CAMERA' && onOpenCamera) {
           onOpenCamera();
         } else if (data?.type === 'EXIT_TO_GARDEN' && onExitToGarden) {
           onExitToGarden();
@@ -132,7 +147,7 @@ export const PixelHouseWebView = forwardRef<
     };
     window.addEventListener('message', handleWebMsg);
     return () => window.removeEventListener('message', handleWebMsg);
-  }, [onOpenCamera, onExitToGarden, onOpenMagazine, onToggleMask]);
+  }, [onSelectRoom, onOpenCamera, onExitToGarden, onOpenMagazine, onToggleMask]);
 
   useImperativeHandle(ref, () => ({
     selectRoom: (roomId: string) => {
@@ -279,10 +294,10 @@ export const PixelHouseWebView = forwardRef<
     }
     .scene {
       position: relative;
-      border: 3px solid var(--ink);
-      border-radius: 26px;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 4px 0 var(--ink);
+      box-shadow: 0 2px 10px rgba(43, 33, 24, 0.05);
       background: #86B866;
       line-height: 0;
     }
@@ -677,37 +692,18 @@ export const PixelHouseWebView = forwardRef<
 </head>
 <body>
   <div class="house-app">
-    <!-- 1. HEADER NHÀ CỦA HEO -->
-    <div class="top">
-      <div class="avatar"><canvas id="hface" width="16" height="16"></canvas></div>
-      <div class="who"><b>Nhà của Heo</b><span id="hsub">Tháng ${currentMonth} · Chuỗi ${streak || 24} ngày</span></div>
-      <button class="btn icon" type="button" id="magBtn" aria-label="Tạp chí Anime" title="Tạp chí Anime">✨</button>
-      <button class="btn icon" type="button" id="maskBtn" aria-label="Ẩn hiện số tiền" title="Ẩn số tiền">${isMasked ? '🙈' : '👁️'}</button>
-      <button class="btn small" type="button" id="tourBtn" aria-pressed="false">Tham quan</button>
-    </div>
-
-    <!-- 2. DẢI CHỌN THÁNG -->
-    <div class="months" id="months" role="group" aria-label="Chọn tháng"></div>
-
-    <!-- 3. MẶT CẮT NGÔI NHÀ 2 TẦNG 6 PHÒNG -->
-    <div class="scene house">
+    <!-- 1. MẶT CẮT NGÔI NHÀ 2 TẦNG 6 PHÒNG THUẦN NGHỆ THUẬT (CHẠM TRỰC TIẾP VÀO PHÒNG — QĐ 337) -->
+    <div class="scene house" style="margin-top:0">
       <canvas id="map" width="176" height="108" role="img" aria-label="Mặt cắt ngôi nhà hai tầng sáu phòng"></canvas>
       <div class="mapbtns" id="mapbtns"></div>
     </div>
 
-    <!-- 4. DẢI CHỌN PHÒNG CHIPS -->
-    <div class="rooms" id="roomChips" role="group" aria-label="Chọn phòng"></div>
-
-    <!-- 5. PHÒNG CHI TIẾT ĐANG CHỌN -->
+    <!-- 2. KHÔNG GIAN PHÒNG CHI TIẾT ĐANG CHỌN -->
     <div class="scene room">
       <canvas id="room" width="176" height="96" role="img" aria-label="Bên trong phòng đang chọn"></canvas>
-      <div class="roomtag" id="roomTag">Sảnh · Tổng quan</div>
       <button class="btn dark shoot" type="button" id="boothBtn" hidden>Chụp ảnh</button>
       <div class="bubble wrap" id="bubble2" role="status" aria-live="polite"></div>
     </div>
-
-    <!-- 6. BẢNG PHÂN TÍCH PANEL (MỖI PHÒNG LÀ 1 TRUNG TÂM PHÂN TÍCH TÀI CHÍNH) -->
-    <div class="panel" id="panel" aria-live="polite"></div>
   </div>
 
 <script>
@@ -1040,7 +1036,6 @@ function viewFor(id){
 }
 
 const HOUSE_PORTALS={
-  sanh:{go:'me',t:'Mở Hồ sơ',s:'Kế hoạch, mục tiêu, danh mục'},
   ngu:{go:'fly',t:'Cầm tay cầm chơi game',s:'Heo bay · Heo qua đường, mỗi ván 1 vé'},
   lamviec:{go:'map',t:'Mở Quán Quen',s:'Quán đã ghé, chỉ đường 1 chạm'},
   khach:{go:'chat',t:'Trò chuyện cùng Heo AI',s:'Hỏi ngân sách, xin phản biện'}
@@ -1205,7 +1200,8 @@ function hFrame(now){
 }
 
 function paintPanel(){
-  const p=document.getElementById('panel');p.innerHTML=panelHTML(S.sel);
+  const p=document.getElementById('panel');if(!p)return;
+  p.innerHTML=panelHTML(S.sel);
   p.querySelectorAll('canvas[data-k]').forEach(cv=>photo(cv.getContext('2d'),cv.dataset.k,0,0));
   p.querySelectorAll('canvas[data-pig]').forEach(cv=>{const x=cv.getContext('2d');drawPigSprite(x,{pose:'stand',frame:0,mood:'ok'})});
 }
@@ -1213,33 +1209,39 @@ function refresh(){
   const M=month(S.month);S.v=viewFor(S.sel);paintPanel();
   document.querySelectorAll('#roomChips .btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===S.sel)));
   document.querySelectorAll('#months .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.month)));
-  document.getElementById('roomTag').textContent=HR[S.sel].n+' · '+HR[S.sel].sub;
-  document.getElementById('hsub').textContent=\`Tháng \${M.m} 2026 · chi \${fmtK(M.total)} đ · \${M.items.length} biên lai\`;
+  const rtEl=document.getElementById('roomTag');if(rtEl)rtEl.textContent=HR[S.sel].n+' · '+HR[S.sel].sub;
+  const hsubEl=document.getElementById('hsub');if(hsubEl)hsubEl.textContent=\`Tháng \${M.m} · chi \${fmtK(M.total)} đ · \${M.items.length} biên lai\`;
 }
 function selectRoom(id){
   if(!HR[id]||(id===S.sel&&(rp.present||mp.target===id)))return;
   S.sel=id;refresh();
+  try {
+    const payload = JSON.stringify({
+      type: 'ROOM_SELECTED',
+      room: { id, name: HR[id].n, subtitle: HR[id].sub }
+    });
+    if (window.ReactNativeWebView) {
+      window.ReactNativeWebView.postMessage(payload);
+    } else if (window.parent) {
+      window.parent.postMessage(payload, '*');
+    }
+  } catch(e) {}
   if(mp.moving&&mp.target===id){rp.present=false;return}
   if(!mp.moving&&mp.room===id){enterRoomView();return}
   rp.present=false;routeTo(id);
-
-  try {
-    if (window.ReactNativeWebView) {
-      window.ReactNativeWebView.postMessage(JSON.stringify({
-        type: 'ROOM_SELECTED',
-        room: { id, name: HR[id].n, subtitle: HR[id].sub }
-      }));
-    }
-  } catch(e) {}
 }
 window.selectRoom = selectRoom;
 
 ROOM_ORDER.forEach(id=>{
-  const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.room=id;b.textContent=HR[id].n;
-  b.addEventListener('click',()=>selectRoom(id));document.getElementById('roomChips').appendChild(b);
+  const chipsEl=document.getElementById('roomChips');
+  if(chipsEl){
+    const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.room=id;b.textContent=HR[id].n;
+    b.addEventListener('click',()=>selectRoom(id));chipsEl.appendChild(b);
+  }
   const r=HR[id],o=document.createElement('button');o.type='button';o.setAttribute('aria-label',\`\${r.n}, \${r.sub}\`);
   o.style.cssText=\`left:\${r.x/176*100}%;top:\${r.y/108*100}%;width:\${r.w/176*100}%;height:\${r.h/108*100}%\`;
-  o.addEventListener('click',()=>selectRoom(id));document.getElementById('mapbtns').appendChild(o);
+  o.addEventListener('click',()=>selectRoom(id));
+  const mbEl=document.getElementById('mapbtns');if(mbEl)mbEl.appendChild(o);
 });
 
 function walkRoomTo(x,y,dur){
@@ -1294,10 +1296,15 @@ roomC.addEventListener('pointerdown',e=>{
   walkRoomTo(Math.min(156,Math.max(16,x)),Math.min(92,Math.max(72,y)),2);
 });
 
-[9,10,11].forEach(m=>{const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.m=m;b.textContent='Tháng '+m;
-  b.addEventListener('click',()=>{S.month=m;refresh();if(rp.present)say2(insight(S.sel,month(m)),3200)});document.getElementById('months').appendChild(b)});
+const monthsEl=document.getElementById('months');
+if(monthsEl){
+  [9,10,11].forEach(m=>{const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.m=m;b.textContent='Tháng '+m;
+    b.addEventListener('click',()=>{S.month=m;refresh();if(rp.present)say2(insight(S.sel,month(m)),3200)});monthsEl.appendChild(b)});
+}
 
-document.getElementById('panel').addEventListener('click',e=>{
+const panelEl=document.getElementById('panel');
+if(panelEl){
+  panelEl.addEventListener('click',e=>{
   const pt=e.target.closest('[data-portal]');
   if(pt){
     try{
@@ -1331,14 +1338,17 @@ document.getElementById('panel').addEventListener('click',e=>{
     d.scrollIntoView({block:'nearest',behavior:'smooth'});
     if(rp.present){rp.mode='happy';rp.t=0;rp.dur=1}
   }
-});
+  });
+}
 
 const tourBtn = document.getElementById('tourBtn');
-tourBtn.addEventListener('click',()=>{
-  tourOn=!tourOn;tourBtn.setAttribute('aria-pressed',String(tourOn));tourBtn.textContent=tourOn?'Dừng tham quan':'Tham quan';
-  if(tourOn)tourWait=rp.present?1:0;
-});
-window.toggleTour = () => tourBtn.click();
+if (tourBtn) {
+  tourBtn.addEventListener('click',()=>{
+    tourOn=!tourOn;tourBtn.setAttribute('aria-pressed',String(tourOn));tourBtn.textContent=tourOn?'Dừng tham quan':'Tham quan';
+    if(tourOn)tourWait=rp.present?1:0;
+  });
+}
+window.toggleTour = () => { if (tourBtn) tourBtn.click(); };
 
 const magBtn = document.getElementById('magBtn');
 if (magBtn) {
@@ -1386,6 +1396,7 @@ window.syncData = function(data) {
     }
   }
   if (typeof data.currentMonth === 'number') {
+    S.month = data.currentMonth;
     delete MC[data.currentMonth];
   }
   if (Array.isArray(data.photos)) {
@@ -1394,7 +1405,8 @@ window.syncData = function(data) {
   refresh();
 };
 
-drawFace(document.getElementById('hface').getContext('2d'));
+const hfaceEl = document.getElementById('hface');
+if (hfaceEl) drawFace(hfaceEl.getContext('2d'));
 refresh();
 hLast=performance.now();
 requestAnimationFrame(hFrame);
@@ -1424,10 +1436,15 @@ requestAnimationFrame(hFrame);
 
   if (Platform.OS === 'web') {
     return (
-      <View style={[styles.container, { backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }, style]}>
+      <View style={[styles.container, { width: boxWidth, height: boxHeight, backgroundColor: tokens.bg }, style]}>
         <iframe
+          ref={iframeRef}
+          onLoad={() => {
+            setIsLoaded(true);
+            syncDataToWebView();
+          }}
           srcDoc={initialHtml}
-          style={{ width: '100%', height: '100%', border: 'none', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }}
+          style={{ width: '100%', height: '100%', border: 'none', backgroundColor: tokens.bg }}
           title="Pixel House"
         />
       </View>

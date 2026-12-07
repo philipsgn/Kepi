@@ -13752,4 +13752,42 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 263 Passed: Chốt Pipeline Tab Camera <-> Stats / Quán Quen / Home / Storage QĐ 336 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 263 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (263/263)!');
+// ---------------------------------------------------------------------------
+// Test 264: QĐ 337 — Tab Nhà Design Art + Minimalist Thin & QuickAuditDocumentView
+// ---------------------------------------------------------------------------
+{
+  const dec264 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats264 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house264 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+  const auditPath264 = path.join(__dirname, 'src', 'components', 'stats', 'QuickAuditDocumentView.tsx');
+
+  assert.ok(dec264.includes('Quyết định 337'), 'docs/DECISIONS.md must record Quyết định 337');
+  assert.ok(fs.existsSync(auditPath264), 'QuickAuditDocumentView.tsx must exist');
+  const audit264 = fs.readFileSync(auditPath264, 'utf8');
+
+  assert.ok(
+    stats264.includes('Nhà của {ownerName}') &&
+      stats264.includes('<FileText') &&
+      stats264.includes('Tháng {selectedMonth} / {selectedYear}') &&
+      stats264.includes('roomSummaryCard') &&
+      !stats264.includes('Mở Hồ sơ'),
+    'StatsView Tab Nhà must render Nhà của {ownerName}, single FileText audit icon, month selector & thin room card'
+  );
+  assert.ok(
+    !house264.includes('>Tham quan</button>') &&
+      !house264.includes('id="roomChips"') &&
+      !house264.includes('id="roomTag"') &&
+      !house264.includes('Mở Hồ sơ'),
+    'PixelHouseWebView must remove Tham quan, roomChips (Sảnh/Bếp), roomTag and Mở Hồ sơ'
+  );
+  assert.ok(
+    audit264.includes('Phân tích (') &&
+      audit264.includes('Ảnh theo tháng (') &&
+      audit264.includes('calculateCategoryBreakdown'),
+    'QuickAuditDocumentView must provide Phân tích table and Ảnh theo tháng photo grid'
+  );
+
+  console.log('✅ Test 264 Passed: Tab Nhà Design Art + Minimalist Thin & Tài liệu Kiểm tra Nhanh QĐ 337 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 264 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (264/264)!');

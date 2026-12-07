@@ -2582,3 +2582,16 @@
   - Toàn bộ 5 điểm gọi `uploadExpensePhotoAsync` đều nhận `{ photoUrl, thumbnailUrl }` để `updateTransaction(tx.id, ...)` ghi đè URI cache tạm bằng URI vĩnh viễn trong `documentDirectory`, tránh bị `cleanOldPhotoCache(30)` xóa mất ảnh.
   - Chế độ `MEMORY` cũng chạy `getQuickPinCoordsIfOptedIn()` + `reverseGeocodePlaceAsync()` khi user bật GPS để mặt sau tem thư hiện tên địa điểm.
   - Tự động reset `inFrameCategory` về danh mục hợp lệ đầu tiên khi chuyển giữa `EXPENSE` ↔ `INCOME`, và dùng `tokens.surface || '#FFFBF1'` trong `LocketMomentCard.tsx`.
+
+### Quyết định 337: Nâng Cấp Tab Nhà Phong Cách Design Art + Minimalist Thin
+- **Header & Bộ chọn tháng Native (`StatsView.tsx`):**
+  - Trái: **`Nhà của {displayName}`** (lấy từ `user?.display_name || user?.nickname || 'Heo'`), xóa hoàn toàn dòng mô tả bên dưới.
+  - Phải: Bỏ nút `Tham quan` và `Ẩn tiền`, giữ **1 icon duy nhất** (`FileText` nét mảnh `1.75px`, không viền hộp) để mở **Tài liệu Kiểm tra Nhanh** (`QuickAuditDocumentView.tsx`).
+  - Bên dưới Header đặt bộ chọn tháng `[ < ] Tháng M / YYYY [ > ]` viền mảnh `1px` để lui về xem các tháng trước — tự động lọc tổng chi/thu, từng phòng và ảnh theo tháng chọn.
+- **Ngôi Nhà Pixel-Art Thuần Túy (`PixelHouseWebView.tsx`):**
+  - Bỏ hoàn toàn header trùng lặp, `Tham quan`, `Ẩn tiền`, thanh chữ phòng (`Sảnh`, `Bếp`, ...), `roomTag` và dòng `Mở Hồ sơ` bên trong WebView; người dùng nhìn và chạm trực tiếp vào phòng trên ngôi nhà (`SELECT_ROOM`).
+  - Viền bao ngôi nhà tối giản `1px`, đồng bộ theo `tokens.bg` của cả 2 theme.
+- **Thẻ Chi Tiết Phòng Viền Mảnh `1px` (`StatsView.tsx`):**
+  - Bên dưới ngôi nhà hiển thị 1 thẻ phẳng/kính mờ viền mảnh `1px`: 1 dòng tên danh mục + tổng tiền tháng đang chọn + 2–3 giao dịch gần nhất của phòng đó (bỏ nút `Mở Hồ sơ`).
+- **Tài liệu Kiểm tra Nhanh (`QuickAuditDocumentView.tsx`):**
+  - Phong cách bảng sao kê tối giản (nền phẳng, viền `1px`, `tabular-nums`) gồm 2 tab: **`Phân tích`** (tóm tắt `Thu nhập | Chi tiêu | Chênh lệch`, bảng từng danh mục và sao kê giao dịch trong tháng) và **`Ảnh theo tháng`** (lưới ảnh 3 cột theo từng tháng, hỗ trợ `ky_niem`, chạm xem chi tiết).

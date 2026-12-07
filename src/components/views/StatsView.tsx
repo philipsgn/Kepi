@@ -15,12 +15,16 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
-import { BarChart2, BookOpen, Camera, Eye, EyeOff, Home, Images, Sparkles } from 'lucide-react-native';
+import { BarChart2, BookOpen, Camera, ChevronLeft, ChevronRight, Eye, EyeOff, FileText, Home, Images, Sparkles } from 'lucide-react-native';
 import { Strings } from '../../constants/strings';
+import { useAuthStore } from '../../store/authStore';
 import { useTransactionStore } from '../../store/transactionStore';
 import { useBudgetStore } from '../../store/budgetStore';
 import { useGamificationStore } from '../../store/gamificationStore';
 import { usePreferencesStore } from '../../store/preferencesStore';
+import { formatCategoryName } from '../../constants/categoryDefaults';
+import { maskMoney } from '../../utils/currency';
+import { QuickAuditDocumentView } from '../stats/QuickAuditDocumentView';
 import { Transaction } from '../../types/database';
 import { formatVND } from '../../utils/currency';
 import { PixelHouseWebView, RoomInfo } from '../pixel/PixelHouseWebView';
@@ -74,7 +78,36 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
   const { contentBottomPadding } = useBottomInset();
   const houseHeight = Math.max(420, winHeight - insets.top - contentBottomPadding);
   const [showMagazine, setShowMagazine] = useState(false);
+  const [showQuickAudit, setShowQuickAudit] = useState(false);
+  const nowDate = useMemo(() => new Date(), []);
+  const nowYear = nowDate.getFullYear();
+  const nowMonth = nowDate.getMonth() + 1;
+  const [selectedYear, setSelectedYear] = useState<number>(nowYear);
+  const [selectedMonth, setSelectedMonth] = useState<number>(nowMonth);
+  const { user, profile } = useAuthStore();
+  const ownerName = (profile?.full_name || user?.full_name || '').trim() || 'Heo';
   const { transactions, updateTransaction } = useTransactionStore();
+
+  const canGoNextMonth = selectedYear < nowYear || (selectedYear === nowYear && selectedMonth < nowMonth);
+  const handlePrevMonth = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    if (selectedMonth <= 1) {
+      setSelectedMonth(12);
+      setSelectedYear((y) => y - 1);
+    } else {
+      setSelectedMonth((m) => m - 1);
+    }
+  };
+  const handleNextMonth = () => {
+    if (!canGoNextMonth) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    if (selectedMonth >= 12) {
+      setSelectedMonth(1);
+      setSelectedYear((y) => y + 1);
+    } else {
+      setSelectedMonth((m) => m + 1);
+    }
+  };
 
   const isMasked = usePreferencesStore((s) => s.isMoneyMasked);
   const setMoneyMasked = usePreferencesStore((s) => s.setMoneyMasked);
@@ -94,52 +127,87 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
   const dailyLimit = todayBudget || baseDailyBudget || 300000;
   const remainingDays = useMemo(() => getDaysRemainingInMonth(), []);
 
+  const monthTransactions = useMemo(() => {
+    return transactions.filter((t) => {
+      if (t.status === 'PENDING' || t.status === 'CANCELLED') return false;
+      const d = new Date(t.occurred_at || t.created_at);
+      if (isNaN(d.getTime())) return false;
+      return d.getFullYear() === selectedYear && d.getMonth() + 1 === selectedMonth;
+    });
+  }, [transactions, selectedYear, selectedMonth]);
+
   const foodSpent = useMemo(() => {
-    return transactions
-      .filter((t) => (t.status === 'CONFIRMED' || !t.status) && t.type === 'EXPENSE' && (t.category === 'an_uong' || t.category === 'cafe' || t.category === 'giai_tri'))
+    return monthTransactions
+      .filter((t) => t.type === 'EXPENSE' && (t.category === 'an_uong' || t.category === 'cafe' || t.category === 'giai_tri'))
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-  }, [transactions]);
+  }, [monthTransactions]);
 
   const shopSpent = useMemo(() => {
-    return transactions
-      .filter((t) => (t.status === 'CONFIRMED' || !t.status) && t.type === 'EXPENSE' && t.category === 'mua_sam')
+    return monthTransactions
+      .filter((t) => t.type === 'EXPENSE' && t.category === 'mua_sam')
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-  }, [transactions]);
+  }, [monthTransactions]);
 
   const transportSpent = useMemo(() => {
-    return transactions
-      .filter((t) => (t.status === 'CONFIRMED' || !t.status) && t.type === 'EXPENSE' && t.category === 'di_chuyen')
+    return monthTransactions
+      .filter((t) => t.type === 'EXPENSE' && t.category === 'di_chuyen')
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-  }, [transactions]);
-
-  const photosCount = useMemo(() => {
-    return transactions.filter((t) => Boolean(t.photo_url)).length;
-  }, [transactions]);
+  }, [monthTransactions]);
 
   const photoTransactions = useMemo(() => {
-    return transactions
+    return monthTransactions
       .filter((t) => Boolean(t.photo_url || t.thumbnail_url))
       .map((t) => ({
         id: t.id,
         url: t.thumbnail_url || t.photo_url || '',
-        name: t.description || 'Khoản chi',
+        name: t.description || (t.category === 'ky_niem' ? 'Kỷ niệm' : 'Khoản chi'),
         amount: t.amount,
         date: t.created_at || t.occurred_at || new Date().toISOString(),
       }));
-  }, [transactions]);
+  }, [monthTransactions]);
 
-  // Tổng chi tháng hiện tại từ transactions confirmed
+  // Tổng chi tháng đang chọn
   const currentMonthSpent = useMemo(() => {
-    const currentMonthPrefix = new Date().toISOString().slice(0, 7);
-    return transactions
-      .filter(
-        (tx) =>
-          tx.status === 'CONFIRMED' &&
-          tx.occurred_at?.startsWith(currentMonthPrefix) &&
-          tx.type === 'EXPENSE'
-      )
-      .reduce((acc, tx) => acc + (tx.amount || 0), 0);
-  }, [transactions]);
+    return monthTransactions
+      .filter((tx) => tx.type === 'EXPENSE' && tx.category !== 'ky_niem' && !(tx as any).is_skipped && tx.category !== 'Cứu ví')
+      .reduce((acc, tx) => acc + Math.abs(tx.amount || 0), 0);
+  }, [monthTransactions]);
+
+  const selectedRoomSummary = useMemo(() => {
+    const rid = selectedHouseRoom.id;
+    let items: Transaction[] = [];
+    let label = 'Tổng quan chi tiêu';
+    let total = currentMonthSpent;
+
+    if (rid === 'bep') {
+      label = 'Ăn uống & Cà phê';
+      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && (t.category === 'an_uong' || t.category === 'cafe' || t.category === 'giai_tri'));
+      total = foodSpent;
+    } else if (rid === 'khach') {
+      label = 'Mua sắm';
+      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && t.category === 'mua_sam');
+      total = shopSpent;
+    } else if (rid === 'lamviec') {
+      label = 'Đi lại & Công việc';
+      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && t.category === 'di_chuyen');
+      total = transportSpent;
+    } else if (rid === 'anh') {
+      label = 'Ảnh & Kỷ niệm';
+      items = monthTransactions.filter((t) => Boolean(t.photo_url || t.thumbnail_url) || t.category === 'ky_niem');
+      total = items.reduce((s, t) => s + (t.category === 'ky_niem' ? 0 : Math.abs(t.amount || 0)), 0);
+    } else if (rid === 'ngu') {
+      label = 'Tiết kiệm & Cứu ví';
+      items = monthTransactions.filter((t) => t.type === 'INCOME' || (t as any).is_skipped || t.category === 'Cứu ví');
+      total = items.reduce((s, t) => s + Math.abs(t.amount || 0), 0);
+    } else {
+      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && t.category !== 'ky_niem');
+    }
+
+    const recent = [...items]
+      .sort((a, b) => new Date(b.occurred_at || b.created_at).getTime() - new Date(a.occurred_at || a.created_at).getTime())
+      .slice(0, 3);
+    return { label, total, count: items.length, recent };
+  }, [selectedHouseRoom.id, monthTransactions, currentMonthSpent, foodSpent, shopSpent, transportSpent]);
 
   // Tỷ lệ tiết kiệm thực tế
   const currentSavingsRate = useMemo(() => {
@@ -370,80 +438,196 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
   ];
 
   return (
-    <View style={[styles.container, { backgroundColor: viewMode === 'HOUSE' ? (isPink ? '#FFF0F3' : '#F6EEDC') : tokens.bg, paddingTop: insets.top }]}>
-      {/* 1. HEADER TRANG THỐNG KÊ (CHỈ HIỂN THỊ KHI Ở CHẾ ĐỘ ALBUM / ANALYTICS / MAGAZINE, LOẠI BỎ Ở CHẾ ĐỘ NHÀ HEO ĐỂ NHÀ SÁT TRẦN) */}
-      {viewMode !== 'HOUSE' && (
-        <View style={[styles.header, { borderBottomColor: tokens.border }]}>
-          <Text style={[styles.headerTitle, { color: tokens.text }]}>{Strings.stats.title}</Text>
+    <View style={[styles.container, { backgroundColor: viewMode === 'HOUSE' && !showQuickAudit ? (isPink ? '#FFF0F3' : '#F6EEDC') : tokens.bg, paddingTop: insets.top }]}>
+      {/* 1. MÀN HÌNH TÀI LIỆU KIỂM TRA NHANH (KHI BẤM ICON GÓC PHẢI HEADER — QĐ 337) */}
+      {showQuickAudit ? (
+        <QuickAuditDocumentView
+          monthTransactions={monthTransactions}
+          selectedYear={selectedYear}
+          selectedMonth={selectedMonth}
+          onPrevMonth={handlePrevMonth}
+          onNextMonth={handleNextMonth}
+          canGoNextMonth={canGoNextMonth}
+          isMasked={isMasked}
+          onClose={() => setShowQuickAudit(false)}
+          onSelectTransaction={handleOpenItemDetail}
+          bottomPadding={contentBottomPadding + 16}
+        />
+      ) : (
+        <>
+          {/* HEADER MINIMALIST THIN CHO TAB NHÀ (QĐ 337): NHÀ CỦA [TÊN] + 1 ICON MỞ TÀI LIỆU KIỂM TRA NHANH */}
+          {viewMode === 'HOUSE' ? (
+            <View style={[styles.houseHeader, { borderBottomColor: tokens.border || 'rgba(43, 33, 24, 0.12)' }]}>
+              <Text style={[styles.headerTitle, { color: tokens.text }]} numberOfLines={1}>
+                Nhà của {ownerName}
+              </Text>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                  setShowQuickAudit(true);
+                }}
+                style={styles.iconBtnBorderless}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                accessibilityLabel="Xem tài liệu kiểm tra nhanh theo tháng"
+              >
+                <FileText size={21} color={tokens.text} strokeWidth={1.75} />
+              </TouchableOpacity>
+            </View>
+          ) : (
+            <View style={[styles.header, { borderBottomColor: tokens.border }]}>
+              <Text style={[styles.headerTitle, { color: tokens.text }]}>{Strings.stats.title}</Text>
 
-          <View style={styles.headerActions}>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                setShowMagazine(true);
-              }}
-              style={[styles.iconBtnBorderless, { marginRight: 8 }]}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-              accessibilityLabel="Tạp chí Anime"
-            >
-              <Sparkles size={20} color={tokens.primary} strokeWidth={2.6} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={toggleMaskMoney}
-              style={styles.iconBtnBorderless}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-              accessibilityLabel="Ẩn số tiền"
-            >
-              {isMasked ? (
-                <EyeOff size={20} color={tokens.primary} strokeWidth={2.6} />
-              ) : (
-                <Eye size={20} color={tokens.text} strokeWidth={2.6} />
-              )}
-            </TouchableOpacity>
-          </View>
-        </View>
-      )}
+              <View style={styles.headerActions}>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setShowMagazine(true);
+                  }}
+                  style={[styles.iconBtnBorderless, { marginRight: 8 }]}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                  accessibilityLabel="Tạp chí Anime"
+                >
+                  <Sparkles size={20} color={tokens.primary} strokeWidth={2.6} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={toggleMaskMoney}
+                  style={styles.iconBtnBorderless}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                  accessibilityLabel="Ẩn số tiền"
+                >
+                  {isMasked ? (
+                    <EyeOff size={20} color={tokens.primary} strokeWidth={2.6} />
+                  ) : (
+                    <Eye size={20} color={tokens.text} strokeWidth={2.6} />
+                  )}
+                </TouchableOpacity>
+              </View>
+            </View>
+          )}
 
-      {/* 1. CHẾ ĐỘ XEM CHÍNH: NHÀ CỦA HEO 100% NGUYÊN BẢN TỪ PROTOTYPE */}
-      {viewMode === 'HOUSE' ? (
-        <View style={{ flex: 1, paddingBottom: contentBottomPadding }}>
-          <PixelHouseWebView
-            currentMonth={new Date().getMonth() + 1}
-            totalSpent={currentMonthSpent}
-            monthlyIncome={monthlyIncome}
-            dailyLimit={dailyLimit}
-            categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent }}
-            savedAmount={savedMoney}
-            streak={streakDays}
-            photos={photoTransactions}
-            isMasked={isMasked}
-            isActive={isActive}
-            viewportWidth={winWidth}
-            viewportHeight={houseHeight}
-            onSelectRoom={(r) => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-              setSelectedHouseRoom(r);
-            }}
-            onExitToGarden={onNavigateHome}
-            onOpenCamera={onNavigateToCamera}
-            onPortal={(target) => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-              onNavigatePortal?.(target);
-            }}
-            onOpenMagazine={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-              setShowMagazine(true);
-            }}
-            onToggleMask={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-              toggleMaskMoney();
-            }}
-            style={{ flex: 1 }}
-          />
-        </View>
-      ) : viewMode === 'ALBUM' ? (
+          {/* 1. CHẾ ĐỘ XEM CHÍNH: NHÀ DESIGN ART + MINIMALIST THIN (QĐ 337) */}
+          {viewMode === 'HOUSE' ? (
+            <ScrollView
+              style={{ flex: 1 }}
+              contentContainerStyle={{ paddingBottom: contentBottomPadding + 16 }}
+              showsVerticalScrollIndicator={false}
+            >
+              {/* Bộ chọn tháng hiện tại + lùi về các tháng trước */}
+              <View style={styles.monthSelectorRow}>
+                <View style={[styles.monthSelectorPill, { borderColor: tokens.border || 'rgba(43, 33, 24, 0.14)', backgroundColor: tokens.surface }]}>
+                  <TouchableOpacity
+                    onPress={handlePrevMonth}
+                    style={styles.monthArrowBtn}
+                    hitSlop={{ top: 8, bottom: 8, left: 10, right: 10 }}
+                    accessibilityLabel="Tháng trước"
+                  >
+                    <ChevronLeft size={16} color={tokens.text} strokeWidth={1.8} />
+                  </TouchableOpacity>
+                  <Text style={[styles.monthSelectorLabel, { color: tokens.text }]}>
+                    Tháng {selectedMonth} / {selectedYear}
+                  </Text>
+                  <TouchableOpacity
+                    onPress={handleNextMonth}
+                    disabled={!canGoNextMonth}
+                    style={[styles.monthArrowBtn, !canGoNextMonth && { opacity: 0.25 }]}
+                    hitSlop={{ top: 8, bottom: 8, left: 10, right: 10 }}
+                    accessibilityLabel="Tháng sau"
+                  >
+                    <ChevronRight size={16} color={tokens.text} strokeWidth={1.8} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* Ngôi nhà Pixel-Art Thuần Nghệ Thuật (Chạm trực tiếp vào từng phòng) */}
+              <PixelHouseWebView
+                currentMonth={selectedMonth}
+                totalSpent={currentMonthSpent}
+                monthlyIncome={monthlyIncome}
+                dailyLimit={dailyLimit}
+                categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent }}
+                savedAmount={savedMoney}
+                streak={streakDays}
+                photos={photoTransactions}
+                isMasked={isMasked}
+                isActive={isActive}
+                viewportWidth={winWidth}
+                viewportHeight={Math.min(435, Math.round(winWidth * 1.16))}
+                onSelectRoom={(r) => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  setSelectedHouseRoom(r);
+                }}
+                onExitToGarden={onNavigateHome}
+                onOpenCamera={onNavigateToCamera}
+                onPortal={(target) => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  onNavigatePortal?.(target);
+                }}
+                onOpenMagazine={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  setShowQuickAudit(true);
+                }}
+                onToggleMask={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  toggleMaskMoney();
+                }}
+                style={{ flex: 0, height: Math.min(435, Math.round(winWidth * 1.16)) }}
+              />
+
+              {/* Thẻ chi tiết phòng đang chạm — viền mảnh 1px siêu gọn */}
+              <View style={[styles.roomSummaryCard, { backgroundColor: tokens.surface, borderColor: tokens.border || 'rgba(43, 33, 24, 0.14)' }]}>
+                <View style={styles.roomSummaryHead}>
+                  <Text style={[styles.roomSummaryTitle, { color: tokens.text }]}>
+                    {selectedRoomSummary.label}
+                  </Text>
+                  <Text style={[styles.roomSummaryTotal, { color: tokens.text }]}>
+                    {selectedHouseRoom.id === 'anh'
+                      ? `${selectedRoomSummary.count} ảnh`
+                      : maskMoney(formatVND(selectedRoomSummary.total), isMasked)}
+                  </Text>
+                </View>
+
+                {selectedRoomSummary.recent.length === 0 ? (
+                  <Text style={[styles.roomSummaryEmpty, { color: tokens.textMuted }]}>
+                    Chưa có ghi chép trong tháng {selectedMonth}/{selectedYear}.
+                  </Text>
+                ) : (
+                  selectedRoomSummary.recent.map((tx, idx) => {
+                    const isMem = tx.category === 'ky_niem' || (tx.type === 'EXPENSE' && tx.amount <= 0);
+                    const isInc = tx.type === 'INCOME';
+                    return (
+                      <TouchableOpacity
+                        key={tx.id}
+                        activeOpacity={0.7}
+                        onPress={() => handleOpenItemDetail(tx)}
+                        style={[
+                          styles.roomTxRow,
+                          idx < selectedRoomSummary.recent.length - 1 && {
+                            borderBottomWidth: 1,
+                            borderBottomColor: tokens.border || 'rgba(43, 33, 24, 0.10)',
+                          },
+                        ]}
+                      >
+                        <Text style={[styles.roomTxName, { color: tokens.textSub }]} numberOfLines={1}>
+                          {tx.description || (isMem ? 'Kỷ niệm' : formatCategoryName(tx.category))}
+                        </Text>
+                        <Text
+                          style={[
+                            styles.roomTxAmt,
+                            { color: isMem ? tokens.textMuted : isInc ? tokens.success : tokens.text },
+                          ]}
+                        >
+                          {isMem ? 'Ảnh' : maskMoney(formatVND(Math.abs(tx.amount)), isMasked)}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })
+                )}
+              </View>
+            </ScrollView>
+          ) : viewMode === 'ALBUM' ? (
         /* CHẾ ĐỘ CUỐN ALBUM ẢNH */
         <View style={{ flex: 1 }}>
           {/* 2. CHIP LỌC CUỘN NGANG */}
@@ -651,6 +835,8 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
           />
         </View>
       )}
+        </>
+      )}
 
       {/* 5. SHEET CHI TIẾT THÁNG */}
       <MonthDetailBottomSheet
@@ -665,7 +851,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
       {selectedTx && (
         <DayDetailBottomSheet
           visible={txDetailVisible}
-          dateStr={selectedTx.occurred_at.split('T')[0]}
+          dateStr={(selectedTx.occurred_at || selectedTx.created_at).split('T')[0]}
           transactions={[selectedTx]}
           isPrivacyHidden={isMasked}
           onClose={() => setTxDetailVisible(false)}
@@ -770,6 +956,87 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '800',
     letterSpacing: 0.3,
+  },
+  houseHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingTop: 6,
+    paddingBottom: 8,
+    borderBottomWidth: 1,
+  },
+  monthSelectorRow: {
+    alignItems: 'center',
+    paddingTop: 10,
+    paddingBottom: 6,
+  },
+  monthSelectorPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    gap: 12,
+  },
+  monthArrowBtn: {
+    padding: 2,
+  },
+  monthSelectorLabel: {
+    fontFamily: 'Nunito',
+    fontSize: 13,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+  },
+  roomSummaryCard: {
+    marginHorizontal: 14,
+    marginTop: 8,
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  roomSummaryHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  roomSummaryTitle: {
+    fontFamily: 'Nunito',
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  roomSummaryTotal: {
+    fontFamily: 'Baloo2-Bold',
+    fontSize: 15,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
+  },
+  roomSummaryEmpty: {
+    fontFamily: 'Nunito',
+    fontSize: 12.5,
+    paddingVertical: 6,
+  },
+  roomTxRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 7,
+    gap: 12,
+  },
+  roomTxName: {
+    flex: 1,
+    fontFamily: 'Nunito',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  roomTxAmt: {
+    fontFamily: 'Nunito',
+    fontSize: 13,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
   },
   headerActions: {
     flexDirection: 'row',

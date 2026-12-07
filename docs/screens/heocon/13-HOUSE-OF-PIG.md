@@ -120,3 +120,12 @@ Nhằm khắc phục triệt để lỗi màn hình trơn trắng/hồng trên i
 4. **Cố Định Source HTML Bằng `useMemo` & Cầu Nối `window.syncData`:** Cố định `source = { html: initialHtml, baseUrl: '' }`, tránh việc WKWebView bị hủy và tải lại liên tục mỗi khi re-render. Mọi cập nhật dữ liệu tài chính/trạng thái ẩn tiền được truyền qua `injectJavaScript('window.syncData(...)')` siêu tốc không chớp giật.
 5. **Cơ Chế Tự Phục Hồi WebKit Process Termination:** Bổ sung `key={'pig-house-' + reloadKey}`, xử lý sự kiện `onContentProcessDidTerminate` và `onError` để tự động làm mới hoặc hiển thị giao diện phục hồi 1 chạm thân thiện.
 6. **Thanh Trạng Thái (Status Bar) Tương Phản Chuẩn:** Đặt `StatusBar style="dark"` trên các tab nền sáng (Tab 0, 1, 3, 4) và `style="light"` trên Camera (Tab 2) để giờ/wifi/pin luôn hiển thị sắc nét.
+
+---
+
+## 7. NÂNG CẤP DESIGN ART + MINIMALIST THIN (QUYẾT ĐỊNH 337 — HIỆN HÀNH)
+1. **Header Native (`StatsView.tsx`):** `Nhà của {displayName}` (bỏ mô tả phụ bên dưới), bên phải chỉ còn **1 icon duy nhất** (`FileText` nét mảnh `1.75px`) mở `QuickAuditDocumentView.tsx` (bỏ `Tham quan` & `Ẩn tiền`).
+2. **Bộ chọn tháng:** `[ < ] Tháng M / YYYY [ > ]` lọc toàn bộ số liệu phòng, tổng thu/chi và ảnh theo tháng chọn.
+3. **Ngôi nhà thuần nghệ thuật (`PixelHouseWebView.tsx`):** Bỏ sạch header trùng lặp, `Tham quan`, `Ẩn tiền`, dải chữ phòng (`Sảnh`, `Bếp`, ...) và `Mở Hồ sơ`; người dùng chạm trực tiếp vào từng phòng trên canvas.
+4. **Thẻ phòng viền mảnh `1px`:** Hiện tên danh mục + tổng chi tháng + 2–3 giao dịch gần nhất của phòng đang chạm.
+5. **Tài liệu Kiểm tra Nhanh (`QuickAuditDocumentView.tsx`):** Bảng sao kê tài liệu (`Phân tích` 3 cột Thu/Chi/Chênh lệch + bảng danh mục + sao kê tháng) và lưới ảnh 3 cột (`Ảnh theo tháng`).
