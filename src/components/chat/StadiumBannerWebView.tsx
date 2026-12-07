@@ -32,7 +32,10 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
   var cv = document.getElementById('tpsCv');
   var wgl = createPixelWebglRenderer(cv);
   var ctx = wgl ? null : cv.getContext('2d');
-  if (wgl) buildStadiumProceduralTextures(wgl);
+  if (wgl) {
+    buildStadiumProceduralTextures(wgl);
+    if (typeof initPigBillboardTextures === 'function') initPigBillboardTextures(wgl);
+  }
 
   var W = 400, H = 720;
   function resizeCanvas() {
@@ -104,7 +107,7 @@ export const StadiumBannerWebView: React.FC<StadiumBannerWebViewProps> = ({
 
   return (
     <WebglTpsBannerShell
-      title="Sân Đèn Lồng Phố Cổ Hội An WebGL 3D"
+      title="Lễ Hội Dân Ca Bắc Bộ WebGL 3D"
       backgroundHex="#2B120C"
       venueAudioId="stadium"
       showDebugButton={false}

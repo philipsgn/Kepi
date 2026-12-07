@@ -112,7 +112,7 @@ export const NotreDameCathedralBannerWebView: React.FC<NotreDameCathedralBannerW
 
   return (
     <WebglTpsBannerShell
-      title="Nhà Thờ Đức Bà Sài Gòn WebGL 3D"
+      title="Nhà Thờ Cổ Kính WebGL 3D"
       backgroundHex="#2C1D16"
       active={active}
       venueAudioId="cathedral"

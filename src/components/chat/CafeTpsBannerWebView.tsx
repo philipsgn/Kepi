@@ -121,7 +121,7 @@ export const CafeTpsBannerWebView: React.FC<CafeTpsBannerWebViewProps> = ({
 
   return (
     <WebglTpsBannerShell
-      title="Quán Cà Phê Sài Gòn 2 Tầng WebGL 3D"
+      title="Quán Cà Phê 2 Tầng WebGL 3D"
       backgroundHex="#2D3522"
       venueAudioId="cafe"
       wallArtScript={wallArtScript}

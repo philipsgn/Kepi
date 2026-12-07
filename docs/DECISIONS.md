@@ -2497,3 +2497,13 @@
   1. **Heo Con & 26 NPCs 1:1:** Dùng `drawPigBillboardWebgl` (đồng bộ `pig.yaw`, `walking`, `seated`, `blink`) và `drawHumanBillboardWebgl` (`yaw`, `moving`, `shirt`, `pants`, `hair`) cho toàn bộ 26 NPCs.
   2. **Đồ họa 3D đa hình khối (`sphere`, `cyl`, `cone`, `wedge`):** Đèn lồng Hội An tròn phát sáng + nắp gỗ + tua rua; Đầu Lân Sư Rồng 3D + thân 4 đốt uốn lượn + Trống Hội trụ tròn; Cây Mai Vàng & Đào Hồng 4 góc; 4 gian hàng cột tròn + mái ngói + ấm trà/thư pháp/tò he; ghế gỗ 4 chân có tựa lưng.
   3. **Ánh sáng ấm rực rỡ:** `hemiLow: [0.68, 0.52, 0.38]`, `hemiHigh: [1.0, 0.92, 0.78]`, `sunCol: [1.05, 0.95, 0.80]`, cùng 4 đèn điểm `lights` vàng ấm chiếu sáng khắp phòng.
+
+
+---
+
+### Quyết định 327: Chiếu Hội Ca Múa Nhảy Dân Ca Bắc Bộ 3D, Sửa Lỗi Khung Trắng & Di Chuyển Chú Heo, Xóa Tên Riêng Địa Danh Trên UI
+- **Sửa lỗi chú Heo:**
+  1. Gọi `initPigBillboardTextures(wgl)` ngay khi khởi tạo WebGL trong `StadiumBannerWebView.tsx` để nạp sẵn toàn bộ sprite Heo, triệt tiêu 100% khung trắng lúc ẩn lúc hiện.
+  2. Luôn tính lại `cam.F`, `cam.R`, `cam.U` mỗi frame trong `computeStadiumWebglCamera(st, camOpt)` để `unprojectFloorTap` & `pickStadiumTarget3D` raycast chính xác xuống sàn `Y = 0`, giúp Heo Con đi bộ mượt khi chạm.
+- **Chiếu Hội Dân Ca Bắc Bộ 3D (bỏ "Hội An"):** Sân khấu chiếu hoa trung tâm với Đàn Nguyệt, Đàn Nhị, Đàn Tranh, Trống Cái/Trống Đế, Thanh La, Sáo Trúc; 4 nghệ sĩ ưu tú ca múa nhảy + 4 nhạc công; 16 khán giả ngồi quây quần vòng tròn ăn uống (mâm cỗ, trà sen, bánh trái) thưởng thức nhạc nghệ.
+- **Xóa tên riêng địa danh trên UI các Banner:** Chỉ dùng tên chung (`Chợ`, `Quán Phở`, `Quán Cà Phê`, `Cửa Hàng Thể Thao`, `Nhà Thờ`, `Ngôi Chùa`, `Lễ Hội Dân Ca`).

@@ -90,7 +90,7 @@ export const BenThanhStreetBannerWebView: React.FC<BenThanhStreetBannerWebViewPr
             standFace: 1,
             actionType: 'look_window',
             fastDash: true,
-            bubbleText: `Đang bước vào Chợ Bến Thành...`,
+            bubbleText: `Đang bước vào Chợ...`,
           },
           {
             id: 'real_places',
@@ -114,7 +114,7 @@ export const BenThanhStreetBannerWebView: React.FC<BenThanhStreetBannerWebViewPr
             standY: 146,
             standFace: 1,
             actionType: 'jump_joy',
-            bubbleText: `Xích lô Sài Gòn · ${realPlacesCount} điểm check-in`,
+            bubbleText: `Xích lô · ${realPlacesCount} điểm check-in`,
           },
           {
             id: 'cafe_bet_square',
@@ -126,7 +126,7 @@ export const BenThanhStreetBannerWebView: React.FC<BenThanhStreetBannerWebViewPr
             standY: 146,
             standFace: -1,
             actionType: 'sip_coffee',
-            bubbleText: `Quảng trường cà phê bệt & Đèn lồng Hội An`,
+            bubbleText: `Quảng trường cà phê bệt & Đèn lồng`,
           },
           {
             id: 'banh_trang_cart',

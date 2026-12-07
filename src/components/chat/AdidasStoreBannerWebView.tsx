@@ -104,7 +104,7 @@ export const AdidasStoreBannerWebView: React.FC<AdidasStoreBannerWebViewProps> =
 
   return (
     <WebglTpsBannerShell
-      title="Adidas Mall Flagship WebGL 3D"
+      title="Cửa Hàng Thể Thao 2 Tầng WebGL 3D"
       backgroundHex="#2B180E"
       venueAudioId="adidas"
       wallArtScript={wallArtScript}

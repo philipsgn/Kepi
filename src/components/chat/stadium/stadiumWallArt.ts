@@ -1,10 +1,10 @@
 /**
- * stadiumWallArt.ts — Bộ sinh kết cấu 3D (Procedural Canvas Textures) cho Phòng Lễ Hội Đèn Lồng Phố Cổ Hội An WebGL 3D (QĐ 323).
+ * stadiumWallArt.ts — Bộ sinh kết cấu 3D (Procedural Canvas Textures) cho Chiếu Hội Dân Ca Bắc Bộ WebGL 3D (QĐ 327).
  * Không gian khép kín 100% (Interior-Only):
- *  - Nền đá cuội cổ & thảm lễ hội đỏ-vàng
- *  - Tường vôi vàng mù tạt Phố Cổ + tranh đèn lồng & câu đối thư pháp
+ *  - Nền đá cuội cổ & thảm chiếu hoa lễ hội đỏ-vàng
+ *  - Tường vôi vàng mù tạt đình làng + câu đối
  *  - Trần gỗ lim cổ kính + xà ngang
- *  - Lụa đèn lồng Hội An đa sắc, trống hội đỏ-vàng, quầy trà sen & tò he
+ *  - Lụa đèn lồng đa sắc, trống hội đỏ-vàng, quầy trà sen & nhạc cụ dân tộc
  */
 
 export function buildStadiumWallArtScript(): string {
@@ -166,10 +166,10 @@ function buildStadiumProceduralTextures(wgl) {
     darkWood: buildDarkWoodTex(),
     lanternSilk: buildLanternSilkTex(),
     drumTex: buildDrumTex(),
-    gateSign: buildSignTex('gateSign', 'ĐÊM HỘI PHỐ CỔ HỘI AN', 'MÚA LÂN • ĐÈN LỒNG • TRÀ ĐẠO'),
-    teaSign: buildSignTex('teaSign', 'QUẦY TRÀ SEN', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG TRÀ'),
-    calligraphySign: buildSignTex('calligraphySign', 'ÔNG ĐỒ THƯ PHÁP', 'TẶNG CHỮ BÌNH AN & TÀI LỘC'),
-    toHeSign: buildSignTex('toHeSign', 'QUẦY TÒ HE CỔ TRUYỀN', 'NẶN TÒ HE NGHỆ THUẬT')
+    gateSign: buildSignTex('gateSign', 'ĐÊM HỘI DÂN CA BẮC BỘ', 'CA MÚA NHẠC DÂN TỘC • CHIẾU CHÈO'),
+    teaSign: buildSignTex('teaSign', 'QUẦY TRÀ SEN & BÁNH TRÁI', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG THỨC'),
+    calligraphySign: buildSignTex('calligraphySign', 'NHẠC CỤ DÂN TỘC', 'ĐÀN NGUYỆT • ĐÀN NHỊ • ĐÀN TRANH'),
+    toHeSign: buildSignTex('toHeSign', 'CHIẾU CHÈO & QUAN HỌ', 'NGHỆ SĨ ƯU TÚ BIỂU DIỄN')
   };
 }
 `;

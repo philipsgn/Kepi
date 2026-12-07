@@ -157,7 +157,7 @@ export const BenThanhMarketBannerWebView: React.FC<BenThanhMarketBannerWebViewPr
 
   return (
     <WebglTpsBannerShell
-      title="Chợ Bến Thành Sài Gòn WebGL 3D"
+      title="Chợ Truyền Thống WebGL 3D"
       backgroundHex="#2B180E"
       venueAudioId="market"
       active={active}

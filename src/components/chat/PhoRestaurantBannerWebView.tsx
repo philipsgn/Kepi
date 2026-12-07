@@ -128,7 +128,7 @@ export const PhoRestaurantBannerWebView: React.FC<PhoRestaurantBannerWebViewProp
 
   return (
     <WebglTpsBannerShell
-      title="Quán Phở Cổ Truyền WebGL 3D"
+      title="Quán Phở WebGL 3D"
       backgroundHex="#2B2118"
       venueAudioId="pho"
       wallArtScript={wallArtScript}

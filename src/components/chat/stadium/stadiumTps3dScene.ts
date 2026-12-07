@@ -1,13 +1,10 @@
 /**
- * stadiumTps3dScene.ts — Phòng Lễ Hội Đèn Lồng & Múa Lân Phố Cổ Hội An WebGL 3D (QĐ 323).
+ * stadiumTps3dScene.ts — Chiếu Hội Ca Múa Nhảy Dân Ca Bắc Bộ WebGL 3D (QĐ 327).
  *
  * KHÔNG GIAN KHÉP KÍN 100% (INTERIOR-ONLY, Y = 0.0..5.2m):
- *  - Trần gỗ lim cổ kính (Y = 5.2m) + xà ngang treo dày đặc đèn lồng Hội An đa sắc.
- *  - 4 bức tường vàng Phố Cổ khép kín, TUYỆT ĐỐI KHÔNG mở ra nhà cao tầng / bầu trời ngoài trời.
- *  - Sàn đá cuội cổ phẳng tuyệt đối Y = 0.0 (X ∈ [-14.0, 14.0], Z ∈ [1.5, 26.5]), 0 cầu thang.
- *  - Trung tâm: Sân khấu thảm đỏ-vàng Múa Lân & Trống Hội rộn ràng.
- *  - 4 Gian hàng lễ hội: Quầy Trà Sen, Bàn Thư Pháp Ông Đồ, Quầy Tò He, Sạp Đèn Lồng.
- *  - Chú Heo Con TPS 3D (drawTpsPigWebgl) + 26 NPCs (drawPixelHumanWebgl) tung tăng nhiều hành động.
+ *  - Trần gỗ lim cổ kính (Y = 5.2m) + xà ngang treo đèn lồng ấm áp.
+ *  - Sân khấu chiếu hoa trung tâm với nhiều nhạc cụ dân tộc 3D: Đàn Nguyệt, Đàn Nhị, Đàn Tranh, Trống Cái, Trống Đế, Thanh La, Sáo Trúc.
+ *  - 4 Nghệ sĩ ưu tú ca múa nhảy + 4 Nhạc công + 16 Khán giả ngồi vòng tròn ăn uống thưởng thức + 4 Du khách đi dạo + Chú Heo Con TPS 3D.
  */
 
 export function buildStadiumTps3dSceneScript(): string {
@@ -21,32 +18,31 @@ function getStadiumSurfaceY(x, z, curY) {
 }
 
 function getStadiumZoneAt(x, z) {
-  if (Math.hypot(x, z - 14.0) <= 4.2) return 'Sân Khấu Múa Lân';
+  if (Math.hypot(x, z - 14.0) <= 4.0) return 'Sân Khấu Dân Ca';
+  if (Math.hypot(x, z - 14.0) <= 7.2) return 'Vòng Tròn Thưởng Trà';
   if (x <= -8.5 && z >= 18.0) return 'Quầy Trà Sen';
-  if (x >= 8.5 && z >= 18.0) return 'Ông Đồ Thư Pháp';
-  if (x <= -8.5 && z <= 9.0) return 'Quầy Tò He';
-  if (x >= 8.5 && z <= 9.0) return 'Sạp Đèn Lồng';
-  return 'Phòng Lễ Hội Hội An';
+  if (x >= 8.5 && z >= 18.0) return 'Gian Nhạc Cụ';
+  return 'Đêm Hội Dân Ca';
 }
 
 function createStadiumTpsState() {
   var base = {
-    pig: { x: 0, y: 0.0, z: 9.0, face: 0, vx: 0, vz: 0, waypoints: [], blink: false, seated: false },
+    pig: { x: 0, y: 0.0, z: 6.2, face: 0, yaw: 0, vx: 0, vz: 0, waypoints: [], blink: false, seated: false, walking: false },
     pigX: 0,
     pigY: 0.0,
-    pigZ: 9.0,
+    pigZ: 6.2,
     pigFace: 0,
     pigVx: 0,
     pigVz: 0,
     walkPath: [],
     walkIdx: 0,
     targetX: 0,
-    targetZ: 9.0,
+    targetZ: 6.2,
     walking: false,
     t: 0,
     camYaw: 0,
     camPitch: 0.32,
-    camDist: 6.8,
+    camDist: 5.5,
     ripples: [],
     cam: { yaw: 0, pitch: -0.32, dist: 5.5, targetHeight: 0.72 }
   };
@@ -54,73 +50,81 @@ function createStadiumTpsState() {
   base.stools = [
     { id: 'bench_tea_1', x: -9.8, z: 20.5, w: 1.5, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Trà Sen 1' },
     { id: 'bench_tea_2', x: -9.8, z: 22.8, w: 1.5, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Trà Sen 2' },
-    { id: 'bench_watch_w', x: -4.8, z: 14.0, w: 1.6, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Xem Múa Lân Tây' },
-    { id: 'bench_watch_e', x: 4.8, z: 14.0, w: 1.6, d: 0.75, faceAngle: -Math.PI / 2, label: 'Ghế Xem Múa Lân Đông' },
-    { id: 'bench_watch_s1', x: -2.4, z: 9.2, w: 1.6, d: 0.75, faceAngle: 0, label: 'Ghế Cổ Vũ 1' },
-    { id: 'bench_watch_s2', x: 2.4, z: 9.2, w: 1.6, d: 0.75, faceAngle: 0, label: 'Ghế Cổ Vũ 2' }
+    { id: 'bench_watch_w', x: -7.4, z: 14.0, w: 1.5, d: 0.75, faceAngle: Math.PI / 2, label: 'Ghế Thưởng Nhạc Tây' },
+    { id: 'bench_watch_e', x: 7.4, z: 14.0, w: 1.5, d: 0.75, faceAngle: -Math.PI / 2, label: 'Ghế Thưởng Nhạc Đông' },
+    { id: 'bench_watch_s1', x: -2.6, z: 7.2, w: 1.5, d: 0.75, faceAngle: 0, label: 'Ghế Chiếu Hội 1' },
+    { id: 'bench_watch_s2', x: 2.6, z: 7.2, w: 1.5, d: 0.75, faceAngle: 0, label: 'Ghế Chiếu Hội 2' }
   ];
 
-  // 26 NPCs tung tăng với nhiều hành động lễ hội (QĐ 323)
+  // 28 NPCs: 4 Nghệ sĩ ưu tú ca múa + 4 Nhạc công + 16 Khán giả ngồi vòng tròn ăn uống + 4 Du khách
   var npcs = [
-    // Đội Múa Lân & Trống Hội trung tâm
-    { id: 'lion_head', x: -0.6, z: 14.2, baseX: -0.6, baseZ: 14.2, role: 'lion_dance', shirt: '#DC2626', pants: '#FACC15', hair: '#F59E0B', phase: 0.0, patrolR: 1.2 },
-    { id: 'lion_tail', x: 0.5, z: 14.8, baseX: 0.5, baseZ: 14.8, role: 'lion_dance', shirt: '#EA580C', pants: '#FACC15', hair: '#1C1917', phase: 0.6, patrolR: 1.1 },
-    { id: 'drummer_1', x: 2.1, z: 15.6, baseX: 2.1, baseZ: 15.6, role: 'drummer', shirt: '#B91C1C', pants: '#1E293B', hair: '#1C1917', phase: 0.2, patrolR: 0.15 },
-    // Chủ 4 gian hàng
-    { id: 'vendor_tea', x: -12.0, z: 21.6, baseX: -12.0, baseZ: 21.6, role: 'vendor', shirt: '#0F766E', pants: '#1E293B', hair: '#292524', phase: 0.5, patrolR: 0.3 },
-    { id: 'vendor_callig', x: 11.8, z: 21.6, baseX: 11.8, baseZ: 21.6, role: 'vendor', shirt: '#78350F', pants: '#1C1917', hair: '#E5E7EB', phase: 1.1, patrolR: 0.2 },
-    { id: 'vendor_tohe', x: -12.0, z: 6.4, baseX: -12.0, baseZ: 6.4, role: 'vendor', shirt: '#DB2777', pants: '#334155', hair: '#1C1917', phase: 1.9, patrolR: 0.3 },
-    { id: 'vendor_lantern', x: 11.8, z: 6.4, baseX: 11.8, baseZ: 6.4, role: 'vendor', shirt: '#D97706', pants: '#1E293B', hair: '#292524', phase: 2.5, patrolR: 0.3 }
+    // 4 Nghệ sĩ ưu tú ca múa nhảy trên sân khấu chiếu hoa
+    { id: 'perf_1', x: -1.1, z: 13.6, baseX: -1.1, baseZ: 13.6, role: 'performer', shirt: '#DC2626', pants: '#1E293B', hair: '#1C1917', phase: 0.0, patrolR: 0.85 },
+    { id: 'perf_2', x: 1.1, z: 13.6, baseX: 1.1, baseZ: 13.6, role: 'performer', shirt: '#F59E0B', pants: '#1E293B', hair: '#1C1917', phase: 1.5, patrolR: 0.85 },
+    { id: 'perf_3', x: -0.9, z: 15.0, baseX: -0.9, baseZ: 15.0, role: 'performer', shirt: '#EC4899', pants: '#1E293B', hair: '#1C1917', phase: 3.1, patrolR: 0.75 },
+    { id: 'perf_4', x: 0.9, z: 15.0, baseX: 0.9, baseZ: 15.0, role: 'performer', shirt: '#10B981', pants: '#1E293B', hair: '#1C1917', phase: 4.5, patrolR: 0.75 },
+    // 4 Nhạc công chơi Đàn Nguyệt, Đàn Nhị, Đàn Tranh, Trống Cái
+    { id: 'mus_1', x: -2.8, z: 15.6, baseX: -2.8, baseZ: 15.6, role: 'musician', shirt: '#7C2D12', pants: '#1C1917', hair: '#1C1917', phase: 0.2, patrolR: 0.1, face: Math.PI * 0.75 },
+    { id: 'mus_2', x: 2.8, z: 15.6, baseX: 2.8, baseZ: 15.6, role: 'musician', shirt: '#991B1B', pants: '#1C1917', hair: '#1C1917', phase: 1.0, patrolR: 0.1, face: -Math.PI * 0.75 },
+    { id: 'mus_3', x: -2.8, z: 12.4, baseX: -2.8, baseZ: 12.4, role: 'musician', shirt: '#0F766E', pants: '#1C1917', hair: '#1C1917', phase: 1.8, patrolR: 0.1, face: Math.PI * 0.25 },
+    { id: 'mus_4', x: 2.8, z: 12.4, baseX: 2.8, baseZ: 12.4, role: 'musician', shirt: '#B45309', pants: '#1C1917', hair: '#1C1917', phase: 2.4, patrolR: 0.1, face: -Math.PI * 0.25 }
   ];
 
-  // 8 Khán giả đứng vây quanh sân khấu múa lân vỗ tay cổ vũ
-  var clapAngles = [0.3, 1.0, 1.7, 2.4, 3.1, 3.8, 4.5, 5.2];
+  // 16 Khán giả ngồi quây quần vòng tròn xung quanh sân khấu ăn uống thưởng thức
   var shirtCols = ['#E11D48', '#2563EB', '#16A34A', '#F59E0B', '#9333EA', '#0891B2', '#EA580C', '#EC4899'];
-  for (var ci = 0; ci < clapAngles.length; ci++) {
-    var ang = clapAngles[ci];
-    var cx = Math.cos(ang) * 3.8;
-    var cz = 14.0 + Math.sin(ang) * 3.8;
+  var ringTables = [];
+  for (var ai = 0; ai < 16; ai++) {
+    var ang = (ai / 16) * Math.PI * 2;
+    var rad = 5.5;
+    var ax = Math.cos(ang) * rad;
+    var az = 14.0 + Math.sin(ang) * rad;
     npcs.push({
-      id: 'clap_' + ci,
-      x: cx, z: cz, baseX: cx, baseZ: cz,
-      role: 'clap',
-      shirt: shirtCols[ci % shirtCols.length],
+      id: 'aud_' + ai,
+      x: ax, z: az, baseX: ax, baseZ: az,
+      role: 'audience_eat',
+      seated: true,
+      eating: true,
+      shirt: shirtCols[ai % shirtCols.length],
       pants: '#1E293B',
       hair: '#1C1917',
-      phase: ci * 0.7,
-      patrolR: 0.25,
-      face: Math.atan2(-cx, 14.0 - cz)
+      phase: ai * 0.55,
+      patrolR: 0,
+      face: Math.atan2(-ax, 14.0 - az)
     });
+    if (ai % 2 === 0) {
+      ringTables.push({
+        x: Math.cos(ang) * 4.55,
+        z: 14.0 + Math.sin(ang) * 4.55
+      });
+    }
   }
+  base.ringTables = ringTables;
 
-  // 11 Du khách tung tăng đi dạo khắp phòng lễ hội
-  var strollSpots = [
-    [-6.5, 8.0], [6.5, 8.0], [-7.5, 16.5], [7.5, 16.5], [-3.0, 22.0], [3.0, 22.0],
-    [-9.5, 12.0], [9.5, 12.0], [0.0, 24.0], [-5.5, 5.5], [5.5, 5.5]
-  ];
+  // 4 Du khách đi dạo quanh phòng
+  var strollSpots = [[-8.5, 9.5], [8.5, 9.5], [-8.5, 19.0], [8.5, 19.0]];
   for (var si = 0; si < strollSpots.length; si++) {
     var sp = strollSpots[si];
     npcs.push({
       id: 'stroll_' + si,
       x: sp[0], z: sp[1], baseX: sp[0], baseZ: sp[1],
       role: 'stroll',
-      shirt: shirtCols[(si + 3) % shirtCols.length],
-      pants: si % 2 === 0 ? '#334155' : '#1E293B',
-      hair: si % 3 === 0 ? '#451A03' : '#1C1917',
-      phase: si * 1.15,
-      patrolR: 2.2
+      shirt: shirtCols[(si + 2) % shirtCols.length],
+      pants: '#334155',
+      hair: '#1C1917',
+      phase: si * 1.4,
+      patrolR: 1.8
     });
   }
   base.npcs = npcs;
 
-  // Dàn đèn lồng Hội An treo dày đặc dưới trần gỗ (Y = 3.9m..4.5m)
+  // Dàn đèn lồng treo ấm áp dưới trần gỗ (Y = 4.15m..4.35m)
   var lanternCols = ['#EF4444', '#F59E0B', '#EC4899', '#38BDF8', '#22C55E', '#FBBF24'];
   var lanterns = [];
-  for (var lz = 4.0; lz <= 24.0; lz += 4.0) {
-    for (var lx = -10.0; lx <= 10.0; lx += 4.0) {
+  for (var lz = 4.0; lz <= 24.0; lz += 5.0) {
+    for (var lx = -10.0; lx <= 10.0; lx += 5.0) {
       lanterns.push({
         x: lx,
-        y: 4.15 + ((lx + lz) % 3) * 0.12,
+        y: 4.2 + ((lx + lz) % 3) * 0.1,
         z: lz,
         col: lanternCols[Math.abs((lx + lz) | 0) % lanternCols.length],
         phase: (lx * 0.3 + lz * 0.5)
@@ -136,14 +140,10 @@ function createStadiumTpsState() {
 
 function getStadiumPhysicsData(st) {
   var colliders = [];
-  // 4 gian hàng sát vách
-  colliders.push({ minX: -13.6, maxX: -10.8, minZ: 19.5, maxZ: 23.8 }); // Quầy Trà Sen
-  colliders.push({ minX: 10.6, maxX: 13.6, minZ: 19.5, maxZ: 23.8 });  // Ông Đồ Thư Pháp
-  colliders.push({ minX: -13.6, maxX: -10.8, minZ: 4.5, maxZ: 8.5 });  // Quầy Tò He
-  colliders.push({ minX: 10.6, maxX: 13.6, minZ: 4.5, maxZ: 8.5 });   // Sạp Đèn Lồng
-  // Trống hội
-  colliders.push({ minX: 1.6, maxX: 2.6, minZ: 15.1, maxZ: 16.1 });
-  // Ghế gỗ
+  colliders.push({ minX: -13.6, maxX: -10.8, minZ: 19.5, maxZ: 23.8 });
+  colliders.push({ minX: 10.6, maxX: 13.6, minZ: 19.5, maxZ: 23.8 });
+  colliders.push({ minX: -13.6, maxX: -10.8, minZ: 4.5, maxZ: 8.5 });
+  colliders.push({ minX: 10.6, maxX: 13.6, minZ: 4.5, maxZ: 8.5 });
   for (var j = 0; j < st.stools.length; j++) {
     var b = st.stools[j];
     colliders.push({
@@ -195,20 +195,18 @@ function stepStadiumTps(st, dt) {
   st._lastDt = safeDt;
   st.t += safeDt;
 
-  // Cập nhật 26 NPCs tung tăng theo từng vai trò
   for (var i = 0; i < st.npcs.length; i++) {
     var n = st.npcs[i];
-    if (n.role === 'lion_dance') {
-      n.x = n.baseX + Math.sin(st.t * 2.4 + n.phase) * n.patrolR;
-      n.z = n.baseZ + Math.cos(st.t * 1.9 + n.phase) * (n.patrolR * 0.7);
-      n.face = Math.atan2(Math.cos(st.t * 2.4 + n.phase), -Math.sin(st.t * 1.9 + n.phase));
+    if (n.role === 'performer') {
+      var prevPx = n.x, prevPz = n.z;
+      n.x = n.baseX + Math.sin(st.t * 2.2 + n.phase) * n.patrolR;
+      n.z = n.baseZ + Math.cos(st.t * 1.7 + n.phase) * (n.patrolR * 0.7);
+      n.face = Math.atan2(n.x - prevPx, n.z - prevPz);
     } else if (n.role === 'stroll') {
       var prevX = n.x, prevZ = n.z;
       n.x = n.baseX + Math.sin(st.t * 0.85 + n.phase) * n.patrolR;
       n.z = n.baseZ + Math.cos(st.t * 0.65 + n.phase) * (n.patrolR * 0.75);
       n.face = Math.atan2(n.x - prevX, n.z - prevZ);
-    } else if (n.role === 'clap') {
-      n.x = n.baseX + Math.sin(st.t * 3.2 + n.phase) * 0.08;
     }
   }
 
@@ -273,24 +271,22 @@ function computeStadiumWebglCamera(st, camOpt) {
   if (typeof computeWebglTpsCamera === 'function' && st && st.pig) {
     var targetCam = camOpt || st.cam || { yaw: st.camYaw || 0, pitch: -0.32, dist: st.camDist || 5.5, targetHeight: 0.72 };
     computeWebglTpsCamera(targetCam, st.pig, HOI_AN_CAM_NAV, st._lastDt || 0.016);
-    if (!targetCam.F) {
-      var fx = (targetCam.lookX || 0) - targetCam.pos.x;
-      var fy = (targetCam.lookY || 0.72) - targetCam.pos.y;
-      var fz = (targetCam.lookZ || 0) - targetCam.pos.z;
-      var fl = Math.hypot(fx, fy, fz) || 1;
-      var Fx = fx / fl, Fy = fy / fl, Fz = fz / fl;
-      var rx0 = -Fz, rz0 = Fx, rl = Math.hypot(rx0, rz0) || 1;
-      var Rx = rx0 / rl, Rz = rz0 / rl;
-      targetCam.F = { x: Fx, y: Fy, z: Fz };
-      targetCam.R = { x: Rx, y: 0, z: Rz };
-      targetCam.U = { x: -Fy * Rz, y: Fx * Rz - Fz * Rx, z: Fy * Rx };
-    }
+    var fx = (targetCam.lookX || 0) - targetCam.pos.x;
+    var fy = (targetCam.lookY || 0.72) - targetCam.pos.y;
+    var fz = (targetCam.lookZ || 0) - targetCam.pos.z;
+    var fl = Math.hypot(fx, fy, fz) || 1;
+    var Fx = fx / fl, Fy = fy / fl, Fz = fz / fl;
+    var rx0 = -Fz, rz0 = Fx, rl = Math.hypot(rx0, rz0) || 1;
+    var Rx = rx0 / rl, Rz = rz0 / rl;
+    targetCam.F = { x: Fx, y: Fy, z: Fz };
+    targetCam.R = { x: Rx, y: 0, z: Rz };
+    targetCam.U = { x: -Fy * Rz, y: Fx * Rz - Fz * Rx, z: Fy * Rx };
     return targetCam;
   }
   var lookX = st.pigX;
   var lookY = st.pigY + 0.85;
   var lookZ = st.pigZ;
-  var dist = st.camDist || 6.8;
+  var dist = st.camDist || 5.5;
   var pitch = Math.max(0.14, Math.min(0.95, st.camPitch || 0.32));
   var yaw = st.camYaw || 0;
   var cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -298,20 +294,19 @@ function computeStadiumWebglCamera(st, camOpt) {
   var posX = lookX - sy * cp * dist;
   var posY = lookY + sp * dist;
   var posZ = lookZ - cy * cp * dist;
-  var fx = lookX - posX, fy = lookY - posY, fz = lookZ - posZ;
-  var fl = Math.hypot(fx, fy, fz) || 1;
-  var Fx = fx / fl, Fy = fy / fl, Fz = fz / fl;
-  var rx0 = -Fz, rz0 = Fx;
-  var rl = Math.hypot(rx0, rz0) || 1;
-  var Rx = rx0 / rl, Rz = rz0 / rl;
-  var Ux = -Fy * Rz, Uy = Fx * Rz - Fz * Rx, Uz = Fy * Rx;
+  var fx2 = lookX - posX, fy2 = lookY - posY, fz2 = lookZ - posZ;
+  var fl2 = Math.hypot(fx2, fy2, fz2) || 1;
+  var Fx2 = fx2 / fl2, Fy2 = fy2 / fl2, Fz2 = fz2 / fl2;
+  var rx2 = -Fz2, rz2 = Fx2, rl2 = Math.hypot(rx2, rz2) || 1;
+  var Rx2 = rx2 / rl2, Rz2 = rz2 / rl2;
+  var Ux2 = -Fy2 * Rz2, Uy2 = Fx2 * Rz2 - Fz2 * Rx2, Uz2 = Fy2 * Rx2;
   return {
     pos: { x: posX, y: posY, z: posZ },
     look: { x: lookX, y: lookY, z: lookZ },
     lookX: lookX, lookY: lookY, lookZ: lookZ,
-    F: { x: Fx, y: Fy, z: Fz },
-    R: { x: Rx, y: 0, z: Rz },
-    U: { x: Ux, y: Uy, z: Uz },
+    F: { x: Fx2, y: Fy2, z: Fz2 },
+    R: { x: Rx2, y: 0, z: Rz2 },
+    U: { x: Ux2, y: Uy2, z: Uz2 },
     fov: 58,
     slabs: []
   };
@@ -373,7 +368,7 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
   if (!wgl || !wgl.gl) return;
   var gl = wgl.gl;
   gl.viewport(0, 0, vw, vh);
-  gl.clearColor(0.11, 0.07, 0.05, 1.0); // Nền nội thất ấm áp
+  gl.clearColor(0.24, 0.14, 0.08, 1.0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
 
@@ -428,37 +423,36 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255, 1];
   }
 
-  // 1. Nền sàn đá cuội cổ & Thảm lễ hội đỏ-vàng viền vàng ở trung tâm (Y = 0)
+  // 1. Nền sàn đá cuội & Chiếu Hoa Dân Ca tròn/vuông trung tâm
   dm('box', 'cobbleFloor', 0, -0.25, 14.0, 0, 0, 0, 30, 0.5, 28, [0.95, 0.90, 0.85, 1]);
-  dm('box', 'festivalCarpet', 0, 0.02, 14.0, 0, 0, 0, 7.6, 0.04, 7.6, [1, 0.95, 0.9, 1]);
+  dm('cyl', 'festivalCarpet', 0, 0.02, 14.0, 0, 0, 0, 7.6, 0.04, 7.6, [1, 0.95, 0.9, 1]);
 
-  // 2. Trần gỗ lim khép kín 100% (Y = 5.2m) + Xà ngang gỗ + Cột gỗ tròn ở 4 góc sân khấu
+  // 2. Trần gỗ lim khép kín 100% + Xà ngang + Cột gỗ tròn
   dm('box', 'woodCeiling', 0, 5.35, 14.0, 0, 0, 0, 30, 0.3, 28, [0.92, 0.78, 0.62, 1]);
   for (var bz = 4.0; bz <= 24.0; bz += 4.0) {
     dm('box', 'darkWood', 0, 5.05, bz, 0, 0, 0, 29, 0.28, 0.32, [0.88, 0.72, 0.56, 1]);
   }
-  var pillars = [[-5.6, 8.6], [5.6, 8.6], [-5.6, 19.4], [5.6, 19.4]];
+  var pillars = [[-6.8, 8.6], [6.8, 8.6], [-6.8, 19.4], [6.8, 19.4]];
   for (var pi = 0; pi < pillars.length; pi++) {
     dm('cyl', 'darkWood', pillars[pi][0], 2.6, pillars[pi][1], 0, 0, 0, 0.36, 5.2, 0.36, [0.9, 0.76, 0.6, 1]);
     dm('cyl', 'cobbleFloor', pillars[pi][0], 0.14, pillars[pi][1], 0, 0, 0, 0.58, 0.28, 0.58, [0.85, 0.82, 0.78, 1]);
   }
 
-  // 3. 4 Bức tường vàng Phố Cổ khép kín + Câu đối đỏ & Biển hội
+  // 3. 4 Bức tường vàng đình làng khép kín + Hoành phi câu đối
   dm('box', 'hoiAnWall', 0, 2.6, 27.5, 0, 0, 0, 30, 5.2, 1.0, [1, 0.96, 0.84, 1]);
   dm('box', 'hoiAnWall', 0, 2.6, 0.5, 0, 0, 0, 30, 5.2, 1.0, [1, 0.96, 0.84, 1]);
   dm('box', 'hoiAnWall', -14.5, 2.6, 14.0, 0, 0, 0, 1.0, 5.2, 28, [1, 0.96, 0.84, 1]);
   dm('box', 'hoiAnWall', 14.5, 2.6, 14.0, 0, 0, 0, 1.0, 5.2, 28, [1, 0.96, 0.84, 1]);
   dm('box', 'gateSign', 0, 4.05, 26.85, 0, 0, 0, 7.8, 1.15, 0.18, [1, 1, 1, 1]);
-  // Câu đối đỏ vàng 2 bên bảng hội
   dm('box', 'festivalCarpet', -4.8, 2.7, 26.85, 0, 0, 0, 0.65, 2.8, 0.12, [1, 0.9, 0.85, 1]);
   dm('box', 'festivalCarpet', 4.8, 2.7, 26.85, 0, 0, 0, 0.65, 2.8, 0.12, [1, 0.9, 0.85, 1]);
 
-  // 4. Cây Mai Vàng & Cây Đào Hồng 3D trong chậu gốm ở 4 góc phòng
+  // 4. Cây Đào Phai & Mai Vàng 3D ở 4 góc phòng
   var trees = [
-    { x: -12.6, z: 25.4, col: [1.0, 0.85, 0.18, 1] },
-    { x: 12.6, z: 25.4, col: [1.0, 0.45, 0.65, 1] },
-    { x: -12.6, z: 2.6, col: [1.0, 0.45, 0.65, 1] },
-    { x: 12.6, z: 2.6, col: [1.0, 0.85, 0.18, 1] }
+    { x: -12.6, z: 25.4, col: [1.0, 0.55, 0.72, 1] },
+    { x: 12.6, z: 25.4, col: [1.0, 0.85, 0.18, 1] },
+    { x: -12.6, z: 2.6, col: [1.0, 0.85, 0.18, 1] },
+    { x: 12.6, z: 2.6, col: [1.0, 0.55, 0.72, 1] }
   ];
   for (var ti = 0; ti < trees.length; ti++) {
     var tr = trees[ti];
@@ -469,7 +463,7 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     dm('sphere', 'lanternSilk', tr.x - 0.5, 2.55, tr.z + 0.35, 0, 0, 0, 1.0, 0.9, 1.0, tr.col, 0.18);
   }
 
-  // 5. 4 Gian hàng văn hóa Hội An có cột tròn, mái ngói dốc & đồ vật 3D chi tiết
+  // 5. 4 Gian hàng văn hóa Bắc Bộ
   var stalls = [
     { x: -12.2, z: 21.6, sign: 'teaSign', rot: Math.PI / 2 },
     { x: 12.2, z: 21.6, sign: 'calligraphySign', rot: -Math.PI / 2 },
@@ -486,35 +480,39 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     dm('box', 'festivalCarpet', sl.x, 3.55, sl.z, 0, 0, 0, 2.8, 0.32, 4.3, [0.85, 0.38, 0.26, 1]);
     dm('box', sl.sign, sl.x + (sl.x < 0 ? 1.15 : -1.15), 2.85, sl.z, 0, sl.rot, 0, 3.0, 0.65, 0.12, [1, 1, 1, 1]);
   }
-  // Ấm trà & chén gốm trên quầy Trà Sen; mâm tò he sắc màu trên quầy Tò He
-  dm('cyl', 'cobbleFloor', -12.0, 1.18, 21.2, 0, 0, 0, 0.34, 0.28, 0.34, [0.85, 0.62, 0.35, 1]);
-  dm('cyl', 'cobbleFloor', -11.7, 1.10, 21.8, 0, 0, 0, 0.14, 0.12, 0.14, [0.95, 0.92, 0.86, 1]);
-  dm('sphere', 'lanternSilk', -11.8, 1.18, 6.2, 0, 0, 0, 0.22, 0.26, 0.22, [0.95, 0.25, 0.35, 1], 0.2);
-  dm('sphere', 'lanternSilk', -11.8, 1.18, 6.7, 0, 0, 0, 0.22, 0.26, 0.22, [0.25, 0.85, 0.45, 1], 0.2);
-  dm('sphere', 'lanternSilk', -11.8, 1.18, 7.2, 0, 0, 0, 0.22, 0.26, 0.22, [0.98, 0.82, 0.22, 1], 0.2);
 
-  // 6. Đầu Lân Sư Rồng 3D uốn lượn nhảy múa + Trống Hội trụ tròn ở trung tâm
-  var lHead = st.npcs[0], lTail = st.npcs[1];
-  if (lHead && lTail) {
-    var lJump = Math.abs(Math.sin(st.t * 5.2)) * 0.32;
-    dm('sphere', 'festivalCarpet', lHead.x, 1.35 + lJump, lHead.z, 0, 0, 0, 0.82, 0.74, 0.88, [0.98, 0.24, 0.20, 1], 0.25);
-    dm('cone', 'lanternSilk', lHead.x, 1.82 + lJump, lHead.z, 0, 0, 0, 0.22, 0.36, 0.22, [1.0, 0.85, 0.20, 1], 0.35);
-    dm('sphere', 'lanternSilk', lHead.x - 0.22, 1.48 + lJump, lHead.z - 0.32, 0, 0, 0, 0.18, 0.18, 0.18, [1, 1, 1, 1], 0.4);
-    dm('sphere', 'lanternSilk', lHead.x + 0.22, 1.48 + lJump, lHead.z - 0.32, 0, 0, 0, 0.18, 0.18, 0.18, [1, 1, 1, 1], 0.4);
-    // Thân Lân 3 đốt nối giữa đầu & đuôi
-    for (var seg = 1; seg <= 3; seg++) {
-      var f = seg / 4;
-      var sx = lHead.x + (lTail.x - lHead.x) * f;
-      var sz = lHead.z + (lTail.z - lHead.z) * f;
-      var sy = 1.08 + Math.sin(st.t * 6.0 + seg) * 0.14;
-      dm('sphere', 'festivalCarpet', sx, sy, sz, 0, 0, 0, 0.68, 0.56, 0.68, seg % 2 === 0 ? [0.98, 0.78, 0.18, 1] : [0.92, 0.22, 0.18, 1], 0.2);
+  // 6. Nhiều loại Nhạc Cụ Dân Tộc Bắc Bộ 3D quanh sân khấu chiếu hoa
+  // Trống Cái lớn (cyl) & Trống Đế
+  dm('cyl', 'drumTex', 3.1, 0.62, 15.8, Math.PI / 2, 0.3, 0, 0.85, 0.9, 0.85, [1, 0.92, 0.82, 1]);
+  dm('box', 'darkWood', 3.1, 0.25, 15.8, 0, 0.3, 0, 0.75, 0.5, 0.5, [0.85, 0.68, 0.52, 1]);
+  dm('cyl', 'drumTex', 2.4, 0.42, 16.4, 0, 0, 0, 0.42, 0.48, 0.42, [1, 0.9, 0.8, 1]);
+  // Đàn Tranh (hộp đàn dài nằm ngang trên giá) ở góc Tây Nam sân khấu
+  dm('box', 'darkWood', -3.0, 0.56, 12.2, 0, 0.4, 0, 1.45, 0.12, 0.36, [0.88, 0.62, 0.32, 1]);
+  dm('box', 'darkWood', -3.0, 0.28, 12.2, 0, 0.4, 0, 0.95, 0.52, 0.24, [0.65, 0.42, 0.24, 1]);
+  // Đàn Nguyệt (mặt tròn + cần đàn dài) ở góc Tây Bắc sân khấu
+  dm('cyl', 'drumTex', -3.1, 0.65, 15.6, Math.PI / 2, -0.4, 0, 0.48, 0.12, 0.48, [0.95, 0.82, 0.55, 1]);
+  dm('cyl', 'darkWood', -3.1, 1.05, 15.6, 0, -0.4, 0.2, 0.08, 0.95, 0.08, [0.55, 0.32, 0.18, 1]);
+  // Đàn Nhị & Sáo Trúc ở góc Đông Nam sân khấu
+  dm('cyl', 'darkWood', 3.0, 0.62, 12.3, 0, 0, 0, 0.20, 0.28, 0.20, [0.75, 0.45, 0.22, 1]);
+  dm('cyl', 'darkWood', 3.0, 1.02, 12.3, 0, 0, 0.12, 0.06, 0.92, 0.06, [0.45, 0.25, 0.12, 1]);
+  dm('cyl', 'lanternSilk', 2.5, 0.52, 11.9, 0, 0.6, Math.PI / 2, 0.07, 0.72, 0.07, [0.92, 0.85, 0.55, 1]);
+  // Thanh La (vành đồng torus treo trên giá gỗ)
+  dm('torus', 'lanternSilk', 0.0, 1.45, 17.5, 0, 0, 0, 0.46, 0.46, 0.12, [0.98, 0.82, 0.22, 1], 0.25);
+  dm('cyl', 'darkWood', -0.65, 0.9, 17.5, 0, 0, 0, 0.10, 1.8, 0.10, [0.55, 0.32, 0.18, 1]);
+  dm('cyl', 'darkWood', 0.65, 0.9, 17.5, 0, 0, 0, 0.10, 1.8, 0.10, [0.55, 0.32, 0.18, 1]);
+  dm('box', 'darkWood', 0.0, 1.82, 17.5, 0, 0, 0, 1.5, 0.12, 0.14, [0.55, 0.32, 0.18, 1]);
+
+  // 7. Mâm cỗ, ấm trà sen & bánh trái cho 16 khán giả ngồi vòng tròn ăn uống thưởng thức
+  if (st.ringTables) {
+    for (var rti = 0; rti < st.ringTables.length; rti++) {
+      var rt = st.ringTables[rti];
+      dm('cyl', 'darkWood', rt.x, 0.24, rt.z, 0, 0, 0, 0.75, 0.48, 0.75, [0.85, 0.62, 0.38, 1]);
+      dm('cyl', 'cobbleFloor', rt.x - 0.14, 0.54, rt.z, 0, 0, 0, 0.20, 0.18, 0.20, [0.95, 0.92, 0.86, 1]);
+      dm('sphere', 'lanternSilk', rt.x + 0.15, 0.53, rt.z + 0.1, 0, 0, 0, 0.18, 0.12, 0.18, [0.98, 0.78, 0.24, 1], 0.15);
     }
   }
-  // Trống hội trụ tròn nằm trên giá gỗ
-  dm('cyl', 'drumTex', 2.1, 0.62, 15.6, Math.PI / 2, 0, 0, 0.78, 0.85, 0.78, [1, 0.92, 0.82, 1]);
-  dm('box', 'darkWood', 2.1, 0.25, 15.6, 0, 0, 0, 0.72, 0.5, 0.5, [0.85, 0.68, 0.52, 1]);
 
-  // 7. Ghế gỗ 4 chân có tựa lưng
+  // 8. Ghế gỗ 4 chân
   for (var j = 0; j < st.stools.length; j++) {
     var b = st.stools[j];
     dm('box', 'darkWood', b.x, 0.44, b.z, 0, b.faceAngle || 0, 0, b.w, 0.10, b.d, [0.92, 0.78, 0.62, 1]);
@@ -524,7 +522,7 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     dm('cyl', 'darkWood', b.x + b.w * 0.38, 0.22, b.z + b.d * 0.32, 0, 0, 0, 0.10, 0.44, 0.10, [0.85, 0.70, 0.55, 1]);
   }
 
-  // 8. Dàn đèn lồng Hội An 3D phát sáng (sphere + nắp gỗ cyl + tua rua cone)
+  // 9. Dàn đèn lồng tròn phát sáng treo trần
   for (var l = 0; l < st.lanterns.length; l++) {
     var ln = st.lanterns[l];
     var sway = Math.sin(st.t * 1.9 + ln.phase) * 0.08;
@@ -536,20 +534,22 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     dm('cone', 'festivalCarpet', ln.x + sway * 1.2, ln.y - 0.48, ln.z, Math.PI, 0, 0, 0.14, 0.28, 0.14, [0.98, 0.25, 0.20, 1], 0.3);
   }
 
-  // 9. 26 NPCs thật 1:1 dùng drawHumanBillboardWebgl
+  // 10. 28 NPCs thật 1:1 (Nghệ sĩ ca múa, Nhạc công, 16 Khán giả ngồi vòng tròn ăn uống, 4 Du khách)
   for (var k = 0; k < st.npcs.length; k++) {
     var n = st.npcs[k];
-    var bounceY = n.role === 'lion_dance' ? Math.abs(Math.sin(st.t * 5.0 + n.phase)) * 0.22 : (n.role === 'clap' ? Math.abs(Math.sin(st.t * 4.2 + n.phase)) * 0.06 : 0);
+    var bounceY = n.role === 'performer' ? Math.abs(Math.sin(st.t * 4.8 + n.phase)) * 0.18 : 0;
     if (typeof drawHumanBillboardWebgl === 'function') {
       drawHumanBillboardWebgl(wgl, cam, {
         x: n.x,
         y: bounceY,
         z: n.z,
         yaw: n.face || 0,
+        seated: !!n.seated,
+        eating: !!n.eating,
         shirtCol: n.shirt,
         pantsCol: n.pants,
         hairCol: n.hair,
-        moving: n.role === 'stroll' || n.role === 'lion_dance',
+        moving: n.role === 'stroll' || n.role === 'performer',
         phase: n.phase || 0
       }, st.t);
     } else {
@@ -557,7 +557,7 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
     }
   }
 
-  // 10. Chú Heo Con TPS 3D thật 1:1 dùng drawPigBillboardWebgl
+  // 11. Chú Heo Con TPS 3D thật 1:1 dùng drawPigBillboardWebgl
   if (typeof drawPigBillboardWebgl === 'function' && st.pig) {
     drawPigBillboardWebgl(wgl, cam, st.pig, st.t, false);
   } else {
@@ -571,7 +571,7 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
 
 function renderStadiumTpsScene(ctx, cam, st, vw, vh) {
   if (!ctx) return;
-  ctx.fillStyle = '#1C120D';
+  ctx.fillStyle = '#24140C';
   ctx.fillRect(0, 0, vw, vh);
   ctx.fillStyle = '#4B443E';
   ctx.fillRect(0, vh * 0.45, vw, vh * 0.55);

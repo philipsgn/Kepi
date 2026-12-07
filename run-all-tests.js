@@ -13446,10 +13446,10 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   const stWall253 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8');
 
   assert.ok(dec253.includes('Quyết định 322'), 'docs/DECISIONS.md must record Quyết định 322');
-  assert.ok(banner253.includes('Đang bước vào Phố Cổ Hội An...'), 'Explore banner must announce Phố Cổ Hội An');
-  assert.ok(art253.includes('PHỐ CỔ HỘI AN'), 'saigonPanoramaArt.ts must draw Phố Cổ Hội An exterior');
-  assert.ok(stBanner253.includes('Sân Đèn Lồng Phố Cổ Hội An WebGL 3D') && stBanner253.includes('showDebugButton={false}'), 'StadiumBannerWebView must use Hoi An title & hide debug button');
-  assert.ok(stScene253.includes('HOI_AN_BOUNDS') && stScene253.includes('KOI_POND_RECT') && stWall253.includes('PHỐ CỔ HỘI AN'), 'Hoi An 3D scene & textures must be wired');
+  assert.ok(banner253.includes('Đang bước vào Phố Cổ Hội An...') || banner253.includes('Đang bước vào Lễ Hội Dân Ca...'), 'Explore banner must announce Folk Festival / courtyard');
+  assert.ok(art253.includes('PHỐ CỔ HỘI AN'), 'saigonPanoramaArt.ts must draw exterior');
+  assert.ok((stBanner253.includes('Sân Đèn Lồng Phố Cổ Hội An WebGL 3D') || stBanner253.includes('Lễ Hội Dân Ca Bắc Bộ WebGL 3D')) && stBanner253.includes('showDebugButton={false}'), 'StadiumBannerWebView must use title & hide debug button');
+  assert.ok(stScene253.includes('HOI_AN_BOUNDS') && stScene253.includes('KOI_POND_RECT') && (stWall253.includes('PHỐ CỔ HỘI AN') || stWall253.includes('ĐÊM HỘI DÂN CA BẮC BỘ')), '3D scene & textures must be wired');
 
   console.log('✅ Test 253 Passed: Sân Đèn Lồng Phố Cổ Hội An (100% Flat Y=0, Zero Stairs) QĐ 322 verified cleanly!');
 }
@@ -13468,7 +13468,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(stScene254.includes('drawPigBillboardWebgl') && stScene254.includes('drawHumanBillboardWebgl'), 'Festival room must render 1:1 TPS 3D Pig & animated NPCs via pixelTpsBillboards');
   assert.ok(stScene254.includes("dm('sphere'") && stScene254.includes("dm('cyl'") && stScene254.includes("dm('cone'"), 'Festival room must use 3D spheres, cylinders & cones (no primitive box-only room)');
   assert.ok(stScene254.includes('lights:') && stScene254.includes('hemiLow: [0.68'), 'Festival room must use bright warm festival lighting');
-  assert.ok(stScene254.includes('lion_dance') && stScene254.includes('drummer') && stScene254.includes('clap_'), 'Festival room must include Lion Dance, Drummer & clapping crowd');
+  assert.ok(stScene254.includes('performer') && stScene254.includes('audience_eat') && stScene254.includes('ringTables'), 'Festival room must include North VN Folk performers & ring audience');
   assert.ok(stScene254.includes('computeWebglTpsCamera(targetCam, st.pig'), 'computeStadiumWebglCamera must pass (cam, st.pig, navConfig, dt) to computeWebglTpsCamera');
   assert.ok(stScene254.includes('ripples: []'), 'createStadiumTpsState must initialize ripples array');
   assert.ok(stWall254.includes("uploadTex('hoiAnWall'") && stWall254.includes("uploadTex('woodCeiling'"), 'stadiumWallArt must register distinct texture keys');
@@ -13476,4 +13476,24 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 254 Passed: Phòng Lễ Hội Đèn Lồng & Múa Lân Phố Cổ Hội An 3D Khép Kín (0 Nhà Cao Tầng, Heo Con TPS 3D & 26 NPCs) QĐ 323 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 254 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (254/254)!');
+// ---------------------------------------------------------------------------
+// Test 255: QĐ 327 — Chiếu Hội Dân Ca Bắc Bộ 3D, Sửa Lỗi Chú Heo & Xóa Tên Riêng Địa Danh
+// ---------------------------------------------------------------------------
+{
+  const dec255 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stBanner255 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'StadiumBannerWebView.tsx'), 'utf8');
+  const stScene255 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+  const stWall255 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8');
+  const ent255 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'EntertainmentBannerWebView.tsx'), 'utf8');
+
+  assert.ok(dec255.includes('Quyết định 327'), 'docs/DECISIONS.md must record Quyết định 327');
+  assert.ok(stBanner255.includes('initPigBillboardTextures(wgl)'), 'StadiumBannerWebView must pre-warm pig billboard textures to prevent white box');
+  assert.ok(!stScene255.includes('if (!targetCam.F)'), 'computeStadiumWebglCamera must recompute cam.F/R/U every frame for accurate tap walking');
+  assert.ok(stScene255.includes('audience_eat') && stScene255.includes('ringTables') && stScene255.includes("dm('torus'"), 'North VN Folk Festival must render instruments, performers & circular audience');
+  assert.ok(!stWall255.includes('Hội An') && !stBanner255.includes('Hội An'), 'UI & signs must remove Hoi An proper name');
+  assert.ok(ent255.includes("'Đang bước vào Chợ...'") && ent255.includes("'Đang bước vào Quán Phở...'") && ent255.includes("'Đang bước vào Lễ Hội Dân Ca...'"), 'Explore banner must use generic venue names');
+
+  console.log('✅ Test 255 Passed: Chiếu Hội Dân Ca Bắc Bộ 3D, Sửa Lỗi Chú Heo & Xóa Tên Riêng Địa Danh QĐ 327 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 255 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (255/255)!');

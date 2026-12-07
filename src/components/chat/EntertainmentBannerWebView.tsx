@@ -142,7 +142,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: -1,
             actionType: 'eat_snack',
             fastDash: true,
-            bubbleText: 'Đang bước vào Quán Phở Cổ Truyền...',
+            bubbleText: 'Đang bước vào Quán Phở...',
           },
           {
             id: 'saigon_cafe',
@@ -155,7 +155,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: 1,
             actionType: 'sip_coffee',
             fastDash: true,
-            bubbleText: 'Đang bước vào Tiệm CAFE...',
+            bubbleText: 'Đang bước vào Quán Cà Phê...',
           },
           {
             id: 'adidas_store',
@@ -168,7 +168,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: 1,
             actionType: 'look_window',
             fastDash: true,
-            bubbleText: 'Đang bước vào Adidas Flagship 2 Tầng...',
+            bubbleText: 'Đang bước vào Cửa Hàng Thể Thao...',
           },
           {
             id: 'notre_dame_gate',
@@ -181,7 +181,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: 1,
             actionType: 'look_window',
             fastDash: true,
-            bubbleText: 'Đang bước vào Nhà Thờ Đức Bà...',
+            bubbleText: 'Đang bước vào Nhà Thờ...',
           },
           {
             id: 'ben_thanh_notre',
@@ -194,7 +194,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: 1,
             actionType: 'look_window',
             fastDash: true,
-            bubbleText: 'Đang bước vào Chợ Bến Thành...',
+            bubbleText: 'Đang bước vào Chợ...',
           },
           {
             id: 'thong_nhat_stadium',
@@ -207,7 +207,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: 1,
             actionType: 'jump_joy',
             fastDash: true,
-            bubbleText: 'Đang bước vào Phố Cổ Hội An...',
+            bubbleText: 'Đang bước vào Lễ Hội Dân Ca...',
           },
           {
             id: 'pagoda_gate',
@@ -220,7 +220,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standFace: 1,
             actionType: 'look_window',
             fastDash: true,
-            bubbleText: 'Đang bước vào Ngôi Chùa cổ kính...',
+            bubbleText: 'Đang bước vào Ngôi Chùa...',
           },
           {
             id: 'bach_dang_wharf',
@@ -232,7 +232,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standY: 80,
             standFace: 1,
             actionType: 'play_arcade',
-            bubbleText: `Bến Bạch Đằng · Trạm Waterbus · ${gameTickets} vé`,
+            bubbleText: `Bến Sông · Trạm Thuyền · ${gameTickets} vé`,
           },
           {
             id: 'pedestrian_bridge',
@@ -244,7 +244,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standY: 67,
             standFace: 1,
             actionType: 'look_window',
-            bubbleText: 'Cầu Đi Bộ qua sông Sài Gòn · Chỉ dành cho người đi bộ!',
+            bubbleText: 'Cầu Đi Bộ qua sông · Chỉ dành cho người đi bộ!',
           },
           {
             id: 'ba_son_bridge',
@@ -256,7 +256,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standY: 112,
             standFace: 1,
             actionType: 'jump_joy',
-            bubbleText: 'Cầu Ba Son dây văng · Chú Heo vi vu xe máy sang Thủ Thiêm!',
+            bubbleText: 'Cầu Dây Văng · Chú Heo vi vu xe máy sang bên kia sông!',
           },
           {
             id: 'thu_thiem_park',
@@ -268,7 +268,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standY: 78,
             standFace: -1,
             actionType: 'jump_joy',
-            bubbleText: 'Công viên Thủ Thiêm bên kia sông · Gió mát quá!',
+            bubbleText: 'Công viên bên kia sông · Gió mát quá!',
           },
           {
             id: 'pig_ban_sign',
@@ -280,7 +280,7 @@ export const EntertainmentBannerWebView: React.FC<EntertainmentBannerWebViewProp
             standY: 80,
             standFace: 1,
             actionType: 'look_window',
-            bubbleText: 'Biển CẤM HEO 🚫🐷! Chỉ xe cộ được đi tiếp sang hết đường Thủ Thiêm thôi!',
+            bubbleText: 'Biển CẤM HEO 🚫🐷! Chỉ xe cộ được đi tiếp thôi!',
           },
         ],
       }),
