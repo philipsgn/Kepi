@@ -2572,3 +2572,13 @@
 - **Tương thích cả 2 Theme (Sáng & Tối):**
   - Theme Sáng: giấy tem kem ấm `#FFFBF1`, viền răng cưa nâu ấm dịu, dấu mộc bưu điện nâu trầm.
   - Theme Tối: giấy tem `tokens.surface`, viền răng cưa vàng ấm/kem nhạt, dấu mộc vàng thu dịu mắt.
+
+### Quyết định 336: Chốt Pipeline Đồng Bộ Tab Camera ↔ Stats / Quán Quen / Home / Storage Trước Khi Qua Tab Nhà
+- **Cách ly ảnh kỷ niệm (`ky_niem`) khỏi các phép tính tài chính & địa điểm chi tiêu:**
+  - `statsUtils.ts`, `StatsView.tsx`, `TransactionPhotoCell.tsx`: Loại trừ `category === 'ky_niem'` khỏi `isUnpriced` (không tăng `unpricedCount`, không mở modal "Bổ sung giá tiền", hiển thị badge icon `Camera` trên cell Stats).
+  - `PiggySpendMapView.tsx`: `mapTransactionsToSpendPoints` bỏ qua `t.category === 'ky_niem'` để ảnh kỷ niệm không bị biến thành điểm chi tiêu `"Quán ăn · 0"` trên bản đồ Quán Quen.
+  - `categoryDefaults.ts` & `DayDetailBottomSheet.tsx`: Map `ky_niem: 'Kỷ niệm'`, ẩn `-0 đ` và hiện icon `Camera` + nhãn `Kỷ niệm` ở bottom sheet chi tiết ngày.
+- **Lưu ảnh bền vững & GPS địa chỉ đồng nhất (`app/(main)/index.tsx`):**
+  - Toàn bộ 5 điểm gọi `uploadExpensePhotoAsync` đều nhận `{ photoUrl, thumbnailUrl }` để `updateTransaction(tx.id, ...)` ghi đè URI cache tạm bằng URI vĩnh viễn trong `documentDirectory`, tránh bị `cleanOldPhotoCache(30)` xóa mất ảnh.
+  - Chế độ `MEMORY` cũng chạy `getQuickPinCoordsIfOptedIn()` + `reverseGeocodePlaceAsync()` khi user bật GPS để mặt sau tem thư hiện tên địa điểm.
+  - Tự động reset `inFrameCategory` về danh mục hợp lệ đầu tiên khi chuyển giữa `EXPENSE` ↔ `INCOME`, và dùng `tokens.surface || '#FFFBF1'` trong `LocketMomentCard.tsx`.

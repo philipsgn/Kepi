@@ -284,6 +284,7 @@ export function mapTransactionsToSpendPoints(transactions: any[]): SpendItem[] {
   const validExpenses = transactions.filter(
     (t) =>
       t.type === 'EXPENSE' &&
+      t.category !== 'ky_niem' &&
       t.status !== 'CANCELLED' &&
       ((typeof t.lat === 'number' && typeof t.lng === 'number' && Number.isFinite(t.lat) && Number.isFinite(t.lng)) ||
         Boolean(t.location_name) ||

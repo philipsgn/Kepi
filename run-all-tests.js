@@ -13726,4 +13726,30 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 262 Passed: Khung Ảnh Lịch Sử Dạng Con Tem Thư Cổ Điển (Dual Theme) QĐ 335 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 262 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (262/262)!');
+// ---------------------------------------------------------------------------
+// Test 263: QĐ 336 — Chốt Pipeline Tab Camera <-> Stats / Quán Quen / Home / Storage
+// ---------------------------------------------------------------------------
+{
+  const dec263 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const statsUtil263 = fs.readFileSync(path.join(__dirname, 'src', 'utils', 'statsUtils.ts'), 'utf8');
+  const statsView263 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const photoCell263 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'stats', 'TransactionPhotoCell.tsx'), 'utf8');
+  const mapView263 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'PiggySpendMapView.tsx'), 'utf8');
+  const catDef263 = fs.readFileSync(path.join(__dirname, 'src', 'constants', 'categoryDefaults.ts'), 'utf8');
+  const daySheet263 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'journal', 'DayDetailBottomSheet.tsx'), 'utf8');
+  const idx263 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+
+  assert.ok(dec263.includes('Quyết định 336'), 'docs/DECISIONS.md must record Quyết định 336');
+  assert.ok(statsUtil263.includes("category === 'ky_niem'") && statsView263.includes("category !== 'ky_niem'") && photoCell263.includes("category === 'ky_niem'"), 'Stats pipeline must isolate ky_niem memories from unpriced warnings');
+  assert.ok(mapView263.includes("t.category !== 'ky_niem'"), 'Quán Quen mapTransactionsToSpendPoints must exclude ky_niem memories');
+  assert.ok(catDef263.includes("ky_niem: 'Kỷ niệm'") && daySheet263.includes("isMemoryOnly") && daySheet263.includes("{!isMemoryOnly && ("), 'DayDetailBottomSheet & formatCategoryName must render Kỷ niệm without -0đ');
+
+  const uploadCalls = idx263.match(/uploadExpensePhotoAsync\(/g) || [];
+  const syncCalls = idx263.match(/syncPersistentPhotoUri\(/g) || [];
+  assert.ok(syncCalls.length >= 5 && syncCalls.length === uploadCalls.length, `Every uploadExpensePhotoAsync (${uploadCalls.length}) must chain syncPersistentPhotoUri (${syncCalls.length})`);
+  assert.ok(idx263.includes('activeCameraCategories.some((c) => c.id === inFrameCategory)'), 'Camera must reset inFrameCategory when switching EXPENSE <-> INCOME');
+
+  console.log('✅ Test 263 Passed: Chốt Pipeline Tab Camera <-> Stats / Quán Quen / Home / Storage QĐ 336 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 263 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (263/263)!');

@@ -342,6 +342,7 @@ export function formatCategoryName(rawCat?: string, customCats?: CategoryItem[])
     qua_nhan: 'Được cho / Quà',
     thu_khac: 'Thu nhập khác',
     cuu_vi: 'Cứu ví',
+    ky_niem: 'Kỷ niệm',
     chi_tieu: 'Chi tiêu',
     thu_nhap: 'Thu nhập',
   };

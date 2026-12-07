@@ -202,7 +202,7 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
     }
   };
 
-  const stampPaperFill = isDark ? (tokens.surface || '#2A211B') : '#FFFBF1';
+  const stampPaperFill = isDark ? (tokens.surface || '#2A211B') : (tokens.surface || '#FFFBF1');
   const stampEdgeStroke = isDark ? 'rgba(244, 185, 59, 0.34)' : 'rgba(130, 102, 74, 0.38)';
   const postmarkColor = isDark ? 'rgba(244, 185, 59, 0.36)' : 'rgba(122, 86, 62, 0.32)';
   const stampPath = buildStampPerforationPath(cardSize.width, cardSize.height);

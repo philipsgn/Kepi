@@ -210,7 +210,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
           filteredItems = filteredItems.filter((it) => (it as any).is_skipped || it.category === 'Cứu ví');
         } else if (selectedFilter === 'UNPRICED') {
           filteredItems = filteredItems.filter(
-            (it) => (it as any).is_unpriced || (it.type === 'EXPENSE' && (it.amount === 0 || isNaN(it.amount)))
+            (it) => it.category !== 'ky_niem' && ((it as any).is_unpriced || (it.type === 'EXPENSE' && (it.amount === 0 || isNaN(it.amount))))
           );
         } else if (selectedFilter === 'an_uong') {
           // Gộp: Ăn uống

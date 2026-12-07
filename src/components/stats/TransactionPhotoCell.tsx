@@ -39,9 +39,10 @@ export const TransactionPhotoCell: React.FC<TransactionPhotoCellProps> = ({
   onUnpricedPress,
 }) => {
   const { tokens, isDark } = useTheme();
+  const isMemoryOnly = item.category === 'ky_niem';
   const isSkipped = (item as any).is_skipped || item.category === 'Cứu ví';
   const isUnpriced =
-    (item as any).is_unpriced || (item.type === 'EXPENSE' && (item.amount === 0 || isNaN(item.amount)));
+    !isMemoryOnly && ((item as any).is_unpriced || (item.type === 'EXPENSE' && (item.amount === 0 || isNaN(item.amount))));
   const isIncome = item.type === 'INCOME';
   const hasPhoto = Boolean(item.photo_url || item.thumbnail_url);
   const extraPhotos = (item as any).additional_photos_count || 0;
@@ -63,6 +64,9 @@ export const TransactionPhotoCell: React.FC<TransactionPhotoCellProps> = ({
   };
 
   const getPriceLabel = () => {
+    if (isMemoryOnly) {
+      return 'Kỷ niệm';
+    }
     if (isUnpriced) {
       return Strings.stats.unpricedLabel;
     }

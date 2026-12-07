@@ -390,10 +390,27 @@ export default function MainAppScreen() {
   const activeCameraCategories = inFrameType === 'INCOME' ? getIncomeCategories() : getExpenseCategories();
 
   useEffect(() => {
-    if (!inFrameCategory && activeCameraCategories.length > 0) {
-      setInFrameCategory(activeCameraCategories[0].id);
+    if (activeCameraCategories.length > 0) {
+      const valid = activeCameraCategories.some((c) => c.id === inFrameCategory);
+      if (!inFrameCategory || !valid) {
+        setInFrameCategory(activeCameraCategories[0].id);
+      }
     }
   }, [inFrameCategory, activeCameraCategories]);
+
+  /** Ghi đè URI ảnh vĩnh viễn sau khi nén/lưu vào documentDirectory để không bị cleanOldPhotoCache xóa */
+  const syncPersistentPhotoUri = (
+    txId: string,
+    originalUri: string | null | undefined,
+    res: { photoUrl?: string | null; thumbnailUrl?: string | null } | null | undefined
+  ) => {
+    if (res?.photoUrl && res.photoUrl !== originalUri) {
+      useTransactionStore.getState().updateTransaction(txId, {
+        photo_url: res.photoUrl,
+        thumbnail_url: res.thumbnailUrl || res.photoUrl,
+      });
+    }
+  };
 
   const handleStepInFrameAmount = (delta: number) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -962,7 +979,9 @@ export default function MainAppScreen() {
         transactionId: tx.id,
         fullPhotoUri: photoUriToSave,
         thumbnailUri: thumbUriToSave || undefined,
-      }).catch(() => {});
+      })
+        .then((res) => syncPersistentPhotoUri(tx.id, photoUriToSave, res))
+        .catch(() => {});
       bankNotificationService.attachPhotoToLatestTransaction(photoUriToSave).catch(() => {});
     }
 
@@ -1280,13 +1299,36 @@ export default function MainAppScreen() {
         lng: syncCoords ? syncCoords.lng : null,
       });
 
+      getQuickPinCoordsIfOptedIn()
+        .then((coords) => {
+          if (coords) {
+            useTransactionStore.getState().updateTransaction(tx.id, {
+              lat: coords.lat,
+              lng: coords.lng,
+            });
+            reverseGeocodePlaceAsync(coords.lat, coords.lng)
+              .then((geo) => {
+                if (geo) {
+                  useTransactionStore.getState().updateTransaction(tx.id, {
+                    location_name: geo.shortPlaceName,
+                    district: geo.district,
+                  });
+                }
+              })
+              .catch(() => {});
+          }
+        })
+        .catch(() => {});
+
       if (savePhotoUri) {
         uploadExpensePhotoAsync({
           userId,
           transactionId: tx.id,
           fullPhotoUri: savePhotoUri,
           thumbnailUri: saveThumbUri || undefined,
-        }).catch(() => {});
+        })
+          .then((res) => syncPersistentPhotoUri(tx.id, savePhotoUri, res))
+          .catch(() => {});
       }
 
       setLastSavedOrDeletedTx({ action: 'ADD', tx });
@@ -1388,7 +1430,9 @@ export default function MainAppScreen() {
         userId,
         transactionId: tx.id,
         fullPhotoUri: savePhotoUri,
-        thumbnailUri: saveThumbUri || undefined }).catch(() => {});
+        thumbnailUri: saveThumbUri || undefined })
+        .then((res) => syncPersistentPhotoUri(tx.id, savePhotoUri, res))
+        .catch(() => {});
 
       // Nếu có sự kiện thông báo ngân hàng vừa đến, tự động gắn ảnh vào giao dịch ngân hàng đó
       bankNotificationService.attachPhotoToLatestTransaction(savePhotoUri).catch(() => {});
@@ -1530,7 +1574,9 @@ export default function MainAppScreen() {
         userId,
         transactionId: tx.id,
         fullPhotoUri: capturedPhotoUri,
-        thumbnailUri: capturedThumbUri || undefined }).catch(() => {});
+        thumbnailUri: capturedThumbUri || undefined })
+        .then((res) => syncPersistentPhotoUri(tx.id, capturedPhotoUri, res))
+        .catch(() => {});
     }
 
     if (data.type === 'INCOME') {
@@ -1622,7 +1668,9 @@ export default function MainAppScreen() {
         userId,
         transactionId: tx.id,
         fullPhotoUri: capturedPhotoUri,
-        thumbnailUri: capturedThumbUri || undefined }).catch(() => {});
+        thumbnailUri: capturedThumbUri || undefined })
+        .then((res) => syncPersistentPhotoUri(tx.id, capturedPhotoUri, res))
+        .catch(() => {});
     }
 
     setShowActualPrice(false);

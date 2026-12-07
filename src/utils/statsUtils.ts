@@ -125,8 +125,12 @@ export const groupTransactionsByMonth = (
         return;
       }
 
-      // 1. Kiểm tra khoản chưa có giá
-      const isUnpriced = (item as any).is_unpriced || (item.type === 'EXPENSE' && (item.amount === 0 || isNaN(item.amount)));
+      // 1. Kiểm tra khoản chưa có giá (loại trừ ảnh kỷ niệm thuần túy 'ky_niem')
+      const isMemoryOnly = item.category === 'ky_niem';
+      const isUnpriced = !isMemoryOnly && ((item as any).is_unpriced || (item.type === 'EXPENSE' && (item.amount === 0 || isNaN(item.amount))));
+      if (isMemoryOnly) {
+        return; // Ảnh kỷ niệm không cộng vào tổng chi hay unpriced
+      }
       if (isUnpriced) {
         unpricedCount += 1;
         return; // Không cộng vào tổng chi
@@ -190,9 +194,10 @@ export const calculateCategoryBreakdown = (transactions: Transaction[]): Categor
     // Bỏ qua PENDING hoặc CANCELLED
     if (tx.status === 'PENDING' || tx.status === 'CANCELLED') return;
 
-    const isUnpriced = (tx as any).is_unpriced || (tx.type === 'EXPENSE' && (tx.amount === 0 || isNaN(tx.amount)));
+    const isMemoryOnly = tx.category === 'ky_niem';
+    const isUnpriced = !isMemoryOnly && ((tx as any).is_unpriced || (tx.type === 'EXPENSE' && (tx.amount === 0 || isNaN(tx.amount))));
     const isSkipped = (tx as any).is_skipped || tx.category === 'Cứu ví';
-    if (tx.type === 'EXPENSE' && !isUnpriced && !isSkipped) {
+    if (tx.type === 'EXPENSE' && !isMemoryOnly && !isUnpriced && !isSkipped) {
       const cat = formatCategoryName(tx.category || 'chi_tieu_khac');
       const amt = Math.abs(tx.amount);
       if (!catMap[cat]) {
@@ -237,9 +242,10 @@ export const calculateDailySpend = (
     // Bỏ qua PENDING hoặc CANCELLED
     if (tx.status === 'PENDING' || tx.status === 'CANCELLED') return;
 
-    const isUnpriced = (tx as any).is_unpriced || (tx.type === 'EXPENSE' && (tx.amount === 0 || isNaN(tx.amount)));
+    const isMemoryOnly = tx.category === 'ky_niem';
+    const isUnpriced = !isMemoryOnly && ((tx as any).is_unpriced || (tx.type === 'EXPENSE' && (tx.amount === 0 || isNaN(tx.amount))));
     const isSkipped = (tx as any).is_skipped || tx.category === 'Cứu ví';
-    if (tx.type === 'EXPENSE' && !isUnpriced && !isSkipped) {
+    if (tx.type === 'EXPENSE' && !isMemoryOnly && !isUnpriced && !isSkipped) {
       const day = getVNDayOfMonth(tx.occurred_at || tx.created_at);
       if (dailyMap[day] !== undefined) {
         dailyMap[day] += Math.abs(tx.amount);

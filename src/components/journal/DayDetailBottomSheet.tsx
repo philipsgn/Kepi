@@ -139,10 +139,11 @@ export const DayDetailBottomSheet: React.FC<DayDetailBottomSheetProps> = ({
                   >
                     {transactions.map((tx, idx) => {
                       const isIncome = tx.type === 'INCOME';
+                      const isMemoryOnly = tx.category === 'ky_niem' || (tx.type === 'EXPENSE' && tx.amount <= 0);
                       const photo = tx.photo_url || tx.thumbnail_url;
                       const displayAmount = maskMoney(formatVND(tx.amount), isPrivacyHidden);
                       const catConfig = getCategoryConfig(tx.category);
-                      const CatIcon = catConfig.Icon;
+                      const CatIcon = isMemoryOnly ? Camera : catConfig.Icon;
                       const timeStr = formatTxTime(tx.created_at);
 
                       return (
@@ -201,11 +202,15 @@ export const DayDetailBottomSheet: React.FC<DayDetailBottomSheetProps> = ({
                               style={[
                                 styles.typeBadgeOverlay,
                                 {
-                                  backgroundColor: isIncome ? 'rgba(126, 159, 128, 0.85)' : 'rgba(200, 109, 81, 0.85)' },
+                                  backgroundColor: isMemoryOnly
+                                    ? 'rgba(107, 91, 77, 0.85)'
+                                    : isIncome
+                                    ? 'rgba(126, 159, 128, 0.85)'
+                                    : 'rgba(200, 109, 81, 0.85)' },
                               ]}
                             >
                               <Text style={styles.typeBadgeText}>
-                                {isIncome ? 'Thu nhập' : 'Chi tiêu'}
+                                {isMemoryOnly ? 'Kỷ niệm' : isIncome ? 'Thu nhập' : 'Chi tiêu'}
                               </Text>
                             </View>
                           </View>
@@ -213,17 +218,19 @@ export const DayDetailBottomSheet: React.FC<DayDetailBottomSheetProps> = ({
                           {/* THÔNG TIN CHI TIẾT TRÊN THẺ (SỐ TIỀN, MỤC, NOTE) */}
                           <View style={styles.cardInfoBody}>
                             {/* DÒNG SỐ TIỀN TO BẢN */}
-                            <View style={styles.amountRow}>
-                              <Text
-                                style={[
-                                  styles.amountValue,
-                                  {
-                                    color: isIncome ? tokens.success : tokens.text },
-                                ]}
-                              >
-                                {isIncome ? '+' : '-'}{displayAmount}
-                              </Text>
-                            </View>
+                            {!isMemoryOnly && (
+                              <View style={styles.amountRow}>
+                                <Text
+                                  style={[
+                                    styles.amountValue,
+                                    {
+                                      color: isIncome ? tokens.success : tokens.text },
+                                  ]}
+                                >
+                                  {isIncome ? '+' : '-'}{displayAmount}
+                                </Text>
+                              </View>
+                            )}
 
                             {/* DÒNG DANH MỤC & TAG */}
                             <View style={styles.metaRow}>
@@ -237,7 +244,7 @@ export const DayDetailBottomSheet: React.FC<DayDetailBottomSheetProps> = ({
                               >
                                 <CatIcon size={13} color={tokens.primary} strokeWidth={2.2} />
                                 <Text style={[styles.catPillText, { color: tokens.text }]}>
-                                  {catConfig.shortLabel || catConfig.label}
+                                  {isMemoryOnly ? 'Kỷ niệm' : (catConfig.shortLabel || catConfig.label)}
                                 </Text>
                               </View>
                             </View>
