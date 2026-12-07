@@ -2,9 +2,9 @@
 
 > **Mã màn hình:** `CAMERA` (Tab 3, Index 2 — Trang trung tâm và mở đầu mặc định của app)  
 > **Tên màn hình:** Camera Photobooth & Dòng Khoảnh Khắc Locket (Ghi Chi Tiêu Nhanh & Thư Viện Khoảnh Khắc)  
-> **Trạng thái:** Đã Phê Duyệt & Nâng Cấp Gradient Hài Hòa & Kính Mờ Thích Ứng (Stage B2)  
-> **Phiên bản:** 2.1  
-> **Lần cập nhật cuối:** 2026-10-03  
+> **Trạng thái:** Đã Chốt Production v26.0 (Quyết định 330–336) — Xem đặc tả chi tiết mới nhất tại [docs/screens/heocon/09-CAMERA.md](file:///c:/Users/Asus/Documents/AI/KEPI/Kepi/docs/screens/heocon/09-CAMERA.md)  
+> **Phiên bản:** 26.0  
+> **Lần cập nhật cuối:** 2026-12-07  
 
 ---
 
