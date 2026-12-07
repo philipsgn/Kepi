@@ -13667,4 +13667,31 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 259 Passed: Chế Độ Kỷ Niệm Locket (Chi & Thu -> MEMORY Màu Kem Mặc Định) & Ẩn 0đ QĐ 331+332 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 259 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (259/259)!');
+// ---------------------------------------------------------------------------
+// Test 260: QĐ 333 — Nút Sau Khi Chụp Không Viền Nền Trơn & Lưu Thẳng Về Local Photos
+// ---------------------------------------------------------------------------
+{
+  const dec260 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const pkg260 = fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8');
+  const appJson260 = fs.readFileSync(path.join(__dirname, 'app.json'), 'utf8');
+  const idx260 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+
+  assert.ok(dec260.includes('Quyết định 333'), 'docs/DECISIONS.md must record Quyết định 333');
+  assert.ok(pkg260.includes('expo-media-library'), 'package.json must include expo-media-library');
+  assert.ok(appJson260.includes('NSPhotoLibraryAddUsageDescription'), 'app.json must declare NSPhotoLibraryAddUsageDescription');
+  assert.ok(idx260.includes('MediaLibrary.saveToLibraryAsync(capturedPhotoUri)'), 'handleSaveCapturedPhotoToDevice must save directly to Local Photos via MediaLibrary');
+
+  const reviewStart = idx260.indexOf('camReviewTwoButtonsRow');
+  const reviewEnd = idx260.indexOf('</View>', reviewStart + 200);
+  const reviewSlice = idx260.slice(reviewStart, reviewEnd);
+  assert.ok(!reviewSlice.includes('getTactileGlass3DStyle'), 'Post-capture review buttons must have no 3D border/glass wrapper');
+  assert.ok(
+    idx260.includes("camReviewBtnRetakeRound: {\n    width: 56,\n    height: 56,\n    backgroundColor: 'transparent',\n    borderWidth: 0") ||
+      idx260.includes("camReviewBtnRetakeRound: {\r\n    width: 56,\r\n    height: 56,\r\n    backgroundColor: 'transparent',\r\n    borderWidth: 0"),
+    'camReviewBtnRetakeRound must be flat transparent with borderWidth 0'
+  );
+
+  console.log('✅ Test 260 Passed: Nút Sau Khi Chụp Không Viền Nền Trơn & Lưu Local Photos QĐ 333 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 260 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (260/260)!');

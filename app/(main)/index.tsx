@@ -24,6 +24,7 @@ import { CameraView } from 'expo-camera';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
+import * as MediaLibrary from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
 import { Image as ExpoImage } from 'expo-image';
 import {
@@ -410,14 +411,32 @@ export default function MainAppScreen() {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        setUndoToastMessage('Đã lưu ảnh vào Thư viện!');
+        setUndoToastVisible(true);
+        return;
+      }
+
+      const perm = await MediaLibrary.requestPermissionsAsync();
+      if (perm.granted) {
+        await MediaLibrary.saveToLibraryAsync(capturedPhotoUri);
+        setUndoToastMessage('Đã lưu ảnh vào Thư viện!');
+        setUndoToastVisible(true);
       } else if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(capturedPhotoUri, {
           mimeType: 'image/jpeg',
-          dialogTitle: 'Lưu ảnh chi tiêu',
+          dialogTitle: 'Lưu ảnh vào Thư viện',
         });
       }
     } catch (err) {
       console.warn('[Save Photo Error]', err);
+      try {
+        if (await Sharing.isAvailableAsync()) {
+          await Sharing.shareAsync(capturedPhotoUri, {
+            mimeType: 'image/jpeg',
+            dialogTitle: 'Lưu ảnh vào Thư viện',
+          });
+        }
+      } catch {}
     }
   };
 
@@ -2206,33 +2225,36 @@ export default function MainAppScreen() {
                       </TouchableOpacity>
                     </View>
                   ) : (
-                    /* SAU KHI CHỤP: [ ↺ ] CHỤP LẠI, [ ✓ ] LƯU VÍ & [ ↓ ] LƯU ẢNH VỀ MÁY (QĐ 316) */
+                    /* SAU KHI CHỤP: [ ↺ ] CHỤP LẠI, [ ✓ ] LƯU VÍ & [ ↓ ] LƯU LOCAL PHOTOS — KHÔNG VIỀN NỀN TRƠN (QĐ 333) */
                     <View style={styles.camReviewTwoButtonsRow}>
                       <TouchableOpacity
-                        style={[styles.camReviewBtnRetakeRound, getTactileGlass3DStyle(tokens, 'key', 2.5)]}
+                        style={styles.camReviewBtnRetakeRound}
                         onPress={handleRetakeCamera}
-                        activeOpacity={0.85}
+                        activeOpacity={0.7}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                         accessibilityLabel="Chụp lại"
                       >
-                        <RotateCcw size={23} color={tokens.textSub} strokeWidth={1.9} />
+                        <RotateCcw size={24} color={tokens.textSub} strokeWidth={1.9} />
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        style={[styles.camReviewBtnSaveRound, getTactileGlass3DStyle(tokens, 'primary', 3)]}
+                        style={styles.camReviewBtnSaveRound}
                         onPress={() => handleSaveInFramePhoto()}
-                        activeOpacity={0.85}
+                        activeOpacity={0.7}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                         accessibilityLabel="Lưu vào ví"
                       >
-                        <Check size={30} color={tokens.textOnPrimary} strokeWidth={3} />
+                        <Check size={34} color={tokens.primary} strokeWidth={3} />
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        style={[styles.camReviewBtnRetakeRound, getTactileGlass3DStyle(tokens, 'key', 2.5)]}
+                        style={styles.camReviewBtnRetakeRound}
                         onPress={handleSaveCapturedPhotoToDevice}
-                        activeOpacity={0.85}
-                        accessibilityLabel="Lưu ảnh về máy"
+                        activeOpacity={0.7}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                        accessibilityLabel="Lưu ảnh về Thư viện"
                       >
-                        <Download size={22} color={tokens.textSub} strokeWidth={1.9} />
+                        <Download size={23} color={tokens.textSub} strokeWidth={1.9} />
                       </TouchableOpacity>
                     </View>
                   )}
@@ -3110,15 +3132,21 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: 4 },
   camReviewBtnRetakeRound: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 56,
+    height: 56,
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    shadowOpacity: 0,
+    elevation: 0,
     alignItems: 'center',
     justifyContent: 'center' },
   camReviewBtnSaveRound: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+    width: 68,
+    height: 68,
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    shadowOpacity: 0,
+    elevation: 0,
     alignItems: 'center',
     justifyContent: 'center' },
   camCatChipSelected: {

@@ -2550,3 +2550,10 @@
 ### Quyết định 332: Cả "Chi" & "Thu" Đều Toggle Về Chế Độ Kỷ Niệm (`MEMORY`) Với Màu Kem Mặc Định
 - Cả nút `Chi` và nút `Thu` đều hỗ trợ bấm lại lần thứ 2 khi đang active để tắt về `MEMORY` (`prev === 'EXPENSE' ? 'MEMORY' : 'EXPENSE'`, `prev === 'INCOME' ? 'MEMORY' : 'INCOME'`).
 - Khi ở `MEMORY`, cả hai nút trả về **màu kem mặc định bình thường** (`getTactileGlass3DStyle(tokens, 'surface', 3)` + chữ `tokens.text || '#2B2118'`), không dùng màu trong suốt mờ nhạt (`opacity: 0.45`).
+
+### Quyết định 333: Các Nút Sau Khi Chụp Ảnh Không Viền Nền Trơn & Lưu Thẳng Về Local Photos
+- **Nút sau khi chụp (`camReviewTwoButtonsRow`):** Cả 3 nút `[ ↺ ]` Chụp lại, `[ ✓ ]` Lưu vào ví và `[ ↓ ]` Lưu về máy đều bỏ hoàn toàn `getTactileGlass3DStyle`, viền bo ngoài và bóng (`backgroundColor: 'transparent'`, `borderWidth: 0`, `shadowOpacity: 0`, `elevation: 0`) — đồng bộ tối giản với hàng nút trước khi chụp.
+- **Lưu ảnh về Local Photos (`handleSaveCapturedPhotoToDevice`):**
+  - Cài `expo-media-library` và khai báo `NSPhotoLibraryAddUsageDescription` trong `app.json`.
+  - Trên iOS/Android: xin quyền và gọi `MediaLibrary.saveToLibraryAsync(capturedPhotoUri)` để lưu thẳng vào Thư viện ảnh máy (Local Photos) + hiện toast `'Đã lưu ảnh vào Thư viện!'` (fallback `Sharing.shareAsync` nếu thiếu quyền).
+  - Trên Web PWA: tải trực tiếp ảnh về máy qua `<a download>` + hiện toast `'Đã lưu ảnh vào Thư viện!'`.
