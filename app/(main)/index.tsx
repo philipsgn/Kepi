@@ -294,7 +294,7 @@ export default function MainAppScreen() {
   const [inFrameAmount, setInFrameAmount] = useState<number>(0);
   const inFrameAmountRef = useRef<number>(0);
   inFrameAmountRef.current = inFrameAmount;
-  const [inFrameType, setInFrameType] = useState<'EXPENSE' | 'INCOME'>('EXPENSE');
+  const [inFrameType, setInFrameType] = useState<'EXPENSE' | 'INCOME' | 'MEMORY'>('EXPENSE');
   const [inFrameCategory, setInFrameCategory] = useState<string>('');
   const [showInFrameCategoryPicker, setShowInFrameCategoryPicker] = useState<boolean>(false);
   const [inFrameDescription, setInFrameDescription] = useState<string>('');
@@ -901,7 +901,7 @@ export default function MainAppScreen() {
     const tx = await addTransaction({
       userId,
       amount: finalAmount,
-      type: inFrameType,
+      type: inFrameType === 'INCOME' ? 'INCOME' : 'EXPENSE',
       category: effectiveCategory,
       description: finalDesc || null,
       desc_position: finalDescPos,
@@ -1231,6 +1231,59 @@ export default function MainAppScreen() {
   };
 
   const handleSaveInFramePhoto = async (overrideAmount?: number) => {
+    if (inFrameType === 'MEMORY') {
+      // Chế độ chụp kỷ niệm Locket thuần túy: lưu ảnh ngay với amount = 0, category = 'ky_niem' (QĐ 331)
+      setPendingSaveAfterKeyboard(false);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      const userId = user?.id || 'demo-user';
+      let finalDesc = inFrameDescription.trim();
+      const finalDescPos = finalDesc ? {
+        x: Math.round(Math.max(10, Math.min(90, 50 + (descPanOffset.current.x / VIEWFINDER_SIZE) * 100))),
+        y: Math.round(Math.max(10, Math.min(90, 72 + (descPanOffset.current.y / VIEWFINDER_SIZE) * 100))),
+      } : null;
+      const savePhotoUri = optimizedPhotoRef.current || capturedPhotoUri;
+      const saveThumbUri = optimizedThumbRef.current || capturedThumbUri || savePhotoUri;
+      const syncCoords = getCachedLocationSync();
+
+      const tx = await addTransaction({
+        userId,
+        amount: 0,
+        type: 'EXPENSE',
+        category: 'ky_niem',
+        description: finalDesc || null,
+        desc_position: finalDescPos,
+        photo_url: savePhotoUri,
+        thumbnail_url: saveThumbUri,
+        payment_method: inFramePaymentMethod,
+        source: 'PHOTO',
+        status: 'CONFIRMED',
+        lat: syncCoords ? syncCoords.lat : null,
+        lng: syncCoords ? syncCoords.lng : null,
+      });
+
+      if (savePhotoUri) {
+        uploadExpensePhotoAsync({
+          userId,
+          transactionId: tx.id,
+          fullPhotoUri: savePhotoUri,
+          thumbnailUri: saveThumbUri || undefined,
+        }).catch(() => {});
+      }
+
+      setLastSavedOrDeletedTx({ action: 'ADD', tx });
+      setUndoToastMessage('Đã lưu ảnh kỷ niệm Locket!');
+      setUndoToastVisible(true);
+      setIsPhotoSavedSuccess(true);
+      optimizedPhotoRef.current = null;
+      optimizedThumbRef.current = null;
+      setCapturedPhotoUri(null);
+      setCapturedThumbUri(null);
+      setInFrameAmount(0);
+      setInFrameDescription('');
+      resetDescPan();
+      return;
+    }
+
     // 1. Nếu chưa có danh mục, mặc định fallback "Ăn uống"
     let effectiveCategory = inFrameCategory;
     if (!effectiveCategory) {
@@ -1275,7 +1328,7 @@ export default function MainAppScreen() {
     const tx = await addTransaction({
       userId,
       amount: finalAmount,
-      type: inFrameType,
+      type: inFrameType === 'INCOME' ? 'INCOME' : 'EXPENSE',
       category: effectiveCategory,
       description: finalDesc || null,
       desc_position: finalDescPos,
@@ -1727,7 +1780,7 @@ export default function MainAppScreen() {
                 Platform.OS === 'web' ? ({ scrollSnapAlign: 'start', scrollSnapStop: 'always' } as any) : null,
               ]}
             >
-              {/* TOP HEADER CONTROLS: 2 NÚT [ CHI ] VÀ [ THU ] TACTILE 3D GLASS */}
+              {/* TOP HEADER CONTROLS: 2 NÚT [ CHI ] (BẤM LẠI ĐỂ TỐI ĐÈN -> CHẾ ĐỘ KỶ NIỆM LOCKET) VÀ [ THU ] */}
               <View style={styles.camCeilingSegWrap}>
                 <TouchableOpacity
                   style={[
@@ -1737,18 +1790,30 @@ export default function MainAppScreen() {
                       backgroundColor: tokens.danger || '#E0452B',
                       borderBottomColor: 'rgba(160, 35, 20, 0.38)',
                     },
+                    inFrameType === 'MEMORY' && {
+                      backgroundColor: 'rgba(43, 33, 24, 0.14)',
+                      borderBottomColor: 'rgba(43, 33, 24, 0.12)',
+                      opacity: 0.45,
+                    },
                   ]}
                   onPress={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                    setInFrameType('EXPENSE');
+                    setInFrameType((prev) => (prev === 'EXPENSE' ? 'MEMORY' : 'EXPENSE'));
                   }}
                   activeOpacity={0.85}
-                  accessibilityLabel="Chọn Chi tiêu"
+                  accessibilityLabel={inFrameType === 'MEMORY' ? 'Bật lại Chi tiêu' : 'Chọn Chi tiêu hoặc bấm lại để chụp kỷ niệm'}
                 >
                   <Text
                     style={[
                       styles.camCeilingSegText,
-                      { color: inFrameType === 'EXPENSE' ? '#FFFBF1' : (tokens.text || '#2B2118') },
+                      {
+                        color:
+                          inFrameType === 'EXPENSE'
+                            ? '#FFFBF1'
+                            : inFrameType === 'MEMORY'
+                            ? (tokens.textMuted || '#8C7A68')
+                            : (tokens.text || '#2B2118'),
+                      },
                     ]}
                   >
                     Chi
@@ -2038,7 +2103,7 @@ export default function MainAppScreen() {
 
               {/* CỤM ĐIỀU KHIỂN CHI TIÊU & NÚT HÀNH ĐỘNG DƯỚI KHUNG ẢNH */}
               <View style={[styles.camBelowCluster, styles.camControlsSection]}>
-                {capturedPhotoUri ? (
+                {capturedPhotoUri && inFrameType !== 'MEMORY' ? (
                   <>
                     {/* HÀNG 1: VÙNG CHẠM TRÁI (GIẢM) / SỐ TIỀN GIỮA (MỞ BÀN PHÍM) / VÙNG CHẠM PHẢI (TĂNG) — QĐ 318 */}
                     <View style={styles.camBelowAmountRow}>
@@ -2121,7 +2186,7 @@ export default function MainAppScreen() {
                 ) : null}
 
                 {/* HÀNG 3: VÙNG ACTION BAR - SHUTTER HOẶC 2 NÚT [ ↺ ] & [ ✓ ] */}
-                <View style={[styles.camShutterWrapper, !capturedPhotoUri && { marginTop: 18 }]}>
+                <View style={[styles.camShutterWrapper, (!capturedPhotoUri || inFrameType === 'MEMORY') && { marginTop: 18 }]}>
                   {!capturedPhotoUri ? (
                     /* TRƯỚC KHI CHỤP: SHUTTER 84x84 + NÚT UPLOAD & LẬT CAM */
                     <View style={styles.camShutterRow}>
@@ -2442,7 +2507,7 @@ export default function MainAppScreen() {
               }}
               category={inFrameCategory}
               onChangeCategory={setInFrameCategory}
-              type={inFrameType}
+              type={inFrameType === 'INCOME' ? 'INCOME' : 'EXPENSE'}
               onSubmit={() => {
                 const latestAmount = inFrameAmountRef.current;
                 if (pendingSaveAfterKeyboard) {

@@ -13636,12 +13636,29 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(clusterStart !== -1 && shutterStart > clusterStart, 'Camera controls block must exist');
   const block258 = idx258.slice(clusterStart, shutterStart);
   assert.ok(
-    block258.includes('{capturedPhotoUri ? (') &&
+    block258.includes("{capturedPhotoUri && inFrameType !== 'MEMORY' ? (") &&
       block258.includes('camBelowAmountRow') &&
       block258.includes('camTagsScrollView'),
-    'Amount row and category tags must only render after capturedPhotoUri is present'
+    'Amount row and category tags must only render after capturedPhotoUri is present and not in MEMORY mode'
   );
   console.log('✅ Test 258 Passed: Tab Camera Tối Giản (Progressive Disclosure QĐ 330) verified cleanly!');
 }
 
-console.log('\n🎉 ALL 258 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (258/258)!');
+// ---------------------------------------------------------------------------
+// Test 259: QĐ 331 — Chế Độ Chụp Kỷ Niệm Locket Thuần Túy (MEMORY) Khi Bấm Tắt Chữ "Chi"
+// ---------------------------------------------------------------------------
+{
+  const dec259 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const idx259 = fs.readFileSync(path.join(__dirname, 'app', '(main)', 'index.tsx'), 'utf8');
+  const card259 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'camera', 'LocketMomentCard.tsx'), 'utf8');
+
+  assert.ok(dec259.includes('Quyết định 331'), 'docs/DECISIONS.md must record Quyết định 331');
+  assert.ok(idx259.includes("useState<'EXPENSE' | 'INCOME' | 'MEMORY'>('EXPENSE')"), 'Default mode must be EXPENSE with MEMORY toggle support');
+  assert.ok(idx259.includes("prev === 'EXPENSE' ? 'MEMORY' : 'EXPENSE'") && idx259.includes('opacity: 0.45'), 'Tapping Chi again must toggle dimmed MEMORY mode');
+  assert.ok(idx259.includes("if (inFrameType === 'MEMORY')") && idx259.includes("category: 'ky_niem'") && idx259.includes('amount: 0'), 'MEMORY mode must save photo with amount 0 and category ky_niem');
+  assert.ok(card259.includes('isMemoryOnly') && card259.includes('{!isMemoryOnly && ('), 'LocketMomentCard must hide 0đ label for memory-only photos');
+
+  console.log('✅ Test 259 Passed: Chế Độ Kỷ Niệm Locket (MEMORY) & Ẩn 0đ Trên Polaroid QĐ 331 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 259 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (259/259)!');

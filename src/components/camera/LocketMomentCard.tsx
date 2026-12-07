@@ -49,6 +49,7 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
   const hasPhoto = Boolean(item.photo_url || item.thumbnail_url);
   const photoSourceUri = item.photo_url || item.thumbnail_url;
   const isIncome = item.type === 'INCOME';
+  const isMemoryOnly = item.amount <= 0 || item.category === 'ky_niem';
   const isSkipped = (item as any).is_skipped || item.category === 'Cứu ví';
 
   const handlePressIn = () => {
@@ -194,7 +195,7 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
           <View style={[styles.memoryOverlay, { backgroundColor: tokens.glassSurfaceStrong }]}>
             <GlassBlurFill intensity={30} />
             <Text style={[styles.memoryCategoryTitle, { color: tokens.text }]}>
-              {formatCategoryName(item.category)}
+              {isMemoryOnly ? 'Kỷ niệm' : formatCategoryName(item.category)}
             </Text>
             {Boolean(item.place_name || item.location_name) && (
               <View style={styles.memoryPlaceRow}>
@@ -234,24 +235,26 @@ export const LocketMomentCard: React.FC<LocketMomentCardProps> = ({
         )}
       </View>
 
-      {/* 3. LỀ ĐÁY GỌN SẠCH (CHỈ ICON + SỐ TIỀN MÀU & THỜI GIAN s/m/h - QĐ 319) */}
+      {/* 3. LỀ ĐÁY GỌN SẠCH (CHỈ ICON + SỐ TIỀN MÀU & THỜI GIAN s/m/h; ẨN 0đ NẾU LÀ ẢNH KỶ NIỆM - QĐ 331) */}
       <View style={styles.polaroidBottomBar}>
         <View style={styles.priceStamp}>
           {renderCategoryMonochromeIcon({
             categoryId: item.category,
             isIncome,
             size: 14,
-            color: isIncome ? tokens.success : tokens.danger,
+            color: isMemoryOnly ? tokens.textMuted : (isIncome ? tokens.success : tokens.danger),
             strokeWidth: 1.85,
           })}
-          <Text
-            style={[
-              styles.priceStampText,
-              { color: isIncome ? tokens.success : tokens.danger },
-            ]}
-          >
-            {maskMoney(formatVND(item.amount), isMasked)}
-          </Text>
+          {!isMemoryOnly && (
+            <Text
+              style={[
+                styles.priceStampText,
+                { color: isIncome ? tokens.success : tokens.danger },
+              ]}
+            >
+              {maskMoney(formatVND(item.amount), isMasked)}
+            </Text>
+          )}
         </View>
 
         <Text style={[styles.stampDateText, { color: tokens.textMuted }]}>

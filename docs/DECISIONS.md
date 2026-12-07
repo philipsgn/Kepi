@@ -2536,3 +2536,13 @@
 ### Quyết định 330: Tab Camera Tối Giản (Progressive Disclosure — Chỉ Hiện Nhập Tiền & Tag Danh Mục Sau Khi Chụp Ảnh)
 - **Trước khi chụp (`!capturedPhotoUri`):** Ẩn hoàn toàn hàng nhập tiền (`camBelowAmountRow`) và dải tag danh mục (`camTagsScrollView`), chỉ giữ khung ngắm camera cùng 3 nút hành động tối giản (`ImagePlus`, `ShutterButton`, `RotateCcw`) để giao diện chụp ảnh Locket gọn sạch tối đa.
 - **Sau khi chụp / chọn ảnh (`!!capturedPhotoUri`):** Mới hiển thị hàng nhập tiền (`0 đ`, vùng chạm tăng/giảm hai bên, chạm số mở bàn phím) và dải tag danh mục trượt ngang phía trên 3 nút `[ ↺ ]`, `[ ✓ ]`, `[ ↓ ]`.
+
+### Quyết định 331: Chế Độ Chụp Kỷ Niệm Locket Thuần Túy (`MEMORY`) Khi Bấm Tắt Chữ "Chi"
+- **Cơ chế chuyển 3 trạng thái trên 2 nút `Chi` / `Thu`:**
+  - Mặc định `inFrameType === 'EXPENSE'` (nút `Chi` sáng đỏ).
+  - Bấm vào chữ `Chi` thêm lần nữa khi đang ở `EXPENSE` → chuyển sang `MEMORY` (nút `Chi` **tối đèn** dịu xuống `opacity: 0.45`, màu chữ chìm). Bấm lại `Chi` → bật sáng `EXPENSE`; bấm `Thu` → chuyển `INCOME`.
+- **Luồng chụp & lưu ở chế độ `MEMORY`:**
+  - Dù trước hay sau khi chụp ảnh, **không hiển thị** hàng nhập tiền (`camBelowAmountRow`) và dải tag danh mục (`camTagsScrollView`).
+  - Bấm `[ ✓ ]` lưu thẳng ảnh kỷ niệm với `amount: 0`, `type: 'EXPENSE'`, `category: 'ky_niem'` (không ảnh hưởng số dư/ngân sách, không bật bàn phím).
+- **Hiển thị trên `LocketMomentCard`:**
+  - Với khoảnh khắc `amount <= 0 || category === 'ky_niem'`, ẩn hoàn toàn nhãn `0 đ` ở lề đáy Polaroid để ảnh kỷ niệm sạch đẹp như Locket thuần túy.
