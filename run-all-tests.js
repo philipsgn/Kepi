@@ -13449,7 +13449,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(banner253.includes('Đang bước vào Phố Cổ Hội An...') || banner253.includes('Đang bước vào Lễ Hội Dân Ca...'), 'Explore banner must announce Folk Festival / courtyard');
   assert.ok(art253.includes('PHỐ CỔ HỘI AN'), 'saigonPanoramaArt.ts must draw exterior');
   assert.ok((stBanner253.includes('Sân Đèn Lồng Phố Cổ Hội An WebGL 3D') || stBanner253.includes('Lễ Hội Dân Ca Bắc Bộ WebGL 3D')) && stBanner253.includes('showDebugButton={false}'), 'StadiumBannerWebView must use title & hide debug button');
-  assert.ok(stScene253.includes('HOI_AN_BOUNDS') && stScene253.includes('KOI_POND_RECT') && (stWall253.includes('PHỐ CỔ HỘI AN') || stWall253.includes('ĐÊM HỘI DÂN CA BẮC BỘ')), '3D scene & textures must be wired');
+  assert.ok(stScene253.includes('HOI_AN_BOUNDS') && stScene253.includes('KOI_POND_RECT') && (stWall253.includes('PHỐ CỔ HỘI AN') || stWall253.includes('ĐÊM HỘI DÂN CA BẮC BỘ') || stWall253.includes('LỄ HỘI VĂN HÓA VIỆT NAM')), '3D scene & textures must be wired');
 
   console.log('✅ Test 253 Passed: Sân Đèn Lồng Phố Cổ Hội An (100% Flat Y=0, Zero Stairs) QĐ 322 verified cleanly!');
 }
@@ -13586,4 +13586,41 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 256 Passed: Runtime Heo Con Di Chuyển Thật & Texture Heo Không Trắng QĐ 328 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 256 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (256/256)!');
+// ---------------------------------------------------------------------------
+// Test 257: QĐ 329 — Lễ Hội Văn Hóa 54 Dân Tộc 6 Gian Hàng & Đám Đông 65+ Người (Người Lớn + Trẻ Em)
+// ---------------------------------------------------------------------------
+{
+  const vm257 = require('vm');
+  const dec257 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const bb257 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'pixelTpsBillboards.ts'), 'utf8');
+  const wall257 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumWallArt.ts'), 'utf8');
+  const stad257 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'chat', 'stadium', 'stadiumTps3dScene.ts'), 'utf8');
+
+  assert.ok(dec257.includes('Quyết định 329'), 'docs/DECISIONS.md must record Quyết định 329');
+  ['vn_aodai', 'vn_tuthan', 'vn_baba', 'vn_hmong', 'vn_taynguyen', 'vn_cham', 'vn_artisan'].forEach((r) => {
+    assert.ok(bb257.includes(`'${r}'`), `pixelTpsBillboards must support ethnic outfit ${r}`);
+  });
+  assert.ok(bb257.includes('h.isChild ? 0.72'), 'drawHumanBillboardWebgl must scale children to 0.72x');
+  ['costumeSign', 'teaSign', 'toHeSign', 'craftSign', 'artSign', 'instrumentSign', 'brocadeTex', 'ceramicTex'].forEach((s) => {
+    assert.ok(wall257.includes(s) && stad257.includes(s), `6 cultural booths must wire texture/sign ${s}`);
+  });
+  assert.ok(stad257.includes('shirt: n.shirt') && !stad257.includes('shirtCol: n.shirt'), 'drawHumanBillboardWebgl must receive shirt: n.shirt for vivid ethnic colors');
+
+  const extractRaw257 = (src) => {
+    const idx = src.indexOf('String.raw`');
+    return src.slice(idx + 'String.raw`'.length, src.lastIndexOf('`'));
+  };
+  const sb257 = { Math, console };
+  vm257.createContext(sb257);
+  vm257.runInContext(extractRaw257(stad257), sb257);
+  const st257 = sb257.createStadiumTpsState();
+  assert.ok(st257.npcs.length >= 65, `Expected 65+ crowded NPCs in festival, got ${st257.npcs.length}`);
+  const kidCount = st257.npcs.filter((n) => n.isChild).length;
+  const outfitSet = new Set(st257.npcs.map((n) => n.outfit));
+  assert.ok(kidCount >= 10, `Expected 10+ children in festival crowd, got ${kidCount}`);
+  assert.ok(outfitSet.size >= 6, `Expected 6+ ethnic/cultural outfits in festival, got ${outfitSet.size}`);
+
+  console.log(`✅ Test 257 Passed: Lễ Hội 54 Dân Tộc 6 Gian Hàng (${st257.npcs.length} NPCs, ${kidCount} trẻ em, ${outfitSet.size} cổ phục) QĐ 329 verified cleanly!`);
+}
+
+console.log('\n🎉 ALL 257 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (257/257)!');

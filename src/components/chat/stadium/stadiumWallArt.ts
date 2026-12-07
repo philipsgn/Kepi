@@ -158,6 +158,40 @@ function buildStadiumProceduralTextures(wgl) {
     return uploadTex(name, cv, false);
   }
 
+  function buildBrocadeTex() {
+    var pair = makeCanvas(64, 64), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#1E1B4B';
+    ctx.fillRect(0, 0, 64, 64);
+    var bands = ['#EF4444', '#FACC15', '#EC4899', '#22C55E', '#38BDF8', '#F97316'];
+    for (var i = 0; i < 8; i++) {
+      ctx.fillStyle = bands[i % bands.length];
+      ctx.fillRect(0, i * 8, 64, 4);
+      ctx.fillStyle = '#FEF08A';
+      for (var dx = 0; dx < 64; dx += 8) {
+        ctx.fillRect(dx + (i % 2) * 4, i * 8 + 1, 2, 2);
+      }
+    }
+    return uploadTex('brocadeTex', cv, true);
+  }
+
+  function buildCeramicTex() {
+    var pair = makeCanvas(64, 64), cv = pair[0], ctx = pair[1];
+    if (!ctx) return null;
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillRect(0, 0, 64, 64);
+    ctx.fillStyle = '#1D4ED8';
+    ctx.fillRect(0, 6, 64, 5);
+    ctx.fillRect(0, 52, 64, 5);
+    for (var x = 4; x < 64; x += 12) {
+      ctx.fillRect(x, 26, 6, 10);
+      ctx.fillStyle = '#3B82F6';
+      ctx.fillRect(x + 2, 28, 2, 6);
+      ctx.fillStyle = '#1D4ED8';
+    }
+    return uploadTex('ceramicTex', cv, true);
+  }
+
   if (typeof buildPigBillboardTextures === 'function') {
     buildPigBillboardTextures(wgl);
   }
@@ -170,10 +204,15 @@ function buildStadiumProceduralTextures(wgl) {
     darkWood: buildDarkWoodTex(),
     lanternSilk: buildLanternSilkTex(),
     drumTex: buildDrumTex(),
-    gateSign: buildSignTex('gateSign', 'ĐÊM HỘI DÂN CA BẮC BỘ', 'CA MÚA NHẠC DÂN TỘC • CHIẾU CHÈO'),
-    teaSign: buildSignTex('teaSign', 'QUẦY TRÀ SEN & BÁNH TRÁI', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG THỨC'),
-    calligraphySign: buildSignTex('calligraphySign', 'NHẠC CỤ DÂN TỘC', 'ĐÀN NGUYỆT • ĐÀN NHỊ • ĐÀN TRANH'),
-    toHeSign: buildSignTex('toHeSign', 'CHIẾU CHÈO & QUAN HỌ', 'NGHỆ SĨ ƯU TÚ BIỂU DIỄN')
+    brocadeTex: buildBrocadeTex(),
+    ceramicTex: buildCeramicTex(),
+    gateSign: buildSignTex('gateSign', 'LỄ HỘI VĂN HÓA VIỆT NAM', '54 DÂN TỘC • CA MÚA NHẠC DÂN TỘC'),
+    costumeSign: buildSignTex('costumeSign', 'CỔ PHỤC 54 DÂN TỘC', 'ÁO DÀI • TỨ THÂN • THỔ CẨM'),
+    toHeSign: buildSignTex('toHeSign', 'TRÒ CHƠI DÂN GIAN & TÒ HE', 'TÒ HE • CHONG CHÓNG • ĐÈN LỒNG'),
+    instrumentSign: buildSignTex('instrumentSign', 'NHẠC CỤ TRUYỀN THỐNG', 'ĐÀN NGUYỆT • ĐÀN TRANH • CỒNG CHIÊNG'),
+    teaSign: buildSignTex('teaSign', 'ẨM THỰC & TRÀ BÁNH 3 MIỀN', 'TRÀ SEN • BÁNH CHƯNG • MỨT TẾT'),
+    artSign: buildSignTex('artSign', 'THƯ PHÁP & TRANH ĐÔNG HỒ', 'CHO CHỮ ĐẦU XUÂN • TRANH DÂN GIAN'),
+    craftSign: buildSignTex('craftSign', 'DỆT THỔ CẨM & GỐM BÁT TRÀNG', 'THỔ CẨM VÙNG CAO • GỐM MEN LAM')
   };
 }
 `;

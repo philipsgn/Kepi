@@ -253,10 +253,15 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   var step = seated ? 0 : (stepPhase || 0) * 2;
   var isAnyChef = role === 'chef' || role === 'chef_butcher' || role === 'chef_noodle';
   var isBarista = role === 'barista' || role === 'cafe_waiter';
-  var pantsCol = (role === 'vn_player' || role === 'vn_captain' || role === 'sub_home') ? '#991B1B' :
-    ((role === 'away_player' || role === 'sub_away') ? '#1E3A8A' :
-    ((role === 'monk' || role === 'monk_chant' || role === 'duong_tang') ? '#78350F' :
-    (role === 'ton_ngo_khong' ? '#B45309' : (role === 'arhat_sage' ? '#475569' : '#1E293B'))));
+  var pantsMap = {
+    vn_player: '#991B1B', vn_captain: '#991B1B', sub_home: '#991B1B',
+    away_player: '#1E3A8A', sub_away: '#1E3A8A',
+    monk: '#78350F', monk_chant: '#78350F', duong_tang: '#78350F',
+    ton_ngo_khong: '#B45309', arhat_sage: '#475569',
+    vn_aodai: '#F8FAFC', vn_tuthan: '#1C1917', vn_baba: '#1E293B',
+    vn_hmong: '#1E1B4B', vn_taynguyen: '#111827', vn_cham: '#FEF3C7'
+  };
+  var pantsCol = pantsMap[role] || '#1E293B';
 
   // 1. Chân / Quần
   if (!seated) {
@@ -267,25 +272,22 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   }
 
   // 2. Thân áo & Đồng phục đặc trưng từng địa danh
-  var bodyFill = isBarista ? '#4A5D36' :
-    (role === 'adidas_staff' ? '#111827' :
-    ((role === 'monk' || role === 'monk_chant') ? '#B45309' :
-    (role === 'duong_tang' ? '#B91C1C' :
-    (role === 'ton_ngo_khong' ? '#D97706' :
-    (role === 'tru_bat_gioi' ? '#1F2937' :
-    (role === 'sa_tang' ? '#581C87' :
-    (role === 'arhat_sage' ? (shirtHex || '#CBD5E1') :
-    (role === 'worshipper' ? '#64748B' :
-    (role === 'vn_player' || role === 'vn_captain' || role === 'vn_fan' ? '#DC2626' :
-    (role === 'vn_coach' ? '#1E3A8A' :
-    (role === 'away_coach' ? '#0F172A' :
-    (role === 'sub_home' ? '#F97316' :
-    (role === 'sub_away' ? '#84CC16' :
-    (role === 'steward' ? '#FACC15' :
-    (role === 'away_player' ? '#2563EB' :
-    (role === 'gk' ? (shirtHex || '#16A34A') :
-    (role === 'referee' || role === 'linesman' ? '#0F172A' :
-    (role === 'press' ? '#475569' : (shirtHex || '#3B82F6')))))))))))))))))));
+  var bodyMap = {
+    adidas_staff: '#111827',
+    monk: '#B45309', monk_chant: '#B45309',
+    duong_tang: '#B91C1C', ton_ngo_khong: '#D97706', tru_bat_gioi: '#1F2937', sa_tang: '#581C87',
+    arhat_sage: shirtHex || '#CBD5E1', worshipper: '#64748B',
+    vn_player: '#DC2626', vn_captain: '#DC2626', vn_fan: '#DC2626',
+    vn_coach: '#1E3A8A', away_coach: '#0F172A',
+    sub_home: '#F97316', sub_away: '#84CC16', steward: '#FACC15',
+    away_player: '#2563EB', gk: shirtHex || '#16A34A',
+    referee: '#0F172A', linesman: '#0F172A', press: '#475569',
+    vn_aodai: shirtHex || '#E11D48', vn_tuthan: shirtHex || '#7C2D12',
+    vn_baba: shirtHex || '#16A34A', vn_hmong: '#1E1B4B',
+    vn_taynguyen: '#1C1917', vn_cham: shirtHex || '#F59E0B',
+    vn_artisan: shirtHex || '#7F1D1D'
+  };
+  var bodyFill = isBarista ? '#4A5D36' : (bodyMap[role] || shirtHex || '#3B82F6');
 
   hr(-6, -21, 12, 13, '#2B2118');
   hr(-5, -20, 10, 11, bodyFill);
@@ -365,6 +367,43 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   } else if (role === 'press') {
     hr(-4, -19, 8, 9, '#78716C');
     hr(-3, -14, 3, 3, '#44403C'); hr(1, -14, 3, 3, '#44403C');
+  } else if (role === 'vn_aodai') {
+    // Áo Dài truyền thống: cổ cao + tà áo dài thướt tha rủ xuống chân
+    hr(-2, -20, 4, 2, '#FEF08A');
+    hr(-4, -10, 8, 6, shirtHex || '#E11D48');
+    hr(-5, -18, 10, 1, '#FDE047');
+  } else if (role === 'vn_tuthan') {
+    // Áo Tứ Thân Bắc Bộ: yếm đào đỏ/hồng bên trong + dải thắt lưng lụa vàng/xanh + váy đụp đen
+    hr(-2, -20, 4, 5, '#FB7185');
+    hr(-5, -13, 10, 2, '#FACC15');
+    hr(-5, -10, 10, 7, '#1C1917');
+  } else if (role === 'vn_baba') {
+    // Áo Bà Ba Nam Bộ + Khăn Rằn ca-rô đen trắng quàng cổ
+    hr(-4, -20, 8, 2, '#F8FAFC');
+    hr(-3, -20, 2, 2, '#1E293B'); hr(1, -20, 2, 2, '#1E293B');
+    hr(-2, -18, 4, 2, '#F8FAFC');
+  } else if (role === 'vn_hmong') {
+    // Trang phục H'Mông / Dao vùng cao Tây Bắc: áo chàm viền thổ cẩm rực rỡ + váy xòe xếp ly
+    hr(-5, -20, 2, 10, '#EF4444'); hr(3, -20, 2, 10, '#EF4444');
+    hr(-3, -19, 6, 2, '#EC4899'); hr(-3, -16, 6, 2, '#FACC15');
+    hr(-6, -11, 12, 7, '#1E1B4B');
+    hr(-6, -6, 12, 2, '#EC4899'); hr(-6, -8, 12, 1, '#38BDF8');
+  } else if (role === 'vn_taynguyen') {
+    // Trang phục Tây Nguyên: thổ cẩm đen-đỏ-vàng hoa văn hình học
+    hr(-5, -19, 10, 2, '#DC2626');
+    hr(-4, -15, 8, 2, '#FACC15');
+    hr(-3, -17, 2, 2, '#F8FAFC'); hr(1, -17, 2, 2, '#F8FAFC');
+    hr(-5, -11, 10, 6, '#1C1917'); hr(-5, -7, 10, 2, '#DC2626');
+  } else if (role === 'vn_cham') {
+    // Trang phục Chăm: dải khăn choàng chéo vai rực rỡ + váy dài họa tiết
+    hr(-4, -20, 3, 10, '#DC2626');
+    hr(-5, -13, 10, 2, '#FDE047');
+    hr(-5, -10, 10, 7, shirtHex || '#0F766E');
+  } else if (role === 'vn_artisan') {
+    // Nghệ nhân lễ hội: Áo dài gấm chữ Thọ viền vàng
+    hr(-2, -18, 4, 4, '#FACC15');
+    hr(-1, -17, 2, 2, '#B91C1C');
+    hr(-4, -10, 8, 6, shirtHex || '#7F1D1D');
   }
 
   // 3. Đạo cụ cầm tay rời rạc
@@ -416,6 +455,22 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
   } else if (carryProp === 'whisk') {
     // Phất trần tiên thánh / La Hán
     hr(5, -17, 3, 2, '#FCD5B5'); hr(7, -23, 2, 8, '#B45309'); hr(5, -28, 6, 6, '#F8FAFC');
+  } else if (carryProp === 'tohe') {
+    // Que Tò He ngũ sắc truyền thống cho trẻ em
+    hr(4, -16, 4, 2, '#FCD5B5'); hr(7, -25, 1, 10, '#D97706');
+    hr(6, -28, 3, 3, '#EF4444'); hr(5, -26, 2, 2, '#FACC15'); hr(8, -26, 2, 2, '#22C55E');
+  } else if (carryProp === 'pinwheel') {
+    // Chong chóng giấy 4 cánh nhiều màu
+    hr(4, -16, 4, 2, '#FCD5B5'); hr(7, -25, 1, 10, '#D97706');
+    hr(5, -28, 2, 2, '#EF4444'); hr(8, -28, 2, 2, '#3B82F6'); hr(5, -25, 2, 2, '#FACC15'); hr(8, -25, 2, 2, '#22C55E');
+  } else if (carryProp === 'lantern') {
+    // Đèn lồng ngôi sao / kéo quân cầm tay
+    hr(4, -16, 4, 2, '#FCD5B5'); hr(7, -21, 1, 5, '#78350F');
+    hr(5, -17, 5, 5, '#EF4444'); hr(6, -16, 3, 3, '#FDE047');
+  } else if (carryProp === 'fan') {
+    // Quạt giấy xếp nghệ sĩ / quan họ
+    hr(4, -16, 4, 2, '#FCD5B5');
+    hr(5, -21, 6, 4, '#FEF08A'); hr(6, -20, 4, 2, '#EF4444');
   } else if (eating) {
     hr(4, -18, 4, 1, '#D97706');
   }
@@ -467,6 +522,29 @@ function renderHumanBillboardCanvas(role, angleKey, stepPhase, seated, blink, ea
     hr(-5, -31, 10, 2, '#FACC15'); hr(-1, -32, 2, 2, '#FEF08A');
   } else if (role === 'sa_tang') {
     hr(-5, -31, 10, 2, '#D97706');
+  } else if (role === 'vn_aodai' || role === 'vn_artisan') {
+    // Khăn đóng truyền thống vòng tròn
+    hr(-6, -34, 12, 4, '#2B2118');
+    hr(-5, -33, 10, 2, role === 'vn_artisan' ? '#B45309' : (shirtHex || '#E11D48'));
+    hr(-4, -32, 8, 1, '#FACC15');
+  } else if (role === 'vn_tuthan') {
+    // Nón quai thao Bắc Bộ vành rộng
+    hr(-9, -34, 18, 3, '#2B2118'); hr(-8, -33, 16, 2, '#EAB308');
+    hr(-5, -35, 10, 2, '#FDE047');
+  } else if (role === 'vn_baba') {
+    // Nón lá Việt Nam chóp nhọn thanh thoát
+    hr(-8, -33, 16, 2, '#FDE047'); hr(-6, -35, 12, 2, '#FEF08A'); hr(-3, -37, 6, 2, '#FDE047');
+  } else if (role === 'vn_hmong') {
+    // Khăn xếp vùng cao H'Mông/Dao rực rỡ
+    hr(-7, -35, 14, 5, '#2B2118');
+    hr(-6, -34, 12, 3, '#EC4899'); hr(-4, -33, 8, 2, '#FACC15'); hr(-2, -36, 4, 2, '#EF4444');
+  } else if (role === 'vn_taynguyen') {
+    // Băng đô thổ cẩm Tây Nguyên + lông chim trắng
+    hr(-5, -31, 10, 2, '#DC2626'); hr(-2, -31, 4, 2, '#FACC15');
+    hr(3, -35, 2, 4, '#F8FAFC');
+  } else if (role === 'vn_cham') {
+    // Mấn đội đầu hoa văn vàng-đỏ Chăm
+    hr(-6, -33, 12, 3, '#FACC15'); hr(-4, -35, 8, 2, '#DC2626');
   }
   return c;
 }
@@ -502,17 +580,18 @@ function drawHumanBillboardWebgl(wgl, cam, h, t) {
   var carryProp = h.carryProp || (h.carryBowl ? 'bowl' : (h.carryCoffee ? 'coffee' : 'none'));
 
   var texKey = ensureHumanBillboardTex(wgl, role, angleKey, stepPhase, seated, blink, eating, shirtHex, hairHex, carryProp);
-  var liftY = seated ? 0.24 : 0;
+  var scaleH = h.isChild ? 0.72 : (typeof h.scale === 'number' ? h.scale : 1.0);
+  var liftY = seated ? 0.24 * scaleH : 0;
   var flipX = (angleKey === 'side' && rel > 0) ? -1 : 1;
 
   if (!h.skipShadow) {
     wgl.setBlend('alpha');
-    dm('cyl', 'white', x, y + 0.012, z, 0, 0, 0, 0.44, 0.01, 0.44, { tint: [0.08, 0.07, 0.05, 0.30], emissive: 1.0 });
+    dm('cyl', 'white', x, y + 0.012, z, 0, 0, 0, 0.44 * scaleH, 0.01, 0.44 * scaleH, { tint: [0.08, 0.07, 0.05, 0.30], emissive: 1.0 });
     wgl.setBlend(null);
   }
 
   var chantBob = role === 'monk_chant' ? Math.sin(t * 8.05 + (h.phase || 0) * 0.25) * 0.045 : 0;
-  dm('quad', texKey, x, y + liftY + 0.62 + chantBob, z, 0, faceCamYaw, 0, 1.32, 1.32, 1, {
+  dm('quad', texKey, x, y + liftY + 0.62 * scaleH + chantBob, z, 0, faceCamYaw, 0, 1.32 * scaleH, 1.32 * scaleH, 1, {
     tint: [1, 1, 1, 1],
     emissive: 1.0,
     us: flipX,

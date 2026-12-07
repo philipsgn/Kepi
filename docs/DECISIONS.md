@@ -2516,3 +2516,19 @@
   - Gọi `buildPigBillboardTextures(wgl)` cả trong `initStadiumWebglTextures(wgl)` (`stadiumWallArt.ts`) và `StadiumBannerWebView.tsx`.
   - Sửa `stepStadiumTps` trong `stadiumTps3dScene.ts` dùng đúng chữ ký `slidePigStep(st.pig, tx, tz, 3.6, safeDt, clampFn, physColliders)` và cập nhật `st.pig.x/z`, `st.pigX/Z`, `st.pigFace`, `st.ripples`.
   - Bổ sung kiểm thử runtime trong `run-all-tests.js` xác thực `st.pig.x/z` thực sự di chuyển tới đích và `drawPigBillboardWebgl` vẽ `quad` bằng texture `pig_*` (không phải `white`).
+
+### Quyết định 329: Lễ Hội Văn Hóa 54 Dân Tộc 6 Gian Hàng & Đám Đông 70 Người (Người Lớn + Trẻ Em + Cổ Phục Đa Dân Tộc)
+- **Mở rộng 6 gian hàng văn hóa quanh Chiếu Hội Dân Ca trung tâm:**
+  1. Gian Cổ Phục 54 Dân Tộc (`costumeSign`)
+  2. Gian Trò Chơi Dân Gian & Tò He (`toHeSign`)
+  3. Gian Nhạc Cụ Truyền Thống (`instrumentSign`)
+  4. Gian Ẩm Thực & Trà Bánh 3 Miền (`teaSign`)
+  5. Góc Thư Pháp & Tranh Đông Hồ (`artSign`)
+  6. Gian Dệt Thổ Cẩm & Gốm Bát Tràng (`craftSign`)
+- **Trang phục dân tộc Việt Nam & Trẻ em (`pixelTpsBillboards.ts`):**
+  - Thêm các role cổ phục: `vn_aodai`, `vn_tuthan`, `vn_baba`, `vn_hmong`, `vn_taynguyen`, `vn_cham`, `vn_artisan` kèm khăn đóng, nón quai thao, khăn rằn, váy thổ cẩm, mũ vùng cao.
+  - Thêm hỗ trợ `isChild` (`0.72x` chiều cao) và đạo cụ lễ hội (`tohe`, `pinwheel`, `lantern`, `fan`).
+- **Đám đông siêu đông đúc (~70 NPCs):**
+  - 4 nghệ sĩ biểu diễn + 4 nhạc công + 16 khán giả ngồi vòng tròn ăn uống + 6 nghệ nhân trực gian hàng + 40 người lớn & trẻ em mặc đa dạng cổ phục tụ tập từng nhóm quanh cả 6 gian hàng.
+  - Sửa lỗi truyền `shirtCol` -> `shirt` trong `stadiumTps3dScene.ts` để màu áo/váy đa sắc hiển thị đúng thay vì mặc định xanh dương.
+- **Không thêm UI overlay:** Theo yêu cầu người dùng, không hiện thẻ/chip/bong bóng chữ; giữ màn hình 3D thoáng sạch tuyệt đối.
