@@ -16778,7 +16778,7 @@ function renderAdidasTpsScene(ctx, cam, st, W, H) {
 }
 `}},864,[]);
 __d(function(g,r,i,a,m,_e,_d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumView",{enumerable:!0,get:function(){return u}}),r(_d[0]),r(_d[1]);var t=e(r(_d[2])),o=e(r(_d[3])),n=e(r(_d[4])),d=r(_d[5]),l=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(o){if('default'!==o){var n=Object.getOwnPropertyDescriptor(e,o);Object.defineProperty(t,o,n.get?n:{enumerable:!0,get:function(){return e[o]}})}}),t.default=e,t})(r(_d[6])),s=r(_d[7]),c=r(_d[8]);const u=({onBack:e})=>(0,c.jsxs)(n.default,{style:f.fullscreenContainer,children:[(0,c.jsx)(s.StadiumBannerWebView,{onExitStadium:e}),(0,c.jsx)(o.default,{style:f.backButton,onPress:()=>{l.impactAsync(l.ImpactFeedbackStyle.Light).catch(()=>{}),e()},activeOpacity:.85,hitSlop:{top:10,bottom:10,left:10,right:10},children:(0,c.jsx)(d.ArrowLeft,{size:20,color:"#2B2118",strokeWidth:2.8})})]}),f=t.default.create({fullscreenContainer:{flex:1,width:'100%',height:'100%',backgroundColor:'#1E293B'},backButton:{position:'absolute',top:16,left:16,width:42,height:42,borderRadius:14,backgroundColor:'#FFFBF1',borderWidth:3,borderColor:'#2B2118',alignItems:'center',justifyContent:'center',shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20},raceTopPill:{position:'absolute',bottom:26,alignSelf:'center',flexDirection:'row',alignItems:'center',gap:7,backgroundColor:'#FDE047',borderWidth:2.5,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:16,paddingVertical:10,shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:4,zIndex:20},raceTopText:{fontFamily:'Nunito',fontWeight:'800',fontSize:12,color:'#2B2118'},raceToastPill:{position:'absolute',bottom:84,alignSelf:'center',backgroundColor:'#DCFCE7',borderWidth:2,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:14,paddingVertical:7,zIndex:25},raceToastText:{fontFamily:'Nunito',fontWeight:'800',fontSize:12,color:'#166534'},sprintBtn:{position:'absolute',bottom:26,alignSelf:'center',flexDirection:'row',alignItems:'center',gap:8,backgroundColor:'#FF9E44',borderWidth:3,borderColor:'#2B2118',borderRadius:999,paddingHorizontal:22,paddingVertical:12,shadowColor:'#2B2118',shadowOffset:{width:0,height:3},shadowOpacity:1,shadowRadius:0,elevation:5,zIndex:25},sprintText:{fontFamily:'Baloo2_800ExtraBold',fontSize:15,color:'#2B2118'}})},865,[39,29,80,270,154,777,775,866,60]);
-__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumBannerWebView",{enumerable:!0,get:function(){return u}});var t=r(_d[0]),n=(function(t){if(t&&t.__esModule)return t;var n={};return t&&Object.keys(t).forEach(function(e){if('default'!==e){var c=Object.getOwnPropertyDescriptor(t,e);Object.defineProperty(n,e,c.get?c:{enumerable:!0,get:function(){return t[e]}})}}),n.default=t,n})(r(_d[1])),e=r(_d[2]),c=r(_d[3]),o=r(_d[4]),s=r(_d[5]);const u=({onExitStadium:u})=>{const d=(0,t.useRef)(null);(0,t.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const l=(0,t.useMemo)(()=>(0,c.buildStadiumWallArtScript)(),[]),p=(0,t.useMemo)(()=>(0,o.buildStadiumTps3dSceneScript)(),[]),h=(0,t.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildStadiumProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(dw <= 500 ? 1.35 : 1.6, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createStadiumTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });\n  var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickStadiumTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        planStadiumRealtimePath(st, target.x, target.y, target.z, {\n          targetKind: target.kind,\n          seatChairId: target.seatChairId\n        });\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var rawDt = Math.min(0.1, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      runFixedTimestepScene(st, rawDt, stepStadiumTps, function() {\n        if (wgl) {\n          st.camYaw = cam.yaw || 0;\n          st.camPitch = Math.max(0.14, Math.min(0.95, Math.abs(cam.pitch || 0.32)));\n          st.camDist = Math.max(2.2, Math.min(7.5, cam.dist || 6.2));\n          var cCam = computeStadiumWebglCamera(st);\n          cam.pos = cCam.pos;\n          cam.lookX = cCam.lookX; cam.lookY = cCam.lookY; cam.lookZ = cCam.lookZ;\n          cam.F = cCam.F; cam.R = cCam.R; cam.U = cCam.U;\n          cam.vw = W; cam.vh = H;\n          var asp = W / Math.max(1, H);\n          var fovy = asp < 1 ? Math.min(1.68, 2 * Math.atan(Math.tan(0.54) / Math.max(0.42, asp))) : 0.82;\n          cam.activeFovy = fovy;\n          cam.focal = (H * 0.5) / Math.tan(fovy * 0.5);\n          renderStadiumWebglScene(wgl, cam, st, W, H);\n        } else {\n          updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);\n          renderStadiumTpsScene(ctx, cam, st, W, H);\n        }\n      });\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,s.jsx)(e.WebglTpsBannerShell,{title:"S\xe2n \u0110\xe8n L\u1ed3ng Ph\u1ed1 C\u1ed5 H\u1ed9i An WebGL 3D",backgroundHex:"#2B120C",venueAudioId:"stadium",showDebugButton:!1,wallArtScript:l,sceneScript:p,initScript:h,onPayload:t=>{t&&'EXIT_STADIUM'===t.type&&u&&(n.impactAsync(n.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>u(),120))}})}},866,[39,775,833,867,868,60]);
+__d(function(g,r,i,a,m,_e,_d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"StadiumBannerWebView",{enumerable:!0,get:function(){return o}});var e=r(_d[0]),t=(function(e){if(e&&e.__esModule)return e;var t={};return e&&Object.keys(e).forEach(function(n){if('default'!==n){var u=Object.getOwnPropertyDescriptor(e,n);Object.defineProperty(t,n,u.get?u:{enumerable:!0,get:function(){return e[n]}})}}),t.default=e,t})(r(_d[1])),n=r(_d[2]),u=r(_d[3]),s=r(_d[4]),c=r(_d[5]);const o=({onExitStadium:o})=>{const d=(0,e.useRef)(null);(0,e.useEffect)(()=>()=>{d.current&&clearTimeout(d.current)},[]);const l=(0,e.useMemo)(()=>(0,u.buildStadiumWallArtScript)(),[]),p=(0,e.useMemo)(()=>(0,s.buildStadiumTps3dSceneScript)(),[]),w=(0,e.useMemo)(()=>"\n(function() {\n  var cv = document.getElementById('tpsCv');\n  var wgl = createPixelWebglRenderer(cv);\n  var ctx = wgl ? null : cv.getContext('2d');\n  if (wgl) buildStadiumProceduralTextures(wgl);\n\n  var W = 400, H = 720;\n  function resizeCanvas() {\n    var dw = Math.max(320, window.innerWidth || 390);\n    var dh = Math.max(480, window.innerHeight || 760);\n    var dpr = wgl ? Math.min(dw <= 500 ? 1.35 : 1.6, window.devicePixelRatio || 1) : (dw > 460 ? 0.72 : 0.84);\n    W = Math.round(dw * dpr);\n    H = Math.round(dh * dpr);\n    cv.width = W; cv.height = H;\n    if (ctx) ctx.imageSmoothingEnabled = false;\n  }\n  resizeCanvas();\n  window.addEventListener('resize', resizeCanvas);\n\n  var st = createStadiumTpsState();\n  var cam = createTpsCamera({ yaw: 0.0, pitch: -0.24, dist: 2.5, targetHeight: 0.62 });\n  var stadiumBounds = { minX: -26.0, maxX: 26.0, minZ: -0.5, maxZ: 88.0, maxY: 18.0 };\n\n  bindTpsCanvasGestures(cv, cam, {\n    getSize: function() { return { w: W, h: H }; },\n    onTap: function(sx, sy) {\n      var target = wgl ? pickStadiumTarget3D(cam, st, sx, sy) : null;\n      if (!wgl && !target) {\n        var hit = unprojectFloorTap(cam, sx, sy);\n        if (hit) target = { kind: 'floor', x: hit.x, y: 0, z: hit.z };\n      }\n      if (target) {\n        planStadiumRealtimePath(st, target.x, target.y, target.z, {\n          targetKind: target.kind,\n          seatChairId: target.seatChairId\n        });\n        st.ripples.push({ x: target.x, y: target.y, z: target.z, t: 0 });\n        postRN({ type: 'HAPTIC_LIGHT' });\n      }\n    }\n  });\n\n  var lastNow = performance.now();\n  function loop(now) {\n    var rawDt = Math.min(0.1, Math.max(0.001, (now - lastNow) / 1000));\n    lastNow = now;\n    if (window.__isActive !== false) {\n      runFixedTimestepScene(st, rawDt, stepStadiumTps, function() {\n        if (wgl) {\n          computeStadiumWebglCamera(st, cam);\n          renderStadiumWebglScene(wgl, cam, st, W, H);\n        } else {\n          updateTpsCamera(cam, st.pig.x, st.pig.y || 0, st.pig.z, W, H, stadiumBounds);\n          renderStadiumTpsScene(ctx, cam, st, W, H);\n        }\n      });\n    }\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n",[]);return(0,c.jsx)(n.WebglTpsBannerShell,{title:"S\xe2n \u0110\xe8n L\u1ed3ng Ph\u1ed1 C\u1ed5 H\u1ed9i An WebGL 3D",backgroundHex:"#2B120C",venueAudioId:"stadium",showDebugButton:!1,wallArtScript:l,sceneScript:p,initScript:w,onPayload:e=>{e&&'EXIT_STADIUM'===e.type&&o&&(t.impactAsync(t.ImpactFeedbackStyle.Medium).catch(()=>{}),d.current&&clearTimeout(d.current),d.current=setTimeout(()=>o(),120))}})}},866,[39,775,833,867,868,60]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.buildStadiumWallArtScript=function(){return String.raw`
 function buildStadiumProceduralTextures(wgl) {
   function makeCanvas(w, h) {
@@ -16843,7 +16843,7 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillRect(0, 114, 128, 14);
     ctx.fillStyle = '#4A5D34';
     ctx.fillRect(0, 110, 128, 4);
-    return uploadTex('cobbleFloor', cv, true);
+    return uploadTex('hoiAnWall', cv, true);
   }
 
   function buildWoodCeilingTex() {
@@ -16857,7 +16857,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = '#2B160A';
       ctx.fillRect(0, y + 14, 128, 2);
     }
-    return uploadTex('cobbleFloor', cv, true);
+    return uploadTex('woodCeiling', cv, true);
   }
 
   function buildFestivalCarpetTex() {
@@ -16872,7 +16872,7 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillRect(16, 16, 96, 96);
     ctx.fillStyle = '#FDE047';
     ctx.fillRect(58, 58, 12, 12);
-    return uploadTex('cobbleFloor', cv, true);
+    return uploadTex('festivalCarpet', cv, true);
   }
 
   function buildDarkWoodTex() {
@@ -16884,7 +16884,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = x % 16 === 0 ? '#6E4225' : '#492914';
       ctx.fillRect(x, 0, 6, 64);
     }
-    return uploadTex('cobbleFloor', cv, true);
+    return uploadTex('darkWood', cv, true);
   }
 
   function buildLanternSilkTex() {
@@ -16896,7 +16896,7 @@ function buildStadiumProceduralTextures(wgl) {
       ctx.fillStyle = 'rgba(120,40,10,0.22)';
       ctx.fillRect(0, y, 64, 1);
     }
-    return uploadTex('cobbleFloor', cv, true);
+    return uploadTex('lanternSilk', cv, true);
   }
 
   function buildDrumTex() {
@@ -16908,10 +16908,10 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillRect(8, 8, 48, 48);
     ctx.fillStyle = '#F59E0B';
     ctx.fillRect(26, 26, 12, 12);
-    return uploadTex(cv, false);
+    return uploadTex('drumTex', cv, false);
   }
 
-  function buildSignTex(text, sub) {
+  function buildSignTex(name, text, sub) {
     var pair = makeCanvas(256, 64), cv = pair[0], ctx = pair[1];
     if (!ctx) return null;
     ctx.fillStyle = '#4A2812';
@@ -16926,7 +16926,7 @@ function buildStadiumProceduralTextures(wgl) {
     ctx.fillStyle = '#FDE047';
     ctx.font = 'bold 11px sans-serif';
     ctx.fillText(sub, 128, 48);
-    return uploadTex(cv, false);
+    return uploadTex(name, cv, false);
   }
 
   return {
@@ -16937,10 +16937,10 @@ function buildStadiumProceduralTextures(wgl) {
     darkWood: buildDarkWoodTex(),
     lanternSilk: buildLanternSilkTex(),
     drumTex: buildDrumTex(),
-    gateSign: buildSignTex('ĐÊM HỘI PHỐ CỔ HỘI AN', 'MÚA LÂN • ĐÈN LỒNG • TRÀ ĐẠO'),
-    teaSign: buildSignTex('QUẦY TRÀ SEN', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG TRÀ'),
-    calligraphySign: buildSignTex('ÔNG ĐỒ THƯ PHÁP', 'TẶNG CHỮ BÌNH AN & TÀI LỘC'),
-    toHeSign: buildSignTex('QUẦY TÒ HE CỔ TRUYỀN', 'NẶN TÒ HE NGHỆ THUẬT')
+    gateSign: buildSignTex('gateSign', 'ĐÊM HỘI PHỐ CỔ HỘI AN', 'MÚA LÂN • ĐÈN LỒNG • TRÀ ĐẠO'),
+    teaSign: buildSignTex('teaSign', 'QUẦY TRÀ SEN', 'CHẠM GHẾ ĐỂ NGỒI THƯỞNG TRÀ'),
+    calligraphySign: buildSignTex('calligraphySign', 'ÔNG ĐỒ THƯ PHÁP', 'TẶNG CHỮ BÌNH AN & TÀI LỘC'),
+    toHeSign: buildSignTex('toHeSign', 'QUẦY TÒ HE CỔ TRUYỀN', 'NẶN TÒ HE NGHỆ THUẬT')
   };
 }
 `}},867,[]);
@@ -16980,7 +16980,8 @@ function createStadiumTpsState() {
     camYaw: 0,
     camPitch: 0.32,
     camDist: 6.8,
-    cam: { yaw: 0, pitch: -0.32, dist: 6.2, targetHeight: 0.72 }
+    ripples: [],
+    cam: { yaw: 0, pitch: -0.32, dist: 5.5, targetHeight: 0.72 }
   };
 
   base.stools = [
@@ -17193,9 +17194,30 @@ function stepStadiumTps(st, dt) {
   };
 }
 
-function computeStadiumWebglCamera(st) {
-  if (typeof computeWebglTpsCamera === 'function') {
-    return computeWebglTpsCamera(st);
+var HOI_AN_CAM_NAV = {
+  outerBounds: { minX: -14.0, maxX: 14.0, minZ: 1.0, maxZ: 27.0, minY: 0.45, maxY: 4.9 },
+  wallMargin: 0.45,
+  camBoxes: [],
+  slabs: []
+};
+
+function computeStadiumWebglCamera(st, camOpt) {
+  if (typeof computeWebglTpsCamera === 'function' && st && st.pig) {
+    var targetCam = camOpt || st.cam || { yaw: st.camYaw || 0, pitch: -0.32, dist: st.camDist || 5.5, targetHeight: 0.72 };
+    computeWebglTpsCamera(targetCam, st.pig, HOI_AN_CAM_NAV, st._lastDt || 0.016);
+    if (!targetCam.F) {
+      var fx = (targetCam.lookX || 0) - targetCam.pos.x;
+      var fy = (targetCam.lookY || 0.72) - targetCam.pos.y;
+      var fz = (targetCam.lookZ || 0) - targetCam.pos.z;
+      var fl = Math.hypot(fx, fy, fz) || 1;
+      var Fx = fx / fl, Fy = fy / fl, Fz = fz / fl;
+      var rx0 = -Fz, rz0 = Fx, rl = Math.hypot(rx0, rz0) || 1;
+      var Rx = rx0 / rl, Rz = rz0 / rl;
+      targetCam.F = { x: Fx, y: Fy, z: Fz };
+      targetCam.R = { x: Rx, y: 0, z: Rz };
+      targetCam.U = { x: -Fy * Rz, y: Fx * Rz - Fz * Rx, z: Fy * Rx };
+    }
+    return targetCam;
   }
   var lookX = st.pigX;
   var lookY = st.pigY + 0.85;
@@ -17306,7 +17328,16 @@ function renderStadiumWebglScene(wgl, cam, st, vw, vh) {
   }
 
   if (typeof wgl.beginFrame === 'function') {
-    wgl.beginFrame(vw, vh, cam, [0.11, 0.07, 0.05], [0.14, 0.09, 0.06], 22, 48);
+    wgl.beginFrame(vw, vh, cam, {
+      clearColor: [0.13, 0.08, 0.05, 1.0],
+      hemiLow: [0.42, 0.28, 0.18],
+      hemiHigh: [0.98, 0.84, 0.62],
+      sunDir: [0.25, 0.88, 0.35],
+      sunCol: [1.0, 0.88, 0.65],
+      wrapBias: 0.45,
+      fogCol: [0.16, 0.10, 0.07],
+      fogParams: [22, 48, 0.015]
+    });
   }
 
   var texSet = st._texSet || null;
