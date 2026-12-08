@@ -191,6 +191,7 @@ export const PixelHouseWebView = forwardRef<
       color-scheme:light;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    [hidden] { display: none !important; }
     html, body {
       width: 100%;
       height: 100%;
@@ -209,13 +210,12 @@ export const PixelHouseWebView = forwardRef<
       flex-direction: column;
       overflow: hidden;
       padding: 2px 10px 4px;
-      gap: 6px;
+      gap: 8px;
     }
     .house-fixed-top {
       flex: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
       background: var(--screen);
       z-index: 5;
     }
@@ -226,8 +226,28 @@ export const PixelHouseWebView = forwardRef<
       display: flex;
       flex-direction: column;
     }
-    .scene.house canvas { max-height: 28vh; width: 100%; height: auto; object-fit: contain; }
-    .scene.room canvas { max-height: 21vh; width: 100%; height: auto; object-fit: cover; }
+    .scene.house canvas, .scene.room canvas {
+      width: 100%;
+      height: auto;
+      max-height: 44vh;
+      object-fit: contain;
+      display: block;
+    }
+    .back-house-btn {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      z-index: 7;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.22)' : 'rgba(43, 33, 24, 0.20)'};
+      background: ${isPink ? 'rgba(255, 251, 253, 0.92)' : 'rgba(255, 251, 241, 0.92)'};
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font: 800 11.5px/1.2 var(--f-body);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(43, 33, 24, 0.14);
+    }
+    .back-house-btn:active { transform: scale(0.96); }
     .top {
       display: flex;
       align-items: center;
@@ -549,36 +569,27 @@ export const PixelHouseWebView = forwardRef<
       font: 600 11.5px/1.25 var(--f-body);
       color: var(--ink);
     }
-    .hud-note canvas { width: 26px; height: 22px; flex: none; image-rendering: pixelated; }
-    .hud-lvl-row {
+    .hud-note canvas { width: 24px; height: 20px; flex: none; image-rendering: pixelated; }
+    .hud-top3 {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 2px 2px 0;
+    }
+    .hud-top3 li {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      font: 600 11.5px/1.25 var(--f-body);
+      color: var(--ink);
+      padding: 3px 0;
+      border-top: 1px dashed ${isPink ? 'rgba(136, 19, 55, 0.12)' : 'rgba(43, 33, 24, 0.10)'};
     }
-    .hud-lvl-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #F4B93B;
-      color: #2B2118;
-      font: 800 12px/1.2 var(--f-display);
-    }
-    .hud-xp-bar {
-      height: 10px;
-      border-radius: 999px;
-      background: var(--screen);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
-      overflow: hidden;
-    }
-    .hud-xp-bar i {
-      display: block;
-      height: 100%;
-      background: var(--green);
-      border-radius: 999px;
-    }
+    .hud-top3 li:first-child { border-top: 0; }
+    .hud-top3 small { color: var(--muted); font-weight: 600; }
+    .hud-top3 b { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; }
     .hud-action-row {
       display: flex;
       gap: 6px;
@@ -894,21 +905,22 @@ export const PixelHouseWebView = forwardRef<
 </head>
 <body>
   <div class="house-app">
-    <!-- 1. KHỐI VIRTUAL CỐ ĐỊNH TRÊN ĐẦU: MẶT CẮT NGÔI NHÀ 2D + PHÒNG ẢO THU GỌN (KHÔNG TRƯỢT — QĐ 339) -->
+    <!-- 1. BANNER 2.5D LỚN DUY NHẤT (~44vh): CHUYỂN MƯỢT GIỮA TOÀN NHÀ 2.5D VÀ CẬN CẢNH PHÒNG 2.5D (QĐ 340) -->
     <div class="house-fixed-top">
-      <div class="scene house" style="margin-top:0">
-        <canvas id="map" width="176" height="108" role="img" aria-label="Mặt cắt ngôi nhà hai tầng sáu phòng"></canvas>
+      <div class="scene house" id="sceneHouse" style="margin-top:0">
+        <canvas id="map" width="176" height="108" role="img" aria-label="Ngôi nhà 2.5D hai tầng sáu phòng"></canvas>
         <div class="mapbtns" id="mapbtns"></div>
       </div>
 
-      <div class="scene room">
-        <canvas id="room" width="176" height="96" role="img" aria-label="Bên trong phòng đang chọn"></canvas>
+      <div class="scene room" id="sceneRoom" style="margin-top:0" hidden>
+        <canvas id="room" width="176" height="96" role="img" aria-label="Cận cảnh 2.5D phòng đang chọn"></canvas>
+        <button class="back-house-btn" type="button" id="backToHouse">← Toàn nhà</button>
         <button class="btn dark shoot" type="button" id="boothBtn" hidden>Chụp ảnh</button>
         <div class="bubble wrap" id="bubble2" role="status" aria-live="polite"></div>
       </div>
     </div>
 
-    <!-- 2. BẢNG PHÂN TÍCH SÂU & GAMIFICATION CỐ ĐỊNH BÊN DƯỚI (0 SCROLL) -->
+    <!-- 2. BẢNG PHÂN TÍCH DESIGN ART BÊN DƯỚI (BỎ LEVEL, 0 SCROLL) -->
     <div class="house-scroll-body">
       <div class="panel" id="panel" aria-live="polite"></div>
     </div>
@@ -1032,62 +1044,255 @@ const K={
 };
 function photo(c,k,x,y){(K[k]||K.pho)(c,x||0,y||0)}
 
+/* ====== THUẬT TOÁN DỰNG HÌNH OBLIQUE DIORAMA 2.5D (PIXEL ART 3 MẶT + BÓNG + ÁNH SÁNG — QĐ 340) ====== */
+const shadow25=(c,x,y,w,h,a=.18)=>R(c,x,y,w,h,'rgba(43,33,24,'+a+')');
+function glow25(c,cx,cy,rx,ry,col){
+  c.fillStyle=col;
+  for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++)if(x*x/(rx*rx)+y*y/(ry*ry)<=1)c.fillRect(cx+x,cy+y,1,1);
+}
+function box25(c,x,y,w,h,d,topCol,frontCol,sideCol,outCol='#2B2118'){
+  if(d<=0){R(c,x,y,w,h,outCol);R(c,x+1,y+1,Math.max(1,w-2),Math.max(1,h-2),frontCol);return}
+  for(let k=1;k<=d;k++){
+    R(c,x+k,y-k,w,1,topCol);
+    R(c,x+w+k-1,y-k,1,h,sideCol);
+  }
+  R(c,x,y,w,h,frontCol);
+  if(outCol){
+    R(c,x,y,1,h,outCol);
+    R(c,x,y+h-1,w,1,outCol);
+    R(c,x+d,y-d,w+1,1,outCol);
+    R(c,x+w+d,y-d,1,h,outCol);
+    for(let k=0;k<=d;k++){
+      R(c,x+k,y-k,1,1,outCol);
+      R(c,x+w+k,y+h-1-k,1,1,outCol);
+    }
+    R(c,x+1,y,w-1,1,'rgba(43,33,24,0.32)');
+    R(c,x+w-1,y+1,1,Math.max(1,h-2),'rgba(43,33,24,0.32)');
+  }
+}
+function roomShell25(c,wallCol,sideShade,floorLight,floorDark,depth){
+  const W=176,bw=W-depth*2,by=62;
+  // Tường hậu + họa tiết sọc dọc tinh tế
+  R(c,depth,0,bw,by,wallCol);
+  for(let x=depth+8;x<W-depth;x+=14)R(c,x,0,1,by,'rgba(255,255,255,0.22)');
+  R(c,depth,0,bw,2,'rgba(43,33,24,0.08)');
+  // Hai mảng tường hông nghiêng 2.5D
+  for(let k=0;k<depth;k++){
+    const fy=Math.round(by+(depth-k)*0.85);
+    R(c,k,0,1,fy,wallCol);
+    R(c,k,0,1,fy,'rgba(43,33,24,'+(0.14-k*0.006).toFixed(3)+')');
+    R(c,W-1-k,0,1,fy,wallCol);
+    R(c,W-1-k,0,1,fy,'rgba(43,33,24,'+(0.18-k*0.007).toFixed(3)+')');
+    R(c,k,fy-2,1,2,'#A87650');
+    R(c,W-1-k,fy-2,1,2,'#8A5A34');
+  }
+  // Gờ chân tường & bóng góc phòng
+  R(c,depth,by-3,bw,3,'#8A5A34');R(c,depth,by-3,bw,1,'#B07A48');
+  R(c,depth,0,2,by,'rgba(43,33,24,0.10)');R(c,W-depth-2,0,2,by,'rgba(43,33,24,0.12)');
+  // Sàn gỗ 2.5D phối ván + đường nối phối cảnh
+  R(c,0,by,W,96-by,floorLight);
+  for(let k=0;k<depth;k++){
+    const fy=Math.round(by+(depth-k)*0.85);
+    R(c,k,by,1,fy-by,sideShade);
+    R(c,W-1-k,by,1,fy-by,sideShade);
+  }
+  for(let y=by+6;y<96;y+=7)R(c,0,y,W,1,floorDark);
+  for(let i=-2;i<=6;i++){
+    const xTop=depth+i*24,xBot=xTop+(i-2)*8;
+    for(let y=by+1;y<96;y++){
+      const p=(y-by)/34;
+      const sx=Math.round(xTop+(xBot-xTop)*p);
+      if(sx>=0&&sx<W)R(c,sx,y,1,1,floorDark);
+    }
+  }
+  R(c,depth,by,bw,1,'#5E3A20');
+}
+
 function mini(c,id,r){
   const x=r.x,y=r.y;
-  if(id==='sanh'){R(c,x+2,y+10,10,26,'#5E3A20');R(c,x+3,y+11,8,25,'#8A5A34');R(c,x+9,y+24,2,2,'#F4B93B')}
-  else if(id==='bep'){R(c,x+4,y+8,11,28,'#DDE6EE');R(c,x+4,y+20,11,1,'#2B2118');R(c,x+26,y+26,24,10,'#A8754A');R(c,x+32,y+20,10,6,'#8B8B93')}
-  else if(id==='khach'){R(c,x+22,y+16,26,8,'#E86F8B');R(c,x+18,y+22,34,14,'#F08DA4');R(c,x+4,y+28,7,8,'#B5603A');E(c,x+7,y+24,5,5,C.leaf1)}
-  else if(id==='lamviec'){R(c,x+18,y+26,30,3,'#B07A48');R(c,x+20,y+29,3,7,'#8A5A34');R(c,x+44,y+29,3,7,'#8A5A34');R(c,x+27,y+18,12,8,'#2B2118');R(c,x+28,y+19,10,6,'#7FD4E0')}
-  else if(id==='anh'){[['#F4B93B'],['#F08DA4'],['#6DA9D9']].forEach((a,i)=>{R(c,x+3+i*16,y+5,12,12,'#4B2B21');R(c,x+4+i*16,y+6,10,10,a[0])})}
-  else if(id==='ngu'){R(c,x+3,y+28,30,8,'#8FC1E3');R(c,x+3,y+22,9,7,'#F9B8C4');R(c,x+38,y+22,9,11,'#FFFFFF');R(c,x+40,y+27,3,2,'#F4B93B')}
+  // Tường hông trái & bóng trần 2.5D cho từng phòng thu nhỏ
+  R(c,x,y,4,r.h-5,'rgba(43,33,24,0.10)');
+  R(c,x,y,r.w,2,'rgba(43,33,24,0.08)');
+  R(c,x,y+r.h-6,r.w,1,'rgba(43,33,24,0.22)');
+  if(id==='sanh'){
+    shadow25(c,x+18,y+34,26,3,.22);
+    box25(c,x+4,y+13,11,22,2,'#B07A48','#8A5A34','#5E3A20');
+    R(c,x+12,y+24,2,2,'#F4B93B');
+    R(c,x+19,y+33,24,4,'#C93A25');R(c,x+21,y+34,20,2,'#F4B93B');
+    box25(c,x+35,y+26,11,8,2,'#D9A878','#A8754A','#6B4426');
+  } else if(id==='bep'){
+    shadow25(c,x+4,y+35,13,2,.2);
+    box25(c,x+4,y+12,11,23,2,'#F2F6FA','#DDE6EE','#B8C7D6');
+    R(c,x+5,y+23,9,1,'#4B2B21');R(c,x+12,y+17,1,4,'#6B7280');
+    box25(c,x+23,y+26,22,9,2,'#F2E6CE','#A8754A','#6B4426');
+    box25(c,x+30,y+21,9,5,2,'#D1D5DB','#8B8B93','#52525B');
+  } else if(id==='khach'){
+    shadow25(c,x+16,y+35,28,3,.2);
+    box25(c,x+17,y+22,26,11,3,'#F7B1C2','#E86F8B','#C44A68');
+    R(c,x+20,y+23,6,4,'#F4B93B');R(c,x+34,y+23,6,4,'#8FC1E3');
+    box25(c,x+5,y+28,7,7,2,'#D97B48','#B5603A','#7C3F23');
+    E(c,x+8,y+23,5,4,C.leaf1);E(c,x+10,y+21,3,3,C.leafLight);
+  } else if(id==='lamviec'){
+    shadow25(c,x+15,y+35,30,2,.2);
+    box25(c,x+16,y+25,27,4,3,'#D9A878','#B07A48','#6B4426');
+    R(c,x+18,y+29,2,6,'#5E3A20');R(c,x+39,y+29,2,6,'#5E3A20');
+    box25(c,x+23,y+17,13,7,2,'#4B3B2E','#2B2118','#1A130E');
+    R(c,x+24,y+18,11,5,'#7FD4E0');
+    box25(c,x+6,y+13,10,13,1,'#FFFDF7','#F7EFDA','#D6C7A3');
+  } else if(id==='anh'){
+    shadow25(c,x+31,y+35,16,2,.22);
+    box25(c,x+32,y+12,13,22,2,'#F27A63','#E0452B','#A82D19');
+    R(c,x+34,y+16,8,15,'#6DA9D9');
+    [['#F4B93B'],['#F08DA4'],['#6DA9D9']].forEach((a,i)=>{
+      box25(c,x+4+i*9,y+10,7,8,1,'#FFFBF1',a[0],'#8A5A34');
+    });
+  } else if(id==='ngu'){
+    shadow25(c,x+4,y+35,29,2,.2);
+    box25(c,x+5,y+26,25,8,3,'#8FC1E3','#6DA9D9','#4A7FA8');
+    R(c,x+7,y+23,7,4,'#F9B8C4');
+    box25(c,x+36,y+24,9,10,2,'#FFFDF7','#E8D8B8','#B59F76');
+    glow25(c,x+41,y+19,6,4,'rgba(244,185,59,0.28)');
+    box25(c,x+38,y+19,5,5,1,'#FFE082','#F4B93B','#B97A14');
+  }
 }
 
 function drawMap(c,t,sel){
   const rd=mulberry32(5);
-  R(c,0,0,176,108,'#CFE8D8');for(let i=0;i<14;i++)R(c,(rd()*176)|0,(rd()*10)|0,7,1,'#E6F5EC');
-  R(c,0,102,176,6,'#86B866');for(let i=0;i<30;i++)R(c,(rd()*176)|0,103+((rd()*4)|0),2,1,'#74A659');
-  R(c,76,102,16,6,'#E4D6B0');
-  R(c,2,2,172,13,C.roof);
-  for(let y=4;y<13;y+=3){R(c,2,y,172,1,C.roofDark);for(let x=(y%2?2:5);x<174;x+=6)R(c,x,y+1,1,2,C.roofDark)}
-  for(let x=2;x<174;x+=6)R(c,x,2,3,1,C.roofLight);
-  R(c,2,14,172,2,'#4B2B21');R(c,18,0,8,3,C.roofDark);
-  R(c,6,16,164,87,'#4B2B21');
+  R(c,0,0,176,108,'#CFE8D8');
+  for(let i=0;i<14;i++)R(c,(rd()*176)|0,(rd()*10)|0,8,1,'#E6F5EC');
+  // Sân vườn nền cỏ 2.5D & lối lát đá
+  R(c,0,101,176,7,'#86B866');
+  for(let i=0;i<32;i++)R(c,(rd()*176)|0,102+((rd()*5)|0),2,1,'#74A659');
+  R(c,74,101,20,7,'#E4D6B0');R(c,74,101,20,1,'#CBB98A');
+  // Mái ngói 2.5D có chiều sâu phải & ống khói nhả khói
+  box25(c,18,0,7,4,2,C.roofLight,C.roof,C.roofDark,'#4B2B21');
+  const smY=Math.round((t*5)%6);
+  R(c,21,Math.max(0,0),2,1,'rgba(255,255,255,0.6)');
+  if(smY<4)R(c,23+Math.round(Math.sin(t*2)),1,2,1,'rgba(255,255,255,0.45)');
+  box25(c,3,4,167,11,3,C.roofLight,C.roof,C.roofDark,'#4B2B21');
+  for(let y=6;y<14;y+=3){R(c,4,y,165,1,C.roofDark);for(let x=(y%2?4:7);x<169;x+=6)R(c,x,y+1,1,2,C.roofDark)}
+  // Khung nhà 2.5D hông phải nổi khối
+  R(c,170,15,4,87,'#8A5A34');R(c,170,15,1,87,'#5E3A20');
+  R(c,6,15,164,87,'#4B2B21');
   Object.entries(HR).forEach(([id,r])=>{
-    R(c,r.x,r.y,r.w,r.h,r.wall);R(c,r.x,r.y+r.h-4,r.w,4,'#C99A6B');R(c,r.x,r.y+r.h-4,r.w,1,'#A87650');mini(c,id,r);
+    R(c,r.x,r.y,r.w,r.h,r.wall);
+    R(c,r.x,r.y+r.h-5,r.w,5,'#C99A6B');
+    R(c,r.x,r.y+r.h-5,r.w,1,'#A87650');
+    mini(c,id,r);
   });
-  R(c,6,56,164,4,'#8A5A34');R(c,8,56,160,1,'#B07A48');
-  for(let i=0;i<11;i++){const x=76+i*3,h=4*(i+1);R(c,x,98-h,3,h,'#A87650');R(c,x,98-h,3,1,'#D9A878')}
+  // Dầm gỗ tầng 2 & cầu thang 2.5D
+  R(c,6,55,164,5,'#8A5A34');R(c,8,55,160,1,'#D9A878');
+  for(let i=0;i<11;i++){
+    const x=76+i*3,h=4*(i+1);
+    R(c,x,98-h,3,h,'#A87650');R(c,x,98-h,3,1,'#E6C090');R(c,x+2,99-h,1,Math.max(1,h-1),'#6B4426');
+  }
+  // Viền chọn phòng phát sáng 2.5D
   const s=HR[sel],g=(Math.floor(t*2)%2)?'#F4B93B':'#FFFBF1';
   R(c,s.x-2,s.y-2,s.w+4,2,g);R(c,s.x-2,s.y+s.h,s.w+4,2,g);R(c,s.x-2,s.y-2,2,s.h+4,g);R(c,s.x+s.w,s.y-2,2,s.h+4,g);
 }
 
 const FURN={
-  sanh:(c,t)=>{R(c,6,20,28,46,'#5E3A20');R(c,8,22,24,44,'#8A5A34');for(let y=26;y<64;y+=6)R(c,8,y,24,1,'#6B4426');
-    R(c,12,26,16,10,'#BFE3E8');R(c,25,46,3,3,'#F4B93B');R(c,52,76,72,14,'#C93A25');R(c,55,79,66,8,'#F4D58A');R(c,58,82,60,2,'#E0452B');
-    ob(c,132,46,36,20,'#8A5A34');R(c,134,49,32,6,'#C99A6B');R(c,134,57,32,6,'#C99A6B');R(c,138,51,8,4,'#F9B8C4');R(c,152,51,8,4,'#6DA9D9');R(c,142,59,8,4,'#F4B93B')},
-  bep:(c,t)=>{ob(c,6,14,24,52,'#DDE6EE');R(c,8,38,20,1,'#2B2118');R(c,24,22,2,10,'#8B8B93');R(c,24,42,2,10,'#8B8B93');R(c,12,20,4,4,'#E0452B');R(c,17,26,4,4,'#F4B93B');
-    ob(c,118,44,58,22,'#A8754A');R(c,118,41,58,4,'#E8D6B4');R(c,146,46,1,20,'#8A5A34');
-    ob(c,132,30,16,11,'#8B8B93');R(c,150,33,5,2,'#6B6B73');
-    for(let i=0;i<3;i++){const yy=26-((t*6+i*4)%12);R(c,136+i*5,Math.round(yy),1,3,'rgba(255,255,255,.75)')}
-    R(c,158,12,1,6,'#4B2B21');ob(c,155,18,8,8,'#4B4B52');R(c,163,21,6,2,'#2B2118')},
-  lamviec:(c,t)=>{ob(c,6,12,24,30,'#F7EFDA');R(c,10,34,6,1,'#E0452B');R(c,15,28,1,7,'#E0452B');R(c,15,28,8,1,'#E0452B');R(c,22,22,1,7,'#E0452B');R(c,21,19,3,3,'#E0452B');
-    R(c,17,44,2,3,'#4B2B21');E(c,18,53,7,6,'#E0452B');R(c,12,53,13,2,'#BFE3E8');
-    R(c,98,48,72,4,'#B07A48');R(c,100,52,4,14,'#8A5A34');R(c,164,52,4,14,'#8A5A34');
-    ob(c,122,36,24,12,'#2B2118');R(c,124,38,20,8,'#7FD4E0');R(c,118,48,32,2,'#CFC6B6');ob(c,156,42,6,6,'#FFFFFF')},
-  khach:(c,t)=>{ob(c,92,40,76,16,'#E86F8B');ob(c,88,50,84,16,'#F08DA4');R(c,96,44,12,8,'#F4B93B');R(c,150,44,12,8,'#8FC1E3');
-    ob(c,10,50,14,14,'#B5603A');E(c,17,42,9,8,C.leaf1);E(c,14,40,4,4,C.leafLight);R(c,18,38,2,2,'#F59BB0');
-    ob(c,64,52,14,14,'#F4B93B');R(c,68,48,6,4,'#B97A14')},
-  ngu:(c,t)=>{ob(c,4,52,64,16,'#8A5A34');R(c,6,44,60,10,'#FFFBF1');R(c,8,40,16,10,'#F9B8C4');R(c,26,44,38,10,'#8FC1E3');R(c,26,48,38,2,'#6DA9D9');
-    ob(c,128,10,34,30,'#CFE8F2');R(c,144,10,2,30,'#2B2118');R(c,128,24,34,2,'#2B2118');E(c,136,18,4,4,'#FFF4B0');
-    R(c,132,52,34,3,'#8A5A34');ob(c,140,40,16,12,'#E9F4F6');R(c,143,44,4,2,'#F4B93B');R(c,149,46,4,2,'#F4B93B');R(c,142,38,12,2,'#F9B8C4')},
+  sanh:(c,t)=>{
+    // Cửa gỗ chính 2.5D + thảm chùi chân + tủ giày 2 tầng + đèn lồng ấm + chậu cây
+    glow25(c,88,20,26,18,'rgba(244,185,59,0.16)');
+    R(c,87,0,2,10,'#4B2B21');
+    box25(c,83,10,10,6,2,'#FFFDF7','#F4B93B','#D9931E');
+    box25(c,12,20,26,43,2,'#B07A48','#8A5A34','#5E3A20');
+    for(let y=26;y<60;y+=7)R(c,14,y,22,1,'#6B4426');
+    R(c,16,25,14,10,'#BFE3E8');R(c,32,44,3,3,'#F4B93B');
+    shadow25(c,48,74,78,16,0.22);
+    R(c,48,74,78,15,'#C93A25');R(c,51,77,72,9,'#F4D58A');R(c,54,80,66,3,'#E0452B');
+    shadow25(c,126,61,38,5,0.24);
+    box25(c,126,45,36,18,5,'#D9A878','#A8754A','#6B4426');
+    R(c,129,48,30,6,'#6B4426');R(c,129,56,30,5,'#6B4426');
+    R(c,132,50,7,3,'#F9B8C4');R(c,143,50,8,3,'#6DA9D9');R(c,136,58,9,3,'#F4B93B');
+  },
+  bep:(c,t)=>{
+    // Tủ lạnh 2 cửa 2.5D + bàn bếp mặt đá + bếp từ rực sáng + nồi phở bốc khói + chảo treo + ghế đẩu
+    shadow25(c,10,61,24,6,0.24);
+    box25(c,10,15,22,48,5,'#F8FAFC','#DDE6EE','#B8C7D6');
+    R(c,11,38,20,1,'#2B2118');R(c,28,22,2,10,'#6B7280');R(c,28,42,2,10,'#6B7280');
+    R(c,14,20,4,4,'#E0452B');R(c,19,26,4,4,'#F4B93B');
+    box25(c,54,14,28,4,2,'#D9A878','#A8754A','#6B4426');
+    R(c,58,9,4,5,'#E0452B');R(c,64,8,4,6,'#5EA04C');R(c,70,10,4,4,'#F4B93B');
+    shadow25(c,104,61,60,6,0.24);
+    box25(c,106,42,54,21,5,'#F2EAD8','#A8754A','#6B4426');
+    R(c,132,45,1,17,'#6B4426');R(c,126,49,3,4,'#D9A878');R(c,137,49,3,4,'#D9A878');
+    R(c,115,39,14,3,'#2B2118');R(c,118,40,8,1,'#E0452B');
+    box25(c,116,29,12,10,3,'#D1D5DB','#8B8B93','#52525B');
+    R(c,129,32,4,2,'#52525B');
+    for(let i=0;i<3;i++){const yy=25-((t*6+i*4)%12);R(c,120+i*4,Math.round(yy),1,3,'rgba(255,255,255,.78)')}
+    box25(c,143,35,10,7,2,'#E7C9A0','#6B3F26','#4B2B21');
+    box25(c,88,67,16,10,3,'#D9A878','#B07A48','#6B4426');
+  },
+  lamviec:(c,t)=>{
+    // Bảng kế hoạch 2.5D + bàn làm việc gỗ sồi 2.5D + màn hình sáng + tháp PC + nón bảo hiểm đỏ + ghế xoay
+    box25(c,10,12,24,26,2,'#FFFDF7','#F7EFDA','#D6C7A3');
+    R(c,14,31,6,1,'#E0452B');R(c,19,25,1,7,'#E0452B');R(c,19,25,7,1,'#E0452B');R(c,25,20,1,6,'#E0452B');
+    E(c,22,50,7,6,'#E0452B');R(c,16,50,13,2,'#BFE3E8');
+    shadow25(c,88,61,72,6,0.22);
+    box25(c,92,43,64,4,6,'#E0B484','#B07A48','#6B4426');
+    R(c,94,47,4,16,'#6B4426');R(c,150,47,4,16,'#6B4426');
+    glow25(c,124,33,18,12,'rgba(127,212,224,0.20)');
+    box25(c,111,26,24,14,3,'#4B3B2E','#2B2118','#1A130E');
+    R(c,113,28,20,10,'#7FD4E0');R(c,116,30,10,2,'#FFFFFF');
+    box25(c,141,28,10,14,3,'#9CA3AF','#4B5563','#374151');
+    R(c,144,31,2,2,'#5E9A57');
+    box25(c,104,40,18,2,2,'#F3F4F6','#D1D5DB','#9CA3AF');
+    box25(c,132,37,6,5,2,'#FFFFFF','#F3F4F6','#D1D5DB');
+  },
+  khach:(c,t)=>{
+    // Ghế sofa nhung hồng 2.5D + bàn trà + ly cà phê & hộp quà + cây trầu bà + đèn cây tỏa sáng
+    glow25(c,156,28,18,18,'rgba(244,185,59,0.22)');
+    R(c,156,28,2,34,'#4B2B21');box25(c,148,18,16,10,2,'#FFFDF7','#F4B93B','#D9931E');
+    shadow25(c,76,61,70,7,0.24);
+    box25(c,78,42,64,20,6,'#F7B1C2','#E86F8B','#C44A68');
+    box25(c,74,47,10,15,6,'#F9C8D4','#F08DA4','#C44A68');
+    box25(c,136,47,10,15,6,'#F9C8D4','#F08DA4','#C44A68');
+    box25(c,88,45,12,8,2,'#FFE082','#F4B93B','#B97A14');
+    box25(c,120,45,12,8,2,'#BFE3E8','#8FC1E3','#5B8DB3');
+    shadow25(c,92,78,34,6,0.2);
+    box25(c,94,70,28,8,4,'#E0B484','#B07A48','#6B4426');
+    R(c,101,64,5,5,'#6B3F26');R(c,112,64,7,5,'#E0452B');
+    shadow25(c,14,61,18,5,0.22);
+    box25(c,16,49,14,13,3,'#D97B48','#B5603A','#7C3F23');
+    E(c,23,41,9,8,C.leaf1);E(c,20,39,4,4,C.leafLight);R(c,24,37,2,2,'#F59BB0');
+  },
+  ngu:(c,t)=>{
+    // Giường gỗ 2.5D có đầu giường + chăn xanh gối hồng + cửa sổ ánh trăng + tủ đầu giường đèn ngủ + kệ heo vàng
+    glow25(c,142,24,26,22,'rgba(255,244,176,0.20)');
+    box25(c,124,10,34,28,2,'#E8F4FA','#CFE8F2','#9FC5D6');
+    R(c,140,10,2,28,'#2B2118');R(c,124,23,34,2,'#2B2118');E(c,133,17,4,4,'#FFF4B0');
+    shadow25(c,10,61,66,7,0.24);
+    box25(c,10,41,8,21,5,'#B07A48','#8A5A34','#5E3A20');
+    box25(c,16,49,56,14,7,'#FFFDF7','#8A5A34','#5E3A20');
+    box25(c,18,45,16,6,6,'#FFD6DF','#F9B8C4','#EE90A6');
+    box25(c,32,45,38,9,6,'#B5DBF2','#8FC1E3','#6DA9D9');
+    shadow25(c,86,61,20,6,0.22);
+    box25(c,86,49,18,13,4,'#D9A878','#A8754A','#6B4426');
+    glow25(c,95,41,10,8,'rgba(244,185,59,0.28)');
+    box25(c,90,39,10,8,2,'#FFFDF7','#F4B93B','#B97A14');
+    box25(c,126,47,30,4,3,'#D9A878','#8A5A34','#5E3A20');
+    box25(c,135,38,12,8,3,'#FFE082','#F4B93B','#B97A14');
+    R(c,139,38,4,1,'#2B2118');
+  },
   anh:(c,t,v)=>{
-    ob(c,10,48,60,18,'#8A5A34');
+    // Tủ sách album 2.5D + thảm hồng + dải hông 2.5D cho Photobooth gốc prototype
+    shadow25(c,10,61,60,6,0.24);
+    box25(c,10,45,56,18,5,'#D9A878','#8A5A34','#5E3A20');
     ['#E0452B','#F4B93B','#6DA9D9','#5E9A57'].forEach((col,i)=>{
-      R(c,13+i*7,50,5,14,col);
-      R(c,41+i*7,50,5,14,col);
+      R(c,13+i*6,48,5,13,col);
+      R(c,40+i*6,48,5,13,col);
     });
+    // Cạnh hông phải 2.5D nối liền máy Photobooth chuẩn prototype
+    for(let k=1;k<=4;k++){
+      R(c,130+k,18-k,40,1,'#F27A63');
+      R(c,170+k-1,18-k,1,48,'#A82D19');
+    }
+    shadow25(c,128,64,46,5,0.22);
     booth(c,t);
-    R(c,84,78,40,10,'#E9B8C4');
+    shadow25(c,78,76,44,12,0.18);
+    R(c,78,76,44,11,'#F0A8BA');R(c,81,79,38,5,'#FFE3E8');
   }
 };
 
@@ -1137,12 +1342,10 @@ function board(c,x,y,w,h,mn){
 }
 function drawRoom(c,id,t,v){
   const r=HR[id];
-  R(c,0,0,176,96,r.wall);R(c,0,56,176,8,'rgba(0,0,0,.07)');
-  R(c,0,64,176,32,'#C99A6B');for(let x=0;x<176;x+=22)R(c,x,64,1,32,'#B8865A');for(let y=74;y<96;y+=11)R(c,0,y,176,1,'#B8865A');
-  R(c,0,62,176,3,'#8A5A34');
+  roomShell25(c,r.wall,'#B48556','#C99A6B','#B58355',10);
   FURN[id](c,t,v);
-  if(id==='anh'){for(let i=0;i<4;i++)frame(c,6+i*30,6,v.frames[i%v.frames.length])}
-  else{board(c,66,8,52,32,v.mini);frame(c,36,8,v.frames[0]);frame(c,126,8,v.frames[1%v.frames.length])}
+  if(id==='anh'){for(let i=0;i<4;i++)frame(c,10+i*28,6,v.frames[i%v.frames.length])}
+  else{board(c,62,8,48,28,v.mini);frame(c,32,8,v.frames[0]);frame(c,116,8,v.frames[1%v.frames.length])}
 }
 
 /* DỮ LIỆU TÀI CHÍNH & MẪU */
@@ -1235,7 +1438,7 @@ function insight(id,M){
   return \`Heo treo \${M.items.length} tấm ảnh lên tường. Tấm đắt nhất là \${biggest(M).name}.\`;
 }
 
-const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',hudTab:'chart',selBar:null,v:null};
+const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',stage:'house',hudTab:'overview',selBar:null,v:null};
 const SAV={goals:[['Quỹ khẩn cấp',12400000,30000000],['Du lịch Đà Lạt',3200000,10000000],['Mua laptop',2500000,20000000]],trend:[6.2,8.1,9.4,11.9,15.6,18.1],tl:['T6','T7','T8','T9','T10','T11']};
 function viewFor(id){
   const M=month(S.month),norm=(a,l)=>a.map(v=>({v:Math.min(1,v/(l*1.15)),over:v>l}));
@@ -1263,16 +1466,16 @@ function portalHTML(id){
 }
 
 function panelHTML(id){
-  const M=month(S.month),r=HR[id],tab=S.hudTab||'chart';
-  const tabsBar=\`<div class="hud-tabs" role="tablist"><button class="hud-tab" type="button" data-hud="chart" aria-pressed="\${tab==='chart'}">Biểu đồ</button><button class="hud-tab" type="button" data-hud="deep" aria-pressed="\${tab==='deep'}">Chỉ số sâu</button><button class="hud-tab" type="button" data-hud="level" aria-pressed="\${tab==='level'}">Cấp độ</button></div>\`;
+  const M=month(S.month),r=HR[id],tab=(S.hudTab==='detail'?'detail':'overview');
+  const tabsBar=\`<div class="hud-tabs" role="tablist"><button class="hud-tab" type="button" data-hud="overview" aria-pressed="\${tab==='overview'}">Tổng quan</button><button class="hud-tab" type="button" data-hud="detail" aria-pressed="\${tab==='detail'}">Chi tiết</button></div>\`;
   const topRow=\`<div class="hud-top"><span class="hud-title">\${r.n} · T\${M.m}</span>\${tabsBar}</div>\`;
 
-  // Tính chỉ số sâu (Deep Analytics) & Cấp độ (Gamification kỷ luật ngân sách + Streak)
+  // Tính chỉ số sâu từ dữ liệu thật theo tháng & phòng
   const todayDay = Math.max(1, new Date().getDate());
   const elapsed = (M.m === (new Date().getMonth() + 1)) ? todayDay : M.days;
   const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':null;
   const roomTotal = roomCat ? M.cat[roomCat] : M.total;
-  const roomItems = M.items.filter(i => !roomCat || i.cat === roomCat);
+  const roomItems = M.items.filter(i => !roomCat || i.cat === roomCat).sort((a,b)=>b.amt-a.amt);
   const burnPerDay = Math.round(roomTotal / Math.max(1, elapsed));
   const remainingBudget = Math.max(0, (M.income || 0) - M.total);
   const overallBurn = Math.round(M.total / Math.max(1, elapsed));
@@ -1280,16 +1483,12 @@ function panelHTML(id){
   const saveRate = (M.income || 0) > 0 ? Math.max(0, Math.round(((M.income - M.total) / M.income) * 100)) : 0;
   const topItem = biggest(M, roomCat);
 
-  const lvlNum = Math.min(5, 1 + Math.floor((STREAK || 0) / 7) + (M.over === 0 ? 1 : 0));
-  const lvlPct = Math.min(100, Math.round(((STREAK || 0) % 7) / 7 * 100) + (M.over === 0 ? 25 : 5));
-  const lvlTitle = lvlNum >= 5 ? 'Bậc thầy giữ ví' : lvlNum >= 3 ? 'Chủ nhà gọn gàng' : 'Tân binh tiết kiệm';
-
   let bodyHTML = '';
-  if (tab === 'chart') {
+  if (tab === 'overview') {
     const kpisHTML = id === 'sanh'
       ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Còn</span><b>\${fmtK(Math.max(0, M.income - M.total))} đ</b></div></div>\`
       : id === 'ngu'
-      ? \`<div class="hud-kpis two"><div class="hud-kpi ok"><span>Tổng hũ</span><b>\${fmtK(REAL_SAVED)} đ</b></div><div class="hud-kpi"><span>Chuỗi Streak</span><b>\${STREAK || 0} ngày</b></div></div>\`
+      ? \`<div class="hud-kpis two"><div class="hud-kpi ok"><span>Tổng hũ</span><b>\${fmtK(REAL_SAVED)} đ</b></div><div class="hud-kpi"><span>Chuỗi giữ ví</span><b>\${STREAK || 0} ngày</b></div></div>\`
       : id === 'anh'
       ? \`<div class="hud-kpis two"><div class="hud-kpi"><span>Số ảnh</span><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="hud-kpi bad"><span>Tổng chi</span><b>\${fmtK(M.total)} đ</b></div></div>\`
       : \`<div class="hud-kpis two"><div class="hud-kpi"><span>Đã chi \${r.n}</span><b>\${fmtK(roomTotal)} đ</b></div><div class="hud-kpi"><span>Chiếm</span><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
@@ -1311,8 +1510,14 @@ function panelHTML(id){
       ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0"><span class="sub" style="margin:0">Chưa có bức ảnh nào trong tháng này</span><button class="hud-btn primary" type="button" id="goBooth">Chụp ngay</button></div>\`
       : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span>\${!roomCat?\`<button class="hud-tab" type="button" data-grain="\${S.grain==='thang'?'tuan':'thang'}" aria-pressed="true">\${S.grain==='thang'?'Theo tuần':'Theo ngày'}</button>\`:''}</div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, fmtK(lim), S.selBar)}</div>\`;
 
-    bodyHTML = \`\${kpisHTML}<div class="hud-chart-wrap">\${chartInner}</div>\${id==='sanh'?stackHTML(M):''}\`;
-  } else if (tab === 'deep') {
+    bodyHTML = \`\${kpisHTML}<div class="hud-chart-wrap">\${chartInner}</div>\${id==='sanh'?stackHTML(M):''}<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${insight(id, M)}</span></div>\`;
+  } else {
+    const top3HTML = roomItems.length
+      ? \`<ul class="hud-top3">\` + roomItems.slice(0, 3).map(it => \`<li><span>\${it.name} <small>· ngày \${it.d}</small></span><b>\${money(it.amt)}</b></li>\`).join('') + \`</ul>\`
+      : \`<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>Chưa có giao dịch nào ở phòng này.</span></div>\`;
+    const portalBtn = HOUSE_PORTALS[id]
+      ? \`<button class="hud-btn primary" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button>\`
+      : (id === 'anh' ? \`<button class="hud-btn primary" type="button" id="goBooth">Chụp ảnh mới</button>\` : '');
     bodyHTML = \`
       <div class="hud-kpis two">
         <div class="hud-kpi bad"><span>Đốt tiền / ngày</span><b>\${fmtK(burnPerDay)} đ</b></div>
@@ -1320,23 +1525,8 @@ function panelHTML(id){
         <div class="hud-kpi ok"><span>Tỉ lệ giữ tiền</span><b>\${saveRate}%</b></div>
         <div class="hud-kpi"><span>Khoản lớn nhất</span><b>\${topItem.amt>0 ? fmtK(topItem.amt)+' đ' : '0 đ'}</b></div>
       </div>
-      <div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${insight(id, M)}</span></div>
-    \`;
-  } else {
-    const portalBtn = HOUSE_PORTALS[id]
-      ? \`<button class="hud-btn" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button>\`
-      : (id === 'anh' ? \`<button class="hud-btn" type="button" id="goBooth">Chụp ảnh mới</button>\` : '');
-    bodyHTML = \`
-      <div class="hud-lvl-row">
-        <span class="hud-lvl-badge">Lv.\${lvlNum} · \${lvlTitle}</span>
-        <span style="font:700 11.5px var(--f-body);color:var(--muted)">Chuỗi \${STREAK || 0} ngày</span>
-      </div>
-      <div class="hud-xp-bar"><i style="width:\${lvlPct}%"></i></div>
-      <div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${M.over===0 ? 'Không ngày nào lố hạn mức! Phòng đang rất gọn.' : 'Lố hạn mức ' + M.over + ' ngày, chạm vào phòng để xem nhé.'}</span></div>
-      <div class="hud-action-row">
-        <button class="hud-btn primary" type="button" data-cheer="1">Vỗ tay cùng Heo</button>
-        \${portalBtn}
-      </div>
+      \${top3HTML}
+      \${portalBtn ? \`<div class="hud-action-row">\${portalBtn}</div>\` : ''}
     \`;
   }
 
@@ -1368,7 +1558,7 @@ function routeTo(id){
 }
 function arrive(){
   mp.room=mp.target;mp.moving=false;
-  if(S.sel===mp.room)enterRoomView();
+  if(S.sel===mp.room&&S.stage==='room'&&!rp.present)enterRoomView();
   if(tourOn)tourWait=5.5;
 }
 function updMap(dt){
@@ -1444,9 +1634,22 @@ function refresh(){
   const rtEl=document.getElementById('roomTag');if(rtEl)rtEl.textContent=HR[S.sel].n+' · '+HR[S.sel].sub;
   const hsubEl=document.getElementById('hsub');if(hsubEl)hsubEl.textContent=\`Tháng \${M.m} · chi \${fmtK(M.total)} đ · \${M.items.length} biên lai\`;
 }
+function setStage(st){
+  S.stage = st;
+  const hEl = document.getElementById('sceneHouse'), rEl = document.getElementById('sceneRoom');
+  if (hEl) hEl.hidden = (st !== 'house');
+  if (rEl) rEl.hidden = (st !== 'room');
+  if (st === 'room') {
+    enterRoomView();
+  }
+}
+const backHouseBtn = document.getElementById('backToHouse');
+if (backHouseBtn) backHouseBtn.addEventListener('click', () => setStage('house'));
+
 function selectRoom(id){
-  if(!HR[id]||(id===S.sel&&(rp.present||mp.target===id)))return;
-  S.sel=id;refresh();
+  if(!HR[id])return;
+  S.sel=id;S.selBar=null;refresh();
+  setStage('room');
   try {
     const payload = JSON.stringify({
       type: 'ROOM_SELECTED',
@@ -1458,9 +1661,7 @@ function selectRoom(id){
       window.parent.postMessage(payload, '*');
     }
   } catch(e) {}
-  if(mp.moving&&mp.target===id){rp.present=false;return}
-  if(!mp.moving&&mp.room===id){enterRoomView();return}
-  rp.present=false;routeTo(id);
+  routeTo(id);
 }
 window.selectRoom = selectRoom;
 
@@ -1481,7 +1682,7 @@ function walkRoomTo(x,y,dur){
   rp.after=()=>{rp.mode='idle';rp.t=0;rp.dur=dur||1.5};
 }
 function goBooth(){
-  if(S.sel!=='anh'){
+  if(S.sel!=='anh'||S.stage!=='room'){
     pendingBooth=true;
     selectRoom('anh');
     return;
@@ -1544,11 +1745,6 @@ if(panelEl){
     S.selBar=Number(barEl.dataset.bar);
     paintPanel();
     if(rp.present){rp.mode='happy';rp.t=0;rp.dur=0.8}
-    return;
-  }
-  if(e.target.closest('[data-cheer]')){
-    if(rp.present){rp.mode='happy';rp.t=0;rp.dur=2.2}
-    say2('Heo tung hoa cổ vũ giữ ví cực đỉnh! 🎉',2400);
     return;
   }
   const pt=e.target.closest('[data-portal]');

@@ -2616,3 +2616,15 @@
     1. **`Biểu đồ`:** Strip KPI gọn + SVG cột/đường tương tác (chạm trực tiếp vào cột/điểm `data-bar` để xem giá trị chính xác trong pill readout) + dải màu phân bổ danh mục.
     2. **`Chỉ số sâu`:** Lưới 2×2 các chỉ số sâu tính từ dữ liệu thật (`Đốt tiền/ngày`, `Runway ví`, `Tỉ lệ giữ tiền`, `Khoản lớn nhất`) + 1 dòng nhận xét ngắn của Heo 24×20.
     3. **`Cấp độ`:** Gamification Cấp độ phòng ảo (`Lv.1–Lv.5` theo kỷ luật ngân sách & Streak thật, 0 điểm ảo FEP) + thanh tiến trình + nút tương tác `"Vỗ tay cùng Heo"` (`data-cheer`) kích hoạt chú Heo nhảy múa thả tim ngay trong Phòng ảo phía trên.
+
+### Quyết định 340: Tab Nhà Banner 2.5D Oblique Diorama Lớn + Phân Tích Design Art Bỏ Level (Zero-Scroll)
+- **1 Banner 2.5D lớn (~44vh) chuyển cảnh mượt (`PixelHouseWebView.tsx`):**
+  - Mặc định hiển thị toàn cảnh **Ngôi nhà 2.5D cắt lớp 6 phòng** (`#sceneHouse`, canvas `#map` 176×108); khi người dùng chạm trực tiếp vào bất kỳ phòng nào, banner chuyển sang **Cận cảnh 2.5D chi tiết đồ vật của phòng đó** (`#sceneRoom`, canvas `#room` 176×96) kèm nút góc trái **`← Toàn nhà`** (`id="backToHouse"`).
+  - Tỷ lệ sân khấu lớn (`max-height: 44vh`, giữ nguyên buffer 176×108 và 176×96 không nhân DPR theo Rule 4 để phóng to Nearest-Neighbor sắc nét từng hạt pixel).
+- **Thuật toán Oblique Diorama 2.5D (`box25`, `roomShell25`, `shadow25`, `glow25`):**
+  - Nâng cấp toàn bộ 6 phòng (`Sảnh`, `Bếp`, `Phòng khách`, `Phòng làm việc`, `Phòng ảnh`, `Phòng ngủ`) ở cả bản thu nhỏ lẫn cận cảnh bằng khối lập thể 3 mặt (`top`, `front`, `side`) kèm bóng đổ tiếp đất (`shadow25`), hốc tường góc nghiêng (`roomShell25`) và quầng sáng ấm (`glow25`).
+- **Phần Phân Tích Design Art bên dưới (Bỏ Level, 100% Zero-Scroll):**
+  - Loại bỏ hoàn toàn tab `Cấp độ` (Level/XP) và nút `Vỗ tay cùng Heo`.
+  - Giữ lại 2 tab gọn đẹp như bố cục chuẩn Design Art bên dưới banner 2.5D:
+    1. **`Tổng quan` (`data-hud="overview"`):** 2–3 KPI phòng + biểu đồ SVG tương tác chạm cột (`data-bar`) + dải tỉ lệ danh mục (`stackHTML`) + 1 dòng **`Heo đọc số`** có avatar heo 24×20 (tại `Phòng ảnh` khi chưa có ảnh giữ nguyên trạng thái trống + nút `id="goBooth"`).
+    2. **`Chi tiết` (`data-hud="detail"`):** Lưới 2×2 chỉ số phân tích sâu (`Đốt tiền / ngày`, `Runway ví`, `Tỉ lệ giữ tiền`, `Khoản lớn nhất`) + Top 3 giao dịch lớn nhất của phòng + nút portal điều hướng (`HOUSE_PORTALS`).

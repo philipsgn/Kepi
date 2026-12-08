@@ -13844,15 +13844,60 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       !house266.includes('Ra vườn chơi với heo') &&
       !house266.includes('id="toGarden"') &&
       house266.includes('data-hud=') &&
-      house266.includes('data-bar=') &&
-      house266.includes('data-cheer') &&
-      house266.includes('Biểu đồ') &&
-      house266.includes('Chỉ số sâu') &&
-      house266.includes('Cấp độ'),
-    'PixelHouseWebView must be 100% zero-scroll, remove Ra vườn chơi với heo, and render 3-tab interactive HUD (Biểu đồ, Chỉ số sâu, Cấp độ)'
+      house266.includes('data-bar='),
+    'PixelHouseWebView must be 100% zero-scroll, remove Ra vườn chơi với heo, and render interactive HUD (data-hud, data-bar)'
   );
 
   console.log('✅ Test 266 Passed: Tab Nhà Zero-Scroll 100%, Combined Virtual Stage & Interactive Deep-Analytic HUD QĐ 339 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 266 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (266/266)!');
+// ---------------------------------------------------------------------------
+// Test 267: QĐ 340 — Tab Nhà Banner 2.5D Oblique Diorama Lớn + Phân Tích Design Art Bỏ Level (Zero-Scroll)
+// ---------------------------------------------------------------------------
+{
+  const dec267 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house267 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec267.includes('Quyết định 340'), 'docs/DECISIONS.md must record Quyết định 340');
+  assert.ok(
+    house267.includes('function box25(') &&
+      house267.includes('function roomShell25(') &&
+      house267.includes('shadow25') &&
+      house267.includes('glow25'),
+    'PixelHouseWebView must implement Oblique Diorama 2.5D engine (box25, roomShell25, shadow25, glow25)'
+  );
+  assert.ok(
+    house267.includes('id="sceneHouse"') &&
+      house267.includes('id="sceneRoom"') &&
+      house267.includes('id="backToHouse"') &&
+      house267.includes('← Toàn nhà') &&
+      house267.includes('[hidden] { display: none !important; }'),
+    'PixelHouseWebView must toggle 1 large 2.5D banner cleanly between Toàn nhà and Room close-up with ← Toàn nhà'
+  );
+  assert.ok(
+    house267.includes('data-hud="overview"') &&
+      house267.includes('data-hud="detail"') &&
+      house267.includes('Tổng quan') &&
+      house267.includes('Chi tiết') &&
+      house267.includes('hud-top3') &&
+      !house267.includes('>Cấp độ<') &&
+      !house267.includes('data-cheer') &&
+      !house267.includes('overflow-y: auto') &&
+      house267.includes('overflow: hidden'),
+    'PixelHouseWebView must provide 2-tab Design Art panel (Tổng quan | Chi tiết), remove Cấp độ/Level, and enforce 100% zero-scroll'
+  );
+
+  // Compile inline <script> cleanly after 2.5D rewrite
+  const scriptMatch267 = house267.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch267 && scriptMatch267[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript267 = scriptMatch267[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript267);
+
+  console.log('✅ Test 267 Passed: Banner 2.5D Oblique Diorama Lớn + Phân Tích Design Art Bỏ Level (Zero-Scroll) QĐ 340 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 267 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (267/267)!');
