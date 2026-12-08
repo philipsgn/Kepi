@@ -32,6 +32,7 @@ export interface HouseMonthItem {
   name: string;
   amount: number;
   kind?: string;
+  photoUrl?: string;
 }
 
 interface PixelHouseWebViewProps {
@@ -210,7 +211,7 @@ export const PixelHouseWebView = forwardRef<
       flex-direction: column;
       overflow: hidden;
       padding: 2px 10px 4px;
-      gap: 8px;
+      gap: 6px;
     }
     .house-fixed-top {
       flex: none;
@@ -218,6 +219,32 @@ export const PixelHouseWebView = forwardRef<
       flex-direction: column;
       background: var(--screen);
       z-index: 5;
+    }
+    .feature-strip {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 1px 0;
+    }
+    .feature-strip::-webkit-scrollbar { display: none; }
+    .feat-pill {
+      flex: 1 0 auto;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.13)'};
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font: 700 10.5px/1.15 var(--f-body);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .feat-pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--screen);
+      border-color: var(--ink);
     }
     .house-scroll-body {
       flex: 1;
@@ -229,7 +256,7 @@ export const PixelHouseWebView = forwardRef<
     .scene.house canvas, .scene.room canvas {
       width: 100%;
       height: auto;
-      max-height: 44vh;
+      max-height: 40vh;
       object-fit: contain;
       display: block;
     }
@@ -464,13 +491,30 @@ export const PixelHouseWebView = forwardRef<
       justify-content: space-between;
       gap: 6px;
     }
+    .hud-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
     .hud-title {
-      font: 800 15px/1.1 var(--f-display);
+      font: 800 13.5px/1.1 var(--f-display);
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .hud-status {
+      flex: none;
+      border-radius: 999px;
+      padding: 2px 6px;
+      font: 800 9.5px/1.1 var(--f-body);
+      white-space: nowrap;
+    }
+    .hud-status.ok { background: rgba(94, 154, 87, 0.16); color: #2E6B28; }
+    .hud-status.warn { background: rgba(244, 185, 59, 0.24); color: #8A5800; }
+    .hud-status.bad { background: rgba(224, 69, 43, 0.16); color: #B42318; }
     .hud-tabs {
       display: inline-flex;
       gap: 4px;
@@ -573,6 +617,28 @@ export const PixelHouseWebView = forwardRef<
       border-top: 1px dashed ${isPink ? 'rgba(136, 19, 55, 0.12)' : 'rgba(43, 33, 24, 0.10)'};
     }
     .hud-top3 li:first-child { border-top: 0; }
+    .hud-tx-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .hud-tx-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tx-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      flex: none;
+      object-fit: cover;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.16)'};
+      background: var(--screen);
+      image-rendering: pixelated;
+    }
     .hud-top3 small { color: var(--muted); font-weight: 600; }
     .hud-top3 b { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; }
     .hud-action-row {
@@ -904,7 +970,10 @@ export const PixelHouseWebView = forwardRef<
       </div>
     </div>
 
-    <!-- 2. BẢNG PHÂN TÍCH DESIGN ART BÊN DƯỚI (BỎ LEVEL, 0 SCROLL) -->
+    <!-- 2. DẢI 6 MỤC ĐÁNH GIÁ CỰC MỎNG: CHỈ RÕ MỖI PHÒNG ĐẠI DIỆN CHO TÍNH NĂNG GÌ (QĐ 344) -->
+    <div class="feature-strip" id="featureStrip" role="tablist" aria-label="Chọn mục đánh giá theo phòng"></div>
+
+    <!-- 3. BẢNG PHÂN TÍCH DESIGN ART BÊN DƯỚI (DỄ HIỂU + KÈM HÌNH ẢNH, 0 SCROLL) -->
     <div class="house-scroll-body">
       <div class="panel" id="panel" aria-live="polite"></div>
     </div>
@@ -1411,7 +1480,8 @@ function month(m){
     cat: (it.cat === 'di' || it.cat === 'mua') ? it.cat : 'an',
     name: it.name || 'Khoản chi',
     kind: it.kind || (it.cat === 'di' ? 'grab' : it.cat === 'mua' ? 'shirt' : 'pho'),
-    amt: Math.max(0, Number(it.amount) || 0)
+    amt: Math.max(0, Number(it.amount) || 0),
+    photoUrl: it.photoUrl || ''
   }));
   const dayTot=Array(days).fill(0),cat={an:0,di:0,mua:0},wk=[0,0,0,0,0];
   items.forEach(it=>{dayTot[it.d-1]+=it.amt;cat[it.cat]+=it.amt;wk[Math.min(4,((it.d-1)/7)|0)]+=it.amt});
@@ -1509,9 +1579,8 @@ function portalHTML(id){
 function panelHTML(id){
   const M=month(S.month),r=HR[id],tab=(S.hudTab==='detail'?'detail':'overview');
   const tabsBar=\`<div class="hud-tabs" role="tablist"><button class="hud-tab" type="button" data-hud="overview" aria-pressed="\${tab==='overview'}">Tổng quan</button><button class="hud-tab" type="button" data-hud="detail" aria-pressed="\${tab==='detail'}">Chi tiết</button></div>\`;
-  const topRow=\`<div class="hud-top"><span class="hud-title">\${r.n} · T\${M.m}</span>\${tabsBar}</div>\`;
 
-  // Tính chỉ số sâu từ dữ liệu thật theo tháng & phòng
+  // Tính chỉ số đời thường dễ hiểu từ dữ liệu thật theo tháng & phòng
   const todayDay = Math.max(1, new Date().getDate());
   const elapsed = (M.m === (new Date().getMonth() + 1)) ? todayDay : M.days;
   const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':null;
@@ -1522,17 +1591,32 @@ function panelHTML(id){
   const overallBurn = Math.round(M.total / Math.max(1, elapsed));
   const runwayDays = overallBurn > 0 ? Math.min(999, Math.round(remainingBudget / overallBurn)) : 999;
   const saveRate = (M.income || 0) > 0 ? Math.max(0, Math.round(((M.income - M.total) / M.income) * 100)) : 0;
-  const topItem = biggest(M, roomCat);
+
+  let statusLabel = 'Ổn áp', statusCls = 'ok';
+  if (roomCat) {
+    const ratio = BUDGET[roomCat] > 0 ? (roomTotal / BUDGET[roomCat]) : 0;
+    if (ratio > 1) { statusLabel = 'Vượt mức'; statusCls = 'bad'; }
+    else if (ratio > 0.8) { statusLabel = 'Hơi cao'; statusCls = 'warn'; }
+  } else if (id === 'sanh') {
+    if (M.over > 3) { statusLabel = 'Vượt mức'; statusCls = 'bad'; }
+    else if (M.over > 0) { statusLabel = 'Hơi cao'; statusCls = 'warn'; }
+  } else if (id === 'ngu') {
+    statusLabel = 'Đang tích lũy';
+  } else if (id === 'anh') {
+    statusLabel = (Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0) + ' ảnh';
+  }
+
+  const topRow=\`<div class="hud-top"><div class="hud-title-wrap"><span class="hud-title">\${r.n} · \${r.sub}</span><span class="hud-status \${statusCls}">\${statusLabel}</span></div>\${tabsBar}</div>\`;
 
   let bodyHTML = '';
   if (tab === 'overview') {
     const kpisHTML = id === 'sanh'
-      ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Còn</span><b>\${fmtK(Math.max(0, M.income - M.total))} đ</b></div></div>\`
+      ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu nhập</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Đã chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Còn lại</span><b>\${fmtK(Math.max(0, M.income - M.total))} đ</b></div></div>\`
       : id === 'ngu'
-      ? \`<div class="hud-kpis two"><div class="hud-kpi ok"><span>Tổng hũ</span><b>\${fmtK(REAL_SAVED)} đ</b></div><div class="hud-kpi"><span>Chuỗi giữ ví</span><b>\${STREAK || 0} ngày</b></div></div>\`
+      ? \`<div class="hud-kpis two"><div class="hud-kpi ok"><span>Đã để dành</span><b>\${fmtK(REAL_SAVED)} đ</b></div><div class="hud-kpi"><span>Chuỗi giữ ví</span><b>\${STREAK || 0} ngày</b></div></div>\`
       : id === 'anh'
-      ? \`<div class="hud-kpis two"><div class="hud-kpi"><span>Số ảnh</span><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="hud-kpi bad"><span>Tổng chi</span><b>\${fmtK(M.total)} đ</b></div></div>\`
-      : \`<div class="hud-kpis two"><div class="hud-kpi"><span>Đã chi \${r.n}</span><b>\${fmtK(roomTotal)} đ</b></div><div class="hud-kpi"><span>Chiếm</span><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
+      ? \`<div class="hud-kpis two"><div class="hud-kpi"><span>Ảnh tháng này</span><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="hud-kpi bad"><span>Tổng chi</span><b>\${fmtK(M.total)} đ</b></div></div>\`
+      : \`<div class="hud-kpis two"><div class="hud-kpi"><span>Đã chi \${r.sub}</span><b>\${fmtK(roomTotal)} đ</b></div><div class="hud-kpi"><span>Tỉ trọng tháng</span><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
 
     const vals = roomCat ? catWeeks(M, roomCat) : (S.grain === 'thang' ? M.dayTot : M.weeks);
     const lim = roomCat ? BUDGET[roomCat] : (S.grain === 'thang' ? LIMIT : LIMIT * 7);
@@ -1542,7 +1626,7 @@ function panelHTML(id){
     const selLbl = (S.selBar !== null && S.selBar >= 0 && S.selBar < lbls.length) ? lbls[S.selBar] : null;
     const readoutText = selVal !== null
       ? \`\${S.grain==='thang'&&!roomCat?'Ngày ':'Tuần '}\${selLbl}: <b>\${money(selVal)}</b>\`
-      : \`Chạm vào cột để soi chi tiết\`;
+      : \`Chạm vào cột để xem chi tiết ngày/tuần\`;
 
     const noPhotosYet = id === 'anh' && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0);
     const chartInner = id === 'ngu'
@@ -1553,18 +1637,41 @@ function panelHTML(id){
 
     bodyHTML = \`\${kpisHTML}<div class="hud-chart-wrap">\${chartInner}</div>\${id==='sanh'?stackHTML(M):''}<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${insight(id, M)}</span></div>\`;
   } else {
-    const top3HTML = roomItems.length
-      ? \`<ul class="hud-top3">\` + roomItems.slice(0, 3).map(it => \`<li><span>\${it.name} <small>· ngày \${it.d}</small></span><b>\${money(it.amt)}</b></li>\`).join('') + \`</ul>\`
-      : \`<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>Chưa có giao dịch nào ở phòng này.</span></div>\`;
+    const esc = v => String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    let previewRows = [];
+    if (id === 'anh' && Array.isArray(REAL_PHOTOS) && REAL_PHOTOS.length > 0) {
+      previewRows = REAL_PHOTOS.slice(0, 3).map(p => ({
+        name: p.name || 'Ảnh chi tiêu',
+        sub: p.date || ('tháng ' + M.m),
+        amt: Number(p.amount) || 0,
+        kind: 'pho',
+        photoUrl: p.url || ''
+      }));
+    } else {
+      previewRows = roomItems.slice(0, 3).map(it => ({
+        name: it.name,
+        sub: 'ngày ' + it.d,
+        amt: it.amt,
+        kind: it.kind || 'pho',
+        photoUrl: it.photoUrl || ''
+      }));
+    }
+    const top3HTML = previewRows.length
+      ? \`<ul class="hud-top3">\` + previewRows.map(row => {
+          const thumbHTML = row.photoUrl
+            ? \`<img class="tx-thumb" src="\${esc(row.photoUrl)}" alt="\${esc(row.name)}" />\`
+            : \`<canvas class="tx-thumb" width="24" height="24" data-k="\${esc(row.kind)}" aria-hidden="true"></canvas>\`;
+          return \`<li><div class="hud-tx-main">\${thumbHTML}<span class="hud-tx-name">\${esc(row.name)} <small>· \${esc(row.sub)}</small></span></div><b>\${money(row.amt)}</b></li>\`;
+        }).join('') + \`</ul>\`
+      : \`<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>Chưa có giao dịch nào trong mục này.</span></div>\`;
     const portalBtn = HOUSE_PORTALS[id]
       ? \`<button class="hud-btn primary" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button>\`
       : (id === 'anh' ? \`<button class="hud-btn primary" type="button" id="goBooth">Chụp ảnh mới</button>\` : '');
     bodyHTML = \`
-      <div class="hud-kpis two">
-        <div class="hud-kpi bad"><span>Đốt tiền / ngày</span><b>\${fmtK(burnPerDay)} đ</b></div>
-        <div class="hud-kpi ok"><span>Runway ví</span><b>\${runwayDays >= 999 ? 'An toàn' : runwayDays + ' ngày'}</b></div>
-        <div class="hud-kpi ok"><span>Tỉ lệ giữ tiền</span><b>\${saveRate}%</b></div>
-        <div class="hud-kpi"><span>Khoản lớn nhất</span><b>\${topItem.amt>0 ? fmtK(topItem.amt)+' đ' : '0 đ'}</b></div>
+      <div class="hud-kpis">
+        <div class="hud-kpi bad"><span>Trung bình/ngày</span><b>\${fmtK(burnPerDay)} đ</b></div>
+        <div class="hud-kpi ok"><span>Đủ xài thêm</span><b>\${runwayDays >= 999 ? 'Thoải mái' : runwayDays + ' ngày'}</b></div>
+        <div class="hud-kpi ok"><span>Giữ lại được</span><b>\${saveRate}%</b></div>
       </div>
       \${top3HTML}
       \${portalBtn ? \`<div class="hud-action-row">\${portalBtn}</div>\` : ''}
@@ -1690,7 +1797,7 @@ function paintPanel(){
 }
 function refresh(){
   const M=month(S.month);S.v=viewFor(S.sel);paintPanel();
-  document.querySelectorAll('#roomChips .btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===S.sel)));
+  document.querySelectorAll('#featureStrip .feat-pill').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===S.sel)));
   document.querySelectorAll('#months .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.month)));
   const rtEl=document.getElementById('roomTag');if(rtEl)rtEl.textContent=HR[S.sel].n+' · '+HR[S.sel].sub;
   const hsubEl=document.getElementById('hsub');if(hsubEl)hsubEl.textContent=\`Tháng \${M.m} · chi \${fmtK(M.total)} đ · \${M.items.length} biên lai\`;
@@ -1724,11 +1831,26 @@ function selectRoom(id){
 }
 window.selectRoom = selectRoom;
 
+const FEAT_LABELS={sanh:'Tổng quan',bep:'Ăn uống',khach:'Mua sắm',lamviec:'Đi lại',anh:'Ảnh',ngu:'Tiết kiệm'};
 ROOM_ORDER.forEach(id=>{
-  const chipsEl=document.getElementById('roomChips');
-  if(chipsEl){
-    const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.room=id;b.textContent=HR[id].n;
-    b.addEventListener('click',()=>selectRoom(id));chipsEl.appendChild(b);
+  const stripEl=document.getElementById('featureStrip');
+  if(stripEl){
+    const b=document.createElement('button');b.type='button';b.className='feat-pill';b.dataset.room=id;
+    b.textContent=FEAT_LABELS[id]||HR[id].sub;
+    b.addEventListener('click',()=>{
+      if(S.stage==='house'){
+        if(!HR[id])return;
+        S.sel=id;S.selBar=null;refresh();routeTo(id);
+        try {
+          const payload = JSON.stringify({ type: 'ROOM_SELECTED', room: { id, name: HR[id].n, subtitle: HR[id].sub } });
+          if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(payload);
+          else if (window.parent) window.parent.postMessage(payload, '*');
+        } catch(e) {}
+      } else {
+        selectRoom(id);
+      }
+    });
+    stripEl.appendChild(b);
   }
   const r=HR[id],o=document.createElement('button');o.type='button';o.setAttribute('aria-label',\`\${r.n}, \${r.sub}\`);
   o.style.cssText=\`left:\${r.x/176*100}%;top:\${r.y/108*100}%;width:\${r.w/176*100}%;height:\${r.h/108*100}%\`;

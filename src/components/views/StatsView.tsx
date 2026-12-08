@@ -194,6 +194,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
           name: t.description || formatCategoryName(t.category),
           amount: Math.abs(t.amount || 0),
           kind,
+          photoUrl: t.photo_url || t.thumbnail_url || undefined,
         };
       });
   }, [monthTransactions]);

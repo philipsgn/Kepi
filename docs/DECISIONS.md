@@ -2651,3 +2651,12 @@
   - Khi chú Heo bước ra khỏi phòng qua cửa Trái hoặc Phải (`updRoom` va chạm ngưỡng cửa hoặc chạm trực tiếp cửa trên `roomC`), hệ thống giữ nguyên phòng đang chọn (`S.sel`) ở toàn cảnh 6 phòng (`#sceneHouse`), đồng thời đặt chú Heo (`mp`) đứng ngay sát cạnh cửa của phòng vừa rồi và quay mặt đúng hướng cửa vừa bước ra (`side === 'left'` → `mp.x = r.x + 11, mp.face = -1`; `side === 'right'` → `mp.x = r.x + r.w - 11, mp.face = 1`).
 - **Tối ưu mặt tiền Banner 6 phòng bám sàn 100% (`mini` trong `PixelHouseWebView.tsx`):**
   - Neo toàn bộ đồ đạc thu nhỏ của cả 6 phòng vào đúng đường chuẩn sàn `const fl = r.y + r.h - 4` (`shadow25` tại `fl - 1`), đảm bảo tủ, bàn, ghế, sofa, photobooth và heo vàng đều nằm yên trên mặt sàn/mặt bàn, không có vật thể lơ lửng trên mặt tiền Ngôi nhà 2.5D.
+
+### Quyết định 344: Dải 6 Mục Tính Năng Cực Mỏng, Việt Hóa Đánh Giá Dễ Hiểu & Kèm Hình Ảnh Giao Dịch (Tổng Quan vs Chi Tiết)
+- **Giữ mặt cắt 6 phòng sạch chữ + Dải 6 mục cực mỏng (`#featureStrip` trong `PixelHouseWebView.tsx`):**
+  - Không đặt chữ đè lên tranh 2.5D; bổ sung 1 dải pill mỏng giữa Banner và bảng phân tích gồm 6 mục rõ nghĩa: `Tổng quan` (`sanh`), `Ăn uống` (`bep`), `Mua sắm` (`khach`), `Đi lại` (`lamviec`), `Ảnh` (`anh`), `Tiết kiệm` (`ngu`).
+  - Khi đang ở Toàn cảnh 6 phòng, chạm mục nào trên `#featureStrip` sẽ di chuyển chú Heo và làm nổi bật đúng phòng đó trên nhà (giúp user nhận biết tức thì phòng nào đánh giá tính năng gì); khi đang ở trong phòng sẽ chuyển trực tiếp phòng.
+- **Việt hóa dễ hiểu & phân tách rõ `Tổng quan` vs `Chi tiết`:**
+  - Tiêu đề bảng luôn hiển thị **`Tên phòng · Mục đánh giá`** kèm huy hiệu trạng thái **`Ổn áp` / `Hơi cao` / `Vượt mức`** (`hud-status`).
+  - Tab **`Tổng quan`** (`data-hud="overview"`): 2–3 KPI phòng + biểu đồ SVG tương tác + dải tỉ lệ (tại Sảnh) + 1 dòng nhận xét đời thường của Heo.
+  - Tab **`Chi tiết`** (`data-hud="detail"`): Thay thuật ngữ kỹ thuật bằng 3 chỉ số đời thường **`Trung bình/ngày`**, **`Đủ xài thêm`**, **`Giữ lại được`** + **Top 3 giao dịch kèm ảnh thu nhỏ `tx-thumb`** (ưu tiên ảnh chụp thật `photoUrl` truyền từ `StatsView.houseMonthItems` hoặc ảnh `REAL_PHOTOS`, fallback sang pixel art 24×24 `data-k`) + nút hành động phòng (`HOUSE_PORTALS` / `id="goBooth"`).

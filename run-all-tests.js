@@ -13963,4 +13963,30 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 270 Passed: Exit Door Orientation Sync & Grounded 6-Room Facade QĐ 343 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 270 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (270/270)!');
+// ---------------------------------------------------------------------------
+// Test 271: QĐ 344 — Feature Strip, Plain-Vietnamese Evaluation & Visual Thumbnails in Detail
+// ---------------------------------------------------------------------------
+{
+  const dec271 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats271 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house271 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec271.includes('Quyết định 344'), 'docs/DECISIONS.md must record Quyết định 344');
+  assert.ok(stats271.includes('photoUrl: t.photo_url || t.thumbnail_url'), 'StatsView must pass real photoUrl into houseMonthItems');
+  assert.ok(
+    house271.includes('id="featureStrip"') &&
+      house271.includes('FEAT_LABELS') &&
+      house271.includes('Trung bình/ngày') &&
+      house271.includes('Đủ xài thêm') &&
+      house271.includes('Giữ lại được') &&
+      house271.includes('Ổn áp') &&
+      house271.includes('Vượt mức') &&
+      house271.includes('tx-thumb') &&
+      house271.includes('photoUrl'),
+    'PixelHouseWebView must render featureStrip, plain-Vietnamese metrics, status badge, and transaction thumbnails'
+  );
+
+  console.log('✅ Test 271 Passed: Feature Strip, Plain-Vietnamese Evaluation & Visual Thumbnails QĐ 344 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 271 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (271/271)!');
