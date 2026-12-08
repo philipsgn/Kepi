@@ -13875,14 +13875,14 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(
     house267.includes('data-hud="overview"') &&
       house267.includes('data-hud="detail"') &&
-      house267.includes('Tổng quan') &&
-      house267.includes('Chi tiết') &&
+      ((house267.includes('Tổng quan') && house267.includes('Chi tiết')) ||
+        (house267.includes('Biểu đồ') && house267.includes('Ảnh & Mục'))) &&
       house267.includes('hud-top3') &&
       !house267.includes('>Cấp độ<') &&
       !house267.includes('data-cheer') &&
       !house267.includes('overflow-y: auto') &&
       house267.includes('overflow: hidden'),
-    'PixelHouseWebView must provide 2-tab Design Art panel (Tổng quan | Chi tiết), remove Cấp độ/Level, and enforce 100% zero-scroll'
+    'PixelHouseWebView must provide 2-tab Design Art panel (Tổng quan/Biểu đồ | Chi tiết/Ảnh & Mục), remove Cấp độ/Level, and enforce 100% zero-scroll'
   );
 
   // Compile inline <script> cleanly after 2.5D rewrite
@@ -13974,19 +13974,56 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec271.includes('Quyết định 344'), 'docs/DECISIONS.md must record Quyết định 344');
   assert.ok(stats271.includes('photoUrl: t.photo_url || t.thumbnail_url'), 'StatsView must pass real photoUrl into houseMonthItems');
   assert.ok(
-    house271.includes('id="featureStrip"') &&
-      house271.includes('FEAT_LABELS') &&
-      house271.includes('Trung bình/ngày') &&
+    house271.includes('Trung bình/ngày') &&
       house271.includes('Đủ xài thêm') &&
       house271.includes('Giữ lại được') &&
       house271.includes('Ổn áp') &&
       house271.includes('Vượt mức') &&
       house271.includes('tx-thumb') &&
       house271.includes('photoUrl'),
-    'PixelHouseWebView must render featureStrip, plain-Vietnamese metrics, status badge, and transaction thumbnails'
+    'PixelHouseWebView must render plain-Vietnamese metrics, status badge, and transaction thumbnails'
   );
 
-  console.log('✅ Test 271 Passed: Feature Strip, Plain-Vietnamese Evaluation & Visual Thumbnails QĐ 344 verified cleanly!');
+  console.log('✅ Test 271 Passed: Plain-Vietnamese Evaluation & Visual Thumbnails QĐ 344 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 271 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (271/271)!');
+// ---------------------------------------------------------------------------
+// Test 272: QĐ 345 — Remove Feature Strip, Map All 9 Expense + 6 Income Categories, Flow Toggle & Zero Truncation
+// ---------------------------------------------------------------------------
+{
+  const dec272 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats272 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house272 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec272.includes('Quyết định 345'), 'docs/DECISIONS.md must record Quyết định 345');
+  assert.ok(
+    stats272.includes('personalSpent') &&
+      stats272.includes("cat = 'ngu'") &&
+      stats272.includes("cat = 'thu'") &&
+      stats272.includes('ngu: personalSpent'),
+    'StatsView must map all 9 expense + 6 income categories into 6 rooms (an, mua, di, ngu, thu)'
+  );
+  assert.ok(
+    !house272.includes('id="featureStrip"') &&
+      !house272.includes('text-overflow: ellipsis') &&
+      house272.includes('data-flow="expense"') &&
+      house272.includes('data-flow="income"') &&
+      house272.includes('data-jump=') &&
+      house272.includes('incomeItems') &&
+      house272.includes('room-photo-strip'),
+    'PixelHouseWebView must remove featureStrip & text truncation, support Chi/Thu flow toggle, data-jump & per-room photos'
+  );
+
+  const scriptMatch272 = house272.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch272 && scriptMatch272[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript272 = scriptMatch272[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript272);
+
+  console.log('✅ Test 272 Passed: Zero-Truncation Dashboard, 9 Expense + 6 Income Room Mapping & Sảnh Chi/Thu Toggle QĐ 345 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 272 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (272/272)!');

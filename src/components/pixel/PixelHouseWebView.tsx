@@ -28,7 +28,8 @@ export interface RealPhotoItem {
 export interface HouseMonthItem {
   id: string;
   day: number;
-  cat: 'an' | 'di' | 'mua';
+  cat: 'an' | 'di' | 'mua' | 'ngu' | 'thu';
+  txType?: 'EXPENSE' | 'INCOME';
   name: string;
   amount: number;
   kind?: string;
@@ -41,7 +42,7 @@ interface PixelHouseWebViewProps {
   totalSpent?: number;
   monthlyIncome?: number;
   dailyLimit?: number;
-  categorySpent?: { an: number; di: number; mua: number };
+  categorySpent?: { an: number; di: number; mua: number; ngu?: number };
   savedAmount?: number;
   streak?: number;
   photos?: RealPhotoItem[];
@@ -68,7 +69,7 @@ export const PixelHouseWebView = forwardRef<
   totalSpent = 74000,
   monthlyIncome = 20000000,
   dailyLimit = 300000,
-  categorySpent = { an: 45000, di: 38000, mua: 0 },
+  categorySpent = { an: 45000, di: 38000, mua: 0, ngu: 0 },
   savedAmount = 18100000,
   streak = 24,
   photos = [],
@@ -211,7 +212,7 @@ export const PixelHouseWebView = forwardRef<
       flex-direction: column;
       overflow: hidden;
       padding: 2px 10px 4px;
-      gap: 6px;
+      gap: 7px;
     }
     .house-fixed-top {
       flex: none;
@@ -219,32 +220,6 @@ export const PixelHouseWebView = forwardRef<
       flex-direction: column;
       background: var(--screen);
       z-index: 5;
-    }
-    .feature-strip {
-      flex: none;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 1px 0;
-    }
-    .feature-strip::-webkit-scrollbar { display: none; }
-    .feat-pill {
-      flex: 1 0 auto;
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.13)'};
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 4px 8px;
-      font: 700 10.5px/1.15 var(--f-body);
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .feat-pill[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--screen);
-      border-color: var(--ink);
     }
     .house-scroll-body {
       flex: 1;
@@ -256,7 +231,7 @@ export const PixelHouseWebView = forwardRef<
     .scene.house canvas, .scene.room canvas {
       width: 100%;
       height: auto;
-      max-height: 40vh;
+      max-height: 43vh;
       object-fit: contain;
       display: block;
     }
@@ -494,27 +469,87 @@ export const PixelHouseWebView = forwardRef<
     .hud-title-wrap {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
       flex: 1;
+      flex-wrap: wrap;
     }
     .hud-title {
-      font: 800 13.5px/1.1 var(--f-display);
+      font: 800 13.5px/1.15 var(--f-display);
       color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .hud-status {
       flex: none;
       border-radius: 999px;
-      padding: 2px 6px;
-      font: 800 9.5px/1.1 var(--f-body);
+      padding: 2px 7px;
+      font: 800 10px/1.1 var(--f-body);
       white-space: nowrap;
     }
     .hud-status.ok { background: rgba(94, 154, 87, 0.16); color: #2E6B28; }
     .hud-status.warn { background: rgba(244, 185, 59, 0.24); color: #8A5800; }
     .hud-status.bad { background: rgba(224, 69, 43, 0.16); color: #B42318; }
+    .flow-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--screen);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.12)' : 'rgba(43, 33, 24, 0.10)'};
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .flow-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 11px/1.2 var(--f-body);
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .flow-btn[aria-pressed="true"] {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(43, 33, 24, 0.10);
+    }
+    .leg-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 4px;
+    }
+    .leg-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font: 700 10.5px/1.2 var(--f-body);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .leg-btn i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .room-photo-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .room-photo-strip::-webkit-scrollbar { display: none; }
+    .room-photo-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.16)'};
+      flex: none;
+    }
     .hud-tabs {
       display: inline-flex;
       gap: 4px;
@@ -558,12 +593,10 @@ export const PixelHouseWebView = forwardRef<
     }
     .hud-kpi b {
       display: block;
-      font: 800 13.5px/1.25 var(--f-display);
+      font: 800 13px/1.2 var(--f-display);
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .hud-kpi.ok b { color: var(--green); }
     .hud-kpi.bad b { color: var(--red); }
@@ -625,9 +658,9 @@ export const PixelHouseWebView = forwardRef<
       flex: 1;
     }
     .hud-tx-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+      line-height: 1.2;
     }
     .tx-thumb {
       width: 22px;
@@ -970,10 +1003,7 @@ export const PixelHouseWebView = forwardRef<
       </div>
     </div>
 
-    <!-- 2. DẢI 6 MỤC ĐÁNH GIÁ CỰC MỎNG: CHỈ RÕ MỖI PHÒNG ĐẠI DIỆN CHO TÍNH NĂNG GÌ (QĐ 344) -->
-    <div class="feature-strip" id="featureStrip" role="tablist" aria-label="Chọn mục đánh giá theo phòng"></div>
-
-    <!-- 3. BẢNG PHÂN TÍCH DESIGN ART BÊN DƯỚI (DỄ HIỂU + KÈM HÌNH ẢNH, 0 SCROLL) -->
+    <!-- 2. BẢNG PHÂN TÍCH DASHBOARD INTERACTIVE + PIXEL 2.5D (QĐ 345 — 0 SCROLL, 0 CẮT CHỮ) -->
     <div class="house-scroll-body">
       <div class="panel" id="panel" aria-live="polite"></div>
     </div>
@@ -1056,12 +1086,12 @@ function heart(c,x,y,col){c.fillStyle=col;HEART.forEach((r,j)=>r.forEach((v,i)=>
 
 /* ====== 6 PHÒNG & MẶT CẮT NGÔI NHÀ ====== */
 const HR={
-  sanh:{n:'Sảnh',sub:'Tổng quan',col:1,row:1,wall:'#FFF6E5'},
+  sanh:{n:'Sảnh',sub:'Cả nhà',col:1,row:1,wall:'#FFF6E5'},
   bep:{n:'Bếp',sub:'Ăn uống',col:0,row:1,wall:'#FFEBD9'},
-  khach:{n:'Phòng khách',sub:'Mua sắm',col:2,row:1,wall:'#E4F4DC'},
-  lamviec:{n:'Phòng làm việc',sub:'Đi lại',col:0,row:0,wall:'#E3F2FD'},
+  khach:{n:'Khách',sub:'Mua sắm & Điện tử',col:2,row:1,wall:'#E4F4DC'},
+  lamviec:{n:'Làm việc',sub:'Đi lại & Học tập',col:0,row:0,wall:'#E3F2FD'},
   anh:{n:'Phòng ảnh',sub:'Nhật ký ảnh',col:1,row:0,wall:'#F2E7FA'},
-  ngu:{n:'Phòng ngủ',sub:'Tiết kiệm',col:2,row:0,wall:'#FCE4EC'}
+  ngu:{n:'Phòng ngủ',sub:'Cá nhân & Gia đình',col:2,row:0,wall:'#FCE4EC'}
 };
 const ROOM_ORDER=['sanh','bep','khach','ngu','anh','lamviec'];
 Object.values(HR).forEach(r=>{r.x=8+r.col*54;r.y=r.row?60:16;r.w=52;r.h=40;r.cx=r.x+26});
@@ -1458,14 +1488,20 @@ function drawRoom(c,id,t,v){
   FURN[id](c,t,v);
 }
 
-/* DỮ LIỆU TÀI CHÍNH & MẪU */
-const CATS={an:{n:'Ăn uống',c:'#F4B93B'},di:{n:'Đi lại',c:'#6DA9D9'},mua:{n:'Mua sắm',c:'#F08DA4'}};
-const TPL={
-  an:[['Phở bò',45000,'pho'],['Cà phê sữa',29000,'coffee'],['Bánh mì',25000,'banhmi'],['Lẩu cuối tuần',260000,'lau'],['Đi chợ',230000,'veg'],['Cơm trưa',40000,'pho']],
-  di:[['Grab đi làm',38000,'grab'],['Đổ xăng',70000,'fuel'],['Grab về nhà',42000,'grab']],
-  mua:[['Áo thun',199000,'shirt'],['Quà sinh nhật',350000,'gift'],['Tai nghe',450000,'head']]
+/* DỮ LIỆU TÀI CHÍNH ĐẦY ĐỦ 9 CHI + 6 THU THEO 6 PHÒNG (QĐ 345) */
+const CATS={
+  an:{n:'Ăn uống',room:'bep',c:'#F4B93B'},
+  mua:{n:'Mua sắm',room:'khach',c:'#F08DA4'},
+  di:{n:'Đi lại',room:'lamviec',c:'#6DA9D9'},
+  ngu:{n:'Cá nhân',room:'ngu',c:'#7FB5A6'}
 };
-const BUDGET={an:1200000,di:500000,mua:600000};
+const TPL={
+  an:[['Phở bò',45000,'pho'],['Cà phê sữa',29000,'coffee'],['Bánh mì',25000,'banhmi']],
+  di:[['Grab đi làm',38000,'grab'],['Đổ xăng',70000,'fuel']],
+  mua:[['Áo thun',199000,'shirt'],['Tai nghe',450000,'head']],
+  ngu:[['Quà cho mẹ',350000,'gift'],['Thuốc men',120000,'veg']]
+};
+const BUDGET={an:1200000,di:500000,mua:600000,ngu:600000};
 const fmt=n=>IS_MASKED ? '••••••' : String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');
 const fmtK=n=>IS_MASKED ? '••••••' : (n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':Math.round(n/1000)+'k');
 const money=n=>IS_MASKED ? '••••••' : (fmt(n)+' đ');
@@ -1474,39 +1510,50 @@ function month(m){
   if(MC[m])return MC[m];
   const days = new Date(SELECTED_YEAR || 2026, m, 0).getDate();
   const srcItems = Array.isArray(REAL_ITEMS) ? REAL_ITEMS : [];
-  const items = srcItems.map((it, idx) => ({
+  const allMapped = srcItems.map((it, idx) => ({
     id: idx,
     d: Math.max(1, Math.min(days, it.day || 1)),
-    cat: (it.cat === 'di' || it.cat === 'mua') ? it.cat : 'an',
-    name: it.name || 'Khoản chi',
-    kind: it.kind || (it.cat === 'di' ? 'grab' : it.cat === 'mua' ? 'shirt' : 'pho'),
+    cat: (it.cat === 'di' || it.cat === 'mua' || it.cat === 'ngu' || it.cat === 'thu') ? it.cat : 'an',
+    txType: it.txType === 'INCOME' || it.cat === 'thu' ? 'INCOME' : 'EXPENSE',
+    name: it.name || 'Giao dịch',
+    kind: it.kind || (it.cat === 'di' ? 'grab' : it.cat === 'mua' ? 'shirt' : it.cat === 'ngu' ? 'gift' : it.cat === 'thu' ? 'coin' : 'pho'),
     amt: Math.max(0, Number(it.amount) || 0),
     photoUrl: it.photoUrl || ''
   }));
-  const dayTot=Array(days).fill(0),cat={an:0,di:0,mua:0},wk=[0,0,0,0,0];
-  items.forEach(it=>{dayTot[it.d-1]+=it.amt;cat[it.cat]+=it.amt;wk[Math.min(4,((it.d-1)/7)|0)]+=it.amt});
+  const items = allMapped.filter(i => i.txType === 'EXPENSE');
+  const incomeItems = allMapped.filter(i => i.txType === 'INCOME');
+  const dayTot=Array(days).fill(0),incomeDayTot=Array(days).fill(0),cat={an:0,di:0,mua:0,ngu:0},wk=[0,0,0,0,0],incWk=[0,0,0,0,0];
+  items.forEach(it=>{dayTot[it.d-1]+=it.amt;if(cat[it.cat]!==undefined)cat[it.cat]+=it.amt;wk[Math.min(4,((it.d-1)/7)|0)]+=it.amt});
+  incomeItems.forEach(it=>{incomeDayTot[it.d-1]+=it.amt;incWk[Math.min(4,((it.d-1)/7)|0)]+=it.amt});
   const sumItems = dayTot.reduce((a,b)=>a+b,0);
+  const sumIncomeItems = incomeDayTot.reduce((a,b)=>a+b,0);
   const total = Math.max(REAL_TOTAL || 0, sumItems);
   if(REAL_CATS) {
     if(typeof REAL_CATS.an === 'number') cat.an = Math.max(cat.an, REAL_CATS.an);
     if(typeof REAL_CATS.di === 'number') cat.di = Math.max(cat.di, REAL_CATS.di);
     if(typeof REAL_CATS.mua === 'number') cat.mua = Math.max(cat.mua, REAL_CATS.mua);
+    if(typeof REAL_CATS.ngu === 'number') cat.ngu = Math.max(cat.ngu, REAL_CATS.ngu);
   }
-  return MC[m]={m,days,items,dayTot,cat,weeks:wk.slice(0,Math.ceil(days/7)),total,income:REAL_INCOME || 0,over:dayTot.filter(v=>v>LIMIT).length};
+  const income = Math.max(REAL_INCOME || 0, sumIncomeItems);
+  return MC[m]={m,days,items,incomeItems,dayTot,incomeDayTot,cat,weeks:wk.slice(0,Math.ceil(days/7)),incomeWeeks:incWk.slice(0,Math.ceil(days/7)),total,income,incomeSum:sumIncomeItems,over:dayTot.filter(v=>v>LIMIT).length};
 }
 const catWeeks=(M,k)=>{const w=Array(M.weeks.length).fill(0);M.items.forEach(it=>{if(it.cat===k)w[Math.min(w.length-1,((it.d-1)/7)|0)]+=it.amt});return w};
-const biggest=(M,k)=>M.items.filter(i=>!k||i.cat===k).sort((a,b)=>b.amt-a.amt)[0]||{name:'chưa có',amt:0};
+const biggest=(M,k)=>{
+  const list = k==='thu' ? M.incomeItems : M.items.filter(i=>!k||i.cat===k);
+  return [...list].sort((a,b)=>b.amt-a.amt)[0]||{name:'chưa có',amt:0};
+};
 const dayLabels=n=>Array.from({length:n},(_,i)=>String(i+1));
 const weekLabels=n=>Array.from({length:n},(_,i)=>'T'+(i+1));
 
 /* Biểu đồ SVG Tương Tác (Chạm cột để xem số chi tiết) */
-function barsSVG(vals,limit,labels,every,aria,limLabel,selIdx){
-  const VW=320,VH=96,pt=12,pb=16,pl=6,pr=6,n=vals.length||1;
+function barsSVG(vals,limit,labels,every,aria,limLabel,selIdx,forceOk){
+  const VW=320,VH=90,pt=12,pb=16,pl=6,pr=6,n=vals.length||1;
   const max=Math.max(limit*1.1,...vals,10000)*1.04,bh=VH-pt-pb,bw=(VW-pl-pr)/n,gap=n>12?2:10;
   let s=\`<svg viewBox="0 0 \${VW} \${VH}" role="img" aria-label="\${aria}">\`;
   vals.forEach((v,i)=>{const x=pl+i*bw+gap/2,w=Math.max(3,bw-gap),h=v>0?Math.max(3,v/max*bh):0;
     const isSel = selIdx === i ? ' sel' : '';
-    s+=\`<rect class="b \${v>limit?'bad':'ok'}\${isSel}" data-bar="\${i}" data-val="\${v}" data-lbl="\${labels[i]||''}" x="\${x.toFixed(1)}" y="\${(pt+bh-h).toFixed(1)}" width="\${w.toFixed(1)}" height="\${h.toFixed(1)}" rx="\${Math.min(4,w/2).toFixed(1)}"/>\`;
+    const barCls = forceOk ? 'ok' : (v>limit?'bad':'ok');
+    s+=\`<rect class="b \${barCls}\${isSel}" data-bar="\${i}" data-val="\${v}" data-lbl="\${labels[i]||''}" x="\${x.toFixed(1)}" y="\${(pt+bh-h).toFixed(1)}" width="\${w.toFixed(1)}" height="\${h.toFixed(1)}" rx="\${Math.min(4,w/2).toFixed(1)}"/>\`;
     if(i%every===0)s+=\`<text class="ax" x="\${(x+w/2).toFixed(1)}" y="\${VH-3}" text-anchor="middle">\${labels[i]}</text>\`});
   const ly=(pt+bh*(1-limit/max)).toFixed(1);
   return s+\`<line class="lim" x1="\${pl}" x2="\${VW-pr}" y1="\${ly}" y2="\${ly}"/><text class="ax halo" x="\${VW-pr}" y="\${(ly-3)}" text-anchor="end">\${limLabel||'ngưỡng '+fmtK(limit)}</text></svg>\`;
@@ -1524,9 +1571,9 @@ function lineSVG(vals,labels,aria,fmtv){
 }
 function stackHTML(M){
   const tot = M.total > 0 ? M.total : 1;
-  const segs=Object.keys(CATS).map(k=>\`<i style="flex:\${Math.max(M.cat[k],1)};background:\${CATS[k].c}"></i>\`).join('');
-  const leg=Object.keys(CATS).map(k=>\`<span><i style="background:\${CATS[k].c}"></i>\${CATS[k].n} \${M.total>0?Math.round(M.cat[k]/tot*100):0}%</span>\`).join('');
-  return \`<div class="stack" role="img" aria-label="Tỉ lệ chi theo danh mục" style="height:12px;margin-top:4px;border-width:1px">\${segs}</div><div class="leg" style="margin-top:4px;font-size:11px">\${leg}</div>\`;
+  const segs=Object.keys(CATS).map(k=>\`<i style="flex:\${Math.max(M.cat[k]||0,1)};background:\${CATS[k].c}"></i>\`).join('');
+  const leg=Object.keys(CATS).map(k=>\`<button type="button" class="leg-btn" data-jump="\${CATS[k].room}"><i style="background:\${CATS[k].c}"></i><span>\${CATS[k].n} \${M.total>0?Math.round((M.cat[k]||0)/tot*100):0}%</span></button>\`).join('');
+  return \`<div class="stack" role="img" aria-label="Tỉ lệ chi theo 4 phòng chức năng" style="height:10px;margin-top:2px;border-width:1px">\${segs}</div><div class="leg-wrap">\${leg}</div>\`;
 }
 
 const kpi=(l,v,cls='')=>\`<div class="kpi \${cls}"><span class="label">\${l}</span><b>\${v}</b></div>\`;
@@ -1540,16 +1587,23 @@ const photosCard=(title,items)=>\`<section class="card"><div class="label">\${ti
 const topList=(items)=>items.length?\`<ul class="list">\`+items.map(it=>\`<li><span>\${it.name}<small> · ngày \${it.d}</small></span><b>\${money(it.amt)}</b></li>\`).join('')+\`</ul>\`:\`<p class="sub">Chưa có giao dịch nào.</p>\`;
 
 function insight(id,M){
-  const pct=k=>M.total>0?Math.round(M.cat[k]/M.total*100):0;
-  if(id==='sanh')return M.over?\`Tháng này lố hạn mức \${M.over} ngày. Heo hơi lo, nhưng còn gỡ được.\`:'Chưa ngày nào lố hạn mức. Heo muốn ăn mừng một chút.';
-  if(id==='bep')return \`Ăn uống chiếm \${pct('an')}% tháng này. Món đắt nhất là \${biggest(M,'an').name}.\`;
-  if(id==='khach')return M.cat.mua?\`Mua sắm \${fmtK(M.cat.mua)} đ. Khoản to nhất là \${biggest(M,'mua').name}.\`:'Tháng này chưa mua sắm gì. Heo thấy ví nhẹ nhõm.';
-  if(id==='lamviec')return \`Đi lại hết \${fmtK(M.cat.di)} đ, khoảng \${M.items.filter(i=>i.cat==='di').length} chuyến.\`;
-  if(id==='ngu')return 'Hũ đã có ' + fmtK(REAL_SAVED) + ' đ. Heo ngủ ngon hơn mỗi tháng.';
-  return \`Heo treo \${M.items.length} tấm ảnh lên tường. Tấm đắt nhất là \${biggest(M).name}.\`;
+  const pct=k=>M.total>0?Math.round((M.cat[k]||0)/M.total*100):0;
+  if(id==='sanh'){
+    if(S.flow==='income'){
+      return M.incomeSum>0
+        ? \`Tháng này ghi nhận \${M.incomeItems.length} khoản thu. Lớn nhất là \${biggest(M,'thu').name}.\`
+        : \`Ngân sách tháng \${fmtK(M.income)} đ. Chưa phát sinh khoản thu thêm nào.\`;
+    }
+    return M.over?\`Tháng này lố hạn mức \${M.over} ngày. Chạm từng phòng trên nhà để soi chi tiết.\`:'Chưa ngày nào lố hạn mức. Cả nhà đang giữ ví rất đều tay!';
+  }
+  if(id==='bep')return \`Ăn uống & cà phê chiếm \${pct('an')}% tháng. Món to nhất: \${biggest(M,'an').name}.\`;
+  if(id==='khach')return M.cat.mua?\`Mua sắm, điện tử & nhà cửa \${fmtK(M.cat.mua)} đ. Lớn nhất: \${biggest(M,'mua').name}.\`:'Chưa phát sinh mua sắm & nhà cửa trong tháng này.';
+  if(id==='lamviec')return \`Đi lại & học tập \${fmtK(M.cat.di)} đ (\${M.items.filter(i=>i.cat==='di').length} khoản trong tháng).\`;
+  if(id==='ngu')return M.cat.ngu?\`Đồ cá nhân, sức khỏe & gia đình hết \${fmtK(M.cat.ngu)} đ. To nhất: \${biggest(M,'ngu').name}.\`:'Đồ dùng cá nhân & gia đình tháng này rất gọn, chưa phát sinh khoản chi.';
+  return \`Phòng lưu \${Array.isArray(REAL_PHOTOS)?REAL_PHOTOS.length:0} tấm ảnh chụp chi tiêu & kỷ niệm trong tháng.\`;
 }
 
-const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',stage:'house',hudTab:'overview',selBar:null,v:null};
+const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',stage:'house',hudTab:'overview',flow:'expense',selBar:null,v:null};
 const SAV={goals:[['Quỹ khẩn cấp',12400000,30000000],['Du lịch Đà Lạt',3200000,10000000],['Mua laptop',2500000,20000000]],trend:[6.2,8.1,9.4,11.9,15.6,18.1],tl:['T6','T7','T8','T9','T10','T11']};
 function viewFor(id){
   const M=month(S.month),norm=(a,l)=>a.map(v=>({v:Math.min(1,v/(l*1.15)),over:v>l}));
@@ -1561,7 +1615,7 @@ function viewFor(id){
     case 'bep':return{mini:norm(catWeeks(M,'an'),BUDGET.an),frames:kinds('an',2)};
     case 'khach':return{mini:norm(catWeeks(M,'mua'),BUDGET.mua),frames:kinds('mua',2)};
     case 'lamviec':return{mini:norm(catWeeks(M,'di'),BUDGET.di),frames:kinds('di',2)};
-    case 'ngu':return{mini:SAV.trend.map(v=>({v:v/20,over:false})),frames:['coin','coin']};
+    case 'ngu':return{mini:norm(catWeeks(M,'ngu'),BUDGET.ngu),frames:kinds('ngu',2)};
     default:return{mini:[],frames:kinds(null,5)};
   }
 }
@@ -1577,15 +1631,15 @@ function portalHTML(id){
 }
 
 function panelHTML(id){
-  const M=month(S.month),r=HR[id],tab=(S.hudTab==='detail'?'detail':'overview');
-  const tabsBar=\`<div class="hud-tabs" role="tablist"><button class="hud-tab" type="button" data-hud="overview" aria-pressed="\${tab==='overview'}">Tổng quan</button><button class="hud-tab" type="button" data-hud="detail" aria-pressed="\${tab==='detail'}">Chi tiết</button></div>\`;
+  const M=month(S.month),r=HR[id],tab=(S.hudTab==='detail'?'detail':'overview'),isIncome=(id==='sanh'&&S.flow==='income');
+  const tabsBar=\`<div class="hud-tabs" role="tablist"><button class="hud-tab" type="button" data-hud="overview" aria-pressed="\${tab==='overview'}">Biểu đồ</button><button class="hud-tab" type="button" data-hud="detail" aria-pressed="\${tab==='detail'}">Ảnh & Mục</button></div>\`;
 
-  // Tính chỉ số đời thường dễ hiểu từ dữ liệu thật theo tháng & phòng
+  // Phân loại chính xác theo từng phòng (không trộn ảnh/dữ liệu phòng khác)
   const todayDay = Math.max(1, new Date().getDate());
   const elapsed = (M.m === (new Date().getMonth() + 1)) ? todayDay : M.days;
-  const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':null;
-  const roomTotal = roomCat ? M.cat[roomCat] : M.total;
-  const roomItems = M.items.filter(i => !roomCat || i.cat === roomCat).sort((a,b)=>b.amt-a.amt);
+  const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':id==='ngu'?'ngu':null;
+  const roomTotal = isIncome ? M.incomeSum : (roomCat ? (M.cat[roomCat] || 0) : M.total);
+  const roomItems = (isIncome ? M.incomeItems : M.items.filter(i => !roomCat || i.cat === roomCat)).sort((a,b)=>b.amt-a.amt);
   const burnPerDay = Math.round(roomTotal / Math.max(1, elapsed));
   const remainingBudget = Math.max(0, (M.income || 0) - M.total);
   const overallBurn = Math.round(M.total / Math.max(1, elapsed));
@@ -1598,51 +1652,55 @@ function panelHTML(id){
     if (ratio > 1) { statusLabel = 'Vượt mức'; statusCls = 'bad'; }
     else if (ratio > 0.8) { statusLabel = 'Hơi cao'; statusCls = 'warn'; }
   } else if (id === 'sanh') {
-    if (M.over > 3) { statusLabel = 'Vượt mức'; statusCls = 'bad'; }
+    if (isIncome) statusLabel = M.incomeSum > 0 ? 'Có thu mới' : 'Ngân sách';
+    else if (M.over > 3) { statusLabel = 'Vượt mức'; statusCls = 'bad'; }
     else if (M.over > 0) { statusLabel = 'Hơi cao'; statusCls = 'warn'; }
-  } else if (id === 'ngu') {
-    statusLabel = 'Đang tích lũy';
   } else if (id === 'anh') {
     statusLabel = (Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0) + ' ảnh';
   }
 
   const topRow=\`<div class="hud-top"><div class="hud-title-wrap"><span class="hud-title">\${r.n} · \${r.sub}</span><span class="hud-status \${statusCls}">\${statusLabel}</span></div>\${tabsBar}</div>\`;
+  const flowToggle = id === 'sanh'
+    ? \`<div class="flow-toggle" role="tablist"><button class="flow-btn" type="button" data-flow="expense" aria-pressed="\${S.flow==='expense'}">Chi tiêu (\${fmtK(M.total)} đ)</button><button class="flow-btn" type="button" data-flow="income" aria-pressed="\${S.flow==='income'}">Thu nhập (\${fmtK(M.income)} đ)</button></div>\`
+    : '';
 
   let bodyHTML = '';
   if (tab === 'overview') {
     const kpisHTML = id === 'sanh'
-      ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu nhập</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Đã chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Còn lại</span><b>\${fmtK(Math.max(0, M.income - M.total))} đ</b></div></div>\`
-      : id === 'ngu'
-      ? \`<div class="hud-kpis two"><div class="hud-kpi ok"><span>Đã để dành</span><b>\${fmtK(REAL_SAVED)} đ</b></div><div class="hud-kpi"><span>Chuỗi giữ ví</span><b>\${STREAK || 0} ngày</b></div></div>\`
+      ? (isIncome
+        ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu nhập</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Đã chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Giữ lại</span><b>\${saveRate}%</b></div></div>\`
+        : \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu nhập</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Đã chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Còn lại</span><b>\${fmtK(Math.max(0, M.income - M.total))} đ</b></div></div>\`)
       : id === 'anh'
       ? \`<div class="hud-kpis two"><div class="hud-kpi"><span>Ảnh tháng này</span><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="hud-kpi bad"><span>Tổng chi</span><b>\${fmtK(M.total)} đ</b></div></div>\`
-      : \`<div class="hud-kpis two"><div class="hud-kpi"><span>Đã chi \${r.sub}</span><b>\${fmtK(roomTotal)} đ</b></div><div class="hud-kpi"><span>Tỉ trọng tháng</span><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
+      : \`<div class="hud-kpis two"><div class="hud-kpi"><span>Đã chi</span><b>\${fmtK(roomTotal)} đ</b></div><div class="hud-kpi"><span>Chiếm cả nhà</span><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
 
-    const vals = roomCat ? catWeeks(M, roomCat) : (S.grain === 'thang' ? M.dayTot : M.weeks);
-    const lim = roomCat ? BUDGET[roomCat] : (S.grain === 'thang' ? LIMIT : LIMIT * 7);
+    const vals = isIncome
+      ? (S.grain === 'thang' ? M.incomeDayTot : M.incomeWeeks)
+      : (roomCat ? catWeeks(M, roomCat) : (S.grain === 'thang' ? M.dayTot : M.weeks));
+    const lim = isIncome
+      ? Math.max(100000, Math.round((M.income || 0) / (S.grain === 'thang' ? M.days : Math.max(1, M.weeks.length))))
+      : (roomCat ? BUDGET[roomCat] : (S.grain === 'thang' ? LIMIT : LIMIT * 7));
     const lbls = roomCat ? weekLabels(vals.length) : (S.grain === 'thang' ? dayLabels(M.days) : weekLabels(vals.length));
     const every = (!roomCat && S.grain === 'thang') ? 5 : 1;
     const selVal = (S.selBar !== null && S.selBar >= 0 && S.selBar < vals.length) ? vals[S.selBar] : null;
     const selLbl = (S.selBar !== null && S.selBar >= 0 && S.selBar < lbls.length) ? lbls[S.selBar] : null;
     const readoutText = selVal !== null
       ? \`\${S.grain==='thang'&&!roomCat?'Ngày ':'Tuần '}\${selLbl}: <b>\${money(selVal)}</b>\`
-      : \`Chạm vào cột để xem chi tiết ngày/tuần\`;
+      : \`Chạm vào cột để xem chi tiết\`;
 
     const noPhotosYet = id === 'anh' && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0);
-    const chartInner = id === 'ngu'
-      ? lineSVG(SAV.trend, SAV.tl, 'Số dư hũ 6 tháng', v => v + 'M')
-      : noPhotosYet
+    const chartInner = noPhotosYet
       ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0"><span class="sub" style="margin:0">Chưa có bức ảnh nào trong tháng này</span><button class="hud-btn primary" type="button" id="goBooth">Chụp ngay</button></div>\`
-      : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span>\${!roomCat?\`<button class="hud-tab" type="button" data-grain="\${S.grain==='thang'?'tuan':'thang'}" aria-pressed="true">\${S.grain==='thang'?'Theo tuần':'Theo ngày'}</button>\`:''}</div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, fmtK(lim), S.selBar)}</div>\`;
+      : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span>\${!roomCat?\`<button class="hud-tab" type="button" data-grain="\${S.grain==='thang'?'tuan':'thang'}" aria-pressed="true">\${S.grain==='thang'?'Theo tuần':'Theo ngày'}</button>\`:''}</div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, isIncome ? ('tb ' + fmtK(lim)) : fmtK(lim), S.selBar, isIncome)}</div>\`;
 
-    bodyHTML = \`\${kpisHTML}<div class="hud-chart-wrap">\${chartInner}</div>\${id==='sanh'?stackHTML(M):''}<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${insight(id, M)}</span></div>\`;
+    bodyHTML = \`\${flowToggle}\${kpisHTML}<div class="hud-chart-wrap">\${chartInner}</div>\${(id==='sanh'&&!isIncome)?stackHTML(M):''}<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${insight(id, M)}</span></div>\`;
   } else {
     const esc = v => String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
     let previewRows = [];
     if (id === 'anh' && Array.isArray(REAL_PHOTOS) && REAL_PHOTOS.length > 0) {
       previewRows = REAL_PHOTOS.slice(0, 3).map(p => ({
         name: p.name || 'Ảnh chi tiêu',
-        sub: p.date || ('tháng ' + M.m),
+        sub: p.date ? new Date(p.date).getDate() + '/' + M.m : ('tháng ' + M.m),
         amt: Number(p.amount) || 0,
         kind: 'pho',
         photoUrl: p.url || ''
@@ -1656,6 +1714,10 @@ function panelHTML(id){
         photoUrl: it.photoUrl || ''
       }));
     }
+    const roomPhotosOnly = previewRows.filter(rw => Boolean(rw.photoUrl)).slice(0, 4);
+    const photoStripHTML = roomPhotosOnly.length > 0
+      ? \`<div class="room-photo-strip">\` + roomPhotosOnly.map(rw => \`<img class="room-photo-chip" src="\${esc(rw.photoUrl)}" alt="\${esc(rw.name)}" />\`).join('') + \`</div>\`
+      : '';
     const top3HTML = previewRows.length
       ? \`<ul class="hud-top3">\` + previewRows.map(row => {
           const thumbHTML = row.photoUrl
@@ -1663,16 +1725,17 @@ function panelHTML(id){
             : \`<canvas class="tx-thumb" width="24" height="24" data-k="\${esc(row.kind)}" aria-hidden="true"></canvas>\`;
           return \`<li><div class="hud-tx-main">\${thumbHTML}<span class="hud-tx-name">\${esc(row.name)} <small>· \${esc(row.sub)}</small></span></div><b>\${money(row.amt)}</b></li>\`;
         }).join('') + \`</ul>\`
-      : \`<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>Chưa có giao dịch nào trong mục này.</span></div>\`;
+      : \`<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>Chưa có \${isIncome ? 'khoản thu' : 'giao dịch'} & ảnh riêng nào ở phòng này.</span></div>\`;
     const portalBtn = HOUSE_PORTALS[id]
       ? \`<button class="hud-btn primary" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button>\`
       : (id === 'anh' ? \`<button class="hud-btn primary" type="button" id="goBooth">Chụp ảnh mới</button>\` : '');
+    const kpiTriple = isIncome
+      ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Số khoản thu</span><b>\${M.incomeItems.length} khoản</b></div><div class="hud-kpi ok"><span>Lớn nhất</span><b>\${fmtK(biggest(M,'thu').amt)} đ</b></div><div class="hud-kpi ok"><span>Giữ lại được</span><b>\${saveRate}%</b></div></div>\`
+      : \`<div class="hud-kpis"><div class="hud-kpi bad"><span>Trung bình/ngày</span><b>\${fmtK(burnPerDay)} đ</b></div><div class="hud-kpi ok"><span>Đủ xài thêm</span><b>\${runwayDays >= 999 ? 'Thoải mái' : runwayDays + ' ngày'}</b></div><div class="hud-kpi ok"><span>Giữ lại được</span><b>\${saveRate}%</b></div></div>\`;
     bodyHTML = \`
-      <div class="hud-kpis">
-        <div class="hud-kpi bad"><span>Trung bình/ngày</span><b>\${fmtK(burnPerDay)} đ</b></div>
-        <div class="hud-kpi ok"><span>Đủ xài thêm</span><b>\${runwayDays >= 999 ? 'Thoải mái' : runwayDays + ' ngày'}</b></div>
-        <div class="hud-kpi ok"><span>Giữ lại được</span><b>\${saveRate}%</b></div>
-      </div>
+      \${flowToggle}
+      \${kpiTriple}
+      \${photoStripHTML}
       \${top3HTML}
       \${portalBtn ? \`<div class="hud-action-row">\${portalBtn}</div>\` : ''}
     \`;
@@ -1797,7 +1860,6 @@ function paintPanel(){
 }
 function refresh(){
   const M=month(S.month);S.v=viewFor(S.sel);paintPanel();
-  document.querySelectorAll('#featureStrip .feat-pill').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.room===S.sel)));
   document.querySelectorAll('#months .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.month)));
   const rtEl=document.getElementById('roomTag');if(rtEl)rtEl.textContent=HR[S.sel].n+' · '+HR[S.sel].sub;
   const hsubEl=document.getElementById('hsub');if(hsubEl)hsubEl.textContent=\`Tháng \${M.m} · chi \${fmtK(M.total)} đ · \${M.items.length} biên lai\`;
@@ -1831,27 +1893,7 @@ function selectRoom(id){
 }
 window.selectRoom = selectRoom;
 
-const FEAT_LABELS={sanh:'Tổng quan',bep:'Ăn uống',khach:'Mua sắm',lamviec:'Đi lại',anh:'Ảnh',ngu:'Tiết kiệm'};
 ROOM_ORDER.forEach(id=>{
-  const stripEl=document.getElementById('featureStrip');
-  if(stripEl){
-    const b=document.createElement('button');b.type='button';b.className='feat-pill';b.dataset.room=id;
-    b.textContent=FEAT_LABELS[id]||HR[id].sub;
-    b.addEventListener('click',()=>{
-      if(S.stage==='house'){
-        if(!HR[id])return;
-        S.sel=id;S.selBar=null;refresh();routeTo(id);
-        try {
-          const payload = JSON.stringify({ type: 'ROOM_SELECTED', room: { id, name: HR[id].n, subtitle: HR[id].sub } });
-          if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(payload);
-          else if (window.parent) window.parent.postMessage(payload, '*');
-        } catch(e) {}
-      } else {
-        selectRoom(id);
-      }
-    });
-    stripEl.appendChild(b);
-  }
   const r=HR[id],o=document.createElement('button');o.type='button';o.setAttribute('aria-label',\`\${r.n}, \${r.sub}\`);
   o.style.cssText=\`left:\${r.x/176*100}%;top:\${r.y/108*100}%;width:\${r.w/176*100}%;height:\${r.h/108*100}%\`;
   o.addEventListener('click',()=>selectRoom(id));
@@ -1935,6 +1977,10 @@ if(panelEl){
   panelEl.addEventListener('click',e=>{
   const hudBtn=e.target.closest('[data-hud]');
   if(hudBtn){S.hudTab=hudBtn.dataset.hud;paintPanel();return}
+  const flowBtn=e.target.closest('[data-flow]');
+  if(flowBtn){S.flow=flowBtn.dataset.flow;S.selBar=null;paintPanel();return}
+  const jumpBtn=e.target.closest('[data-jump]');
+  if(jumpBtn){selectRoom(jumpBtn.dataset.jump);return}
   const barEl=e.target.closest('[data-bar]');
   if(barEl){
     S.selBar=Number(barEl.dataset.bar);

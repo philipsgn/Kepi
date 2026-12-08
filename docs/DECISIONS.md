@@ -2660,3 +2660,15 @@
   - Tiêu đề bảng luôn hiển thị **`Tên phòng · Mục đánh giá`** kèm huy hiệu trạng thái **`Ổn áp` / `Hơi cao` / `Vượt mức`** (`hud-status`).
   - Tab **`Tổng quan`** (`data-hud="overview"`): 2–3 KPI phòng + biểu đồ SVG tương tác + dải tỉ lệ (tại Sảnh) + 1 dòng nhận xét đời thường của Heo.
   - Tab **`Chi tiết`** (`data-hud="detail"`): Thay thuật ngữ kỹ thuật bằng 3 chỉ số đời thường **`Trung bình/ngày`**, **`Đủ xài thêm`**, **`Giữ lại được`** + **Top 3 giao dịch kèm ảnh thu nhỏ `tx-thumb`** (ưu tiên ảnh chụp thật `photoUrl` truyền từ `StatsView.houseMonthItems` hoặc ảnh `REAL_PHOTOS`, fallback sang pixel art 24×24 `data-k`) + nút hành động phòng (`HOUSE_PORTALS` / `id="goBooth"`).
+
+### Quyết định 345: Xóa Dải 6 Nút Dài, Phân Bổ Đủ 9 Chi + 6 Thu Theo 6 Phòng, Gạt [Chi tiêu | Thu nhập] Tại Sảnh & Dashboard Interactive Zero-Truncation
+- **Xóa dải 6 nút dài (`#featureStrip`) để hết tràn dòng:** Trả lại chiều cao `max-height: 43vh` cho Banner 2.5D (chạm trực tiếp lên 6 phòng để mở) và nhường không gian cho Dashboard bên dưới hiển thị đầy đủ, thoáng mắt, tuyệt đối không bị cắt chữ (`text-overflow: ellipsis`) hay chồng chéo.
+- **Phân bổ 100% danh mục thật (9 Chi + 6 Thu) & cô lập ảnh riêng từng phòng:**
+  - **`Sảnh` (`sanh` — Cả nhà):** Tổng quan toàn bộ các phòng kèm thanh gạt **`Chi tiêu` | `Thu nhập`** (`data-flow="expense"` / `data-flow="income"`), biểu đồ cột tương tác cho cả Chi lẫn Thu, dải tỉ trọng 4 nhóm phòng chạm chọn phòng (`data-jump`), và sao kê riêng Chi hoặc Thu.
+  - **`Bếp` (`bep` — Ăn uống):** `an_uong`, `cafe`.
+  - **`Khách` (`khach` — Mua sắm & Điện tử):** `mua_sam`, `nha_cua`, `giai_tri`.
+  - **`Làm việc` (`lamviec` — Đi lại & Học tập):** `di_chuyen`, `hoc_tap`.
+  - **`Phòng ngủ` (`ngu` — Cá nhân & Gia đình):** `suc_khoe`, `gia_dinh`, `thu_cung`, `khac` và danh mục cá nhân mở rộng.
+  - **`Phòng ảnh` (`anh` — Nhật ký ảnh):** Ảnh chụp & kỷ niệm (`REAL_PHOTOS`).
+  - Mỗi phòng chỉ đánh giá số liệu và chỉ hiển thị **giao dịch & ảnh chụp thuộc đúng danh mục của phòng đó** (`roomItems` + `roomPhotos` lọc theo danh mục phòng).
+- **Dashboard 2 tab tinh gọn (`Biểu đồ` | `Ảnh & Mục`):** Giữ 2 tab `data-hud="overview"` (`Biểu đồ`) và `data-hud="detail"` (`Ảnh & Mục`), bỏ `text-overflow: ellipsis` ở `.hud-title` và `.hud-kpi b`.

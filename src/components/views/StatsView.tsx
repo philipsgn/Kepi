@@ -138,21 +138,36 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
 
   const foodSpent = useMemo(() => {
     return monthTransactions
-      .filter((t) => t.type === 'EXPENSE' && (t.category === 'an_uong' || t.category === 'cafe' || t.category === 'giai_tri'))
+      .filter((t) => t.type === 'EXPENSE' && (t.category === 'an_uong' || t.category === 'cafe'))
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
   }, [monthTransactions]);
 
   const shopSpent = useMemo(() => {
     return monthTransactions
-      .filter((t) => t.type === 'EXPENSE' && t.category === 'mua_sam')
+      .filter((t) => t.type === 'EXPENSE' && (t.category === 'mua_sam' || t.category === 'nha_cua' || t.category === 'giai_tri'))
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
   }, [monthTransactions]);
 
   const transportSpent = useMemo(() => {
     return monthTransactions
-      .filter((t) => t.type === 'EXPENSE' && t.category === 'di_chuyen')
+      .filter((t) => t.type === 'EXPENSE' && (t.category === 'di_chuyen' || t.category === 'hoc_tap'))
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
   }, [monthTransactions]);
+
+  const personalSpent = useMemo(() => {
+    const mapped = new Set(['an_uong', 'cafe', 'mua_sam', 'nha_cua', 'giai_tri', 'di_chuyen', 'hoc_tap', 'ky_niem', 'Cứu ví']);
+    return monthTransactions
+      .filter((t) => t.type === 'EXPENSE' && !(t as any).is_skipped && !mapped.has(t.category))
+      .reduce((sum, t) => sum + Math.abs(t.amount), 0);
+  }, [monthTransactions]);
+
+  const monthIncomeFromTxs = useMemo(() => {
+    return monthTransactions
+      .filter((t) => t.type === 'INCOME' && !(t as any).is_skipped)
+      .reduce((sum, t) => sum + Math.abs(t.amount), 0);
+  }, [monthTransactions]);
+
+  const effectiveMonthlyIncome = monthIncomeFromTxs > 0 ? Math.max(monthlyIncome || 0, monthIncomeFromTxs) : (monthlyIncome || 0);
 
   const photoTransactions = useMemo(() => {
     return monthTransactions
@@ -166,31 +181,38 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
       }));
   }, [monthTransactions]);
 
-  // Danh sách khoản chi thực tế của tháng truyền vào PixelHouseWebView (Phân tích Design Art #panel — QĐ 338)
+  // Danh sách toàn bộ Thu & Chi thật theo tháng phân bổ về đúng từng phòng (QĐ 345)
   const houseMonthItems = useMemo<HouseMonthItem[]>(() => {
     return monthTransactions
-      .filter((t) => t.type === 'EXPENSE' && t.category !== 'ky_niem' && !(t as any).is_skipped && t.category !== 'Cứu ví')
+      .filter((t) => (t.type === 'EXPENSE' || t.type === 'INCOME') && t.category !== 'ky_niem' && !(t as any).is_skipped && t.category !== 'Cứu ví')
       .map((t) => {
         const d = new Date(t.occurred_at || t.created_at);
         const day = isNaN(d.getTime()) ? 1 : d.getDate();
-        const cat: 'an' | 'di' | 'mua' =
-          t.category === 'di_chuyen'
-            ? 'di'
-            : t.category === 'mua_sam'
-            ? 'mua'
-            : 'an';
+        let cat: 'an' | 'di' | 'mua' | 'ngu' | 'thu' = 'ngu';
+        if (t.type === 'INCOME') cat = 'thu';
+        else if (t.category === 'an_uong' || t.category === 'cafe') cat = 'an';
+        else if (t.category === 'mua_sam' || t.category === 'nha_cua' || t.category === 'giai_tri') cat = 'mua';
+        else if (t.category === 'di_chuyen' || t.category === 'hoc_tap') cat = 'di';
+        else cat = 'ngu';
+
         const kind =
-          cat === 'di'
-            ? 'grab'
+          cat === 'thu'
+            ? 'coin'
+            : cat === 'di'
+            ? (t.category === 'hoc_tap' ? 'shirt' : 'grab')
             : cat === 'mua'
             ? 'shirt'
+            : cat === 'ngu'
+            ? (t.category === 'gia_dinh' ? 'gift' : t.category === 'suc_khoe' ? 'veg' : 'coin')
             : t.category === 'cafe'
-            ? 'cafe'
+            ? 'coffee'
             : 'pho';
+
         return {
           id: t.id,
           day,
           cat,
+          txType: t.type === 'INCOME' ? 'INCOME' : 'EXPENSE',
           name: t.description || formatCategoryName(t.category),
           amount: Math.abs(t.amount || 0),
           kind,
@@ -574,9 +596,9 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   currentMonth={selectedMonth}
                   selectedYear={selectedYear}
                   totalSpent={currentMonthSpent}
-                  monthlyIncome={monthlyIncome}
+                  monthlyIncome={effectiveMonthlyIncome}
                   dailyLimit={dailyLimit}
-                  categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent }}
+                  categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent, ngu: personalSpent }}
                   savedAmount={savedMoney}
                   streak={streakDays}
                   photos={photoTransactions}
