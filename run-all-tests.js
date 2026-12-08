@@ -13922,4 +13922,25 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 268 Passed: Top-Down 3/4 Room Camera, Grounded Furniture & Exit Doorway Collision QĐ 341 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 268 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (268/268)!');
+// ---------------------------------------------------------------------------
+// Test 269: QĐ 342 — Architectural Side Doors (Left/Center/Right) Collision Exit & Refined 2.5D Room Floors
+// ---------------------------------------------------------------------------
+{
+  const dec269 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house269 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec269.includes('Quyết định 342'), 'docs/DECISIONS.md must record Quyết định 342');
+  assert.ok(
+    house269.includes('function roomDoors(') &&
+      house269.includes('left:col===1||col===2') &&
+      house269.includes('right:col===0||col===1') &&
+      house269.includes('doors.left') &&
+      house269.includes('doors.right') &&
+      house269.includes("setStage('house')"),
+    'PixelHouseWebView must enforce architectural side doors (left col -> right door, center -> both, right col -> left door) and exit on collision'
+  );
+
+  console.log('✅ Test 269 Passed: Architectural Side Doors (Left/Center/Right) Collision Exit & Refined 2.5D Rooms QĐ 342 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 269 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (269/269)!');

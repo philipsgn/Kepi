@@ -2637,3 +2637,11 @@
   - Xóa bỏ `<button id="backToHouse">← Toàn nhà</button>`, CSS `.back-house-btn` và trình nghe `backHouseBtn`.
   - Mở **Cửa lối ra** ở chính giữa cạnh dưới sàn (`x = 70..106, y = 84..96`) kèm bậc cửa gỗ, thảm chào và mũi tên pixel `▼` nhấp nháy nhẹ.
   - Người dùng chạm trực tiếp vào ô cửa lối ra hoặc chạm dẫn chú Heo bước tới ngưỡng cửa (`rp.exitArmed && x: 70..106, y >= 88`) sẽ tự động chuyển mượt về toàn cảnh Ngôi nhà 2.5D 6 phòng (`setStage('house')`).
+
+### Quyết định 342: Cửa Phòng Chuẩn Kiến Trúc (Trái / Giữa / Phải) Đụng Là Ra Toàn Nhà & Tinh Chỉnh Không Gian 2.5D
+- **Cửa bên hông chuẩn kiến trúc 2 tầng × 3 cột (`roomDoors(id)` theo `HR[id].col`):**
+  - Phòng sát trái (`col === 0`: `Bếp`, `Phòng làm việc`) chỉ có **1 cửa ra bên phải**.
+  - Phòng ở giữa (`col === 1`: `Sảnh`, `Phòng ảnh`) có **2 lối cửa ra bên trái và bên phải**.
+  - Phòng bên phải (`col === 2`: `Phòng khách`, `Phòng ngủ`) chỉ có **1 cửa ra bên trái**.
+- **Va chạm cửa bên hông để ra Toàn nhà:** Chạm trực tiếp vào lối cửa bên trái/phải đang mở (hoặc dẫn chú Heo bước vào ngưỡng cửa `x <= 15` / `x >= 161` khi `rp.exitArmed`) sẽ thu về toàn cảnh Ngôi nhà 2.5D 6 phòng (`setStage('house')`).
+- **Không gian 2.5D tinh tế theo từng phòng:** Bịt kín tường cắt lớp cạnh dưới, mở hốc cửa 2 bên kèm luồng sáng hành lang + thảm chùi chân + mũi tên `◄`/`►`; phân tách chất liệu sàn riêng cho từng phòng (gạch kem bếp, gỗ sồi ấm, gỗ óc chó phòng ngủ, sàn sáng phòng ảnh) và giữ hành lang cửa luôn thoáng không bị đồ đạc che chắn.
