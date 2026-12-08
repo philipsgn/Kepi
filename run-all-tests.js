@@ -13768,7 +13768,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(
     stats264.includes('Nhà của {ownerName}') &&
       stats264.includes('<Glasses') &&
-      stats264.includes('Tháng {selectedMonth} / {selectedYear}') &&
+      stats264.includes('T{selectedMonth}/') &&
       !stats264.includes('Mở Hồ sơ'),
     'StatsView Tab Nhà must render Nhà của {ownerName}, Glasses icon & month selector without Mở Hồ sơ'
   );
@@ -13823,4 +13823,36 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 265 Passed: Header Không Sọc Ngang, Icon Glasses, Banner Nhà Cố Định & Phân Tích Design Art QĐ 338 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 265 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (265/265)!');
+// ---------------------------------------------------------------------------
+// Test 266: QĐ 339 — Zero-Scroll 100%, Bỏ Ra Vườn Chơi Với Heo, Combined Virtual Top Stage & Interactive Deep-Analytic Gamification HUD
+// ---------------------------------------------------------------------------
+{
+  const dec266 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats266 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house266 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec266.includes('Quyết định 339'), 'docs/DECISIONS.md must record Quyết định 339');
+  assert.ok(
+    stats266.includes('monthSelectorCompact') &&
+      stats266.includes('houseHeaderRight') &&
+      !stats266.includes('monthSelectorRow'),
+    'StatsView must merge compact month switcher into houseHeader and remove monthSelectorRow'
+  );
+  assert.ok(
+    !house266.includes('overflow-y: auto') &&
+      house266.includes('overflow: hidden') &&
+      !house266.includes('Ra vườn chơi với heo') &&
+      !house266.includes('id="toGarden"') &&
+      house266.includes('data-hud=') &&
+      house266.includes('data-bar=') &&
+      house266.includes('data-cheer') &&
+      house266.includes('Biểu đồ') &&
+      house266.includes('Chỉ số sâu') &&
+      house266.includes('Cấp độ'),
+    'PixelHouseWebView must be 100% zero-scroll, remove Ra vườn chơi với heo, and render 3-tab interactive HUD (Biểu đồ, Chỉ số sâu, Cấp độ)'
+  );
+
+  console.log('✅ Test 266 Passed: Tab Nhà Zero-Scroll 100%, Combined Virtual Stage & Interactive Deep-Analytic HUD QĐ 339 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 266 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (266/266)!');

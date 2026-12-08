@@ -487,24 +487,48 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
         />
       ) : (
         <>
-          {/* HEADER MINIMALIST THIN CHO TAB NHÀ (QĐ 338): KHÔNG SỌC NGANG + ICON MẮT KÍNH MEME MỞ PHÂN TÍCH CƠ BẢN */}
+          {/* HEADER MINIMALIST THIN CHO TAB NHÀ (QĐ 339): KHÔNG SỌC NGANG + CHỌN THÁNG COMPACT + ICON MẮT KÍNH MEME */}
           {viewMode === 'HOUSE' ? (
             <View style={styles.houseHeader}>
               <Text style={[styles.headerTitle, { color: tokens.text }]} numberOfLines={1}>
                 Nhà của {ownerName}
               </Text>
-              <TouchableOpacity
-                activeOpacity={0.7}
-                onPress={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                  setShowQuickAudit(true);
-                }}
-                style={styles.iconBtnBorderless}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                accessibilityLabel="Soi sao kê & ảnh theo tháng"
-              >
-                <Glasses size={22} color={tokens.text} strokeWidth={1.75} />
-              </TouchableOpacity>
+              <View style={styles.houseHeaderRight}>
+                <View style={[styles.monthSelectorCompact, { borderColor: tokens.border || 'rgba(43, 33, 24, 0.14)', backgroundColor: tokens.surface }]}>
+                  <TouchableOpacity
+                    onPress={handlePrevMonth}
+                    style={styles.monthArrowBtn}
+                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 6 }}
+                    accessibilityLabel="Tháng trước"
+                  >
+                    <ChevronLeft size={14} color={tokens.text} strokeWidth={1.9} />
+                  </TouchableOpacity>
+                  <Text style={[styles.monthSelectorCompactText, { color: tokens.text }]}>
+                    T{selectedMonth}/{String(selectedYear).slice(-2)}
+                  </Text>
+                  <TouchableOpacity
+                    onPress={handleNextMonth}
+                    disabled={!canGoNextMonth}
+                    style={[styles.monthArrowBtn, !canGoNextMonth && { opacity: 0.25 }]}
+                    hitSlop={{ top: 8, bottom: 8, left: 6, right: 8 }}
+                    accessibilityLabel="Tháng sau"
+                  >
+                    <ChevronRight size={14} color={tokens.text} strokeWidth={1.9} />
+                  </TouchableOpacity>
+                </View>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                    setShowQuickAudit(true);
+                  }}
+                  style={styles.iconBtnBorderless}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                  accessibilityLabel="Soi sao kê & ảnh theo tháng"
+                >
+                  <Glasses size={22} color={tokens.text} strokeWidth={1.75} />
+                </TouchableOpacity>
+              </View>
             </View>
           ) : (
             <View style={[styles.header, { borderBottomColor: tokens.border }]}>
@@ -540,36 +564,10 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
             </View>
           )}
 
-          {/* 1. CHẾ ĐỘ XEM CHÍNH: NHÀ DESIGN ART + MINIMALIST THIN (QĐ 337 — NATURAL FLEXBOX RULE 4) */}
+          {/* 1. CHẾ ĐỘ XEM CHÍNH: NHÀ DESIGN ART ZERO-SCROLL 100% (QĐ 339 — NATURAL FLEXBOX RULE 4) */}
           {viewMode === 'HOUSE' ? (
-            <View style={{ flex: 1, paddingBottom: contentBottomPadding + 6 }}>
-              {/* Bộ chọn tháng hiện tại + lùi về các tháng trước */}
-              <View style={styles.monthSelectorRow}>
-                <View style={[styles.monthSelectorPill, { borderColor: tokens.border || 'rgba(43, 33, 24, 0.14)', backgroundColor: tokens.surface }]}>
-                  <TouchableOpacity
-                    onPress={handlePrevMonth}
-                    style={styles.monthArrowBtn}
-                    hitSlop={{ top: 8, bottom: 8, left: 10, right: 10 }}
-                    accessibilityLabel="Tháng trước"
-                  >
-                    <ChevronLeft size={16} color={tokens.text} strokeWidth={1.8} />
-                  </TouchableOpacity>
-                  <Text style={[styles.monthSelectorLabel, { color: tokens.text }]}>
-                    Tháng {selectedMonth} / {selectedYear}
-                  </Text>
-                  <TouchableOpacity
-                    onPress={handleNextMonth}
-                    disabled={!canGoNextMonth}
-                    style={[styles.monthArrowBtn, !canGoNextMonth && { opacity: 0.25 }]}
-                    hitSlop={{ top: 8, bottom: 8, left: 10, right: 10 }}
-                    accessibilityLabel="Tháng sau"
-                  >
-                    <ChevronRight size={16} color={tokens.text} strokeWidth={1.8} />
-                  </TouchableOpacity>
-                </View>
-              </View>
-
-              {/* Ngôi nhà Pixel-Art 2D Cố Định Trên Đầu + Phân Tích Design Art Chi Tiết Cuộn Bên Dưới (QĐ 338) */}
+            <View style={{ flex: 1, paddingBottom: contentBottomPadding }}>
+              {/* Sân khấu Virtual 2D Cố Định + Interactive HUD Minimalist Design Art (Zero Scroll) */}
               <View style={{ flex: 1, minHeight: 340 }}>
                 <PixelHouseWebView
                   currentMonth={selectedMonth}
@@ -585,7 +583,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   isMasked={isMasked}
                   isActive={isActive}
                   viewportWidth={winWidth}
-                  viewportHeight={Math.max(360, houseHeight - 60)}
+                  viewportHeight={Math.max(360, houseHeight - 44)}
                   onSelectRoom={(r) => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                     setSelectedHouseRoom(r);
@@ -942,32 +940,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingTop: 6,
-    paddingBottom: 6,
+    paddingHorizontal: 14,
+    paddingTop: 4,
+    paddingBottom: 2,
   },
-  monthSelectorRow: {
+  houseHeaderRight: {
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 10,
-    paddingBottom: 6,
+    gap: 8,
   },
-  monthSelectorPill: {
+  monthSelectorCompact: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
     borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    gap: 12,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    gap: 6,
+  },
+  monthSelectorCompactText: {
+    fontFamily: 'Nunito',
+    fontSize: 12,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
   },
   monthArrowBtn: {
     padding: 2,
-  },
-  monthSelectorLabel: {
-    fontFamily: 'Nunito',
-    fontSize: 13,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
   },
   roomSummaryCard: {
     marginHorizontal: 14,

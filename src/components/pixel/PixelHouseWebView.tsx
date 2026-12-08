@@ -202,28 +202,32 @@ export const PixelHouseWebView = forwardRef<
     }
     .house-app {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       height: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: 2px 12px 0;
+      padding: 2px 10px 4px;
+      gap: 6px;
     }
     .house-fixed-top {
       flex: none;
-      padding-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       background: var(--screen);
       z-index: 5;
     }
     .house-scroll-body {
-      flex: 1 1 auto;
+      flex: 1;
       min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 32px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .house-scroll-body::-webkit-scrollbar { display: none; }
+    .scene.house canvas { max-height: 28vh; width: 100%; height: auto; object-fit: contain; }
+    .scene.room canvas { max-height: 21vh; width: 100%; height: auto; object-fit: cover; }
     .top {
       display: flex;
       align-items: center;
@@ -427,10 +431,175 @@ export const PixelHouseWebView = forwardRef<
       color: var(--muted);
     }
 
-    /* ---- BẢNG PHÂN TÍCH PANEL (MỖI PHÒNG 1 TRUNG TÂM PHÂN TÍCH) ---- */
+    /* ---- HUD PHÂN TÍCH SÂU + GAMIFICATION MINIMALIST THIN (0 SCROLL — QĐ 339) ---- */
     .panel {
-      margin-top: 6px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin-top: 0;
     }
+    .hud-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hud-title {
+      font: 800 15px/1.1 var(--f-display);
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hud-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--screen);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.12)' : 'rgba(43, 33, 24, 0.10)'};
+      border-radius: 999px;
+      padding: 2px;
+      flex: none;
+    }
+    .hud-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 11px/1.2 var(--f-body);
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hud-tab[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--screen);
+    }
+    .hud-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .hud-kpis.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hud-kpi {
+      background: var(--screen);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.10)' : 'rgba(43, 33, 24, 0.08)'};
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    .hud-kpi span {
+      display: block;
+      font: 700 10px/1.1 var(--f-body);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hud-kpi b {
+      display: block;
+      font: 800 13.5px/1.25 var(--f-display);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hud-kpi.ok b { color: var(--green); }
+    .hud-kpi.bad b { color: var(--red); }
+    .hud-chart-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hud-chart-bar-read {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 11px/1.2 var(--f-body);
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .hud-chart-bar-read b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .hud-chart-wrap svg {
+      width: 100%;
+      max-height: 92px;
+      display: block;
+    }
+    .hud-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      background: var(--screen);
+      border-radius: 10px;
+      font: 600 11.5px/1.25 var(--f-body);
+      color: var(--ink);
+    }
+    .hud-note canvas { width: 26px; height: 22px; flex: none; image-rendering: pixelated; }
+    .hud-lvl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hud-lvl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F4B93B;
+      color: #2B2118;
+      font: 800 12px/1.2 var(--f-display);
+    }
+    .hud-xp-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--screen);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
+      overflow: hidden;
+    }
+    .hud-xp-bar i {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+    }
+    .hud-action-row {
+      display: flex;
+      gap: 6px;
+    }
+    .hud-btn {
+      flex: 1;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
+      background: var(--screen);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font: 700 12px/1.2 var(--f-body);
+      cursor: pointer;
+      text-align: center;
+    }
+    .hud-btn.primary {
+      background: var(--ink);
+      color: var(--screen);
+    }
+    .chart .b { cursor: pointer; transition: opacity .12s; }
+    .chart .b.sel { stroke: var(--ink); stroke-width: 2.5; }
     .portal {
       display: flex;
       align-items: center;
@@ -725,23 +894,22 @@ export const PixelHouseWebView = forwardRef<
 </head>
 <body>
   <div class="house-app">
-    <!-- 1. BANNER NGÔI NHÀ 2D CỐ ĐỊNH TRÊN ĐẦU (KHÔNG SCROLL — CHẠM TRỰC TIẾP VÀO PHÒNG — QĐ 338) -->
+    <!-- 1. KHỐI VIRTUAL CỐ ĐỊNH TRÊN ĐẦU: MẶT CẮT NGÔI NHÀ 2D + PHÒNG ẢO THU GỌN (KHÔNG TRƯỢT — QĐ 339) -->
     <div class="house-fixed-top">
       <div class="scene house" style="margin-top:0">
         <canvas id="map" width="176" height="108" role="img" aria-label="Mặt cắt ngôi nhà hai tầng sáu phòng"></canvas>
         <div class="mapbtns" id="mapbtns"></div>
       </div>
-    </div>
 
-    <!-- 2. PHẦN CUỘN BÊN DƯỚI: PHÒNG CHI TIẾT + PHÂN TÍCH DESIGN ART CHI TIẾT -->
-    <div class="house-scroll-body">
       <div class="scene room">
         <canvas id="room" width="176" height="96" role="img" aria-label="Bên trong phòng đang chọn"></canvas>
         <button class="btn dark shoot" type="button" id="boothBtn" hidden>Chụp ảnh</button>
         <div class="bubble wrap" id="bubble2" role="status" aria-live="polite"></div>
       </div>
+    </div>
 
-      <!-- BẢNG PHÂN TÍCH DESIGN ART CHI TIẾT THEO PHÒNG -->
+    <!-- 2. BẢNG PHÂN TÍCH SÂU & GAMIFICATION CỐ ĐỊNH BÊN DƯỚI (0 SCROLL) -->
+    <div class="house-scroll-body">
       <div class="panel" id="panel" aria-live="polite"></div>
     </div>
   </div>
@@ -1017,33 +1185,34 @@ const biggest=(M,k)=>M.items.filter(i=>!k||i.cat===k).sort((a,b)=>b.amt-a.amt)[0
 const dayLabels=n=>Array.from({length:n},(_,i)=>String(i+1));
 const weekLabels=n=>Array.from({length:n},(_,i)=>'T'+(i+1));
 
-/* Biểu đồ SVG */
-function barsSVG(vals,limit,labels,every,aria,limLabel){
-  const VW=320,VH=132,pt=16,pb=20,pl=6,pr=6,n=vals.length||1;
-  const max=Math.max(limit*1.1,...vals,10000)*1.04,bh=VH-pt-pb,bw=(VW-pl-pr)/n,gap=n>12?2:12;
+/* Biểu đồ SVG Tương Tác (Chạm cột để xem số chi tiết) */
+function barsSVG(vals,limit,labels,every,aria,limLabel,selIdx){
+  const VW=320,VH=96,pt=12,pb=16,pl=6,pr=6,n=vals.length||1;
+  const max=Math.max(limit*1.1,...vals,10000)*1.04,bh=VH-pt-pb,bw=(VW-pl-pr)/n,gap=n>12?2:10;
   let s=\`<svg viewBox="0 0 \${VW} \${VH}" role="img" aria-label="\${aria}">\`;
-  vals.forEach((v,i)=>{const x=pl+i*bw+gap/2,w=Math.max(2,bw-gap),h=v>0?Math.max(3,v/max*bh):0;
-    s+=\`<rect class="b \${v>limit?'bad':'ok'}" x="\${x.toFixed(1)}" y="\${(pt+bh-h).toFixed(1)}" width="\${w.toFixed(1)}" height="\${h.toFixed(1)}" rx="\${Math.min(4,w/2).toFixed(1)}"/>\`;
-    if(i%every===0)s+=\`<text class="ax" x="\${(x+w/2).toFixed(1)}" y="\${VH-5}" text-anchor="middle">\${labels[i]}</text>\`});
+  vals.forEach((v,i)=>{const x=pl+i*bw+gap/2,w=Math.max(3,bw-gap),h=v>0?Math.max(3,v/max*bh):0;
+    const isSel = selIdx === i ? ' sel' : '';
+    s+=\`<rect class="b \${v>limit?'bad':'ok'}\${isSel}" data-bar="\${i}" data-val="\${v}" data-lbl="\${labels[i]||''}" x="\${x.toFixed(1)}" y="\${(pt+bh-h).toFixed(1)}" width="\${w.toFixed(1)}" height="\${h.toFixed(1)}" rx="\${Math.min(4,w/2).toFixed(1)}"/>\`;
+    if(i%every===0)s+=\`<text class="ax" x="\${(x+w/2).toFixed(1)}" y="\${VH-3}" text-anchor="middle">\${labels[i]}</text>\`});
   const ly=(pt+bh*(1-limit/max)).toFixed(1);
-  return s+\`<line class="lim" x1="\${pl}" x2="\${VW-pr}" y1="\${ly}" y2="\${ly}"/><text class="ax halo" x="\${VW-pr}" y="\${(ly-4)}" text-anchor="end">\${limLabel||'hạn mức '+fmtK(limit)}</text></svg>\`;
+  return s+\`<line class="lim" x1="\${pl}" x2="\${VW-pr}" y1="\${ly}" y2="\${ly}"/><text class="ax halo" x="\${VW-pr}" y="\${(ly-3)}" text-anchor="end">\${limLabel||'ngưỡng '+fmtK(limit)}</text></svg>\`;
 }
 function lineSVG(vals,labels,aria,fmtv){
-  const VW=320,VH=132,pt=22,pb=20,pl=14,pr=18,n=vals.length;
+  const VW=320,VH=96,pt=16,pb=16,pl=14,pr=18,n=vals.length;
   const mn=Math.min(...vals)*.8,mx=Math.max(...vals)*1.02;
-  const X=i=>pl+i*(VW-pl-pr)/(n-1),Y=v=>pt+(VH-pt-pb)*(1-(v-mn)/(mx-mn||1));
+  const X=i=>pl+i*(VW-pl-pr)/Math.max(1,n-1),Y=v=>pt+(VH-pt-pb)*(1-(v-mn)/(mx-mn||1));
   const pts=vals.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
   let s=\`<svg viewBox="0 0 \${VW} \${VH}" role="img" aria-label="\${aria}"><polygon class="area" points="\${pl},\${VH-pb} \${pts} \${X(n-1).toFixed(1)},\${VH-pb}"/><polyline class="ln" points="\${pts}"/>\`;
   vals.forEach((v,i)=>{const last=i===n-1;
-    if(n<=8||last)s+=\`<circle class="dot\${last?' end':''}" cx="\${X(i).toFixed(1)}" cy="\${Y(v).toFixed(1)}" r="\${last?5:3.5}"/>\`;
-    if(labels[i])s+=\`<text class="ax" x="\${X(i).toFixed(1)}" y="\${VH-5}" text-anchor="middle">\${labels[i]}</text>\`});
-  return s+\`<text class="ax halo" x="\${X(n-1).toFixed(1)}" y="\${(Y(vals[n-1])-10).toFixed(1)}" text-anchor="end">\${fmtv(vals[n-1])}</text></svg>\`;
+    if(n<=8||last)s+=\`<circle class="dot\${last?' end':''}" cx="\${X(i).toFixed(1)}" cy="\${Y(v).toFixed(1)}" r="\${last?4.5:3}"/>\`;
+    if(labels[i])s+=\`<text class="ax" x="\${X(i).toFixed(1)}" y="\${VH-3}" text-anchor="middle">\${labels[i]}</text>\`});
+  return s+\`<text class="ax halo" x="\${X(n-1).toFixed(1)}" y="\${(Y(vals[n-1])-8).toFixed(1)}" text-anchor="end">\${fmtv(vals[n-1])}</text></svg>\`;
 }
 function stackHTML(M){
   const tot = M.total > 0 ? M.total : 1;
   const segs=Object.keys(CATS).map(k=>\`<i style="flex:\${Math.max(M.cat[k],1)};background:\${CATS[k].c}"></i>\`).join('');
   const leg=Object.keys(CATS).map(k=>\`<span><i style="background:\${CATS[k].c}"></i>\${CATS[k].n} \${M.total>0?Math.round(M.cat[k]/tot*100):0}%</span>\`).join('');
-  return \`<div class="stack" role="img" aria-label="Tỉ lệ chi theo danh mục">\${segs}</div><div class="leg">\${leg}</div>\`;
+  return \`<div class="stack" role="img" aria-label="Tỉ lệ chi theo danh mục" style="height:12px;margin-top:4px;border-width:1px">\${segs}</div><div class="leg" style="margin-top:4px;font-size:11px">\${leg}</div>\`;
 }
 
 const kpi=(l,v,cls='')=>\`<div class="kpi \${cls}"><span class="label">\${l}</span><b>\${v}</b></div>\`;
@@ -1066,7 +1235,7 @@ function insight(id,M){
   return \`Heo treo \${M.items.length} tấm ảnh lên tường. Tấm đắt nhất là \${biggest(M).name}.\`;
 }
 
-const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',v:null};
+const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',hudTab:'chart',selBar:null,v:null};
 const SAV={goals:[['Quỹ khẩn cấp',12400000,30000000],['Du lịch Đà Lạt',3200000,10000000],['Mua laptop',2500000,20000000]],trend:[6.2,8.1,9.4,11.9,15.6,18.1],tl:['T6','T7','T8','T9','T10','T11']};
 function viewFor(id){
   const M=month(S.month),norm=(a,l)=>a.map(v=>({v:Math.min(1,v/(l*1.15)),over:v>l}));
@@ -1094,69 +1263,84 @@ function portalHTML(id){
 }
 
 function panelHTML(id){
-  const M=month(S.month),r=HR[id],head=\`<div class="rhead"><h2>\${r.n}</h2><span class="label">\${r.sub} · Tháng \${M.m}</span></div>\`;
-  const recent=k=>M.items.filter(i=>!k||i.cat===k).slice().reverse();
-  if(id==='sanh'){
-    const g=S.grain,chart=g==='thang'?barsSVG(M.dayTot,LIMIT,dayLabels(M.days),5,'Chi mỗi ngày so với hạn mức'):barsSVG(M.weeks,LIMIT*7,weekLabels(M.weeks.length),1,'Chi mỗi tuần so với hạn mức','hạn mức tuần '+fmtK(LIMIT*7));
-    return portalHTML(id)+head+\`<div class="kpis">\${kpi('Thu',fmtK(M.income)+' đ','in')}\${kpi('Chi',fmtK(M.total)+' đ')}\${kpi('Còn lại',fmtK(M.income-M.total)+' đ','ok')}</div>\`+
-      read(insight(id,M))+
-      card('Chi tiêu','<span class="toggle" role="group" aria-label="Xem theo"><button class="btn" type="button" data-grain="tuan" aria-pressed="'+(g==='tuan')+'">Tuần</button><button class="btn" type="button" data-grain="thang" aria-pressed="'+(g==='thang')+'">Tháng</button></span>',chart)+
-      card('Chi theo danh mục','',stackHTML(M))+
-      \`<button class="btn dark wide" type="button" id="toGarden">Ra vườn chơi với heo</button>\`;
-  }
-  if(id==='bep'||id==='khach'){
-    const k=id==='bep'?'an':'mua',w=catWeeks(M,k),pctVal=M.total>0?Math.round(M.cat[k]/M.total*100):0;
-    return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Đã chi',fmtK(M.cat[k])+' đ')}\${kpi('Chiếm',pctVal+'%')}</div>\`+read(insight(id,M))+
-      card('Theo tuần','ngưỡng tuần '+fmtK(BUDGET[k])+' đ',barsSVG(w,BUDGET[k],weekLabels(w.length),1,CATS[k].n+' mỗi tuần','ngưỡng '+fmtK(BUDGET[k])))+
-      card('Đắt nhất tháng','',topList(M.items.filter(i=>i.cat===k).sort((a,b)=>b.amt-a.amt).slice(0,3)))+
-      photosCard('Khoản chi trong phòng',recent(k).slice(0,12));
-  }
-  if(id==='lamviec'){
-    let acc=0;const cum=Array(M.days).fill(0);M.items.forEach(i=>{if(i.cat==='di')cum[i.d-1]+=i.amt});
-    const cu=cum.map(v=>(acc+=v));const lb=cu.map((_,i)=>(i===0||(i+1)%5===0)?String(i+1):'');
-    return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Đã chi',fmtK(M.cat.di)+' đ')}\${kpi('Số chuyến',M.items.filter(i=>i.cat==='di').length)}</div>\`+read(insight(id,M))+
-      card('Tích lũy tiền đi lại','cộng dồn theo ngày',lineSVG(cu,lb,'Tiền đi lại cộng dồn',v=>fmtK(v)+' đ'))+
-      photosCard('Khoản chi đi lại',recent('di').slice(0,12));
-  }
-  if(id==='ngu'){
-    const goals=SAV.goals.map(([n,a,b])=>\`<div class="goal"><div class="grow"><b>\${n}</b><span>\${fmtK(a)} / \${fmtK(b)} đ</span></div><div class="bar"><i style="width:\${Math.round(a/b*100)}%"></i></div></div>\`).join('');
-    return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Tổng hũ',fmtK(REAL_SAVED)+' đ','ok')}\${kpi('Chuỗi Streak', (STREAK || 0) + ' ngày')}</div>\`+read(insight(id,M))+
-      card('Mục tiêu tiết kiệm','',goals)+card('Số dư 6 tháng','đơn vị triệu đồng',lineSVG(SAV.trend,SAV.tl,'Số dư hũ 6 tháng gần nhất',v=>v+'M'));
-  }
+  const M=month(S.month),r=HR[id],tab=S.hudTab||'chart';
+  const tabsBar=\`<div class="hud-tabs" role="tablist"><button class="hud-tab" type="button" data-hud="chart" aria-pressed="\${tab==='chart'}">Biểu đồ</button><button class="hud-tab" type="button" data-hud="deep" aria-pressed="\${tab==='deep'}">Chỉ số sâu</button><button class="hud-tab" type="button" data-hud="level" aria-pressed="\${tab==='level'}">Cấp độ</button></div>\`;
+  const topRow=\`<div class="hud-top"><span class="hud-title">\${r.n} · T\${M.m}</span>\${tabsBar}</div>\`;
 
-  // PHÒNG ẢNH: Hiển thị ảnh chụp thực tế từ app hoặc Empty State không hardcore
-  let photoContentHtml = '';
-  const hasRealPhotos = Array.isArray(REAL_PHOTOS) && REAL_PHOTOS.length > 0;
-  if(hasRealPhotos){
-    const photoItems = REAL_PHOTOS.map(p => \`
-      <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card);border:2px solid var(--ink);border-radius:14px;margin-bottom:8px;box-shadow:0 2px 0 var(--ink);">
-        \${p.url ? \`<img src="\${p.url}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:2px solid var(--ink);flex:none;" />\` : \`<div style="width:48px;height:48px;border-radius:10px;background:#F2E7FA;border:2px solid var(--ink);display:grid;place-items:center;font-size:20px;flex:none;">📸</div>\`}
-        <div style="flex:1;min-width:0;">
-          <b style="font-size:14px;color:var(--ink);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">\${p.name || 'Khoản chi'}</b>
-          <span style="font-size:12px;color:var(--muted);font-weight:700;">\${p.date ? new Date(p.date).toLocaleDateString('vi-VN') : ''}</span>
-        </div>
-        <b style="font-size:14px;color:var(--ink);font-weight:800;flex:none;">\${fmtK(p.amount || 0)} đ</b>
+  // Tính chỉ số sâu (Deep Analytics) & Cấp độ (Gamification kỷ luật ngân sách + Streak)
+  const todayDay = Math.max(1, new Date().getDate());
+  const elapsed = (M.m === (new Date().getMonth() + 1)) ? todayDay : M.days;
+  const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':null;
+  const roomTotal = roomCat ? M.cat[roomCat] : M.total;
+  const roomItems = M.items.filter(i => !roomCat || i.cat === roomCat);
+  const burnPerDay = Math.round(roomTotal / Math.max(1, elapsed));
+  const remainingBudget = Math.max(0, (M.income || 0) - M.total);
+  const overallBurn = Math.round(M.total / Math.max(1, elapsed));
+  const runwayDays = overallBurn > 0 ? Math.min(999, Math.round(remainingBudget / overallBurn)) : 999;
+  const saveRate = (M.income || 0) > 0 ? Math.max(0, Math.round(((M.income - M.total) / M.income) * 100)) : 0;
+  const topItem = biggest(M, roomCat);
+
+  const lvlNum = Math.min(5, 1 + Math.floor((STREAK || 0) / 7) + (M.over === 0 ? 1 : 0));
+  const lvlPct = Math.min(100, Math.round(((STREAK || 0) % 7) / 7 * 100) + (M.over === 0 ? 25 : 5));
+  const lvlTitle = lvlNum >= 5 ? 'Bậc thầy giữ ví' : lvlNum >= 3 ? 'Chủ nhà gọn gàng' : 'Tân binh tiết kiệm';
+
+  let bodyHTML = '';
+  if (tab === 'chart') {
+    const kpisHTML = id === 'sanh'
+      ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Còn</span><b>\${fmtK(Math.max(0, M.income - M.total))} đ</b></div></div>\`
+      : id === 'ngu'
+      ? \`<div class="hud-kpis two"><div class="hud-kpi ok"><span>Tổng hũ</span><b>\${fmtK(REAL_SAVED)} đ</b></div><div class="hud-kpi"><span>Chuỗi Streak</span><b>\${STREAK || 0} ngày</b></div></div>\`
+      : id === 'anh'
+      ? \`<div class="hud-kpis two"><div class="hud-kpi"><span>Số ảnh</span><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="hud-kpi bad"><span>Tổng chi</span><b>\${fmtK(M.total)} đ</b></div></div>\`
+      : \`<div class="hud-kpis two"><div class="hud-kpi"><span>Đã chi \${r.n}</span><b>\${fmtK(roomTotal)} đ</b></div><div class="hud-kpi"><span>Chiếm</span><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
+
+    const vals = roomCat ? catWeeks(M, roomCat) : (S.grain === 'thang' ? M.dayTot : M.weeks);
+    const lim = roomCat ? BUDGET[roomCat] : (S.grain === 'thang' ? LIMIT : LIMIT * 7);
+    const lbls = roomCat ? weekLabels(vals.length) : (S.grain === 'thang' ? dayLabels(M.days) : weekLabels(vals.length));
+    const every = (!roomCat && S.grain === 'thang') ? 5 : 1;
+    const selVal = (S.selBar !== null && S.selBar >= 0 && S.selBar < vals.length) ? vals[S.selBar] : null;
+    const selLbl = (S.selBar !== null && S.selBar >= 0 && S.selBar < lbls.length) ? lbls[S.selBar] : null;
+    const readoutText = selVal !== null
+      ? \`\${S.grain==='thang'&&!roomCat?'Ngày ':'Tuần '}\${selLbl}: <b>\${money(selVal)}</b>\`
+      : \`Chạm vào cột để soi chi tiết\`;
+
+    const noPhotosYet = id === 'anh' && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0);
+    const chartInner = id === 'ngu'
+      ? lineSVG(SAV.trend, SAV.tl, 'Số dư hũ 6 tháng', v => v + 'M')
+      : noPhotosYet
+      ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0"><span class="sub" style="margin:0">Chưa có bức ảnh nào trong tháng này</span><button class="hud-btn primary" type="button" id="goBooth">Chụp ngay</button></div>\`
+      : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span>\${!roomCat?\`<button class="hud-tab" type="button" data-grain="\${S.grain==='thang'?'tuan':'thang'}" aria-pressed="true">\${S.grain==='thang'?'Theo tuần':'Theo ngày'}</button>\`:''}</div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, fmtK(lim), S.selBar)}</div>\`;
+
+    bodyHTML = \`\${kpisHTML}<div class="hud-chart-wrap">\${chartInner}</div>\${id==='sanh'?stackHTML(M):''}\`;
+  } else if (tab === 'deep') {
+    bodyHTML = \`
+      <div class="hud-kpis two">
+        <div class="hud-kpi bad"><span>Đốt tiền / ngày</span><b>\${fmtK(burnPerDay)} đ</b></div>
+        <div class="hud-kpi ok"><span>Runway ví</span><b>\${runwayDays >= 999 ? 'An toàn' : runwayDays + ' ngày'}</b></div>
+        <div class="hud-kpi ok"><span>Tỉ lệ giữ tiền</span><b>\${saveRate}%</b></div>
+        <div class="hud-kpi"><span>Khoản lớn nhất</span><b>\${topItem.amt>0 ? fmtK(topItem.amt)+' đ' : '0 đ'}</b></div>
       </div>
-    \`).join('');
-    photoContentHtml = \`<section class="card"><div class="label">Ảnh đã chụp (\${REAL_PHOTOS.length})</div><div style="margin-top:10px;">\${photoItems}</div></section>\`;
+      <div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${insight(id, M)}</span></div>
+    \`;
   } else {
-    photoContentHtml = \`
-      <section class="card">
-        <div class="label">Bức tường ảnh</div>
-        <div style="text-align:center;padding:24px 12px;color:var(--muted);">
-          <div style="font-size:36px;margin-bottom:8px;">🖼️</div>
-          <b style="font-size:14px;color:var(--ink);display:block;">Chưa có bức ảnh nào trong tháng này</b>
-          <p style="font-size:12px;margin-top:4px;font-weight:600;color:var(--muted);">Nhấn nút trên để cùng chú heo chụp lại bữa ăn hay món đồ yêu thích nhé!</p>
-        </div>
-      </section>
+    const portalBtn = HOUSE_PORTALS[id]
+      ? \`<button class="hud-btn" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button>\`
+      : (id === 'anh' ? \`<button class="hud-btn" type="button" id="goBooth">Chụp ảnh mới</button>\` : '');
+    bodyHTML = \`
+      <div class="hud-lvl-row">
+        <span class="hud-lvl-badge">Lv.\${lvlNum} · \${lvlTitle}</span>
+        <span style="font:700 11.5px var(--f-body);color:var(--muted)">Chuỗi \${STREAK || 0} ngày</span>
+      </div>
+      <div class="hud-xp-bar"><i style="width:\${lvlPct}%"></i></div>
+      <div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${M.over===0 ? 'Không ngày nào lố hạn mức! Phòng đang rất gọn.' : 'Lố hạn mức ' + M.over + ' ngày, chạm vào phòng để xem nhé.'}</span></div>
+      <div class="hud-action-row">
+        <button class="hud-btn primary" type="button" data-cheer="1">Vỗ tay cùng Heo</button>
+        \${portalBtn}
+      </div>
     \`;
   }
 
-  return head+
-    \`<button class="btn dark wide" type="button" id="goBooth" style="margin-bottom:12px;">📸 Heo ơi, đi chụp ảnh</button>\`+
-    \`<div class="kpis two">\${kpi('Ảnh trong tháng', hasRealPhotos ? REAL_PHOTOS.length : 0)}\${kpi('Tổng chi',fmtK(M.total)+' đ')}</div>\`+
-    read(hasRealPhotos ? \`Heo đã treo \${REAL_PHOTOS.length} tấm ảnh chụp thực tế lên tường!\` : 'Tường ảnh đang trống. Hãy chụp tấm ảnh đầu tiên cùng heo nhé!')+
-    photoContentHtml;
+  return \`<section class="hud-card">\${topRow}\${bodyHTML}</section>\`;
 }
 
 /* LOGIC CANVAS & HOẠT HỌA */
@@ -1353,25 +1537,33 @@ if(monthsEl){
 const panelEl=document.getElementById('panel');
 if(panelEl){
   panelEl.addEventListener('click',e=>{
+  const hudBtn=e.target.closest('[data-hud]');
+  if(hudBtn){S.hudTab=hudBtn.dataset.hud;paintPanel();return}
+  const barEl=e.target.closest('[data-bar]');
+  if(barEl){
+    S.selBar=Number(barEl.dataset.bar);
+    paintPanel();
+    if(rp.present){rp.mode='happy';rp.t=0;rp.dur=0.8}
+    return;
+  }
+  if(e.target.closest('[data-cheer]')){
+    if(rp.present){rp.mode='happy';rp.t=0;rp.dur=2.2}
+    say2('Heo tung hoa cổ vũ giữ ví cực đỉnh! 🎉',2400);
+    return;
+  }
   const pt=e.target.closest('[data-portal]');
   if(pt){
     try{
       if(window.ReactNativeWebView){
         window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'PORTAL', target: pt.dataset.portal }));
+      } else if(window.parent){
+        window.parent.postMessage(JSON.stringify({ type: 'PORTAL', target: pt.dataset.portal }), '*');
       }
     }catch(err){}
     return;
   }
   const g=e.target.closest('[data-grain]');
-  if(g){S.grain=g.dataset.grain;paintPanel();return}
-  if(e.target.closest('#toGarden')){
-    try {
-      if(window.ReactNativeWebView){
-        window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'EXIT_TO_GARDEN' }));
-      }
-    } catch(err){}
-    return;
-  }
+  if(g){S.grain=g.dataset.grain;S.selBar=null;paintPanel();return}
   if(e.target.closest('#goBooth')){
     goBooth();
     return;

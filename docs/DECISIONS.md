@@ -2604,3 +2604,15 @@
   - Tách cấu trúc WebView thành `.house-fixed-top` (Mặt cắt ngôi nhà 2 tầng 6 phòng cố định trên cùng, `scrollEnabled={false}`) và `.house-scroll-body` (Phòng chi tiết có chú Heo + toàn bộ bảng phân tích tài chính `#panel` phong cách Design Art cuộn mượt bên dưới).
   - Truyền dữ liệu giao dịch thật theo tháng (`monthItems`, `selectedYear`) vào `PixelHouseWebView` (`REAL_ITEMS`) thay cho dữ liệu ngẫu nhiên `mulberry32`, bảo vệ chia cho 0 (`NaN%`) và dùng `STREAK` thật.
   - Bỏ thẻ `roomSummaryCard` trùng lặp ngoài RN để toàn bộ diện tích dưới Banner Nhà cố định dành trọn cho `#panel` Design Art chi tiết.
+
+### Quyết định 339: Zero-Scroll Virtual House + Interactive Deep Analytic & Gamification HUD (Không Dư Spacing)
+- **100% Cố định không trượt (`StatsView.tsx` + `PixelHouseWebView.tsx`):**
+  - Gộp bộ chọn tháng gọn `< T{m}/{yy} >` thẳng lên cùng dòng `houseHeader` (`Nhà của {ownerName}` + `< T{m}/{yy} >` + `<Glasses />`), bỏ hàng `monthSelectorRow` riêng để xóa sạch khoảng trống dư.
+  - Khóa `overflow: hidden` trên `html, body, .house-app, .house-scroll-body` (100% vừa khít 1 màn hình, không trượt).
+  - Gỡ bỏ hoàn toàn nút `Ra vườn chơi với heo` (`#toGarden`).
+- **Khối Virtual Phía Trên (`.virtual-stage`) + HUD Phân Tích Sâu Minimalist Tương Tác Phía Dưới (`.analytic-hud`):**
+  - **`.virtual-stage`:** Mặt cắt ngôi nhà 2 tầng (`#map`) + Phòng ảo thu gọn (`#room`) xếp khít nhau với viền `1px` sắc nét.
+  - **`.analytic-hud`:** 1 thẻ Design Art viền mảnh `1px` duy nhất với 3 tab tương tác (`Biểu đồ` | `Chỉ số sâu` | `Cấp độ`):
+    1. **`Biểu đồ`:** Strip KPI gọn + SVG cột/đường tương tác (chạm trực tiếp vào cột/điểm `data-bar` để xem giá trị chính xác trong pill readout) + dải màu phân bổ danh mục.
+    2. **`Chỉ số sâu`:** Lưới 2×2 các chỉ số sâu tính từ dữ liệu thật (`Đốt tiền/ngày`, `Runway ví`, `Tỉ lệ giữ tiền`, `Khoản lớn nhất`) + 1 dòng nhận xét ngắn của Heo 24×20.
+    3. **`Cấp độ`:** Gamification Cấp độ phòng ảo (`Lv.1–Lv.5` theo kỷ luật ngân sách & Streak thật, 0 điểm ảo FEP) + thanh tiến trình + nút tương tác `"Vỗ tay cùng Heo"` (`data-cheer`) kích hoạt chú Heo nhảy múa thả tim ngay trong Phòng ảo phía trên.
