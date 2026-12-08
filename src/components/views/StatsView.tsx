@@ -15,7 +15,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
-import { BarChart2, BookOpen, Camera, ChevronLeft, ChevronRight, Eye, EyeOff, FileText, Home, Images, Sparkles } from 'lucide-react-native';
+import { BarChart2, BookOpen, Camera, ChevronLeft, ChevronRight, Eye, EyeOff, Glasses, Home, Images, Sparkles } from 'lucide-react-native';
 import { Strings } from '../../constants/strings';
 import { useAuthStore } from '../../store/authStore';
 import { useTransactionStore } from '../../store/transactionStore';
@@ -27,7 +27,7 @@ import { maskMoney } from '../../utils/currency';
 import { QuickAuditDocumentView } from '../stats/QuickAuditDocumentView';
 import { Transaction } from '../../types/database';
 import { formatVND } from '../../utils/currency';
-import { PixelHouseWebView, RoomInfo } from '../pixel/PixelHouseWebView';
+import { PixelHouseWebView, HouseMonthItem, RoomInfo } from '../pixel/PixelHouseWebView';
 import {
   MonthSectionData,
   MonthSummary,
@@ -164,6 +164,38 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
         amount: t.amount,
         date: t.created_at || t.occurred_at || new Date().toISOString(),
       }));
+  }, [monthTransactions]);
+
+  // Danh sách khoản chi thực tế của tháng truyền vào PixelHouseWebView (Phân tích Design Art #panel — QĐ 338)
+  const houseMonthItems = useMemo<HouseMonthItem[]>(() => {
+    return monthTransactions
+      .filter((t) => t.type === 'EXPENSE' && t.category !== 'ky_niem' && !(t as any).is_skipped && t.category !== 'Cứu ví')
+      .map((t) => {
+        const d = new Date(t.occurred_at || t.created_at);
+        const day = isNaN(d.getTime()) ? 1 : d.getDate();
+        const cat: 'an' | 'di' | 'mua' =
+          t.category === 'di_chuyen'
+            ? 'di'
+            : t.category === 'mua_sam'
+            ? 'mua'
+            : 'an';
+        const kind =
+          cat === 'di'
+            ? 'grab'
+            : cat === 'mua'
+            ? 'shirt'
+            : t.category === 'cafe'
+            ? 'cafe'
+            : 'pho';
+        return {
+          id: t.id,
+          day,
+          cat,
+          name: t.description || formatCategoryName(t.category),
+          amount: Math.abs(t.amount || 0),
+          kind,
+        };
+      });
   }, [monthTransactions]);
 
   // Tổng chi tháng đang chọn
@@ -455,9 +487,9 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
         />
       ) : (
         <>
-          {/* HEADER MINIMALIST THIN CHO TAB NHÀ (QĐ 337): NHÀ CỦA [TÊN] + 1 ICON MỞ TÀI LIỆU KIỂM TRA NHANH */}
+          {/* HEADER MINIMALIST THIN CHO TAB NHÀ (QĐ 338): KHÔNG SỌC NGANG + ICON MẮT KÍNH MEME MỞ PHÂN TÍCH CƠ BẢN */}
           {viewMode === 'HOUSE' ? (
-            <View style={[styles.houseHeader, { borderBottomColor: tokens.border || 'rgba(43, 33, 24, 0.12)' }]}>
+            <View style={styles.houseHeader}>
               <Text style={[styles.headerTitle, { color: tokens.text }]} numberOfLines={1}>
                 Nhà của {ownerName}
               </Text>
@@ -469,9 +501,9 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                 }}
                 style={styles.iconBtnBorderless}
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                accessibilityLabel="Xem tài liệu kiểm tra nhanh theo tháng"
+                accessibilityLabel="Soi sao kê & ảnh theo tháng"
               >
-                <FileText size={21} color={tokens.text} strokeWidth={1.75} />
+                <Glasses size={22} color={tokens.text} strokeWidth={1.75} />
               </TouchableOpacity>
             </View>
           ) : (
@@ -537,10 +569,11 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                 </View>
               </View>
 
-              {/* Ngôi nhà Pixel-Art 2D Thuần Nghệ Thuật (Natural flex: 1 — Chạm trực tiếp vào từng phòng) */}
-              <View style={{ flex: 1, minHeight: 300 }}>
+              {/* Ngôi nhà Pixel-Art 2D Cố Định Trên Đầu + Phân Tích Design Art Chi Tiết Cuộn Bên Dưới (QĐ 338) */}
+              <View style={{ flex: 1, minHeight: 340 }}>
                 <PixelHouseWebView
                   currentMonth={selectedMonth}
+                  selectedYear={selectedYear}
                   totalSpent={currentMonthSpent}
                   monthlyIncome={monthlyIncome}
                   dailyLimit={dailyLimit}
@@ -548,10 +581,11 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   savedAmount={savedMoney}
                   streak={streakDays}
                   photos={photoTransactions}
+                  monthItems={houseMonthItems}
                   isMasked={isMasked}
                   isActive={isActive}
                   viewportWidth={winWidth}
-                  viewportHeight={Math.max(320, houseHeight - 170)}
+                  viewportHeight={Math.max(360, houseHeight - 60)}
                   onSelectRoom={(r) => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                     setSelectedHouseRoom(r);
@@ -572,57 +606,6 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   }}
                   style={{ flex: 1 }}
                 />
-              </View>
-
-              {/* Thẻ chi tiết phòng đang chạm — viền mảnh 1px siêu gọn */}
-              <View style={[styles.roomSummaryCard, { backgroundColor: tokens.surface, borderColor: tokens.border || 'rgba(43, 33, 24, 0.14)' }]}>
-                <View style={styles.roomSummaryHead}>
-                  <Text style={[styles.roomSummaryTitle, { color: tokens.text }]}>
-                    {selectedRoomSummary.label}
-                  </Text>
-                  <Text style={[styles.roomSummaryTotal, { color: tokens.text }]}>
-                    {selectedHouseRoom.id === 'anh'
-                      ? `${selectedRoomSummary.count} ảnh`
-                      : maskMoney(formatVND(selectedRoomSummary.total), isMasked)}
-                  </Text>
-                </View>
-
-                {selectedRoomSummary.recent.length === 0 ? (
-                  <Text style={[styles.roomSummaryEmpty, { color: tokens.textMuted }]}>
-                    Chưa có ghi chép trong tháng {selectedMonth}/{selectedYear}.
-                  </Text>
-                ) : (
-                  selectedRoomSummary.recent.slice(0, 2).map((tx, idx) => {
-                    const isMem = tx.category === 'ky_niem' || (tx.type === 'EXPENSE' && tx.amount <= 0);
-                    const isInc = tx.type === 'INCOME';
-                    return (
-                      <TouchableOpacity
-                        key={tx.id}
-                        activeOpacity={0.7}
-                        onPress={() => handleOpenItemDetail(tx)}
-                        style={[
-                          styles.roomTxRow,
-                          idx < Math.min(2, selectedRoomSummary.recent.length) - 1 && {
-                            borderBottomWidth: 1,
-                            borderBottomColor: tokens.border || 'rgba(43, 33, 24, 0.10)',
-                          },
-                        ]}
-                      >
-                        <Text style={[styles.roomTxName, { color: tokens.textSub }]} numberOfLines={1}>
-                          {tx.description || (isMem ? 'Kỷ niệm' : formatCategoryName(tx.category))}
-                        </Text>
-                        <Text
-                          style={[
-                            styles.roomTxAmt,
-                            { color: isMem ? tokens.textMuted : isInc ? tokens.success : tokens.text },
-                          ]}
-                        >
-                          {isMem ? 'Ảnh' : maskMoney(formatVND(Math.abs(tx.amount)), isMasked)}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })
-                )}
               </View>
             </View>
           ) : viewMode === 'ALBUM' ? (
@@ -961,8 +944,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 6,
-    paddingBottom: 8,
-    borderBottomWidth: 1,
+    paddingBottom: 6,
   },
   monthSelectorRow: {
     alignItems: 'center',

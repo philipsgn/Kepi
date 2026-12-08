@@ -13767,11 +13767,10 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 
   assert.ok(
     stats264.includes('Nhà của {ownerName}') &&
-      stats264.includes('<FileText') &&
+      stats264.includes('<Glasses') &&
       stats264.includes('Tháng {selectedMonth} / {selectedYear}') &&
-      stats264.includes('roomSummaryCard') &&
       !stats264.includes('Mở Hồ sơ'),
-    'StatsView Tab Nhà must render Nhà của {ownerName}, single FileText audit icon, month selector & thin room card'
+    'StatsView Tab Nhà must render Nhà của {ownerName}, Glasses icon & month selector without Mở Hồ sơ'
   );
   assert.ok(
     !house264.includes('>Tham quan</button>') &&
@@ -13801,4 +13800,27 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 264 Passed: Tab Nhà Design Art + Minimalist Thin & Tài liệu Kiểm tra Nhanh QĐ 337 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 264 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (264/264)!');
+// ---------------------------------------------------------------------------
+// Test 265: QĐ 338 — Header Không Sọc Ngang, Icon Glasses, Banner Nhà Cố Định & Phân Tích Design Art
+// ---------------------------------------------------------------------------
+{
+  const dec265 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats265 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house265 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec265.includes('Quyết định 338'), 'docs/DECISIONS.md must record Quyết định 338');
+  assert.ok(stats265.includes('<Glasses') && !stats265.includes("style={[styles.houseHeader, { borderBottomColor"), 'houseHeader must have no horizontal divider line and use Glasses icon');
+  assert.ok(stats265.includes('monthItems={houseMonthItems}') && stats265.includes('selectedYear={selectedYear}'), 'StatsView must pass real monthItems & selectedYear to PixelHouseWebView');
+  assert.ok(
+    house265.includes('class="house-fixed-top"') &&
+      house265.includes('class="house-scroll-body"') &&
+      house265.includes('id="panel"') &&
+      house265.includes('scrollEnabled={false}') &&
+      house265.includes('REAL_ITEMS'),
+    'PixelHouseWebView must pin 2D house in house-fixed-top (scrollEnabled=false) and render real Design Art #panel inside house-scroll-body'
+  );
+
+  console.log('✅ Test 265 Passed: Header Không Sọc Ngang, Icon Glasses, Banner Nhà Cố Định & Phân Tích Design Art QĐ 338 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 265 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (265/265)!');

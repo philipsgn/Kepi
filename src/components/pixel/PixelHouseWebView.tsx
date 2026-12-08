@@ -25,8 +25,18 @@ export interface RealPhotoItem {
   date: string;
 }
 
+export interface HouseMonthItem {
+  id: string;
+  day: number;
+  cat: 'an' | 'di' | 'mua';
+  name: string;
+  amount: number;
+  kind?: string;
+}
+
 interface PixelHouseWebViewProps {
   currentMonth?: number;
+  selectedYear?: number;
   totalSpent?: number;
   monthlyIncome?: number;
   dailyLimit?: number;
@@ -34,6 +44,7 @@ interface PixelHouseWebViewProps {
   savedAmount?: number;
   streak?: number;
   photos?: RealPhotoItem[];
+  monthItems?: HouseMonthItem[];
   isMasked?: boolean;
   isActive?: boolean;
   viewportWidth?: number;
@@ -52,6 +63,7 @@ export const PixelHouseWebView = forwardRef<
   PixelHouseWebViewProps
 >(({
   currentMonth = new Date().getMonth() + 1,
+  selectedYear = new Date().getFullYear(),
   totalSpent = 74000,
   monthlyIncome = 20000000,
   dailyLimit = 300000,
@@ -59,6 +71,7 @@ export const PixelHouseWebView = forwardRef<
   savedAmount = 18100000,
   streak = 24,
   photos = [],
+  monthItems = [],
   isMasked = false,
   isActive = true,
   viewportWidth,
@@ -95,6 +108,7 @@ export const PixelHouseWebView = forwardRef<
   const syncDataToWebView = () => {
     const dataObj = {
       currentMonth,
+      selectedYear,
       totalSpent,
       monthlyIncome,
       dailyLimit,
@@ -102,6 +116,7 @@ export const PixelHouseWebView = forwardRef<
       savedAmount,
       streak,
       photos,
+      monthItems,
       isMasked,
     };
     if (Platform.OS === 'web') {
@@ -120,7 +135,7 @@ export const PixelHouseWebView = forwardRef<
     if (isLoaded) {
       syncDataToWebView();
     }
-  }, [currentMonth, totalSpent, monthlyIncome, dailyLimit, categorySpent, savedAmount, streak, photos, isMasked, isLoaded]);
+  }, [currentMonth, selectedYear, totalSpent, monthlyIncome, dailyLimit, categorySpent, savedAmount, streak, photos, monthItems, isMasked, isLoaded]);
 
   useEffect(() => {
     if (Platform.OS !== 'web') return;
@@ -178,20 +193,37 @@ export const PixelHouseWebView = forwardRef<
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     html, body {
       width: 100%;
-      min-height: 100%;
+      height: 100%;
       background: var(--screen);
       color: var(--ink);
       font: 600 15px/1.5 var(--f-body);
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
+      overflow: hidden;
       touch-action: manipulation;
     }
     .house-app {
       width: 100%;
       max-width: 420px;
+      height: 100%;
       margin: 0 auto;
-      padding: 4px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 2px 12px 0;
     }
+    .house-fixed-top {
+      flex: none;
+      padding-bottom: 10px;
+      background: var(--screen);
+      z-index: 5;
+    }
+    .house-scroll-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 32px;
+    }
+    .house-scroll-body::-webkit-scrollbar { display: none; }
     .top {
       display: flex;
       align-items: center;
@@ -405,19 +437,18 @@ export const PixelHouseWebView = forwardRef<
       gap: 12px;
       width: 100%;
       margin-top: 10px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       text-align: left;
       background: #F4B93B;
-      color: var(--ink);
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      box-shadow: 0 3px 0 var(--ink);
+      color: #2B2118;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(43, 33, 24, 0.06);
       font: inherit;
       cursor: pointer;
     }
     .portal:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--ink);
+      transform: translateY(1px);
     }
     .portal-tx {
       flex: 1;
@@ -425,25 +456,26 @@ export const PixelHouseWebView = forwardRef<
     }
     .portal-tx b {
       display: block;
-      font: 800 15px/1.2 var(--f-display);
+      font: 800 14.5px/1.2 var(--f-display);
     }
     .portal-tx small {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       opacity: 0.85;
     }
     .portal i {
-      font: 800 22px/1 var(--f-display);
+      font: 800 20px/1 var(--f-display);
       font-style: normal;
     }
     .rhead {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin: 16px 2px 10px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 2px 10px;
     }
     .rhead h2 {
-      font: 800 26px/1.1 var(--f-display);
+      font: 800 22px/1.1 var(--f-display);
       margin: 0;
     }
     .kpis {
@@ -456,26 +488,27 @@ export const PixelHouseWebView = forwardRef<
     }
     .kpi {
       background: var(--card);
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      padding: 8px 12px 10px;
-      box-shadow: 0 3px 0 var(--ink);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
+      border-radius: 14px;
+      padding: 9px 11px 10px;
+      box-shadow: 0 2px 8px rgba(43, 33, 24, 0.04);
       min-width: 0;
     }
     .kpi b {
       display: block;
-      font: 800 21px/1.2 var(--f-display);
+      font: 800 18px/1.2 var(--f-display);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      margin-top: 2px;
     }
     .kpi.ok b { color: var(--green); }
     .card {
       background: var(--card);
-      border: 3px solid var(--ink);
-      border-radius: 26px;
-      padding: 16px;
-      box-shadow: 0 4px 0 var(--ink);
-      margin-top: 16px;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(43, 33, 24, 0.05);
+      margin-top: 12px;
       min-width: 0;
     }
     .card .sub {
@@ -692,17 +725,24 @@ export const PixelHouseWebView = forwardRef<
 </head>
 <body>
   <div class="house-app">
-    <!-- 1. MẶT CẮT NGÔI NHÀ 2 TẦNG 6 PHÒNG THUẦN NGHỆ THUẬT (CHẠM TRỰC TIẾP VÀO PHÒNG — QĐ 337) -->
-    <div class="scene house" style="margin-top:0">
-      <canvas id="map" width="176" height="108" role="img" aria-label="Mặt cắt ngôi nhà hai tầng sáu phòng"></canvas>
-      <div class="mapbtns" id="mapbtns"></div>
+    <!-- 1. BANNER NGÔI NHÀ 2D CỐ ĐỊNH TRÊN ĐẦU (KHÔNG SCROLL — CHẠM TRỰC TIẾP VÀO PHÒNG — QĐ 338) -->
+    <div class="house-fixed-top">
+      <div class="scene house" style="margin-top:0">
+        <canvas id="map" width="176" height="108" role="img" aria-label="Mặt cắt ngôi nhà hai tầng sáu phòng"></canvas>
+        <div class="mapbtns" id="mapbtns"></div>
+      </div>
     </div>
 
-    <!-- 2. KHÔNG GIAN PHÒNG CHI TIẾT ĐANG CHỌN -->
-    <div class="scene room">
-      <canvas id="room" width="176" height="96" role="img" aria-label="Bên trong phòng đang chọn"></canvas>
-      <button class="btn dark shoot" type="button" id="boothBtn" hidden>Chụp ảnh</button>
-      <div class="bubble wrap" id="bubble2" role="status" aria-live="polite"></div>
+    <!-- 2. PHẦN CUỘN BÊN DƯỚI: PHÒNG CHI TIẾT + PHÂN TÍCH DESIGN ART CHI TIẾT -->
+    <div class="house-scroll-body">
+      <div class="scene room">
+        <canvas id="room" width="176" height="96" role="img" aria-label="Bên trong phòng đang chọn"></canvas>
+        <button class="btn dark shoot" type="button" id="boothBtn" hidden>Chụp ảnh</button>
+        <div class="bubble wrap" id="bubble2" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- BẢNG PHÂN TÍCH DESIGN ART CHI TIẾT THEO PHÒNG -->
+      <div class="panel" id="panel" aria-live="polite"></div>
     </div>
   </div>
 
@@ -712,14 +752,16 @@ export const PixelHouseWebView = forwardRef<
 const W_MAP = 176, H_MAP = 108;
 const W_ROOM = 176, H_ROOM = 96;
 const W=176, H=108;
+let SELECTED_YEAR = ${selectedYear || new Date().getFullYear()};
 let LIMIT = ${dailyLimit || 300000};
-let REAL_TOTAL = ${totalSpent || 74000};
+let REAL_TOTAL = ${totalSpent || 0};
 let REAL_INCOME = ${monthlyIncome || 20000000};
-let REAL_SAVED = ${savedAmount || 18100000};
+let REAL_SAVED = ${savedAmount || 0};
 let REAL_CATS = ${JSON.stringify(categorySpent)};
-let STREAK = ${streak || 24};
+let STREAK = ${streak || 0};
 let IS_MASKED = ${isMasked ? 'true' : 'false'};
 let REAL_PHOTOS = ${JSON.stringify(photos || [])};
+let REAL_ITEMS = ${JSON.stringify(monthItems || [])};
 let pendingBooth = false;
 const bs = { closed: false, flash: 0, pigIn: false };
 
@@ -949,21 +991,26 @@ const money=n=>IS_MASKED ? '••••••' : (fmt(n)+' đ');
 const MC={};
 function month(m){
   if(MC[m])return MC[m];
-  const rd=mulberry32(m*977+13),days=m===11?16:m===9?30:31,items=[];
-  for(let d=1;d<=days;d++){const n=1+((rd()*3)|0);
-    for(let i=0;i<n;i++){const r=rd(),cat=r<.6?'an':r<.86?'di':'mua';
-      if(cat==='mua'&&rd()<.45)continue;
-      const t=TPL[cat][(rd()*TPL[cat].length)|0];
-      items.push({id:items.length,d,cat,name:t[0],kind:t[2],amt:Math.round(t[1]*(.9+rd()*.2)/1000)*1000});}}
+  const days = new Date(SELECTED_YEAR || 2026, m, 0).getDate();
+  const srcItems = Array.isArray(REAL_ITEMS) ? REAL_ITEMS : [];
+  const items = srcItems.map((it, idx) => ({
+    id: idx,
+    d: Math.max(1, Math.min(days, it.day || 1)),
+    cat: (it.cat === 'di' || it.cat === 'mua') ? it.cat : 'an',
+    name: it.name || 'Khoản chi',
+    kind: it.kind || (it.cat === 'di' ? 'grab' : it.cat === 'mua' ? 'shirt' : 'pho'),
+    amt: Math.max(0, Number(it.amount) || 0)
+  }));
   const dayTot=Array(days).fill(0),cat={an:0,di:0,mua:0},wk=[0,0,0,0,0];
   items.forEach(it=>{dayTot[it.d-1]+=it.amt;cat[it.cat]+=it.amt;wk[Math.min(4,((it.d-1)/7)|0)]+=it.amt});
-  const total = m === ${currentMonth} ? Math.max(REAL_TOTAL, dayTot.reduce((a,b)=>a+b,0)) : dayTot.reduce((a,b)=>a+b,0);
-  if(m === ${currentMonth} && REAL_CATS) {
-    if(REAL_CATS.an) cat.an = Math.max(cat.an, REAL_CATS.an);
-    if(REAL_CATS.di) cat.di = Math.max(cat.di, REAL_CATS.di);
-    if(REAL_CATS.mua) cat.mua = Math.max(cat.mua, REAL_CATS.mua);
+  const sumItems = dayTot.reduce((a,b)=>a+b,0);
+  const total = Math.max(REAL_TOTAL || 0, sumItems);
+  if(REAL_CATS) {
+    if(typeof REAL_CATS.an === 'number') cat.an = Math.max(cat.an, REAL_CATS.an);
+    if(typeof REAL_CATS.di === 'number') cat.di = Math.max(cat.di, REAL_CATS.di);
+    if(typeof REAL_CATS.mua === 'number') cat.mua = Math.max(cat.mua, REAL_CATS.mua);
   }
-  return MC[m]={m,days,items,dayTot,cat,weeks:wk.slice(0,Math.ceil(days/7)),total,income:REAL_INCOME,over:dayTot.filter(v=>v>LIMIT).length};
+  return MC[m]={m,days,items,dayTot,cat,weeks:wk.slice(0,Math.ceil(days/7)),total,income:REAL_INCOME || 0,over:dayTot.filter(v=>v>LIMIT).length};
 }
 const catWeeks=(M,k)=>{const w=Array(M.weeks.length).fill(0);M.items.forEach(it=>{if(it.cat===k)w[Math.min(w.length-1,((it.d-1)/7)|0)]+=it.amt});return w};
 const biggest=(M,k)=>M.items.filter(i=>!k||i.cat===k).sort((a,b)=>b.amt-a.amt)[0]||{name:'chưa có',amt:0};
@@ -972,8 +1019,8 @@ const weekLabels=n=>Array.from({length:n},(_,i)=>'T'+(i+1));
 
 /* Biểu đồ SVG */
 function barsSVG(vals,limit,labels,every,aria,limLabel){
-  const VW=320,VH=132,pt=16,pb=20,pl=6,pr=6,n=vals.length;
-  const max=Math.max(limit*1.1,...vals)*1.04,bh=VH-pt-pb,bw=(VW-pl-pr)/n,gap=n>12?2:12;
+  const VW=320,VH=132,pt=16,pb=20,pl=6,pr=6,n=vals.length||1;
+  const max=Math.max(limit*1.1,...vals,10000)*1.04,bh=VH-pt-pb,bw=(VW-pl-pr)/n,gap=n>12?2:12;
   let s=\`<svg viewBox="0 0 \${VW} \${VH}" role="img" aria-label="\${aria}">\`;
   vals.forEach((v,i)=>{const x=pl+i*bw+gap/2,w=Math.max(2,bw-gap),h=v>0?Math.max(3,v/max*bh):0;
     s+=\`<rect class="b \${v>limit?'bad':'ok'}" x="\${x.toFixed(1)}" y="\${(pt+bh-h).toFixed(1)}" width="\${w.toFixed(1)}" height="\${h.toFixed(1)}" rx="\${Math.min(4,w/2).toFixed(1)}"/>\`;
@@ -993,8 +1040,9 @@ function lineSVG(vals,labels,aria,fmtv){
   return s+\`<text class="ax halo" x="\${X(n-1).toFixed(1)}" y="\${(Y(vals[n-1])-10).toFixed(1)}" text-anchor="end">\${fmtv(vals[n-1])}</text></svg>\`;
 }
 function stackHTML(M){
+  const tot = M.total > 0 ? M.total : 1;
   const segs=Object.keys(CATS).map(k=>\`<i style="flex:\${Math.max(M.cat[k],1)};background:\${CATS[k].c}"></i>\`).join('');
-  const leg=Object.keys(CATS).map(k=>\`<span><i style="background:\${CATS[k].c}"></i>\${CATS[k].n} \${Math.round(M.cat[k]/M.total*100)}%</span>\`).join('');
+  const leg=Object.keys(CATS).map(k=>\`<span><i style="background:\${CATS[k].c}"></i>\${CATS[k].n} \${M.total>0?Math.round(M.cat[k]/tot*100):0}%</span>\`).join('');
   return \`<div class="stack" role="img" aria-label="Tỉ lệ chi theo danh mục">\${segs}</div><div class="leg">\${leg}</div>\`;
 }
 
@@ -1002,14 +1050,14 @@ const kpi=(l,v,cls='')=>\`<div class="kpi \${cls}"><span class="label">\${l}</sp
 const read=t=>\`<section class="read"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><div><span class="label">Heo đọc số</span><p>\${t}</p></div></section>\`;
 const card=(title,sub,inner)=>\`<section class="card chart"><div class="label">\${title}</div>\${sub?\`<p class="sub">\${sub}</p>\`:''}\${inner}</section>\`;
 function grid(items){
-  if(!items.length)return \`<p class="sub">Chưa có ảnh nào trong tháng này. Chụp một khoản chi để heo treo lên tường.</p>\`;
+  if(!items.length)return \`<p class="sub">Chưa có khoản chi nào trong tháng này.</p>\`;
   return \`<div class="pgrid">\`+items.map(it=>\`<button class="ph" type="button" data-i="\${it.id}" aria-label="\${it.name} \${fmtK(it.amt)} đ, ngày \${it.d}"><canvas width="24" height="24" data-k="\${it.kind}"></canvas><span class="tag">\${fmtK(it.amt)} đ</span></button>\`).join('')+\`</div>\`;
 }
 const photosCard=(title,items)=>\`<section class="card"><div class="label">\${title}</div><div id="detail" hidden></div>\${grid(items)}</section>\`;
-const topList=(items)=>\`<ul class="list">\`+items.map(it=>\`<li><span>\${it.name}<small> · ngày \${it.d}</small></span><b>\${money(it.amt)}</b></li>\`).join('')+\`</ul>\`;
+const topList=(items)=>items.length?\`<ul class="list">\`+items.map(it=>\`<li><span>\${it.name}<small> · ngày \${it.d}</small></span><b>\${money(it.amt)}</b></li>\`).join('')+\`</ul>\`:\`<p class="sub">Chưa có giao dịch nào.</p>\`;
 
 function insight(id,M){
-  const pct=k=>Math.round(M.cat[k]/M.total*100);
+  const pct=k=>M.total>0?Math.round(M.cat[k]/M.total*100):0;
   if(id==='sanh')return M.over?\`Tháng này lố hạn mức \${M.over} ngày. Heo hơi lo, nhưng còn gỡ được.\`:'Chưa ngày nào lố hạn mức. Heo muốn ăn mừng một chút.';
   if(id==='bep')return \`Ăn uống chiếm \${pct('an')}% tháng này. Món đắt nhất là \${biggest(M,'an').name}.\`;
   if(id==='khach')return M.cat.mua?\`Mua sắm \${fmtK(M.cat.mua)} đ. Khoản to nhất là \${biggest(M,'mua').name}.\`:'Tháng này chưa mua sắm gì. Heo thấy ví nhẹ nhõm.';
@@ -1057,22 +1105,22 @@ function panelHTML(id){
       \`<button class="btn dark wide" type="button" id="toGarden">Ra vườn chơi với heo</button>\`;
   }
   if(id==='bep'||id==='khach'){
-    const k=id==='bep'?'an':'mua',w=catWeeks(M,k);
-    return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Đã chi',fmtK(M.cat[k])+' đ')}\${kpi('Chiếm',Math.round(M.cat[k]/M.total*100)+'%')}</div>\`+read(insight(id,M))+
+    const k=id==='bep'?'an':'mua',w=catWeeks(M,k),pctVal=M.total>0?Math.round(M.cat[k]/M.total*100):0;
+    return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Đã chi',fmtK(M.cat[k])+' đ')}\${kpi('Chiếm',pctVal+'%')}</div>\`+read(insight(id,M))+
       card('Theo tuần','ngưỡng tuần '+fmtK(BUDGET[k])+' đ',barsSVG(w,BUDGET[k],weekLabels(w.length),1,CATS[k].n+' mỗi tuần','ngưỡng '+fmtK(BUDGET[k])))+
       card('Đắt nhất tháng','',topList(M.items.filter(i=>i.cat===k).sort((a,b)=>b.amt-a.amt).slice(0,3)))+
-      photosCard('Ảnh đã chụp',recent(k).slice(0,12));
+      photosCard('Khoản chi trong phòng',recent(k).slice(0,12));
   }
   if(id==='lamviec'){
     let acc=0;const cum=Array(M.days).fill(0);M.items.forEach(i=>{if(i.cat==='di')cum[i.d-1]+=i.amt});
     const cu=cum.map(v=>(acc+=v));const lb=cu.map((_,i)=>(i===0||(i+1)%5===0)?String(i+1):'');
     return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Đã chi',fmtK(M.cat.di)+' đ')}\${kpi('Số chuyến',M.items.filter(i=>i.cat==='di').length)}</div>\`+read(insight(id,M))+
       card('Tích lũy tiền đi lại','cộng dồn theo ngày',lineSVG(cu,lb,'Tiền đi lại cộng dồn',v=>fmtK(v)+' đ'))+
-      photosCard('Ảnh đã chụp',recent('di').slice(0,12));
+      photosCard('Khoản chi đi lại',recent('di').slice(0,12));
   }
   if(id==='ngu'){
     const goals=SAV.goals.map(([n,a,b])=>\`<div class="goal"><div class="grow"><b>\${n}</b><span>\${fmtK(a)} / \${fmtK(b)} đ</span></div><div class="bar"><i style="width:\${Math.round(a/b*100)}%"></i></div></div>\`).join('');
-    return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Tổng hũ',fmtK(REAL_SAVED)+' đ','ok')}\${kpi('Chuỗi Streak','3 ngày')}</div>\`+read(insight(id,M))+
+    return portalHTML(id)+head+\`<div class="kpis two">\${kpi('Tổng hũ',fmtK(REAL_SAVED)+' đ','ok')}\${kpi('Chuỗi Streak', (STREAK || 0) + ' ngày')}</div>\`+read(insight(id,M))+
       card('Mục tiêu tiết kiệm','',goals)+card('Số dư 6 tháng','đơn vị triệu đồng',lineSVG(SAV.trend,SAV.tl,'Số dư hũ 6 tháng gần nhất',v=>v+'M'));
   }
 
@@ -1395,9 +1443,16 @@ window.syncData = function(data) {
       maskBtn.setAttribute('aria-label', IS_MASKED ? 'Hiện số tiền' : 'Ẩn số tiền');
     }
   }
+  if (typeof data.selectedYear === 'number') {
+    SELECTED_YEAR = data.selectedYear;
+  }
   if (typeof data.currentMonth === 'number') {
     S.month = data.currentMonth;
     delete MC[data.currentMonth];
+  }
+  if (Array.isArray(data.monthItems)) {
+    REAL_ITEMS = data.monthItems;
+    delete MC[S.month];
   }
   if (Array.isArray(data.photos)) {
     REAL_PHOTOS = data.photos;
@@ -1483,8 +1538,8 @@ requestAnimationFrame(hFrame);
             originWhitelist={['*']}
             containerStyle={{ flex: 1, width: '100%', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }}
             style={{ flex: 1, width: '100%', backgroundColor: isPink ? '#FFF0F3' : '#F6EEDC' }}
-            scrollEnabled={true}
-            bounces={true}
+            scrollEnabled={false}
+            bounces={false}
             showsVerticalScrollIndicator={false}
             automaticallyAdjustContentInsets={false}
             contentInsetAdjustmentBehavior="never"

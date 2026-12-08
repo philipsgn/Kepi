@@ -2595,3 +2595,12 @@
   - Bên dưới ngôi nhà hiển thị 1 thẻ phẳng/kính mờ viền mảnh `1px`: 1 dòng tên danh mục + tổng tiền tháng đang chọn + 2–3 giao dịch gần nhất của phòng đó (bỏ nút `Mở Hồ sơ`).
 - **Tài liệu Kiểm tra Nhanh (`QuickAuditDocumentView.tsx`):**
   - Phong cách bảng sao kê tối giản (nền phẳng, viền `1px`, `tabular-nums`) gồm 2 tab: **`Phân tích`** (tóm tắt `Thu nhập | Chi tiêu | Chênh lệch`, bảng từng danh mục và sao kê giao dịch trong tháng) và **`Ảnh theo tháng`** (lưới ảnh 3 cột theo từng tháng, hỗ trợ `ky_niem`, chạm xem chi tiết).
+
+### Quyết định 338: Cố Định Banner Ngôi Nhà 2D Trên Đầu, Phân Tích Design Art Chi Tiết Bên Dưới & Icon Kính `Glasses`
+- **Header không sọc ngang & Icon `Glasses` (`StatsView.tsx`):**
+  - Bỏ hoàn toàn đường kẻ ngang (`borderBottomWidth`) ở `houseHeader` giúp header hòa liền mạch với nền Tab Nhà.
+  - Thay icon góc phải thành **`Glasses`** (`lucide-react-native`, size 22, strokeWidth `1.75`) để mở màn hình phân tích cơ bản / kiểm tra sao kê nhanh (`QuickAuditDocumentView`).
+- **Banner Nhà 2D Cố Định + Phân Tích Design Art Chi Tiết (`PixelHouseWebView.tsx` + `StatsView.tsx`):**
+  - Tách cấu trúc WebView thành `.house-fixed-top` (Mặt cắt ngôi nhà 2 tầng 6 phòng cố định trên cùng, `scrollEnabled={false}`) và `.house-scroll-body` (Phòng chi tiết có chú Heo + toàn bộ bảng phân tích tài chính `#panel` phong cách Design Art cuộn mượt bên dưới).
+  - Truyền dữ liệu giao dịch thật theo tháng (`monthItems`, `selectedYear`) vào `PixelHouseWebView` (`REAL_ITEMS`) thay cho dữ liệu ngẫu nhiên `mulberry32`, bảo vệ chia cho 0 (`NaN%`) và dùng `STREAK` thật.
+  - Bỏ thẻ `roomSummaryCard` trùng lặp ngoài RN để toàn bộ diện tích dưới Banner Nhà cố định dành trọn cho `#panel` Design Art chi tiết.
