@@ -13861,18 +13861,16 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec267.includes('Quyết định 340'), 'docs/DECISIONS.md must record Quyết định 340');
   assert.ok(
     house267.includes('function box25(') &&
-      house267.includes('function roomShell25(') &&
+      (house267.includes('function roomShell25(') || house267.includes('function roomShellTopDown(')) &&
       house267.includes('shadow25') &&
       house267.includes('glow25'),
-    'PixelHouseWebView must implement Oblique Diorama 2.5D engine (box25, roomShell25, shadow25, glow25)'
+    'PixelHouseWebView must implement Oblique Diorama 2.5D engine (box25, roomShell25/roomShellTopDown, shadow25, glow25)'
   );
   assert.ok(
     house267.includes('id="sceneHouse"') &&
       house267.includes('id="sceneRoom"') &&
-      house267.includes('id="backToHouse"') &&
-      house267.includes('← Toàn nhà') &&
       house267.includes('[hidden] { display: none !important; }'),
-    'PixelHouseWebView must toggle 1 large 2.5D banner cleanly between Toàn nhà and Room close-up with ← Toàn nhà'
+    'PixelHouseWebView must toggle 1 large 2.5D banner cleanly between Toàn nhà and Room close-up'
   );
   assert.ok(
     house267.includes('data-hud="overview"') &&
@@ -13900,4 +13898,28 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 267 Passed: Banner 2.5D Oblique Diorama Lớn + Phân Tích Design Art Bỏ Level (Zero-Scroll) QĐ 340 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 267 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (267/267)!');
+// ---------------------------------------------------------------------------
+// Test 268: QĐ 341 — Top-Down 3/4 Room Camera, Grounded Furniture & Exit Doorway Collision (No ← Toàn nhà)
+// ---------------------------------------------------------------------------
+{
+  const dec268 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house268 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec268.includes('Quyết định 341'), 'docs/DECISIONS.md must record Quyết định 341');
+  assert.ok(
+    !house268.includes('id="backToHouse"') &&
+      !house268.includes('← Toàn nhà') &&
+      !house268.includes('.back-house-btn'),
+    'PixelHouseWebView must remove ← Toàn nhà button completely'
+  );
+  assert.ok(
+    house268.includes('function roomShellTopDown(') &&
+      house268.includes('exitArmed') &&
+      house268.includes("setStage('house')"),
+    'PixelHouseWebView must implement roomShellTopDown camera and doorway collision exit'
+  );
+
+  console.log('✅ Test 268 Passed: Top-Down 3/4 Room Camera, Grounded Furniture & Exit Doorway Collision QĐ 341 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 268 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (268/268)!');

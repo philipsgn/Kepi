@@ -233,21 +233,6 @@ export const PixelHouseWebView = forwardRef<
       object-fit: contain;
       display: block;
     }
-    .back-house-btn {
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      z-index: 7;
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.22)' : 'rgba(43, 33, 24, 0.20)'};
-      background: ${isPink ? 'rgba(255, 251, 253, 0.92)' : 'rgba(255, 251, 241, 0.92)'};
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font: 800 11.5px/1.2 var(--f-body);
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(43, 33, 24, 0.14);
-    }
-    .back-house-btn:active { transform: scale(0.96); }
     .top {
       display: flex;
       align-items: center;
@@ -914,7 +899,6 @@ export const PixelHouseWebView = forwardRef<
 
       <div class="scene room" id="sceneRoom" style="margin-top:0" hidden>
         <canvas id="room" width="176" height="96" role="img" aria-label="Cận cảnh 2.5D phòng đang chọn"></canvas>
-        <button class="back-house-btn" type="button" id="backToHouse">← Toàn nhà</button>
         <button class="btn dark shoot" type="button" id="boothBtn" hidden>Chụp ảnh</button>
         <div class="bubble wrap" id="bubble2" role="status" aria-live="polite"></div>
       </div>
@@ -1070,42 +1054,38 @@ function box25(c,x,y,w,h,d,topCol,frontCol,sideCol,outCol='#2B2118'){
     R(c,x+w-1,y+1,1,Math.max(1,h-2),'rgba(43,33,24,0.32)');
   }
 }
-function roomShell25(c,wallCol,sideShade,floorLight,floorDark,depth){
-  const W=176,bw=W-depth*2,by=62;
-  // Tường hậu + họa tiết sọc dọc tinh tế
-  R(c,depth,0,bw,by,wallCol);
-  for(let x=depth+8;x<W-depth;x+=14)R(c,x,0,1,by,'rgba(255,255,255,0.22)');
-  R(c,depth,0,bw,2,'rgba(43,33,24,0.08)');
-  // Hai mảng tường hông nghiêng 2.5D
-  for(let k=0;k<depth;k++){
-    const fy=Math.round(by+(depth-k)*0.85);
-    R(c,k,0,1,fy,wallCol);
-    R(c,k,0,1,fy,'rgba(43,33,24,'+(0.14-k*0.006).toFixed(3)+')');
-    R(c,W-1-k,0,1,fy,wallCol);
-    R(c,W-1-k,0,1,fy,'rgba(43,33,24,'+(0.18-k*0.007).toFixed(3)+')');
-    R(c,k,fy-2,1,2,'#A87650');
-    R(c,W-1-k,fy-2,1,2,'#8A5A34');
+function roomShellTopDown(c,wallCol,floorLight,floorDark,t){
+  const W=176,H=96,wt=32,inset=6;
+  // Tường hậu trên cao (y=0..32) + bóng đổ trần & gờ chân tường
+  R(c,inset,0,W-inset*2,wt,wallCol);
+  for(let x=inset+8;x<W-inset;x+=14)R(c,x,0,1,wt,'rgba(255,255,255,0.22)');
+  R(c,inset,wt,W-inset*2,3,'#8A5A34');R(c,inset,wt,W-inset*2,1,'#B07A48');
+  R(c,inset,wt+3,W-inset*2,2,'rgba(43,33,24,0.14)');
+  // Mặt sàn gỗ Top-Down 3/4 rộng rãi (y=35..92) - mọi đồ đạc đặt vững trên đây
+  const fy=wt+3;
+  R(c,inset,fy,W-inset*2,H-fy-4,floorLight);
+  for(let y=fy+6;y<H-4;y+=7)R(c,inset,y,W-inset*2,1,floorDark);
+  for(let y=fy,row=0;y<H-4;y+=7,row++){
+    const off=(row%2)?14:0;
+    for(let x=inset+off;x<W-inset;x+=28)R(c,x,y,1,Math.min(7,H-4-y),floorDark);
   }
-  // Gờ chân tường & bóng góc phòng
-  R(c,depth,by-3,bw,3,'#8A5A34');R(c,depth,by-3,bw,1,'#B07A48');
-  R(c,depth,0,2,by,'rgba(43,33,24,0.10)');R(c,W-depth-2,0,2,by,'rgba(43,33,24,0.12)');
-  // Sàn gỗ 2.5D phối ván + đường nối phối cảnh
-  R(c,0,by,W,96-by,floorLight);
-  for(let k=0;k<depth;k++){
-    const fy=Math.round(by+(depth-k)*0.85);
-    R(c,k,by,1,fy-by,sideShade);
-    R(c,W-1-k,by,1,fy-by,sideShade);
-  }
-  for(let y=by+6;y<96;y+=7)R(c,0,y,W,1,floorDark);
-  for(let i=-2;i<=6;i++){
-    const xTop=depth+i*24,xBot=xTop+(i-2)*8;
-    for(let y=by+1;y<96;y++){
-      const p=(y-by)/34;
-      const sx=Math.round(xTop+(xBot-xTop)*p);
-      if(sx>=0&&sx<W)R(c,sx,y,1,1,floorDark);
-    }
-  }
-  R(c,depth,by,bw,1,'#5E3A20');
+  // Cửa lối ra chính giữa cạnh dưới sàn (x=70..106) + thảm chào + mũi tên nhấp nháy (đụng cửa là đi ra)
+  const dx=70,dw=36;
+  R(c,dx,H-6,dw,6,'#F2EAD8');
+  R(c,dx+3,H-13,dw-6,11,'#C93A25');
+  R(c,dx+5,H-11,dw-10,7,'#F4D58A');
+  R(c,dx+7,H-9,dw-14,3,'#E0452B');
+  // Hai trụ khung cửa gỗ 2.5D
+  box25(c,dx-3,H-8,4,8,2,'#D9A878','#8A5A34','#5E3A20');
+  box25(c,dx+dw-1,H-8,4,8,2,'#D9A878','#8A5A34','#5E3A20');
+  // Mũi tên chỉ ra cửa nhấp nháy nhẹ
+  const bob=(Math.floor(t*2.6)%2)?0:1;
+  R(c,85,H-5+bob,6,1,'#FFFBF1');R(c,86,H-4+bob,4,1,'#FFFBF1');R(c,87,H-3+bob,2,1,'#2B2118');
+  // Tường bao cắt lớp 2.5D hai bên & cạnh dưới (chừa khe cửa x=70..106)
+  R(c,0,0,inset,H,'#5E3A20');R(c,1,1,inset-2,H-2,'#8A5A34');
+  R(c,W-inset,0,inset,H,'#5E3A20');R(c,W-inset+1,1,inset-2,H-2,'#8A5A34');
+  R(c,0,H-4,dx-2,4,'#5E3A20');R(c,1,H-3,dx-4,2,'#8A5A34');
+  R(c,dx+dw+2,H-4,W-(dx+dw+2),4,'#5E3A20');R(c,dx+dw+3,H-3,W-(dx+dw+4),2,'#8A5A34');
 }
 
 function mini(c,id,r){
@@ -1193,106 +1173,109 @@ function drawMap(c,t,sel){
 
 const FURN={
   sanh:(c,t)=>{
-    // Cửa gỗ chính 2.5D + thảm chùi chân + tủ giày 2 tầng + đèn lồng ấm + chậu cây
-    glow25(c,88,20,26,18,'rgba(244,185,59,0.16)');
-    R(c,87,0,2,10,'#4B2B21');
-    box25(c,83,10,10,6,2,'#FFFDF7','#F4B93B','#D9931E');
-    box25(c,12,20,26,43,2,'#B07A48','#8A5A34','#5E3A20');
-    for(let y=26;y<60;y+=7)R(c,14,y,22,1,'#6B4426');
-    R(c,16,25,14,10,'#BFE3E8');R(c,32,44,3,3,'#F4B93B');
-    shadow25(c,48,74,78,16,0.22);
-    R(c,48,74,78,15,'#C93A25');R(c,51,77,72,9,'#F4D58A');R(c,54,80,66,3,'#E0452B');
-    shadow25(c,126,61,38,5,0.24);
-    box25(c,126,45,36,18,5,'#D9A878','#A8754A','#6B4426');
-    R(c,129,48,30,6,'#6B4426');R(c,129,56,30,5,'#6B4426');
-    R(c,132,50,7,3,'#F9B8C4');R(c,143,50,8,3,'#6DA9D9');R(c,136,58,9,3,'#F4B93B');
+    // Toàn bộ đồ đặt vững trên sàn (y=36..82): tủ giày, cây xanh, ghế đôn, thảm sảnh giữa sàn
+    shadow25(c,12,50,16,5,0.24);
+    box25(c,14,39,12,13,3,'#D97B48','#B5603A','#7C3F23');
+    E(c,20,33,8,6,C.leaf1);E(c,18,31,4,4,C.leafLight);
+    shadow25(c,52,54,72,18,0.16);
+    R(c,52,54,72,17,'#C93A25');R(c,55,57,66,11,'#F4D58A');R(c,58,60,60,5,'#E0452B');
+    shadow25(c,122,49,40,6,0.24);
+    box25(c,122,36,36,15,5,'#D9A878','#A8754A','#6B4426');
+    R(c,125,39,30,5,'#6B4426');R(c,125,46,30,4,'#6B4426');
+    R(c,128,41,7,2,'#F9B8C4');R(c,141,41,8,2,'#6DA9D9');R(c,134,47,9,2,'#F4B93B');
+    shadow25(c,30,63,20,5,0.22);
+    box25(c,32,57,16,8,3,'#E0B484','#B07A48','#6B4426');
   },
   bep:(c,t)=>{
-    // Tủ lạnh 2 cửa 2.5D + bàn bếp mặt đá + bếp từ rực sáng + nồi phở bốc khói + chảo treo + ghế đẩu
-    shadow25(c,10,61,24,6,0.24);
-    box25(c,10,15,22,48,5,'#F8FAFC','#DDE6EE','#B8C7D6');
-    R(c,11,38,20,1,'#2B2118');R(c,28,22,2,10,'#6B7280');R(c,28,42,2,10,'#6B7280');
-    R(c,14,20,4,4,'#E0452B');R(c,19,26,4,4,'#F4B93B');
-    box25(c,54,14,28,4,2,'#D9A878','#A8754A','#6B4426');
-    R(c,58,9,4,5,'#E0452B');R(c,64,8,4,6,'#5EA04C');R(c,70,10,4,4,'#F4B93B');
-    shadow25(c,104,61,60,6,0.24);
-    box25(c,106,42,54,21,5,'#F2EAD8','#A8754A','#6B4426');
-    R(c,132,45,1,17,'#6B4426');R(c,126,49,3,4,'#D9A878');R(c,137,49,3,4,'#D9A878');
-    R(c,115,39,14,3,'#2B2118');R(c,118,40,8,1,'#E0452B');
-    box25(c,116,29,12,10,3,'#D1D5DB','#8B8B93','#52525B');
-    R(c,129,32,4,2,'#52525B');
-    for(let i=0;i<3;i++){const yy=25-((t*6+i*4)%12);R(c,120+i*4,Math.round(yy),1,3,'rgba(255,255,255,.78)')}
-    box25(c,143,35,10,7,2,'#E7C9A0','#6B3F26','#4B2B21');
-    box25(c,88,67,16,10,3,'#D9A878','#B07A48','#6B4426');
+    // Tủ lạnh chạm sàn (y=54), kệ bếp chạm sàn (y=52), bàn ăn + 2 ghế đẩu vững trên sàn tiền cảnh (y=62..74)
+    shadow25(c,10,52,24,6,0.26);
+    box25(c,10,20,22,34,4,'#F8FAFC','#DDE6EE','#B8C7D6');
+    R(c,11,36,20,1,'#2B2118');R(c,28,25,2,8,'#6B7280');R(c,28,39,2,8,'#6B7280');
+    R(c,14,24,4,4,'#E0452B');R(c,19,29,4,4,'#F4B93B');
+    shadow25(c,104,50,60,6,0.24);
+    box25(c,106,35,54,17,5,'#F2EAD8','#A8754A','#6B4426');
+    R(c,132,38,1,13,'#6B4426');R(c,126,41,3,4,'#D9A878');R(c,137,41,3,4,'#D9A878');
+    R(c,114,32,14,3,'#2B2118');R(c,117,33,8,1,'#E0452B');
+    box25(c,115,24,12,8,3,'#D1D5DB','#8B8B93','#52525B');
+    for(let i=0;i<3;i++){const yy=21-((t*6+i*4)%10);R(c,119+i*4,Math.round(yy),1,3,'rgba(255,255,255,.78)')}
+    box25(c,143,29,10,6,2,'#E7C9A0','#6B3F26','#4B2B21');
+    // Bàn ăn đặt vững trên sàn giữa phòng
+    shadow25(c,48,69,38,6,0.22);
+    box25(c,50,59,34,11,4,'#E0B484','#B07A48','#6B4426');
+    E(c,62,61,5,3,'#FFFFFF');E(c,62,61,4,2,'#D9A45B');
+    E(c,76,61,4,2,'#FFFFFF');R(c,74,58,1,3,'#E0452B');
   },
   lamviec:(c,t)=>{
-    // Bảng kế hoạch 2.5D + bàn làm việc gỗ sồi 2.5D + màn hình sáng + tháp PC + nón bảo hiểm đỏ + ghế xoay
-    box25(c,10,12,24,26,2,'#FFFDF7','#F7EFDA','#D6C7A3');
-    R(c,14,31,6,1,'#E0452B');R(c,19,25,1,7,'#E0452B');R(c,19,25,7,1,'#E0452B');R(c,25,20,1,6,'#E0452B');
-    E(c,22,50,7,6,'#E0452B');R(c,16,50,13,2,'#BFE3E8');
-    shadow25(c,88,61,72,6,0.22);
-    box25(c,92,43,64,4,6,'#E0B484','#B07A48','#6B4426');
-    R(c,94,47,4,16,'#6B4426');R(c,150,47,4,16,'#6B4426');
-    glow25(c,124,33,18,12,'rgba(127,212,224,0.20)');
-    box25(c,111,26,24,14,3,'#4B3B2E','#2B2118','#1A130E');
-    R(c,113,28,20,10,'#7FD4E0');R(c,116,30,10,2,'#FFFFFF');
-    box25(c,141,28,10,14,3,'#9CA3AF','#4B5563','#374151');
-    R(c,144,31,2,2,'#5E9A57');
-    box25(c,104,40,18,2,2,'#F3F4F6','#D1D5DB','#9CA3AF');
-    box25(c,132,37,6,5,2,'#FFFFFF','#F3F4F6','#D1D5DB');
+    // Tủ hồ sơ đặt sàn (y=50), bàn làm việc + PC đặt sàn (y=54), ghế xoay đứng trước bàn trên sàn (y=58..69)
+    shadow25(c,12,48,22,5,0.24);
+    box25(c,14,36,18,14,4,'#F2EAD8','#C99A6B','#8A5A34');
+    E(c,23,33,6,5,'#E0452B');R(c,18,33,10,2,'#BFE3E8');
+    shadow25(c,90,52,70,6,0.24);
+    box25(c,92,38,64,16,5,'#E0B484','#B07A48','#6B4426');
+    glow25(c,124,29,16,10,'rgba(127,212,224,0.20)');
+    box25(c,111,22,24,13,3,'#4B3B2E','#2B2118','#1A130E');
+    R(c,113,24,20,9,'#7FD4E0');R(c,116,26,10,2,'#FFFFFF');
+    box25(c,142,24,10,12,3,'#9CA3AF','#4B5563','#374151');
+    box25(c,104,35,16,2,2,'#F3F4F6','#D1D5DB','#9CA3AF');
+    box25(c,132,32,6,5,2,'#FFFFFF','#F3F4F6','#D1D5DB');
+    // Ghế xoay đặt trên sàn trước bàn làm việc
+    shadow25(c,112,66,22,5,0.22);
+    box25(c,115,57,16,10,4,'#6B7280','#374151','#1F2937');
   },
   khach:(c,t)=>{
-    // Ghế sofa nhung hồng 2.5D + bàn trà + ly cà phê & hộp quà + cây trầu bà + đèn cây tỏa sáng
-    glow25(c,156,28,18,18,'rgba(244,185,59,0.22)');
-    R(c,156,28,2,34,'#4B2B21');box25(c,148,18,16,10,2,'#FFFDF7','#F4B93B','#D9931E');
-    shadow25(c,76,61,70,7,0.24);
-    box25(c,78,42,64,20,6,'#F7B1C2','#E86F8B','#C44A68');
-    box25(c,74,47,10,15,6,'#F9C8D4','#F08DA4','#C44A68');
-    box25(c,136,47,10,15,6,'#F9C8D4','#F08DA4','#C44A68');
-    box25(c,88,45,12,8,2,'#FFE082','#F4B93B','#B97A14');
-    box25(c,120,45,12,8,2,'#BFE3E8','#8FC1E3','#5B8DB3');
-    shadow25(c,92,78,34,6,0.2);
-    box25(c,94,70,28,8,4,'#E0B484','#B07A48','#6B4426');
-    R(c,101,64,5,5,'#6B3F26');R(c,112,64,7,5,'#E0452B');
-    shadow25(c,14,61,18,5,0.22);
-    box25(c,16,49,14,13,3,'#D97B48','#B5603A','#7C3F23');
-    E(c,23,41,9,8,C.leaf1);E(c,20,39,4,4,C.leafLight);R(c,24,37,2,2,'#F59BB0');
+    // Chậu cây đặt sàn (y=54), sofa nhung hồng tựa sàn (y=54), bàn trà trên thảm sàn (y=62..74), đèn cây đặt sàn (y=54)
+    shadow25(c,12,50,18,5,0.22);
+    box25(c,14,39,14,13,3,'#D97B48','#B5603A','#7C3F23');
+    E(c,21,32,8,7,C.leaf1);E(c,19,30,4,4,C.leafLight);R(c,22,28,2,2,'#F59BB0');
+    shadow25(c,74,52,72,6,0.24);
+    box25(c,76,36,64,18,5,'#F7B1C2','#E86F8B','#C44A68');
+    box25(c,72,41,10,13,5,'#F9C8D4','#F08DA4','#C44A68');
+    box25(c,134,41,10,13,5,'#F9C8D4','#F08DA4','#C44A68');
+    box25(c,88,39,11,7,2,'#FFE082','#F4B93B','#B97A14');
+    box25(c,118,39,11,7,2,'#BFE3E8','#8FC1E3','#5B8DB3');
+    // Bàn trà đặt trên sàn giữa phòng
+    shadow25(c,88,71,36,6,0.20);
+    box25(c,92,62,28,9,4,'#E0B484','#B07A48','#6B4426');
+    R(c,98,58,5,4,'#6B3F26');R(c,110,58,7,4,'#E0452B');
+    // Đèn đứng đặt sàn góc phải
+    shadow25(c,150,52,14,4,0.22);
+    R(c,156,31,2,22,'#4B2B21');
+    glow25(c,157,26,14,12,'rgba(244,185,59,0.24)');
+    box25(c,150,21,14,8,2,'#FFFDF7','#F4B93B','#D9931E');
   },
   ngu:(c,t)=>{
-    // Giường gỗ 2.5D có đầu giường + chăn xanh gối hồng + cửa sổ ánh trăng + tủ đầu giường đèn ngủ + kệ heo vàng
-    glow25(c,142,24,26,22,'rgba(255,244,176,0.20)');
-    box25(c,124,10,34,28,2,'#E8F4FA','#CFE8F2','#9FC5D6');
-    R(c,140,10,2,28,'#2B2118');R(c,124,23,34,2,'#2B2118');E(c,133,17,4,4,'#FFF4B0');
-    shadow25(c,10,61,66,7,0.24);
-    box25(c,10,41,8,21,5,'#B07A48','#8A5A34','#5E3A20');
-    box25(c,16,49,56,14,7,'#FFFDF7','#8A5A34','#5E3A20');
-    box25(c,18,45,16,6,6,'#FFD6DF','#F9B8C4','#EE90A6');
-    box25(c,32,45,38,9,6,'#B5DBF2','#8FC1E3','#6DA9D9');
-    shadow25(c,86,61,20,6,0.22);
-    box25(c,86,49,18,13,4,'#D9A878','#A8754A','#6B4426');
-    glow25(c,95,41,10,8,'rgba(244,185,59,0.28)');
-    box25(c,90,39,10,8,2,'#FFFDF7','#F4B93B','#B97A14');
-    box25(c,126,47,30,4,3,'#D9A878','#8A5A34','#5E3A20');
-    box25(c,135,38,12,8,3,'#FFE082','#F4B93B','#B97A14');
-    R(c,139,38,4,1,'#2B2118');
+    // Giường gỗ 3/4 đặt vững trên sàn (y=40..68), tủ đầu giường đặt sàn (y=54), tủ kéo + heo vàng đặt vững lên mặt tủ (y=54)
+    shadow25(c,12,65,64,6,0.24);
+    box25(c,14,38,8,28,4,'#B07A48','#8A5A34','#5E3A20');
+    box25(c,20,44,52,22,6,'#FFFDF7','#8A5A34','#5E3A20');
+    box25(c,22,42,15,7,5,'#FFD6DF','#F9B8C4','#EE90A6');
+    box25(c,36,42,34,15,5,'#B5DBF2','#8FC1E3','#6DA9D9');
+    shadow25(c,84,52,20,5,0.22);
+    box25(c,84,41,18,13,4,'#D9A878','#A8754A','#6B4426');
+    glow25(c,93,34,10,8,'rgba(244,185,59,0.28)');
+    box25(c,88,33,10,7,2,'#FFFDF7','#F4B93B','#B97A14');
+    shadow25(c,122,52,36,6,0.24);
+    box25(c,124,39,32,15,5,'#D9A878','#8A5A34','#5E3A20');
+    R(c,127,43,26,4,'#B07A48');R(c,127,49,26,4,'#B07A48');
+    box25(c,134,30,12,8,3,'#FFE082','#F4B93B','#B97A14');
+    R(c,138,30,4,1,'#2B2118');
   },
   anh:(c,t,v)=>{
-    // Tủ sách album 2.5D + thảm hồng + dải hông 2.5D cho Photobooth gốc prototype
-    shadow25(c,10,61,60,6,0.24);
-    box25(c,10,45,56,18,5,'#D9A878','#8A5A34','#5E3A20');
+    // Tủ sách album đặt sàn (y=55), thảm hồng phẳng trên sàn (y=60..76), Photobooth đặt vững trên sàn (y=66)
+    shadow25(c,10,52,58,6,0.24);
+    box25(c,12,37,54,17,4,'#D9A878','#8A5A34','#5E3A20');
     ['#E0452B','#F4B93B','#6DA9D9','#5E9A57'].forEach((col,i)=>{
-      R(c,13+i*6,48,5,13,col);
-      R(c,40+i*6,48,5,13,col);
+      R(c,15+i*6,40,5,12,col);
+      R(c,41+i*6,40,5,12,col);
     });
-    // Cạnh hông phải 2.5D nối liền máy Photobooth chuẩn prototype
     for(let k=1;k<=4;k++){
       R(c,130+k,18-k,40,1,'#F27A63');
       R(c,170+k-1,18-k,1,48,'#A82D19');
     }
-    shadow25(c,128,64,46,5,0.22);
+    shadow25(c,126,64,46,6,0.24);
     booth(c,t);
-    shadow25(c,78,76,44,12,0.18);
-    R(c,78,76,44,11,'#F0A8BA');R(c,81,79,38,5,'#FFE3E8');
+    shadow25(c,76,58,44,16,0.16);
+    R(c,76,58,44,15,'#F0A8BA');R(c,79,61,38,9,'#FFE3E8');
   }
 };
 
@@ -1342,10 +1325,24 @@ function board(c,x,y,w,h,mn){
 }
 function drawRoom(c,id,t,v){
   const r=HR[id];
-  roomShell25(c,r.wall,'#B48556','#C99A6B','#B58355',10);
+  roomShellTopDown(c,r.wall,'#C99A6B','#B58355',t);
+  if(id==='anh'){
+    for(let i=0;i<3;i++)frame(c,16+i*32,3,v.frames[i%v.frames.length]);
+  } else if(id==='ngu'){
+    // Cửa sổ ánh trăng + tia sáng chiếu xiên xuống sàn
+    box25(c,124,4,34,24,1,'#E8F4FA','#CFE8F2','#9FC5D6');
+    R(c,140,4,2,24,'#2B2118');R(c,124,15,34,2,'#2B2118');E(c,133,10,4,3,'#FFF4B0');
+    glow25(c,138,44,24,10,'rgba(255,244,176,0.18)');
+    board(c,62,4,46,24,v.mini);frame(c,24,3,v.frames[0]);
+  } else if(id==='lamviec'){
+    // Bảng ghim lộ trình + bảng chi tiêu treo tường hậu
+    box25(c,12,4,24,22,1,'#FFFDF7','#F7EFDA','#D6C7A3');
+    R(c,16,20,6,1,'#E0452B');R(c,21,14,1,7,'#E0452B');R(c,21,14,7,1,'#E0452B');R(c,27,9,1,6,'#E0452B');
+    board(c,62,4,46,24,v.mini);frame(c,118,3,v.frames[0]);
+  } else {
+    board(c,62,4,46,24,v.mini);frame(c,26,3,v.frames[0]);frame(c,118,3,v.frames[1%v.frames.length]);
+  }
   FURN[id](c,t,v);
-  if(id==='anh'){for(let i=0;i<4;i++)frame(c,10+i*28,6,v.frames[i%v.frames.length])}
-  else{board(c,62,8,48,28,v.mini);frame(c,32,8,v.frames[0]);frame(c,116,8,v.frames[1%v.frames.length])}
 }
 
 /* DỮ LIỆU TÀI CHÍNH & MẪU */
@@ -1538,7 +1535,7 @@ const mapC=document.getElementById('map'),mapX=mapC.getContext('2d'),roomC=docum
 const hp=mk(24,20,()=>{}),hpx=hp.getContext('2d');
 let hRun=false,hLast=0,tourOn=false,tourWait=0,b2Until=0;
 const mp={x:88,y:98,face:1,frame:0,ft:0,wp:[],room:'sanh',target:null,moving:false};
-const rp={x:90,y:82,face:1,mode:'idle',t:0,dur:2,tx:0,ty:0,frame:0,ft:0,present:true,after:null,jump:0};
+const rp={x:88,y:76,face:1,mode:'idle',t:0,dur:2,tx:0,ty:0,frame:0,ft:0,present:true,after:null,jump:0,exitArmed:false};
 
 function pigBlit(c,x,y,face,o,jump){
   hpx.clearRect(0,0,24,20);drawPigSprite(hpx,o);
@@ -1578,26 +1575,31 @@ function placeB2(){
   b2.style.top=Math.max(22,(rp.y-24-rp.jump)/96*100)+'%';
 }
 function enterRoomView(){
-  rp.present=true;rp.x=S.sel==='sanh'?22:-8;rp.y=80+((Math.random()*8)|0);rp.face=1;
+  rp.present=true;rp.x=88;rp.y=78;rp.face=1;rp.exitArmed=false;
   if(pendingBooth && S.sel==='anh'){
     pendingBooth=false;
-    rp.x=148;rp.y=84;
-    rp.mode='idle';rp.t=0;rp.dur=12;
+    rp.x=148;rp.y=82;
+    rp.exitArmed=true;rp.mode='idle';rp.t=0;rp.dur=12;
   }else{
-    rp.mode='walk';rp.tx=50+Math.random()*90;rp.ty=rp.y;rp.after=()=>{rp.mode='idle';rp.t=0;rp.dur=1.5};
+    rp.mode='walk';rp.tx=66+Math.random()*44;rp.ty=58+Math.random()*12;
+    rp.after=()=>{rp.exitArmed=true;rp.mode='idle';rp.t=0;rp.dur=1.6};
   }
   say2(insight(S.sel,month(S.month)),4200);
 }
 function updRoom(dt){
   if(!rp.present)return;rp.t+=dt;rp.ft+=dt;
+  if(rp.y<74)rp.exitArmed=true;
+  if(rp.exitArmed&&S.stage==='room'&&rp.x>=70&&rp.x<=106&&rp.y>=88){
+    rp.exitArmed=false;setStage('house');return;
+  }
   if(rp.mode==='happy'){rp.jump=Math.abs(Math.sin(rp.t*9))*5;if(rp.t>rp.dur){rp.jump=0;rp.mode='idle';rp.t=0;rp.dur=1.5}return}
   if(rp.mode==='idle'){
-    if(rp.t>rp.dur){rp.mode='walk';rp.tx=16+Math.random()*140;rp.ty=72+Math.random()*20;rp.after=()=>{rp.mode='idle';rp.t=0;rp.dur=1.5+Math.random()*2.5}}
+    if(rp.t>rp.dur){rp.mode='walk';rp.tx=22+Math.random()*132;rp.ty=54+Math.random()*20;rp.after=()=>{rp.mode='idle';rp.t=0;rp.dur=1.6+Math.random()*2.2}}
     return;
   }
   const dx=rp.tx-rp.x,dy=rp.ty-rp.y,d=Math.hypot(dx,dy);
   if(d<1.2){const a=rp.after;rp.after=null;if(a)a();else{rp.mode='idle';rp.t=0;rp.dur=2}return}
-  const st=Math.min(d,24*dt);rp.x+=dx/d*st;rp.y+=dy/d*st;if(Math.abs(dx)>.5)rp.face=dx>0?1:-1;
+  const st=Math.min(d,28*dt);rp.x+=dx/d*st;rp.y+=dy/d*st;if(Math.abs(dx)>.5)rp.face=dx>0?1:-1;
   if(rp.ft>.2){rp.ft=0;rp.frame^=1}
 }
 function tourTick(dt){
@@ -1643,8 +1645,6 @@ function setStage(st){
     enterRoomView();
   }
 }
-const backHouseBtn = document.getElementById('backToHouse');
-if (backHouseBtn) backHouseBtn.addEventListener('click', () => setStage('house'));
 
 function selectRoom(id){
   if(!HR[id])return;
@@ -1726,7 +1726,14 @@ roomC.addEventListener('pointerdown',e=>{
     goBooth();
     return;
   }
-  walkRoomTo(Math.min(156,Math.max(16,x)),Math.min(92,Math.max(72,y)),2);
+  // Chạm vào cửa lối ra cạnh dưới-giữa (hoặc đi tới ngưỡng cửa) sẽ dẫn Heo đụng cửa bước ra Toàn nhà
+  if(x>=66&&x<=110&&y>=78){
+    rp.exitArmed=true;
+    rp.mode='walk';rp.t=0;rp.tx=88;rp.ty=91;
+    rp.after=()=>{rp.exitArmed=false;setStage('house');};
+    return;
+  }
+  walkRoomTo(Math.min(156,Math.max(18,x)),Math.min(91,Math.max(48,y)),2);
 });
 
 const monthsEl=document.getElementById('months');

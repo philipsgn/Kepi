@@ -2628,3 +2628,12 @@
   - Giữ lại 2 tab gọn đẹp như bố cục chuẩn Design Art bên dưới banner 2.5D:
     1. **`Tổng quan` (`data-hud="overview"`):** 2–3 KPI phòng + biểu đồ SVG tương tác chạm cột (`data-bar`) + dải tỉ lệ danh mục (`stackHTML`) + 1 dòng **`Heo đọc số`** có avatar heo 24×20 (tại `Phòng ảnh` khi chưa có ảnh giữ nguyên trạng thái trống + nút `id="goBooth"`).
     2. **`Chi tiết` (`data-hud="detail"`):** Lưới 2×2 chỉ số phân tích sâu (`Đốt tiền / ngày`, `Runway ví`, `Tỉ lệ giữ tiền`, `Khoản lớn nhất`) + Top 3 giao dịch lớn nhất của phòng + nút portal điều hướng (`HOUSE_PORTALS`).
+
+### Quyết định 341: Camera Phòng Top-Down 3/4 Chiếu Xuống, Đồ Đạc Đặt Vững Trên Sàn & Đụng Cửa Đi Ra (Xóa Nút "← Toàn nhà")
+- **Camera Top-Down 3/4 góc cao chiếu xuống (`roomShellTopDown` trong `PixelHouseWebView.tsx`):**
+  - Thu gọn tường hậu lên `y = 0..34` và mở rộng mặt sàn gỗ chiếm trọn `y = 35..92` (~60% khung hình) cùng tường cắt lớp kiến trúc ở 2 bên & cạnh dưới, giúp mọi đồ đạc trong cả 6 phòng đều đặt vững trên sàn có bóng tiếp xúc `shadow25` ngay dưới chân đế, hết hoàn toàn cảm giác lơ lửng.
+  - Tranh ảnh (`frame`) và bảng kế hoạch (`board`) thu gọn gọn gàng trong khoảng `y = 4..30` trên tường hậu, tách bạch rõ khỏi phần đồ đạc trên sàn.
+- **Đụng cửa phòng để đi ra Toàn nhà (Xóa hoàn toàn nút chữ `← Toàn nhà`):**
+  - Xóa bỏ `<button id="backToHouse">← Toàn nhà</button>`, CSS `.back-house-btn` và trình nghe `backHouseBtn`.
+  - Mở **Cửa lối ra** ở chính giữa cạnh dưới sàn (`x = 70..106, y = 84..96`) kèm bậc cửa gỗ, thảm chào và mũi tên pixel `▼` nhấp nháy nhẹ.
+  - Người dùng chạm trực tiếp vào ô cửa lối ra hoặc chạm dẫn chú Heo bước tới ngưỡng cửa (`rp.exitArmed && x: 70..106, y >= 88`) sẽ tự động chuyển mượt về toàn cảnh Ngôi nhà 2.5D 6 phòng (`setStage('house')`).
