@@ -13943,4 +13943,24 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 269 Passed: Architectural Side Doors (Left/Center/Right) Collision Exit & Refined 2.5D Rooms QĐ 342 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 269 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (269/269)!');
+// ---------------------------------------------------------------------------
+// Test 270: QĐ 343 — Exit Door Orientation Sync (exitToHouse) & Grounded 6-Room Facade Design Art
+// ---------------------------------------------------------------------------
+{
+  const dec270 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house270 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec270.includes('Quyết định 343'), 'docs/DECISIONS.md must record Quyết định 343');
+  assert.ok(
+    house270.includes('function exitToHouse(side)') &&
+      house270.includes("mp.face=(side==='left')?-1:1") &&
+      house270.includes("exitToHouse('left')") &&
+      house270.includes("exitToHouse('right')") &&
+      house270.includes('fl=r.y+r.h-4'),
+    'PixelHouseWebView must orient pig toward exited side door via exitToHouse(side) and ground mini() furniture strictly to fl=r.y+r.h-4'
+  );
+
+  console.log('✅ Test 270 Passed: Exit Door Orientation Sync & Grounded 6-Room Facade QĐ 343 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 270 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (270/270)!');

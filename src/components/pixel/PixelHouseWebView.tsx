@@ -1115,50 +1115,59 @@ function roomShellTopDown(c,id,wallCol,t){
 }
 
 function mini(c,id,r){
-  const x=r.x,y=r.y;
-  // Tường hông trái & bóng trần 2.5D cho từng phòng thu nhỏ
+  const x=r.x,y=r.y,fl=r.y+r.h-4;
+  // Tường hông trái & bóng trần 2.5D cho từng phòng thu nhỏ; mọi đồ đạc neo chuẩn đường sàn fl
   R(c,x,y,4,r.h-5,'rgba(43,33,24,0.10)');
   R(c,x,y,r.w,2,'rgba(43,33,24,0.08)');
-  R(c,x,y+r.h-6,r.w,1,'rgba(43,33,24,0.22)');
+  R(c,x,fl-1,r.w,1,'rgba(43,33,24,0.22)');
   if(id==='sanh'){
-    shadow25(c,x+18,y+34,26,3,.22);
-    box25(c,x+4,y+13,11,22,2,'#B07A48','#8A5A34','#5E3A20');
-    R(c,x+12,y+24,2,2,'#F4B93B');
-    R(c,x+19,y+33,24,4,'#C93A25');R(c,x+21,y+34,20,2,'#F4B93B');
-    box25(c,x+35,y+26,11,8,2,'#D9A878','#A8754A','#6B4426');
+    shadow25(c,x+3,fl-1,13,2,.2);
+    box25(c,x+4,fl-22,10,22,2,'#B07A48','#8A5A34','#5E3A20');
+    R(c,x+11,fl-11,2,2,'#F4B93B');
+    shadow25(c,x+17,fl-1,20,2,.18);
+    R(c,x+18,fl-2,18,3,'#C93A25');R(c,x+20,fl-1,14,1,'#F4B93B');
+    shadow25(c,x+37,fl-1,12,2,.22);
+    box25(c,x+38,fl-8,10,8,2,'#D9A878','#A8754A','#6B4426');
   } else if(id==='bep'){
-    shadow25(c,x+4,y+35,13,2,.2);
-    box25(c,x+4,y+12,11,23,2,'#F2F6FA','#DDE6EE','#B8C7D6');
-    R(c,x+5,y+23,9,1,'#4B2B21');R(c,x+12,y+17,1,4,'#6B7280');
-    box25(c,x+23,y+26,22,9,2,'#F2E6CE','#A8754A','#6B4426');
-    box25(c,x+30,y+21,9,5,2,'#D1D5DB','#8B8B93','#52525B');
+    shadow25(c,x+3,fl-1,13,2,.22);
+    box25(c,x+4,fl-23,11,23,2,'#F2F6FA','#DDE6EE','#B8C7D6');
+    R(c,x+5,fl-12,9,1,'#4B2B21');R(c,x+12,fl-18,1,4,'#6B7280');
+    shadow25(c,x+21,fl-1,24,2,.22);
+    box25(c,x+22,fl-9,22,9,2,'#F2E6CE','#A8754A','#6B4426');
+    box25(c,x+29,fl-14,9,5,2,'#D1D5DB','#8B8B93','#52525B');
   } else if(id==='khach'){
-    shadow25(c,x+16,y+35,28,3,.2);
-    box25(c,x+17,y+22,26,11,3,'#F7B1C2','#E86F8B','#C44A68');
-    R(c,x+20,y+23,6,4,'#F4B93B');R(c,x+34,y+23,6,4,'#8FC1E3');
-    box25(c,x+5,y+28,7,7,2,'#D97B48','#B5603A','#7C3F23');
-    E(c,x+8,y+23,5,4,C.leaf1);E(c,x+10,y+21,3,3,C.leafLight);
+    shadow25(c,x+4,fl-1,9,2,.2);
+    box25(c,x+5,fl-7,7,7,2,'#D97B48','#B5603A','#7C3F23');
+    E(c,x+8,fl-11,5,4,C.leaf1);E(c,x+10,fl-13,3,3,C.leafLight);
+    shadow25(c,x+16,fl-1,27,2,.22);
+    box25(c,x+17,fl-11,24,11,3,'#F7B1C2','#E86F8B','#C44A68');
+    R(c,x+20,fl-10,5,4,'#F4B93B');R(c,x+33,fl-10,5,4,'#8FC1E3');
+    box25(c,x+24,fl-3,10,3,2,'#E0B484','#B07A48','#6B4426');
   } else if(id==='lamviec'){
-    shadow25(c,x+15,y+35,30,2,.2);
-    box25(c,x+16,y+25,27,4,3,'#D9A878','#B07A48','#6B4426');
-    R(c,x+18,y+29,2,6,'#5E3A20');R(c,x+39,y+29,2,6,'#5E3A20');
-    box25(c,x+23,y+17,13,7,2,'#4B3B2E','#2B2118','#1A130E');
-    R(c,x+24,y+18,11,5,'#7FD4E0');
-    box25(c,x+6,y+13,10,13,1,'#FFFDF7','#F7EFDA','#D6C7A3');
+    box25(c,x+5,y+6,10,11,1,'#FFFDF7','#F7EFDA','#D6C7A3');
+    shadow25(c,x+15,fl-1,30,2,.22);
+    R(c,x+18,fl-5,2,5,'#5E3A20');R(c,x+38,fl-5,2,5,'#5E3A20');
+    box25(c,x+16,fl-9,26,4,3,'#D9A878','#B07A48','#6B4426');
+    box25(c,x+23,fl-16,12,7,2,'#4B3B2E','#2B2118','#1A130E');
+    R(c,x+24,fl-15,10,5,'#7FD4E0');
   } else if(id==='anh'){
-    shadow25(c,x+31,y+35,16,2,.22);
-    box25(c,x+32,y+12,13,22,2,'#F27A63','#E0452B','#A82D19');
-    R(c,x+34,y+16,8,15,'#6DA9D9');
     [['#F4B93B'],['#F08DA4'],['#6DA9D9']].forEach((a,i)=>{
-      box25(c,x+4+i*9,y+10,7,8,1,'#FFFBF1',a[0],'#8A5A34');
+      box25(c,x+5+i*8,y+6,6,7,1,'#FFFBF1',a[0],'#8A5A34');
     });
+    shadow25(c,x+6,fl-1,19,2,.2);
+    box25(c,x+7,fl-9,17,9,2,'#D9A878','#8A5A34','#5E3A20');
+    shadow25(c,x+30,fl-1,15,2,.22);
+    box25(c,x+31,fl-21,13,21,2,'#F27A63','#E0452B','#A82D19');
+    R(c,x+33,fl-17,8,14,'#6DA9D9');
   } else if(id==='ngu'){
-    shadow25(c,x+4,y+35,29,2,.2);
-    box25(c,x+5,y+26,25,8,3,'#8FC1E3','#6DA9D9','#4A7FA8');
-    R(c,x+7,y+23,7,4,'#F9B8C4');
-    box25(c,x+36,y+24,9,10,2,'#FFFDF7','#E8D8B8','#B59F76');
-    glow25(c,x+41,y+19,6,4,'rgba(244,185,59,0.28)');
-    box25(c,x+38,y+19,5,5,1,'#FFE082','#F4B93B','#B97A14');
+    box25(c,x+36,y+6,10,9,1,'#E8F4FA','#CFE8F2','#9FC5D6');
+    shadow25(c,x+4,fl-1,27,2,.22);
+    box25(c,x+5,fl-8,24,8,3,'#8FC1E3','#6DA9D9','#4A7FA8');
+    R(c,x+7,fl-11,7,4,'#F9B8C4');
+    shadow25(c,x+35,fl-1,12,2,.22);
+    box25(c,x+36,fl-9,10,9,2,'#FFFDF7','#E8D8B8','#B59F76');
+    glow25(c,x+41,fl-12,6,4,'rgba(244,185,59,0.28)');
+    box25(c,x+38,fl-14,5,5,1,'#FFE082','#F4B93B','#B97A14');
   }
 }
 
@@ -1623,14 +1632,24 @@ function enterRoomView(){
   }
   say2(insight(S.sel,month(S.month)),4200);
 }
+function exitToHouse(side){
+  const r=HR[S.sel];
+  mp.wp=[];mp.moving=false;mp.room=S.sel;
+  if(r){
+    mp.y=FLOOR_Y[r.row];
+    mp.x=(side==='left')?(r.x+11):(r.x+r.w-11);
+    mp.face=(side==='left')?-1:1;
+  }
+  rp.exitArmed=false;
+  setStage('house');
+}
 function updRoom(dt){
   if(!rp.present)return;rp.t+=dt;rp.ft+=dt;
   const doors=roomDoors(S.sel);
   if(rp.x>28&&rp.x<148)rp.exitArmed=true;
   if(rp.exitArmed&&S.stage==='room'&&rp.y>=48&&rp.y<=82){
-    if((doors.left&&rp.x<=15)||(doors.right&&rp.x>=161)){
-      rp.exitArmed=false;setStage('house');return;
-    }
+    if(doors.left&&rp.x<=15){exitToHouse('left');return}
+    if(doors.right&&rp.x>=161){exitToHouse('right');return}
   }
   if(rp.mode==='happy'){rp.jump=Math.abs(Math.sin(rp.t*9))*5;if(rp.t>rp.dur){rp.jump=0;rp.mode='idle';rp.t=0;rp.dur=1.5}return}
   if(rp.mode==='idle'){
@@ -1767,17 +1786,17 @@ roomC.addEventListener('pointerdown',e=>{
     goBooth();
     return;
   }
-  // Đụng cửa bên hông chuẩn kiến trúc (Trái -> Phải, Giữa -> Trái/Phải, Phải -> Trái) để ra Toàn nhà
+  // Đụng cửa bên hông chuẩn kiến trúc (Trái -> Phải, Giữa -> Trái/Phải, Phải -> Trái) để ra Toàn nhà với hướng mặt chuẩn xác
   if(doors.left&&x<=22&&y>=46&&y<=84){
     rp.exitArmed=true;
     rp.mode='walk';rp.t=0;rp.tx=10;rp.ty=65;
-    rp.after=()=>{rp.exitArmed=false;setStage('house');};
+    rp.after=()=>{exitToHouse('left');};
     return;
   }
   if(doors.right&&x>=154&&y>=46&&y<=84){
     rp.exitArmed=true;
     rp.mode='walk';rp.t=0;rp.tx=166;rp.ty=65;
-    rp.after=()=>{rp.exitArmed=false;setStage('house');};
+    rp.after=()=>{exitToHouse('right');};
     return;
   }
   walkRoomTo(Math.min(158,Math.max(18,x)),Math.min(86,Math.max(48,y)),2);

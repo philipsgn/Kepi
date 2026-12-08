@@ -2645,3 +2645,9 @@
   - Phòng bên phải (`col === 2`: `Phòng khách`, `Phòng ngủ`) chỉ có **1 cửa ra bên trái**.
 - **Va chạm cửa bên hông để ra Toàn nhà:** Chạm trực tiếp vào lối cửa bên trái/phải đang mở (hoặc dẫn chú Heo bước vào ngưỡng cửa `x <= 15` / `x >= 161` khi `rp.exitArmed`) sẽ thu về toàn cảnh Ngôi nhà 2.5D 6 phòng (`setStage('house')`).
 - **Không gian 2.5D tinh tế theo từng phòng:** Bịt kín tường cắt lớp cạnh dưới, mở hốc cửa 2 bên kèm luồng sáng hành lang + thảm chùi chân + mũi tên `◄`/`►`; phân tách chất liệu sàn riêng cho từng phòng (gạch kem bếp, gỗ sồi ấm, gỗ óc chó phòng ngủ, sàn sáng phòng ảnh) và giữ hành lang cửa luôn thoáng không bị đồ đạc che chắn.
+
+### Quyết định 343: Hướng Nhìn Cửa Chuẩn Xác Khi Ra Toàn Cảnh 6 Phòng & Tối Ưu Nội Thất Bám Sàn Trên Mặt Tiền Banner
+- **Đồng bộ vị trí & hướng quay mặt khi ra cửa (`exitToHouse(side)`):**
+  - Khi chú Heo bước ra khỏi phòng qua cửa Trái hoặc Phải (`updRoom` va chạm ngưỡng cửa hoặc chạm trực tiếp cửa trên `roomC`), hệ thống giữ nguyên phòng đang chọn (`S.sel`) ở toàn cảnh 6 phòng (`#sceneHouse`), đồng thời đặt chú Heo (`mp`) đứng ngay sát cạnh cửa của phòng vừa rồi và quay mặt đúng hướng cửa vừa bước ra (`side === 'left'` → `mp.x = r.x + 11, mp.face = -1`; `side === 'right'` → `mp.x = r.x + r.w - 11, mp.face = 1`).
+- **Tối ưu mặt tiền Banner 6 phòng bám sàn 100% (`mini` trong `PixelHouseWebView.tsx`):**
+  - Neo toàn bộ đồ đạc thu nhỏ của cả 6 phòng vào đúng đường chuẩn sàn `const fl = r.y + r.h - 4` (`shadow25` tại `fl - 1`), đảm bảo tủ, bàn, ghế, sofa, photobooth và heo vàng đều nằm yên trên mặt sàn/mặt bàn, không có vật thể lơ lửng trên mặt tiền Ngôi nhà 2.5D.
