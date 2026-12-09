@@ -14214,4 +14214,35 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 278 Passed: Ultra-Minimalist Icon-First Tab Nhà QĐ 351 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 278 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (278/278)!');
+// ---------------------------------------------------------------------------
+// Test 279: QĐ 352 — Tab Nhà 4 Interactive 3D Charts (3D Extruded Donut, Burn-Rate Pace Curve, Monthly Heatmap Calendar & 3D Capsule Bar)
+// ---------------------------------------------------------------------------
+{
+  const dec279 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house279 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec279.includes('Quyết định 352'), 'docs/DECISIONS.md must record Quyết định 352');
+  assert.ok(
+    house279.includes('function paceChartSVG(') &&
+      house279.includes('function heatmapHTML(') &&
+      house279.includes('data-pace=') &&
+      house279.includes('data-hday=') &&
+      house279.includes('class="da-hm-grid"') &&
+      house279.includes('opacity="0.34"') &&
+      house279.includes('da-card-title'),
+    'PixelHouseWebView must render 3D extruded donut, interactive Burn-Rate Pace chart, Monthly Heatmap calendar & 3D capsule bar with clear titles'
+  );
+
+  const scriptMatch279 = house279.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch279 && scriptMatch279[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript279 = scriptMatch279[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript279);
+
+  console.log('✅ Test 279 Passed: Tab Nhà 4 Interactive 3D Charts Data Analyst Suite QĐ 352 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 279 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (279/279)!');

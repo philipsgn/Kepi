@@ -2733,3 +2733,10 @@
 - **Nhật Ký Ảnh 3 Cột Gom Theo Ngày (`.da-day-grid`, 0 Ảnh Trùng Lặp):**
   - Đầu khối chỉ có icon ảnh (`ICO.anh`) + tổng số giao dịch.
   - Gom theo ngày giảm dần (`DD/MM`) dạng lưới 3 ô vuông bo tròn: ô có ảnh hiện ảnh full + pill số tiền nhỏ góc dưới phải; ô không ảnh hiện nền pastel dịu + icon danh mục + pill số tiền. Chữ danh mục và mô tả được ẩn hoàn toàn ở ngoài — chạm vào bất kỳ ô nào (`data-txid`) sẽ mở `DayDetailBottomSheet` xem đầy đủ ảnh lớn, danh mục & mô tả.
+
+### Quyết định 352: Tab Nhà — 4 Biểu Đồ Interactive 3D Data Analyst Suite (Dễ Hiểu, Chiều Sâu 3D Mềm)
+- **4 câu hỏi tài chính người dùng được giải đáp trực quan bằng 4 biểu đồ tương tác 3D mềm (`PixelHouseWebView.tsx`):**
+  1. **"Tiền đi đâu nhiều nhất?" — 3D Extruded Segmented Donut (`donutSVG`):** Thêm lớp đế 3D nổi khối mềm bên dưới vòng cung; khi chạm lát cắt/icon danh mục (`CAT_META` có nhãn tiếng Việt ngắn `.n`), lát cắt **pop-out 3D** và tâm hiện rõ `Số tiền lớn` + `Tên danh mục · %`.
+  2. **"Tháng này tiêu nhanh hay chậm?" — Đường Tích Lũy vs Hạn Mức (`paceChartSVG`):** Đường cong chi/thu cộng dồn từ ngày 1 đến hiện tại đối chiếu đường hạn mức dự kiến tuyến tính; chạm bất kỳ ngày nào (`data-pace`) bật vạch dọc, điểm sáng 3D và tooltip pill số tiền + trạng thái `Dư/Vượt`.
+  3. **"Ngày nào cháy ví nhất?" — Bản Đồ Nhiệt Lịch Tháng (`heatmapHTML`, `.da-hm-grid`):** Lưới lịch `T2–CN` 5 cấp màu pastel nổi 3D (`hm-0..hm-4`); chạm bất kỳ ngày nào (`data-hday`) hiển thị tổng ngày đó và lọc trực tiếp lưới ảnh 3 cột bên dưới theo ngày đó.
+  4. **"Gần đây tăng hay giảm?" — 3D Capsule Bar (`barsSVG` `4 Tuần | 7 Ngày`):** Cột viên thuốc có vát sáng 3D nhẹ + tooltip pill đen nổi trên đỉnh khi chạm; mỗi thẻ có tiêu đề siêu gọn `.da-card-title` để nhìn 1 lần là hiểu ngay.
