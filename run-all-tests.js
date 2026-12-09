@@ -14245,4 +14245,37 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 279 Passed: Tab Nhà 4 Interactive 3D Charts Data Analyst Suite QĐ 352 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 279 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (279/279)!');
+// ---------------------------------------------------------------------------
+// Test 280: QĐ 353 — Fix Black Pace Area (No url(#paceGrad)), Sticky Category Dock & Full Category Rank List
+// ---------------------------------------------------------------------------
+{
+  const dec280 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house280 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec280.includes('Quyết định 353'), 'docs/DECISIONS.md must record Quyết định 353');
+  assert.ok(
+    !house280.includes('url(#paceGrad)') &&
+      house280.includes('fill-opacity="0.14"') &&
+      house280.includes('position: sticky') &&
+      house280.includes('class="da-sticky-dock"') &&
+      house280.includes('data-slice="__all__"') &&
+      house280.includes('class="da-rank-list"') &&
+      house280.includes('class="da-hm-legend"') &&
+      house280.includes('class="pace-legend"') &&
+      house280.includes('savedTop'),
+    'PixelHouseWebView must eliminate url(#paceGrad) black polygon bug, add sticky category dock preserving scrollTop, full category rank list & legends'
+  );
+
+  const scriptMatch280 = house280.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch280 && scriptMatch280[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript280 = scriptMatch280[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript280);
+
+  console.log('✅ Test 280 Passed: Tab Nhà Pace SVG Black-Fill Fix, Sticky Dock & Full Category Breakdown QĐ 353 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 280 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (280/280)!');

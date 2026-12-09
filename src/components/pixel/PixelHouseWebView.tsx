@@ -361,12 +361,30 @@ export const PixelHouseWebView = forwardRef<
       flex-direction: column;
       gap: 10px;
     }
-    .da-head {
+    .da-sticky-dock {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      background: var(--screen);
+      padding: 4px 0 7px;
+      border-bottom: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.08)' : 'rgba(43, 33, 24, 0.06)'};
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .da-dock-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 2px 2px 0;
+      padding: 0 2px;
+    }
+    .da-month-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 800 14px/1.2 var(--f-display);
+      color: var(--ink);
     }
     .da-clear-btn {
       display: inline-flex;
@@ -467,31 +485,100 @@ export const PixelHouseWebView = forwardRef<
     .dn-seg { cursor: pointer; transition: transform .15s ease, stroke-width .12s; }
     .da-cat-row {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 6px;
       width: 100%;
+      padding: 1px 2px 2px;
     }
+    .da-cat-row::-webkit-scrollbar { display: none; }
     .da-cat-btn {
+      flex: none;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       border: 1.5px solid transparent;
       border-radius: 999px;
-      padding: 6px 10px;
-      font: 800 12.5px/1 var(--f-body);
-      font-variant-numeric: tabular-nums;
+      padding: 6px 11px;
+      font: 700 12px/1 var(--f-body);
       color: #2B2118;
-      box-shadow: 0 2px 0 rgba(43, 33, 24, 0.12);
+      background: var(--card);
+      box-shadow: 0 2px 0 rgba(43, 33, 24, 0.08);
       cursor: pointer;
+      white-space: nowrap;
       transition: transform .08s, border-color .1s, box-shadow .08s;
     }
     .da-cat-btn:active { transform: translateY(1px) scale(0.97); box-shadow: none; }
     .da-cat-btn[aria-pressed="true"] {
       border-color: #2B2118;
-      transform: translateY(-1px);
-      box-shadow: 0 3px 0 #2B2118;
+      box-shadow: 0 2px 0 #2B2118;
+      font-weight: 800;
     }
+    .da-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+    .da-rank-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      background: var(--screen);
+      border: 1.5px solid transparent;
+      border-radius: 13px;
+      padding: 7px 10px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: border-color .1s, transform .08s;
+    }
+    .da-rank-row:active { transform: scale(0.985); }
+    .da-rank-row[aria-pressed="true"] {
+      border-color: #2B2118;
+      background: var(--card);
+    }
+    .da-rank-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: #2B2118;
+    }
+    .da-rank-mid {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+    .da-rank-name {
+      font: 700 12.5px/1.15 var(--f-body);
+      color: var(--ink);
+    }
+    .da-rank-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: ${isPink ? 'rgba(136, 19, 55, 0.08)' : 'rgba(43, 33, 24, 0.08)'};
+      overflow: hidden;
+    }
+    .da-rank-bar i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+    .da-rank-amt {
+      flex: none;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .da-rank-amt b { display: block; font: 800 12.5px var(--f-body); color: var(--ink); }
+    .da-rank-amt small { display: block; font: 700 11px var(--f-body); color: var(--muted); }
     .da-leg-val {
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -502,7 +589,7 @@ export const PixelHouseWebView = forwardRef<
     .da-leg-val.bad { color: var(--red); }
     .pace-svg {
       width: 100%;
-      max-height: 118px;
+      max-height: 120px;
       display: block;
     }
     .pace-ideal {
@@ -517,9 +604,36 @@ export const PixelHouseWebView = forwardRef<
       stroke-width: 2.8;
       stroke-linecap: round;
       stroke-linejoin: round;
-      filter: drop-shadow(0 3px 2px rgba(43, 33, 24, 0.16));
     }
-    .pace-hit { fill: transparent; cursor: pointer; }
+    .pace-hit { fill: transparent; fill-opacity: 0; cursor: pointer; }
+    .pace-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font: 600 11.5px/1.15 var(--f-body);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pace-leg-items { display: inline-flex; align-items: center; gap: 10px; }
+    .pace-leg-it { display: inline-flex; align-items: center; gap: 4px; }
+    .pace-leg-sw { width: 12px; height: 2.5px; border-radius: 2px; display: inline-block; }
+    .pace-leg-sw.dash { border-top: 2px dashed var(--muted); height: 0; opacity: 0.75; }
+    .da-hm-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font: 600 10.5px/1 var(--f-body);
+      color: var(--muted);
+    }
+    .da-hm-sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(43, 33, 24, 0.08);
+    }
     .da-hm-dow {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1338,19 +1452,19 @@ function donutSVG(slices,centerTop,centerSub,selKey){
   });
   return \`<svg class="da-donut-svg" viewBox="0 0 144 148" role="img" aria-label="Biểu đồ phân bổ">\${bases}\${segs}\${icons}<text x="\${CX}" y="\${CY-1}" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">\${centerTop}</text><text x="\${CX}" y="\${CY+16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">\${centerSub}</text></svg>\`;
 }
-/* Biểu đồ 2: Đường Tích Lũy vs Hạn Mức (Burn-Rate Pace Curve — QĐ 352) */
+/* Biểu đồ 2: Đường Tích Lũy vs Hạn Mức (Burn-Rate Pace Curve — không dùng SVG gradient url(#...) tránh fallback đen WebKit — QĐ 353) */
 function paceChartSVG(dayVals,endDay,monthCap,monthDays,isIncome,selIdx){
   const n=Math.max(1,endDay),cum=[];
   let run=0;
   for(let i=0;i<n;i++){run+=(dayVals[i]||0);cum.push(run)}
   const idealEnd=Math.round((monthCap||0)*(n/Math.max(1,monthDays)));
   const lastVal=cum[n-1]||0;
-  const maxY=Math.max(idealEnd,lastVal,10000)*1.16;
-  const VW=320,VH=110,pt=22,pb=18,pl=8,pr=8,cw=VW-pl-pr,ch=VH-pt-pb;
+  const maxY=Math.max(idealEnd,lastVal,10000)*1.18;
+  const VW=320,VH=112,pt=22,pb=18,pl=8,pr=8,cw=VW-pl-pr,ch=VH-pt-pb;
   const X=i=>n>1?(pl+(i/(n-1))*cw):(pl+cw/2);
   const Y=v=>pt+ch*(1-v/maxY);
   const pts=cum.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
-  const areaPts=\`\${pl},\${pt+ch} \${pts} \${X(n-1).toFixed(1)},\${pt+ch}\`;
+  const areaPts=n>1?\`\${pl},\${pt+ch} \${pts} \${X(n-1).toFixed(1)},\${pt+ch}\`:'';
   const lineCol=isIncome?'#5E9A57':(lastVal>idealEnd?'#EB7A65':'#5E9A57');
   const activeIdx=(selIdx!==null&&selIdx>=0&&selIdx<n)?selIdx:(n-1);
   const ax=X(activeIdx),ay=Y(cum[activeIdx]);
@@ -1358,11 +1472,14 @@ function paceChartSVG(dayVals,endDay,monthCap,monthDays,isIncome,selIdx){
   const pw=Math.max(46,tipTxt.length*5.6+12),tx=Math.max(pl+pw/2,Math.min(VW-pr-pw/2,ax)),py=Math.max(1,ay-19);
   const hits=cum.map((_,i)=>{
     const hw=cw/n,hx=pl+i*hw;
-    return \`<rect class="pace-hit" data-pace="\${i}" x="\${hx.toFixed(1)}" y="\${pt}" width="\${hw.toFixed(1)}" height="\${ch}"/>\`;
+    return \`<rect class="pace-hit" fill="transparent" fill-opacity="0" data-pace="\${i}" x="\${hx.toFixed(1)}" y="\${pt}" width="\${hw.toFixed(1)}" height="\${ch}"/>\`;
   }).join('');
-  return \`<svg class="pace-svg" viewBox="0 0 \${VW} \${VH}" role="img" aria-label="Tốc độ tích lũy tháng"><defs><linearGradient id="paceGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="\${lineCol}" stop-opacity="0.28"/><stop offset="100%" stop-color="\${lineCol}" stop-opacity="0.02"/></linearGradient></defs><polygon fill="url(#paceGrad)" points="\${areaPts}"/><line class="pace-ideal" x1="\${X(0).toFixed(1)}" y1="\${Y(0).toFixed(1)}" x2="\${X(n-1).toFixed(1)}" y2="\${Y(idealEnd).toFixed(1)}"/><polyline class="pace-line" stroke="\${lineCol}" points="\${pts}"/><line class="tip-guide" x1="\${ax.toFixed(1)}" x2="\${ax.toFixed(1)}" y1="\${(py+14).toFixed(1)}" y2="\${(pt+ch).toFixed(1)}"/><circle cx="\${ax.toFixed(1)}" cy="\${ay.toFixed(1)}" r="4.5" fill="#FFFBF1" stroke="\${lineCol}" stroke-width="2.5"/><rect class="tip-pill" x="\${(tx-pw/2).toFixed(1)}" y="\${py.toFixed(1)}" width="\${pw.toFixed(1)}" height="14" rx="7"/><text class="tip-txt" x="\${tx.toFixed(1)}" y="\${(py+10).toFixed(1)}" text-anchor="middle">\${tipTxt}</text><text class="ax" x="\${pl}" y="\${VH-3}">N1</text><text class="ax" x="\${(VW-pr).toFixed(1)}" y="\${VH-3}" text-anchor="end">N\${n}</text>\${hits}</svg>\`;
+  const areaHTML=areaPts?\`<polygon fill="\${lineCol}" fill-opacity="0.14" stroke="none" points="\${areaPts}"/>\`:'';
+  const idealLine=n>1?\`<line class="pace-ideal" x1="\${X(0).toFixed(1)}" y1="\${Y(0).toFixed(1)}" x2="\${X(n-1).toFixed(1)}" y2="\${Y(idealEnd).toFixed(1)}"/>\`:'';
+  const polyLine=n>1?\`<polyline class="pace-line" stroke="\${lineCol}" points="\${pts}"/>\`:'';
+  return \`<svg class="pace-svg" viewBox="0 0 \${VW} \${VH}" role="img" aria-label="Tốc độ tích lũy tháng">\${areaHTML}\${idealLine}\${polyLine}<line class="tip-guide" x1="\${ax.toFixed(1)}" x2="\${ax.toFixed(1)}" y1="\${(py+14).toFixed(1)}" y2="\${(pt+ch).toFixed(1)}"/><circle cx="\${ax.toFixed(1)}" cy="\${ay.toFixed(1)}" r="4.5" fill="#FFFBF1" stroke="\${lineCol}" stroke-width="2.5"/><rect class="tip-pill" x="\${(tx-pw/2).toFixed(1)}" y="\${py.toFixed(1)}" width="\${pw.toFixed(1)}" height="14" rx="7"/><text class="tip-txt" x="\${tx.toFixed(1)}" y="\${(py+10).toFixed(1)}" text-anchor="middle">\${tipTxt}</text><text class="ax" x="\${pl}" y="\${pt+8}">\${fmtK(Math.round(maxY))}</text><text class="ax" x="\${pl}" y="\${VH-3}">N1</text><text class="ax" x="\${(VW-pr).toFixed(1)}" y="\${VH-3}" text-anchor="end">N\${n}</text>\${hits}</svg>\`;
 }
-/* Biểu đồ 3: Bản Đồ Nhiệt Lịch Tháng (Monthly Heatmap Calendar — QĐ 352) */
+/* Biểu đồ 3: Bản Đồ Nhiệt Lịch Tháng (Monthly Heatmap Calendar — QĐ 352 & 353) */
 function heatmapHTML(M,dayVals,dailyThreshold,selDay){
   const yr=SELECTED_YEAR||new Date().getFullYear();
   const firstDow=(new Date(yr,M.m-1,1).getDay()+6)%7;
@@ -1376,7 +1493,8 @@ function heatmapHTML(M,dayVals,dailyThreshold,selDay){
     const pressed=selDay===d?' aria-pressed="true"':'';
     cells+=\`<button class="da-hm-cell \${tier}" type="button" data-hday="\${d}"\${pressed}>\${d}</button>\`;
   }
-  return \`<div class="da-hm-dow">\${dows}</div><div class="da-hm-grid">\${cells}</div>\`;
+  const legend='<div class="da-hm-legend"><span>0đ</span><i class="da-hm-sw" style="background:var(--screen)"></i><i class="da-hm-sw" style="background:#E3F0DF"></i><i class="da-hm-sw" style="background:#FBE6A2"></i><i class="da-hm-sw" style="background:#F7BC8E"></i><i class="da-hm-sw" style="background:#F29587"></i><span>Cao</span></div>';
+  return \`<div class="da-hm-dow">\${dows}</div><div class="da-hm-grid">\${cells}</div>\${legend}\`;
 }
 const S={month:${currentMonth || 11},grain:'tuan',sel:'sanh',stage:'house',flow:'expense',selBar:null,selSlice:null,selPace:null,selDay:null,v:null};
 const itemsWeeks=(M,list)=>{const w=Array(M.weeks.length).fill(0);list.forEach(it=>{w[Math.min(w.length-1,((it.d-1)/7)|0)]+=it.amt});return w};
@@ -1424,14 +1542,16 @@ function panelHTML(){
   const activeCat = (S.selSlice && byCat.has(S.selSlice)) ? S.selSlice : null;
   const filteredItems = activeCat ? baseItems.filter(it => it.catKey === activeCat) : baseItems;
 
-  // 2. Gạt [↑ Chi | ↓ Thu] gọn trên cùng
-  const clearBtnHTML = activeCat
-    ? \`<button class="da-clear-btn" type="button" data-slice="\${esc(activeCat)}" aria-label="Bỏ lọc">×</button>\`
-    : '<span></span>';
+  // 2. Thanh Lọc Dính Cố Định (Sticky Dock): gạt [↑ Chi | ↓ Thu] + dải [Tất cả | Toàn bộ danh mục thật]
   const flowToggle = \`<div class="da-flow-toggle" role="tablist"><button class="flow-btn" type="button" data-flow="expense" aria-pressed="\${S.flow==='expense'}">\${ICO.up} Chi</button><button class="flow-btn" type="button" data-flow="income" aria-pressed="\${S.flow==='income'}">\${ICO.down} Thu</button></div>\`;
-  const headHTML = \`<div class="da-head">\${clearBtnHTML}\${flowToggle}</div>\`;
+  const allChip = \`<button class="da-cat-btn" type="button" data-slice="__all__" aria-pressed="\${!activeCat}">Tất cả</button>\`;
+  const catFilterChips = activeCatList.map(sl => {
+    const pressed = activeCat === sl.k;
+    return \`<button class="da-cat-btn" type="button" data-slice="\${esc(sl.k)}" aria-pressed="\${pressed}" style="background:\${pressed?sl.color:sl.color+'55'}">\${catIconSVG(sl.p, 13)}<span>\${esc(sl.n)}</span></button>\`;
+  }).join('');
+  const stickyDockHTML = \`<div class="da-sticky-dock"><div class="da-dock-top"><div class="da-month-pill">\${ICO.sanh}<span>Tháng \${M.m}</span></div>\${flowToggle}</div><div class="da-cat-row">\${allChip}\${catFilterChips}</div></div>\`;
 
-  // 3. Biểu đồ 1 — 3D Extruded Segmented Donut + Hàng tròn [Icon + %]
+  // 3. Biểu đồ 1 — 3D Extruded Segmented Donut + Bảng xếp hạng Toàn bộ danh mục
   const totalModeVal = isIncome ? M.income : M.total;
   const donutSlices = activeCatList.length <= 6
     ? activeCatList
@@ -1450,15 +1570,17 @@ function panelHTML(){
   const selPct = selSliceObj && totalModeVal > 0 ? Math.round(selSliceObj.val / totalModeVal * 100) : 0;
   const heroSub = selSliceObj
     ? (esc(selSliceObj.n) + ' · ' + selPct + '%')
-    : ('Tháng ' + M.m);
-  const catButtonsHTML = activeCatList.length
-    ? \`<div class="da-cat-row">\` + activeCatList.map(sl => {
+    : (isIncome ? 'Tổng thu' : 'Tổng chi');
+  const maxCatVal = Math.max(1, ...(activeCatList.map(s => s.val)));
+  const rankListHTML = activeCatList.length
+    ? \`<div class="da-rank-list">\` + activeCatList.map(sl => {
         const pct = totalModeVal > 0 ? Math.max(1, Math.round(sl.val / totalModeVal * 100)) : 0;
+        const barW = Math.max(6, Math.round(sl.val / maxCatVal * 100));
         const pressed = activeCat === sl.k;
-        return \`<button class="da-cat-btn" type="button" data-slice="\${esc(sl.k)}" aria-pressed="\${pressed}" style="background:\${sl.color}">\${catIconSVG(sl.p, 13)}<span>\${pct}%</span></button>\`;
+        return \`<button class="da-rank-row" type="button" data-slice="\${esc(sl.k)}" aria-pressed="\${pressed}"><span class="da-rank-ico" style="background:\${sl.color}">\${catIconSVG(sl.p, 14)}</span><div class="da-rank-mid"><span class="da-rank-name">\${esc(sl.n)}</span><div class="da-rank-bar"><i style="width:\${barW}%;background:\${sl.color}"></i></div></div><div class="da-rank-amt"><b>\${fmtK(sl.val)} đ</b><small>\${pct}%</small></div></button>\`;
       }).join('') + \`</div>\`
-    : '';
-  const donutCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.pie} Phân bổ \${isIncome?'thu':'chi'}</span><span class="da-leg-val">\${selSliceObj?esc(selSliceObj.n):'Chạm để lọc'}</span></div><div class="da-donut-wrap">\${donutSVG(donutSlices, fmtK(heroVal), heroSub, activeCat)}\${catButtonsHTML}</div></section>\`;
+    : \`<span style="font:600 13px var(--f-body);color:var(--muted)">Chưa có số liệu tháng này</span>\`;
+  const donutCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.pie} Phân bổ \${isIncome?'thu':'chi'}</span><span class="da-leg-val">\${activeCatList.length} mục</span></div><div class="da-donut-wrap">\${donutSVG(donutSlices, fmtK(heroVal), heroSub, activeCat)}\${rankListHTML}</div></section>\`;
 
   // Dữ liệu chuỗi ngày của bộ lọc hiện tại
   const itemsDays = (list) => { const d = Array(M.days).fill(0); list.forEach(it => { d[it.d - 1] += it.amt; }); return d; };
@@ -1483,13 +1605,16 @@ function panelHTML(){
   const paceIdx = (S.selPace !== null && S.selPace >= 0 && S.selPace < endDay) ? S.selPace : (endDay - 1);
   let paceCum = 0;
   for(let i = 0; i <= paceIdx; i++) paceCum += (allDayVals[i] || 0);
+  const paceAvg = Math.round(paceCum / Math.max(1, paceIdx + 1));
   const paceTarget = Math.round(monthCap * ((paceIdx + 1) / Math.max(1, M.days)));
   const paceDiff = paceTarget - paceCum;
   const paceStatus = isIncome
     ? ('Đạt ' + (monthCap > 0 ? Math.round(paceCum / monthCap * 100) : 0) + '%')
     : (paceDiff >= 0 ? ('Dư ' + fmtK(paceDiff)) : ('Vượt ' + fmtK(Math.abs(paceDiff))));
   const paceStatusCls = isIncome ? 'ok' : (paceDiff >= 0 ? 'ok' : 'bad');
-  const paceCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.trend} Tốc độ \${isIncome?'thu':'chi'} tháng</span><span class="da-leg-val \${paceStatusCls}">\${paceStatus}</span></div>\${paceChartSVG(allDayVals, endDay, monthCap, M.days, isIncome, S.selPace)}</section>\`;
+  const paceLineCol = isIncome ? '#5E9A57' : (paceDiff < 0 ? '#EB7A65' : '#5E9A57');
+  const paceLegend = \`<div class="pace-legend"><div class="pace-leg-items"><span class="pace-leg-it"><i class="pace-leg-sw" style="background:\${paceLineCol}"></i>Thực tế</span><span class="pace-leg-it"><i class="pace-leg-sw dash"></i>Hạn mức</span></div><span>TB: \${fmtK(paceAvg)}/ng</span></div>\`;
+  const paceCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.trend} Tốc độ \${isIncome?'thu':'chi'} tháng</span><span class="da-leg-val \${paceStatusCls}">\${paceStatus}</span></div>\${paceChartSVG(allDayVals, endDay, monthCap, M.days, isIncome, S.selPace)}\${paceLegend}</section>\`;
 
   // 5. Biểu đồ 3 — Bản Đồ Nhiệt Lịch Tháng (chạm ngày lọc lưới ảnh bên dưới)
   const dailyThresh = isIncome
@@ -1552,7 +1677,7 @@ function panelHTML(){
     : \`<span style="font:600 13px var(--f-body);color:var(--muted)">Không có giao dịch nào</span>\`;
   const detailCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.anh} Ảnh giao dịch</span><span class="da-leg-val">\${gridItems.length}</span></div>\${noPhotosHint}\${gridBodyHTML}</section>\`;
 
-  return \`<div class="da-flow">\${headHTML}\${donutCardHTML}\${paceCardHTML}\${hmCardHTML}\${barCardHTML}\${detailCardHTML}</div>\`;
+  return \`<div class="da-flow">\${stickyDockHTML}\${donutCardHTML}\${paceCardHTML}\${hmCardHTML}\${barCardHTML}\${detailCardHTML}</div>\`;
 }
 
 /* LOGIC CANVAS & HOẠT HỌA */
@@ -1665,8 +1790,15 @@ function hFrame(now){
 
 function paintPanel(){
   const p=document.getElementById('panel');if(!p)return;
+  const sb=document.querySelector('.house-scroll-body');
+  const oldRow=p.querySelector('.da-sticky-dock .da-cat-row');
+  const savedTop=sb?sb.scrollTop:0;
+  const savedLeft=oldRow?oldRow.scrollLeft:0;
   p.innerHTML=panelHTML();
   p.querySelectorAll('canvas[data-k]').forEach(cv=>photo(cv.getContext('2d'),cv.dataset.k,0,0));
+  const newRow=p.querySelector('.da-sticky-dock .da-cat-row');
+  if(sb)sb.scrollTop=savedTop;
+  if(newRow)newRow.scrollLeft=savedLeft;
 }
 function refresh(){
   S.v=viewFor(S.sel);paintPanel();
@@ -1779,7 +1911,11 @@ if(panelEl){
   const hdayEl=e.target.closest('[data-hday]');
   if(hdayEl){const d=Number(hdayEl.dataset.hday);S.selDay=(S.selDay===d?null:d);paintPanel();return}
   const sliceBtn=e.target.closest('[data-slice]');
-  if(sliceBtn){S.selSlice=(S.selSlice===sliceBtn.dataset.slice?null:sliceBtn.dataset.slice);S.selBar=null;S.selPace=null;S.selDay=null;paintPanel();return}
+  if(sliceBtn){
+    const k=sliceBtn.dataset.slice;
+    S.selSlice=(k==='__all__' || S.selSlice===k)?null:k;
+    S.selBar=null;S.selPace=null;S.selDay=null;paintPanel();return;
+  }
   const flowBtn=e.target.closest('[data-flow]');
   if(flowBtn){S.flow=flowBtn.dataset.flow;S.selBar=null;S.selSlice=null;S.selPace=null;S.selDay=null;paintPanel();return}
   const barEl=e.target.closest('[data-bar]');

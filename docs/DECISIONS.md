@@ -2740,3 +2740,13 @@
   2. **"Tháng này tiêu nhanh hay chậm?" — Đường Tích Lũy vs Hạn Mức (`paceChartSVG`):** Đường cong chi/thu cộng dồn từ ngày 1 đến hiện tại đối chiếu đường hạn mức dự kiến tuyến tính; chạm bất kỳ ngày nào (`data-pace`) bật vạch dọc, điểm sáng 3D và tooltip pill số tiền + trạng thái `Dư/Vượt`.
   3. **"Ngày nào cháy ví nhất?" — Bản Đồ Nhiệt Lịch Tháng (`heatmapHTML`, `.da-hm-grid`):** Lưới lịch `T2–CN` 5 cấp màu pastel nổi 3D (`hm-0..hm-4`); chạm bất kỳ ngày nào (`data-hday`) hiển thị tổng ngày đó và lọc trực tiếp lưới ảnh 3 cột bên dưới theo ngày đó.
   4. **"Gần đây tăng hay giảm?" — 3D Capsule Bar (`barsSVG` `4 Tuần | 7 Ngày`):** Cột viên thuốc có vát sáng 3D nhẹ + tooltip pill đen nổi trên đỉnh khi chạm; mỗi thẻ có tiêu đề siêu gọn `.da-card-title` để nhìn 1 lần là hiểu ngay.
+
+### Quyết định 353: Tab Nhà — Sửa Lỗi Mảng Đen `Tốc độ chi`, Thanh Lọc Dính (`Sticky Dock`) & Bảng Xếp Hạng Toàn Bộ Danh Mục
+- **Sửa dứt điểm mảng đen biểu đồ `Tốc độ chi / thu` (`paceChartSVG` trong `PixelHouseWebView.tsx`):**
+  - Loại bỏ hoàn toàn `<defs><linearGradient id="paceGrad">` và `fill="url(#paceGrad)"` (gây fallback `#000000` trên WebKit / WKWebView / `iframe srcDoc`), thay bằng `<polygon fill="${lineCol}" fill-opacity="0.14" stroke="none" .../>` và đặt `fill="transparent" fill-opacity="0"` cho `.pace-hit`.
+  - Xử lý mượt ngày 1 đầu tháng (`n === 1`), bổ sung trục giá trị `maxY`, chú giải `.pace-legend` (`Thực tế` vs `Hạn mức`) và `TB/ngày`.
+- **Thanh lọc danh mục dính cố định (`position: sticky; top: 0` — `.da-sticky-dock`):**
+  - Ghim ngay đầu `.da-flow` gồm gạt `[↑ Chi | ↓ Thu]` + dải trượt ngang `[Tất cả | Icon + Tên danh mục thật]`; lưu/khôi phục `scrollTop` & `scrollLeft` trong `paintPanel()` để người dùng đổi danh mục hoặc bấm `Tất cả` (`data-slice="__all__"`) ở bất kỳ biểu đồ nào mà không bị nhảy cuộn lên đầu.
+- **Bảng xếp hạng toàn bộ danh mục chi tiết (`.da-rank-list` chuẩn Ảnh 1) & Thang màu Lịch (`.da-hm-legend`):**
+  - Ngay dưới 3D Donut hiển thị toàn bộ danh mục phát sinh kèm icon tròn pastel, thanh tiến trình bo tròn, số tiền và `%`; chạm bất kỳ dòng nào để lọc đồng bộ toàn Dashboard.
+  - Thêm dải chú giải `.da-hm-legend` (`0đ` → `Cao`) bên dưới Bản đồ nhiệt lịch tháng.
