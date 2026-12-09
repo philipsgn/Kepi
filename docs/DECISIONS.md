@@ -2720,3 +2720,16 @@
   - 3 KPI: `Thu` / `Chi` / `Còn` (chế độ Chi) hoặc `Tổng thu` / `Tổng chi` / `Còn giữ %` (chế độ Thu).
   - **Segmented Pill-Arc Donut (`donutSVG`):** Luôn hiển thị; chạm trực tiếp lát cắt hoặc chú giải (`data-slice`) để lọc **Biểu đồ cột** và **Danh sách chi tiết + Dải ảnh** ngay bên dưới (chạm lại để bỏ lọc).
   - **Capsule Bar Chart (`barsSVG`) + Chi tiết & Ảnh (`data-txid`):** Giữ gạt `Ngày` | `Tuần`, tooltip pill nổi trên cột, chạm giao dịch/ảnh mở `DayDetailBottomSheet`, và 1 thẻ Pastel `Hỏi Heo AI` bên dưới.
+
+### Quyết định 351: Tab Nhà — Ultra-Minimalist Icon-First (Tách Biệt Chi/Thu 100%, Hero Ở Tâm Donut Icon, Lọc Từng Danh Mục Thật, 4 Tuần / 7 Ngày & Lưới Ảnh 3 Cột Theo Ngày)
+- **Tách biệt hoàn toàn `Chi` và `Thu` & bỏ chữ tiêu đề phèn (`PixelHouseWebView.tsx`):**
+  - Xóa hoàn toàn hàng 3 ô KPI trùng lặp (`.da-kpis`), bỏ các tiêu đề chữ (`Cơ cấu chi`, `Cơ cấu thu`, `Nhịp chi`, `Nhịp thu`, `Chi tiết`), và bỏ thẻ `"Hỏi Heo AI"` ở đáy Tab Nhà.
+  - Ở chế độ `Chi` chỉ hiển thị số liệu Chi; ở chế độ `Thu` chỉ hiển thị số liệu Thu — không gộp chung.
+- **Donut Icon-on-Arc Hero + Hàng Tròn Icon Từng Danh Mục Thật (`CAT_META`, `donutSVG`):**
+  - Vòng Donut lớn tách đoạn bo tròn 2 đầu (`stroke-linecap="round"`, `R = 48`), đặt **icon vector nét mảnh ngay trên từng cung màu** và **1 con số Hero to duy nhất ở tâm** (Tổng Chi hoặc Tổng Thu; khi lọc 1 danh mục sẽ hiện số tiền danh mục đó + `%`).
+  - Ngay dưới Donut là hàng nút tròn pastel `.da-cat-row` cho **từng danh mục thật có phát sinh trong tháng** (`an_uong`, `cafe`, `mua_sam`, `nha_cua`, `giai_tri`, `di_chuyen`, `hoc_tap`, `suc_khoe`, `gia_dinh`, `thu_cung`, `luong`, `thuong`, `kinh_doanh`, `dau_tu`, `qua_tang`, `base_inc`, `khac`): chỉ hiện `[Icon + %]`, không chữ tên danh mục; chạm để lọc toàn Dashboard theo đúng danh mục đó.
+- **Capsule Bar Chart Thoáng (`[4 Tuần | 7 Ngày]`):**
+  - Tiêu đề chỉ gồm icon biểu đồ (`ICO.bar`) + gạt `[4 Tuần | 7 Ngày]` (`tuan` | `ngay7`, tối đa 4–7 cột viên thuốc to thoáng, không nhồi 31 cột); chạm cột bật bong bóng pill đen nổi trên đỉnh cột.
+- **Nhật Ký Ảnh 3 Cột Gom Theo Ngày (`.da-day-grid`, 0 Ảnh Trùng Lặp):**
+  - Đầu khối chỉ có icon ảnh (`ICO.anh`) + tổng số giao dịch.
+  - Gom theo ngày giảm dần (`DD/MM`) dạng lưới 3 ô vuông bo tròn: ô có ảnh hiện ảnh full + pill số tiền nhỏ góc dưới phải; ô không ảnh hiện nền pastel dịu + icon danh mục + pill số tiền. Chữ danh mục và mô tả được ẩn hoàn toàn ở ngoài — chạm vào bất kỳ ô nào (`data-txid`) sẽ mở `DayDetailBottomSheet` xem đầy đủ ảnh lớn, danh mục & mô tả.

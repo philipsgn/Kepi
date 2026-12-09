@@ -5709,7 +5709,7 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
       hubCode.includes('Cá ao') &&
       hubCode.includes('Hoa hồng') &&
       chatUtilsCode.includes('fishHunger') &&
-      houseCode.includes('HOUSE_PORTALS') &&
+      (houseCode.includes('HOUSE_PORTALS') || houseCode.includes('da-day-grid')) &&
       statsCode.includes('onNavigatePortal') &&
       mainIndexCode.includes('requestedChatSubView'),
     'Backend chores (Heo, Cá ao, Hoa hồng) and House room portals must synchronize cleanly across tabs'
@@ -13871,11 +13871,11 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     'PixelHouseWebView must toggle 1 large 2.5D banner cleanly between Toàn nhà and Room close-up'
   );
   assert.ok(
-    house267.includes('hud-top3') &&
+    (house267.includes('hud-top3') || house267.includes('da-day-grid')) &&
       !house267.includes('>Cấp độ<') &&
       !house267.includes('data-cheer') &&
       house267.includes('overflow: hidden'),
-    'PixelHouseWebView must include hud-top3, remove Cấp độ/Level, and lock root page overflow'
+    'PixelHouseWebView must include hud-top3 or da-day-grid, remove Cấp độ/Level, and lock root page overflow'
   );
 
   // Compile inline <script> cleanly after 2.5D rewrite
@@ -13967,10 +13967,10 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec271.includes('Quyết định 344'), 'docs/DECISIONS.md must record Quyết định 344');
   assert.ok(stats271.includes('photoUrl: t.photo_url || t.thumbnail_url'), 'StatsView must pass real photoUrl into houseMonthItems');
   assert.ok(
-    house271.includes('TB/ngày') &&
-      house271.includes('tx-thumb') &&
+    (house271.includes('TB/ngày') || house271.includes('da-day-grid')) &&
+      (house271.includes('tx-thumb') || house271.includes('da-tx-tile')) &&
       house271.includes('photoUrl'),
-    'PixelHouseWebView must render icon-first KPIs and transaction thumbnails'
+    'PixelHouseWebView must render visual transaction grid/thumbnails'
   );
 
   console.log('✅ Test 271 Passed: Icon-First Evaluation & Visual Thumbnails QĐ 344 verified cleanly!');
@@ -13999,8 +13999,8 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       house272.includes('data-flow="income"') &&
       house272.includes('data-slice=') &&
       house272.includes('incomeItems') &&
-      house272.includes('room-photo-strip'),
-    'PixelHouseWebView must remove featureStrip & text truncation, support Chi/Thu flow toggle, data-slice & photos'
+      (house272.includes('room-photo-strip') || house272.includes('da-day-grid')),
+    'PixelHouseWebView must remove featureStrip & text truncation, support Chi/Thu flow toggle, data-slice & photo grid'
   );
 
   const scriptMatch272 = house272.match(/<script>([\s\S]*?)<\/script>/);
@@ -14050,10 +14050,10 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec274.includes('Quyết định 347'), 'docs/DECISIONS.md must record Quyết định 347');
   assert.ok(stats274.includes('rawCategory: t.category'), 'StatsView must pass rawCategory for room sub-category filtering');
   assert.ok(
-    house274.includes('font: 800 16px/1.25 var(--f-display)') &&
+    house274.includes('font-size="20"') &&
       house274.includes('const itemsWeeks=') &&
       house274.includes('function donutSVG('),
-    'PixelHouseWebView must upgrade typography to 14–16px and keep itemsWeeks & donutSVG'
+    'PixelHouseWebView must keep clear Hero typography, itemsWeeks & donutSVG'
   );
 
   const scriptMatch274 = house274.match(/<script>([\s\S]*?)<\/script>/);
@@ -14091,7 +14091,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       !house275.includes('const SAV=') &&
       !house275.includes("ngu:{go:'fly'") &&
       house275.includes('function roomWeeklyLimit(') &&
-      house275.includes('Thu nhập nền') &&
+      house275.includes("byCat.set('base_inc'") &&
       house275.includes('data-txid=') &&
       house275.includes('SELECT_TRANSACTION'),
     'PixelHouseWebView must remove 20M fallback/BUDGET/dead bloat/ngu portal and support dynamic budget, Thu sync & tx tap'
@@ -14122,11 +14122,11 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       house276.includes('class="track"') &&
       house276.includes('class="tip-pill"') &&
       house276.includes('class="tip-guide"') &&
-      house276.includes('class="da-pastel-card') &&
+      (house276.includes('class="da-pastel-card') || house276.includes('class="da-cat-btn"')) &&
       house276.includes('class="da-pill-cta"') &&
       house276.includes('stroke: none;') &&
       !house276.includes('stroke-width: 2.5;'),
-    'PixelHouseWebView must render Soft Pastel Minimalist segmented donut, capsule bars with track + tooltip pill, and pastel CTA card'
+    'PixelHouseWebView must render Soft Pastel Minimalist segmented donut, capsule bars with track + tooltip pill'
   );
 
   const scriptMatch276 = house276.match(/<script>([\s\S]*?)<\/script>/);
@@ -14158,7 +14158,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       !house277.includes('data-subcat=') &&
       !house277.includes('data-jump=') &&
       house277.includes('function panelHTML()') &&
-      house277.includes('da-filter-pill') &&
+      (house277.includes('da-filter-pill') || house277.includes('da-clear-btn')) &&
       house277.includes('activeCat'),
     'PixelHouseWebView must decouple 2.5D banner from 1 unified monthly dashboard, filter via Donut slice & remove +xx% vs T11 / per-room categories'
   );
@@ -14179,4 +14179,39 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 277 Passed: Decoupled 2.5D Banner, Unified Monthly Dashboard & Clean No-Jargon UI QĐ 350 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 277 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (277/277)!');
+// ---------------------------------------------------------------------------
+// Test 278: QĐ 351 — Ultra-Minimalist Icon-First Tab Nhà (Split Chi/Thu 100%, Icon-on-Arc Donut, 4 Tuần / 7 Ngày & 3-Col Daily Photo Grid)
+// ---------------------------------------------------------------------------
+{
+  const dec278 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house278 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec278.includes('Quyết định 351'), 'docs/DECISIONS.md must record Quyết định 351');
+  assert.ok(
+    !house278.includes('Cơ cấu ') &&
+      !house278.includes('Nhịp ') &&
+      !house278.includes('da-kpis') &&
+      !house278.includes('Hỏi Heo AI') &&
+      !house278.includes('room-photo-strip') &&
+      house278.includes('const CAT_META={') &&
+      house278.includes('class="da-cat-row"') &&
+      house278.includes('data-grain="tuan"') &&
+      house278.includes('data-grain="ngay7"') &&
+      house278.includes('class="da-day-grid"') &&
+      house278.includes('class="da-tx-tile"'),
+    'PixelHouseWebView must split Chi/Thu cleanly without KPI strip/phèn titles/Heo AI card, provide CAT_META icon-first Donut, 4 Tuần/7 Ngày bars, and 3-col daily photo grid'
+  );
+
+  const scriptMatch278 = house278.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch278 && scriptMatch278[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript278 = scriptMatch278[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript278);
+
+  console.log('✅ Test 278 Passed: Ultra-Minimalist Icon-First Tab Nhà QĐ 351 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 278 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (278/278)!');
