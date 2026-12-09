@@ -2958,13 +2958,13 @@ console.log('=== VÍ LOCKET LOGIC & REGRESSION TEST SUITE (BƯỚC E–F) ===');
   assert.ok(houseCode.includes('function drawPigSprite('), 'PixelHouseWebView must include drawPigSprite');
   assert.ok(houseCode.includes('PAL.g') && houseCode.includes('PAL.s'), 'Pig sprite must have gold bell and blush cheeks');
 
-  // 2. Kiểm tra Port 1:1 Bảng phân tích Panel & Biểu đồ SVG
+  // 2. Kiểm tra Port 1:1 Bảng phân tích Panel & Biểu đồ SVG (đã nâng cấp lên Donut + Room Weekly Limit theo QĐ 346–348)
   assert.ok(houseCode.includes('function barsSVG('), 'PixelHouseWebView must include barsSVG chart engine');
-  assert.ok(houseCode.includes('function lineSVG('), 'PixelHouseWebView must include lineSVG chart engine');
-  assert.ok(houseCode.includes('function stackHTML('), 'PixelHouseWebView must include stackHTML category breakdown');
+  assert.ok(houseCode.includes('function donutSVG('), 'PixelHouseWebView must include donutSVG chart engine');
+  assert.ok(houseCode.includes('function roomWeeklyLimit('), 'PixelHouseWebView must include roomWeeklyLimit budget breakdown');
   assert.ok(houseCode.includes('function panelHTML('), 'PixelHouseWebView must include panelHTML for room financial centers');
   assert.ok(houseCode.includes('function paintPanel('), 'PixelHouseWebView must include paintPanel renderer');
-  assert.ok(houseCode.includes('tourBtn'), 'PixelHouseWebView must support tourBtn');
+  assert.ok(houseCode.includes('function selectRoom(') && houseCode.includes('toggleTour'), 'PixelHouseWebView must support selectRoom and toggleTour');
   assert.ok(houseCode.includes('EXIT_TO_GARDEN'), 'PixelHouseWebView must support EXIT_TO_GARDEN message');
 
   // 3. Kiểm tra Hoạt cảnh 4 bước tự nhiên khi bước vào nhà trong PixelGardenWebView
@@ -14070,4 +14070,47 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 274 Passed: Synced Typography 14–16px, Donut Only in Sảnh & Room Sub-Category Filter Chips QĐ 347 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 274 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (274/274)!');
+// ---------------------------------------------------------------------------
+// Test 275: QĐ 348 — Tab Nhà Accuracy (Zero Fake 20M Income, Dynamic roomWeeklyLimit), MoM Badge, Tap-to-View Tx & Dead Code Cleanup
+// ---------------------------------------------------------------------------
+{
+  const dec275 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats275 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house275 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec275.includes('Quyết định 348'), 'docs/DECISIONS.md must record Quyết định 348');
+  assert.ok(
+    stats275.includes('prevMonthSummary') &&
+      stats275.includes('onSelectTransaction=') &&
+      stats275.includes('monthlyIncome={monthlyIncome || 0}') &&
+      !stats275.includes('selectedRoomSummary') &&
+      !stats275.includes('effectiveMonthlyIncome'),
+    'StatsView must pass real monthlyIncome, prevMonthSummary & onSelectTransaction without selectedRoomSummary/Math.max'
+  );
+  assert.ok(
+    !house275.includes('20000000') &&
+      !house275.includes('const BUDGET=') &&
+      !house275.includes('const TPL=') &&
+      !house275.includes('const SAV=') &&
+      !house275.includes("ngu:{go:'fly'") &&
+      house275.includes('function roomWeeklyLimit(') &&
+      house275.includes('Thu nhập nền') &&
+      house275.includes('function momBadge(') &&
+      house275.includes('data-txid=') &&
+      house275.includes('SELECT_TRANSACTION'),
+    'PixelHouseWebView must remove 20M fallback/BUDGET/dead bloat/ngu portal and support dynamic budget, Thu sync, MoM & tx tap'
+  );
+
+  const scriptMatch275 = house275.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch275 && scriptMatch275[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript275 = scriptMatch275[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript275);
+
+  console.log('✅ Test 275 Passed: Tab Nhà Income/Budget Sync, MoM Badge, Tap-to-View Tx & Dead Code Cleanup QĐ 348 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 275 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (275/275)!');

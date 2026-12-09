@@ -27,7 +27,7 @@ import { maskMoney } from '../../utils/currency';
 import { QuickAuditDocumentView } from '../stats/QuickAuditDocumentView';
 import { Transaction } from '../../types/database';
 import { formatVND } from '../../utils/currency';
-import { PixelHouseWebView, HouseMonthItem, RoomInfo } from '../pixel/PixelHouseWebView';
+import { PixelHouseWebView, HouseMonthItem } from '../pixel/PixelHouseWebView';
 import {
   MonthSectionData,
   MonthSummary,
@@ -114,12 +114,6 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
   const [selectedFilter, setSelectedFilter] = useState<FilterType>('ALL');
   const [activeMonthKey, setActiveMonthKey] = useState<string>('');
   const [viewMode, setViewMode] = useState<'HOUSE' | 'ALBUM' | 'ANALYTICS' | 'MAGAZINE'>('HOUSE');
-  const [selectedHouseRoom, setSelectedHouseRoom] = useState<RoomInfo>({
-    id: 'sanh',
-    name: 'Sảnh',
-    category: 'all',
-    subtitle: 'Tổng quan',
-  });
   const [periodMode, setPeriodMode] = useState<'WEEK' | 'MONTH'>('MONTH');
 
   const { monthlyIncome, savedMoney, realBalance, baseDailyBudget, todayBudget } = useBudgetStore();
@@ -161,13 +155,35 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
   }, [monthTransactions]);
 
-  const monthIncomeFromTxs = useMemo(() => {
-    return monthTransactions
-      .filter((t) => t.type === 'INCOME' && !(t as any).is_skipped)
-      .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-  }, [monthTransactions]);
-
-  const effectiveMonthlyIncome = monthIncomeFromTxs > 0 ? Math.max(monthlyIncome || 0, monthIncomeFromTxs) : (monthlyIncome || 0);
+  const prevMonthSummary = useMemo(() => {
+    const prevYear = selectedMonth <= 1 ? selectedYear - 1 : selectedYear;
+    const prevMonth = selectedMonth <= 1 ? 12 : selectedMonth - 1;
+    const mapped = new Set(['an_uong', 'cafe', 'mua_sam', 'nha_cua', 'giai_tri', 'di_chuyen', 'hoc_tap', 'ky_niem', 'Cứu ví']);
+    let total = 0;
+    let incomeFromTxs = 0;
+    const cat = { an: 0, di: 0, mua: 0, ngu: 0 };
+    for (const t of transactions) {
+      if (t.status === 'PENDING' || t.status === 'CANCELLED' || (t as any).is_skipped || t.category === 'Cứu ví' || t.category === 'ky_niem') continue;
+      const d = new Date(t.occurred_at || t.created_at);
+      if (isNaN(d.getTime()) || d.getFullYear() !== prevYear || d.getMonth() + 1 !== prevMonth) continue;
+      const amt = Math.abs(t.amount || 0);
+      if (t.type === 'INCOME') {
+        incomeFromTxs += amt;
+      } else if (t.type === 'EXPENSE') {
+        total += amt;
+        if (t.category === 'an_uong' || t.category === 'cafe') cat.an += amt;
+        else if (t.category === 'mua_sam' || t.category === 'nha_cua' || t.category === 'giai_tri') cat.mua += amt;
+        else if (t.category === 'di_chuyen' || t.category === 'hoc_tap') cat.di += amt;
+        else if (!mapped.has(t.category)) cat.ngu += amt;
+      }
+    }
+    return {
+      month: prevMonth,
+      total,
+      income: (monthlyIncome || 0) + incomeFromTxs,
+      cat,
+    };
+  }, [transactions, selectedYear, selectedMonth, monthlyIncome]);
 
   const photoTransactions = useMemo(() => {
     return monthTransactions
@@ -228,42 +244,6 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
       .filter((tx) => tx.type === 'EXPENSE' && tx.category !== 'ky_niem' && !(tx as any).is_skipped && tx.category !== 'Cứu ví')
       .reduce((acc, tx) => acc + Math.abs(tx.amount || 0), 0);
   }, [monthTransactions]);
-
-  const selectedRoomSummary = useMemo(() => {
-    const rid = selectedHouseRoom.id;
-    let items: Transaction[] = [];
-    let label = 'Tổng quan chi tiêu';
-    let total = currentMonthSpent;
-
-    if (rid === 'bep') {
-      label = 'Ăn uống & Cà phê';
-      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && (t.category === 'an_uong' || t.category === 'cafe' || t.category === 'giai_tri'));
-      total = foodSpent;
-    } else if (rid === 'khach') {
-      label = 'Mua sắm';
-      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && t.category === 'mua_sam');
-      total = shopSpent;
-    } else if (rid === 'lamviec') {
-      label = 'Đi lại & Công việc';
-      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && t.category === 'di_chuyen');
-      total = transportSpent;
-    } else if (rid === 'anh') {
-      label = 'Ảnh & Kỷ niệm';
-      items = monthTransactions.filter((t) => Boolean(t.photo_url || t.thumbnail_url) || t.category === 'ky_niem');
-      total = items.reduce((s, t) => s + (t.category === 'ky_niem' ? 0 : Math.abs(t.amount || 0)), 0);
-    } else if (rid === 'ngu') {
-      label = 'Tiết kiệm & Cứu ví';
-      items = monthTransactions.filter((t) => t.type === 'INCOME' || (t as any).is_skipped || t.category === 'Cứu ví');
-      total = items.reduce((s, t) => s + Math.abs(t.amount || 0), 0);
-    } else {
-      items = monthTransactions.filter((t) => t.type === 'EXPENSE' && t.category !== 'ky_niem');
-    }
-
-    const recent = [...items]
-      .sort((a, b) => new Date(b.occurred_at || b.created_at).getTime() - new Date(a.occurred_at || a.created_at).getTime())
-      .slice(0, 3);
-    return { label, total, count: items.length, recent };
-  }, [selectedHouseRoom.id, monthTransactions, currentMonthSpent, foodSpent, shopSpent, transportSpent]);
 
   // Tỷ lệ tiết kiệm thực tế
   const currentSavingsRate = useMemo(() => {
@@ -597,9 +577,10 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   currentMonth={selectedMonth}
                   selectedYear={selectedYear}
                   totalSpent={currentMonthSpent}
-                  monthlyIncome={effectiveMonthlyIncome}
+                  monthlyIncome={monthlyIncome || 0}
                   dailyLimit={dailyLimit}
                   categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent, ngu: personalSpent }}
+                  prevMonthSummary={prevMonthSummary}
                   savedAmount={savedMoney}
                   streak={streakDays}
                   photos={photoTransactions}
@@ -608,9 +589,15 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   isActive={isActive}
                   viewportWidth={winWidth}
                   viewportHeight={Math.max(360, houseHeight - 44)}
-                  onSelectRoom={(r) => {
+                  onSelectRoom={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                    setSelectedHouseRoom(r);
+                  }}
+                  onSelectTransaction={(txId) => {
+                    const found = transactions.find((t) => t.id === txId);
+                    if (found) {
+                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                      handleOpenItemDetail(found);
+                    }
                   }}
                   onExitToGarden={onNavigateHome}
                   onOpenCamera={onNavigateToCamera}

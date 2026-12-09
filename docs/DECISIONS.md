@@ -2691,3 +2691,13 @@
   - `Làm việc`: `Tất cả`, `Đi lại` (`di_chuyen`), `Học tập` (`hoc_tap`).
   - `Phòng ngủ`: `Tất cả`, `Sức khỏe` (`suc_khoe`), `Gia đình` (`gia_dinh`), `Thú cưng` (`thu_cung`), `Khác` (`khac`).
   - Chạm chip `data-subcat` lọc tức thì KPI, biểu đồ tuần, dải ảnh riêng và danh sách sao kê.
+
+### Quyết định 348: Sửa Chuẩn Số Liệu Tab Nhà, Ngân Sách Động, So Sánh Tháng Trước (MoM), Chạm Mở Giao Dịch/Ảnh & Dọn Code Chết
+- **Xử lý 7/8 hạng mục Audit (giữ nguyên mặt cắt `#sceneHouse` & cửa hông `#sceneRoom` để người dùng tự khám phá):**
+  1. **Loại bỏ thu nhập giả `20.000.000 đ`:** Gỡ hoàn toàn `monthlyIncome || 20000000` khỏi `PixelHouseWebView.tsx` (mặc định `0` khi người dùng chưa thiết lập thu nhập).
+  2. **Đồng bộ 100% KPI `Thu` và Donut `Thu` tại Sảnh:** `StatsView.tsx` truyền trực tiếp `monthlyIncome || 0` (không dùng `Math.max`); `PixelHouseWebView.tsx` tính `M.income = (REAL_INCOME || 0) + M.incomeSum` và đưa lát `"Thu nhập nền"` (`REAL_INCOME`) vào Donut `Thu` khi `REAL_INCOME > 0` để tổng lát Donut luôn khớp 100% với KPI `Tổng thu`.
+  3. **Ngân sách động theo phòng & chip lọc con (`roomWeeklyLimit`):** Thay thế `BUDGET` fix cứng bằng `roomWeeklyLimit(M, roomCat, activeSub)` tính theo hạn mức tuần thực tế của user (`LIMIT * 7`, fallback theo tỷ lệ `M.income / 4`), phân bổ theo tỷ trọng phòng và chia đều theo số mục con khi người dùng chọn chip lọc phụ.
+  4. **Chạm dòng giao dịch hoặc ảnh để mở chi tiết (`SELECT_TRANSACTION`):** Gắn `txId` thật cho từng item/ảnh trong `.da-list` và `.room-photo-strip`; chạm vào phát message `SELECT_TRANSACTION` về `StatsView.tsx` mở ngay `DayDetailBottomSheet`.
+  5. **Chip so sánh tháng trước (`+/- % MoM`):** `StatsView.tsx` tính `prevMonthSummary` (tổng chi, tổng thu và 4 nhóm phòng của tháng trước) truyền xuống `PixelHouseWebView.tsx` để gắn chip `+X%` / `-X% vs T{m}` tại Sảnh và từng phòng khi tháng trước có số liệu.
+  6. **Chỉnh `HOUSE_PORTALS` đúng ngữ cảnh:** Bỏ portal `ngu -> fly` (Phòng ngủ là Cá nhân & Gia đình); giữ `lamviec -> map` (Mở Quán Quen) và `khach -> chat` (Hỏi Heo AI về chi tiêu).
+  7. **Dọn code chết:** Xóa `selectedRoomSummary` dư trong `StatsView.tsx` cùng các CSS/JS legacy không còn sử dụng trong `PixelHouseWebView.tsx` (`TPL`, `SAV`, `kpi`, `read`, `card`, `grid`, `photosCard`, `topList`, `portalHTML`, `lineSVG`, `stackHTML`, `.top`, `.avatar`, `.who`, `.months`, `.rooms`, `.roomtag`, `.dcard`, `.list`, `.goal`, `.grow`, `.bar`).

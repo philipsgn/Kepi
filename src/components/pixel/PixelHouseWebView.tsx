@@ -37,6 +37,13 @@ export interface HouseMonthItem {
   photoUrl?: string;
 }
 
+export interface PrevMonthSummary {
+  month?: number;
+  total: number;
+  income: number;
+  cat: { an: number; di: number; mua: number; ngu: number };
+}
+
 interface PixelHouseWebViewProps {
   currentMonth?: number;
   selectedYear?: number;
@@ -44,6 +51,7 @@ interface PixelHouseWebViewProps {
   monthlyIncome?: number;
   dailyLimit?: number;
   categorySpent?: { an: number; di: number; mua: number; ngu?: number };
+  prevMonthSummary?: PrevMonthSummary;
   savedAmount?: number;
   streak?: number;
   photos?: RealPhotoItem[];
@@ -53,6 +61,7 @@ interface PixelHouseWebViewProps {
   viewportWidth?: number;
   viewportHeight?: number;
   onSelectRoom?: (room: RoomInfo) => void;
+  onSelectTransaction?: (txId: string) => void;
   onExitToGarden?: () => void;
   onOpenMagazine?: () => void;
   onToggleMask?: () => void;
@@ -67,12 +76,13 @@ export const PixelHouseWebView = forwardRef<
 >(({
   currentMonth = new Date().getMonth() + 1,
   selectedYear = new Date().getFullYear(),
-  totalSpent = 74000,
-  monthlyIncome = 20000000,
+  totalSpent = 0,
+  monthlyIncome = 0,
   dailyLimit = 300000,
-  categorySpent = { an: 45000, di: 38000, mua: 0, ngu: 0 },
-  savedAmount = 18100000,
-  streak = 24,
+  categorySpent = { an: 0, di: 0, mua: 0, ngu: 0 },
+  prevMonthSummary,
+  savedAmount = 0,
+  streak = 0,
   photos = [],
   monthItems = [],
   isMasked = false,
@@ -80,6 +90,7 @@ export const PixelHouseWebView = forwardRef<
   viewportWidth,
   viewportHeight,
   onSelectRoom,
+  onSelectTransaction,
   onExitToGarden,
   onOpenMagazine,
   onToggleMask,
@@ -116,6 +127,7 @@ export const PixelHouseWebView = forwardRef<
       monthlyIncome,
       dailyLimit,
       categorySpent,
+      prevMonthSummary: prevMonthSummary || null,
       savedAmount,
       streak,
       photos,
@@ -138,7 +150,7 @@ export const PixelHouseWebView = forwardRef<
     if (isLoaded) {
       syncDataToWebView();
     }
-  }, [currentMonth, selectedYear, totalSpent, monthlyIncome, dailyLimit, categorySpent, savedAmount, streak, photos, monthItems, isMasked, isLoaded]);
+  }, [currentMonth, selectedYear, totalSpent, monthlyIncome, dailyLimit, categorySpent, prevMonthSummary, savedAmount, streak, photos, monthItems, isMasked, isLoaded]);
 
   useEffect(() => {
     if (Platform.OS !== 'web') return;
@@ -152,6 +164,10 @@ export const PixelHouseWebView = forwardRef<
             category: data.room.id === 'bep' ? 'an_uong' : data.room.id === 'khach' ? 'mua_sam' : data.room.id === 'lamviec' ? 'di_chuyen' : 'all',
             subtitle: data.room.subtitle,
           });
+        } else if (data?.type === 'SELECT_TRANSACTION' && data.txId && onSelectTransaction) {
+          onSelectTransaction(String(data.txId));
+        } else if (data?.type === 'PORTAL' && onPortal && data.target) {
+          onPortal(data.target);
         } else if (data?.type === 'OPEN_CAMERA' && onOpenCamera) {
           onOpenCamera();
         } else if (data?.type === 'EXIT_TO_GARDEN' && onExitToGarden) {
@@ -165,7 +181,7 @@ export const PixelHouseWebView = forwardRef<
     };
     window.addEventListener('message', handleWebMsg);
     return () => window.removeEventListener('message', handleWebMsg);
-  }, [onSelectRoom, onOpenCamera, onExitToGarden, onOpenMagazine, onToggleMask]);
+  }, [onSelectRoom, onSelectTransaction, onPortal, onOpenCamera, onExitToGarden, onOpenMagazine, onToggleMask]);
 
   useImperativeHandle(ref, () => ({
     selectRoom: (roomId: string) => {
@@ -240,43 +256,6 @@ export const PixelHouseWebView = forwardRef<
       object-fit: contain;
       display: block;
     }
-    .top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .avatar {
-      width: 44px;
-      height: 44px;
-      flex: none;
-      border: 3px solid var(--ink);
-      border-radius: 50%;
-      background: ${isPink ? '#FCE3E8' : '#F9B8C4'};
-      display: grid;
-      place-items: center;
-      box-shadow: 0 3px 0 var(--ink);
-    }
-    .avatar canvas {
-      width: 36px;
-      height: 36px;
-      image-rendering: pixelated;
-    }
-    .who {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .who b {
-      font: 800 18px/1.1 var(--f-display);
-    }
-    .who span {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 12px;
-    }
     .btn {
       font: 800 13px/1.2 var(--f-body);
       color: var(--ink);
@@ -291,33 +270,13 @@ export const PixelHouseWebView = forwardRef<
       gap: 6px;
       transition: transform .08s, box-shadow .08s;
     }
-    .btn.icon {
-      padding: 6px 9px;
-      font-size: 14px;
-    }
     .btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 var(--ink);
     }
-    .btn.small {
-      padding: 6px 12px;
-      font-size: 13px;
-    }
     .btn.dark {
       background: var(--ink);
       color: var(--screen);
-    }
-    .btn.wide {
-      width: 100%;
-      justify-content: center;
-      margin-top: 16px;
-    }
-    .btn.round {
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      justify-content: center;
-      border-radius: 50%;
     }
     .btn.shoot {
       position: absolute;
@@ -328,17 +287,6 @@ export const PixelHouseWebView = forwardRef<
       background: var(--ink);
       color: var(--screen);
       box-shadow: 0 3px 0 #1A130E;
-    }
-    .btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--screen);
-    }
-
-    .months {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
     }
     .scene {
       position: relative;
@@ -372,34 +320,9 @@ export const PixelHouseWebView = forwardRef<
       cursor: pointer;
       padding: 0;
     }
-    .rooms {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 2px 6px;
-      scrollbar-width: none;
-    }
-    .rooms::-webkit-scrollbar { display: none; }
-    .rooms .btn {
-      flex: none;
-    }
     .scene.room {
       margin-top: 4px;
       background: #F2DFA8;
-    }
-    .roomtag {
-      position: absolute;
-      left: 10px;
-      top: 10px;
-      line-height: 1.2;
-      background: var(--card);
-      border: 3px solid var(--ink);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font: 800 13px var(--f-body);
-      pointer-events: none;
-      box-shadow: 0 2px 0 var(--ink);
-      z-index: 5;
     }
     .bubble {
       position: absolute;
@@ -436,12 +359,6 @@ export const PixelHouseWebView = forwardRef<
       border-bottom: 3px solid var(--ink);
       transform: translateX(-50%) rotate(45deg);
     }
-    .label {
-      font: 800 12px/1.2 var(--f-body);
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
 
     /* ---- DATA ANALYST FLOW THỐNG NHẤT (1 LUỒNG, ICON-FIRST, DONUT + BAR + SAO KÊ & ẢNH — QĐ 346) ---- */
     .panel {
@@ -461,6 +378,26 @@ export const PixelHouseWebView = forwardRef<
       gap: 8px;
       padding: 2px 2px 0;
     }
+    .da-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .da-mom-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font: 700 11.5px/1.15 var(--f-body);
+      font-variant-numeric: tabular-nums;
+      background: var(--card);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
+      color: var(--muted);
+    }
+    .da-mom-badge.ok { color: var(--green); border-color: rgba(94, 154, 87, 0.35); }
+    .da-mom-badge.bad { color: var(--red); border-color: rgba(224, 69, 43, 0.35); }
     .da-room-badge {
       display: inline-flex;
       align-items: center;
@@ -685,7 +622,9 @@ export const PixelHouseWebView = forwardRef<
       object-fit: cover;
       border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.16)'};
       flex: none;
+      cursor: pointer;
     }
+    .room-photo-chip:active { opacity: 0.72; }
     .da-list {
       list-style: none;
       display: flex;
@@ -702,6 +641,8 @@ export const PixelHouseWebView = forwardRef<
       font: 600 13.5px/1.25 var(--f-body);
       color: var(--ink);
     }
+    .da-list li[data-txid] { cursor: pointer; }
+    .da-list li[data-txid]:active { opacity: 0.65; }
     .da-list li:first-child { border-top: 0; }
     .hud-tx-main {
       display: flex;
@@ -759,116 +700,13 @@ export const PixelHouseWebView = forwardRef<
       color: var(--screen);
       border-color: var(--ink);
     }
-    .chart .b { cursor: pointer; transition: opacity .12s; }
-    .chart .b.sel { stroke: var(--ink); stroke-width: 2.5; }
-    .portal {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px 14px;
-      text-align: left;
-      background: #F4B93B;
-      color: #2B2118;
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
-      border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(43, 33, 24, 0.06);
-      font: inherit;
-      cursor: pointer;
-    }
-    .portal:active {
-      transform: translateY(1px);
-    }
-    .portal-tx {
-      flex: 1;
-      min-width: 0;
-    }
-    .portal-tx b {
-      display: block;
-      font: 800 14.5px/1.2 var(--f-display);
-    }
-    .portal-tx small {
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0.85;
-    }
-    .portal i {
-      font: 800 20px/1 var(--f-display);
-      font-style: normal;
-    }
-    .rhead {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 14px 2px 10px;
-    }
-    .rhead h2 {
-      font: 800 22px/1.1 var(--f-display);
-      margin: 0;
-    }
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .kpis.two {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .kpi {
-      background: var(--card);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
-      border-radius: 14px;
-      padding: 9px 11px 10px;
-      box-shadow: 0 2px 8px rgba(43, 33, 24, 0.04);
-      min-width: 0;
-    }
-    .kpi b {
-      display: block;
-      font: 800 18px/1.2 var(--f-display);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-    .kpi.ok b { color: var(--green); }
-    .card {
-      background: var(--card);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 2px 10px rgba(43, 33, 24, 0.05);
-      margin-top: 12px;
-      min-width: 0;
-    }
-    .card .sub {
-      margin: 4px 0 8px;
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .toggle {
-      display: inline-flex;
-      gap: 6px;
-    }
-    .toggle .btn {
-      padding: 4px 12px;
-      font-size: 13px;
-      box-shadow: 0 2px 0 var(--ink);
-    }
-    .chart svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      margin-top: 6px;
-    }
     .chart .b {
+      cursor: pointer;
+      transition: opacity .12s;
       stroke: var(--ink);
       stroke-width: 2;
     }
+    .chart .b.sel { stroke: var(--ink); stroke-width: 2.5; }
     .chart .b.ok { fill: var(--green); }
     .chart .b.bad { fill: var(--red); }
     .chart .lim {
@@ -885,171 +723,11 @@ export const PixelHouseWebView = forwardRef<
       stroke: var(--card);
       stroke-width: 3px;
     }
-    .chart .area {
-      fill: #F9B8C4;
-      opacity: .4;
-    }
-    .chart .ln {
-      fill: none;
-      stroke: var(--ink);
-      stroke-width: 3;
-      stroke-linejoin: round;
-      stroke-linecap: round;
-    }
-    .chart .dot {
-      fill: var(--card);
-      stroke: var(--ink);
-      stroke-width: 2.5;
-    }
-    .chart .dot.end { fill: var(--red); }
-    .stack {
-      display: flex;
-      height: 24px;
-      border: 3px solid var(--ink);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .stack i {
-      display: block;
-      min-width: 2px;
-      border-right: 2px solid var(--ink);
-    }
-    .stack i:last-child { border-right: 0; }
-    .leg {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-    .leg i {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      border: 2px solid var(--ink);
-      margin-right: 6px;
-      vertical-align: -1px;
-    }
-    .read {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      background: var(--ink);
-      color: var(--screen);
-      border-radius: 24px;
-      padding: 12px 16px;
-      margin-top: 16px;
-      box-shadow: 0 4px 0 #6B5A47;
-    }
-    .read canvas {
-      width: 60px;
-      height: 50px;
-      flex: none;
-      image-rendering: pixelated;
-    }
-    .read .label { color: #CDBBA0; }
-    .read p {
-      margin: 2px 0 0;
-      font: 700 15px/1.35 var(--f-body);
-    }
-    .pgrid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .ph {
-      position: relative;
-      aspect-ratio: 1;
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      overflow: hidden;
-      padding: 0;
-      background: var(--card);
-      cursor: pointer;
-    }
-    .ph canvas {
+    .chart svg {
       width: 100%;
-      height: 100%;
+      height: auto;
       display: block;
-      image-rendering: pixelated;
-    }
-    .ph .tag {
-      position: absolute;
-      left: 6px;
-      bottom: 6px;
-      background: rgba(43,33,24,.85);
-      color: var(--screen);
-      font: 800 11px/1.2 var(--f-body);
-      border-radius: 999px;
-      padding: 2px 8px;
-    }
-    .wk { margin-top: 16px; }
-    .dcard {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-top: 10px;
-      padding: 10px;
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      background: var(--screen);
-    }
-    .dcard canvas {
-      width: 72px;
-      height: 72px;
-      flex: none;
-      border: 3px solid var(--ink);
-      border-radius: 14px;
-      image-rendering: pixelated;
-    }
-    .dcard div {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .dcard span { font-size: 13px; color: var(--muted); }
-    .dcard p { margin: 2px 0 0; font-size: 14px; }
-    .list {
-      list-style: none;
-      margin: 8px 0 0;
-      padding: 0;
-    }
-    .list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 0;
-      border-top: 2px dashed var(--line);
-    }
-    .list li:first-child { border-top: 0; }
-    .list b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .list small { color: var(--muted); font-weight: 700; }
-    .goal + .goal { margin-top: 14px; }
-    .grow {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-    .grow span { color: var(--muted); font-variant-numeric: tabular-nums; }
-    .bar {
-      height: 18px;
-      border: 3px solid var(--ink);
-      border-radius: 10px;
-      background: var(--screen);
-      overflow: hidden;
-    }
-    .bar i {
-      display: block;
-      height: 100%;
-      background: var(--green);
-      border-right: 3px solid var(--ink);
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -1084,15 +762,24 @@ const W=176, H=108;
 let SELECTED_YEAR = ${selectedYear || new Date().getFullYear()};
 let LIMIT = ${dailyLimit || 300000};
 let REAL_TOTAL = ${totalSpent || 0};
-let REAL_INCOME = ${monthlyIncome || 20000000};
+let REAL_INCOME = ${monthlyIncome || 0};
 let REAL_SAVED = ${savedAmount || 0};
 let REAL_CATS = ${JSON.stringify(categorySpent)};
+let PREV_MONTH = ${JSON.stringify(prevMonthSummary || null)};
 let STREAK = ${streak || 0};
 let IS_MASKED = ${isMasked ? 'true' : 'false'};
 let REAL_PHOTOS = ${JSON.stringify(photos || [])};
 let REAL_ITEMS = ${JSON.stringify(monthItems || [])};
 let pendingBooth = false;
 const bs = { closed: false, flash: 0, pigIn: false };
+
+function postMsg(obj){
+  try{
+    const p=JSON.stringify(obj);
+    if(window.ReactNativeWebView)window.ReactNativeWebView.postMessage(p);
+    else if(window.parent)window.parent.postMessage(p,'*');
+  }catch(e){}
+}
 
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const C={grass1:'#86B866',grass2:'#74A659',grass3:'#9CCB78',wall:'#F2DFA8',wallShade:'#E2C984',roof:'#C4603A',roofDark:'#9E4528',roofLight:'#DC7A4E',
@@ -1554,20 +1241,26 @@ function drawRoom(c,id,t,v){
   FURN[id](c,t,v);
 }
 
-/* DỮ LIỆU TÀI CHÍNH ĐẦY ĐỦ 9 CHI + 6 THU THEO 6 PHÒNG (QĐ 345) */
+/* DỮ LIỆU TÀI CHÍNH ĐẦY ĐỦ 9 CHI + 6 THU THEO 6 PHÒNG (QĐ 345–348) */
 const CATS={
   an:{n:'Ăn uống',room:'bep',c:'#F4B93B'},
   mua:{n:'Mua sắm',room:'khach',c:'#F08DA4'},
   di:{n:'Đi lại',room:'lamviec',c:'#6DA9D9'},
   ngu:{n:'Cá nhân',room:'ngu',c:'#7FB5A6'}
 };
-const TPL={
-  an:[['Phở bò',45000,'pho'],['Cà phê sữa',29000,'coffee'],['Bánh mì',25000,'banhmi']],
-  di:[['Grab đi làm',38000,'grab'],['Đổ xăng',70000,'fuel']],
-  mua:[['Áo thun',199000,'shirt'],['Tai nghe',450000,'head']],
-  ngu:[['Quà cho mẹ',350000,'gift'],['Thuốc men',120000,'veg']]
-};
-const BUDGET={an:1200000,di:500000,mua:600000,ngu:600000};
+const HR_BY_CAT={an:'bep',mua:'khach',di:'lamviec',ngu:'ngu'};
+const ROOM_WEIGHT={an:0.40,mua:0.25,di:0.15,ngu:0.20};
+function roomWeeklyLimit(M,roomCat,activeSub){
+  const incomeWeek = M.income > 0 ? Math.round(M.income / 4) : 0;
+  const baseWeek = Math.max(LIMIT > 0 ? LIMIT * 7 : 0, incomeWeek, 1000000);
+  let wLim = Math.round(baseWeek * (ROOM_WEIGHT[roomCat] || 0.25));
+  const rId = HR_BY_CAT[roomCat];
+  if(activeSub && activeSub !== 'all' && rId && ROOM_SUBCATS[rId]){
+    const subCount = Math.max(1, ROOM_SUBCATS[rId].length - 1);
+    wLim = Math.round(wLim / subCount);
+  }
+  return Math.max(50000, wLim);
+}
 const fmt=n=>IS_MASKED ? '••••••' : String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');
 const fmtK=n=>IS_MASKED ? '••••••' : (n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':Math.round(n/1000)+'k');
 const money=n=>IS_MASKED ? '••••••' : (fmt(n)+' đ');
@@ -1578,6 +1271,7 @@ function month(m){
   const srcItems = Array.isArray(REAL_ITEMS) ? REAL_ITEMS : [];
   const allMapped = srcItems.map((it, idx) => ({
     id: idx,
+    txId: it.id ? String(it.id) : '',
     d: Math.max(1, Math.min(days, it.day || 1)),
     cat: (it.cat === 'di' || it.cat === 'mua' || it.cat === 'ngu' || it.cat === 'thu') ? it.cat : 'an',
     rawCat: it.rawCategory || '',
@@ -1601,14 +1295,10 @@ function month(m){
     if(typeof REAL_CATS.mua === 'number') cat.mua = Math.max(cat.mua, REAL_CATS.mua);
     if(typeof REAL_CATS.ngu === 'number') cat.ngu = Math.max(cat.ngu, REAL_CATS.ngu);
   }
-  const income = Math.max(REAL_INCOME || 0, sumIncomeItems);
+  const income = (REAL_INCOME || 0) + sumIncomeItems;
   return MC[m]={m,days,items,incomeItems,dayTot,incomeDayTot,cat,weeks:wk.slice(0,Math.ceil(days/7)),incomeWeeks:incWk.slice(0,Math.ceil(days/7)),total,income,incomeSum:sumIncomeItems,over:dayTot.filter(v=>v>LIMIT).length};
 }
 const catWeeks=(M,k)=>{const w=Array(M.weeks.length).fill(0);M.items.forEach(it=>{if(it.cat===k)w[Math.min(w.length-1,((it.d-1)/7)|0)]+=it.amt});return w};
-const biggest=(M,k)=>{
-  const list = k==='thu' ? M.incomeItems : M.items.filter(i=>!k||i.cat===k);
-  return [...list].sort((a,b)=>b.amt-a.amt)[0]||{name:'chưa có',amt:0};
-};
 const dayLabels=n=>Array.from({length:n},(_,i)=>String(i+1));
 const weekLabels=n=>Array.from({length:n},(_,i)=>'T'+(i+1));
 
@@ -1625,33 +1315,6 @@ function barsSVG(vals,limit,labels,every,aria,limLabel,selIdx,forceOk){
   const ly=(pt+bh*(1-limit/max)).toFixed(1);
   return s+\`<line class="lim" x1="\${pl}" x2="\${VW-pr}" y1="\${ly}" y2="\${ly}"/><text class="ax halo" x="\${VW-pr}" y="\${(ly-3)}" text-anchor="end">\${limLabel||'ngưỡng '+fmtK(limit)}</text></svg>\`;
 }
-function lineSVG(vals,labels,aria,fmtv){
-  const VW=320,VH=96,pt=16,pb=16,pl=14,pr=18,n=vals.length;
-  const mn=Math.min(...vals)*.8,mx=Math.max(...vals)*1.02;
-  const X=i=>pl+i*(VW-pl-pr)/Math.max(1,n-1),Y=v=>pt+(VH-pt-pb)*(1-(v-mn)/(mx-mn||1));
-  const pts=vals.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
-  let s=\`<svg viewBox="0 0 \${VW} \${VH}" role="img" aria-label="\${aria}"><polygon class="area" points="\${pl},\${VH-pb} \${pts} \${X(n-1).toFixed(1)},\${VH-pb}"/><polyline class="ln" points="\${pts}"/>\`;
-  vals.forEach((v,i)=>{const last=i===n-1;
-    if(n<=8||last)s+=\`<circle class="dot\${last?' end':''}" cx="\${X(i).toFixed(1)}" cy="\${Y(v).toFixed(1)}" r="\${last?4.5:3}"/>\`;
-    if(labels[i])s+=\`<text class="ax" x="\${X(i).toFixed(1)}" y="\${VH-3}" text-anchor="middle">\${labels[i]}</text>\`});
-  return s+\`<text class="ax halo" x="\${X(n-1).toFixed(1)}" y="\${(Y(vals[n-1])-8).toFixed(1)}" text-anchor="end">\${fmtv(vals[n-1])}</text></svg>\`;
-}
-function stackHTML(M){
-  const tot = M.total > 0 ? M.total : 1;
-  const segs=Object.keys(CATS).map(k=>\`<i style="flex:\${Math.max(M.cat[k]||0,1)};background:\${CATS[k].c}"></i>\`).join('');
-  const leg=Object.keys(CATS).map(k=>\`<button type="button" class="leg-btn" data-jump="\${CATS[k].room}"><i style="background:\${CATS[k].c}"></i><span>\${CATS[k].n} \${M.total>0?Math.round((M.cat[k]||0)/tot*100):0}%</span></button>\`).join('');
-  return \`<div class="stack" role="img" aria-label="Tỉ lệ chi theo 4 phòng chức năng" style="height:10px;margin-top:2px;border-width:1px">\${segs}</div><div class="leg-wrap">\${leg}</div>\`;
-}
-
-const kpi=(l,v,cls='')=>\`<div class="kpi \${cls}"><span class="label">\${l}</span><b>\${v}</b></div>\`;
-const read=t=>\`<section class="read"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><div><span class="label">Heo đọc số</span><p>\${t}</p></div></section>\`;
-const card=(title,sub,inner)=>\`<section class="card chart"><div class="label">\${title}</div>\${sub?\`<p class="sub">\${sub}</p>\`:''}\${inner}</section>\`;
-function grid(items){
-  if(!items.length)return \`<p class="sub">Chưa có khoản chi nào trong tháng này.</p>\`;
-  return \`<div class="pgrid">\`+items.map(it=>\`<button class="ph" type="button" data-i="\${it.id}" aria-label="\${it.name} \${fmtK(it.amt)} đ, ngày \${it.d}"><canvas width="24" height="24" data-k="\${it.kind}"></canvas><span class="tag">\${fmtK(it.amt)} đ</span></button>\`).join('')+\`</div>\`;
-}
-const photosCard=(title,items)=>\`<section class="card"><div class="label">\${title}</div><div id="detail" hidden></div>\${grid(items)}</section>\`;
-const topList=(items)=>items.length?\`<ul class="list">\`+items.map(it=>\`<li><span>\${it.name}<small> · ngày \${it.d}</small></span><b>\${money(it.amt)}</b></li>\`).join('')+\`</ul>\`:\`<p class="sub">Chưa có giao dịch nào.</p>\`;
 
 function insight(id,M){
   if(id==='sanh')return 'Chi: '+fmtK(M.total)+' đ · Thu: '+fmtK(M.income)+' đ';
@@ -1697,7 +1360,6 @@ const ROOM_SUBCATS={
   ngu:[['all','Tất cả'],['suc_khoe','Sức khỏe'],['gia_dinh','Gia đình'],['thu_cung','Thú cưng'],['khac','Khác']]
 };
 const itemsWeeks=(M,list)=>{const w=Array(M.weeks.length).fill(0);list.forEach(it=>{w[Math.min(w.length-1,((it.d-1)/7)|0)]+=it.amt});return w};
-const SAV={goals:[['Quỹ khẩn cấp',12400000,30000000],['Du lịch Đà Lạt',3200000,10000000],['Mua laptop',2500000,20000000]],trend:[6.2,8.1,9.4,11.9,15.6,18.1],tl:['T6','T7','T8','T9','T10','T11']};
 function viewFor(id){
   const M=month(S.month),norm=(a,l)=>a.map(v=>({v:Math.min(1,v/(l*1.15)),over:v>l}));
   const kinds=(cat,n)=>{const pool=M.items.filter(i=>!cat||i.cat===cat).sort((a,b)=>b.amt-a.amt),out=[];
@@ -1705,22 +1367,25 @@ function viewFor(id){
     while(out.length<n)out.push('coin');return out.slice(0,n)};
   switch(id){
     case 'sanh':return{mini:norm(M.dayTot.slice(-12),LIMIT),frames:kinds(null,2)};
-    case 'bep':return{mini:norm(catWeeks(M,'an'),BUDGET.an),frames:kinds('an',2)};
-    case 'khach':return{mini:norm(catWeeks(M,'mua'),BUDGET.mua),frames:kinds('mua',2)};
-    case 'lamviec':return{mini:norm(catWeeks(M,'di'),BUDGET.di),frames:kinds('di',2)};
-    case 'ngu':return{mini:norm(catWeeks(M,'ngu'),BUDGET.ngu),frames:kinds('ngu',2)};
+    case 'bep':return{mini:norm(catWeeks(M,'an'),roomWeeklyLimit(M,'an','all')),frames:kinds('an',2)};
+    case 'khach':return{mini:norm(catWeeks(M,'mua'),roomWeeklyLimit(M,'mua','all')),frames:kinds('mua',2)};
+    case 'lamviec':return{mini:norm(catWeeks(M,'di'),roomWeeklyLimit(M,'di','all')),frames:kinds('di',2)};
+    case 'ngu':return{mini:norm(catWeeks(M,'ngu'),roomWeeklyLimit(M,'ngu','all')),frames:kinds('ngu',2)};
     default:return{mini:[],frames:kinds(null,5)};
   }
 }
 
 const HOUSE_PORTALS={
-  ngu:{go:'fly',t:'Cầm tay cầm chơi game',s:'Heo bay · Heo qua đường, mỗi ván 1 vé'},
   lamviec:{go:'map',t:'Mở Quán Quen',s:'Quán đã ghé, chỉ đường 1 chạm'},
-  khach:{go:'chat',t:'Trò chuyện cùng Heo AI',s:'Hỏi ngân sách, xin phản biện'}
+  khach:{go:'chat',t:'Hỏi Heo AI về chi tiêu',s:'Xem lại món đã mua, hỏi ngân sách'}
 };
-function portalHTML(id){
-  const p=HOUSE_PORTALS[id];if(!p)return '';
-  return \`<button class="portal" type="button" data-portal="\${p.go}"><span class="portal-tx"><b>\${p.t}</b><small>\${p.s}</small></span><i>›</i></button>\`;
+
+function momBadge(curr, prev, prevM, isIncome){
+  if(!PREV_MONTH || !(prev > 0)) return '';
+  const pct = Math.round(((curr - prev) / prev) * 100);
+  const sign = pct > 0 ? '+' : '';
+  const cls = pct === 0 ? '' : (isIncome ? (pct > 0 ? 'ok' : 'bad') : (pct > 0 ? 'bad' : 'ok'));
+  return \`<span class="da-mom-badge \${cls}">\${sign}\${pct}% vs T\${prevM}</span>\`;
 }
 
 function panelHTML(id){
@@ -1728,7 +1393,7 @@ function panelHTML(id){
   const todayDay = Math.max(1, new Date().getDate());
   const elapsed = (M.m === (new Date().getMonth() + 1)) ? todayDay : M.days;
   const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':id==='ngu'?'ngu':null;
-  const roomTotal = isIncome ? M.incomeSum : (roomCat ? (M.cat[roomCat] || 0) : M.total);
+  const roomTotal = isIncome ? M.income : (roomCat ? (M.cat[roomCat] || 0) : M.total);
   const roomItems = (isIncome ? M.incomeItems : M.items.filter(i => !roomCat || i.cat === roomCat)).sort((a,b)=>b.amt-a.amt);
 
   // Chip lọc nhiều danh mục con trên từng phòng chuyên biệt (QĐ 347)
@@ -1751,11 +1416,24 @@ function panelHTML(id){
   const remainingBudget = Math.max(0, (M.income || 0) - M.total);
   const saveRate = (M.income || 0) > 0 ? Math.max(0, Math.round(((M.income - M.total) / M.income) * 100)) : 0;
 
-  // 1. Header phòng + Gạt Chi/Thu (tại Sảnh)
+  // Chip so sánh tháng trước (MoM) tại Sảnh và từng phòng (QĐ 348)
+  const prevMNum = (PREV_MONTH && PREV_MONTH.month) ? PREV_MONTH.month : (M.m <= 1 ? 12 : M.m - 1);
+  let momHTML = '';
+  if (PREV_MONTH) {
+    if (id === 'sanh') {
+      momHTML = isIncome
+        ? momBadge(M.income, PREV_MONTH.income || 0, prevMNum, true)
+        : momBadge(M.total, PREV_MONTH.total || 0, prevMNum, false);
+    } else if (roomCat && activeSub === 'all' && PREV_MONTH.cat) {
+      momHTML = momBadge(filteredTotal, PREV_MONTH.cat[roomCat] || 0, prevMNum, false);
+    }
+  }
+
+  // 1. Header phòng + So sánh MoM + Gạt Chi/Thu (tại Sảnh)
   const flowToggle = id === 'sanh'
     ? \`<div class="da-flow-toggle" role="tablist"><button class="flow-btn" type="button" data-flow="expense" aria-pressed="\${S.flow==='expense'}">\${ICO.up} Chi</button><button class="flow-btn" type="button" data-flow="income" aria-pressed="\${S.flow==='income'}">\${ICO.down} Thu</button></div>\`
     : '';
-  const headHTML = \`<div class="da-head"><div class="da-room-badge">\${ICO[id]||ICO.sanh}<span>\${r.n} · \${r.sub}</span></div>\${flowToggle}</div>\`;
+  const headHTML = \`<div class="da-head"><div class="da-head-left"><div class="da-room-badge">\${ICO[id]||ICO.sanh}<span>\${r.n} · \${r.sub}</span></div>\${momHTML}</div>\${flowToggle}</div>\`;
 
   // 2. KPI Strip (Icon-First, cỡ chữ đồng bộ 16px rõ nét)
   const kpisHTML = id === 'sanh'
@@ -1766,7 +1444,7 @@ function panelHTML(id){
     ? \`<div class="da-kpis"><div class="da-kpi"><div class="da-kpi-lbl">\${ICO.anh} Số ảnh</div><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Tổng chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn</div><b>\${fmtK(remainingBudget)} đ</b></div></div>\`
     : \`<div class="da-kpis"><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Đã chi</div><b>\${fmtK(filteredTotal)} đ</b></div><div class="da-kpi"><div class="da-kpi-lbl">\${ICO.avg} TB/ngày</div><b>\${fmtK(burnPerDay)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.clock} Tỉ trọng</div><b>\${M.total>0?Math.round(filteredTotal/M.total*100):0}%</b></div></div>\`;
 
-  // 3. Cơ cấu chi / thu (Donut Chart) CHỈ hiển thị tại Sảnh (QĐ 347)
+  // 3. Cơ cấu chi / thu (Donut Chart) CHỈ hiển thị tại Sảnh (QĐ 347 & 348 đồng bộ tổng Thu)
   let donutCardHTML = '';
   const esc = v => String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   if (id === 'sanh') {
@@ -1775,7 +1453,11 @@ function panelHTML(id){
     if(!isIncome){
       slices=Object.keys(CATS).map(k=>({k,label:CATS[k].n,val:M.cat[k]||0,color:CATS[k].c,room:CATS[k].room}));
     } else {
-      const sorted=[...M.incomeItems.map((it,idx)=>({k:'i'+idx,label:it.name,val:it.amt}))].sort((a,b)=>b.val-a.val);
+      const incList = M.incomeItems.map((it,idx)=>({k:'i'+idx,label:it.name,val:it.amt}));
+      if((REAL_INCOME || 0) > 0){
+        incList.push({k:'base_inc',label:'Thu nhập nền',val:REAL_INCOME});
+      }
+      const sorted=incList.sort((a,b)=>b.val-a.val);
       const head3=sorted.slice(0,3),restSum=sorted.slice(3).reduce((a,b)=>a+b.val,0);
       slices=head3.map((s,i)=>({k:s.k,label:s.label,val:s.val,color:SLICE_PAL[i]}));
       if(restSum>0)slices.push({k:'rest',label:'Khác',val:restSum,color:SLICE_PAL[3]});
@@ -1795,13 +1477,13 @@ function panelHTML(id){
     donutCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.pie} Cơ cấu \${isIncome?'thu':'chi'}</span><span class="da-leg-val">\${activeSlice&&sliceTot>0?esc(activeSlice.label):''}</span></div><div class="da-donut-row">\${donutSVG(slices,centerTop,centerSub,activeSlice?activeSlice.k:null)}<div class="da-donut-leg">\${legHTML}</div></div></section>\`;
   }
 
-  // 4. Interactive Trend Bar Chart (Nhịp chi / thu theo ngày hoặc 4 tuần của phòng/mục con)
+  // 4. Interactive Trend Bar Chart (Ngân sách động theo user & mục con — QĐ 348)
   const vals = isIncome
     ? (S.grain === 'thang' ? M.incomeDayTot : M.incomeWeeks)
     : (roomCat ? itemsWeeks(M, filteredItems) : (S.grain === 'thang' ? M.dayTot : M.weeks));
   const lim = isIncome
     ? Math.max(100000, Math.round((M.income || 0) / (S.grain === 'thang' ? M.days : Math.max(1, M.weeks.length))))
-    : (roomCat ? BUDGET[roomCat] : (S.grain === 'thang' ? LIMIT : LIMIT * 7));
+    : (roomCat ? roomWeeklyLimit(M, roomCat, activeSub) : (S.grain === 'thang' ? LIMIT : LIMIT * 7));
   const lbls = roomCat ? weekLabels(vals.length) : (S.grain === 'thang' ? dayLabels(M.days) : weekLabels(vals.length));
   const every = (!roomCat && S.grain === 'thang') ? 5 : 1;
   const selVal = (S.selBar !== null && S.selBar >= 0 && S.selBar < vals.length) ? vals[S.selBar] : null;
@@ -1818,10 +1500,11 @@ function panelHTML(id){
     : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span></div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, isIncome ? ('tb ' + fmtK(lim)) : fmtK(lim), S.selBar, isIncome)}</div>\`;
   const barCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.bar} Nhịp \${isIncome?'thu':'chi'}</span>\${grainToggle}</div>\${barInner}</section>\`;
 
-  // 5. Detailed Item Breakdown & Room-Isolated Photos
+  // 5. Detailed Item Breakdown & Interactive Tap-to-View Photos/Rows (QĐ 348)
   let previewRows = [];
   if (id === 'anh' && Array.isArray(REAL_PHOTOS) && REAL_PHOTOS.length > 0) {
     previewRows = REAL_PHOTOS.slice(0, 10).map(p => ({
+      txId: p.id ? String(p.id) : '',
       name: p.name || 'Ảnh chi tiêu',
       sub: p.date ? new Date(p.date).getDate() + '/' + M.m : ('T' + M.m),
       amt: Number(p.amount) || 0,
@@ -1830,6 +1513,7 @@ function panelHTML(id){
     }));
   } else {
     previewRows = filteredItems.slice(0, 10).map(it => ({
+      txId: it.txId || '',
       name: it.name,
       sub: it.d + '/' + M.m,
       amt: it.amt,
@@ -1839,7 +1523,7 @@ function panelHTML(id){
   }
   const roomPhotosOnly = previewRows.filter(rw => Boolean(rw.photoUrl));
   const photoStripHTML = roomPhotosOnly.length > 0
-    ? \`<div class="room-photo-strip">\` + roomPhotosOnly.map(rw => \`<img class="room-photo-chip" src="\${esc(rw.photoUrl)}" alt="\${esc(rw.name)}" />\`).join('') + \`</div>\`
+    ? \`<div class="room-photo-strip">\` + roomPhotosOnly.map(rw => \`<img class="room-photo-chip" \${rw.txId ? 'data-txid="' + esc(rw.txId) + '"' : ''} src="\${esc(rw.photoUrl)}" alt="\${esc(rw.name)}" />\`).join('') + \`</div>\`
     : '';
   const maxAmt = Math.max(1, ...previewRows.map(rw => rw.amt));
   const fillCol = isIncome ? 'var(--green)' : (roomCat && CATS[roomCat] ? CATS[roomCat].c : 'var(--gold)');
@@ -1849,7 +1533,8 @@ function panelHTML(id){
           ? \`<img class="tx-thumb" src="\${esc(row.photoUrl)}" alt="\${esc(row.name)}" />\`
           : \`<canvas class="tx-thumb" width="24" height="24" data-k="\${esc(row.kind)}" aria-hidden="true"></canvas>\`;
         const wPct = Math.max(6, Math.round(row.amt / maxAmt * 100));
-        return \`<li><div class="hud-tx-main">\${thumbHTML}<div class="hud-tx-info"><span class="hud-tx-name">\${esc(row.name)} <small>· \${esc(row.sub)}</small></span><div class="da-bar-mini"><i style="width:\${wPct}%;background:\${fillCol}"></i></div></div></div><b>\${money(row.amt)}</b></li>\`;
+        const txAttr = row.txId ? \` data-txid="\${esc(row.txId)}"\` : '';
+        return \`<li\${txAttr}><div class="hud-tx-main">\${thumbHTML}<div class="hud-tx-info"><span class="hud-tx-name">\${esc(row.name)} <small>· \${esc(row.sub)}</small></span><div class="da-bar-mini"><i style="width:\${wPct}%;background:\${fillCol}"></i></div></div></div><b>\${money(row.amt)}</b></li>\`;
       }).join('') + \`</ul>\`
     : \`<span style="font:600 13.5px var(--f-body);color:var(--muted)">Chưa có \${isIncome ? 'khoản thu' : 'giao dịch'} nào trong mục này.</span>\`;
   const detailCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.list} Chi tiết (\${previewRows.length})</span><span class="da-leg-val">\${roomPhotosOnly.length ? (roomPhotosOnly.length + ' ảnh') : ''}</span></div>\${photoStripHTML}\${rowsHTML}</section>\`;
@@ -1976,10 +1661,7 @@ function paintPanel(){
   p.querySelectorAll('canvas[data-pig]').forEach(cv=>{const x=cv.getContext('2d');drawPigSprite(x,{pose:'stand',frame:0,mood:'ok'})});
 }
 function refresh(){
-  const M=month(S.month);S.v=viewFor(S.sel);paintPanel();
-  document.querySelectorAll('#months .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.month)));
-  const rtEl=document.getElementById('roomTag');if(rtEl)rtEl.textContent=HR[S.sel].n+' · '+HR[S.sel].sub;
-  const hsubEl=document.getElementById('hsub');if(hsubEl)hsubEl.textContent=\`Tháng \${M.m} · chi \${fmtK(M.total)} đ · \${M.items.length} biên lai\`;
+  S.v=viewFor(S.sel);paintPanel();
 }
 function setStage(st){
   S.stage = st;
@@ -1995,17 +1677,10 @@ function selectRoom(id){
   if(!HR[id])return;
   S.sel=id;S.selBar=null;S.selSlice=null;S.subCat='all';refresh();
   setStage('room');
-  try {
-    const payload = JSON.stringify({
-      type: 'ROOM_SELECTED',
-      room: { id, name: HR[id].n, subtitle: HR[id].sub }
-    });
-    if (window.ReactNativeWebView) {
-      window.ReactNativeWebView.postMessage(payload);
-    } else if (window.parent) {
-      window.parent.postMessage(payload, '*');
-    }
-  } catch(e) {}
+  postMsg({
+    type: 'ROOM_SELECTED',
+    room: { id, name: HR[id].n, subtitle: HR[id].sub }
+  });
   routeTo(id);
 }
 window.selectRoom = selectRoom;
@@ -2083,15 +1758,14 @@ roomC.addEventListener('pointerdown',e=>{
   walkRoomTo(Math.min(158,Math.max(18,x)),Math.min(86,Math.max(48,y)),2);
 });
 
-const monthsEl=document.getElementById('months');
-if(monthsEl){
-  [9,10,11].forEach(m=>{const b=document.createElement('button');b.type='button';b.className='btn';b.dataset.m=m;b.textContent='Tháng '+m;
-    b.addEventListener('click',()=>{S.month=m;refresh();if(rp.present)say2(insight(S.sel,month(m)),3200)});monthsEl.appendChild(b)});
-}
-
 const panelEl=document.getElementById('panel');
 if(panelEl){
   panelEl.addEventListener('click',e=>{
+  const txEl=e.target.closest('[data-txid]');
+  if(txEl && txEl.dataset.txid){
+    postMsg({ type: 'SELECT_TRANSACTION', txId: txEl.dataset.txid });
+    return;
+  }
   const subBtn=e.target.closest('[data-subcat]');
   if(subBtn){S.subCat=subBtn.dataset.subcat;S.selBar=null;paintPanel();return}
   const sliceBtn=e.target.closest('[data-slice]');
@@ -2109,13 +1783,7 @@ if(panelEl){
   }
   const pt=e.target.closest('[data-portal]');
   if(pt){
-    try{
-      if(window.ReactNativeWebView){
-        window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'PORTAL', target: pt.dataset.portal }));
-      } else if(window.parent){
-        window.parent.postMessage(JSON.stringify({ type: 'PORTAL', target: pt.dataset.portal }), '*');
-      }
-    }catch(err){}
+    postMsg({ type: 'PORTAL', target: pt.dataset.portal });
     return;
   }
   const g=e.target.closest('[data-grain]');
@@ -2124,51 +1792,6 @@ if(panelEl){
     goBooth();
     return;
   }
-  if(e.target.closest('[data-close]')){document.getElementById('detail').hidden=true;return}
-  const ph=e.target.closest('.ph');
-  if(ph){
-    const it=month(S.month).items[+ph.dataset.i],d=document.getElementById('detail');
-    const line=it.amt<60000?'Nhẹ nhàng. Heo gật đầu một cái.':it.amt<150000?'Cũng vừa phải. Heo ghi vào sổ rồi.':'Khoản này hơi to. Heo liếc hạn mức một chút.';
-    d.innerHTML=\`<div class="dcard"><canvas width="24" height="24" data-k="\${it.kind}" aria-hidden="true"></canvas><div><b>\${it.name}</b><span>−\${money(it.amt)} · ngày \${it.d} tháng \${S.month}</span><p>\${line}</p></div><button class="btn round" type="button" data-close aria-label="Đóng chi tiết">×</button></div>\`;
-    d.hidden=false;photo(d.querySelector('canvas').getContext('2d'),it.kind,0,0);
-    d.scrollIntoView({block:'nearest',behavior:'smooth'});
-    if(rp.present){rp.mode='happy';rp.t=0;rp.dur=1}
-  }
-  });
-}
-
-const tourBtn = document.getElementById('tourBtn');
-if (tourBtn) {
-  tourBtn.addEventListener('click',()=>{
-    tourOn=!tourOn;tourBtn.setAttribute('aria-pressed',String(tourOn));tourBtn.textContent=tourOn?'Dừng tham quan':'Tham quan';
-    if(tourOn)tourWait=rp.present?1:0;
-  });
-}
-window.toggleTour = () => { if (tourBtn) tourBtn.click(); };
-
-const magBtn = document.getElementById('magBtn');
-if (magBtn) {
-  magBtn.addEventListener('click', () => {
-    try {
-      if (window.ReactNativeWebView) {
-        window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'OPEN_MAGAZINE' }));
-      } else if (window.parent) {
-        window.parent.postMessage(JSON.stringify({ type: 'OPEN_MAGAZINE' }), '*');
-      }
-    } catch(e) {}
-  });
-}
-
-const maskBtn = document.getElementById('maskBtn');
-if (maskBtn) {
-  maskBtn.addEventListener('click', () => {
-    try {
-      if (window.ReactNativeWebView) {
-        window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'TOGGLE_MASK' }));
-      } else if (window.parent) {
-        window.parent.postMessage(JSON.stringify({ type: 'TOGGLE_MASK' }), '*');
-      }
-    } catch(e) {}
   });
 }
 
@@ -2179,21 +1802,10 @@ window.syncData = function(data) {
   if (typeof data.monthlyIncome === 'number') REAL_INCOME = data.monthlyIncome;
   if (typeof data.savedAmount === 'number') REAL_SAVED = data.savedAmount;
   if (data.categorySpent) REAL_CATS = data.categorySpent;
-  if (typeof data.streak === 'number') {
-    STREAK = data.streak;
-    const subEl = document.getElementById('topSub');
-    if (subEl) subEl.textContent = 'Tháng ' + S.month + ' · Chuỗi ' + STREAK + ' ngày';
-  }
-  if (typeof data.isMasked === 'boolean') {
-    IS_MASKED = data.isMasked;
-    if (maskBtn) {
-      maskBtn.textContent = IS_MASKED ? '🙈' : '👁️';
-      maskBtn.setAttribute('aria-label', IS_MASKED ? 'Hiện số tiền' : 'Ẩn số tiền');
-    }
-  }
-  if (typeof data.selectedYear === 'number') {
-    SELECTED_YEAR = data.selectedYear;
-  }
+  if ('prevMonthSummary' in data) PREV_MONTH = data.prevMonthSummary || null;
+  if (typeof data.streak === 'number') STREAK = data.streak;
+  if (typeof data.isMasked === 'boolean') IS_MASKED = data.isMasked;
+  if (typeof data.selectedYear === 'number') SELECTED_YEAR = data.selectedYear;
   if (typeof data.currentMonth === 'number') {
     S.month = data.currentMonth;
     delete MC[data.currentMonth];
@@ -2208,8 +1820,6 @@ window.syncData = function(data) {
   refresh();
 };
 
-const hfaceEl = document.getElementById('hface');
-if (hfaceEl) drawFace(hfaceEl.getContext('2d'));
 refresh();
 hLast=performance.now();
 requestAnimationFrame(hFrame);
@@ -2312,6 +1922,8 @@ requestAnimationFrame(hFrame);
                     category: data.room.id === 'bep' ? 'an_uong' : data.room.id === 'khach' ? 'mua_sam' : data.room.id === 'lamviec' ? 'di_chuyen' : 'all',
                     subtitle: data.room.subtitle,
                   });
+                } else if (data.type === 'SELECT_TRANSACTION' && onSelectTransaction && data.txId) {
+                  onSelectTransaction(String(data.txId));
                 } else if (data.type === 'EXIT_TO_GARDEN' && onExitToGarden) {
                   onExitToGarden();
                 } else if (data.type === 'OPEN_MAGAZINE' && onOpenMagazine) {
