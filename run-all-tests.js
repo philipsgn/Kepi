@@ -14113,4 +14113,36 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 275 Passed: Tab Nhà Income/Budget Sync, MoM Badge, Tap-to-View Tx & Dead Code Cleanup QĐ 348 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 275 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (275/275)!');
+// ---------------------------------------------------------------------------
+// Test 276: QĐ 349 — Tab Nhà Soft Pastel Minimalist (Segmented Pill-Arc Donut, Capsule Bar + Floating Tooltip & Pastel CTA Card)
+// ---------------------------------------------------------------------------
+{
+  const dec276 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house276 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec276.includes('Quyết định 349'), 'docs/DECISIONS.md must record Quyết định 349');
+  assert.ok(
+    house276.includes('stroke-linecap="round"') &&
+      house276.includes('class="track"') &&
+      house276.includes('class="tip-pill"') &&
+      house276.includes('class="tip-guide"') &&
+      house276.includes('class="da-pastel-card') &&
+      house276.includes('class="da-pill-cta"') &&
+      house276.includes('stroke: none;') &&
+      !house276.includes('stroke-width: 2.5;'),
+    'PixelHouseWebView must render Soft Pastel Minimalist segmented donut, capsule bars with track + tooltip pill, and pastel CTA card'
+  );
+
+  const scriptMatch276 = house276.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch276 && scriptMatch276[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript276 = scriptMatch276[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript276);
+
+  console.log('✅ Test 276 Passed: Soft Pastel Minimalist Segmented Donut, Capsule Bar Tooltip & Pastel CTA Card QĐ 349 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 276 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (276/276)!');

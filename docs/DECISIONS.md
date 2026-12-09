@@ -2701,3 +2701,12 @@
   5. **Chip so sánh tháng trước (`+/- % MoM`):** `StatsView.tsx` tính `prevMonthSummary` (tổng chi, tổng thu và 4 nhóm phòng của tháng trước) truyền xuống `PixelHouseWebView.tsx` để gắn chip `+X%` / `-X% vs T{m}` tại Sảnh và từng phòng khi tháng trước có số liệu.
   6. **Chỉnh `HOUSE_PORTALS` đúng ngữ cảnh:** Bỏ portal `ngu -> fly` (Phòng ngủ là Cá nhân & Gia đình); giữ `lamviec -> map` (Mở Quán Quen) và `khach -> chat` (Hỏi Heo AI về chi tiêu).
   7. **Dọn code chết:** Xóa `selectedRoomSummary` dư trong `StatsView.tsx` cùng các CSS/JS legacy không còn sử dụng trong `PixelHouseWebView.tsx` (`TPL`, `SAV`, `kpi`, `read`, `card`, `grid`, `photosCard`, `topList`, `portalHTML`, `lineSVG`, `stackHTML`, `.top`, `.avatar`, `.who`, `.months`, `.rooms`, `.roomtag`, `.dcard`, `.list`, `.goal`, `.grow`, `.bar`).
+
+### Quyết định 349: Tab Nhà — Soft Pastel Minimalist (Đợt 1: Segmented Pill-Arc Donut, Capsule Bar Tooltip Nổi & Thẻ Pastel Heo AI)
+- **Nguồn cảm hứng & Triết lý:** Kết hợp **Soft Pastel Minimalist** (thẻ trắng/pastel dịu, viền siêu mảnh `1px` mờ, nút chính pill đen `#2B2118`, biểu đồ cung tách đoạn bo tròn) với **Capsule Bar + Floating Tooltip Pill** từ bộ ảnh mẫu, giữ nguyên Banner Pixel Art 2.5D làm điểm nhấn Design Art.
+- **Lộ trình 2 đợt:** Đợt 1 chốt tại Tab Nhà (`PixelHouseWebView.tsx`), Đợt 2 đồng bộ sang Tab Hồ sơ & `QuickAuditDocumentView`.
+- **Chi tiết nâng cấp Đợt 1:**
+  - **Bề mặt & màu pastel:** Viền `.da-card` và `.da-kpi` dịu nhẹ (`0.08–0.10` alpha), bảng màu pastel `['#F5CE5B', '#F4A9BC', '#8EC0E4', '#8FC4AE']`.
+  - **Segmented Pill-Arc Donut (`donutSVG`):** Lát Donut bo tròn 2 đầu (`stroke-linecap="round"`) kèm khe hở tách đoạn `gap = 7` giữa các phân khúc, số trung tâm to rõ.
+  - **Capsule Bar Chart + Floating Tooltip Pill (`barsSVG`):** Thêm rãnh nền mờ `.track` cho từng cột bo tròn viên thuốc; khi chạm cột hiển thị đường dẫn dọc `.tip-guide` và bong bóng số đen `.tip-pill` nổi ngay trên đỉnh cột.
+  - **Thẻ Pastel Highlight (`da-pastel-card` + `.da-pill-cta`):** Khối gợi ý/hành động cuối phòng dùng nền pastel (hồng phấn cho Heo AI, kem ấm cho Quán Quen) kèm nút pill đen `#2B2118` gọn gàng.
