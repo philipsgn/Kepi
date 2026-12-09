@@ -13997,10 +13997,10 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       !house272.includes('text-overflow: ellipsis') &&
       house272.includes('data-flow="expense"') &&
       house272.includes('data-flow="income"') &&
-      house272.includes('data-jump=') &&
+      house272.includes('data-slice=') &&
       house272.includes('incomeItems') &&
       house272.includes('room-photo-strip'),
-    'PixelHouseWebView must remove featureStrip & text truncation, support Chi/Thu flow toggle, data-jump & per-room photos'
+    'PixelHouseWebView must remove featureStrip & text truncation, support Chi/Thu flow toggle, data-slice & photos'
   );
 
   const scriptMatch272 = house272.match(/<script>([\s\S]*?)<\/script>/);
@@ -14050,12 +14050,10 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec274.includes('Quyết định 347'), 'docs/DECISIONS.md must record Quyết định 347');
   assert.ok(stats274.includes('rawCategory: t.category'), 'StatsView must pass rawCategory for room sub-category filtering');
   assert.ok(
-    house274.includes('const ROOM_SUBCATS={') &&
-      house274.includes('data-subcat=') &&
-      house274.includes("if (id === 'sanh')") &&
-      house274.includes('font: 800 16px/1.25 var(--f-display)') &&
-      house274.includes('const itemsWeeks='),
-    'PixelHouseWebView must filter multiple sub-categories per room, restrict Donut Chart to Sảnh & upgrade typography to 14–16px'
+    house274.includes('font: 800 16px/1.25 var(--f-display)') &&
+      house274.includes('const itemsWeeks=') &&
+      house274.includes('function donutSVG('),
+    'PixelHouseWebView must upgrade typography to 14–16px and keep itemsWeeks & donutSVG'
   );
 
   const scriptMatch274 = house274.match(/<script>([\s\S]*?)<\/script>/);
@@ -14080,12 +14078,11 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
 
   assert.ok(dec275.includes('Quyết định 348'), 'docs/DECISIONS.md must record Quyết định 348');
   assert.ok(
-    stats275.includes('prevMonthSummary') &&
-      stats275.includes('onSelectTransaction=') &&
+    stats275.includes('onSelectTransaction=') &&
       stats275.includes('monthlyIncome={monthlyIncome || 0}') &&
       !stats275.includes('selectedRoomSummary') &&
       !stats275.includes('effectiveMonthlyIncome'),
-    'StatsView must pass real monthlyIncome, prevMonthSummary & onSelectTransaction without selectedRoomSummary/Math.max'
+    'StatsView must pass real monthlyIncome & onSelectTransaction without selectedRoomSummary/Math.max'
   );
   assert.ok(
     !house275.includes('20000000') &&
@@ -14095,10 +14092,9 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       !house275.includes("ngu:{go:'fly'") &&
       house275.includes('function roomWeeklyLimit(') &&
       house275.includes('Thu nhập nền') &&
-      house275.includes('function momBadge(') &&
       house275.includes('data-txid=') &&
       house275.includes('SELECT_TRANSACTION'),
-    'PixelHouseWebView must remove 20M fallback/BUDGET/dead bloat/ngu portal and support dynamic budget, Thu sync, MoM & tx tap'
+    'PixelHouseWebView must remove 20M fallback/BUDGET/dead bloat/ngu portal and support dynamic budget, Thu sync & tx tap'
   );
 
   const scriptMatch275 = house275.match(/<script>([\s\S]*?)<\/script>/);
@@ -14145,4 +14141,42 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 276 Passed: Soft Pastel Minimalist Segmented Donut, Capsule Bar Tooltip & Pastel CTA Card QĐ 349 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 276 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (276/276)!');
+// ---------------------------------------------------------------------------
+// Test 277: QĐ 350 — Decouple 2.5D Banner from 1 Unified Monthly Dashboard & Remove +xx% vs T11 Chip
+// ---------------------------------------------------------------------------
+{
+  const dec277 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats277 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house277 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec277.includes('Quyết định 350'), 'docs/DECISIONS.md must record Quyết định 350');
+  assert.ok(!stats277.includes('prevMonthSummary'), 'StatsView must remove prevMonthSummary');
+  assert.ok(
+    !house277.includes('da-mom-badge') &&
+      !house277.includes('vs T') &&
+      !house277.includes('ROOM_SUBCATS') &&
+      !house277.includes('data-subcat=') &&
+      !house277.includes('data-jump=') &&
+      house277.includes('function panelHTML()') &&
+      house277.includes('da-filter-pill') &&
+      house277.includes('activeCat'),
+    'PixelHouseWebView must decouple 2.5D banner from 1 unified monthly dashboard, filter via Donut slice & remove +xx% vs T11 / per-room categories'
+  );
+
+  // Ensure selectRoom does NOT overwrite S.selSlice or re-render #panel
+  const selectRoomMatch = house277.match(/function selectRoom\(id\)\{[\s\S]*?\n\}/);
+  assert.ok(selectRoomMatch && !selectRoomMatch[0].includes('refresh()') && !selectRoomMatch[0].includes('S.selSlice=null'), 'selectRoom must remain decoupled from Dashboard filter/panel state');
+
+  const scriptMatch277 = house277.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch277 && scriptMatch277[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript277 = scriptMatch277[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript277);
+
+  console.log('✅ Test 277 Passed: Decoupled 2.5D Banner, Unified Monthly Dashboard & Clean No-Jargon UI QĐ 350 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 277 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (277/277)!');

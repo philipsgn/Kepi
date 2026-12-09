@@ -2710,3 +2710,13 @@
   - **Segmented Pill-Arc Donut (`donutSVG`):** Lát Donut bo tròn 2 đầu (`stroke-linecap="round"`) kèm khe hở tách đoạn `gap = 7` giữa các phân khúc, số trung tâm to rõ.
   - **Capsule Bar Chart + Floating Tooltip Pill (`barsSVG`):** Thêm rãnh nền mờ `.track` cho từng cột bo tròn viên thuốc; khi chạm cột hiển thị đường dẫn dọc `.tip-guide` và bong bóng số đen `.tip-pill` nổi ngay trên đỉnh cột.
   - **Thẻ Pastel Highlight (`da-pastel-card` + `.da-pill-cta`):** Khối gợi ý/hành động cuối phòng dùng nền pastel (hồng phấn cho Heo AI, kem ấm cho Quán Quen) kèm nút pill đen `#2B2118` gọn gàng.
+
+### Quyết định 350: Tab Nhà — Tách Độc Lập Banner Ngôi Nhà 2.5D Với 1 Dashboard Tháng Duy Nhất & Bỏ Chip `+xx% vs T11`
+- **Tách độc lập 100% Banner & Dashboard (`PixelHouseWebView.tsx` + `StatsView.tsx`):**
+  - Banner Ngôi nhà 2.5D (`#sceneHouse` ↔ `#sceneRoom`) là sân chơi tương tác thuần túy của chú Heo (chạm phòng đi vào chơi, Photobooth, ra cửa hông), **không thay đổi số liệu bảng phân tích bên dưới**.
+  - Bỏ hoàn toàn việc chia danh mục theo từng phòng (`ROOM_SUBCATS`, `subcat-strip`, `da-jump-btn`) và bỏ chip `+xx% vs T11` (`momBadge`, `PREV_MONTH`, `prevMonthSummary`) gây rối mắt.
+- **1 Dashboard Tháng duy nhất chuẩn Soft Pastel Minimalist:**
+  - Header `.da-head`: `Tháng {m}` (kèm chip `"Đang lọc: <Danh mục> ×"` nếu đang chọn 1 lát Donut) + gạt `[↑ Chi | ↓ Thu]`.
+  - 3 KPI: `Thu` / `Chi` / `Còn` (chế độ Chi) hoặc `Tổng thu` / `Tổng chi` / `Còn giữ %` (chế độ Thu).
+  - **Segmented Pill-Arc Donut (`donutSVG`):** Luôn hiển thị; chạm trực tiếp lát cắt hoặc chú giải (`data-slice`) để lọc **Biểu đồ cột** và **Danh sách chi tiết + Dải ảnh** ngay bên dưới (chạm lại để bỏ lọc).
+  - **Capsule Bar Chart (`barsSVG`) + Chi tiết & Ảnh (`data-txid`):** Giữ gạt `Ngày` | `Tuần`, tooltip pill nổi trên cột, chạm giao dịch/ảnh mở `DayDetailBottomSheet`, và 1 thẻ Pastel `Hỏi Heo AI` bên dưới.

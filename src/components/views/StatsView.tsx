@@ -155,36 +155,6 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
       .reduce((sum, t) => sum + Math.abs(t.amount), 0);
   }, [monthTransactions]);
 
-  const prevMonthSummary = useMemo(() => {
-    const prevYear = selectedMonth <= 1 ? selectedYear - 1 : selectedYear;
-    const prevMonth = selectedMonth <= 1 ? 12 : selectedMonth - 1;
-    const mapped = new Set(['an_uong', 'cafe', 'mua_sam', 'nha_cua', 'giai_tri', 'di_chuyen', 'hoc_tap', 'ky_niem', 'Cứu ví']);
-    let total = 0;
-    let incomeFromTxs = 0;
-    const cat = { an: 0, di: 0, mua: 0, ngu: 0 };
-    for (const t of transactions) {
-      if (t.status === 'PENDING' || t.status === 'CANCELLED' || (t as any).is_skipped || t.category === 'Cứu ví' || t.category === 'ky_niem') continue;
-      const d = new Date(t.occurred_at || t.created_at);
-      if (isNaN(d.getTime()) || d.getFullYear() !== prevYear || d.getMonth() + 1 !== prevMonth) continue;
-      const amt = Math.abs(t.amount || 0);
-      if (t.type === 'INCOME') {
-        incomeFromTxs += amt;
-      } else if (t.type === 'EXPENSE') {
-        total += amt;
-        if (t.category === 'an_uong' || t.category === 'cafe') cat.an += amt;
-        else if (t.category === 'mua_sam' || t.category === 'nha_cua' || t.category === 'giai_tri') cat.mua += amt;
-        else if (t.category === 'di_chuyen' || t.category === 'hoc_tap') cat.di += amt;
-        else if (!mapped.has(t.category)) cat.ngu += amt;
-      }
-    }
-    return {
-      month: prevMonth,
-      total,
-      income: (monthlyIncome || 0) + incomeFromTxs,
-      cat,
-    };
-  }, [transactions, selectedYear, selectedMonth, monthlyIncome]);
-
   const photoTransactions = useMemo(() => {
     return monthTransactions
       .filter((t) => Boolean(t.photo_url || t.thumbnail_url))
@@ -580,7 +550,6 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
                   monthlyIncome={monthlyIncome || 0}
                   dailyLimit={dailyLimit}
                   categorySpent={{ an: foodSpent, di: transportSpent, mua: shopSpent, ngu: personalSpent }}
-                  prevMonthSummary={prevMonthSummary}
                   savedAmount={savedMoney}
                   streak={streakDays}
                   photos={photoTransactions}

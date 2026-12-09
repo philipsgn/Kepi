@@ -37,13 +37,6 @@ export interface HouseMonthItem {
   photoUrl?: string;
 }
 
-export interface PrevMonthSummary {
-  month?: number;
-  total: number;
-  income: number;
-  cat: { an: number; di: number; mua: number; ngu: number };
-}
-
 interface PixelHouseWebViewProps {
   currentMonth?: number;
   selectedYear?: number;
@@ -51,7 +44,6 @@ interface PixelHouseWebViewProps {
   monthlyIncome?: number;
   dailyLimit?: number;
   categorySpent?: { an: number; di: number; mua: number; ngu?: number };
-  prevMonthSummary?: PrevMonthSummary;
   savedAmount?: number;
   streak?: number;
   photos?: RealPhotoItem[];
@@ -80,7 +72,6 @@ export const PixelHouseWebView = forwardRef<
   monthlyIncome = 0,
   dailyLimit = 300000,
   categorySpent = { an: 0, di: 0, mua: 0, ngu: 0 },
-  prevMonthSummary,
   savedAmount = 0,
   streak = 0,
   photos = [],
@@ -127,7 +118,6 @@ export const PixelHouseWebView = forwardRef<
       monthlyIncome,
       dailyLimit,
       categorySpent,
-      prevMonthSummary: prevMonthSummary || null,
       savedAmount,
       streak,
       photos,
@@ -150,7 +140,7 @@ export const PixelHouseWebView = forwardRef<
     if (isLoaded) {
       syncDataToWebView();
     }
-  }, [currentMonth, selectedYear, totalSpent, monthlyIncome, dailyLimit, categorySpent, prevMonthSummary, savedAmount, streak, photos, monthItems, isMasked, isLoaded]);
+  }, [currentMonth, selectedYear, totalSpent, monthlyIncome, dailyLimit, categorySpent, savedAmount, streak, photos, monthItems, isMasked, isLoaded]);
 
   useEffect(() => {
     if (Platform.OS !== 'web') return;
@@ -378,26 +368,15 @@ export const PixelHouseWebView = forwardRef<
       gap: 8px;
       padding: 2px 2px 0;
     }
-    .da-head-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-    .da-mom-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font: 700 11.5px/1.15 var(--f-body);
-      font-variant-numeric: tabular-nums;
+    .da-filter-pill {
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.14)'};
       background: var(--card);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
-      color: var(--muted);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font: 700 12px/1.15 var(--f-body);
+      cursor: pointer;
     }
-    .da-mom-badge.ok { color: var(--green); border-color: rgba(94, 154, 87, 0.35); }
-    .da-mom-badge.bad { color: var(--red); border-color: rgba(224, 69, 43, 0.35); }
     .da-room-badge {
       display: inline-flex;
       align-items: center;
@@ -433,25 +412,7 @@ export const PixelHouseWebView = forwardRef<
       background: var(--ink);
       color: var(--screen);
     }
-    .subcat-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .subcat-chip {
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font: 700 12.5px/1.15 var(--f-body);
-      cursor: pointer;
-    }
-    .subcat-chip[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--screen);
-      border-color: var(--ink);
-    }
+    .da-flow-toggle[hidden] { display: none; }
     .da-kpis {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -580,19 +541,6 @@ export const PixelHouseWebView = forwardRef<
       white-space: nowrap;
       color: var(--muted);
       font-size: 12px;
-    }
-    .da-jump-btn {
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
-      background: var(--screen);
-      color: var(--ink);
-      border-radius: 8px;
-      width: 26px;
-      height: 26px;
-      display: grid;
-      place-items: center;
-      font: 800 14px/1 var(--f-body);
-      cursor: pointer;
-      flex: none;
     }
     .hud-chart-bar-read {
       display: flex;
@@ -807,7 +755,6 @@ let REAL_TOTAL = ${totalSpent || 0};
 let REAL_INCOME = ${monthlyIncome || 0};
 let REAL_SAVED = ${savedAmount || 0};
 let REAL_CATS = ${JSON.stringify(categorySpent)};
-let PREV_MONTH = ${JSON.stringify(prevMonthSummary || null)};
 let STREAK = ${streak || 0};
 let IS_MASKED = ${isMasked ? 'true' : 'false'};
 let REAL_PHOTOS = ${JSON.stringify(photos || [])};
@@ -1290,18 +1237,11 @@ const CATS={
   di:{n:'Đi lại',room:'lamviec',c:'#8EC0E4'},
   ngu:{n:'Cá nhân',room:'ngu',c:'#8FC4AE'}
 };
-const HR_BY_CAT={an:'bep',mua:'khach',di:'lamviec',ngu:'ngu'};
 const ROOM_WEIGHT={an:0.40,mua:0.25,di:0.15,ngu:0.20};
-function roomWeeklyLimit(M,roomCat,activeSub){
+function roomWeeklyLimit(M,roomCat){
   const incomeWeek = M.income > 0 ? Math.round(M.income / 4) : 0;
   const baseWeek = Math.max(LIMIT > 0 ? LIMIT * 7 : 0, incomeWeek, 1000000);
-  let wLim = Math.round(baseWeek * (ROOM_WEIGHT[roomCat] || 0.25));
-  const rId = HR_BY_CAT[roomCat];
-  if(activeSub && activeSub !== 'all' && rId && ROOM_SUBCATS[rId]){
-    const subCount = Math.max(1, ROOM_SUBCATS[rId].length - 1);
-    wLim = Math.round(wLim / subCount);
-  }
-  return Math.max(50000, wLim);
+  return Math.max(50000, Math.round(baseWeek * (ROOM_WEIGHT[roomCat] || 0.25)));
 }
 const fmt=n=>IS_MASKED ? '••••••' : String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');
 const fmtK=n=>IS_MASKED ? '••••••' : (n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':Math.round(n/1000)+'k');
@@ -1403,13 +1343,7 @@ function donutSVG(slices,centerTop,centerSub,selKey){
   });
   return \`<svg class="da-donut-svg" viewBox="0 0 92 92" role="img" aria-label="Biểu đồ tỷ trọng">\${segs}<text x="46" y="46" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--ink)">\${centerTop}</text><text x="46" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)">\${centerSub}</text></svg>\`;
 }
-const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',stage:'house',flow:'expense',subCat:'all',selBar:null,selSlice:null,v:null};
-const ROOM_SUBCATS={
-  bep:[['all','Tất cả'],['an_uong','Ăn uống'],['cafe','Cà phê']],
-  khach:[['all','Tất cả'],['mua_sam','Mua sắm'],['nha_cua','Nhà cửa'],['giai_tri','Giải trí']],
-  lamviec:[['all','Tất cả'],['di_chuyen','Đi lại'],['hoc_tap','Học tập']],
-  ngu:[['all','Tất cả'],['suc_khoe','Sức khỏe'],['gia_dinh','Gia đình'],['thu_cung','Thú cưng'],['khac','Khác']]
-};
+const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',stage:'house',flow:'expense',selBar:null,selSlice:null,v:null};
 const itemsWeeks=(M,list)=>{const w=Array(M.weeks.length).fill(0);list.forEach(it=>{w[Math.min(w.length-1,((it.d-1)/7)|0)]+=it.amt});return w};
 function viewFor(id){
   const M=month(S.month),norm=(a,l)=>a.map(v=>({v:Math.min(1,v/(l*1.15)),over:v>l}));
@@ -1418,166 +1352,114 @@ function viewFor(id){
     while(out.length<n)out.push('coin');return out.slice(0,n)};
   switch(id){
     case 'sanh':return{mini:norm(M.dayTot.slice(-12),LIMIT),frames:kinds(null,2)};
-    case 'bep':return{mini:norm(catWeeks(M,'an'),roomWeeklyLimit(M,'an','all')),frames:kinds('an',2)};
-    case 'khach':return{mini:norm(catWeeks(M,'mua'),roomWeeklyLimit(M,'mua','all')),frames:kinds('mua',2)};
-    case 'lamviec':return{mini:norm(catWeeks(M,'di'),roomWeeklyLimit(M,'di','all')),frames:kinds('di',2)};
-    case 'ngu':return{mini:norm(catWeeks(M,'ngu'),roomWeeklyLimit(M,'ngu','all')),frames:kinds('ngu',2)};
+    case 'bep':return{mini:norm(catWeeks(M,'an'),roomWeeklyLimit(M,'an')),frames:kinds('an',2)};
+    case 'khach':return{mini:norm(catWeeks(M,'mua'),roomWeeklyLimit(M,'mua')),frames:kinds('mua',2)};
+    case 'lamviec':return{mini:norm(catWeeks(M,'di'),roomWeeklyLimit(M,'di')),frames:kinds('di',2)};
+    case 'ngu':return{mini:norm(catWeeks(M,'ngu'),roomWeeklyLimit(M,'ngu')),frames:kinds('ngu',2)};
     default:return{mini:[],frames:kinds(null,5)};
   }
 }
 
 const HOUSE_PORTALS={
-  lamviec:{go:'map',t:'Mở Quán Quen',s:'Xem bản đồ các điểm chi tiêu bạn đã ghé tháng này',tone:'cream'},
-  khach:{go:'chat',t:'Hỏi Heo AI',s:'Cùng Heo xem lại thói quen mua sắm tháng này',tone:'pink'}
+  chat:{go:'chat',t:'Hỏi Heo AI',s:'Cùng Heo xem lại thói quen thu chi tháng này',tone:'pink'}
 };
 
-function momBadge(curr, prev, prevM, isIncome){
-  if(!PREV_MONTH || !(prev > 0)) return '';
-  const pct = Math.round(((curr - prev) / prev) * 100);
-  const sign = pct > 0 ? '+' : '';
-  const cls = pct === 0 ? '' : (isIncome ? (pct > 0 ? 'ok' : 'bad') : (pct > 0 ? 'bad' : 'ok'));
-  return \`<span class="da-mom-badge \${cls}">\${sign}\${pct}% vs T\${prevM}</span>\`;
-}
-
-function panelHTML(id){
-  const M=month(S.month),r=HR[id],isIncome=(id==='sanh'&&S.flow==='income');
+function panelHTML(){
+  const M=month(S.month),isIncome=(S.flow==='income');
   const todayDay = Math.max(1, new Date().getDate());
   const elapsed = (M.m === (new Date().getMonth() + 1)) ? todayDay : M.days;
-  const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':id==='ngu'?'ngu':null;
-  const roomTotal = isIncome ? M.income : (roomCat ? (M.cat[roomCat] || 0) : M.total);
-  const roomItems = (isIncome ? M.incomeItems : M.items.filter(i => !roomCat || i.cat === roomCat)).sort((a,b)=>b.amt-a.amt);
+  const activeCat = (!isIncome && S.selSlice && CATS[S.selSlice]) ? S.selSlice : null;
 
-  // Chip lọc nhiều danh mục con trên từng phòng chuyên biệt (QĐ 347)
-  const subList = ROOM_SUBCATS[id] || [];
-  const activeSub = subList.some(x => x[0] === S.subCat) ? S.subCat : 'all';
-  const subcatStripHTML = subList.length
-    ? \`<div class="subcat-strip" role="tablist">\` + subList.map(x => \`<button class="subcat-chip" type="button" data-subcat="\${x[0]}" aria-pressed="\${activeSub===x[0]}">\${x[1]}</button>\`).join('') + \`</div>\`
-    : '';
-  const matchSub = it => {
-    if (activeSub === 'all') return true;
-    if (activeSub === 'khac') return it.rawCat !== 'suc_khoe' && it.rawCat !== 'gia_dinh' && it.rawCat !== 'thu_cung';
-    return it.rawCat === activeSub;
-  };
-  const filteredItems = roomItems.filter(matchSub);
-  const filteredTotal = (roomCat && activeSub !== 'all')
-    ? filteredItems.reduce((a, b) => a + b.amt, 0)
-    : roomTotal;
-
+  const baseItems = (isIncome ? M.incomeItems : M.items).slice().sort((a,b)=>b.amt-a.amt);
+  const filteredItems = activeCat ? baseItems.filter(it => it.cat === activeCat) : baseItems;
+  const filteredTotal = activeCat ? (M.cat[activeCat] || 0) : (isIncome ? M.income : M.total);
   const burnPerDay = Math.round(filteredTotal / Math.max(1, elapsed));
   const remainingBudget = Math.max(0, (M.income || 0) - M.total);
   const saveRate = (M.income || 0) > 0 ? Math.max(0, Math.round(((M.income - M.total) / M.income) * 100)) : 0;
 
-  // Chip so sánh tháng trước (MoM) tại Sảnh và từng phòng (QĐ 348)
-  const prevMNum = (PREV_MONTH && PREV_MONTH.month) ? PREV_MONTH.month : (M.m <= 1 ? 12 : M.m - 1);
-  let momHTML = '';
-  if (PREV_MONTH) {
-    if (id === 'sanh') {
-      momHTML = isIncome
-        ? momBadge(M.income, PREV_MONTH.income || 0, prevMNum, true)
-        : momBadge(M.total, PREV_MONTH.total || 0, prevMNum, false);
-    } else if (roomCat && activeSub === 'all' && PREV_MONTH.cat) {
-      momHTML = momBadge(filteredTotal, PREV_MONTH.cat[roomCat] || 0, prevMNum, false);
-    }
-  }
-
-  // 1. Header phòng + So sánh MoM + Gạt Chi/Thu (tại Sảnh)
-  const flowToggle = id === 'sanh'
-    ? \`<div class="da-flow-toggle" role="tablist"><button class="flow-btn" type="button" data-flow="expense" aria-pressed="\${S.flow==='expense'}">\${ICO.up} Chi</button><button class="flow-btn" type="button" data-flow="income" aria-pressed="\${S.flow==='income'}">\${ICO.down} Thu</button></div>\`
-    : '';
-  const headHTML = \`<div class="da-head"><div class="da-head-left"><div class="da-room-badge">\${ICO[id]||ICO.sanh}<span>\${r.n} · \${r.sub}</span></div>\${momHTML}</div>\${flowToggle}</div>\`;
-
-  // 2. KPI Strip (Icon-First, cỡ chữ đồng bộ 16px rõ nét)
-  const kpisHTML = id === 'sanh'
-    ? (isIncome
-      ? \`<div class="da-kpis"><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.down} Tổng thu</div><b>\${fmtK(M.income)} đ</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Tổng chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn giữ</div><b>\${saveRate}%</b></div></div>\`
-      : \`<div class="da-kpis"><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.down} Thu</div><b>\${fmtK(M.income)} đ</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn</div><b>\${fmtK(remainingBudget)} đ</b></div></div>\`)
-    : id === 'anh'
-    ? \`<div class="da-kpis"><div class="da-kpi"><div class="da-kpi-lbl">\${ICO.anh} Số ảnh</div><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Tổng chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn</div><b>\${fmtK(remainingBudget)} đ</b></div></div>\`
-    : \`<div class="da-kpis"><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Đã chi</div><b>\${fmtK(filteredTotal)} đ</b></div><div class="da-kpi"><div class="da-kpi-lbl">\${ICO.avg} TB/ngày</div><b>\${fmtK(burnPerDay)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.clock} Tỉ trọng</div><b>\${M.total>0?Math.round(filteredTotal/M.total*100):0}%</b></div></div>\`;
-
-  // 3. Cơ cấu chi / thu (Donut Chart) CHỈ hiển thị tại Sảnh (QĐ 347 & 348 đồng bộ tổng Thu)
-  let donutCardHTML = '';
+  // 1. Header Tháng duy nhất (kèm chip hủy lọc nếu đang chọn 1 lát Donut) + Gạt Chi/Thu
   const esc = v => String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-  if (id === 'sanh') {
-    const SLICE_PAL=['#F5CE5B','#F4A9BC','#8EC0E4','#8FC4AE'];
-    let slices=[];
-    if(!isIncome){
-      slices=Object.keys(CATS).map(k=>({k,label:CATS[k].n,val:M.cat[k]||0,color:CATS[k].c,room:CATS[k].room}));
-    } else {
-      const incList = M.incomeItems.map((it,idx)=>({k:'i'+idx,label:it.name,val:it.amt}));
-      if((REAL_INCOME || 0) > 0){
-        incList.push({k:'base_inc',label:'Thu nhập nền',val:REAL_INCOME});
-      }
-      const sorted=incList.sort((a,b)=>b.val-a.val);
-      const head3=sorted.slice(0,3),restSum=sorted.slice(3).reduce((a,b)=>a+b.val,0);
-      slices=head3.map((s,i)=>({k:s.k,label:s.label,val:s.val,color:SLICE_PAL[i]}));
-      if(restSum>0)slices.push({k:'rest',label:'Khác',val:restSum,color:SLICE_PAL[3]});
-    }
-    const sliceTot=slices.reduce((a,s)=>a+s.val,0);
-    const activeSlice=slices.find(s=>s.k===S.selSlice)||(slices.find(s=>s.val>0)||null);
-    const centerTop=activeSlice&&sliceTot>0 ? (Math.round(activeSlice.val/sliceTot*100)+'%') : '0%';
-    const centerSub=activeSlice&&sliceTot>0 ? (fmtK(activeSlice.val)+' đ') : '0 đ';
-    const legHTML = slices.length && sliceTot > 0
-      ? slices.map(sl=>{
-          const pct = Math.round(sl.val/sliceTot*100);
-          const pressed = activeSlice && activeSlice.k === sl.k;
-          const jumpHTML = sl.room ? \`<button class="da-jump-btn" type="button" data-jump="\${sl.room}" aria-label="Mở \${esc(sl.label)}">›</button>\` : '';
-          return \`<div class="da-leg-row"><button class="da-leg-btn" type="button" data-slice="\${sl.k}" aria-pressed="\${pressed}"><span class="da-leg-lbl"><i class="da-leg-dot" style="background:\${sl.color}"></i><span>\${esc(sl.label)}</span></span><span class="da-leg-val">\${pct}% · \${fmtK(sl.val)}</span></button>\${jumpHTML}</div>\`;
-        }).join('')
-      : \`<span style="font:600 13px var(--f-body);color:var(--muted)">Chưa có số liệu</span>\`;
-    donutCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.pie} Cơ cấu \${isIncome?'thu':'chi'}</span><span class="da-leg-val">\${activeSlice&&sliceTot>0?esc(activeSlice.label):''}</span></div><div class="da-donut-row">\${donutSVG(slices,centerTop,centerSub,activeSlice?activeSlice.k:null)}<div class="da-donut-leg">\${legHTML}</div></div></section>\`;
-  }
+  const filterChipHTML = activeCat
+    ? \`<button class="da-filter-pill" type="button" data-slice="\${activeCat}">\${esc(CATS[activeCat].n)} ×</button>\`
+    : '';
+  const flowToggle = \`<div class="da-flow-toggle" role="tablist"><button class="flow-btn" type="button" data-flow="expense" aria-pressed="\${S.flow==='expense'}">\${ICO.up} Chi</button><button class="flow-btn" type="button" data-flow="income" aria-pressed="\${S.flow==='income'}">\${ICO.down} Thu</button></div>\`;
+  const headHTML = \`<div class="da-head"><div class="da-room-badge">\${ICO.sanh}<span>Tháng \${M.m}</span>\${filterChipHTML}</div>\${flowToggle}</div>\`;
 
-  // 4. Interactive Trend Bar Chart (Ngân sách động theo user & mục con — QĐ 348)
+  // 2. KPI Strip (3 chỉ số rõ nét, tự động thích ứng khi lọc danh mục)
+  const kpisHTML = isIncome
+    ? \`<div class="da-kpis"><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.down} Tổng thu</div><b>\${fmtK(M.income)} đ</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Tổng chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn giữ</div><b>\${saveRate}%</b></div></div>\`
+    : activeCat
+    ? \`<div class="da-kpis"><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Đã chi</div><b>\${fmtK(filteredTotal)} đ</b></div><div class="da-kpi"><div class="da-kpi-lbl">\${ICO.avg} TB/ngày</div><b>\${fmtK(burnPerDay)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.clock} Tỉ trọng</div><b>\${M.total>0?Math.round(filteredTotal/M.total*100):0}%</b></div></div>\`
+    : \`<div class="da-kpis"><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.down} Thu</div><b>\${fmtK(M.income)} đ</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn</div><b>\${fmtK(remainingBudget)} đ</b></div></div>\`;
+
+  // 3. Segmented Pill-Arc Donut (chạm lát cắt để lọc trực tiếp Biểu đồ & Danh sách bên dưới)
+  const SLICE_PAL=['#F5CE5B','#F4A9BC','#8EC0E4','#8FC4AE'];
+  let slices=[];
+  if(!isIncome){
+    slices=Object.keys(CATS).map(k=>({k,label:CATS[k].n,val:M.cat[k]||0,color:CATS[k].c}));
+  } else {
+    const incList = M.incomeItems.map((it,idx)=>({k:'i'+idx,label:it.name,val:it.amt}));
+    if((REAL_INCOME || 0) > 0){
+      incList.push({k:'base_inc',label:'Thu nhập nền',val:REAL_INCOME});
+    }
+    const sorted=incList.sort((a,b)=>b.val-a.val);
+    const head3=sorted.slice(0,3),restSum=sorted.slice(3).reduce((a,b)=>a+b.val,0);
+    slices=head3.map((s,i)=>({k:s.k,label:s.label,val:s.val,color:SLICE_PAL[i]}));
+    if(restSum>0)slices.push({k:'rest',label:'Khác',val:restSum,color:SLICE_PAL[3]});
+  }
+  const sliceTot=slices.reduce((a,s)=>a+s.val,0);
+  const selSliceObj=S.selSlice?slices.find(s=>s.k===S.selSlice):null;
+  const centerTop=selSliceObj&&sliceTot>0 ? (Math.round(selSliceObj.val/sliceTot*100)+'%') : (sliceTot>0?fmtK(sliceTot):'0');
+  const centerSub=selSliceObj&&sliceTot>0 ? (fmtK(selSliceObj.val)+' đ') : (isIncome?'Tổng thu':'Tổng chi');
+  const legHTML = slices.length && sliceTot > 0
+    ? slices.map(sl=>{
+        const pct = Math.round(sl.val/sliceTot*100);
+        const pressed = selSliceObj && selSliceObj.k === sl.k;
+        return \`<div class="da-leg-row"><button class="da-leg-btn" type="button" data-slice="\${sl.k}" aria-pressed="\${pressed}"><span class="da-leg-lbl"><i class="da-leg-dot" style="background:\${sl.color}"></i><span>\${esc(sl.label)}</span></span><span class="da-leg-val">\${pct}% · \${fmtK(sl.val)}</span></button></div>\`;
+      }).join('')
+    : \`<span style="font:600 13px var(--f-body);color:var(--muted)">Chưa có số liệu</span>\`;
+  const donutCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.pie} Cơ cấu \${isIncome?'thu':'chi'}</span><span class="da-leg-val">\${selSliceObj?esc(selSliceObj.label):'Chạm để lọc'}</span></div><div class="da-donut-row">\${donutSVG(slices,centerTop,centerSub,selSliceObj?selSliceObj.k:null)}<div class="da-donut-leg">\${legHTML}</div></div></section>\`;
+
+  // 4. Capsule Bar Chart (Ngày / Tuần, tự lọc theo danh mục đang chọn trên Donut)
+  const itemsDays = (list) => { const d = Array(M.days).fill(0); list.forEach(it => { d[it.d - 1] += it.amt; }); return d; };
   const vals = isIncome
     ? (S.grain === 'thang' ? M.incomeDayTot : M.incomeWeeks)
-    : (roomCat ? itemsWeeks(M, filteredItems) : (S.grain === 'thang' ? M.dayTot : M.weeks));
+    : activeCat
+    ? (S.grain === 'thang' ? itemsDays(filteredItems) : itemsWeeks(M, filteredItems))
+    : (S.grain === 'thang' ? M.dayTot : M.weeks);
   const lim = isIncome
     ? Math.max(100000, Math.round((M.income || 0) / (S.grain === 'thang' ? M.days : Math.max(1, M.weeks.length))))
-    : (roomCat ? roomWeeklyLimit(M, roomCat, activeSub) : (S.grain === 'thang' ? LIMIT : LIMIT * 7));
-  const lbls = roomCat ? weekLabels(vals.length) : (S.grain === 'thang' ? dayLabels(M.days) : weekLabels(vals.length));
-  const every = (!roomCat && S.grain === 'thang') ? 5 : 1;
+    : activeCat
+    ? (S.grain === 'thang' ? Math.max(20000, Math.round(roomWeeklyLimit(M, activeCat) / 7)) : roomWeeklyLimit(M, activeCat))
+    : (S.grain === 'thang' ? LIMIT : LIMIT * 7);
+  const lbls = S.grain === 'thang' ? dayLabels(M.days) : weekLabels(vals.length);
+  const every = S.grain === 'thang' ? 5 : 1;
   const selVal = (S.selBar !== null && S.selBar >= 0 && S.selBar < vals.length) ? vals[S.selBar] : null;
   const selLbl = (S.selBar !== null && S.selBar >= 0 && S.selBar < lbls.length) ? lbls[S.selBar] : null;
   const readoutText = selVal !== null
-    ? \`\${S.grain==='thang'&&!roomCat?'Ngày ':'Tuần '}\${selLbl}: <b>\${money(selVal)}</b>\`
+    ? \`\${S.grain==='thang'?'Ngày ':'Tuần '}\${selLbl}: <b>\${money(selVal)}</b>\`
     : \`Chạm cột để xem số chi tiết\`;
-  const grainToggle = !roomCat
-    ? \`<div class="da-chip-row"><button class="da-chip" type="button" data-grain="thang" aria-pressed="\${S.grain==='thang'}">Ngày</button><button class="da-chip" type="button" data-grain="tuan" aria-pressed="\${S.grain==='tuan'}">Tuần</button></div>\`
-    : \`<span class="da-leg-val">Theo tuần</span>\`;
-  const noPhotosYet = id === 'anh' && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0);
-  const barInner = noPhotosYet
-    ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0"><span style="font:600 13.5px var(--f-body);color:var(--muted)">Chưa có bức ảnh nào trong tháng này</span><button class="da-pill-cta" type="button" id="goBooth">Chụp ngay</button></div>\`
-    : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span></div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, isIncome ? ('tb ' + fmtK(lim)) : fmtK(lim), S.selBar, isIncome)}</div>\`;
-  const barCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.bar} Nhịp \${isIncome?'thu':'chi'}</span>\${grainToggle}</div>\${barInner}</section>\`;
+  const grainToggle = \`<div class="da-chip-row"><button class="da-chip" type="button" data-grain="thang" aria-pressed="\${S.grain==='thang'}">Ngày</button><button class="da-chip" type="button" data-grain="tuan" aria-pressed="\${S.grain==='tuan'}">Tuần</button></div>\`;
+  const barCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.bar} Nhịp \${isIncome?'thu':'chi'}\${activeCat?(' · '+esc(CATS[activeCat].n)):''}</span>\${grainToggle}</div><div class="hud-chart-bar-read"><span>\${readoutText}</span></div><div class="chart">\${barsSVG(vals, lim, lbls, every, 'Nhịp '+(isIncome?'thu':'chi'), isIncome ? ('tb ' + fmtK(lim)) : fmtK(lim), S.selBar, isIncome)}</div></section>\`;
 
-  // 5. Detailed Item Breakdown & Interactive Tap-to-View Photos/Rows (QĐ 348)
-  let previewRows = [];
-  if (id === 'anh' && Array.isArray(REAL_PHOTOS) && REAL_PHOTOS.length > 0) {
-    previewRows = REAL_PHOTOS.slice(0, 10).map(p => ({
-      txId: p.id ? String(p.id) : '',
-      name: p.name || 'Ảnh chi tiêu',
-      sub: p.date ? new Date(p.date).getDate() + '/' + M.m : ('T' + M.m),
-      amt: Number(p.amount) || 0,
-      kind: 'pho',
-      photoUrl: p.url || ''
-    }));
-  } else {
-    previewRows = filteredItems.slice(0, 10).map(it => ({
-      txId: it.txId || '',
-      name: it.name,
-      sub: it.d + '/' + M.m,
-      amt: it.amt,
-      kind: it.kind || 'pho',
-      photoUrl: it.photoUrl || ''
-    }));
-  }
+  // 5. Chi tiết giao dịch & Ảnh (chạm để mở DayDetailBottomSheet)
+  const previewRows = filteredItems.slice(0, 12).map(it => ({
+    txId: it.txId || '',
+    name: it.name,
+    sub: it.d + '/' + M.m,
+    amt: it.amt,
+    kind: it.kind || 'pho',
+    photoUrl: it.photoUrl || ''
+  }));
   const roomPhotosOnly = previewRows.filter(rw => Boolean(rw.photoUrl));
+  const noPhotosHint = (!isIncome && !activeCat && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0))
+    ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0"><span style="font:600 13px var(--f-body);color:var(--muted)">Chưa có bức ảnh nào trong tháng này</span><button class="da-pill-cta" type="button" id="goBooth">Chụp ngay</button></div>\`
+    : '';
   const photoStripHTML = roomPhotosOnly.length > 0
     ? \`<div class="room-photo-strip">\` + roomPhotosOnly.map(rw => \`<img class="room-photo-chip" \${rw.txId ? 'data-txid="' + esc(rw.txId) + '"' : ''} src="\${esc(rw.photoUrl)}" alt="\${esc(rw.name)}" />\`).join('') + \`</div>\`
-    : '';
+    : noPhotosHint;
   const maxAmt = Math.max(1, ...previewRows.map(rw => rw.amt));
-  const fillCol = isIncome ? 'var(--green)' : (roomCat && CATS[roomCat] ? CATS[roomCat].c : 'var(--gold)');
+  const fillCol = isIncome ? 'var(--green)' : (activeCat && CATS[activeCat] ? CATS[activeCat].c : 'var(--gold)');
   const rowsHTML = previewRows.length
     ? \`<ul class="da-list hud-top3">\` + previewRows.map(row => {
         const thumbHTML = row.photoUrl
@@ -1587,14 +1469,14 @@ function panelHTML(id){
         const txAttr = row.txId ? \` data-txid="\${esc(row.txId)}"\` : '';
         return \`<li\${txAttr}><div class="hud-tx-main">\${thumbHTML}<div class="hud-tx-info"><span class="hud-tx-name">\${esc(row.name)} <small>· \${esc(row.sub)}</small></span><div class="da-bar-mini"><i style="width:\${wPct}%;background:\${fillCol}"></i></div></div></div><b>\${money(row.amt)}</b></li>\`;
       }).join('') + \`</ul>\`
-    : \`<span style="font:600 13.5px var(--f-body);color:var(--muted)">Chưa có \${isIncome ? 'khoản thu' : 'giao dịch'} nào trong mục này.</span>\`;
+    : \`<span style="font:600 13.5px var(--f-body);color:var(--muted)">Chưa có \${isIncome ? 'khoản thu' : 'giao dịch'} nào trong tháng này.</span>\`;
   const detailCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.list} Chi tiết (\${previewRows.length})</span><span class="da-leg-val">\${roomPhotosOnly.length ? (roomPhotosOnly.length + ' ảnh') : ''}</span></div>\${photoStripHTML}\${rowsHTML}</section>\`;
 
-  const portalBtn = HOUSE_PORTALS[id]
-    ? \`<section class="da-pastel-card \${HOUSE_PORTALS[id].tone||''}"><p>\${HOUSE_PORTALS[id].s}</p><button class="da-pill-cta" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button></section>\`
-    : (id === 'anh' ? \`<section class="da-pastel-card cream"><p>Lưu thêm khoảnh khắc chi tiêu vào nhật ký ảnh tháng này</p><button class="da-pill-cta" type="button" id="goBooth">Chụp ảnh mới</button></section>\` : '');
+  const portalCard = HOUSE_PORTALS.chat
+    ? \`<section class="da-pastel-card \${HOUSE_PORTALS.chat.tone||''}"><p>\${HOUSE_PORTALS.chat.s}</p><button class="da-pill-cta" type="button" data-portal="\${HOUSE_PORTALS.chat.go}">\${HOUSE_PORTALS.chat.t}</button></section>\`
+    : '';
 
-  return \`<div class="da-flow">\${headHTML}\${subcatStripHTML}\${kpisHTML}\${donutCardHTML}\${barCardHTML}\${detailCardHTML}\${portalBtn}</div>\`;
+  return \`<div class="da-flow">\${headHTML}\${kpisHTML}\${donutCardHTML}\${barCardHTML}\${detailCardHTML}\${portalCard}</div>\`;
 }
 
 /* LOGIC CANVAS & HOẠT HỌA */
@@ -1707,9 +1589,8 @@ function hFrame(now){
 
 function paintPanel(){
   const p=document.getElementById('panel');if(!p)return;
-  p.innerHTML=panelHTML(S.sel);
+  p.innerHTML=panelHTML();
   p.querySelectorAll('canvas[data-k]').forEach(cv=>photo(cv.getContext('2d'),cv.dataset.k,0,0));
-  p.querySelectorAll('canvas[data-pig]').forEach(cv=>{const x=cv.getContext('2d');drawPigSprite(x,{pose:'stand',frame:0,mood:'ok'})});
 }
 function refresh(){
   S.v=viewFor(S.sel);paintPanel();
@@ -1726,7 +1607,7 @@ function setStage(st){
 
 function selectRoom(id){
   if(!HR[id])return;
-  S.sel=id;S.selBar=null;S.selSlice=null;S.subCat='all';refresh();
+  S.sel=id;S.v=viewFor(id);
   setStage('room');
   postMsg({
     type: 'ROOM_SELECTED',
@@ -1817,17 +1698,13 @@ if(panelEl){
     postMsg({ type: 'SELECT_TRANSACTION', txId: txEl.dataset.txid });
     return;
   }
-  const subBtn=e.target.closest('[data-subcat]');
-  if(subBtn){S.subCat=subBtn.dataset.subcat;S.selBar=null;paintPanel();return}
   const sliceBtn=e.target.closest('[data-slice]');
-  if(sliceBtn){S.selSlice=(S.selSlice===sliceBtn.dataset.slice?null:sliceBtn.dataset.slice);paintPanel();return}
+  if(sliceBtn){S.selSlice=(S.selSlice===sliceBtn.dataset.slice?null:sliceBtn.dataset.slice);S.selBar=null;paintPanel();return}
   const flowBtn=e.target.closest('[data-flow]');
   if(flowBtn){S.flow=flowBtn.dataset.flow;S.selBar=null;S.selSlice=null;paintPanel();return}
-  const jumpBtn=e.target.closest('[data-jump]');
-  if(jumpBtn){S.selSlice=null;selectRoom(jumpBtn.dataset.jump);return}
   const barEl=e.target.closest('[data-bar]');
   if(barEl){
-    S.selBar=Number(barEl.dataset.bar);
+    S.selBar=(S.selBar===Number(barEl.dataset.bar)?null:Number(barEl.dataset.bar));
     paintPanel();
     if(rp.present){rp.mode='happy';rp.t=0;rp.dur=0.8}
     return;
@@ -1853,7 +1730,6 @@ window.syncData = function(data) {
   if (typeof data.monthlyIncome === 'number') REAL_INCOME = data.monthlyIncome;
   if (typeof data.savedAmount === 'number') REAL_SAVED = data.savedAmount;
   if (data.categorySpent) REAL_CATS = data.categorySpent;
-  if ('prevMonthSummary' in data) PREV_MONTH = data.prevMonthSummary || null;
   if (typeof data.streak === 'number') STREAK = data.streak;
   if (typeof data.isMasked === 'boolean') IS_MASKED = data.isMasked;
   if (typeof data.selectedYear === 'number') SELECTED_YEAR = data.selectedYear;
