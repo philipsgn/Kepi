@@ -14039,4 +14039,35 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 273 Passed: Unified Data Analyst Flow, Interactive Donut Chart, Icon-First UI & Zero Slang QĐ 346 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 273 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (273/273)!');
+// ---------------------------------------------------------------------------
+// Test 274: QĐ 347 — Synced Typography 14–16px, Donut Only in Sảnh & Room Sub-Category Filter Chips
+// ---------------------------------------------------------------------------
+{
+  const dec274 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const stats274 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'views', 'StatsView.tsx'), 'utf8');
+  const house274 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec274.includes('Quyết định 347'), 'docs/DECISIONS.md must record Quyết định 347');
+  assert.ok(stats274.includes('rawCategory: t.category'), 'StatsView must pass rawCategory for room sub-category filtering');
+  assert.ok(
+    house274.includes('const ROOM_SUBCATS={') &&
+      house274.includes('data-subcat=') &&
+      house274.includes("if (id === 'sanh')") &&
+      house274.includes('font: 800 16px/1.25 var(--f-display)') &&
+      house274.includes('const itemsWeeks='),
+    'PixelHouseWebView must filter multiple sub-categories per room, restrict Donut Chart to Sảnh & upgrade typography to 14–16px'
+  );
+
+  const scriptMatch274 = house274.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch274 && scriptMatch274[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript274 = scriptMatch274[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript274);
+
+  console.log('✅ Test 274 Passed: Synced Typography 14–16px, Donut Only in Sảnh & Room Sub-Category Filter Chips QĐ 347 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 274 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (274/274)!');

@@ -2681,3 +2681,13 @@
     2. **KPI Strip Icon-First (`.da-kpis`):** 3 ô số liệu `tabular-nums` dùng icon thay nhãn chữ rườm rà.
     3. **Interactive Donut / Pie Chart (`donutSVG`, `.da-card`):** Biểu đồ tròn rỗng tâm tương tác chạm lát cắt/chú giải (`data-slice`) hiển thị `%` và giá trị ngay tâm; ở Sảnh phân bổ 4 nhóm phòng kèm nút `›` nhảy nhanh vào từng phòng (`data-jump`); ở từng phòng phân bổ tỷ trọng các khoản chi/thu cụ thể của chính phòng đó.
     4. **Biểu đồ nhịp chi/thu (`barsSVG`) + Bảng sao kê chi tiết & ảnh riêng từng phòng (`.da-list.hud-top3`, `.room-photo-strip`):** Liệt kê tối đa 10 khoản kèm ảnh thu nhỏ `tx-thumb`, thanh tỉ trọng và số tiền căn phải.
+
+### Quyết định 347: Đồng Bộ Cỡ Chữ 14–16px Toàn App, Donut Chart Chỉ Ở Sảnh & Chip Lọc Nhiều Danh Mục Con Theo Phòng
+- **Đồng bộ cỡ chữ rõ ràng như các tab khác (`PixelHouseWebView.tsx`):** Nâng cỡ chữ toàn bộ phần Data Analyst (`16px` tiêu đề phòng `.da-room-badge` & số KPI `.da-kpi b`, `14.5px` tiêu đề thẻ `.da-card-title`, `13.5px` danh sách sao kê `.da-list li`, `12–13px` nhãn & chip lọc, `30px` ảnh thu nhỏ `.tx-thumb`).
+- **Cơ cấu chi (`donutCardHTML`) chỉ nằm tại `Sảnh`:** Gỡ Donut Chart khỏi các phòng con (`Bếp`, `Khách`, `Làm việc`, `Phòng ngủ`, `Phòng ảnh`) để mỗi phòng tập trung vào nhịp chi 4 tuần, danh mục con và sao kê + ảnh.
+- **Nhiều danh mục con trên mỗi phòng (`ROOM_SUBCATS` + `rawCategory` từ `StatsView.tsx`):**
+  - `Bếp`: `Tất cả`, `Ăn uống` (`an_uong`), `Cà phê` (`cafe`).
+  - `Khách`: `Tất cả`, `Mua sắm` (`mua_sam`), `Nhà cửa` (`nha_cua`), `Giải trí` (`giai_tri`).
+  - `Làm việc`: `Tất cả`, `Đi lại` (`di_chuyen`), `Học tập` (`hoc_tap`).
+  - `Phòng ngủ`: `Tất cả`, `Sức khỏe` (`suc_khoe`), `Gia đình` (`gia_dinh`), `Thú cưng` (`thu_cung`), `Khác` (`khac`).
+  - Chạm chip `data-subcat` lọc tức thì KPI, biểu đồ tuần, dải ảnh riêng và danh sách sao kê.

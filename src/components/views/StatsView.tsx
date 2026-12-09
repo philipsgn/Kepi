@@ -212,6 +212,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ onNavigateToCamera, onNavi
           id: t.id,
           day,
           cat,
+          rawCategory: t.category,
           txType: t.type === 'INCOME' ? 'INCOME' : 'EXPENSE',
           name: t.description || formatCategoryName(t.category),
           amount: Math.abs(t.amount || 0),
