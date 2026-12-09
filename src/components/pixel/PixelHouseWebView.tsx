@@ -619,60 +619,17 @@ export const PixelHouseWebView = forwardRef<
     .pace-leg-it { display: inline-flex; align-items: center; gap: 4px; }
     .pace-leg-sw { width: 12px; height: 2.5px; border-radius: 2px; display: inline-block; }
     .pace-leg-sw.dash { border-top: 2px dashed var(--muted); height: 0; opacity: 0.75; }
-    .da-hm-legend {
+    .da-wd-split {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
-      font: 600 10.5px/1 var(--f-body);
+      justify-content: space-between;
+      gap: 8px;
+      font: 600 11.5px/1.15 var(--f-body);
       color: var(--muted);
-    }
-    .da-hm-sw {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      display: inline-block;
-      border: 1px solid rgba(43, 33, 24, 0.08);
-    }
-    .da-hm-dow {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 5px;
-      text-align: center;
-      font: 700 10.5px/1.1 var(--f-body);
-      color: var(--muted);
-    }
-    .da-hm-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 5px;
-    }
-    .da-hm-cell {
-      aspect-ratio: 1;
-      border-radius: 9px;
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.08)' : 'rgba(43, 33, 24, 0.07)'};
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font: 800 11px/1 var(--f-body);
       font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 0 2px 0 rgba(43, 33, 24, 0.08);
-      transition: transform .08s, box-shadow .08s;
     }
-    .da-hm-cell:active { transform: translateY(1px); box-shadow: none; }
-    .da-hm-cell.empty { background: transparent; border: 0; box-shadow: none; cursor: default; pointer-events: none; }
-    .da-hm-cell.hm-0 { background: var(--screen); color: var(--muted); }
-    .da-hm-cell.hm-1 { background: #E3F0DF; color: #244B27; }
-    .da-hm-cell.hm-2 { background: #FBE6A2; color: #543D0A; }
-    .da-hm-cell.hm-3 { background: #F7BC8E; color: #57250B; }
-    .da-hm-cell.hm-4 { background: #F29587; color: #4B110B; }
-    .da-hm-cell[aria-pressed="true"] {
-      border: 2px solid #2B2118;
-      transform: translateY(-1px);
-      box-shadow: 0 3px 0 #2B2118;
-    }
+    .da-wd-leg { display: inline-flex; align-items: center; gap: 8px; }
+    .da-wd-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; margin-right: 3px; }
     .da-card .chart svg {
       width: 100%;
       max-height: 120px;
@@ -681,12 +638,12 @@ export const PixelHouseWebView = forwardRef<
     .da-day-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .da-day-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
     .da-day-lbl {
       font: 700 12px/1.1 var(--f-body);
@@ -694,27 +651,82 @@ export const PixelHouseWebView = forwardRef<
       color: var(--muted);
       padding-left: 2px;
     }
+    .da-wire-shelf {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-top: 2px;
+    }
+    .da-wire-svg {
+      width: 100%;
+      height: 11px;
+      display: block;
+      margin-bottom: -3px;
+      pointer-events: none;
+    }
     .da-day-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      gap: 9px;
+      padding: 0 2px;
     }
-    .da-tx-tile {
+    .da-tx-tile.da-stamp-tile {
       position: relative;
-      aspect-ratio: 1;
+      aspect-ratio: 1 / 1.08;
       width: 100%;
-      border-radius: 13px;
-      overflow: hidden;
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.10)' : 'rgba(43, 33, 24, 0.08)'};
-      padding: 0;
+      padding: 6px;
+      border: 0;
+      background:
+        linear-gradient(#FFFBF1, #FFFBF1) center / calc(100% - 8px) calc(100% - 8px) no-repeat,
+        radial-gradient(circle at 5px 5px, transparent 3px, #FFFBF1 3.3px) -5px -5px / 10px 10px;
+      filter: drop-shadow(0 3px 3px rgba(43, 33, 24, 0.14));
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform .12s ease;
+    }
+    .da-tx-tile.da-stamp-tile:nth-child(3n+1) { transform: rotate(-1.7deg); }
+    .da-tx-tile.da-stamp-tile:nth-child(3n+2) { transform: rotate(1.1deg) translateY(1px); }
+    .da-tx-tile.da-stamp-tile:nth-child(3n) { transform: rotate(-0.9deg); }
+    .da-tx-tile.da-stamp-tile:active { transform: rotate(0deg) scale(0.96); }
+    .da-pin {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 13px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #E2B882 0%, #B88048 100%);
+      border: 1px solid #5E3A20;
+      box-shadow: 0 2px 2px rgba(43, 33, 24, 0.22);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .da-pin::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 4px;
+      height: 1.5px;
+      background: #5E3A20;
+      opacity: 0.7;
+    }
+    .da-stamp-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.14)'};
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: var(--screen);
     }
-    .da-tx-tile:active { transform: scale(0.97); opacity: 0.85; }
-    .da-tx-tile img {
+    .da-stamp-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -722,19 +734,19 @@ export const PixelHouseWebView = forwardRef<
     }
     .da-tile-ico {
       color: #2B2118;
-      opacity: 0.82;
+      opacity: 0.85;
       display: grid;
       place-items: center;
     }
     .da-tile-amt {
       position: absolute;
-      right: 5px;
-      bottom: 5px;
-      background: rgba(43, 33, 24, 0.78);
+      right: 4px;
+      bottom: 4px;
+      background: rgba(43, 33, 24, 0.82);
       color: #FFFBF1;
       border-radius: 999px;
-      padding: 2px 6px;
-      font: 800 10.5px/1.2 var(--f-body);
+      padding: 2px 5px;
+      font: 800 10px/1.15 var(--f-body);
       font-variant-numeric: tabular-nums;
     }
     .da-pill-cta {
@@ -1479,24 +1491,31 @@ function paceChartSVG(dayVals,endDay,monthCap,monthDays,isIncome,selIdx){
   const polyLine=n>1?\`<polyline class="pace-line" stroke="\${lineCol}" points="\${pts}"/>\`:'';
   return \`<svg class="pace-svg" viewBox="0 0 \${VW} \${VH}" role="img" aria-label="Tốc độ tích lũy tháng">\${areaHTML}\${idealLine}\${polyLine}<line class="tip-guide" x1="\${ax.toFixed(1)}" x2="\${ax.toFixed(1)}" y1="\${(py+14).toFixed(1)}" y2="\${(pt+ch).toFixed(1)}"/><circle cx="\${ax.toFixed(1)}" cy="\${ay.toFixed(1)}" r="4.5" fill="#FFFBF1" stroke="\${lineCol}" stroke-width="2.5"/><rect class="tip-pill" x="\${(tx-pw/2).toFixed(1)}" y="\${py.toFixed(1)}" width="\${pw.toFixed(1)}" height="14" rx="7"/><text class="tip-txt" x="\${tx.toFixed(1)}" y="\${(py+10).toFixed(1)}" text-anchor="middle">\${tipTxt}</text><text class="ax" x="\${pl}" y="\${pt+8}">\${fmtK(Math.round(maxY))}</text><text class="ax" x="\${pl}" y="\${VH-3}">N1</text><text class="ax" x="\${(VW-pr).toFixed(1)}" y="\${VH-3}" text-anchor="end">N\${n}</text>\${hits}</svg>\`;
 }
-/* Biểu đồ 3: Bản Đồ Nhiệt Lịch Tháng (Monthly Heatmap Calendar — QĐ 352 & 353) */
-function heatmapHTML(M,dayVals,dailyThreshold,selDay){
-  const yr=SELECTED_YEAR||new Date().getFullYear();
-  const firstDow=(new Date(yr,M.m-1,1).getDay()+6)%7;
-  const th=Math.max(10000,dailyThreshold||LIMIT||300000);
-  const dows=['T2','T3','T4','T5','T6','T7','CN'].map(w=>\`<span>\${w}</span>\`).join('');
-  let cells='';
-  for(let i=0;i<firstDow;i++)cells+='<div class="da-hm-cell empty"></div>';
-  for(let d=1;d<=M.days;d++){
-    const v=dayVals[d-1]||0;
-    const tier=v<=0?'hm-0':v<=th*0.45?'hm-1':v<=th*0.85?'hm-2':v<=th?'hm-3':'hm-4';
-    const pressed=selDay===d?' aria-pressed="true"':'';
-    cells+=\`<button class="da-hm-cell \${tier}" type="button" data-hday="\${d}"\${pressed}>\${d}</button>\`;
-  }
-  const legend='<div class="da-hm-legend"><span>0đ</span><i class="da-hm-sw" style="background:var(--screen)"></i><i class="da-hm-sw" style="background:#E3F0DF"></i><i class="da-hm-sw" style="background:#FBE6A2"></i><i class="da-hm-sw" style="background:#F7BC8E"></i><i class="da-hm-sw" style="background:#F29587"></i><span>Cao</span></div>';
-  return \`<div class="da-hm-dow">\${dows}</div><div class="da-hm-grid">\${cells}</div>\${legend}\`;
+/* Biểu đồ 3: Hành Vi Chi / Thu Theo Thứ Trong Tuần T2–CN (QĐ 354) */
+function weekdayChartSVG(wdVals,selWd,isIncome){
+  const VW=320,VH=106,pt=22,pb=16,pl=8,pr=8,n=7,cw=VW-pl-pr,bw=cw/n,w=24,rad=12,bh=VH-pt-pb;
+  const max=Math.max(...wdVals,10000)*1.14;
+  let peakIdx=0;
+  for(let i=1;i<n;i++){if(wdVals[i]>wdVals[peakIdx])peakIdx=i}
+  const hasPeak=wdVals[peakIdx]>0;
+  const lbls=['T2','T3','T4','T5','T6','T7','CN'];
+  let s=\`<svg viewBox="0 0 \${VW} \${VH}" role="img" aria-label="Theo thứ trong tuần">\`,tip='';
+  wdVals.forEach((v,i)=>{
+    const x=pl+i*bw+(bw-w)/2,h=v>0?Math.min(bh,Math.max(Math.min(bh,rad*1.1),v/max*bh)):0,y=pt+bh-h;
+    const col=isIncome?((hasPeak&&i===peakIdx)?'#5E9A57':'#84B77C'):((hasPeak&&i===peakIdx)?'#EB7A65':(i>=5?'#F4A9BC':'#F5CE5B'));
+    const isSel=selWd===i?' sel':'';
+    s+=\`<rect class="track" x="\${x.toFixed(1)}" y="\${pt}" width="\${w}" height="\${bh}" rx="\${rad}"/>\`;
+    if(h>0)s+=\`<rect class="b\${isSel}" data-wd="\${i}" x="\${x.toFixed(1)}" y="\${y.toFixed(1)}" width="\${w}" height="\${h.toFixed(1)}" rx="\${rad}" style="fill:\${col}"/>\`;
+    else s+=\`<rect class="pace-hit" fill="transparent" fill-opacity="0" data-wd="\${i}" x="\${x.toFixed(1)}" y="\${pt}" width="\${w}" height="\${bh}"/>\`;
+    s+=\`<text class="ax" x="\${(x+w/2).toFixed(1)}" y="\${VH-3}" text-anchor="middle">\${lbls[i]}</text>\`;
+    if(selWd===i){
+      const cx=x+w/2,txt=lbls[i]+': '+fmtK(v),pw=Math.max(42,txt.length*5.5+12),tx=Math.max(pl+pw/2,Math.min(VW-pr-pw/2,cx)),py=Math.max(1,y-19);
+      tip=\`<line class="tip-guide" x1="\${cx.toFixed(1)}" x2="\${cx.toFixed(1)}" y1="\${(py+14).toFixed(1)}" y2="\${y.toFixed(1)}"/><rect class="tip-pill" x="\${(tx-pw/2).toFixed(1)}" y="\${py.toFixed(1)}" width="\${pw.toFixed(1)}" height="14" rx="7"/><text class="tip-txt" x="\${tx.toFixed(1)}" y="\${(py+10).toFixed(1)}" text-anchor="middle">\${txt}</text>\`;
+    }
+  });
+  return s+tip+'</svg>';
 }
-const S={month:${currentMonth || 11},grain:'tuan',sel:'sanh',stage:'house',flow:'expense',selBar:null,selSlice:null,selPace:null,selDay:null,v:null};
+const S={month:${currentMonth || 11},grain:'tuan',sel:'sanh',stage:'house',flow:'expense',selBar:null,selSlice:null,selPace:null,selWd:null,v:null};
 const itemsWeeks=(M,list)=>{const w=Array(M.weeks.length).fill(0);list.forEach(it=>{w[Math.min(w.length-1,((it.d-1)/7)|0)]+=it.amt});return w};
 function viewFor(id){
   const M=month(S.month),norm=(a,l)=>a.map(v=>({v:Math.min(1,v/(l*1.15)),over:v>l}));
@@ -1616,18 +1635,23 @@ function panelHTML(){
   const paceLegend = \`<div class="pace-legend"><div class="pace-leg-items"><span class="pace-leg-it"><i class="pace-leg-sw" style="background:\${paceLineCol}"></i>Thực tế</span><span class="pace-leg-it"><i class="pace-leg-sw dash"></i>Hạn mức</span></div><span>TB: \${fmtK(paceAvg)}/ng</span></div>\`;
   const paceCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.trend} Tốc độ \${isIncome?'thu':'chi'} tháng</span><span class="da-leg-val \${paceStatusCls}">\${paceStatus}</span></div>\${paceChartSVG(allDayVals, endDay, monthCap, M.days, isIncome, S.selPace)}\${paceLegend}</section>\`;
 
-  // 5. Biểu đồ 3 — Bản Đồ Nhiệt Lịch Tháng (chạm ngày lọc lưới ảnh bên dưới)
-  const dailyThresh = isIncome
-    ? Math.max(100000, Math.round((M.income || 0) / Math.max(1, M.days)))
-    : activeCat
-    ? Math.max(20000, Math.round(LIMIT * 0.45))
-    : LIMIT;
-  const selDay = (S.selDay && S.selDay >= 1 && S.selDay <= M.days) ? S.selDay : null;
-  const selDayAmt = selDay ? (allDayVals[selDay - 1] || 0) : null;
-  const hmBadge = selDay
-    ? \`<button class="da-clear-btn" type="button" data-hday="\${selDay}" style="width:auto;padding:3px 9px;font-size:11.5px">N\${selDay}/\${M.m}: \${fmtK(selDayAmt)} ×</button>\`
-    : \`<span class="da-leg-val">Chạm ngày để lọc</span>\`;
-  const hmCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.cal} Lịch \${isIncome?'thu':'chi'}</span>\${hmBadge}</div>\${heatmapHTML(M, allDayVals, dailyThresh, selDay)}</section>\`;
+  // 5. Biểu đồ 3 — Hành Vi Theo Thứ Trong Tuần (T2–CN) (QĐ 354)
+  const yrNow=SELECTED_YEAR||new Date().getFullYear();
+  const wdVals=Array(7).fill(0);
+  for(let d=1;d<=M.days;d++){
+    const dow=(new Date(yrNow,M.m-1,d).getDay()+6)%7;
+    wdVals[dow]+=(allDayVals[d-1]||0);
+  }
+  const wdTot=wdVals.reduce((a,b)=>a+b,0);
+  const wkendVal=wdVals[5]+wdVals[6],wkdayVal=wdTot-wkendVal;
+  const wkendPct=wdTot>0?Math.round(wkendVal/wdTot*100):0,wkdayPct=wdTot>0?(100-wkendPct):0;
+  const selWd=(S.selWd!==null&&S.selWd>=0&&S.selWd<7)?S.selWd:null;
+  const wdNames=['T2','T3','T4','T5','T6','T7','CN'];
+  const wdBadge=selWd!==null
+    ? \`<button class="da-clear-btn" type="button" data-wd="\${selWd}" style="width:auto;padding:3px 9px;font-size:11.5px">\${wdNames[selWd]}: \${fmtK(wdVals[selWd])} ×</button>\`
+    : \`<span class="da-leg-val">\${wdTot>0?('Đỉnh '+wdNames[wdVals.indexOf(Math.max(...wdVals))]):'Chạm thứ để lọc'}</span>\`;
+  const wdSplitHTML = \`<div class="da-wd-split"><div class="da-wd-leg"><span><i class="da-wd-dot" style="background:\${isIncome?'#84B77C':'#F5CE5B'}"></i>Thường \${wkdayPct}%</span>\${!isIncome?'<span><i class="da-wd-dot" style="background:#F4A9BC"></i>Cuối tuần '+wkendPct+'%</span>':''}</div><span>Chạm cột để lọc</span></div>\`;
+  const wdCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.cal} Thứ trong tuần</span>\${wdBadge}</div><div class="chart">\${weekdayChartSVG(wdVals, selWd, isIncome)}</div>\${wdSplitHTML}</section>\`;
 
   // 6. Biểu đồ 4 — 3D Capsule Bar Chart ([4 Tuần | 7 Ngày])
   const startDay = Math.max(1, endDay - 6);
@@ -1647,9 +1671,11 @@ function panelHTML(){
   const grainToggle = \`<div class="da-chip-row"><button class="da-chip" type="button" data-grain="tuan" aria-pressed="\${isWeekGrain}">4 Tuần</button><button class="da-chip" type="button" data-grain="ngay7" aria-pressed="\${!isWeekGrain}">7 Ngày</button></div>\`;
   const barCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.bar} Theo \${isWeekGrain?'tuần':'7 ngày'}</span>\${grainToggle}</div><div class="chart">\${barsSVG(vals, lim, lbls, 1, 'Biểu đồ', fmtK(lim), S.selBar, isIncome)}</div></section>\`;
 
-  // 7. Nhật ký ảnh 3 cột gom theo ngày (tự lọc theo danh mục & ngày lịch nếu đang chọn)
+  // 7. Móc treo Ảnh Dạng Con Tem Thư trên dây mảnh (tối đa 3 tem / dây, gom theo ngày — QĐ 354)
   const pad2 = n => (n < 10 ? '0' + n : String(n));
-  const gridItems = selDay ? filteredItems.filter(it => it.d === selDay) : filteredItems;
+  const gridItems = selWd !== null
+    ? filteredItems.filter(it => ((new Date(yrNow, M.m - 1, it.d).getDay() + 6) % 7) === selWd)
+    : filteredItems;
   const dayGroups = [];
   const dayMap = new Map();
   gridItems.forEach((it, idx) => {
@@ -1660,24 +1686,31 @@ function panelHTML(){
     }
     dayMap.get(it.d).items.push({ ...it, _ci: catInfo(it.catKey, idx) });
   });
-  const noPhotosHint = (!isIncome && !activeCat && !selDay && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0))
+  const noPhotosHint = (!isIncome && !activeCat && selWd === null && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0))
     ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0"><span style="font:600 13px var(--f-body);color:var(--muted)">Chưa có bức ảnh nào trong tháng này</span><button class="da-pill-cta" type="button" id="goBooth">Chụp ngay</button></div>\`
     : '';
+  const wireLine='<svg class="da-wire-svg" viewBox="0 0 320 11" preserveAspectRatio="none" aria-hidden="true"><path d="M0,2 Q160,10 320,2" fill="none" stroke="rgba(43,33,24,0.22)" stroke-width="1.3"/></svg>';
   const gridBodyHTML = dayGroups.length
     ? \`<div class="da-day-list">\` + dayGroups.map(g => {
-        const tilesHTML = g.items.map(it => {
-          const txAttr = it.txId ? \` data-txid="\${esc(it.txId)}"\` : '';
-          if(it.photoUrl){
-            return \`<button class="da-tx-tile" type="button"\${txAttr}><img src="\${esc(it.photoUrl)}" alt="" /><span class="da-tile-amt">\${fmtK(it.amt)}</span></button>\`;
-          }
-          return \`<button class="da-tx-tile" type="button"\${txAttr} style="background:\${it._ci.c}33"><span class="da-tile-ico">\${catIconSVG(it._ci.p, 20)}</span><span class="da-tile-amt">\${fmtK(it.amt)}</span></button>\`;
-        }).join('');
-        return \`<div class="da-day-group"><div class="da-day-lbl">\${pad2(g.d)}/\${pad2(M.m)}</div><div class="da-day-grid">\${tilesHTML}</div></div>\`;
+        let shelves='';
+        for(let i=0;i<g.items.length;i+=3){
+          const chunk=g.items.slice(i,i+3);
+          const tilesHTML = chunk.map(it => {
+            const txAttr = it.txId ? \` data-txid="\${esc(it.txId)}"\` : '';
+            const inner = it.photoUrl
+              ? \`<img src="\${esc(it.photoUrl)}" alt="" /><span class="da-tile-amt">\${fmtK(it.amt)}</span>\`
+              : \`<span class="da-tile-ico">\${catIconSVG(it._ci.p, 20)}</span><span class="da-tile-amt">\${fmtK(it.amt)}</span>\`;
+            const innerBg = it.photoUrl ? '' : \` style="background:\${it._ci.c}44"\`;
+            return \`<button class="da-tx-tile da-stamp-tile" type="button"\${txAttr}><span class="da-pin" aria-hidden="true"></span><div class="da-stamp-inner"\${innerBg}>\${inner}</div></button>\`;
+          }).join('');
+          shelves+=\`<div class="da-wire-shelf">\${wireLine}<div class="da-day-grid">\${tilesHTML}</div></div>\`;
+        }
+        return \`<div class="da-day-group"><div class="da-day-lbl">\${pad2(g.d)}/\${pad2(M.m)}</div>\${shelves}</div>\`;
       }).join('') + \`</div>\`
     : \`<span style="font:600 13px var(--f-body);color:var(--muted)">Không có giao dịch nào</span>\`;
-  const detailCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.anh} Ảnh giao dịch</span><span class="da-leg-val">\${gridItems.length}</span></div>\${noPhotosHint}\${gridBodyHTML}</section>\`;
+  const detailCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.anh} Tem ảnh giao dịch</span><span class="da-leg-val">\${gridItems.length}</span></div>\${noPhotosHint}\${gridBodyHTML}</section>\`;
 
-  return \`<div class="da-flow">\${stickyDockHTML}\${donutCardHTML}\${paceCardHTML}\${hmCardHTML}\${barCardHTML}\${detailCardHTML}</div>\`;
+  return \`<div class="da-flow">\${stickyDockHTML}\${donutCardHTML}\${paceCardHTML}\${wdCardHTML}\${barCardHTML}\${detailCardHTML}</div>\`;
 }
 
 /* LOGIC CANVAS & HOẠT HỌA */
@@ -1908,16 +1941,16 @@ if(panelEl){
   }
   const paceEl=e.target.closest('[data-pace]');
   if(paceEl){S.selPace=Number(paceEl.dataset.pace);paintPanel();return}
-  const hdayEl=e.target.closest('[data-hday]');
-  if(hdayEl){const d=Number(hdayEl.dataset.hday);S.selDay=(S.selDay===d?null:d);paintPanel();return}
+  const wdEl=e.target.closest('[data-wd]');
+  if(wdEl){const w=Number(wdEl.dataset.wd);S.selWd=(S.selWd===w?null:w);paintPanel();return}
   const sliceBtn=e.target.closest('[data-slice]');
   if(sliceBtn){
     const k=sliceBtn.dataset.slice;
     S.selSlice=(k==='__all__' || S.selSlice===k)?null:k;
-    S.selBar=null;S.selPace=null;S.selDay=null;paintPanel();return;
+    S.selBar=null;S.selPace=null;S.selWd=null;paintPanel();return;
   }
   const flowBtn=e.target.closest('[data-flow]');
-  if(flowBtn){S.flow=flowBtn.dataset.flow;S.selBar=null;S.selSlice=null;S.selPace=null;S.selDay=null;paintPanel();return}
+  if(flowBtn){S.flow=flowBtn.dataset.flow;S.selBar=null;S.selSlice=null;S.selPace=null;S.selWd=null;paintPanel();return}
   const barEl=e.target.closest('[data-bar]');
   if(barEl){
     S.selBar=(S.selBar===Number(barEl.dataset.bar)?null:Number(barEl.dataset.bar));
@@ -1950,7 +1983,7 @@ window.syncData = function(data) {
   if (typeof data.isMasked === 'boolean') IS_MASKED = data.isMasked;
   if (typeof data.selectedYear === 'number') SELECTED_YEAR = data.selectedYear;
   if (typeof data.currentMonth === 'number') {
-    if(S.month !== data.currentMonth){S.selBar=null;S.selPace=null;S.selDay=null;}
+    if(S.month !== data.currentMonth){S.selBar=null;S.selPace=null;S.selWd=null;}
     S.month = data.currentMonth;
     delete MC[data.currentMonth];
   }

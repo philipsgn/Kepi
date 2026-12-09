@@ -2750,3 +2750,11 @@
 - **Bảng xếp hạng toàn bộ danh mục chi tiết (`.da-rank-list` chuẩn Ảnh 1) & Thang màu Lịch (`.da-hm-legend`):**
   - Ngay dưới 3D Donut hiển thị toàn bộ danh mục phát sinh kèm icon tròn pastel, thanh tiến trình bo tròn, số tiền và `%`; chạm bất kỳ dòng nào để lọc đồng bộ toàn Dashboard.
   - Thêm dải chú giải `.da-hm-legend` (`0đ` → `Cao`) bên dưới Bản đồ nhiệt lịch tháng.
+
+### Quyết định 354: Tab Nhà — Biểu Đồ Hành Vi Thứ Trong Tuần (`T2–CN`) & Móc Treo Ảnh Con Tem Thư (Stamps on Gallery Wire)
+- **Thay `Lịch chi` (đã có ở Tab Vườn) bằng Biểu Đồ Thứ Trong Tuần (`weekdayChartSVG` `T2–CN`):**
+  - Trả lời câu hỏi *"Thứ nào trong tuần mình hay vung tay nhất?"* với 7 cột viên thuốc 3D nổi bật cột đỉnh và phân biệt Ngày thường vs Cuối tuần (`T7–CN`), kèm dòng tóm tắt `.da-wd-split` (`Ngày thường: X% · Cuối tuần: Y%`).
+  - Chạm trực tiếp cột thứ (`data-wd="0..6"`) để xem số chi tiết và lọc khu Ảnh Tem thư bên dưới đúng các giao dịch của thứ đó.
+- **Dây Kẹp Móc Treo Ảnh Dạng Con Tem Thư (`.da-wire-shelf`, `.da-stamp-tile`, `.da-pin`):**
+  - Gom theo ngày giảm dần (`DD/MM`), chia tối đa 3 tem / dây treo mảnh hơi võng (`.da-wire-svg`).
+  - Mỗi giao dịch là một **con tem thư răng cưa giấy kem** (`radial-gradient` perforated edge + bóng 3D mềm) móc trên kẹp nhỏ `.da-pin`, nghiêng nhẹ tự nhiên (`-1.8deg` / `+1.2deg` / `-1.1deg`), bên trong hiện ảnh chụp hoặc ô pastel + icon danh mục cùng tem giá góc dưới phải; chạm tem mở `DayDetailBottomSheet`.

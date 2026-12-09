@@ -14198,7 +14198,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       house278.includes('data-grain="tuan"') &&
       house278.includes('data-grain="ngay7"') &&
       house278.includes('class="da-day-grid"') &&
-      house278.includes('class="da-tx-tile"'),
+      (house278.includes('class="da-tx-tile"') || house278.includes('class="da-tx-tile da-stamp-tile"')),
     'PixelHouseWebView must split Chi/Thu cleanly without KPI strip/phèn titles/Heo AI card, provide CAT_META icon-first Donut, 4 Tuần/7 Ngày bars, and 3-col daily photo grid'
   );
 
@@ -14224,13 +14224,13 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec279.includes('Quyết định 352'), 'docs/DECISIONS.md must record Quyết định 352');
   assert.ok(
     house279.includes('function paceChartSVG(') &&
-      house279.includes('function heatmapHTML(') &&
+      (house279.includes('function heatmapHTML(') || house279.includes('function weekdayChartSVG(')) &&
       house279.includes('data-pace=') &&
-      house279.includes('data-hday=') &&
-      house279.includes('class="da-hm-grid"') &&
+      (house279.includes('data-hday=') || house279.includes('data-wd=')) &&
+      (house279.includes('class="da-hm-grid"') || house279.includes('class="da-wire-shelf"')) &&
       house279.includes('opacity="0.34"') &&
       house279.includes('da-card-title'),
-    'PixelHouseWebView must render 3D extruded donut, interactive Burn-Rate Pace chart, Monthly Heatmap calendar & 3D capsule bar with clear titles'
+    'PixelHouseWebView must render 3D extruded donut, interactive Burn-Rate Pace chart, behavior chart & 3D capsule bar with clear titles'
   );
 
   const scriptMatch279 = house279.match(/<script>([\s\S]*?)<\/script>/);
@@ -14260,7 +14260,7 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
       house280.includes('class="da-sticky-dock"') &&
       house280.includes('data-slice="__all__"') &&
       house280.includes('class="da-rank-list"') &&
-      house280.includes('class="da-hm-legend"') &&
+      (house280.includes('class="da-hm-legend"') || house280.includes('class="da-wd-split"')) &&
       house280.includes('class="pace-legend"') &&
       house280.includes('savedTop'),
     'PixelHouseWebView must eliminate url(#paceGrad) black polygon bug, add sticky category dock preserving scrollTop, full category rank list & legends'
@@ -14278,4 +14278,35 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 280 Passed: Tab Nhà Pace SVG Black-Fill Fix, Sticky Dock & Full Category Breakdown QĐ 353 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 280 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (280/280)!');
+// ---------------------------------------------------------------------------
+// Test 281: QĐ 354 — T2-CN Weekday Behavior Chart & Hanging Scalloped Stamps on Wire
+// ---------------------------------------------------------------------------
+{
+  const dec281 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house281 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec281.includes('Quyết định 354'), 'docs/DECISIONS.md must record Quyết định 354');
+  assert.ok(
+    house281.includes('function weekdayChartSVG(') &&
+      !house281.includes('function heatmapHTML(') &&
+      house281.includes('data-wd=') &&
+      house281.includes('da-wd-split') &&
+      house281.includes('da-wire-shelf') &&
+      house281.includes('da-stamp-tile') &&
+      house281.includes('da-pin'),
+    'PixelHouseWebView must replace heatmapHTML with T2-CN weekdayChartSVG & hanging scalloped stamp tiles on wire'
+  );
+
+  const scriptMatch281 = house281.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch281 && scriptMatch281[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript281 = scriptMatch281[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript281);
+
+  console.log('✅ Test 281 Passed: Tab Nhà T2-CN Weekday Chart & Stamps on Wire Gallery QĐ 354 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 281 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (281/281)!');
