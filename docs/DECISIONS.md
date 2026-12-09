@@ -2672,3 +2672,12 @@
   - **`Phòng ảnh` (`anh` — Nhật ký ảnh):** Ảnh chụp & kỷ niệm (`REAL_PHOTOS`).
   - Mỗi phòng chỉ đánh giá số liệu và chỉ hiển thị **giao dịch & ảnh chụp thuộc đúng danh mục của phòng đó** (`roomItems` + `roomPhotos` lọc theo danh mục phòng).
 - **Dashboard 2 tab tinh gọn (`Biểu đồ` | `Ảnh & Mục`):** Giữ 2 tab `data-hud="overview"` (`Biểu đồ`) và `data-hud="detail"` (`Ảnh & Mục`), bỏ `text-overflow: ellipsis` ở `.hud-title` và `.hud-kpi b`.
+
+### Quyết định 346: Phần Dưới Banner Chuẩn Data Analyst (1 Luồng Thống Nhất, Icon-First, Interactive Donut/Pie Chart, Bỏ Từ Lóng)
+- **1 Luồng Data Analyst thống nhất từ Body tới Bottom (`PixelHouseWebView.tsx`):**
+  - Giữ cố định Banner 2.5D trên đầu (`max-height: 38vh`, `html, body, .house-app { overflow: hidden }`).
+  - Xóa bỏ chia 2 tab phụ (`Biểu đồ` | `Ảnh & Mục`) và các từ lóng cảm tính (`Ổn áp`, `Hơi cao`, `Vượt mức`, `hud-note`); vùng `.house-scroll-body` cuộn dọc mượt (`overflow-y: auto`) hiển thị trọn vẹn, thoáng mắt 4 khối phân tích theo thứ tự từ trên xuống dưới:
+    1. **Header gọn + gạt `↑ Chi` | `↓ Thu`** (tại Sảnh) dùng vector icon mảnh (`ICO`).
+    2. **KPI Strip Icon-First (`.da-kpis`):** 3 ô số liệu `tabular-nums` dùng icon thay nhãn chữ rườm rà.
+    3. **Interactive Donut / Pie Chart (`donutSVG`, `.da-card`):** Biểu đồ tròn rỗng tâm tương tác chạm lát cắt/chú giải (`data-slice`) hiển thị `%` và giá trị ngay tâm; ở Sảnh phân bổ 4 nhóm phòng kèm nút `›` nhảy nhanh vào từng phòng (`data-jump`); ở từng phòng phân bổ tỷ trọng các khoản chi/thu cụ thể của chính phòng đó.
+    4. **Biểu đồ nhịp chi/thu (`barsSVG`) + Bảng sao kê chi tiết & ảnh riêng từng phòng (`.da-list.hud-top3`, `.room-photo-strip`):** Liệt kê tối đa 10 khoản kèm ảnh thu nhỏ `tx-thumb`, thanh tỉ trọng và số tiền căn phải.

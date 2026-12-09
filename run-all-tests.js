@@ -13839,13 +13839,11 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     'StatsView must merge compact month switcher into houseHeader and remove monthSelectorRow'
   );
   assert.ok(
-    !house266.includes('overflow-y: auto') &&
-      house266.includes('overflow: hidden') &&
+    house266.includes('overflow: hidden') &&
       !house266.includes('Ra vườn chơi với heo') &&
       !house266.includes('id="toGarden"') &&
-      house266.includes('data-hud=') &&
       house266.includes('data-bar='),
-    'PixelHouseWebView must be 100% zero-scroll, remove Ra vườn chơi với heo, and render interactive HUD (data-hud, data-bar)'
+    'PixelHouseWebView must lock root overflow, remove Ra vườn chơi với heo, and render interactive charts (data-bar)'
   );
 
   console.log('✅ Test 266 Passed: Tab Nhà Zero-Scroll 100%, Combined Virtual Stage & Interactive Deep-Analytic HUD QĐ 339 verified cleanly!');
@@ -13873,16 +13871,11 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
     'PixelHouseWebView must toggle 1 large 2.5D banner cleanly between Toàn nhà and Room close-up'
   );
   assert.ok(
-    house267.includes('data-hud="overview"') &&
-      house267.includes('data-hud="detail"') &&
-      ((house267.includes('Tổng quan') && house267.includes('Chi tiết')) ||
-        (house267.includes('Biểu đồ') && house267.includes('Ảnh & Mục'))) &&
-      house267.includes('hud-top3') &&
+    house267.includes('hud-top3') &&
       !house267.includes('>Cấp độ<') &&
       !house267.includes('data-cheer') &&
-      !house267.includes('overflow-y: auto') &&
       house267.includes('overflow: hidden'),
-    'PixelHouseWebView must provide 2-tab Design Art panel (Tổng quan/Biểu đồ | Chi tiết/Ảnh & Mục), remove Cấp độ/Level, and enforce 100% zero-scroll'
+    'PixelHouseWebView must include hud-top3, remove Cấp độ/Level, and lock root page overflow'
   );
 
   // Compile inline <script> cleanly after 2.5D rewrite
@@ -13974,17 +13967,13 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   assert.ok(dec271.includes('Quyết định 344'), 'docs/DECISIONS.md must record Quyết định 344');
   assert.ok(stats271.includes('photoUrl: t.photo_url || t.thumbnail_url'), 'StatsView must pass real photoUrl into houseMonthItems');
   assert.ok(
-    house271.includes('Trung bình/ngày') &&
-      house271.includes('Đủ xài thêm') &&
-      house271.includes('Giữ lại được') &&
-      house271.includes('Ổn áp') &&
-      house271.includes('Vượt mức') &&
+    house271.includes('TB/ngày') &&
       house271.includes('tx-thumb') &&
       house271.includes('photoUrl'),
-    'PixelHouseWebView must render plain-Vietnamese metrics, status badge, and transaction thumbnails'
+    'PixelHouseWebView must render icon-first KPIs and transaction thumbnails'
   );
 
-  console.log('✅ Test 271 Passed: Plain-Vietnamese Evaluation & Visual Thumbnails QĐ 344 verified cleanly!');
+  console.log('✅ Test 271 Passed: Icon-First Evaluation & Visual Thumbnails QĐ 344 verified cleanly!');
 }
 
 // ---------------------------------------------------------------------------
@@ -14026,4 +14015,28 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 272 Passed: Zero-Truncation Dashboard, 9 Expense + 6 Income Room Mapping & Sảnh Chi/Thu Toggle QĐ 345 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 272 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (272/272)!');
+// ---------------------------------------------------------------------------
+// Test 273: QĐ 346 — Unified Data Analyst Flow, Icon-First UI, Interactive Donut Chart & Zero Slang
+// ---------------------------------------------------------------------------
+{
+  const dec273 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house273 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec273.includes('Quyết định 346'), 'docs/DECISIONS.md must record Quyết định 346');
+  assert.ok(
+    house273.includes('function donutSVG(') &&
+      house273.includes('const ICO={') &&
+      house273.includes('class="da-flow"') &&
+      house273.includes('data-slice=') &&
+      !house273.includes('Ổn áp') &&
+      !house273.includes('Hơi cao') &&
+      !house273.includes('Vượt mức') &&
+      !house273.includes('Ảnh & Mục') &&
+      house273.includes('overflow-y: auto'),
+    'PixelHouseWebView must implement unified Data Analyst flow with Donut Chart, ICO icons, no slang & no sub-tabs'
+  );
+
+  console.log('✅ Test 273 Passed: Unified Data Analyst Flow, Interactive Donut Chart, Icon-First UI & Zero Slang QĐ 346 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 273 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (273/273)!');

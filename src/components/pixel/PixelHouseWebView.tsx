@@ -224,14 +224,18 @@ export const PixelHouseWebView = forwardRef<
     .house-scroll-body {
       flex: 1;
       min-height: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       display: flex;
       flex-direction: column;
+      padding-bottom: 12px;
     }
+    .house-scroll-body::-webkit-scrollbar { display: none; }
     .scene.house canvas, .scene.room canvas {
       width: 100%;
       height: auto;
-      max-height: 43vh;
+      max-height: 38vh;
       object-fit: contain;
       display: block;
     }
@@ -438,101 +442,213 @@ export const PixelHouseWebView = forwardRef<
       color: var(--muted);
     }
 
-    /* ---- HUD PHÂN TÍCH SÂU + GAMIFICATION MINIMALIST THIN (0 SCROLL — QĐ 339) ---- */
+    /* ---- DATA ANALYST FLOW THỐNG NHẤT (1 LUỒNG, ICON-FIRST, DONUT + BAR + SAO KÊ & ẢNH — QĐ 346) ---- */
     .panel {
-      flex: 1;
-      min-height: 0;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
       margin-top: 0;
     }
-    .hud-card {
-      flex: 1;
-      min-height: 0;
-      background: var(--card);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
-      border-radius: 16px;
-      padding: 10px 12px;
+    .da-flow {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      overflow: hidden;
+      gap: 8px;
     }
-    .hud-top {
+    .da-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
+      padding: 2px 2px 0;
     }
-    .hud-title-wrap {
-      display: flex;
+    .da-room-badge {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-width: 0;
-      flex: 1;
-      flex-wrap: wrap;
-    }
-    .hud-title {
-      font: 800 13.5px/1.15 var(--f-display);
+      font: 800 14px/1.15 var(--f-display);
       color: var(--ink);
     }
-    .hud-status {
+    .da-room-badge svg, .da-card-head svg, .da-kpi-lbl svg {
       flex: none;
-      border-radius: 999px;
-      padding: 2px 7px;
-      font: 800 10px/1.1 var(--f-body);
-      white-space: nowrap;
+      display: block;
     }
-    .hud-status.ok { background: rgba(94, 154, 87, 0.16); color: #2E6B28; }
-    .hud-status.warn { background: rgba(244, 185, 59, 0.24); color: #8A5800; }
-    .hud-status.bad { background: rgba(224, 69, 43, 0.16); color: #B42318; }
-    .flow-toggle {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
-      background: var(--screen);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.12)' : 'rgba(43, 33, 24, 0.10)'};
-      border-radius: 10px;
+    .da-flow-toggle {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--card);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.14)'};
+      border-radius: 999px;
       padding: 2px;
     }
     .flow-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: 700 11px/1.2 var(--f-body);
-      padding: 4px 6px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .flow-btn[aria-pressed="true"] {
-      background: var(--card);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(43, 33, 24, 0.10);
-    }
-    .leg-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      margin-top: 4px;
-    }
-    .leg-btn {
-      border: 0;
-      background: transparent;
-      padding: 0;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font: 700 10.5px/1.2 var(--f-body);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 11px/1.1 var(--f-body);
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .flow-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--screen);
+    }
+    .da-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .da-kpi {
+      background: var(--card);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
+      border-radius: 12px;
+      padding: 8px 9px;
+    }
+    .da-kpi-lbl {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font: 700 10px/1.1 var(--f-body);
+      color: var(--muted);
+    }
+    .da-kpi b {
+      display: block;
+      font: 800 13.5px/1.25 var(--f-display);
+      font-variant-numeric: tabular-nums;
+      margin-top: 3px;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .da-kpi.ok b { color: var(--green); }
+    .da-kpi.bad b { color: var(--red); }
+    .da-card {
+      background: var(--card);
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .da-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .da-card-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font: 800 12px/1.2 var(--f-body);
+      color: var(--ink);
+    }
+    .da-chip-row {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--screen);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .da-chip {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 10.5px/1.1 var(--f-body);
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .da-chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--screen);
+    }
+    .da-donut-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .da-donut-svg {
+      width: 96px;
+      height: 96px;
+      flex: none;
+    }
+    .dn-seg { cursor: pointer; transition: stroke-width .12s; }
+    .da-donut-leg {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .da-leg-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .da-leg-btn {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid transparent;
+      background: var(--screen);
+      border-radius: 8px;
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font: 700 11px/1.2 var(--f-body);
       color: var(--ink);
       cursor: pointer;
     }
-    .leg-btn i {
+    .da-leg-btn[aria-pressed="true"] {
+      border-color: var(--ink);
+    }
+    .da-leg-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .da-leg-dot {
       width: 8px;
       height: 8px;
       border-radius: 2px;
-      display: inline-block;
+      flex: none;
+    }
+    .da-leg-val {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+    .da-jump-btn {
+      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.14)' : 'rgba(43, 33, 24, 0.12)'};
+      background: var(--screen);
+      color: var(--ink);
+      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      font: 800 13px/1 var(--f-body);
+      cursor: pointer;
+      flex: none;
+    }
+    .hud-chart-bar-read {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 11px/1.2 var(--f-body);
+      color: var(--muted);
+    }
+    .hud-chart-bar-read b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .da-card .chart svg {
+      width: 100%;
+      max-height: 98px;
+      display: block;
     }
     .room-photo-strip {
       display: flex;
@@ -543,148 +659,77 @@ export const PixelHouseWebView = forwardRef<
     }
     .room-photo-strip::-webkit-scrollbar { display: none; }
     .room-photo-chip {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
       object-fit: cover;
       border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.16)'};
       flex: none;
     }
-    .hud-tabs {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--screen);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.12)' : 'rgba(43, 33, 24, 0.10)'};
-      border-radius: 999px;
-      padding: 2px;
-      flex: none;
-    }
-    .hud-tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: 700 11px/1.2 var(--f-body);
-      padding: 4px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .hud-tab[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--screen);
-    }
-    .hud-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .hud-kpis.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hud-kpi {
-      background: var(--screen);
-      border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.10)' : 'rgba(43, 33, 24, 0.08)'};
-      border-radius: 10px;
-      padding: 6px 8px;
-    }
-    .hud-kpi span {
-      display: block;
-      font: 700 10px/1.1 var(--f-body);
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .hud-kpi b {
-      display: block;
-      font: 800 13px/1.2 var(--f-display);
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-    .hud-kpi.ok b { color: var(--green); }
-    .hud-kpi.bad b { color: var(--red); }
-    .hud-chart-wrap {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .hud-chart-bar-read {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font: 700 11px/1.2 var(--f-body);
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .hud-chart-bar-read b { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .hud-chart-wrap svg {
-      width: 100%;
-      max-height: 92px;
-      display: block;
-    }
-    .hud-note {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 9px;
-      background: var(--screen);
-      border-radius: 10px;
-      font: 600 11.5px/1.25 var(--f-body);
-      color: var(--ink);
-    }
-    .hud-note canvas { width: 24px; height: 20px; flex: none; image-rendering: pixelated; }
-    .hud-top3 {
+    .da-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: 2px 2px 0;
+      gap: 4px;
     }
-    .hud-top3 li {
+    .da-list li {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font: 600 11.5px/1.25 var(--f-body);
-      color: var(--ink);
-      padding: 3px 0;
+      padding: 5px 0;
       border-top: 1px dashed ${isPink ? 'rgba(136, 19, 55, 0.12)' : 'rgba(43, 33, 24, 0.10)'};
+      font: 600 11.5px/1.2 var(--f-body);
+      color: var(--ink);
     }
-    .hud-top3 li:first-child { border-top: 0; }
+    .da-list li:first-child { border-top: 0; }
     .hud-tx-main {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
       flex: 1;
+    }
+    .hud-tx-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
     .hud-tx-name {
-      flex: 1;
-      min-width: 0;
       line-height: 1.2;
+      color: var(--ink);
+    }
+    .hud-tx-name small { color: var(--muted); font-weight: 600; }
+    .da-bar-mini {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--screen);
+      overflow: hidden;
+    }
+    .da-bar-mini i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
     }
     .tx-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       flex: none;
       object-fit: cover;
       border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.16)'};
       background: var(--screen);
       image-rendering: pixelated;
     }
-    .hud-top3 small { color: var(--muted); font-weight: 600; }
-    .hud-top3 b { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; }
-    .hud-action-row {
-      display: flex;
-      gap: 6px;
-    }
     .hud-btn {
-      flex: 1;
+      width: 100%;
       border: 1px solid ${isPink ? 'rgba(136, 19, 55, 0.16)' : 'rgba(43, 33, 24, 0.14)'};
-      background: var(--screen);
+      background: var(--card);
       color: var(--ink);
       border-radius: 12px;
-      padding: 7px 10px;
+      padding: 8px 12px;
       font: 700 12px/1.2 var(--f-body);
       cursor: pointer;
       text-align: center;
@@ -692,6 +737,7 @@ export const PixelHouseWebView = forwardRef<
     .hud-btn.primary {
       background: var(--ink);
       color: var(--screen);
+      border-color: var(--ink);
     }
     .chart .b { cursor: pointer; transition: opacity .12s; }
     .chart .b.sel { stroke: var(--ink); stroke-width: 2.5; }
@@ -1587,23 +1633,42 @@ const photosCard=(title,items)=>\`<section class="card"><div class="label">\${ti
 const topList=(items)=>items.length?\`<ul class="list">\`+items.map(it=>\`<li><span>\${it.name}<small> · ngày \${it.d}</small></span><b>\${money(it.amt)}</b></li>\`).join('')+\`</ul>\`:\`<p class="sub">Chưa có giao dịch nào.</p>\`;
 
 function insight(id,M){
-  const pct=k=>M.total>0?Math.round((M.cat[k]||0)/M.total*100):0;
-  if(id==='sanh'){
-    if(S.flow==='income'){
-      return M.incomeSum>0
-        ? \`Tháng này ghi nhận \${M.incomeItems.length} khoản thu. Lớn nhất là \${biggest(M,'thu').name}.\`
-        : \`Ngân sách tháng \${fmtK(M.income)} đ. Chưa phát sinh khoản thu thêm nào.\`;
-    }
-    return M.over?\`Tháng này lố hạn mức \${M.over} ngày. Chạm từng phòng trên nhà để soi chi tiết.\`:'Chưa ngày nào lố hạn mức. Cả nhà đang giữ ví rất đều tay!';
-  }
-  if(id==='bep')return \`Ăn uống & cà phê chiếm \${pct('an')}% tháng. Món to nhất: \${biggest(M,'an').name}.\`;
-  if(id==='khach')return M.cat.mua?\`Mua sắm, điện tử & nhà cửa \${fmtK(M.cat.mua)} đ. Lớn nhất: \${biggest(M,'mua').name}.\`:'Chưa phát sinh mua sắm & nhà cửa trong tháng này.';
-  if(id==='lamviec')return \`Đi lại & học tập \${fmtK(M.cat.di)} đ (\${M.items.filter(i=>i.cat==='di').length} khoản trong tháng).\`;
-  if(id==='ngu')return M.cat.ngu?\`Đồ cá nhân, sức khỏe & gia đình hết \${fmtK(M.cat.ngu)} đ. To nhất: \${biggest(M,'ngu').name}.\`:'Đồ dùng cá nhân & gia đình tháng này rất gọn, chưa phát sinh khoản chi.';
-  return \`Phòng lưu \${Array.isArray(REAL_PHOTOS)?REAL_PHOTOS.length:0} tấm ảnh chụp chi tiêu & kỷ niệm trong tháng.\`;
+  if(id==='sanh')return 'Chi: '+fmtK(M.total)+' đ · Thu: '+fmtK(M.income)+' đ';
+  const r=HR[id],roomCat=id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':id==='ngu'?'ngu':null;
+  if(roomCat)return r.n+': '+fmtK(M.cat[roomCat]||0)+' đ';
+  return r.n+': '+(Array.isArray(REAL_PHOTOS)?REAL_PHOTOS.length:0)+' ảnh';
 }
-
-const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',stage:'house',hudTab:'overview',flow:'expense',selBar:null,v:null};
+const ICO={
+  sanh:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L7 2l5 4.5v5.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.5Z"/></svg>',
+  bep:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v4a2 2 0 0 0 4 0V2M5 6v6M10 2v10"/></svg>',
+  khach:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5h9l-.7 7H3.2L2.5 5Z"/><path d="M5 5V3.5a2 2 0 0 1 4 0V5"/></svg>',
+  lamviec:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5"/><path d="M8.8 5.2L6.2 6.2 5.2 8.8l2.6-1 1-2.6Z"/></svg>',
+  ngu:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.8s-4.5-2.7-4.5-5.7A2.5 2.5 0 0 1 7 4.4a2.5 2.5 0 0 1 4.5 1.7c0 3-4.5 5.7-4.5 5.7Z"/></svg>',
+  anh:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.5" width="10.4" height="7.5" rx="1.6"/><circle cx="7" cy="7.3" r="2"/></svg>',
+  down:'<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v9.5M3.5 8 7 11.5 10.5 8"/></svg>',
+  up:'<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V2.5M3.5 6 7 2.5 10.5 6"/></svg>',
+  wallet:'<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="11" height="8" rx="1.8"/><path d="M9.5 7h2"/></svg>',
+  pie:'<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 8A5.2 5.2 0 1 1 6 1.8V7h6.2Z"/><path d="M8.5 1.8A5.2 5.2 0 0 1 12.2 5.5H8.5V1.8Z"/></svg>',
+  bar:'<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12V7.5M7 12V3M11.5 12V5.5"/></svg>',
+  list:'<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5h7.5M4.5 7h7.5M4.5 10.5h7.5M2 3.5h.4M2 7h.4M2 10.5h.4"/></svg>',
+  avg:'<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l3.2-3.2 2.2 2.1L11.8 4"/></svg>',
+  clock:'<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5"/><path d="M7 4.2V7l2 1.3"/></svg>'
+};
+function donutSVG(slices,centerTop,centerSub,selKey){
+  const R=34,C=2*Math.PI*R,tot=slices.reduce((a,s)=>a+s.val,0);
+  if(tot<=0){
+    return \`<svg class="da-donut-svg" viewBox="0 0 92 92" role="img" aria-label="Biểu đồ tỷ trọng trống"><circle cx="46" cy="46" r="\${R}" fill="none" stroke="var(--line)" stroke-width="12"/><text x="46" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">0%</text><text x="46" y="58" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)">0 đ</text></svg>\`;
+  }
+  let off=0,segs='';
+  slices.forEach(sl=>{
+    if(sl.val<=0)return;
+    const len=(sl.val/tot)*C,sw=(selKey===sl.k)?15:12;
+    segs+=\`<circle class="dn-seg" data-slice="\${sl.k}" cx="46" cy="46" r="\${R}" fill="none" stroke="\${sl.color}" stroke-width="\${sw}" stroke-dasharray="\${len.toFixed(2)} \${(C-len).toFixed(2)}" stroke-dashoffset="\${(-off).toFixed(2)}" transform="rotate(-90 46 46)"/>\`;
+    off+=len;
+  });
+  return \`<svg class="da-donut-svg" viewBox="0 0 92 92" role="img" aria-label="Biểu đồ tỷ trọng">\${segs}<text x="46" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">\${centerTop}</text><text x="46" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">\${centerSub}</text></svg>\`;
+}
+const S={month:${currentMonth || 11},grain:'thang',sel:'sanh',stage:'house',flow:'expense',selBar:null,selSlice:null,v:null};
 const SAV={goals:[['Quỹ khẩn cấp',12400000,30000000],['Du lịch Đà Lạt',3200000,10000000],['Mua laptop',2500000,20000000]],trend:[6.2,8.1,9.4,11.9,15.6,18.1],tl:['T6','T7','T8','T9','T10','T11']};
 function viewFor(id){
   const M=month(S.month),norm=(a,l)=>a.map(v=>({v:Math.min(1,v/(l*1.15)),over:v>l}));
@@ -1631,10 +1696,7 @@ function portalHTML(id){
 }
 
 function panelHTML(id){
-  const M=month(S.month),r=HR[id],tab=(S.hudTab==='detail'?'detail':'overview'),isIncome=(id==='sanh'&&S.flow==='income');
-  const tabsBar=\`<div class="hud-tabs" role="tablist"><button class="hud-tab" type="button" data-hud="overview" aria-pressed="\${tab==='overview'}">Biểu đồ</button><button class="hud-tab" type="button" data-hud="detail" aria-pressed="\${tab==='detail'}">Ảnh & Mục</button></div>\`;
-
-  // Phân loại chính xác theo từng phòng (không trộn ảnh/dữ liệu phòng khác)
+  const M=month(S.month),r=HR[id],isIncome=(id==='sanh'&&S.flow==='income');
   const todayDay = Math.max(1, new Date().getDate());
   const elapsed = (M.m === (new Date().getMonth() + 1)) ? todayDay : M.days;
   const roomCat = id==='bep'?'an':id==='khach'?'mua':id==='lamviec'?'di':id==='ngu'?'ngu':null;
@@ -1642,106 +1704,117 @@ function panelHTML(id){
   const roomItems = (isIncome ? M.incomeItems : M.items.filter(i => !roomCat || i.cat === roomCat)).sort((a,b)=>b.amt-a.amt);
   const burnPerDay = Math.round(roomTotal / Math.max(1, elapsed));
   const remainingBudget = Math.max(0, (M.income || 0) - M.total);
-  const overallBurn = Math.round(M.total / Math.max(1, elapsed));
-  const runwayDays = overallBurn > 0 ? Math.min(999, Math.round(remainingBudget / overallBurn)) : 999;
   const saveRate = (M.income || 0) > 0 ? Math.max(0, Math.round(((M.income - M.total) / M.income) * 100)) : 0;
 
-  let statusLabel = 'Ổn áp', statusCls = 'ok';
-  if (roomCat) {
-    const ratio = BUDGET[roomCat] > 0 ? (roomTotal / BUDGET[roomCat]) : 0;
-    if (ratio > 1) { statusLabel = 'Vượt mức'; statusCls = 'bad'; }
-    else if (ratio > 0.8) { statusLabel = 'Hơi cao'; statusCls = 'warn'; }
-  } else if (id === 'sanh') {
-    if (isIncome) statusLabel = M.incomeSum > 0 ? 'Có thu mới' : 'Ngân sách';
-    else if (M.over > 3) { statusLabel = 'Vượt mức'; statusCls = 'bad'; }
-    else if (M.over > 0) { statusLabel = 'Hơi cao'; statusCls = 'warn'; }
-  } else if (id === 'anh') {
-    statusLabel = (Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0) + ' ảnh';
-  }
-
-  const topRow=\`<div class="hud-top"><div class="hud-title-wrap"><span class="hud-title">\${r.n} · \${r.sub}</span><span class="hud-status \${statusCls}">\${statusLabel}</span></div>\${tabsBar}</div>\`;
+  // 1. Header phòng + Gạt Chi/Thu (tại Sảnh)
   const flowToggle = id === 'sanh'
-    ? \`<div class="flow-toggle" role="tablist"><button class="flow-btn" type="button" data-flow="expense" aria-pressed="\${S.flow==='expense'}">Chi tiêu (\${fmtK(M.total)} đ)</button><button class="flow-btn" type="button" data-flow="income" aria-pressed="\${S.flow==='income'}">Thu nhập (\${fmtK(M.income)} đ)</button></div>\`
+    ? \`<div class="da-flow-toggle" role="tablist"><button class="flow-btn" type="button" data-flow="expense" aria-pressed="\${S.flow==='expense'}">\${ICO.up} Chi</button><button class="flow-btn" type="button" data-flow="income" aria-pressed="\${S.flow==='income'}">\${ICO.down} Thu</button></div>\`
     : '';
+  const headHTML = \`<div class="da-head"><div class="da-room-badge">\${ICO[id]||ICO.sanh}<span>\${r.n} · \${r.sub}</span></div>\${flowToggle}</div>\`;
 
-  let bodyHTML = '';
-  if (tab === 'overview') {
-    const kpisHTML = id === 'sanh'
-      ? (isIncome
-        ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu nhập</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Đã chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Giữ lại</span><b>\${saveRate}%</b></div></div>\`
-        : \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Thu nhập</span><b>\${fmtK(M.income)} đ</b></div><div class="hud-kpi bad"><span>Đã chi</span><b>\${fmtK(M.total)} đ</b></div><div class="hud-kpi ok"><span>Còn lại</span><b>\${fmtK(Math.max(0, M.income - M.total))} đ</b></div></div>\`)
-      : id === 'anh'
-      ? \`<div class="hud-kpis two"><div class="hud-kpi"><span>Ảnh tháng này</span><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="hud-kpi bad"><span>Tổng chi</span><b>\${fmtK(M.total)} đ</b></div></div>\`
-      : \`<div class="hud-kpis two"><div class="hud-kpi"><span>Đã chi</span><b>\${fmtK(roomTotal)} đ</b></div><div class="hud-kpi"><span>Chiếm cả nhà</span><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
+  // 2. KPI Strip (Icon-First, rõ số liệu, không chữ thừa)
+  const kpisHTML = id === 'sanh'
+    ? (isIncome
+      ? \`<div class="da-kpis"><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.down} Tổng thu</div><b>\${fmtK(M.income)} đ</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Tổng chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn giữ</div><b>\${saveRate}%</b></div></div>\`
+      : \`<div class="da-kpis"><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.down} Thu</div><b>\${fmtK(M.income)} đ</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn</div><b>\${fmtK(remainingBudget)} đ</b></div></div>\`)
+    : id === 'anh'
+    ? \`<div class="da-kpis"><div class="da-kpi"><div class="da-kpi-lbl">\${ICO.anh} Số ảnh</div><b>\${Array.isArray(REAL_PHOTOS) ? REAL_PHOTOS.length : 0} ảnh</b></div><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Tổng chi</div><b>\${fmtK(M.total)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.wallet} Còn</div><b>\${fmtK(remainingBudget)} đ</b></div></div>\`
+    : \`<div class="da-kpis"><div class="da-kpi bad"><div class="da-kpi-lbl">\${ICO.up} Đã chi</div><b>\${fmtK(roomTotal)} đ</b></div><div class="da-kpi"><div class="da-kpi-lbl">\${ICO.avg} TB/ngày</div><b>\${fmtK(burnPerDay)} đ</b></div><div class="da-kpi ok"><div class="da-kpi-lbl">\${ICO.clock} Tỉ trọng</div><b>\${M.total>0?Math.round(roomTotal/M.total*100):0}%</b></div></div>\`;
 
-    const vals = isIncome
-      ? (S.grain === 'thang' ? M.incomeDayTot : M.incomeWeeks)
-      : (roomCat ? catWeeks(M, roomCat) : (S.grain === 'thang' ? M.dayTot : M.weeks));
-    const lim = isIncome
-      ? Math.max(100000, Math.round((M.income || 0) / (S.grain === 'thang' ? M.days : Math.max(1, M.weeks.length))))
-      : (roomCat ? BUDGET[roomCat] : (S.grain === 'thang' ? LIMIT : LIMIT * 7));
-    const lbls = roomCat ? weekLabels(vals.length) : (S.grain === 'thang' ? dayLabels(M.days) : weekLabels(vals.length));
-    const every = (!roomCat && S.grain === 'thang') ? 5 : 1;
-    const selVal = (S.selBar !== null && S.selBar >= 0 && S.selBar < vals.length) ? vals[S.selBar] : null;
-    const selLbl = (S.selBar !== null && S.selBar >= 0 && S.selBar < lbls.length) ? lbls[S.selBar] : null;
-    const readoutText = selVal !== null
-      ? \`\${S.grain==='thang'&&!roomCat?'Ngày ':'Tuần '}\${selLbl}: <b>\${money(selVal)}</b>\`
-      : \`Chạm vào cột để xem chi tiết\`;
-
-    const noPhotosYet = id === 'anh' && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0);
-    const chartInner = noPhotosYet
-      ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0"><span class="sub" style="margin:0">Chưa có bức ảnh nào trong tháng này</span><button class="hud-btn primary" type="button" id="goBooth">Chụp ngay</button></div>\`
-      : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span>\${!roomCat?\`<button class="hud-tab" type="button" data-grain="\${S.grain==='thang'?'tuan':'thang'}" aria-pressed="true">\${S.grain==='thang'?'Theo tuần':'Theo ngày'}</button>\`:''}</div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, isIncome ? ('tb ' + fmtK(lim)) : fmtK(lim), S.selBar, isIncome)}</div>\`;
-
-    bodyHTML = \`\${flowToggle}\${kpisHTML}<div class="hud-chart-wrap">\${chartInner}</div>\${(id==='sanh'&&!isIncome)?stackHTML(M):''}<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>\${insight(id, M)}</span></div>\`;
+  // 3. Interactive Donut / Pie Chart (Cơ cấu chi / thu theo từng phòng)
+  const SLICE_PAL=['#F4B93B','#F08DA4','#6DA9D9','#7FB5A6'];
+  let slices=[];
+  if(id==='sanh'&&!isIncome){
+    slices=Object.keys(CATS).map(k=>({k,label:CATS[k].n,val:M.cat[k]||0,color:CATS[k].c,room:CATS[k].room}));
   } else {
-    const esc = v => String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-    let previewRows = [];
-    if (id === 'anh' && Array.isArray(REAL_PHOTOS) && REAL_PHOTOS.length > 0) {
-      previewRows = REAL_PHOTOS.slice(0, 3).map(p => ({
-        name: p.name || 'Ảnh chi tiêu',
-        sub: p.date ? new Date(p.date).getDate() + '/' + M.m : ('tháng ' + M.m),
-        amt: Number(p.amount) || 0,
-        kind: 'pho',
-        photoUrl: p.url || ''
-      }));
-    } else {
-      previewRows = roomItems.slice(0, 3).map(it => ({
-        name: it.name,
-        sub: 'ngày ' + it.d,
-        amt: it.amt,
-        kind: it.kind || 'pho',
-        photoUrl: it.photoUrl || ''
-      }));
-    }
-    const roomPhotosOnly = previewRows.filter(rw => Boolean(rw.photoUrl)).slice(0, 4);
-    const photoStripHTML = roomPhotosOnly.length > 0
-      ? \`<div class="room-photo-strip">\` + roomPhotosOnly.map(rw => \`<img class="room-photo-chip" src="\${esc(rw.photoUrl)}" alt="\${esc(rw.name)}" />\`).join('') + \`</div>\`
-      : '';
-    const top3HTML = previewRows.length
-      ? \`<ul class="hud-top3">\` + previewRows.map(row => {
-          const thumbHTML = row.photoUrl
-            ? \`<img class="tx-thumb" src="\${esc(row.photoUrl)}" alt="\${esc(row.name)}" />\`
-            : \`<canvas class="tx-thumb" width="24" height="24" data-k="\${esc(row.kind)}" aria-hidden="true"></canvas>\`;
-          return \`<li><div class="hud-tx-main">\${thumbHTML}<span class="hud-tx-name">\${esc(row.name)} <small>· \${esc(row.sub)}</small></span></div><b>\${money(row.amt)}</b></li>\`;
-        }).join('') + \`</ul>\`
-      : \`<div class="hud-note"><canvas data-pig width="24" height="20" aria-hidden="true"></canvas><span>Chưa có \${isIncome ? 'khoản thu' : 'giao dịch'} & ảnh riêng nào ở phòng này.</span></div>\`;
-    const portalBtn = HOUSE_PORTALS[id]
-      ? \`<button class="hud-btn primary" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button>\`
-      : (id === 'anh' ? \`<button class="hud-btn primary" type="button" id="goBooth">Chụp ảnh mới</button>\` : '');
-    const kpiTriple = isIncome
-      ? \`<div class="hud-kpis"><div class="hud-kpi ok"><span>Số khoản thu</span><b>\${M.incomeItems.length} khoản</b></div><div class="hud-kpi ok"><span>Lớn nhất</span><b>\${fmtK(biggest(M,'thu').amt)} đ</b></div><div class="hud-kpi ok"><span>Giữ lại được</span><b>\${saveRate}%</b></div></div>\`
-      : \`<div class="hud-kpis"><div class="hud-kpi bad"><span>Trung bình/ngày</span><b>\${fmtK(burnPerDay)} đ</b></div><div class="hud-kpi ok"><span>Đủ xài thêm</span><b>\${runwayDays >= 999 ? 'Thoải mái' : runwayDays + ' ngày'}</b></div><div class="hud-kpi ok"><span>Giữ lại được</span><b>\${saveRate}%</b></div></div>\`;
-    bodyHTML = \`
-      \${flowToggle}
-      \${kpiTriple}
-      \${photoStripHTML}
-      \${top3HTML}
-      \${portalBtn ? \`<div class="hud-action-row">\${portalBtn}</div>\` : ''}
-    \`;
+    const topSrc=(id==='anh'&&Array.isArray(REAL_PHOTOS)&&REAL_PHOTOS.length>0)
+      ? REAL_PHOTOS.map((p,idx)=>({k:'p'+idx,label:p.name||'Ảnh',val:Math.max(1,Number(p.amount)||1)}))
+      : roomItems.map((it,idx)=>({k:'i'+idx,label:it.name,val:it.amt}));
+    const sorted=[...topSrc].sort((a,b)=>b.val-a.val);
+    const head3=sorted.slice(0,3);
+    const restSum=sorted.slice(3).reduce((a,b)=>a+b.val,0);
+    slices=head3.map((s,i)=>({k:s.k,label:s.label,val:s.val,color:SLICE_PAL[i]}));
+    if(restSum>0)slices.push({k:'rest',label:'Khác',val:restSum,color:SLICE_PAL[3]});
   }
+  const sliceTot=slices.reduce((a,s)=>a+s.val,0);
+  const activeSlice=slices.find(s=>s.k===S.selSlice)||(slices.find(s=>s.val>0)||null);
+  const centerTop=activeSlice&&sliceTot>0 ? (Math.round(activeSlice.val/sliceTot*100)+'%') : '0%';
+  const centerSub=activeSlice&&sliceTot>0 ? (fmtK(activeSlice.val)+' đ') : '0 đ';
+  const esc = v => String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const legHTML = slices.length && sliceTot > 0
+    ? slices.map(sl=>{
+        const pct = Math.round(sl.val/sliceTot*100);
+        const pressed = activeSlice && activeSlice.k === sl.k;
+        const jumpHTML = sl.room ? \`<button class="da-jump-btn" type="button" data-jump="\${sl.room}" aria-label="Mở \${esc(sl.label)}">›</button>\` : '';
+        return \`<div class="da-leg-row"><button class="da-leg-btn" type="button" data-slice="\${sl.k}" aria-pressed="\${pressed}"><span class="da-leg-lbl"><i class="da-leg-dot" style="background:\${sl.color}"></i><span>\${esc(sl.label)}</span></span><span class="da-leg-val">\${pct}% · \${fmtK(sl.val)}</span></button>\${jumpHTML}</div>\`;
+      }).join('')
+    : \`<span style="font:600 11.5px var(--f-body);color:var(--muted)">Chưa có số liệu trong mục này</span>\`;
+  const donutCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.pie} Cơ cấu \${isIncome?'thu':'chi'}</span><span class="da-leg-val">\${activeSlice&&sliceTot>0?esc(activeSlice.label):''}</span></div><div class="da-donut-row">\${donutSVG(slices,centerTop,centerSub,activeSlice?activeSlice.k:null)}<div class="da-donut-leg">\${legHTML}</div></div></section>\`;
 
-  return \`<section class="hud-card">\${topRow}\${bodyHTML}</section>\`;
+  // 4. Interactive Trend Bar Chart (Nhịp chi / thu theo ngày hoặc tuần)
+  const vals = isIncome
+    ? (S.grain === 'thang' ? M.incomeDayTot : M.incomeWeeks)
+    : (roomCat ? catWeeks(M, roomCat) : (S.grain === 'thang' ? M.dayTot : M.weeks));
+  const lim = isIncome
+    ? Math.max(100000, Math.round((M.income || 0) / (S.grain === 'thang' ? M.days : Math.max(1, M.weeks.length))))
+    : (roomCat ? BUDGET[roomCat] : (S.grain === 'thang' ? LIMIT : LIMIT * 7));
+  const lbls = roomCat ? weekLabels(vals.length) : (S.grain === 'thang' ? dayLabels(M.days) : weekLabels(vals.length));
+  const every = (!roomCat && S.grain === 'thang') ? 5 : 1;
+  const selVal = (S.selBar !== null && S.selBar >= 0 && S.selBar < vals.length) ? vals[S.selBar] : null;
+  const selLbl = (S.selBar !== null && S.selBar >= 0 && S.selBar < lbls.length) ? lbls[S.selBar] : null;
+  const readoutText = selVal !== null
+    ? \`\${S.grain==='thang'&&!roomCat?'Ngày ':'Tuần '}\${selLbl}: <b>\${money(selVal)}</b>\`
+    : \`Chạm cột để xem số chi tiết\`;
+  const grainToggle = !roomCat
+    ? \`<div class="da-chip-row"><button class="da-chip" type="button" data-grain="thang" aria-pressed="\${S.grain==='thang'}">Ngày</button><button class="da-chip" type="button" data-grain="tuan" aria-pressed="\${S.grain==='tuan'}">Tuần</button></div>\`
+    : '';
+  const noPhotosYet = id === 'anh' && (!Array.isArray(REAL_PHOTOS) || REAL_PHOTOS.length === 0);
+  const barInner = noPhotosYet
+    ? \`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0"><span style="font:600 12px var(--f-body);color:var(--muted)">Chưa có bức ảnh nào trong tháng này</span><button class="hud-btn primary" style="width:auto;padding:6px 12px" type="button" id="goBooth">Chụp ngay</button></div>\`
+    : \`<div class="hud-chart-bar-read"><span>\${readoutText}</span></div><div class="chart">\${barsSVG(vals, lim, lbls, every, r.n, isIncome ? ('tb ' + fmtK(lim)) : fmtK(lim), S.selBar, isIncome)}</div>\`;
+  const barCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.bar} Nhịp \${isIncome?'thu':'chi'}</span>\${grainToggle}</div>\${barInner}</section>\`;
+
+  // 5. Detailed Item Breakdown & Room-Isolated Photos
+  let previewRows = [];
+  if (id === 'anh' && Array.isArray(REAL_PHOTOS) && REAL_PHOTOS.length > 0) {
+    previewRows = REAL_PHOTOS.slice(0, 10).map(p => ({
+      name: p.name || 'Ảnh chi tiêu',
+      sub: p.date ? new Date(p.date).getDate() + '/' + M.m : ('T' + M.m),
+      amt: Number(p.amount) || 0,
+      kind: 'pho',
+      photoUrl: p.url || ''
+    }));
+  } else {
+    previewRows = roomItems.slice(0, 10).map(it => ({
+      name: it.name,
+      sub: it.d + '/' + M.m,
+      amt: it.amt,
+      kind: it.kind || 'pho',
+      photoUrl: it.photoUrl || ''
+    }));
+  }
+  const roomPhotosOnly = previewRows.filter(rw => Boolean(rw.photoUrl));
+  const photoStripHTML = roomPhotosOnly.length > 0
+    ? \`<div class="room-photo-strip">\` + roomPhotosOnly.map(rw => \`<img class="room-photo-chip" src="\${esc(rw.photoUrl)}" alt="\${esc(rw.name)}" />\`).join('') + \`</div>\`
+    : '';
+  const maxAmt = Math.max(1, ...previewRows.map(rw => rw.amt));
+  const fillCol = isIncome ? 'var(--green)' : (roomCat && CATS[roomCat] ? CATS[roomCat].c : 'var(--gold)');
+  const rowsHTML = previewRows.length
+    ? \`<ul class="da-list hud-top3">\` + previewRows.map(row => {
+        const thumbHTML = row.photoUrl
+          ? \`<img class="tx-thumb" src="\${esc(row.photoUrl)}" alt="\${esc(row.name)}" />\`
+          : \`<canvas class="tx-thumb" width="24" height="24" data-k="\${esc(row.kind)}" aria-hidden="true"></canvas>\`;
+        const wPct = Math.max(6, Math.round(row.amt / maxAmt * 100));
+        return \`<li><div class="hud-tx-main">\${thumbHTML}<div class="hud-tx-info"><span class="hud-tx-name">\${esc(row.name)} <small>· \${esc(row.sub)}</small></span><div class="da-bar-mini"><i style="width:\${wPct}%;background:\${fillCol}"></i></div></div></div><b>\${money(row.amt)}</b></li>\`;
+      }).join('') + \`</ul>\`
+    : \`<span style="font:600 12px var(--f-body);color:var(--muted)">Chưa có \${isIncome ? 'khoản thu' : 'giao dịch'} nào ở phòng này.</span>\`;
+  const detailCardHTML = \`<section class="da-card"><div class="da-card-head"><span class="da-card-title">\${ICO.list} Chi tiết (\${previewRows.length})</span><span class="da-leg-val">\${roomPhotosOnly.length ? (roomPhotosOnly.length + ' ảnh') : ''}</span></div>\${photoStripHTML}\${rowsHTML}</section>\`;
+
+  const portalBtn = HOUSE_PORTALS[id]
+    ? \`<button class="hud-btn primary" type="button" data-portal="\${HOUSE_PORTALS[id].go}">\${HOUSE_PORTALS[id].t}</button>\`
+    : (id === 'anh' ? \`<button class="hud-btn primary" type="button" id="goBooth">Chụp ảnh mới</button>\` : '');
+
+  return \`<div class="da-flow">\${headHTML}\${kpisHTML}\${donutCardHTML}\${barCardHTML}\${detailCardHTML}\${portalBtn}</div>\`;
 }
 
 /* LOGIC CANVAS & HOẠT HỌA */
@@ -1975,12 +2048,12 @@ if(monthsEl){
 const panelEl=document.getElementById('panel');
 if(panelEl){
   panelEl.addEventListener('click',e=>{
-  const hudBtn=e.target.closest('[data-hud]');
-  if(hudBtn){S.hudTab=hudBtn.dataset.hud;paintPanel();return}
+  const sliceBtn=e.target.closest('[data-slice]');
+  if(sliceBtn){S.selSlice=(S.selSlice===sliceBtn.dataset.slice?null:sliceBtn.dataset.slice);paintPanel();return}
   const flowBtn=e.target.closest('[data-flow]');
-  if(flowBtn){S.flow=flowBtn.dataset.flow;S.selBar=null;paintPanel();return}
+  if(flowBtn){S.flow=flowBtn.dataset.flow;S.selBar=null;S.selSlice=null;paintPanel();return}
   const jumpBtn=e.target.closest('[data-jump]');
-  if(jumpBtn){selectRoom(jumpBtn.dataset.jump);return}
+  if(jumpBtn){S.selSlice=null;selectRoom(jumpBtn.dataset.jump);return}
   const barEl=e.target.closest('[data-bar]');
   if(barEl){
     S.selBar=Number(barEl.dataset.bar);
