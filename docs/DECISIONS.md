@@ -2758,3 +2758,15 @@
 - **Dây Kẹp Móc Treo Ảnh Dạng Con Tem Thư (`.da-wire-shelf`, `.da-stamp-tile`, `.da-pin`):**
   - Gom theo ngày giảm dần (`DD/MM`), chia tối đa 3 tem / dây treo mảnh hơi võng (`.da-wire-svg`).
   - Mỗi giao dịch là một **con tem thư răng cưa giấy kem** (`radial-gradient` perforated edge + bóng 3D mềm) móc trên kẹp nhỏ `.da-pin`, nghiêng nhẹ tự nhiên (`-1.8deg` / `+1.2deg` / `-1.1deg`), bên trong hiện ảnh chụp hoặc ô pastel + icon danh mục cùng tem giá góc dưới phải; chạm tem mở `DayDetailBottomSheet`.
+
+### Quyết định 355: Tab Nhà — Hướng B Modern Minimalist + Pig Pixel Art (`Tổng quan` Cân Bằng & `Album ảnh` Độc Lập)
+- **Tối ưu không gian cuộn & tách 2 chế độ rõ ràng (`PixelHouseWebView.tsx`):**
+  - Đưa Ngôi nhà 2.5D vào đầu luồng cuộn thay vì ghim cứng ~45% viewport; thanh `.da-sticky-dock` chỉ ghim gọn 1 thanh chuyển 2 chế độ **`Tổng quan`** | **`Album ảnh`** (`data-viewmode="overview" | "album"`) kèm tên tháng, tránh bóp nghẹt vùng đọc.
+  - Chuẩn hóa hệ font tiếng Việt (`ui-rounded, -apple-system, BlinkMacSystemFont, 'Nunito', sans-serif`) đồng bộ cho cả HTML lẫn `<svg>` `<text>`, tăng kích thước tiêu đề thẻ (`15.5px`), số liệu nổi bật (`18px–22px`), nhãn chữ/icon sắc nét; sửa icon `di_chuyen` thành hình ô tô rõ ràng.
+- **Tab `Tổng quan` — Bức tranh Cân bằng Thu–Chi–Mục tiêu (3 section gọn sạch):**
+  1. **Thẻ Cân bằng & Mục tiêu (`.da-balance-card`):** Hiển thị ngay 3 chỉ số to rõ **Thu**, **Chi**, **Còn lại** (tôn trọng `isMasked`), thanh tiến độ hạn mức tháng và **1 câu định hướng hành động cụ thể của Heo** (tính `safeDaily` còn lại cho những ngày cuối tháng).
+  2. **Phân bổ danh mục:** Đặt gạt `[↑ Chi | ↓ Thu]` ngay đầu thẻ phân bổ + Donut 3D + thanh lọc danh mục + bảng xếp hạng icon to rõ.
+  3. **Xu hướng tháng (1 thẻ gộp 4 chế độ `data-rhythm`):** Gộp biểu đồ đường tích lũy (`Tốc độ`), cột (`4 Tuần` | `7 Ngày`) và cột thứ (`Thứ`) vào **1 thẻ duy nhất**, giúp người dùng không bị rối mắt vì quá nhiều biểu đồ trùng lặp. Sửa dứt điểm lỗi vệt đen tooltip ở `paceChartSVG` bằng thuộc tính `fill="#2B2118"` / `fill="#FFFBF1"` trực tiếp trên `<rect class="tip-pill">` và `<text class="tip-txt">` (vì `pace-svg` nằm ngoài `.chart`).
+- **Tab `Album ảnh` — Bộ sưu tập tem ảnh giao dịch chuyên biệt:**
+  - Bộ lọc danh mục nhanh ngay đầu Album, móc treo ảnh con tem thư gọn theo ngày, số tiền to rõ.
+  - Sửa dứt điểm lỗi hiện icon ảnh vỡ `[?]` bằng thuộc tính `onerror` tự động chuyển sang ô màu pastel + icon danh mục khi URI ảnh local chưa khả dụng trên Web PWA.

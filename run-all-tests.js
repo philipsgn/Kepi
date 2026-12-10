@@ -14309,4 +14309,39 @@ console.log('\n🧪 Running Test 208: Pagoda-to-Bach-Dang Riverfront Continuity 
   console.log('✅ Test 281 Passed: Tab Nhà T2-CN Weekday Chart & Stamps on Wire Gallery QĐ 354 verified cleanly!');
 }
 
-console.log('\n🎉 ALL 281 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (281/281)!');
+// ---------------------------------------------------------------------------
+// Test 282: QĐ 355 — Tab Nhà Hướng B (Tổng quan Cân bằng & Album ảnh), Fix Black Tooltip & Broken Image Fallback
+// ---------------------------------------------------------------------------
+{
+  const dec282 = fs.readFileSync(path.join(__dirname, 'docs', 'DECISIONS.md'), 'utf8');
+  const house282 = fs.readFileSync(path.join(__dirname, 'src', 'components', 'pixel', 'PixelHouseWebView.tsx'), 'utf8');
+
+  assert.ok(dec282.includes('Quyết định 355'), 'docs/DECISIONS.md must record Quyết định 355');
+  assert.ok(
+    house282.includes('data-viewmode="overview"') &&
+      house282.includes('data-viewmode="album"') &&
+      house282.includes('Tổng quan') &&
+      house282.includes('Album ảnh') &&
+      house282.includes('da-balance-card') &&
+      house282.includes('safeDaily') &&
+      house282.includes('data-rhythm="pace"') &&
+      house282.includes('data-rhythm="weekday"') &&
+      house282.includes('fill="#FFFBF1"') &&
+      house282.includes('fill="#2B2118"') &&
+      house282.includes('onerror="this.style.display=\'none\''),
+    'PixelHouseWebView must implement Hướng B (Tổng quan + Album ảnh), Balance/Goal Card, Unified Xu hướng tabs, explicit tooltip SVG fill="#FFFBF1", and onerror image fallback'
+  );
+
+  const scriptMatch282 = house282.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch282 && scriptMatch282[1], 'PixelHouseWebView must contain inline script');
+  const sanitizedScript282 = scriptMatch282[1]
+    .replace(/(?<!\\)\$\{JSON\.stringify\([^)]+\)\}/g, '{}')
+    .replace(/(?<!\\)\$\{[^}]+\}/g, '0')
+    .replace(/\\`/g, '`')
+    .replace(/\\\$/g, '$');
+  new Function(sanitizedScript282);
+
+  console.log('✅ Test 282 Passed: Tab Nhà Hướng B (Tổng quan Cân bằng + Album ảnh), Tooltip Fix & Broken Image Fallback QĐ 355 verified cleanly!');
+}
+
+console.log('\n🎉 ALL 282 VERIFICATION & REGRESSION TESTS PASSED CLEANLY (282/282)!');
